@@ -706,6 +706,10 @@ void cQueue::slotQueueListUpdateCell(int i, int j)
 	// update element in row i, column j
 	QTableWidget *table = ui->tableWidget_queue_list;
 	table->blockSignals(true);
+#ifdef _MSC_VER
+// a missing cell is created below, so the cell is never null after this block
+#pragma warning(suppress : 26430)
+#endif
 	QTableWidgetItem *cell = table->item(i, j);
 	if (!cell)
 	{
@@ -727,8 +731,9 @@ void cQueue::slotQueueListUpdateCell(int i, int j)
 					std::shared_ptr<cFractalContainer> tempFract(new cFractalContainer());
 
 					tempPar->SetContainerName("main");
-					for (int j = 0; j < tempFract->size(); j++)
-						tempFract->at(j)->SetContainerName(QString("fractal") + QString::number(j));
+					for (int fractalIndex = 0; fractalIndex < tempFract->size(); fractalIndex++)
+						tempFract->at(fractalIndex)->SetContainerName(
+							QString("fractal") + QString::number(fractalIndex));
 
 					InitParams(tempPar);
 					InitNodeParams(1, tempPar);

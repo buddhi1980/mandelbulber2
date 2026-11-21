@@ -86,6 +86,7 @@ TEMPLATE = app
 CONFIG += qt thread
 
 SOURCES +=  $$ROOT/src/*.cpp
+SOURCES +=  $$ROOT/src/*.c
 SOURCES +=  $$ROOT/qt/*.cpp
 SOURCES +=  $$ROOT/formula/definition/*.cpp
 
@@ -110,7 +111,8 @@ TRANSLATIONS = $$ROOT/language/en.ts\
                $$ROOT/language/pl.ts\
                $$ROOT/language/it.ts\
                $$ROOT/language/nl.ts\
-               $$ROOT/language/es.ts
+               $$ROOT/language/es.ts\
+               $$ROOT/language/fr.ts
 
 # copy all system flags
 QMAKE_CXXFLAGS += $$(CXXFLAGS)

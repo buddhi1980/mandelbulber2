@@ -83,6 +83,7 @@
 #include "qt/detached_window.h"
 #include "qt/dock_effects.h"
 #include "qt/dock_navigation.h"
+#include "qt/light_sources_manager.h"
 #include "qt/material_editor.h"
 #include "qt/my_group_box.h"
 #include "qt/my_progress_bar.h"
@@ -274,7 +275,7 @@ void cInterface::ShowUi()
 	mainWindow->GetWidgetDockNavigation()->EnableOpenCLModeComboBox(
 		gPar->Get<bool>("opencl_enabled"));
 
-	if (gPar->Get<bool>("opencl_enabled") && gPar->Get<bool>("opencl_mode") > 0)
+	if (gPar->Get<bool>("opencl_enabled") && gPar->Get<int>("opencl_mode") > 0)
 		mainWindow->GetWidgetDockImageAdjustments()->SetAntialiasingOpenCL(true);
 #endif
 
@@ -923,7 +924,7 @@ double cInterface::GetDistanceForPoint(CVector3 point, std::shared_ptr<cParamete
 	}
 #endif
 
-	double dist;
+	double dist = 0.0;
 	if (openClEnabled)
 	{
 #ifdef USE_OPENCL
@@ -1097,7 +1098,7 @@ void cInterface::ResetView(QWidget *navigationWidget,
 			sDistanceIn in(point, 0, false);
 			sDistanceOut out;
 
-			double dist;
+			double dist = 0.0;
 			if (openClEnabled)
 			{
 #ifdef USE_OPENCL
@@ -2047,7 +2048,8 @@ void cInterface::LoadLocalSettings(const QWidget *widget)
 		filenames = dialog.selectedFiles();
 		QString filename = QDir::toNativeSeparators(filenames.first());
 
-		ResetLocalSettings(widget);
+		// keep the current light sources, so they can receive the values from the file
+		ResetLocalSettings(widget, false);
 
 		for (int i = 0; i < 2; i++) // repeat twice to refresh comboboxes and get new list of widgets
 		{
@@ -2079,8 +2081,20 @@ void cInterface::LoadLocalSettings(const QWidget *widget)
 	}
 }
 
-void cInterface::ResetLocalSettings(const QWidget *widget)
+void cInterface::ResetLocalSettings(const QWidget *widget, bool resetLightSources)
 {
+	if (resetLightSources)
+	{
+		// The light sources are a dynamic list: resetting their values alone would leave the added
+		// lights in place (only disabled) and could not bring back a deleted light #1. Restore the
+		// default list first, so the parameter list below is taken from the new light editors.
+		QList<cLightSourcesManager *> lightManagers = widget->findChildren<cLightSourcesManager *>();
+		if (auto *manager = qobject_cast<cLightSourcesManager *>(const_cast<QWidget *>(widget)))
+			lightManagers.append(manager);
+		for (cLightSourcesManager *manager : lightManagers)
+			manager->ResetToDefaultLights();
+	}
+
 	QStringList listOfParameters = CreateListOfParametersInWidget(widget);
 
 	for (QString fullParameterName : listOfParameters)
@@ -2220,6 +2234,10 @@ void cInterface::RefreshMainImage()
 	std::unique_ptr<cRenderJob> renderJob(
 		new cRenderJob(gPar, gParFractal, mainImage, 1, &stopRequest, renderedImage));
 	renderJob->settingsFile = QFileInfo(systemData.lastSettingsFile).fileName();
+	// show the progress of the post effects (SSAO, DOF) in the main window, as for a render
+	connect(renderJob.get(),
+		SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)), mainWindow,
+		SLOT(slotUpdateProgressAndStatus(const QString &, const QString &, double)));
 	renderJob->RefreshPostEffects();
 }
 

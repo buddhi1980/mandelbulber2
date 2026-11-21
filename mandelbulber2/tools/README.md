@@ -5,14 +5,16 @@ This file describes how to work with these commands & scripts and when to use th
 ### (1) Ongoing changes
 The project should be kept updated and clean with the following steps (when necessary):
 - 1. Refactoring of the codebase
-  - `mandelbulber2/tools/codeStyleCheck.php # this makes a dry run, check output`
-  - `mandelbulber2/tools/codeStyleCheck.php nondry # this applies changes`
+  - `mandelbulber2/tools/code_style_check.py # this makes a dry run, check output`
+  - `mandelbulber2/tools/code_style_check.py nondry # this applies changes`
+  - needs Python 3.6+, git and clang-format; set `CLANG_FORMAT` to its path when it isn't on `PATH`
 - 2. Updating the fractal ui files with code information
-  - `mandelbulber2/tools/populateUiInformation.php # this makes a dry run, check output`
-  - `mandelbulber2/tools/populateUiInformation.php nondry # this applies changes`
+  - `mandelbulber2/tools/populate_ui_information.py # this makes a dry run, check output`
+  - `mandelbulber2/tools/populate_ui_information.py nondry # this applies changes`
 - 3. Updating the opencl files with autogeneration from cpp code
-  - `mandelbulber2/tools/populateOpenCL.php # this makes a dry run, check output`
-  - `mandelbulber2/tools/populateOpenCL.php nondry # this applies changes`
+  - `mandelbulber2/tools/populate_opencl.py # this makes a dry run, check output`
+  - `mandelbulber2/tools/populate_opencl.py nondry # this applies changes`
+  - needs Python 3.6+ and clang-format; set `CLANG_FORMAT` to its path when it isn't on `PATH`
 - 4. `mandelbulber2/tools/dos2unix.sh # fix file formatting issues`
 - 5. Add new language snippets, see also "(3) language system"
 - 6. Add new formula images, see also "(4) formula images"
@@ -21,7 +23,8 @@ The project should be kept updated and clean with the following steps (when nece
 When a new version is prepared for release, the following steps should be taken:
 - 1. Everything from "(1) ongoing changes"
 - 2. Update README / NEWS (check for newer dependencies, supported platforms, ...)
-  - `mandelbulber2/tools/updateREADMEandCo.php # update release relevant things`
+  - `mandelbulber2/tools/update_readme_and_co.py # this makes a dry run, check output`
+  - `mandelbulber2/tools/update_readme_and_co.py nondry # this writes the current --help output to the READMEs`
 - 3. Run build CI's / code coverage / any code validating software
 - 4. Testing
   - Add test cases for new introduced features

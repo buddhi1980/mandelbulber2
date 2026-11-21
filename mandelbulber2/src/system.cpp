@@ -40,6 +40,7 @@
 
 #include <QTextStream>
 
+#include "crt_portable.hpp"
 #include "global_data.hpp"
 #include "initparameters.hpp"
 #include "interface.hpp"
@@ -193,7 +194,7 @@ bool InitSystem()
 #else
 	systemData.logfileName = systemDirectories.homeDir + ".mandelbulber_log.txt";
 #endif
-	FILE *logfile = fopen(systemData.logfileName.toLocal8Bit().constData(), "w");
+	FILE *logfile = OpenFile(systemData.logfileName.toLocal8Bit().constData(), "w");
 	if (logfile)
 	{
 		fclose(logfile);
@@ -264,6 +265,7 @@ bool InitSystem()
 	systemData.supportedLanguages.insert("it_IT", "Italiano");
 	systemData.supportedLanguages.insert("nl_NL", "Nederlands");
 	systemData.supportedLanguages.insert("es_ES", "Español");
+	systemData.supportedLanguages.insert("fr_FR", "Français");
 	systemData.supportedLanguages.insert("zh_CN", "简体中文");
 
 	// get number of columns of console
@@ -461,20 +463,20 @@ void myMessageOutput(QtMsgType type, const QMessageLogContext &context, const QS
 			break;
 		case QtWarningMsg:
 			if (systemData.enableConsoleOutput)
-				fprintf(stderr, "Warning: %s\n(%s:%u, %s)\n\n", localMsg.constData(), context.file,
+				fprintf(stderr, "Warning: %s\n(%s:%d, %s)\n\n", localMsg.constData(), context.file,
 					context.line, context.function);
 			text = QString("Warning: ") + QString(localMsg.constData()) + " (" + context.file + ":"
 						 + QString::number(context.line) + ", " + context.function;
 			break;
 		case QtCriticalMsg:
 			if (systemData.enableConsoleOutput)
-				fprintf(stderr, "Critical: %s\n(%s:%u, %s)\n\n", localMsg.constData(), context.file,
+				fprintf(stderr, "Critical: %s\n(%s:%d, %s)\n\n", localMsg.constData(), context.file,
 					context.line, context.function);
 			text = QString("Critical: ") + QString(localMsg.constData()) + " (" + context.file + ":"
 						 + QString::number(context.line) + ", " + context.function;
 			break;
 		case QtFatalMsg:
-			fprintf(stderr, "Fatal: %s\n(%s:%u, %s)\n\n", localMsg.constData(), context.file,
+			fprintf(stderr, "Fatal: %s\n(%s:%d, %s)\n\n", localMsg.constData(), context.file,
 				context.line, context.function);
 			text = QString("Fatal: ") + QString(localMsg.constData()) + " (" + context.file + ":"
 						 + QString::number(context.line) + ", " + context.function;

@@ -22,6 +22,8 @@
 #include <QMenu>
 #include <QFontMetrics>
 #include <QVBoxLayout>
+#include <QTableWidget>
+#include <QScrollBar>
 #include <QMouseEvent>
 #include <QDrag>
 #include <QMimeData>
@@ -36,6 +38,7 @@
 #include "src/initparameters.hpp"
 #include "src/fractal_container.hpp"
 #include "src/objects_tree.h"
+#include "src/hybrid_fractal_sequences.h"
 #include "src/settings.hpp"
 #include "formula/definition/all_fractal_list.hpp"
 #include "fractal_object.h"
@@ -315,6 +318,28 @@ void cObjectsTreeWidget::updateFractalIcon(QTreeWidgetItem *item, int objectId, 
 	{
 		item->setIcon(treeCol::icon, QIcon(scaledPixmap));
 	}
+}
+
+// Returns a scaled icon of the formula used by the fractal with the given user objectId.
+// The formula icon resources are provided by the formula definitions (getIconName), the
+// same mechanism as the tree icons in updateFractalIcon().
+QIcon cObjectsTreeWidget::getFractalFormulaIcon(int objectId, int iconSize)
+{
+	const int fractalIndex = objectId - 1;
+	if (fractalIndex < 0 || fractalIndex >= fractalParams->size()) return QIcon();
+
+	const fractal::enumFractalFormula formula = sFractal(fractalParams->at(fractalIndex)).formula;
+
+	for (cAbstractFractal *fractal : newFractalList)
+	{
+		if (fractal->getInternalId() == formula)
+		{
+			QIcon icon(QString::fromStdString(fractal->getIconName()));
+			if (icon.isNull()) return QIcon();
+			return icon.pixmap(iconSize, iconSize);
+		}
+	}
+	return QIcon();
 }
 int cObjectsTreeWidget::findNextAvailableNodeId() const
 {
@@ -615,32 +640,32 @@ void cObjectsTreeWidget::ensureNodeParamsExist(int nodeId)
 // Adds or updates a string parameter in 'params'.
 // Using addParam when the key is missing avoids an assertion in cParameterContainer::Set().
 void cObjectsTreeWidget::addOrSetParam(
-	std::shared_ptr<cParameterContainer> params, const QString &name, const QString &value)
+	std::shared_ptr<cParameterContainer> paramContainer, const QString &name, const QString &value)
 {
-	if (params->IfExists(name))
-		params->Set(name, value);
+	if (paramContainer->IfExists(name))
+		paramContainer->Set(name, value);
 	else
-		params->addParam(name, value, morphNone, paramStandard);
+		paramContainer->addParam(name, value, morphNone, paramStandard);
 }
 
 // Overload for CVector3 values – same add-or-update semantics as the string variant.
 void cObjectsTreeWidget::addOrSetParam(
-	std::shared_ptr<cParameterContainer> params, const QString &name, const CVector3 &value)
+	std::shared_ptr<cParameterContainer> paramContainer, const QString &name, const CVector3 &value)
 {
-	if (params->IfExists(name))
-		params->Set(name, value);
+	if (paramContainer->IfExists(name))
+		paramContainer->Set(name, value);
 	else
-		params->addParam(name, value, morphNone, paramStandard);
+		paramContainer->addParam(name, value, morphNone, paramStandard);
 }
 
 // Overload for double values – same add-or-update semantics as the string variant.
 void cObjectsTreeWidget::addOrSetParam(
-	std::shared_ptr<cParameterContainer> params, const QString &name, double value)
+	std::shared_ptr<cParameterContainer> paramContainer, const QString &name, double value)
 {
-	if (params->IfExists(name))
-		params->Set(name, value);
+	if (paramContainer->IfExists(name))
+		paramContainer->Set(name, value);
 	else
-		params->addParam(name, value, morphNone, paramStandard);
+		paramContainer->addParam(name, value, morphNone, paramStandard);
 }
 
 // Inserts 'prefix' into every child widget name of 'parent' immediately after the first '_',
@@ -678,8 +703,8 @@ QString cObjectsTreeWidget::nodeTypeToString(enumNodeType type)
 
 // Rebuilds the tree widget from scratch using the current contents of 'params'.
 // Called on startup, after a file load, or when the user presses the Refresh button.
-void cObjectsTreeWidget::UpdateTree(
-	std::shared_ptr<cParameterContainer> params, std::shared_ptr<cFractalContainer> fractalParams)
+void cObjectsTreeWidget::UpdateTree(std::shared_ptr<cParameterContainer> paramContainer,
+	std::shared_ptr<cFractalContainer> fractalContainer)
 {
 	QList<QTreeWidgetItem *> selectedBeforeRefresh = ui->treeWidget_objects->selectedItems();
 	if (!selectedBeforeRefresh.isEmpty())
@@ -699,14 +724,14 @@ void cObjectsTreeWidget::UpdateTree(
 		{"Icon", "Name", "Type", "Material", "Enable", "ID", "Object ID"});
 
 	cObjectsTree objectsTree;
-	objectsTree.CreateNodeDataFromParameters(params);
+	objectsTree.CreateNodeDataFromParameters(paramContainer);
 	const auto sortedList = objectsTree.GetSortedNodeDataList();
 
 	QMap<int, QTreeWidgetItem *> nodeItems;
 
 	// Retrieve the full list of primitives so we can attach the primitive type name
 	// to each primitive tree item via Qt::UserRole on column 3
-	QList<sPrimitiveItem> primitiveList = cPrimitives::GetListOfPrimitives(params);
+	QList<sPrimitiveItem> primitiveList = cPrimitives::GetListOfPrimitives(paramContainer);
 
 	// First pass: create all items without yet wiring up the parent-child relationships
 	for (const auto &nodeData : sortedList)
@@ -742,9 +767,9 @@ void cObjectsTreeWidget::UpdateTree(
 			if (nodeData.type == enumNodeType::fractal)
 			{
 				int objectId = nodeData.objectId;
-				if (objectId > 0 && objectId <= fractalParams->size())
+				if (objectId > 0 && objectId <= fractalContainer->size())
 				{
-					int formulaEnum = fractalParams->at(objectId - 1)->Get<int>("formula");
+					int formulaEnum = fractalContainer->at(objectId - 1)->Get<int>("formula");
 					for (cAbstractFractal *fractal : newFractalList)
 					{
 						if (int(fractal->getInternalId()) == formulaEnum)
@@ -850,9 +875,9 @@ void cObjectsTreeWidget::UpdateTree(
 		int nodeId = item->data(treeData::nodeId, Qt::UserRole).toInt();
 		int currentType = item->data(treeData::nodeType, Qt::UserRole).toInt();
 		ui->treeWidget_objects->setItemWidget(item, treeCol::type, buildTypeLabel(currentType));
-		attachMaterialWidget(item, nodeId, params);
+		attachMaterialWidget(item, nodeId, paramContainer);
 		QString enabledParam = QString("node_%1_enabled").arg(nodeId, 4, 10, QChar('0'));
-		bool isChecked = params->Get<bool>(enabledParam);
+		bool isChecked = paramContainer->Get<bool>(enabledParam);
 		attachEnableCheckbox(item, nodeId, isChecked);
 	}
 
@@ -862,7 +887,7 @@ void cObjectsTreeWidget::UpdateTree(
 	// (Re)schedule the preview auto-refresh poll after the tree is (re)built
 	if (autoRefreshTimer)
 	{
-		autoRefreshTimer->start(int(params->Get<double>("auto_refresh_period") * 1000.0));
+		autoRefreshTimer->start(int(paramContainer->Get<double>("auto_refresh_period") * 1000.0));
 	}
 }
 
@@ -879,11 +904,11 @@ void cObjectsTreeWidget::onItemChanged(QTreeWidgetItem *item, int column)
 // that no longer have a corresponding tree item and storing updated definitions for
 // all items that do exist.
 
-void cObjectsTreeWidget::StoreTreeToParams(
-	std::shared_ptr<cParameterContainer> params, std::shared_ptr<cFractalContainer> fractalParams)
+void cObjectsTreeWidget::StoreTreeToParams(std::shared_ptr<cParameterContainer> paramContainer,
+	std::shared_ptr<cFractalContainer> fractalContainer)
 {
 	// per-fractal containers are updated elsewhere; only general params are written here
-	Q_UNUSED(fractalParams);
+	Q_UNUSED(fractalContainer);
 	const auto allItems = collectAllTreeItems();
 
 	// Build the set of node IDs currently visible in the tree
@@ -892,7 +917,7 @@ void cObjectsTreeWidget::StoreTreeToParams(
 		treeNodeIds.insert(item->data(treeData::nodeId, Qt::UserRole).toInt());
 
 	// Remove stale node_ parameters
-	QList<QString> list = params->GetListOfParameters();
+	QList<QString> list = paramContainer->GetListOfParameters();
 	for (auto &parameterName : list)
 	{
 		if (parameterName.left(5) == "node_")
@@ -901,7 +926,7 @@ void cObjectsTreeWidget::StoreTreeToParams(
 			int nodeId = parameterName.section('_', 1, 1).toInt(&ok);
 			if (ok && !treeNodeIds.contains(nodeId))
 			{
-				params->DeleteParameter(parameterName);
+				paramContainer->DeleteParameter(parameterName);
 			}
 		}
 	}
@@ -922,7 +947,7 @@ void cObjectsTreeWidget::StoreTreeToParams(
 		QString prefix = QString("node_%1").arg(nodeId, 4, 10, QChar('0'));
 		QString defParam = prefix + "_definition";
 
-		addOrSetParam(params, defParam,
+		addOrSetParam(paramContainer, defParam,
 			QString("%1,%2,%3,%4,%5,%6")
 				.arg(name)
 				.arg(nodeId)
@@ -937,7 +962,7 @@ void cObjectsTreeWidget::StoreTreeToParams(
 			QCheckBox *check = qobject_cast<QCheckBox *>(enableWidget);
 			if (check)
 			{
-				addOrSetParam(params, prefix + "_enabled", check->isChecked());
+				addOrSetParam(paramContainer, prefix + "_enabled", check->isChecked());
 			}
 		}
 		displayOrder++;
@@ -958,7 +983,7 @@ void cObjectsTreeWidget::refreshMouseClickCombo()
 	if (mouseFunctionComboWidget) cInterface::ComboMouseClickUpdate(mouseFunctionComboWidget, params);
 }
 void cObjectsTreeWidget::attachMaterialWidget(
-	QTreeWidgetItem *item, int nodeId, std::shared_ptr<cParameterContainer> params)
+	QTreeWidgetItem *item, int nodeId, std::shared_ptr<cParameterContainer> paramContainer)
 {
 	if (item->parent())
 	{
@@ -966,11 +991,12 @@ void cObjectsTreeWidget::attachMaterialWidget(
 		if (enumNodeType(parentType) == enumNodeType::hybrid) return;
 	}
 	// materialId -1 means "no material": no miniature is shown at all (empty column)
-	int materialId = params->Get<int>(QString("node_%1_material").arg(nodeId, 4, 10, QChar('0')));
+	int materialId =
+		paramContainer->Get<int>(QString("node_%1_material").arg(nodeId, 4, 10, QChar('0')));
 	if (materialId < 0) return;
 	const int miniSize = systemData.GetPreferredThumbnailSize() / 4;
 	cMaterialWidget *matWidget = new cMaterialWidget(miniSize, miniSize, 1, this);
-	matWidget->AssignMaterial(params, materialId, nullptr);
+	matWidget->AssignMaterial(paramContainer, materialId, nullptr);
 	ui->treeWidget_objects->setItemWidget(item, treeCol::material, matWidget);
 
 	// Left clicking the miniature opens the material manager (same behaviour as
@@ -1915,6 +1941,133 @@ void cObjectsTreeWidget::hideRepeatFieldsForBooleanGroups(QWidget *widget, int n
 	}
 }
 
+// Builds a compact horizontally scrollable preview of the hybrid fractal iteration
+// sequence for the given hybrid group node. The sequence is resolved by reusing the
+// rendering-side cHybridFractalSequences logic (objects tree nodes + per-fractal
+// iteration ranges), so the preview always matches what will actually be rendered.
+// The table has two rows: iteration numbers and a small icon of the formula used at
+// that iteration. Returns nullptr when the node has no resolvable hybrid sequence.
+QWidget *cObjectsTreeWidget::buildHybridSequencePreview(QTreeWidgetItem *item)
+{
+	const int nodeId = item->data(treeData::nodeId, Qt::UserRole).toInt();
+
+	// Resolve the rendering-side identity of this node: sequences are attributed to
+	// hybrid nodes through the internalObjectId assigned by the objects tree
+	cObjectsTree objectsTree;
+	objectsTree.CreateNodeDataFromParameters(params);
+	std::vector<cObjectsTree::sNodeDataForRendering> nodes =
+		objectsTree.GetNodeDataListForRendering();
+
+	int internalObjectId = -1;
+	for (const cObjectsTree::sNodeDataForRendering &node : nodes)
+	{
+		if (node.id == nodeId)
+		{
+			internalObjectId = node.internalObjectId;
+			break;
+		}
+	}
+
+	cHybridFractalSequences sequences;
+	sequences.CreateSequences(params, fractalParams, nodes);
+
+	const cHybridFractalSequences::sSequence *seq = nullptr;
+	for (int s = 0; s < sequences.GetNumberOfSequences(); s++)
+	{
+		const cHybridFractalSequences::sSequence *candidate = sequences.GetSequence(s);
+		if (candidate && candidate->isHybrid && candidate->internalObjectId == internalObjectId)
+		{
+			seq = candidate;
+			break;
+		}
+	}
+	if (!seq || seq->tableLength <= 0 || seq->fractData.empty()) return nullptr;
+
+	// Show only the valid part of the sequence (where at least one formula is within its
+	// iteration range), with a safety cap so the widget stays cheap to build
+	const int maxColumns = 256;
+	const int shownIterations =
+		qBound(1, seq->length > 0 ? seq->length : seq->tableLength, maxColumns);
+	const bool truncated = shownIterations < seq->tableLength;
+
+	QWidget *panel = new QWidget();
+	QVBoxLayout *panelLayout = new QVBoxLayout(panel);
+	panelLayout->setContentsMargins(0, 0, 0, 0);
+
+	QLabel *title = new QLabel(tr("<b>Hybrid sequence:</b> iteration to formula mapping"));
+	title->setContentsMargins(6, 2, 6, 2);
+	panelLayout->addWidget(title);
+
+	const int iconSize = 24;
+	const int columns = shownIterations + (truncated ? 1 : 0);
+	QTableWidget *table = new QTableWidget(2, columns);
+	table->horizontalHeader()->setVisible(false);
+	table->verticalHeader()->setVisible(false);
+	table->setEditTriggers(QAbstractItemView::NoEditTriggers);
+	table->setSelectionMode(QAbstractItemView::NoSelection);
+	table->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+	table->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+	table->setFocusPolicy(Qt::NoFocus);
+	table->setShowGrid(true);
+	// Strip the default cell padding so the preview columns stay as tight as possible
+	table->setStyleSheet(QStringLiteral("QTableWidget::item { padding: 0px; }"));
+	table->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+	const int numberRowHeight = 16;
+	table->setRowHeight(0, numberRowHeight);
+	table->setRowHeight(1, iconSize + 4);
+	// Keep the horizontal bar always visible and reserve its height in the fixed table
+	// size: with ScrollBarAsNeeded the bar would overlap the icon row when it pops up
+	table->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOn);
+	const int barHeight = table->horizontalScrollBar()->sizeHint().height();
+	table->setFixedHeight(numberRowHeight + iconSize + 4 + 4 + barHeight);
+	for (int c = 0; c < columns; c++)
+		table->setColumnWidth(c, iconSize + 2);
+	for (int c = 0; c < columns; c++)
+		table->setColumnWidth(c, iconSize + 2);
+
+	for (int i = 0; i < shownIterations; i++)
+	{
+		const int fractalNo = seq->GetSequence(i);
+		const bool valid = (fractalNo >= 0 && fractalNo < static_cast<int>(seq->fractData.size()));
+
+		QTableWidgetItem *iterItem = new QTableWidgetItem(QString::number(i));
+		iterItem->setTextAlignment(Qt::AlignCenter);
+		table->setItem(0, i, iterItem);
+
+		QTableWidgetItem *iconItem = new QTableWidgetItem();
+		iconItem->setTextAlignment(Qt::AlignCenter);
+		if (valid)
+		{
+			const int objectId = seq->fractData[fractalNo].objectId;
+			iconItem->setIcon(getFractalFormulaIcon(objectId, iconSize));
+			const QString formulaName = QString::fromStdString(
+				seq->fractData[fractalNo].fractalFormulaObject
+					? seq->fractData[fractalNo].fractalFormulaObject->getNameInComboBox()
+					: std::string());
+			iterItem->setToolTip(
+				tr("Iteration %1 uses fractal object %2 (%3)").arg(i).arg(objectId).arg(formulaName));
+		}
+		else
+		{
+			iterItem->setToolTip(tr("Iteration %1: no formula in range (sequence terminates)").arg(i));
+		}
+		table->setItem(1, i, iconItem);
+	}
+
+	// Marker column signalling that the preview was cut off by the display limit
+	if (truncated)
+	{
+		QTableWidgetItem *dots = new QTableWidgetItem(QStringLiteral("..."));
+		dots->setTextAlignment(Qt::AlignCenter);
+		dots->setToolTip(tr("Sequence continues beyond the %1 displayed iterations").arg(maxColumns));
+		table->setItem(0, shownIterations, dots);
+		table->setItem(1, shownIterations, new QTableWidgetItem());
+	}
+
+	panelLayout->addWidget(table);
+	return panel;
+}
+
 // Responds to the user selecting a different item in the object tree.
 // Before tearing down the old editor, the current widget values are read back
 // into gPar (and into gParFractal for fractal nodes) so that any changes the
@@ -1977,6 +2130,14 @@ void cObjectsTreeWidget::slotItemSelectionChanged()
 	else if (type == enumNodeType::hybrid || type == enumNodeType::booleanAdd
 					 || type == enumNodeType::booleanMul || type == enumNodeType::booleanSub)
 	{
+		// Hybrid groups additionally show a compact preview of the iteration-to-formula
+		// sequence just above the general object parameters
+		if (type == enumNodeType::hybrid)
+		{
+			QWidget *sequencePreview = buildHybridSequencePreview(item);
+			if (sequencePreview) containerLayout->addWidget(sequencePreview);
+		}
+
 		QWidget *generalParams = buildGeneralObjectParametersEditor(item);
 		editorSyncTargets.clear();
 		editorSyncTargets.append({generalParams, params});
@@ -2065,14 +2226,14 @@ void cObjectsTreeWidget::slotAutoRefresh()
 void cObjectsTreeWidget::SynchronizeEditorWidget(QWidget *widget, qInterface::enumReadWrite mode)
 {
 	if (!widget) return;
-	for (auto &[subWidget, params] : editorSyncTargets)
+	for (auto &[subWidget, targetParams] : editorSyncTargets)
 	{
-		if (subWidget) SynchronizeInterfaceWindow(subWidget, params, mode);
+		if (subWidget) SynchronizeInterfaceWindow(subWidget, targetParams, mode);
 	}
 }
 
-void cObjectsTreeWidget::SynchronizeInterface(std::shared_ptr<cParameterContainer> params,
-	std::shared_ptr<cFractalContainer> fractalParams, qInterface::enumReadWrite mode)
+void cObjectsTreeWidget::SynchronizeInterface(std::shared_ptr<cParameterContainer> paramContainer,
+	std::shared_ptr<cFractalContainer> fractalContainer, qInterface::enumReadWrite mode)
 {
 	if (!treeSyncBlocked)
 	{
@@ -2084,7 +2245,7 @@ void cObjectsTreeWidget::SynchronizeInterface(std::shared_ptr<cParameterContaine
 		// Block itemSelectionChanged to prevent the editor from being destroyed and
 		// recreated during tree reconstruction, which causes blinking and focus loss.
 		ui->treeWidget_objects->blockSignals(true);
-		UpdateTree(params, fractalParams);
+		UpdateTree(paramContainer, fractalContainer);
 		ui->treeWidget_objects->blockSignals(false);
 
 		// Re-populate the existing editor widgets with the updated parameter values
@@ -2093,7 +2254,7 @@ void cObjectsTreeWidget::SynchronizeInterface(std::shared_ptr<cParameterContaine
 	}
 	else
 	{
-		StoreTreeToParams(params, fractalParams);
+		StoreTreeToParams(paramContainer, fractalContainer);
 	}
 }
 
@@ -2405,9 +2566,9 @@ void cObjectsTreeWidget::syncMouseClickComboForSelectedNode()
 
 		for (int i = 0; i < mouseFunctionComboWidget->count(); ++i)
 		{
-			QList<QVariant> data = mouseFunctionComboWidget->itemData(i).toList();
-			if (data.size() >= 2 && data[0].toInt() == int(RenderedImage::clickPlaceObject)
-					&& data[1].toInt() == lastSelectedNodeId)
+			QList<QVariant> comboData = mouseFunctionComboWidget->itemData(i).toList();
+			if (comboData.size() >= 2 && comboData[0].toInt() == int(RenderedImage::clickPlaceObject)
+					&& comboData[1].toInt() == lastSelectedNodeId)
 			{
 				if (mouseFunctionComboWidget->currentIndex() != i)
 				{
@@ -2421,10 +2582,10 @@ void cObjectsTreeWidget::syncMouseClickComboForSelectedNode()
 	{
 		for (int i = 0; i < mouseFunctionComboWidget->count(); ++i)
 		{
-			QList<QVariant> data = mouseFunctionComboWidget->itemData(i).toList();
-			if (data.size() >= 1 && data[0].toInt() == int(RenderedImage::clickPlaceObject))
+			QList<QVariant> comboData = mouseFunctionComboWidget->itemData(i).toList();
+			if (comboData.size() >= 1 && comboData[0].toInt() == int(RenderedImage::clickPlaceObject))
 			{
-				int nodeId = data.size() >= 2 ? data[1].toInt() : -1;
+				int nodeId = comboData.size() >= 2 ? comboData[1].toInt() : -1;
 				if (nodeId == lastSelectedNodeId)
 				{
 					if (mouseFunctionComboWidget->currentIndex() != i)

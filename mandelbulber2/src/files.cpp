@@ -44,8 +44,10 @@
 #include <QRegularExpression>
 
 #include "cimage.hpp"
+#include "crt_portable.hpp"
 #include "error_message.hpp"
 #include "initparameters.hpp"
+#include "png_calls.h"
 #include "system_data.hpp"
 #include "system_directories.hpp"
 #include "write_log.hpp"
@@ -68,15 +70,15 @@ string logfileName;
 // out:	fullname - file name with added number
 std::string IndexFilename(const char *filename, const char *extension, int number)
 {
-	char tmp[10];
-	sprintf(tmp, "%.5i", number);
+	char tmp[16];
+	snprintf(tmp, sizeof(tmp), "%.5i", number);
 	return std::string(filename) + tmp + "." + extension;
 }
 
 bool FileIfExists(const char *filename)
 {
 	FILE *file;
-	file = fopen(filename, "r");
+	file = OpenFile(filename, "r");
 	if (file)
 	{
 		fclose(file);
@@ -95,7 +97,7 @@ int fcopy(const char *source, const char *dest)
 	std::vector<char> buffer;
 	size_t result;
 
-	pFile = fopen(source, "rb");
+	pFile = OpenFile(source, "rb");
 	if (pFile == nullptr)
 	{
 		qCritical() << "Can't open source file for copying: " << source;
@@ -131,7 +133,7 @@ int fcopy(const char *source, const char *dest)
 
 	// ----- file writing
 
-	pFile = fopen(dest, "wb");
+	pFile = OpenFile(dest, "wb");
 	if (pFile == nullptr)
 	{
 		qCritical() << "Can't open destination file for copying: " << dest;
@@ -149,7 +151,7 @@ int fcopy(const QString &source, const QString &dest)
 
 	std::vector<char> buffer;
 
-	FILE *pFile = fopen(source.toLocal8Bit().constData(), "rb");
+	FILE *pFile = OpenFile(source.toLocal8Bit().constData(), "rb");
 	if (pFile == nullptr)
 	{
 		qCritical() << "Can't open source file for copying: " << source;
@@ -187,7 +189,7 @@ int fcopy(const QString &source, const QString &dest)
 
 	// ----- file writing
 
-	pFile = fopen(dest.toLocal8Bit().constData(), "wb");
+	pFile = OpenFile(dest.toLocal8Bit().constData(), "wb");
 	if (pFile == nullptr)
 	{
 		qCritical() << "Can't open destination file for copying: " << dest;
@@ -334,10 +336,8 @@ std::vector<sRGBA16> LoadPNG(QString filename, int &outWidth, int &outHeight)
 	png_infop info_ptr;
 	unsigned int sig_read = 8;
 	int color_type, interlace_type;
-	FILE *fp;
-
-	if ((fp = fopen(filename.toLocal8Bit().constData(), "rb")) == nullptr)
-		return std::vector<sRGBA16>();
+	FILE *fp = OpenFile(filename.toLocal8Bit().constData(), "rb");
+	if (fp == nullptr) return std::vector<sRGBA16>();
 
 	png_ptr = png_create_read_struct(PNG_LIBPNG_VER_STRING, nullptr, nullptr, nullptr);
 
@@ -373,19 +373,12 @@ std::vector<sRGBA16> LoadPNG(QString filename, int &outWidth, int &outHeight)
 		return std::vector<sRGBA16>();
 	}
 
-	if (setjmp(png_jmpbuf(png_ptr)))
+	if (!PngReadImage(png_ptr, info_ptr, fp, int(sig_read)))
 	{
 		png_destroy_read_struct(&png_ptr, &info_ptr, nullptr);
 		fclose(fp);
 		return std::vector<sRGBA16>();
 	}
-
-	png_init_io(png_ptr, fp);
-
-	png_set_sig_bytes(png_ptr, sig_read);
-
-	png_read_png(png_ptr, info_ptr,
-		PNG_TRANSFORM_PACKING | PNG_TRANSFORM_EXPAND | PNG_TRANSFORM_SWAP_ENDIAN, nullptr);
 
 	png_uint_32 width, height;
 	int bit_depth;
@@ -491,13 +484,38 @@ bool FileExists(const QString &path)
 	return check_file.exists() && check_file.isFile();
 }
 
+namespace
+{
+// path with a leading "$SHARED_DIR" replaced by the shared data folder
+QString SubstituteSharedDir(const QString &path)
+{
+	QString newPath = path;
+	newPath.replace(QRegularExpression("^\\$SHARED_DIR"), systemDirectories.sharedDir);
+	return newPath;
+}
+
+// other places where FilePathHelperTextures() looks for a texture with this file name
+QStringList TextureAlternatePaths(const QString &fileName)
+{
+	return {fileName,
+		systemDirectories.homeDir + "textures" + QDir::separator() + fileName,
+		systemDirectories.sharedDir + "textures" + QDir::separator() + fileName,
+		systemDirectories.homeDir + "mandelbulber2" + QDir::separator() + "textures" + QDir::separator()
+			+ fileName,
+		systemDirectories.sharedDir + "mandelbulber2" + QDir::separator() + "textures"
+			+ QDir::separator() + fileName,
+		systemDirectories.GetDataDirectoryUsed() + "textures" + QDir::separator() + fileName,
+		systemDirectories.GetDataDirectoryUsed() + fileName,
+		QFileInfo(systemData.lastSettingsFile).path() + QDir::separator() + fileName};
+}
+} // namespace
+
 QString FilePathHelper(const QString &path, const QStringList &pathList)
 {
 	// Prefer $SHARED_DIR to a file in a directory called "$SHARED_DIR", so that
 	// examples don't depend on the launch directory
 	// For a relative path starting with "$SHARED_DIR", use "./$SHARED_DIR"
-	QString newPath = path;
-	newPath.replace(QRegularExpression("^\\$SHARED_DIR"), systemDirectories.sharedDir);
+	QString newPath = SubstituteSharedDir(path);
 
 	// original file was found
 	if (FileExists(newPath)) return newPath;
@@ -524,20 +542,8 @@ QString FilePathHelperTextures(const QString &path)
 	nativePath = nativePath.replace(QChar('\\'), QChar('/'));
 	nativePath = QDir::toNativeSeparators(nativePath);
 	QFileInfo fi(nativePath);
-	QString fileName = fi.fileName();
 
-	QStringList pathList = {fileName,
-		systemDirectories.homeDir + "textures" + QDir::separator() + fileName,
-		systemDirectories.sharedDir + "textures" + QDir::separator() + fileName,
-		systemDirectories.homeDir + "mandelbulber2" + QDir::separator() + "textures" + QDir::separator()
-			+ fileName,
-		systemDirectories.sharedDir + "mandelbulber2" + QDir::separator() + "textures"
-			+ QDir::separator() + fileName,
-		systemDirectories.GetDataDirectoryUsed() + "textures" + QDir::separator() + fileName,
-		systemDirectories.GetDataDirectoryUsed() + fileName,
-		QFileInfo(systemData.lastSettingsFile).path() + QDir::separator() + fileName};
-
-	return FilePathHelper(nativePath, pathList);
+	return FilePathHelper(nativePath, TextureAlternatePaths(fi.fileName()));
 }
 
 QString FilePathHelperSounds(const QString &path)
@@ -577,6 +583,21 @@ QString FilePathHelperDoc(const QString &fileName)
 		if (FileExists(path)) return path;
 	}
 	return fileName;
+}
+
+// removes the characters that are not 7-bit ASCII, which some OpenCL compilers reject
+QByteArray StripNonAscii(const QByteArray &data)
+{
+	QByteArray result;
+	result.reserve(data.size());
+	for (char c : data)
+	{
+		if (static_cast<unsigned char>(c) < 128)
+		{
+			result.append(c);
+		}
+	}
+	return result;
 }
 
 QByteArray LoadUtf8TextFromFile(const QString &fileName)
@@ -645,41 +666,68 @@ QString AnimatedFileName(
 				}
 			}
 		}
-		else
+		else if (!FileExists(SubstituteSharedDir(outFilename)))
 		{
-			// looking for last file number and make sequence as a loop
-			if (!QFile::exists(outFilename))
+			// The file for this frame doesn't exist: make the sequence which exists a loop. The
+			// sequence doesn't have to start at 0 (issue #830), and it may be in one of the folders
+			// where FilePathHelperTextures() looks for textures.
+			const QString patternFileName = QFileInfo(filenameString).fileName();
+			const int percentInFileName = patternFileName.indexOf('%');
+			if (percentInFileName >= 0)
 			{
-				QFileInfo fileInfo(outFilename);
-				QDir dir = fileInfo.absoluteDir();
+				QStringList patternPaths = {SubstituteSharedDir(filenameString)};
+				patternPaths.append(TextureAlternatePaths(patternFileName));
 
-				QStringList nameFilters;
-				QString nameFilter = QFileInfo(filenameString).fileName();
-				nameFilter = nameFilter.replace(QChar('%'), QChar('?'));
-				nameFilters.append(nameFilter);
-				dir.setNameFilters(nameFilters);
-				QStringList fileList = dir.entryList(QDir::Files, QDir::Name);
-
-				if (fileList.length() > 0)
+				for (int p = 0; p < patternPaths.size(); p++)
 				{
-					QString firstFile = fileList.first();
-					QString minIndexText = firstFile.mid(
-						firstPercent - filenameString.length() + firstFile.length(), numberOfPercents);
-					int minIndex = minIndexText.toInt();
+					QFileInfo patternInfo(patternPaths[p]);
+					QDir dir = patternInfo.absoluteDir();
+					if (!dir.exists()) continue;
 
-					QString lastFile = fileList.last();
-					QString maxIndexText = lastFile.mid(
-						firstPercent - filenameString.length() + lastFile.length(), numberOfPercents);
-					int maxIndex = maxIndexText.toInt();
+					QString nameFilter = patternFileName;
+					nameFilter.replace(QChar('%'), QChar('?'));
+					const QStringList fileList = dir.entryList({nameFilter}, QDir::Files, QDir::Name);
 
-					int frameModulo = (frame % (maxIndex + 1 - minIndex)) + minIndex;
-
-					// correct frame number
-					numberString = QString("%1").arg(frameModulo, numberOfPercents, 10, QChar('0'));
-					for (int i = firstPercent; i < firstPercent + numberOfPercents; i++)
+					// '?' matches any character, so only files with a number count
+					int minIndex = -1;
+					int maxIndex = -1;
+					for (const QString &file : fileList)
 					{
-						outFilename[i] = numberString[i - firstPercent];
+						const QString indexText = file.mid(percentInFileName, numberOfPercents);
+						bool onlyDigits = indexText.length() == numberOfPercents;
+						for (const QChar &c : indexText)
+							onlyDigits = onlyDigits && c.isDigit();
+						if (!onlyDigits) continue;
+
+						const int index = indexText.toInt();
+						if (minIndex < 0 || index < minIndex) minIndex = index;
+						if (index > maxIndex) maxIndex = index;
 					}
+					if (minIndex < 0) continue;
+
+					// frames minIndex ... maxIndex use their own files, and the others repeat them
+					const int length = maxIndex + 1 - minIndex;
+					const int frameModulo = minIndex + ((frame - minIndex) % length + length) % length;
+
+					numberString = QString("%1").arg(frameModulo, numberOfPercents, 10, QChar('0'));
+					if (p == 0)
+					{
+						// keep the path as it was given (relative or with $SHARED_DIR)
+						for (int i = firstPercent; i < firstPercent + numberOfPercents; i++)
+						{
+							outFilename[i] = numberString[i - firstPercent];
+						}
+					}
+					else
+					{
+						QString fileName = patternFileName;
+						for (int i = 0; i < numberOfPercents; i++)
+						{
+							fileName[percentInFileName + i] = numberString[i];
+						}
+						outFilename = dir.filePath(fileName);
+					}
+					break;
 				}
 			}
 		}
@@ -700,4 +748,12 @@ bool fileTouch(const QString &filePath)
 	file.write(QByteArray(1, '0'));
 	file.resize(size);
 	return true;
+}
+
+QString EnsureFileExtension(const QString &fileName, const QString &extension)
+{
+	if (fileName.isEmpty() || fileName.endsWith("." + extension, Qt::CaseInsensitive))
+		return fileName;
+	if (fileName.endsWith('.')) return fileName + extension;
+	return fileName + "." + extension;
 }
