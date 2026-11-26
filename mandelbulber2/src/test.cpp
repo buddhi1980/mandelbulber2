@@ -320,6 +320,38 @@ void Test::netRenderFileDestination() const
 	QVERIFY(!receiver.IsReceiving());
 }
 
+void Test::netRenderFileNameTraversal() const
+{
+	if (IsBenchmarking()) return;
+	// a file name sent by a NetRender client must not be able to place the frame outside the
+	// destination folder
+	const QString destinationDir =
+		testFolder() + QDir::separator() + "netrenderTraversal" + QDir::separator();
+	CreateFolder(destinationDir);
+	const QString oldKeyframeDir = gPar->Get<QString>("anim_keyframe_dir");
+	gPar->Set("anim_keyframe_dir", destinationDir);
+
+	const QByteArray data("frame data");
+	cNetRenderFileReceiver receiver;
+	auto receive = [&receiver, &data](int clientIndex, const QString &name)
+	{
+		receiver.ReceiveHeader(clientIndex, data.size(), name);
+		receiver.ReceiveChunk(clientIndex, 1, data);
+	};
+
+	const QString escaped = testFolder() + QDir::separator() + "escaped.png";
+	receive(0, "1_.." + QString(QDir::separator()) + "escaped.png");
+	receive(1, "DIR[..]2_escaped.png");
+	// a plain name is still accepted
+	receive(2, "3_accepted.png");
+
+	gPar->Set("anim_keyframe_dir", oldKeyframeDir);
+
+	QVERIFY(!QFile::exists(escaped));
+	QVERIFY(QFile::exists(destinationDir + "accepted.png"));
+	QVERIFY(!receiver.IsReceiving());
+}
+
 void Test::testFlightWrapper() const
 {
 	if (IsBenchmarking())
