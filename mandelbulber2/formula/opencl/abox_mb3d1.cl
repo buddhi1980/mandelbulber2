@@ -25,68 +25,89 @@
 
 REAL4 AboxMb3d1Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
+	REAL colorAdd = 0.0f;
 	// Step 1: Mandelbox scale variation
 	// Scale = Scale + Scale_vary*(abs(Scale)-1)
 	REAL actualScale =
 		fractal->mandelbox.scale + fractal->mandelboxVary4D.scaleVary * (fabs(aux->actualScale) - 1.0f);
 	aux->actualScale = actualScale;
 
-	// Step 2: Box fold with FoldX/Y/ZMod (additionConstant000)
-	// x = Fold - abs(abs(x+FoldXM) - Fold) - abs(FoldXM)
-	REAL fold = fractal->mandelbox.foldingValue;
-	REAL foldXM = fractal->transformCommon.additionConstant000.x;
-	REAL foldYM = fractal->transformCommon.additionConstant000.y;
-	REAL foldZM = fractal->transformCommon.additionConstant000.z;
-
-	REAL4 oldZ = z;
-	z.x = fold - fabs(fabs(z.x + foldXM) - fold) - fabs(foldXM);
-	z.y = fold - fabs(fabs(z.y + foldYM) - fold) - fabs(foldYM);
-
-	if (fractal->transformCommon.functionEnabled)
+	if (aux->i >= fractal->transformCommon.startIterationsA
+			&& aux->i < fractal->transformCommon.stopIterationsA)
 	{
-		z.z = fold - fabs(fabs(z.z + foldZM) - fold) - fabs(foldZM);
+		// Step 2: Box fold with FoldX/Y/ZMod (additionConstant000)
+		// x = Fold - abs(abs(x+FoldXM) - Fold) - abs(FoldXM)
+		REAL fold = fractal->mandelbox.foldingValue;
+		REAL foldXM = fractal->transformCommon.additionConstant000.x;
+		REAL foldYM = fractal->transformCommon.additionConstant000.y;
+		REAL foldZM = fractal->transformCommon.additionConstant000.z;
+
+		REAL4 oldZ = z;
+		z.x = fold - fabs(fabs(z.x + foldXM) - fold) - fabs(foldXM);
+		z.y = fold - fabs(fabs(z.y + foldYM) - fold) - fabs(foldYM);
+
+		if (fractal->transformCommon.functionEnabled)
+		{
+			z.z = fold - fabs(fabs(z.z + foldZM) - fold) - fabs(foldZM);
+		}
+
+		// Track color changes from box fold
+
+		if (z.x != oldZ.x) colorAdd += fractal->mandelbox.color.factor.x;
+		if (z.y != oldZ.y) colorAdd += fractal->mandelbox.color.factor.y;
+		if (fractal->transformCommon.functionEnabled && z.z != oldZ.z)
+			colorAdd += fractal->mandelbox.color.factor.z;
 	}
 
-	// Track color changes from box fold
-	REAL colorAdd = 0.0f;
-	if (z.x != oldZ.x) colorAdd += fractal->mandelbox.color.factor.x;
-	if (z.y != oldZ.y) colorAdd += fractal->mandelbox.color.factor.y;
-	if (fractal->transformCommon.functionEnabled && z.z != oldZ.z)
-		colorAdd += fractal->mandelbox.color.factor.z;
 
-	// Step 3: Spherical inversion
-	// rr = x^2 + y^2 + z^2
-	// if rr < sqr(Min_R) then m = Scale/sqr(Min_R)
-	// elif rr < 1 then m = Scale/rr
-	// else m = 1
-	REAL rr = dot(z, z);
-	if (rr < fractal->transformCommon.minR0)
+	if (aux->i >= fractal->transformCommon.startIterationsB
+			&& aux->i < fractal->transformCommon.stopIterationsB)
 	{
-		z *= fractal->transformCommon.maxMinR0factor; // precaled
-		aux->DE *= fractal->transformCommon.maxMinR0factor;
-		aux->color += fractal->mandelbox.color.factorSp1;
+		// Step 3: Spherical inversion
+		// rr = x^2 + y^2 + z^2
+		// if rr < sqr(Min_R) then m = Scale/sqr(Min_R)
+		// elif rr < 1 then m = Scale/rr
+		// else m = 1
+		REAL rr = dot(z, z);
+		if (rr < fractal->transformCommon.minR0)
+		{
+			z *= fractal->transformCommon.maxMinR0factor; // precaled
+			aux->DE *= fractal->transformCommon.maxMinR0factor;
+			aux->color += fractal->mandelbox.color.factorSp1;
+		}
+		else if (rr < fractal->transformCommon.maxR2d1)
+		{
+			REAL tglad_factor2 = fractal->transformCommon.maxR2d1 / rr;
+			z *= tglad_factor2;
+			aux->DE *= tglad_factor2;
+			aux->color += fractal->mandelbox.color.factorSp2;
+		}
 	}
-	else if (rr < fractal->transformCommon.maxR2d1)
-	{
-		REAL tglad_factor2 = fractal->transformCommon.maxR2d1 / rr;
-		z *= tglad_factor2;
-		aux->DE *= tglad_factor2;
-		aux->color += fractal->mandelbox.color.factorSp2;
-	}
+
 	z *= actualScale;
 	aux->DE = aux->DE * fabs(actualScale) + 1.0f;
 
-	// Step 4: Scale by actualScale
-//	z *= actualScale;
-//	aux->DE = aux->DE * fabs(actualScale) + 1.0f;
+	if (aux->i >= fractal->transformCommon.startIterationsC
+			&& aux->i < fractal->transformCommon.stopIterationsC)
+	{
+		// Step 4: Scale by actualScale
+	//	z *= actualScale;
+	//	aux->DE = aux->DE * fabs(actualScale) + 1.0f;
 
-	// Step 5: Add constant c (with Cx/Cy swap - key ABox feature)
-	// x = x * m + Cy  -> z.x += const_c.y
-	// y = y * m + Cx  -> z.y += const_c.x
-	// z = z * m + Cz  -> z.z += const_c.z
-	z.x += aux->const_c.y * fractal->transformCommon.constantMultiplier111.x; // c.x c.y swap
-	z.y += aux->const_c.x * fractal->transformCommon.constantMultiplier111.y;
-	z.z += aux->const_c.z * fractal->transformCommon.constantMultiplier111.z;
+		// Step 5: Add constant c (with Cx/Cy swap - key ABox feature)
+		// x = x * m + Cy  -> z.x += const_c.y
+		// y = y * m + Cx  -> z.y += const_c.x
+		// z = z * m + Cz  -> z.z += const_c.z
+		z.x += aux->const_c.y * fractal->transformCommon.constantMultiplier111.x; // c.x c.y swap
+		z.y += aux->const_c.x * fractal->transformCommon.constantMultiplier111.y;
+		z.z += aux->const_c.z * fractal->transformCommon.constantMultiplier111.z;
+	}
+
+	if (aux->i >= fractal->transformCommon.startIterationsD
+			&& aux->i < fractal->transformCommon.stopIterationsD)
+	{
+		z += fractal->transformCommon.offset000;
+	}
 
 	// Color update
 	if (fractal->foldColor.auxColorEnabledFalse)

@@ -5,6 +5,7 @@ v2.35 (November 2026)
 - Added new fractal formulas
 	 mandelbarV3
 	 pseudoKleinianTrig
+	 eiffieCar
 
 - modified fractal formulas
    mengerMod1, added aux.color

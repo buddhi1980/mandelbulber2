@@ -347,6 +347,7 @@ void DefineFractalList(QList<cAbstractFractal *> *fractals)
 	fractals->append(new cFractalTransfDIFSHybridColor());
 
 	// ---- custom DE - non-dIFS Formulas----
+	fractals->append(new cFractalEiffieCar());
 	fractals->append(new cFractalFoldCutCube());
 	fractals->append(new cFractalJosKleinianV3());
 	fractals->append(new cFractalJosKleinianV4());
@@ -596,7 +597,7 @@ void DefineFractalList(QList<cAbstractFractal *> *fractals)
 	fractals->append(new cFractalTestingTransform());
 	fractals->append(new cFractalTestingTransform2());
 
-	fractals->append(new cFractalEiffieCar());
+
 	fractals->append(new cFractalEiffieCarV2());
 	fractals->append(new cFractalMsltoeToroidalV3());
 	fractals->append(new cFractalMandelbulbPow2V4());
