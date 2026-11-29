@@ -20,76 +20,60 @@ REAL4 EiffieCarIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *
 	REAL4 p0 = aux->const_c;
 	REAL4 p = p0;
 
-	p.z = p0.z + fractal->transformCommon.scale015;
+	p.z = p0.z + 1.5f;
 
 	REAL r = native_sqrt(p.z * p.z + p.x * p.x);
 
 	REAL4 tp = p0;
-	tp.y = max(fabs(p.y) - fractal->transformCommon.scale05, 0.0f);
-	tp.z = max(r - fractal->transformCommon.offset2, 0.0f);
-	tp.x = max(-p.z + fractal->transformCommon.offset105, 0.0f);
-	REAL d = length(tp) - fractal->transformCommon.offset01; // round
+	tp.y = max(fabs(p.y) - 0.5f, 0.0f);
+	tp.z = max(r - 2.0f, 0.0f);
+	tp.x = max(-p.z + 1.5f, 0.0f);
+	REAL d = length(tp) - 0.1f;
 	d = max(d, p.x - fractal->transformCommon.scale1p1);		 // boot
 	if (fractal->transformCommon.functionEnabledDFalse) d = 100.0f;
 
-	p.z = p0.z - fractal->transformCommon.offsetD0;					 // locate z
-	p.x = p0.x + fractal->transformCommon.minR2p25;					 // wheels and guards locate x
-	p.y = fabs(fabs(p.y) - fractal->transformCommon.minR06); // locate y
-	p.x = fabs(p.x) - fractal->transformCommon.offsetR1;		 // wheels and guards dist apart
+	p.z = p0.z;
+	p.x = p0.x + 0.25f;
+	p.y = fabs(fabs(p.y) - 0.6f);
+	p.x = fabs(p.x) - 1.0f;
 	r = native_sqrt(p.z * p.z + p.x * p.x);
-	tp.x = max(r - fractal->transformCommon.scale025, 0.0f); // guard rad
-	tp.y = max(p.y - fractal->transformCommon.offsetBp01 - 0.05f, 0.0f);
-	tp.z = max(-p.z - 0.08f, 0.0f); // mmmmmmmmmmmmmmmmmmmmm
+	tp.x = max(r - 0.25f, 0.0f);
+	tp.y = max(p.y - 0.06f, 0.0f);
+	tp.z = max(-p.z - 0.08f, 0.0f);
 
 	// IQ's smooth minium function.
-	if (!fractal->transformCommon.functionEnabledEFalse)
-	{
-		d = -log(exp(-fractal->transformCommon.scale8 * d)
-						 + exp(-fractal->transformCommon.scale8 * (length(tp) - 0.04f)))
-				/ fractal->transformCommon.scale8;
-	}
-	else
-	{
+	d = -log(exp(-8.0f * d)
+					 + exp(-8.0f * (length(tp) - 0.04f)))
+			/ 8.0f;
 
-		//	REAL b = length(tp) - 0.04f;
-		//	REAL h = clamp( 0.5f + 0.5f * (b - d) / 0.2f, 0.f , 1.0f);
-		//	d = mix(b, d, h) - h * (1.0f - h) * 0.2f;
-	}
-
-	d = max(d, -max(p.y - 0.165f, r - 0.24f)); // guard and car
+	d = max(d, -max(p.y - 0.165f, r - 0.24f));
 	REAL zcd = 0.0f;
-	if (!fractal->transformCommon.functionEnabledFFalse)
-	{
-		REAL4 q = fabs(p0) - fractal->transformCommon.offset100;
+
+
+	REAL4 q = fabs(p0) - (REAL4){1.0f, 0.0f, 0.1f, 0.0f};
 		REAL4 zc = q;
 
-		zc.x = max(zc.x, 0.0f);
+	zc.x = max(zc.x, 0.0f);
+	zc.y -= 0.52f;
+	zc.y = max(zc.y, 0.0f);
+	zc.z = max(zc.z, 0.0f);
+	zcd = length(zc);
 
-		zc.y -= fractal->transformCommon.minR06 + 2.0f * (fractal->transformCommon.offsetBp01 - 0.05f);
-		zc.y = max(zc.y, 0.0f);
-		zc.z = max(zc.z, 0.0f);
-		zcd = length(zc);
+	zcd -= fractal->transformCommon.offsetB0;
+	d = min(zcd, d);
 
-		zcd -= fractal->transformCommon.offsetB0;
-		d = min(zcd, d);
-	}
-
-	// wheels
-	REAL4 zc = p;
+	zc = p;
 	REAL cylR = native_sqrt(zc.x * zc.x + zc.z * zc.z)
-							- fractal->transformCommon.offset02;									 // tyre OD is offseto2
-	cylR = max(fabs(cylR) - fractal->transformCommon.offsetp05, cylR); // tyre
-	REAL cylH = fabs(zc.y) - fractal->transformCommon.offsetp1;				 // tyre width
+							- 0.2f;
+	cylR = max(fabs(cylR) - 0.05f, cylR);
+	REAL cylH = fabs(zc.y) - 0.1f;
 
 	cylR = max(cylR, 0.0f);
 	cylH = max(cylH, 0.0f);
 	REAL cylD = native_sqrt(cylR * cylR + cylH * cylH);
 	cylD = min(max(cylR, cylH), 0.0f) + cylD;
 
-	REAL d2 = cylD - 0.02f; // round tyre
-	if (fractal->transformCommon.functionEnabledCFalse) d2 = 100.f;
-	//	REAL d2 = native_sqrt(tp.y * tp.y + tp.z * tp.z) - .02f;
-
+	REAL d2 = cylD - 0.02f;
 	d = min(d, d2);
 	aux->dist = d;
 
