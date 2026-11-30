@@ -25,7 +25,7 @@
 
 REAL4 AboxMb3d1Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
-	REAL colorAdd = 0.0f;
+	REAL addCol = 0.0f;
 	// Step 1: Mandelbox scale variation
 	// Scale = Scale + Scale_vary*(abs(Scale)-1)
 	REAL actualScale =
@@ -37,26 +37,26 @@ REAL4 AboxMb3d1Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *
 	{
 		// Step 2: Box fold with FoldX/Y/ZMod (additionConstant000)
 		// x = Fold - abs(abs(x+FoldXM) - Fold) - abs(FoldXM)
-		REAL fold = fractal->mandelbox.foldingValue;
-		REAL foldXM = fractal->transformCommon.additionConstant000.x;
-		REAL foldYM = fractal->transformCommon.additionConstant000.y;
-		REAL foldZM = fractal->transformCommon.additionConstant000.z;
+		REAL4 fold = fractal->transformCommon.additionConstant222;
+		REAL foldXM = fractal->transformCommon.additionConstantA000.x;
+		REAL foldYM = fractal->transformCommon.additionConstantA000.y;
+		REAL foldZM = fractal->transformCommon.additionConstantA000.z;
 
 		REAL4 oldZ = z;
-		z.x = fold - fabs(fabs(z.x + foldXM) - fold) - fabs(foldXM);
-		z.y = fold - fabs(fabs(z.y + foldYM) - fold) - fabs(foldYM);
+		z.x = fold.x - fabs(fabs(z.x + foldXM) - fold.x) - fabs(foldXM);
+		z.y = fold.y - fabs(fabs(z.y + foldYM) - fold.y) - fabs(foldYM);
 
 		if (fractal->transformCommon.functionEnabled)
 		{
-			z.z = fold - fabs(fabs(z.z + foldZM) - fold) - fabs(foldZM);
+			z.z = fold.z - fabs(fabs(z.z + foldZM) - fold.z) - fabs(foldZM);
 		}
 
 		// Track color changes from box fold
 
-		if (z.x != oldZ.x) colorAdd += fractal->mandelbox.color.factor.x;
-		if (z.y != oldZ.y) colorAdd += fractal->mandelbox.color.factor.y;
+		if (z.x != oldZ.x) addCol += fractal->mandelbox.color.factor.x;
+		if (z.y != oldZ.y) addCol += fractal->mandelbox.color.factor.y;
 		if (fractal->transformCommon.functionEnabled && z.z != oldZ.z)
-			colorAdd += fractal->mandelbox.color.factor.z;
+			addCol += fractal->mandelbox.color.factor.z;
 	}
 
 
@@ -73,19 +73,26 @@ REAL4 AboxMb3d1Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *
 		{
 			z *= fractal->transformCommon.maxMinR0factor; // precaled
 			aux->DE *= fractal->transformCommon.maxMinR0factor;
-			aux->color += fractal->mandelbox.color.factorSp1;
+			addCol += fractal->mandelbox.color.factorSp1;
 		}
 		else if (rr < fractal->transformCommon.maxR2d1)
 		{
 			REAL tglad_factor2 = fractal->transformCommon.maxR2d1 / rr;
 			z *= tglad_factor2;
 			aux->DE *= tglad_factor2;
-			aux->color += fractal->mandelbox.color.factorSp2;
+			addCol += fractal->mandelbox.color.factorSp2;
 		}
 	}
 
 	z *= actualScale;
 	aux->DE = aux->DE * fabs(actualScale) + 1.0f;
+
+	if (aux->i >= fractal->transformCommon.startIterationsR
+			&& aux->i < fractal->transformCommon.stopIterationsR)
+		z = Matrix33MulFloat4(fractal->transformCommon.rotationMatrix2, z);
+
+
+
 
 	if (aux->i >= fractal->transformCommon.startIterationsC
 			&& aux->i < fractal->transformCommon.stopIterationsC)
@@ -110,10 +117,10 @@ REAL4 AboxMb3d1Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *
 	}
 
 	// Color update
-	if (fractal->foldColor.auxColorEnabledFalse)
-	{
-		aux->color += colorAdd;
-	}
+	//if (fractal->foldColor.auxColorEnabledFalse)
+	//{
+	//	aux->color += colorAdd;
+	//}
 
 	// Rotation
 	if (fractal->transformCommon.rotationEnabled
@@ -122,5 +129,34 @@ REAL4 AboxMb3d1Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *
 	{
 		z = Matrix33MulFloat4(fractal->transformCommon.rotationMatrix, z);
 	}
+
+	// color
+	if (fractal->foldColor.auxColorEnabledFalse && aux->i >= fractal->foldColor.startIterationsA
+			&& aux->i < fractal->foldColor.stopIterationsA)
+	{
+		//REAL addCol = fabs(z.x * z.y) * fractal->foldColor.difs0;
+		//addCol += fractal->foldColor.difs0000.x * stretch + fractal->foldColor.difs0000.y * fabs(z.z)
+		//					+ fractal->foldColor.difs0000.w * fabs(oldZ.z - z.z);
+		//if (fractal->foldColor.difs0000.z != 0.0f)
+		//	addCol += fractal->foldColor.difs0000.z * length(oldZ - z);
+
+		if (!fractal->foldColor.auxColorEnabledBFalse)
+		{
+			aux->color += addCol;
+		}
+		else
+		{
+			if ((fractal->foldColor.int0 + aux->i) % fractal->foldColor.int2 == 0) aux->color += addCol;
+		}
+	}
+
+
+
+
+
+
+
+
+
 	return z;
 }

@@ -60,7 +60,7 @@ void cFractalEiffieCar::FormulaCode(CVector4 &z, const sFractal *fractal, sExten
 	d = max(d, -max(p.y - 0.165, r - 0.24));
 	double zcd = 0.0;
 
-	CVector4 q = fabs(p0) - (CVector4){1.0, 0.0, 0.1, 0.0};
+	CVector4 q = fabs(p0) - CVector4(1.0, 0.0, 0.1, 0.0);
 	CVector4 zc = q;
 
 	zc.x = max(zc.x, 0.0);
