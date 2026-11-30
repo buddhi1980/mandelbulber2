@@ -807,6 +807,60 @@
             </widget>
            </item>
            <item>
+            <widget class="QGroupBox" name="groupBox_animation_render_times">
+             <property name="title">
+              <string>Animation render times</string>
+             </property>
+             <layout class="QGridLayout" name="gridLayout_animation_render_times">
+              <property name="leftMargin">
+               <number>2</number>
+              </property>
+              <property name="topMargin">
+               <number>2</number>
+              </property>
+              <property name="rightMargin">
+               <number>2</number>
+              </property>
+              <property name="bottomMargin">
+               <number>2</number>
+              </property>
+              <property name="spacing">
+               <number>2</number>
+              </property>
+              <item row="0" column="0" colspan="2">
+               <widget class="MyCheckBox" name="checkBox_anim_save_render_times">
+                <property name="toolTip">
+                 <string>&lt;p&gt;Measures the render time of every frame of keyframe and flight animations. The times are appended to the file &lt;b&gt;render_times.csv&lt;/b&gt; in the animation output folder (keyframe animation: frame, keyframe, subframe, seconds; flight animation: frame, seconds) and the minimum, mean and maximum time is written to the log when the animation ends.&lt;/p&gt;&lt;p&gt;Frames skipped because they are already rendered are not timed. With NetRender only the frames rendered by the server are timed.&lt;/p&gt;</string>
+                </property>
+                <property name="text">
+                 <string>Save render time of each animation frame</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="label_anim_render_time_threshold">
+                <property name="text">
+                 <string>List frames slower than [seconds]</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="MyDoubleSpinBox" name="spinbox_anim_render_time_threshold">
+                <property name="toolTip">
+                 <string>&lt;p&gt;When render times are saved, the frames which took longer than this number of seconds are listed in the log at the end of the animation. 0 disables the list.&lt;/p&gt;</string>
+                </property>
+                <property name="decimals">
+                 <number>2</number>
+                </property>
+                <property name="maximum">
+                 <double>1000000.000000000000000</double>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
             <widget class="MyCheckBox" name="checkBox_quit_do_not_ask_again">
              <property name="toolTip">
               <string>Exits the application without asking for confirmation.</string>
@@ -824,6 +878,43 @@
              <property name="text">
               <string>Do not show description on settings load</string>
              </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="MyGroupBox" name="groupCheck_settings_author_text_enabled">
+             <property name="toolTip">
+              <string>&lt;p&gt;Adds the author text to the description of the scene when the settings are saved with &lt;b&gt;Save settings&lt;/b&gt; or &lt;b&gt;Save settings to clipboard&lt;/b&gt;. The text also appears in the &lt;b&gt;Description&lt;/b&gt; tab, where it can be edited for that file.&lt;/p&gt;</string>
+             </property>
+             <property name="title">
+              <string>Add author text to saved settings</string>
+             </property>
+             <property name="checkable">
+              <bool>true</bool>
+             </property>
+             <layout class="QVBoxLayout" name="verticalLayout_settings_author_text">
+              <property name="leftMargin">
+               <number>2</number>
+              </property>
+              <property name="topMargin">
+               <number>2</number>
+              </property>
+              <property name="rightMargin">
+               <number>2</number>
+              </property>
+              <property name="bottomMargin">
+               <number>2</number>
+              </property>
+              <item>
+               <widget class="MyLineEdit" name="text_settings_author_text">
+                <property name="toolTip">
+                 <string>&lt;p&gt;Text added as a line of the description, e.g. the author name or a Creative Commons statement. &lt;b&gt;%date%&lt;/b&gt; and &lt;b&gt;%time%&lt;/b&gt; are replaced by the date and time of saving. Saving the same file again updates that line instead of adding a second one.&lt;/p&gt;</string>
+                </property>
+                <property name="placeholderText">
+                 <string>Settings by ... %date%</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
             </widget>
            </item>
            <item>
@@ -1735,7 +1826,7 @@ and will only be present after enabling and re-render.</string>
                 <item row="8" column="1">
                  <widget class="MyComboBox" name="comboBox_jxl_hdr_mode">
                   <property name="toolTip">
-                   <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR: image stored with 8 or 16 bit precision and sRGB transfer function.&lt;/p&gt;&lt;p&gt;Float linear: full 32 bit scene linear values (may exceed 1.0), like an EXR file. Viewers tone-map them to the display.&lt;/p&gt;&lt;p&gt;PQ BT.2100: values converted with the SMPTE ST 2084 curve for HDR displays, using the SDR white point below.&lt;/p&gt;&lt;p&gt;Only affects the color channel with 32 bit quality; data channels (zbuffer, normals, ...) are always stored linear.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                   <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR: image stored with 8 or 16 bit precision and sRGB transfer function.&lt;/p&gt;&lt;p&gt;Float HDR: full 32 bit values matching the screen (brightness, contrast, saturation, hdr and gamma adjustments applied), highlights above 1.0 are kept, like an EXR file. Viewers tone-map them to the display.&lt;/p&gt;&lt;p&gt;PQ BT.2100: screen matched values converted with the SMPTE ST 2084 curve for HDR displays, using the SDR white point below.&lt;/p&gt;&lt;p&gt;Only affects the color channel with 32 bit quality; data channels (zbuffer, normals, ...) are always stored linear.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
                   </property>
                   <item>
                    <property name="text">
@@ -1744,7 +1835,7 @@ and will only be present after enabling and re-render.</string>
                   </item>
                   <item>
                    <property name="text">
-                    <string>Float linear (32 bit, scene HDR)</string>
+                    <string>Float HDR (32 bit, screen matched)</string>
                    </property>
                   </item>
                   <item>
@@ -2605,8 +2696,12 @@ and will only be present after enabling and re-render.</string>
   <tabstop>spinboxInt_limit_CPU_cores</tabstop>
   <tabstop>comboBox_threads_priority</tabstop>
   <tabstop>spinboxInt_logging_verbosity</tabstop>
+  <tabstop>checkBox_anim_save_render_times</tabstop>
+  <tabstop>spinbox_anim_render_time_threshold</tabstop>
   <tabstop>checkBox_quit_do_not_ask_again</tabstop>
   <tabstop>checkBox_description_popup_do_not_show_again</tabstop>
+  <tabstop>groupCheck_settings_author_text_enabled</tabstop>
+  <tabstop>text_settings_author_text</tabstop>
   <tabstop>pushButton_retrieve_toolbar</tabstop>
   <tabstop>pushButton_retrieve_materials</tabstop>
   <tabstop>scrollArea_image</tabstop>

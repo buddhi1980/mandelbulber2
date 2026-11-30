@@ -49,6 +49,7 @@
 #include "ui_dock_animation.h"
 
 #include "animation_path_data.hpp"
+#include "animation_render_times.hpp"
 #include "cimage.hpp"
 #include "common_math.h"
 #include "files.h"
@@ -129,6 +130,9 @@ cKeyframeAnimation::cKeyframeAnimation(cInterface *_interface, std::shared_ptr<c
 			ui->pushButton_randomize, &QPushButton::clicked, this, &cKeyframeAnimation::slotRandomize);
 		connect(ui->pushButton_add_all_parameters, &QPushButton::clicked, this,
 			&cKeyframeAnimation::slotAddAllParameters);
+		// redraw the interpolated paths and values with the new end slopes (only on user clicks)
+		connect(ui->checkBox_keyframe_spline_ends_extrapolate, &QCheckBox::clicked, this,
+			&cKeyframeAnimation::slotRefreshTable);
 		connect(ui->pushButton_set_frames_per_keyframe_to_all, &QPushButton::clicked, this,
 			&cKeyframeAnimation::slotSetFramesPerKeyframeToAllKeyframes);
 
@@ -563,8 +567,10 @@ void cKeyframeAnimation::AddRow(int row, const QString &fullParameterName, int i
 
 	cPushButtonAnimSound *audioSelectorButton = new cPushButtonAnimSound(table);
 	table->setCellWidget(row, animSoundColumn, audioSelectorButton);
+	// queued: the signal comes from the destructor of the audio selector, which is a child of the
+	// button deleted by RefreshTable()
 	connect(audioSelectorButton, &cPushButtonAnimSound::signalAudioSelectorClosed, this,
-		&cKeyframeAnimation::slotRefreshTable);
+		&cKeyframeAnimation::slotAudioSelectorClosed, Qt::QueuedConnection);
 
 	static_cast<cPushButtonAnimSound *>(table->cellWidget(row, animSoundColumn))
 		->AssignParameterName(fullParameterName);
@@ -739,9 +745,12 @@ QColor cKeyframeAnimation::MorphType2Color(parameterContainer::enumMorphType mor
 
 std::shared_ptr<cRenderJob> cKeyframeAnimation::PrepareRenderJob(bool *stopRequest)
 {
+	// honor the "Temporary scale" combo from the navigation dock, same as the RENDER button
+	int temporaryScale = cRenderJob::GetTemporaryScaleFactor(params);
+
 	// preparing Render Job
 	std::shared_ptr<cRenderJob> renderJob(
-		new cRenderJob(params, fractalParams, image, 1, stopRequest, imageWidget));
+		new cRenderJob(params, fractalParams, image, temporaryScale, stopRequest, imageWidget));
 	renderJob->settingsFile = QFileInfo(systemData.lastSettingsFile).fileName();
 	connect(renderJob.get(),
 		SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)), this,
@@ -1093,6 +1102,10 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 
 		keyframes->ClearMorphCache();
 
+		// optional statistics of frame render times (summary is written when it goes out of scope)
+		cAnimationRenderTimes renderTimes(
+			cAnimationRenderTimes::animKeyframe, params->Get<QString>("anim_keyframe_dir"));
+
 		// main loop for rendering of frames
 		renderedFramesCount = 0;
 		for (int frameIndex = 0; frameIndex < keyframes->GetTotalNumberOfFrames(); frameIndex++)
@@ -1147,8 +1160,10 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 			renderJob->UpdateParameters(params, fractalParams);
 			renderJob->renderContext =
 				QString("keyframe %1/%2").arg(frameIndex + 1).arg(frameRanges.totalFrames);
+			renderTimes.StartFrame();
 			result = renderJob->Execute();
 			if (!result) throw false;
+			renderTimes.FinishFrame(frameIndex, index, subIndex);
 
 			// save frame
 			QStringList listOfSavedFiles;
@@ -1681,6 +1696,13 @@ void cKeyframeAnimation::CopyToAllKeyframes(int row, int column)
 void cKeyframeAnimation::slotRefreshTable()
 {
 	RefreshTable();
+}
+
+void cKeyframeAnimation::slotAudioSelectorClosed(bool animationChanged)
+{
+	// opening and closing the audio selector without changes doesn't need the slow refresh of all
+	// keyframes and thumbnails
+	if (animationChanged) RefreshTable();
 }
 
 QString cKeyframeAnimation::GetKeyframeFilename(int index, int subIndex, bool netRenderCache) const

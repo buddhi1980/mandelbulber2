@@ -104,10 +104,15 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam("keyframe_auto_validate", true, morphNone, paramApp);
 	par->addParam("keyframe_constant_target_distance", 0.1, 1e-10, 1.0e2, morphNone, paramStandard);
 	par->addParam("keyframe_animation_loop", false, morphNone, paramStandard);
+	par->addParam("keyframe_spline_ends_extrapolate", false, morphNone, paramStandard);
 	par->addParam("show_camera_path", true, morphNone, paramApp);
 	par->addParam("show_target_path", true, morphNone, paramApp);
 	for (int i = 1; i <= 4; i++)
 		par->addParam("show_light_path", i, true, morphNone, paramApp);
+
+	// statistics of frame render times (keyframe and flight animation)
+	par->addParam("anim_save_render_times", false, morphNone, paramApp);
+	par->addParam("anim_render_time_threshold", 0.0, 0.0, 1.0e6, morphNone, paramApp);
 
 	// camera
 	par->addParam("camera", CVector3(3.0, -6.0, 2.0), morphAkima, paramStandard);
@@ -390,6 +395,8 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam(
 		"fake_lights_orbit_rotation", CVector3(0.0, 0.0, 0.0), morphAkimaAngle, paramStandard);
 	par->addParam("fake_lights_orbit_trap_size", 1.0, 0.0, 1e15, morphAkimaAngle, paramStandard);
+	par->addParam(
+		"fake_lights_orbit_trap_line_length", 0.0, 0.0, 1e15, morphAkimaAngle, paramStandard);
 
 	par->addParam("rayleigh_scattering_blue", 0.0, 0.0, 1e15, morphAkimaAngle, paramStandard);
 	par->addParam("rayleigh_scattering_red", 0.0, 0.0, 1e15, morphAkimaAngle, paramStandard);
@@ -507,6 +514,8 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam("quit_do_not_ask_again", false, morphNone, paramApp);
 	par->addParam("upgrade_do_not_ask_again", false, morphNone, paramApp);
 	par->addParam("description_popup_do_not_show_again", false, morphNone, paramApp);
+	par->addParam("settings_author_text_enabled", false, morphNone, paramApp);
+	par->addParam("settings_author_text", QString(""), morphNone, paramApp);
 	par->addParam("system_tray_notify", false, morphNone, paramApp);
 
 	par->addParam("auto_refresh", false, morphNone, paramApp);
@@ -618,7 +627,8 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam("jxl_effort", 7, 1, 9, morphNone, paramApp);
 	par->addParam("jxl_distance", 1.0, 0.0, 20.0, morphNone, paramApp);
 	par->addParam("jxl_lossless", false, morphNone, paramApp);
-	// 0 - SDR (8/16 bit, gamma corrected), 1 - float linear (scene HDR), 2 - PQ BT.2100 HDR
+	// 0 - SDR (8/16 bit, adjusted + gamma corrected), 1 - float HDR (screen matched,
+	// unclamped), 2 - PQ BT.2100 HDR (screen matched values encoded with ST 2084)
 	par->addParam("jxl_hdr_mode", 0, 0, 2, morphNone, paramApp);
 	par->addParam("jxl_sdr_white_nits", 203.0, 1.0, 10000.0, morphNone, paramApp);
 	par->addParam("stereoscopic_in_separate_files", false, morphNone, paramApp);
@@ -1754,6 +1764,10 @@ void InitMaterialParams(int materialId, std::shared_ptr<cParameterContainer> par
 		paramStandard);
 	par->addParam(
 		cMaterial::Name("surface_roughness", materialId), 0.01, 0.0, 1.0, morphAkima, paramStandard);
+	par->addParam(
+		cMaterial::Name("texture_animation_blend", materialId), false, morphNone, paramStandard);
+	par->addParam(cMaterial::Name("texture_animation_speed", materialId), 1.0, 0.0, 1000.0, morphNone,
+		paramStandard);
 	par->addParam(cMaterial::Name("texture_center", materialId), CVector3(0.0, 0.0, 0.0), morphAkima,
 		paramStandard);
 	par->addParam(cMaterial::Name("texture_fractalize_cube_size", materialId), 2.0, 1e-15, 1e5,
