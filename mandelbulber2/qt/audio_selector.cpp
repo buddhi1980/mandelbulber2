@@ -53,6 +53,7 @@ cAudioSelector::cAudioSelector(QWidget *parent) : QWidget(parent), ui(new Ui::cA
 	automatedWidgets->ConnectSignalsForSlidersInWindow(this);
 
 	ConnectSignals();
+	ui->fft->SetScrollBar(ui->fftScrollBar);
 	animationFrames = nullptr;
 	setAttribute(Qt::WA_DeleteOnClose, true);
 	SetStartStopButtonsPlayingStatus(QAudio::IdleState);

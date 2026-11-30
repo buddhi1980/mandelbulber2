@@ -34,12 +34,16 @@
 
 #include "fft_view.h"
 
+#include <algorithm>
 #include <cmath>
+#include <cstdlib>
 #include <memory>
 
 #include <QApplication>
 #include <QMouseEvent>
 #include <QPainter>
+#include <QScrollBar>
+#include <QWheelEvent>
 
 #include "src/audio_fft_data.h"
 #include "src/audio_track.h"
@@ -56,6 +60,11 @@ static inline int mouseLocalY(const QMouseEvent *event)
 }
 #include "src/write_log.hpp"
 
+// the spectrum image has one row per FFT bin, 0 Hz at the bottom. It is drawn unscaled.
+static const int spectrumHeight = cAudioFFTData::fftSize / 2;
+// rows scrolled by one step of the scroll bar arrows
+static const int scrollStep = 16;
+
 cFFTView::cFFTView(QWidget *parent) : QWidget(parent)
 {
 	numberOfFrames = 0;
@@ -64,6 +73,7 @@ cFFTView::cFFTView(QWidget *parent) : QWidget(parent)
 	highFreq = 0.0;
 	sampleRate = 0;
 	firstClickedFreqValue = 0.0;
+	scrollOffset = 0;
 }
 
 cFFTView::~cFFTView()
@@ -82,7 +92,7 @@ void cFFTView::AssignAudioTrack(const std::shared_ptr<cAudioTrack> audiotrack)
 
 		setFixedWidth(numberOfFrames);
 
-		const int height = cAudioFFTData::fftSize / 2;
+		const int height = spectrumHeight;
 
 		fftImage = QImage(QSize(numberOfFrames, height), QImage::Format_RGB32);
 
@@ -110,46 +120,81 @@ void cFFTView::AssignAudioTrack(const std::shared_ptr<cAudioTrack> audiotrack)
 			}
 		}
 
-		UpdateScaledImage();
-		update();
+		// a new track starts with the low frequencies in view
+		SetScrollOffset(0);
 		WriteLog("FFTView created", 2);
 	}
 	else
 	{
 		fftImage = QImage();
-		scaledFftImage = QImage();
 	}
 }
 
-// the whole spectrum (0 Hz to the Nyquist frequency) is scaled to the height of the widget
-double cFFTView::MaxFrequency() const
+void cFFTView::SetScrollBar(QScrollBar *_scrollBar)
 {
-	return double(sampleRate) * 0.5;
+	scrollBar = _scrollBar;
+	if (!scrollBar) return;
+
+	QWidget *column = scrollBar->parentWidget();
+	column->setFixedWidth(scrollBar->sizeHint().width());
+	column->installEventFilter(this);
+	connect(scrollBar, &QScrollBar::valueChanged, this, &cFFTView::slotScrollBarValueChanged);
+	UpdateScrollBar();
+}
+
+int cFFTView::MaxScrollOffset() const
+{
+	return std::max(0, spectrumHeight - height());
+}
+
+void cFFTView::SetScrollOffset(int offset)
+{
+	scrollOffset = qBound(0, offset, MaxScrollOffset());
+	UpdateScrollBar();
+	update();
+}
+
+void cFFTView::UpdateScrollBar()
+{
+	if (!scrollBar) return;
+
+	// place the scroll bar next to the view, at the same height
+	QWidget *column = scrollBar->parentWidget();
+	const int top = mapTo(window(), QPoint(0, 0)).y() - column->mapTo(window(), QPoint(0, 0)).y();
+	scrollBar->setGeometry(0, top, column->width(), height());
+
+	// value 0 shows the top of the spectrum (highest frequencies), the maximum shows 0 Hz at the
+	// bottom
+	const QSignalBlocker blocker(scrollBar);
+	const int maxOffset = MaxScrollOffset();
+	scrollBar->setRange(0, maxOffset);
+	scrollBar->setPageStep(height());
+	scrollBar->setSingleStep(scrollStep);
+	scrollBar->setValue(maxOffset - scrollOffset);
+	scrollBar->setEnabled(maxOffset > 0);
+}
+
+void cFFTView::slotScrollBarValueChanged(int value)
+{
+	SetScrollOffset(MaxScrollOffset() - value);
+}
+
+// the image, the band overlay, the labels and the mouse all use this mapping: row y of the view
+// shows the frequency (height() + scrollOffset - y) * FrequencyPerRow()
+double cFFTView::FrequencyPerRow() const
+{
+	return double(sampleRate) / double(cAudioFFTData::fftSize);
 }
 
 int cFFTView::FrequencyToY(double frequency) const
 {
 	if (sampleRate <= 0) return height();
-	return height() - int(frequency / MaxFrequency() * height());
+	return height() + scrollOffset - int(frequency / FrequencyPerRow());
 }
 
 double cFFTView::YToFrequency(int y) const
 {
-	if (height() <= 0) return 0.0;
-	return double(height() - y) / double(height()) * MaxFrequency();
-}
-
-void cFFTView::UpdateScaledImage()
-{
-	if (!fftImage.isNull() && width() > 0 && height() > 0)
-	{
-		scaledFftImage =
-			fftImage.scaled(width(), height(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
-	}
-	else
-	{
-		scaledFftImage = QImage();
-	}
+	return double(height() + scrollOffset - y) * FrequencyPerRow();
 }
 
 void cFFTView::slotFreqChanged(double midFreq, double bandwidth)
@@ -162,14 +207,45 @@ void cFFTView::slotFreqChanged(double midFreq, double bandwidth)
 void cFFTView::resizeEvent(QResizeEvent *event)
 {
 	QWidget::resizeEvent(event);
-	UpdateScaledImage();
+	// keeps the frequency at the bottom edge when possible
+	SetScrollOffset(scrollOffset);
+}
+
+void cFFTView::moveEvent(QMoveEvent *event)
+{
+	QWidget::moveEvent(event);
+	UpdateScrollBar();
+}
+
+bool cFFTView::eventFilter(QObject *watched, QEvent *event)
+{
+	if (scrollBar && watched == scrollBar->parentWidget()
+			&& (event->type() == QEvent::Resize || event->type() == QEvent::Move))
+	{
+		UpdateScrollBar();
+	}
+	return QWidget::eventFilter(watched, event);
+}
+
+void cFFTView::wheelEvent(QWheelEvent *event)
+{
+	const QPoint delta = event->angleDelta();
+	if (std::abs(delta.y()) < std::abs(delta.x()))
+	{
+		// the horizontal wheel scrolls the time line
+		event->ignore();
+		return;
+	}
+	// the vertical wheel scrolls the frequencies, wheel up shows higher frequencies
+	SetScrollOffset(scrollOffset + delta.y() * QApplication::wheelScrollLines() * scrollStep / 120);
+	event->accept();
 }
 
 void cFFTView::paintEvent(QPaintEvent *event)
 {
 	Q_UNUSED(event);
 	QPainter painter(this);
-	painter.drawImage(0, 0, scaledFftImage);
+	painter.drawImage(0, height() + scrollOffset - spectrumHeight, fftImage);
 
 	QBrush brush(QColor(255, 255, 255, 128));
 	painter.setBrush(brush);
@@ -177,13 +253,14 @@ void cFFTView::paintEvent(QPaintEvent *event)
 	painter.drawRect(
 		QRect(QPoint(0, FrequencyToY(highFreq) - 1), QPoint(width(), FrequencyToY(lowFreq) - 1)));
 
+	// frequencies at the top, in the middle and at the bottom of the visible part
 	painter.setPen(Qt::red);
 	QFont font = QApplication::font();
 	font.setPixelSize(10);
 	painter.setFont(font);
-	painter.drawText(3, 13, QString("%1 Hz").arg(int(MaxFrequency())));
-	painter.drawText(3, height() / 2, QString("%1 Hz").arg(int(MaxFrequency() * 0.5)));
-	painter.drawText(3, height() - 3, QString("%1 Hz").arg(0));
+	painter.drawText(3, 13, QString("%1 Hz").arg(int(YToFrequency(0))));
+	painter.drawText(3, height() / 2, QString("%1 Hz").arg(int(YToFrequency(height() / 2))));
+	painter.drawText(3, height() - 3, QString("%1 Hz").arg(int(YToFrequency(height()))));
 }
 
 void cFFTView::mousePressEvent(QMouseEvent *event)
