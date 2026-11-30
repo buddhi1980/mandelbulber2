@@ -36,7 +36,7 @@
       <string>Application preferences organized in tabs: General, Image, OpenCL and Keyboard.</string>
      </property>
      <property name="currentIndex">
-      <number>0</number>
+      <number>2</number>
      </property>
      <widget class="QWidget" name="tabGeneral">
       <attribute name="icon">
@@ -56,9 +56,9 @@
           <property name="geometry">
            <rect>
             <x>0</x>
-            <y>0</y>
-            <width>630</width>
-            <height>858</height>
+            <y>-287</y>
+            <width>609</width>
+            <height>1130</height>
            </rect>
           </property>
           <layout class="QVBoxLayout" name="verticalLayout_general">
@@ -975,8 +975,8 @@
            <rect>
             <x>0</x>
             <y>0</y>
-            <width>329</width>
-            <height>830</height>
+            <width>624</width>
+            <height>1173</height>
            </rect>
           </property>
           <layout class="QVBoxLayout" name="verticalLayout_image">
@@ -2023,8 +2023,8 @@ and will only be present after enabling and re-render.</string>
            <rect>
             <x>0</x>
             <y>0</y>
-            <width>233</width>
-            <height>774</height>
+            <width>626</width>
+            <height>843</height>
            </rect>
           </property>
           <layout class="QVBoxLayout" name="verticalLayout_OpenCL">
@@ -2085,6 +2085,44 @@ and will only be present after enabling and re-render.</string>
                 <property name="spacing">
                  <number>2</number>
                 </property>
+                <item row="1" column="0">
+                 <widget class="QLabel" name="label_opencl_device">
+                  <property name="text">
+                   <string>Device</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="0" column="0">
+                 <widget class="QLabel" name="label_opencl_device_2">
+                  <property name="text">
+                   <string>Platforms</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="6" column="0" colspan="3">
+                 <widget class="MyCheckBox" name="checkBox_opencl_use_fast_relaxed_math">
+                  <property name="toolTip">
+                   <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;It enables -cl-fast-relaxed-math OpenCL flag. It provides additional speed by removing some checks to the math operations like division by zero or Not-a-Number. In some cases it can lead to unpredictable results.&lt;/p&gt;&lt;p&gt;It is needed to restart the program to apply this option.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                  </property>
+                  <property name="text">
+                   <string>Use fast relaxed math</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="9" column="2">
+                 <widget class="QPushButton" name="pushButton_select_clang_format_path">
+                  <property name="toolTip">
+                   <string>Selects the clang-format executable used to reformat the custom formula code.</string>
+                  </property>
+                  <property name="text">
+                   <string/>
+                  </property>
+                  <property name="icon">
+                   <iconset theme="folder" resource="icons.qrc">
+                    <normaloff>:/system/icons/folder.svg</normaloff>:/system/icons/folder.svg</iconset>
+                  </property>
+                 </widget>
+                </item>
                 <item row="4" column="1">
                  <widget class="QSlider" name="sliderInt_opencl_memory_limit">
                   <property name="toolTip">
@@ -2107,51 +2145,13 @@ and will only be present after enabling and re-render.</string>
                   </property>
                  </widget>
                 </item>
-                <item row="3" column="2">
-                 <widget class="MySpinBox" name="spinboxInt_opencl_job_size_multiplier">
+                <item row="7" column="0" colspan="3">
+                 <widget class="MyCheckBox" name="checkBox_opencl_disable_build_cache">
                   <property name="toolTip">
-                   <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Job size multiplier increases size of OpenCL jobs (size of tiles).&lt;/p&gt;&lt;p&gt;Higher value can increase rendering speed, but too high can slow down rendering.&lt;/p&gt;&lt;p&gt;Too high value can cause higher GPU memory usage makeing the program unstable. It also increases the time of rendering a single tile, which can cause GPU driver timeouts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-                  </property>
-                  <property name="minimum">
-                   <number>1</number>
-                  </property>
-                  <property name="maximum">
-                   <number>100000</number>
-                  </property>
-                 </widget>
-                </item>
-                <item row="1" column="0">
-                 <widget class="QLabel" name="label_opencl_device">
-                  <property name="text">
-                   <string>Device</string>
-                  </property>
-                 </widget>
-                </item>
-                <item row="2" column="0">
-                 <widget class="QLabel" name="label_precision">
-                  <property name="text">
-                   <string>Precision</string>
-                  </property>
-                 </widget>
-                </item>
-                <item row="8" column="2">
-                 <widget class="QPushButton" name="pushButton_select_clang_format_path">
-                  <property name="toolTip">
-                   <string>Selects the clang-format executable used to reformat the custom formula code.</string>
+                   <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;It disables 'compute cache' used by NVidia driver. It is sometimes needed to use this option to refresh precompiled OpenCL programs after changing OpenCL source files (e.g. after upgrade of the program).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
                   </property>
                   <property name="text">
-                   <string/>
-                  </property>
-                  <property name="icon">
-                   <iconset theme="folder" resource="icons.qrc">
-                    <normaloff>:/system/icons/folder.svg</normaloff>:/system/icons/folder.svg</iconset>
-                  </property>
-                 </widget>
-                </item>
-                <item row="8" column="1">
-                 <widget class="MyLineEdit" name="text_clang_format_path">
-                  <property name="toolTip">
-                   <string>&lt;p&gt;Path to the clang-format program used by the Custom Formula Editor for formatting the formula source code.&lt;/p&gt;</string>
+                   <string>Disable cache for OpenCL programs</string>
                   </property>
                  </widget>
                 </item>
@@ -2165,10 +2165,10 @@ and will only be present after enabling and re-render.</string>
                   </property>
                  </widget>
                 </item>
-                <item row="0" column="0">
-                 <widget class="QLabel" name="label_opencl_device_2">
+                <item row="9" column="0">
+                 <widget class="QLabel" name="label_clang_format_path">
                   <property name="text">
-                   <string>Platforms</string>
+                   <string>clang-format path:</string>
                   </property>
                  </widget>
                 </item>
@@ -2176,6 +2176,49 @@ and will only be present after enabling and re-render.</string>
                  <widget class="QLabel" name="label_opencl_memory_limit_2">
                   <property name="text">
                    <string>Job size multiplier:</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="1" colspan="2">
+                 <widget class="MyComboBox" name="comboBox_opencl_precision">
+                  <property name="enabled">
+                   <bool>false</bool>
+                  </property>
+                  <property name="toolTip">
+                   <string>&lt;p&gt;Floating point precision of the OpenCL kernels: single is faster, double is more accurate and slower (not always supported by the device).&lt;/p&gt;</string>
+                  </property>
+                  <property name="editable">
+                   <bool>false</bool>
+                  </property>
+                  <item>
+                   <property name="text">
+                    <string>single</string>
+                   </property>
+                  </item>
+                  <item>
+                   <property name="text">
+                    <string>double</string>
+                   </property>
+                  </item>
+                 </widget>
+                </item>
+                <item row="4" column="2">
+                 <widget class="MySpinBox" name="spinboxInt_opencl_memory_limit">
+                  <property name="toolTip">
+                   <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Memory limit for single memory buffer used by OpenCL programs.&lt;/p&gt;&lt;p&gt;It should be set not higher than suggested memory limit showed below.&lt;/p&gt;&lt;p&gt;If SSAO or DOF effects need more memory than limit, they will be rendered using CPU.&lt;/p&gt;&lt;p&gt;Higher memory limit can allow rendering SSAO and DOF effects using GPU at higher resolution, but program can produce errors or be unstable.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                  </property>
+                  <property name="minimum">
+                   <number>1</number>
+                  </property>
+                  <property name="maximum">
+                   <number>100000</number>
+                  </property>
+                 </widget>
+                </item>
+                <item row="9" column="1">
+                 <widget class="MyLineEdit" name="text_clang_format_path">
+                  <property name="toolTip">
+                   <string>&lt;p&gt;Path to the clang-format program used by the Custom Formula Editor for formatting the formula source code.&lt;/p&gt;</string>
                   </property>
                  </widget>
                 </item>
@@ -2231,63 +2274,6 @@ and will only be present after enabling and re-render.</string>
                   </item>
                  </layout>
                 </item>
-                <item row="7" column="0" colspan="3">
-                 <widget class="MyCheckBox" name="checkBox_opencl_disable_build_cache">
-                  <property name="toolTip">
-                   <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;It disables 'compute cache' used by NVidia driver. It is sometimes needed to use this option to refresh precompiled OpenCL programs after changing OpenCL source files (e.g. after upgrade of the program).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-                  </property>
-                  <property name="text">
-                   <string>Disable cache for OpenCL programs</string>
-                  </property>
-                 </widget>
-                </item>
-                <item row="6" column="0" colspan="3">
-                 <widget class="MyCheckBox" name="checkBox_opencl_use_fast_relaxed_math">
-                  <property name="toolTip">
-                   <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;It enables -cl-fast-relaxed-math OpenCL flag. It provides additional speed by removing some checks to the math operations like division by zero or Not-a-Number. In some cases it can lead to unpredictable results.&lt;/p&gt;&lt;p&gt;It is needed to restart the program to apply this option.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-                  </property>
-                  <property name="text">
-                   <string>Use fast relaxed math</string>
-                  </property>
-                 </widget>
-                </item>
-                <item row="2" column="1" colspan="2">
-                 <widget class="MyComboBox" name="comboBox_opencl_precision">
-                  <property name="toolTip">
-                   <string>&lt;p&gt;Floating point precision of the OpenCL kernels: single is faster, double is more accurate and slower (not always supported by the device).&lt;/p&gt;</string>
-                  </property>
-                  <property name="enabled">
-                   <bool>false</bool>
-                  </property>
-                  <property name="editable">
-                   <bool>false</bool>
-                  </property>
-                  <item>
-                   <property name="text">
-                    <string>single</string>
-                   </property>
-                  </item>
-                  <item>
-                   <property name="text">
-                    <string>double</string>
-                   </property>
-                  </item>
-                 </widget>
-                </item>
-                <item row="4" column="0">
-                 <widget class="QLabel" name="label_opencl_memory_limit">
-                  <property name="text">
-                   <string>Memory Limit:</string>
-                  </property>
-                 </widget>
-                </item>
-                <item row="8" column="0">
-                 <widget class="QLabel" name="label_clang_format_path">
-                  <property name="text">
-                   <string>clang-format path:</string>
-                  </property>
-                 </widget>
-                </item>
                 <item row="0" column="1" colspan="2">
                  <widget class="QListWidget" name="listWidget_opencl_platform_list">
                   <property name="toolTip">
@@ -2307,16 +2293,40 @@ and will only be present after enabling and re-render.</string>
                   </property>
                  </widget>
                 </item>
-                <item row="4" column="2">
-                 <widget class="MySpinBox" name="spinboxInt_opencl_memory_limit">
+                <item row="4" column="0">
+                 <widget class="QLabel" name="label_opencl_memory_limit">
+                  <property name="text">
+                   <string>Memory Limit:</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="0">
+                 <widget class="QLabel" name="label_precision">
+                  <property name="text">
+                   <string>Precision</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="3" column="2">
+                 <widget class="MySpinBox" name="spinboxInt_opencl_job_size_multiplier">
                   <property name="toolTip">
-                   <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Memory limit for single memory buffer used by OpenCL programs.&lt;/p&gt;&lt;p&gt;It should be set not higher than suggested memory limit showed below.&lt;/p&gt;&lt;p&gt;If SSAO or DOF effects need more memory than limit, they will be rendered using CPU.&lt;/p&gt;&lt;p&gt;Higher memory limit can allow rendering SSAO and DOF effects using GPU at higher resolution, but program can produce errors or be unstable.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                   <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Job size multiplier increases size of OpenCL jobs (size of tiles).&lt;/p&gt;&lt;p&gt;Higher value can increase rendering speed, but too high can slow down rendering.&lt;/p&gt;&lt;p&gt;Too high value can cause higher GPU memory usage makeing the program unstable. It also increases the time of rendering a single tile, which can cause GPU driver timeouts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
                   </property>
                   <property name="minimum">
                    <number>1</number>
                   </property>
                   <property name="maximum">
                    <number>100000</number>
+                  </property>
+                 </widget>
+                </item>
+                <item row="8" column="0" colspan="2">
+                 <widget class="QPushButton" name="pushButton_clear_opencl_cache">
+                  <property name="toolTip">
+                   <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Deletes the cache of compiled OpenCL programs (Mandelbulber build cache and NVIDIA driver compute cache).&lt;/p&gt;&lt;p&gt;Useful after program updates or when OpenCL compilation produces strange errors. The kernels will be recompiled during the next render, which takes extra time.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                  </property>
+                  <property name="text">
+                   <string>Clear OpenCL cache</string>
                   </property>
                  </widget>
                 </item>
@@ -2356,8 +2366,7 @@ and will only be present after enabling and re-render.</string>
      </widget>
      <widget class="QWidget" name="tab">
       <attribute name="icon">
-       <iconset theme="input-keyboard">
-        <normaloff>.</normaloff>.</iconset>
+       <iconset theme="input-keyboard"/>
       </attribute>
       <attribute name="title">
        <string>Shortcuts</string>
@@ -2397,8 +2406,8 @@ and will only be present after enabling and re-render.</string>
            <rect>
             <x>0</x>
             <y>0</y>
-            <width>136</width>
-            <height>460</height>
+            <width>626</width>
+            <height>807</height>
            </rect>
           </property>
           <layout class="QFormLayout" name="formLayout">
