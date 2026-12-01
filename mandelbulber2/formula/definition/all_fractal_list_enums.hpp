@@ -328,7 +328,7 @@ enum enumFractalFormula
 	pseudoKleinianTrig = 283,
 	pseudoKleinianTrigV2 = 284, // todo
 	pseudoKleinianTrigV3 = 285, // todo
-	aboxMb3d1 = 286,
+	aboxMod1V2 = 286,
 	dualPowerMandelbox = 287,
 	chebyshevBulb = 288,
 	eiffieCarV2 = 289,

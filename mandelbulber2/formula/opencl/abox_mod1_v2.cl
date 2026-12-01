@@ -23,7 +23,7 @@
  * D O    N O T    E D I T    T H I S    F I L E !
  */
 
-REAL4 AboxMb3d1Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
+REAL4 AboxMod1V2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
 	REAL addCol = 0.0f;
 	// Step 1: Mandelbox scale variation
@@ -116,11 +116,13 @@ REAL4 AboxMb3d1Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *
 		z += fractal->transformCommon.offset000;
 	}
 
-	// Color update
-	//if (fractal->foldColor.auxColorEnabledFalse)
-	//{
-	//	aux->color += colorAdd;
-	//}
+	if (fractal->transformCommon.functionEnabledEFalse
+			&& aux->i >= fractal->transformCommon.startIterationsE
+			&& aux->i < fractal->transformCommon.stopIterationsE)
+	{
+		z = fabs(z + fractal->transformCommon.offsetF000)
+				- fabs(z - fractal->transformCommon.offsetF000) - z;
+	}
 
 	// Rotation
 	if (fractal->transformCommon.rotationEnabled

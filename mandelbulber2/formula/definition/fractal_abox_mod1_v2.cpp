@@ -23,11 +23,11 @@
 #include "all_fractal_definitions.h"
 #include "src/fractal.h"
 
-cFractalAboxMb3d1::cFractalAboxMb3d1() : cAbstractFractal()
+cFractalAboxMod1V2::cFractalAboxMod1V2() : cAbstractFractal()
 {
-	nameInComboBox = "Abox - Mod1 (MB3D)";
-	internalName = "abox_mb3d1";
-	internalID = fractal::aboxMb3d1;
+	nameInComboBox = "Abox - Mod1 V2";
+	internalName = "abox_mod1_v2";
+	internalID = fractal::aboxMod1V2;
 	DEType = analyticDEType;
 	DEFunctionType = linearDEFunction;
 	cpixelAddition = cpixelDisabledByDefault;
@@ -36,7 +36,7 @@ cFractalAboxMb3d1::cFractalAboxMb3d1() : cAbstractFractal()
 	coloringFunction = coloringFunctionIFS;
 }
 
-void cFractalAboxMb3d1::FormulaCode(CVector4 &z, const sFractal *fractal, sExtendedAux &aux)
+void cFractalAboxMod1V2::FormulaCode(CVector4 &z, const sFractal *fractal, sExtendedAux &aux)
 {
 	double addCol = 0.0;
 	// Step 1: Mandelbox scale variation
@@ -127,11 +127,13 @@ void cFractalAboxMb3d1::FormulaCode(CVector4 &z, const sFractal *fractal, sExten
 		z += fractal->transformCommon.offset000;
 	}
 
-	// Color update
-//	if (fractal->foldColor.auxColorEnabledFalse)
-//	{
-//		aux.color += colorAdd;
-//	}
+	if (fractal->transformCommon.functionEnabledEFalse
+			&& aux.i >= fractal->transformCommon.startIterationsE
+			&& aux.i < fractal->transformCommon.stopIterationsE)
+	{
+		z = fabs(z + fractal->transformCommon.offsetF000)
+				- fabs(z - fractal->transformCommon.offsetF000) - z;
+	}
 
 	// Rotation
 	if (fractal->transformCommon.rotationEnabled && aux.i >= fractal->transformCommon.startIterationsR
