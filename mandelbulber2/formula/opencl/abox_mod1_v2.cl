@@ -133,12 +133,6 @@ REAL4 AboxMod1V2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 	if (fractal->foldColor.auxColorEnabledFalse && aux->i >= fractal->foldColor.startIterationsA
 			&& aux->i < fractal->foldColor.stopIterationsA)
 	{
-		//REAL addCol = fabs(z.x * z.y) * fractal->foldColor.difs0;
-		//addCol += fractal->foldColor.difs0000.x * stretch + fractal->foldColor.difs0000.y * fabs(z.z)
-		//					+ fractal->foldColor.difs0000.w * fabs(oldZ.z - z.z);
-		//if (fractal->foldColor.difs0000.z != 0.0f)
-		//	addCol += fractal->foldColor.difs0000.z * length(oldZ - z);
-
 		if (!fractal->foldColor.auxColorEnabledBFalse)
 		{
 			aux->color += addCol;
@@ -148,14 +142,5 @@ REAL4 AboxMod1V2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 			if ((fractal->foldColor.int0 + aux->i) % fractal->foldColor.int2 == 0) aux->color += addCol;
 		}
 	}
-
-
-
-
-
-
-
-
-
 	return z;
 }

@@ -143,13 +143,6 @@ void cFractalAboxMod1V2::FormulaCode(CVector4 &z, const sFractal *fractal, sExte
 	if (fractal->foldColor.auxColorEnabledFalse && aux.i >= fractal->foldColor.startIterationsA
 		&& aux.i < fractal->foldColor.stopIterationsA)
 	{
-	//	double addCol = fabs(z.x * z.y) * fractal->foldColor.difs0;
-	//	addCol += fractal->foldColor.difs0000.x * stretch
-	//		+ fractal->foldColor.difs0000.y * fabs(z.z)
-	//		+ fractal->foldColor.difs0000.w * fabs(oldZ.z - z.z);
-	//	if (fractal->foldColor.difs0000.z != 0.0)
-	//		addCol += fractal->foldColor.difs0000.z * (oldZ - z).Length();
-
 		if (!fractal->foldColor.auxColorEnabledBFalse)
 		{
 			aux.color += addCol;
