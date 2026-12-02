@@ -45,11 +45,11 @@ void cFractalAboxMod1V2::FormulaCode(CVector4 &z, const sFractal *fractal, sExte
 		fractal->mandelbox.scale + fractal->mandelboxVary4D.scaleVary * (fabs(aux.actualScale) - 1.0);
 	aux.actualScale = actualScale;
 
+	// Step 2: Box fold with FoldX/Y/ZMod (additionConstantA000)
+	// x = Fold - abs(abs(x+FoldXM) - Fold) - abs(FoldXM)
 	if (aux.i >= fractal->transformCommon.startIterationsA
 			&& aux.i < fractal->transformCommon.stopIterationsA)
 	{
-		// Step 2: Box fold with FoldX/Y/ZMod (additionConstant000)
-		// x = Fold - abs(abs(x+FoldXM) - Fold) - abs(FoldXM)
 		CVector4 fold = fractal->transformCommon.additionConstant222;
 		double foldXM = fractal->transformCommon.additionConstantA000.x;
 		double foldYM = fractal->transformCommon.additionConstantA000.y;
@@ -62,25 +62,23 @@ void cFractalAboxMod1V2::FormulaCode(CVector4 &z, const sFractal *fractal, sExte
 		if (fractal->transformCommon.functionEnabled)
 		{
 			z.z = fold.z - fabs(fabs(z.z + foldZM) - fold.z) - fabs(foldZM);
+			if (fractal->transformCommon.functionEnabled && z.z != oldZ.z)
+				addCol += fractal->mandelbox.color.factor.z;
 		}
 
 		// Track color changes from box fold
-
 		if (z.x != oldZ.x) addCol += fractal->mandelbox.color.factor.x;
 		if (z.y != oldZ.y) addCol += fractal->mandelbox.color.factor.y;
-		if (fractal->transformCommon.functionEnabled && z.z != oldZ.z)
-			addCol += fractal->mandelbox.color.factor.z;
 	}
 
+	// Step 3: Spherical inversion
+	// rr = x^2 + y^2 + z^2
+	// if rr < sqr(Min_R) then m = Scale/sqr(Min_R)
+	// elif rr < 1 then m = Scale/rr
+	// else m = 1
 	if (aux.i >= fractal->transformCommon.startIterationsB
 			&& aux.i < fractal->transformCommon.stopIterationsB)
 	{
-		// Step 3: Spherical inversion
-		// rr = x^2 + y^2 + z^2
-		// if rr < sqr(Min_R) then m = Scale/sqr(Min_R)
-		// elif rr < 1 then m = Scale/rr
-		// else m = 1
-
 		double rr = z.Dot(z);
 		if (rr < fractal->transformCommon.minR0) // (rr < minRSqr)
 		{
@@ -96,37 +94,36 @@ void cFractalAboxMod1V2::FormulaCode(CVector4 &z, const sFractal *fractal, sExte
 			addCol += fractal->mandelbox.color.factorSp2;
 		}
 	}
+
+	// Step 4: Scale by actualScale
 	z *= actualScale;
 	aux.DE = aux.DE * fabs(actualScale) + 1.0;
 
+	// rotation
 	if (aux.i >= fractal->transformCommon.startIterationsR
 			&& aux.i < fractal->transformCommon.stopIterationsR)
 				z = fractal->transformCommon.rotationMatrix2.RotateVector(z);
 
-
-
+	// Step 5: Add constant c (with Cx/Cy swap)
+	// x = x * m + Cy  -> z.x += const_c.y
+	// y = y * m + Cx  -> z.y += const_c.x
+	// z = z * m + Cz  -> z.z += const_c.z
 	if (aux.i >= fractal->transformCommon.startIterationsC
 			&& aux.i < fractal->transformCommon.stopIterationsC)
 	{
-		// Step 4: Scale by actualScale
-	//	z *= actualScale;
-	//	aux.DE = aux.DE * fabs(actualScale) + 1.0;
-
-		// Step 5: Add constant c (with Cx/Cy swap - key ABox feature)
-		// x = x * m + Cy  -> z.x += const_c.y
-		// y = y * m + Cx  -> z.y += const_c.x
-		// z = z * m + Cz  -> z.z += const_c.z
 		z.x += aux.const_c.y * fractal->transformCommon.constantMultiplier111.x;
 		z.y += aux.const_c.x * fractal->transformCommon.constantMultiplier111.y;
 		z.z += aux.const_c.z * fractal->transformCommon.constantMultiplier111.z;
 	}
 
+	// offset
 	if (aux.i >= fractal->transformCommon.startIterationsD
 			&& aux.i < fractal->transformCommon.stopIterationsD)
 	{
 		z += fractal->transformCommon.offset000;
 	}
 
+	// tglad boxfold
 	if (fractal->transformCommon.functionEnabledEFalse
 			&& aux.i >= fractal->transformCommon.startIterationsE
 			&& aux.i < fractal->transformCommon.stopIterationsE)
@@ -163,7 +160,4 @@ void cFractalAboxMod1V2::FormulaCode(CVector4 &z, const sFractal *fractal, sExte
 				aux.color += addCol;
 		}
 	}
-
-
-
 }

@@ -6,7 +6,7 @@ v2.35 (November 2026)
 	 mandelbarV3
 	 pseudoKleinianTrig
 	 eiffieCar
-	 eiffieCarV2
+
 
 - modified fractal formulas
    mengerMod1, added aux.color
@@ -17,7 +17,7 @@ v2.35 (November 2026)
    transfJuliabox, update color
    transfDIFSHelixV2, UI update
    transfAddCpixelTile, UI update, added example
-   eiffieCar, simplified parameters and UI
+
 
 - Objects Tree: new hierarchical object manager, replaces the "nine fractals"
   positioning system (works in CPU and OpenCL render paths)
@@ -115,7 +115,7 @@ v2.35 (November 2026)
   compatibility and migration code split into separate classes
 - Examples: added rendering examples by Jorge Abalo (batjorge); new scenes
   for eiffieCar and transfAddCpixelTile; updated pseudoKleinianTrig and
-  transfAbsAddMulti examples
+	transfAbsAddMulti examples
 
 
 
