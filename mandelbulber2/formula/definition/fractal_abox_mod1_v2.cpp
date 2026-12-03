@@ -133,7 +133,7 @@ void cFractalAboxMod1V2::FormulaCode(CVector4 &z, const sFractal *fractal, sExte
 	}
 
 	// Rotation
-	if (fractal->transformCommon.rotationEnabled && aux.i >= fractal->transformCommon.startIterationsT
+	if (fractal->transformCommon.rotationEnabledFalse && aux.i >= fractal->transformCommon.startIterationsT
 			&& aux.i < fractal->transformCommon.stopIterationsT)
 	{
 		z = fractal->transformCommon.rotationMatrix.RotateVector(z);

@@ -122,7 +122,7 @@ REAL4 AboxMod1V2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 	}
 
 	// Rotation
-	if (fractal->transformCommon.rotationEnabled
+	if (fractal->transformCommon.rotationEnabledFalse
 			&& aux->i >= fractal->transformCommon.startIterationsT
 			&& aux->i < fractal->transformCommon.stopIterationsT)
 	{
