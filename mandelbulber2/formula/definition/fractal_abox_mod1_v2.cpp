@@ -62,7 +62,7 @@ void cFractalAboxMod1V2::FormulaCode(CVector4 &z, const sFractal *fractal, sExte
 		if (fractal->transformCommon.functionEnabled)
 		{
 			z.z = fold.z - fabs(fabs(z.z + foldZM) - fold.z) - fabs(foldZM);
-			if (fractal->transformCommon.functionEnabled && z.z != oldZ.z)
+			if (z.z != oldZ.z)
 				addCol += fractal->mandelbox.color.factor.z;
 		}
 
@@ -133,8 +133,8 @@ void cFractalAboxMod1V2::FormulaCode(CVector4 &z, const sFractal *fractal, sExte
 	}
 
 	// Rotation
-	if (fractal->transformCommon.rotationEnabled && aux.i >= fractal->transformCommon.startIterationsR
-			&& aux.i < fractal->transformCommon.stopIterationsR)
+	if (fractal->transformCommon.rotationEnabled && aux.i >= fractal->transformCommon.startIterationsT
+			&& aux.i < fractal->transformCommon.stopIterationsT)
 	{
 		z = fractal->transformCommon.rotationMatrix.RotateVector(z);
 	}

@@ -49,7 +49,7 @@ REAL4 AboxMod1V2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 		if (fractal->transformCommon.functionEnabled)
 		{
 			z.z = fold.z - fabs(fabs(z.z + foldZM) - fold.z) - fabs(foldZM);
-			if (fractal->transformCommon.functionEnabled && z.z != oldZ.z)
+			if (z.z != oldZ.z)
 				addCol += fractal->mandelbox.color.factor.z;
 		}
 
@@ -123,8 +123,8 @@ REAL4 AboxMod1V2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 
 	// Rotation
 	if (fractal->transformCommon.rotationEnabled
-			&& aux->i >= fractal->transformCommon.startIterationsR
-			&& aux->i < fractal->transformCommon.stopIterationsR)
+			&& aux->i >= fractal->transformCommon.startIterationsT
+			&& aux->i < fractal->transformCommon.stopIterationsT)
 	{
 		z = Matrix33MulFloat4(fractal->transformCommon.rotationMatrix, z);
 	}
