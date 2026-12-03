@@ -39,6 +39,15 @@ v2.35 (November 2026)
 	  above the object parameters
 	* legacy repeat_from wrapping converted to per-object iteration ranges
 	  during migration; orbit trap fake lights follow the node transforms
+- Removed the "Hybrid" tab of the old nine fractals system; summary of the
+  effect of the removed options:
+  * "Repeat sequence from fractal #" - migrated to the objects tree
+  * "Boolean operators" - migrated to the objects tree (per-node boolean
+    operations)
+  * "Linear DE offset" - removed from the program
+  * "box folding" - removed from the program
+  * "spherical folding" - removed from the program
+  Note: parameter scripts will not import into v2.35
 - Image formats: added JPEG XL saving (8/16/32 bit, HDR, alpha) and Radiance
   HDR (*.hdr, RGBE) saving; new -f jxl and -f hdr formats in CLI
 - Image formats: PNG compression level setting in Preferences; JPEG XL frame
