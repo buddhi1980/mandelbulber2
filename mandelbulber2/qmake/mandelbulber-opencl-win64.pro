@@ -10,6 +10,7 @@ CONFIG += sndfile
 CONFIG += lzo2
 CONFIG += openexr
 CONFIG += tiff
+CONFIG += jxl
 
 CONFIG += c++17
 
@@ -85,6 +86,7 @@ opencl {
     
     opencldll.files = $$ROOT/../extlib/opencl/bin/*.dll
     opencldll.path = $$PREFIX/bin
+    opencldll.CONFIFG = no_check_exist
     INSTALLS += opencldll    
     message("Use OpenCL library")   
 }
@@ -100,6 +102,7 @@ gsl {
         gsldll.files = $$ROOT/../extlib/gsl/bin/debug/*.dll
     }
     gsldll.path = $$PREFIX/bin
+    opencldll.CONFIFG = no_check_exist
     INSTALLS += gsldll  
     message("Use GSL library")
 }
@@ -115,6 +118,7 @@ png {
         pngdll.files = $$ROOT/../extlib/png/bin/debug/*.dll
     }
     pngdll.path = $$PREFIX/bin
+    pngdll.CONFIFG = no_check_exist
     INSTALLS += pngdll 
     message("Use PNG library")
 }
@@ -130,6 +134,7 @@ zlib {
         zlibdll.files = $$ROOT/../extlib/zlib/bin/debug/*.dll
     }
     zlibdll.path = $$PREFIX/bin
+    zlibdll.CONFIFG = no_check_exist
     INSTALLS += zlibdll 
     message("Use ZLIB library")
 }
@@ -141,6 +146,7 @@ sndfile {
     sndfiledll.files = $$ROOT/../extlib/sndfile/bin/*.dll
 
     sndfiledll.path = $$PREFIX/bin
+    sndfiledll.CONFIFG = no_check_exist
     INSTALLS += sndfiledll 
     message("Use SNDFILE library")
     
@@ -154,6 +160,7 @@ lzo2 {
     zlo2dll.files = $$ROOT/../extlib/lzo/bin/*.dll
     
     zlo2dll.path = $$PREFIX/bin
+    zlo2dll.CONFIFG = no_check_exist
     INSTALLS += zlo2dll 
     message("Use LZO library")
 }
@@ -166,6 +173,7 @@ openexr {
     openexrdll.files = $$ROOT/../extlib/openexr/bin/*.dll
     
     openexrdll.path = $$PREFIX/bin
+    openexrdll.CONFIFG = no_check_exist
     INSTALLS += openexrdll 
     message("Use OpenEXR library")
     
@@ -179,10 +187,25 @@ tiff {
     tiffdll.files = $$ROOT/../extlib/tiff/bin/*.dll
     
     tiffdll.path = $$PREFIX/bin
+    tiffdll.CONFIFG = no_check_exist
     INSTALLS += tiffdll 
     message("Use TIFF library")
     
     DEFINES += USE_TIFF
+}
+
+jxl {
+    INCLUDEPATH += $$ROOT/../extlib/jxl/include
+    
+    LIBS += -L$$ROOT/../extlib/jxl/lib/ -ljxl -ljxl_threads
+    jxldll.files = $$ROOT/../extlib/jxl/bin/*.dll
+    
+    jxldll.path = $$PREFIX/bin
+    jxldll.CONFIFG = no_check_exist
+    INSTALLS += jxldll 
+    message("Use JPEG XL library")
+    
+    DEFINES += USE_JXL
 }
 
 sharefiles.files = $$ROOT/deploy/share/mandelbulber2/data 
