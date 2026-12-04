@@ -47,6 +47,7 @@
 #include "ui_dock_animation.h"
 
 #include "animation_frames.hpp"
+#include "animation_render_times.hpp"
 #include "cimage.hpp"
 #include "common_math.h"
 #include "files.h"
@@ -106,10 +107,12 @@ cFlightAnimation::cFlightAnimation(cInterface *_interface,
 			SLOT(slotSelectAnimFlightImageDir()));
 		connect(ui->tableWidget_flightAnimation, SIGNAL(cellChanged(int, int)), this,
 			SLOT(slotTableCellChanged(int, int)));
-		connect(ui->spinboxInt_flight_first_to_render, SIGNAL(valueChanged(int)), this,
-			SLOT(slotMovedSliderFirstFrame(int)));
-		connect(ui->spinboxInt_flight_last_to_render, SIGNAL(valueChanged(int)), this,
-			SLOT(slotMovedSliderLastFrame(int)));
+		// editingFinished instead of valueChanged, so the other limit isn't changed while a number is
+		// still being typed (same as in keyframe animation, bug #863)
+		connect(ui->spinboxInt_flight_first_to_render, &QSpinBox::editingFinished, this,
+			&cFlightAnimation::slotMovedSliderFirstFrame);
+		connect(ui->spinboxInt_flight_last_to_render, &QSpinBox::editingFinished, this,
+			&cFlightAnimation::slotMovedSliderLastFrame);
 		connect(ui->tableWidget_flightAnimation, SIGNAL(cellDoubleClicked(int, int)), this,
 			SLOT(slotCellDoubleClicked(int, int)));
 		connect(mainInterface->renderedImage, SIGNAL(ShiftModeChanged(bool)), this,
@@ -342,8 +345,11 @@ void cFlightAnimation::RecordFlight(bool continueRecording)
 	mainInterface->renderedImage->setClickMode(clickMode);
 
 	// setup of rendering engine
+	// temporary scale is applied to the recording preview as well: it speeds up the
+	// live rendering loop; recorded camera parameters do not depend on resolution
 	std::unique_ptr<cRenderJob> renderJob(new cRenderJob(params, fractalParams,
-		mainInterface->mainImage, 1, &mainInterface->stopRequest, mainInterface->renderedImage));
+		mainInterface->mainImage, cRenderJob::GetTemporaryScaleFactor(params),
+		&mainInterface->stopRequest, mainInterface->renderedImage));
 	renderJob->settingsFile = QFileInfo(systemData.lastSettingsFile).fileName();
 	renderJob->renderContext = "flight_anim_record";
 	connect(renderJob.get(),
@@ -758,8 +764,11 @@ int cFlightAnimation::AddColumn(
 
 std::shared_ptr<cRenderJob> cFlightAnimation::PrepareRenderJob(bool *stopRequest)
 {
+	// honor the "Temporary scale" combo from the navigation dock, same as the RENDER button
+	int temporaryScale = cRenderJob::GetTemporaryScaleFactor(params);
+
 	std::shared_ptr<cRenderJob> renderJob(
-		new cRenderJob(params, fractalParams, image, 1, stopRequest, imageWidget));
+		new cRenderJob(params, fractalParams, image, temporaryScale, stopRequest, imageWidget));
 	renderJob->settingsFile = QFileInfo(systemData.lastSettingsFile).fileName();
 	connect(renderJob.get(),
 		SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)), this,
@@ -1024,6 +1033,7 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 	}
 	config.DisableProgressiveRender();
 	config.EnableNetRender();
+	if (params->Get<bool>("nebula_mode")) config.SetNebulaMode(); // as in keyframe animation
 
 	WriteLog(QString("Starting rendering of %1").arg(renderJob->settingsFile), 1);
 	renderJob->Init(cRenderJob::flightAnim, config);
@@ -1077,6 +1087,10 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 			InitJobsForClients(frameRanges);
 		}
 
+		// optional statistics of frame render times (summary is written when it goes out of scope)
+		cAnimationRenderTimes renderTimes(
+			cAnimationRenderTimes::animFlight, params->Get<QString>("anim_flight_dir"));
+
 		for (int index = 0; index < frames->GetNumberOfFrames(); ++index)
 		{
 			// skip already rendered frame
@@ -1117,8 +1131,10 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 			renderJob->UpdateParameters(params, fractalParams);
 			renderJob->renderContext =
 				QString("flight frame %1/%2").arg(index + 1).arg(frameRanges.totalFrames);
+			renderTimes.StartFrame();
 			const int executeResult = renderJob->Execute();
 			if (!executeResult) throw false;
+			renderTimes.FinishFrame(index);
 
 			// save frame
 			QStringList listOfSavedFiles;
@@ -1643,14 +1659,16 @@ void cFlightAnimation::UpdateLimitsForFrameRange() const
 	SynchronizeInterfaceWindow(ui->tab_flight_animation, gPar, qInterface::write);
 }
 
-void cFlightAnimation::slotMovedSliderFirstFrame(int value) const
+void cFlightAnimation::slotMovedSliderFirstFrame() const
 {
+	const int value = ui->spinboxInt_flight_first_to_render->value();
 	if (value > ui->spinboxInt_flight_last_to_render->value())
 		ui->spinboxInt_flight_last_to_render->setValue(value);
 }
 
-void cFlightAnimation::slotMovedSliderLastFrame(int value) const
+void cFlightAnimation::slotMovedSliderLastFrame() const
 {
+	const int value = ui->spinboxInt_flight_last_to_render->value();
 	if (value < ui->spinboxInt_flight_first_to_render->value())
 		ui->spinboxInt_flight_first_to_render->setValue(value);
 }
