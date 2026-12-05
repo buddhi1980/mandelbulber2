@@ -7,7 +7,7 @@
  * The project is licensed under GPLv3,   -<>>=|><|||`    \____/ /_/   /_/
  * see also COPYING file in this folder.    ~+{i%+++
  *
- * ABoxMod1 (mb3d1), a formula from Mandelbulb3D by DarkBeam
+ * ABoxMod1V2, a formula from Mandelbulb3D by DarkBeam
  * Based on the documented formula from ABoxMod1.m3f:
  *   Scale = Scale + Scale_vary*(abs(Scale)-1)
  *   x = Fold-abs(abs(x+FoldXM)-Fold)-abs(FoldXM)
@@ -63,12 +63,12 @@ void cFractalAboxMod1V2::FormulaCode(CVector4 &z, const sFractal *fractal, sExte
 		{
 			z.z = fold.z - fabs(fabs(z.z + foldZM) - fold.z) - fabs(foldZM);
 			if (z.z != oldZ.z)
-				addCol += fractal->mandelbox.color.factor.z;
+				addCol += fractal->foldColor.difs0000.z;
 		}
 
 		// Track color changes from box fold
-		if (z.x != oldZ.x) addCol += fractal->mandelbox.color.factor.x;
-		if (z.y != oldZ.y) addCol += fractal->mandelbox.color.factor.y;
+		if (z.x != oldZ.x) addCol += fractal->foldColor.difs0000.x;
+		if (z.y != oldZ.y) addCol += fractal->foldColor.difs0000.y;
 	}
 
 	// Step 3: Spherical inversion
@@ -84,14 +84,14 @@ void cFractalAboxMod1V2::FormulaCode(CVector4 &z, const sFractal *fractal, sExte
 		{
 			z *= fractal->transformCommon.maxMinR0factor;
 			aux.DE *= fractal->transformCommon.maxMinR0factor;
-			addCol += fractal->mandelbox.color.factorSp1;
+			addCol += fractal->foldColor.difs0000.w;
 		}
 		else if (rr < fractal->transformCommon.maxR2d1)
 		{
 			double tglad_factor2 = fractal->transformCommon.maxR2d1 / rr;
 			z *= tglad_factor2;
 			aux.DE *= tglad_factor2;
-			addCol += fractal->mandelbox.color.factorSp2;
+			addCol += fractal->foldColor.difs0;
 		}
 	}
 
@@ -108,12 +108,16 @@ void cFractalAboxMod1V2::FormulaCode(CVector4 &z, const sFractal *fractal, sExte
 	// x = x * m + Cy  -> z.x += const_c.y
 	// y = y * m + Cx  -> z.y += const_c.x
 	// z = z * m + Cz  -> z.z += const_c.z
-	if (aux.i >= fractal->transformCommon.startIterationsC
+	if (fractal->transformCommon.addCpixelEnabled && aux.i >= fractal->transformCommon.startIterationsC
 			&& aux.i < fractal->transformCommon.stopIterationsC)
 	{
-		z.x += aux.const_c.y * fractal->transformCommon.constantMultiplier111.x;
-		z.y += aux.const_c.x * fractal->transformCommon.constantMultiplier111.y;
-		z.z += aux.const_c.z * fractal->transformCommon.constantMultiplier111.z;
+		CVector4 addCpx = aux.const_c;
+		if (fractal->transformCommon.addCpixelEnabledFalse)
+			addCpx = CVector4(addCpx.y, addCpx.x, addCpx.z, 0.0f);
+
+		z.x += addCpx.y * fractal->transformCommon.offsetA000.x;
+		z.y += addCpx.x * fractal->transformCommon.offsetA000.y;
+		z.z += addCpx.z * fractal->transformCommon.offsetA000.z;
 	}
 
 	// offset
