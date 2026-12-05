@@ -122,6 +122,13 @@ REAL4 AboxMod1V2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 	{
 		z = fabs(z + fractal->transformCommon.offsetF000)
 				- fabs(z - fractal->transformCommon.offsetF000) - z;
+
+		// color mode 2
+		REAL4 invLimit = 1.0 / fractal->transformCommon.offsetF000;
+		REAL4 factor = fractal->transformCommon.additionConstantP000;
+		addCol += factor.x * min(fabs(z.x) * invLimit.x, 1.0f);
+		addCol += factor.y * min(fabs(z.y) * invLimit.y, 1.0f);
+		addCol += factor.z * min(fabs(z.z) * invLimit.z, 1.0f);
 	}
 
 	// Rotation

@@ -134,6 +134,13 @@ void cFractalAboxMod1V2::FormulaCode(CVector4 &z, const sFractal *fractal, sExte
 	{
 		z = fabs(z + fractal->transformCommon.offsetF000)
 				- fabs(z - fractal->transformCommon.offsetF000) - z;
+
+		// color mode 2
+		CVector4 invLimit = 1.0 / fractal->transformCommon.offsetF000;
+		CVector4 factor = fractal->transformCommon.additionConstantP000;
+		addCol += factor.x * min(fabs(z.x) * invLimit.x, 1.0);
+		addCol += factor.y * min(fabs(z.y) * invLimit.y, 1.0);
+		addCol += factor.z * min(fabs(z.z) * invLimit.z, 1.0);
 	}
 
 	// Rotation
