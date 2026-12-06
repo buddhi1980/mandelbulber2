@@ -1,131 +1,151 @@
+<!-- PROPOSAL DRAFT - replace README.md with this content after review.
+     TODO before publishing:
+     1. Add a current 2.35 screenshot (Objects Tree visible) to the wiki assets,
+        e.g. mandelbulber2.35-ui.png, and update the screenshots section below.
+-->
+
 ![Banner](https://raw.githubusercontent.com/buddhi1980/mandelbulber2/wiki/assets/images/mandelbulberBanner.png)
-<table>
-<tr>
-    <th>Coverity Scan</th>
-    <th>Build Status</th>
-    <th>Gitter Chat</th>
-</tr>
-<tr>
-    <td><a href="https://scan.coverity.com/projects/mandelbulber-v2">
-        <img alt="Coverity Scan" src="https://scan.coverity.com/projects/4723/badge.svg?flat=1"></a></td>
-    <td>
-        Linux: <a href="https://github.com/buddhi1980/mandelbulber2/actions/workflows/linux.yml">
-                <img alt="Build Status Linux" src="https://github.com/buddhi1980/mandelbulber2/actions/workflows/linux.yml/badge.svg?branch=master"></a></br>
-        Windows: <a href="https://github.com/buddhi1980/mandelbulber2/actions/workflows/windows.yml">
-                <img alt="Build Status Windows" src="https://github.com/buddhi1980/mandelbulber2/actions/workflows/windows.yml/badge.svg?branch=master"></a></br>
-        macOS: <a href="https://github.com/buddhi1980/mandelbulber2/actions/workflows/macos.yml">
-                <img alt="Build Status macOS" src="https://github.com/buddhi1980/mandelbulber2/actions/workflows/macos.yml/badge.svg?branch=master"></a></br>
-        CircleCI (all three): <a href="https://circleci.com/gh/buddhi1980/mandelbulber2">
-                <img alt="Build Status CircleCI" src="https://circleci.com/gh/buddhi1980/mandelbulber2.svg?style=shield">
-</a></br>
 
-</td>
-    </td>
-    <td><a href="https://gitter.im/buddhi1980/mandelbulber2?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge">
-        <img alt="Join the chat" src="https://badges.gitter.im/Join%20Chat.svg"></a></td>
-</tr>
-</table>
+<p align="center">
+  <a href="https://github.com/buddhi1980/mandelbulber2/releases/latest">
+    <img alt="Latest release" src="https://img.shields.io/github/v/release/buddhi1980/mandelbulber2"></a>
+  <a href="https://github.com/buddhi1980/mandelbulber2/actions/workflows/linux.yml">
+    <img alt="Linux build" src="https://github.com/buddhi1980/mandelbulber2/actions/workflows/linux.yml/badge.svg?branch=master"></a>
+  <a href="https://github.com/buddhi1980/mandelbulber2/actions/workflows/windows.yml">
+    <img alt="Windows build" src="https://github.com/buddhi1980/mandelbulber2/actions/workflows/windows.yml/badge.svg?branch=master"></a>
+  <a href="https://github.com/buddhi1980/mandelbulber2/actions/workflows/macos.yml">
+    <img alt="macOS build" src="https://github.com/buddhi1980/mandelbulber2/actions/workflows/macos.yml/badge.svg?branch=master"></a>
+  <a href="https://scan.coverity.com/projects/mandelbulber-v2">
+    <img alt="Coverity Scan" src="https://scan.coverity.com/projects/4723/badge.svg?flat=1"></a>
+  <a href="https://github.com/buddhi1980/mandelbulber2/blob/master/LICENSE">
+    <img alt="License: GPL v3" src="https://img.shields.io/badge/license-GPLv3-blue"></a>
+</p>
 
+# Mandelbulber — infinite 3D fractals, yours to explore
 
+**Official website: [mandelbulber.com](https://mandelbulber.com)**
 
+Mandelbulber turns mathematics into worlds. It creates true **three-dimensional
+fractals** — objects of such intricacy that modelling them by hand would take a
+lifetime, yet here they are: real, solid, lit and ready to render.
 
-## Universal Idea
-
-Mandelbulber creatively generates three-dimensional fractals.
-
-Explore trigonometric, hyper-complex, Mandelbox, IFS, and many other 3D fractals.
-
-Render with a great palette of customizable materials to create stunning images and videos.
-
-The possibilities are literally **infinite**!
-
-![Test Render](https://raw.githubusercontent.com/buddhi1980/mandelbulber2/wiki/assets/images/mandelbulberTestrender.jpg)
+You don't sculpt surfaces here. You compose a scene from fractal formulas,
+combine them like a painter mixes colors, add lights, fog and materials —
+and Mandelbulber calculates what a camera would see if this impossible world
+actually existed. The result can be a mathematically precise object, a moody
+alien landscape, or a photograph that no one will believe is not real.
 
 ## Features
 
-- High-Performance computing with multiple graphics accelerator cards (multi-GPU support via OpenCL)
-- Mathematical Models and Monte Carlo Algorithms for photo-realistic scenes
-- [Enlightening Documentation](https://github.com/buddhi1980/mandelbulber_doc/)
-- Renders trigonometric, hyper-complex, Mandelbox, IFS, and many other 3D fractals
-- Complex 3D raymarching: hard shadows, ambient occlusion, depth of field, translucency & refraction, etc.
-- Rich GUI in Qt 5 environment
-- Unlimited image resolution on 64-bit systems
-- Program developed for ARM (experimental), x86 and x64 CPUs (Linux, Windows, macOS)
-- Simple 3D navigator
-- Distributed Network Rendering
-- Key-frame animation for all parameters with different interpolations
-- Material management
-- Texture mapping (color, luminosity, diffusion, normal maps, displacement)
-- Exporting of 3D objects
-- Rendering queue
-- Command line interface for headless systems
+**Build scenes your way**
+- A modern **Objects Tree**: nest fractals, geometric primitives and groups in
+  a hierarchy, drag and drop to rearrange, no limit on the number of objects
+- Transforms and materials flow down the tree — move a group, and everything
+  inside moves with it, just like in real 3D software
+- Combine objects with boolean operations: union, subtraction, intersection
+  and smooth blends, set per object
+- Hundreds of built-in fractal formulas — Mandelbulb, Mandelbox, IFS, Kleinian,
+  trigonometric, hyper-complex and many more — plus folding and transformation
+  effects to distort them in endless ways
+- Write your own fractals in a simple, shader-like formula language
+- One-click **fractal randomizer**: from a gentle tweak to a total remix
 
+**Make it look real**
+- Real light behavior: reflections, refractions, colored transparency and
+  **Monte Carlo global illumination** — light bouncing off surfaces and tinting
+  everything it touches, the way it does in reality
+- Studio-style camera effects: depth of field, chromatic aberration, lens
+  dispersion, soft shadows, ambient occlusion, and a built-in denoiser
+- A full material system: metallic, glossy, glass, emissive surfaces; textures
+  and displacement mapped onto fractals — including **HDR textures**, so real
+  HDRI environment maps light and reflect off your scenes with true high-dynamic
+  range
+- Atmosphere on demand: volumetric fog (by distance or by iteration depth),
+  animated clouds, glow, and orbit trap lights hidden inside the fractals
+  themselves
+- Photographic post-processing: brightness, contrast, vibrance, curves, tone
+  mapping — finish the image without leaving the program
 
-![image](https://cloud.githubusercontent.com/assets/11696990/13788910/173cf11a-eae2-11e5-884e-f1d03924a5f3.png)
+**Render big, render together**
+- Two rendering engines — CPU and OpenCL — producing identical images; throw
+  all your graphics cards at one frame
+- **Network Rendering**: turn every machine in the house into one render farm
+- Fully headless rendering from the command line, for servers and render farms
+
+**Animate and export**
+- Keyframe animation of (almost) every parameter, with smooth spline
+  interpolation, or let the music write the keyframes for you
+- Fly through your fractals interactively — with the mouse or **with a
+  gamepad** — and turn the flight into a camera animation
+- A rendering queue for overnight image batches and full animations
+- Image formats with real HDR: JPEG XL, OpenEXR, Radiance HDR, plus the usual
+  PNG, JPEG, TIFF and BMP
+- Export meshes (.ply) or voxel layers to **3D print** your fractals
+- Create for VR headsets: 360° equirectangular and fisheye panoramas with
+  stereo modes (side-by-side, top-bottom, anaglyph, per-eye)
+
+**A program that respects your time**
+- Built-in HTML user manual with a (?) button next to the options — help
+  where you actually need it
+- Interface available in 8 languages
+- Undo/redo everywhere, thumbnail browser with hundreds of ready-made
+  example scenes
+
+## Screenshots
+
 ![image](https://user-images.githubusercontent.com/11696990/52135525-4c3ad100-2646-11e9-920b-770747cb90c0.png)
 
-## Keyboard shortcuts
+![Test Render](https://raw.githubusercontent.com/buddhi1980/mandelbulber2/wiki/assets/images/mandelbulberTestrender.jpg)
 
-In render window:
+## Download
 
-  - <kbd>Shift</kbd>+<kbd>Up</kbd> or <kbd>Q</kbd> / <kbd>Shift</kbd>+<kbd>Down</kbd> or <kbd>Z</kbd>: Move Camera Forward / Backward
-  - <kbd>Shift</kbd>+<kbd>Left</kbd> or <kbd>A</kbd> / <kbd>Shift</kbd>+<kbd>Right</kbd> or <kbd>D</kbd>: Move Camera Left / Right
-  - <kbd>W</kbd> / <kbd>S</kbd>: Move Camera Up / Down
-  - <kbd>Up</kbd> / <kbd>Down</kbd> / <kbd>Left</kbd> / <kbd>Right</kbd>: Rotate Camera
-  - <kbd>Ctrl</kbd>+(<kbd>Left</kbd> / <kbd>Right</kbd>): Roll Camera Left / Right
+Grab the latest release from the
+[Releases page](https://github.com/buddhi1980/mandelbulber2/releases/latest).
+Ready-to-run packages:
 
-## Building and Deploying 
+| Platform | Package |
+| --- | --- |
+| Windows | Setup installer or standalone zip |
+| macOS | DMG (Apple Silicon) |
+| Linux | AppImage, plus [AUR packages](https://aur.archlinux.org/packages/mandelbulber2/) and scripts in [deploy/linux](mandelbulber2/deploy/linux) |
 
-Download the latest stable version from [Releases](https://github.com/buddhi1980/mandelbulber2/releases) or clone git repository for actual development version.
+## Documentation
 
-After downloading, unpack the file and follow our instructions from the [README](https://raw.githubusercontent.com/buddhi1980/mandelbulber2/master/mandelbulber2/deploy/README) file.
-Please see additional information in [mandelbulber2/deploy](mandelbulber2/deploy) folder.
+- **In-app manual**: press <kbd>Ctrl</kbd>+<kbd>H</kbd> — the full HTML handbook
+  ships with the program, including a chapter on building scenes with the
+  Objects Tree
+- [Manual sources](https://github.com/buddhi1980/mandelbulber_doc) — the LaTeX
+  sources of the handbook, contributions welcome
+- [Video tutorials](https://www.youtube.com/playlist?list=PLOwamUnstvZF0Y9sjxvwHNvrHHF1ZzFql)
 
-## Easy Preparation for Development
+## Building from source
 
-The software is natively developed using Qt Creator for Linux (Debian or Ubuntu).
+Requirements: Qt >= 6.4, a C++17 compiler; optional OpenCL SDK for GPU rendering.
 
-The file [mandelbulber2/qmake/mandelbulber.pro](https://github.com/buddhi1980/mandelbulber2/blob/master/mandelbulber2/qmake/mandelbulber.pro) specifies the build system configuration for Qt Creator. To be able to compile the program, the host operating system requires preparation:
+1. Clone the repository (or download a
+   [release tarball](https://github.com/buddhi1980/mandelbulber2/releases))
+2. Follow the instructions in
+   [mandelbulber2/deploy/README](mandelbulber2/deploy/README)
+3. Linux shortcuts: environment-preparation scripts in
+   [mandelbulber2/tools](mandelbulber2/tools/prepare_for_dev_debian_testing.sh)
+4. Windows: an MSVC solution is provided in the `msvc` directory
 
-Use the following scripts to prepare your Linux environment for development.
-These scripts install all dependencies, compile the program, and create symbolic links in /usr/share/mandelbulber to your working directory.
+The canonical Qt Creator project file is
+[mandelbulber2/qmake/mandelbulber-opencl.pro](mandelbulber2/qmake/mandelbulber-opencl.pro).
 
-[Prepare Debian for Development](https://github.com/buddhi1980/mandelbulber2/blob/master/mandelbulber2/tools/prepare_for_dev_debian_testing.sh)
+## Community
 
-[Prepare Ubuntu for Development](https://github.com/buddhi1980/mandelbulber2/blob/master/mandelbulber2/tools/prepare_for_dev_ubuntu.sh)
+- **[Facebook group](https://www.facebook.com/groups/mandelbulbers)** — the
+  main gathering place: share renders, ask questions, get feedback
+- [Official website](https://mandelbulber.com) — news, galleries, examples
+- [Image gallery](http://krzysztofmarczak.deviantart.com/gallery/) by the author
 
-[Arch Linux AUR Package (Current release)](https://aur.archlinux.org/packages/mandelbulber2/)
+## Support the project
 
-[Arch Linux AUR Package (Current git snapshot)](https://aur.archlinux.org/packages/mandelbulber2-git/)
-
-[Arch Linux AUR Package (Current git snapshot with opencl support)](https://aur.archlinux.org/packages/mandelbulber2-opencl-git/)
-
-In addition, there exists an MSVC Solution located in this git package. The solution accommodates all dependencies with NUGET for autonomous compilation of OpenCL accelerated binary.
-
-The system requires the QT5 framework in conjunction with LZO for real-time data compression and GSL for scientific resources.
-
-## Official partners
-
-[I-love-chaos](http://ilc.fractalforums.com)
-
-[![I-love-chaos](http://ilc.fractalforums.com/img/thumbnail/img/ilc-128x128.png)](http://ilc.fractalforums.com)
-
-## Resources
-
-[Video tutorials](https://www.youtube.com/playlist?list=PLOwamUnstvZF0Y9sjxvwHNvrHHF1ZzFql)
-
-[Image Gallery](http://krzysztofmarczak.deviantart.com/gallery/)
-
-[Forum](https://fractalforums.org/mandelbulber/14)
-
-[Forum Gallery](http://www.fractalforums.com/index.php?action=gallery;cat=51)
-
-[Compiled Binaries](http://sourceforge.net/projects/mandelbulber/)
-
-[Coverity Scan](http://scan.coverity.com/projects/4723?tab=overview)
-
-![Open Hub](https://www.openhub.net/p/mandelbulber2/widgets/project_thin_badge.gif)
+Mandelbulber is developed in spare time. If it brings you joy, consider
+supporting its development:
+[patreon.com/krzysztofmarczak](https://www.patreon.com/cw/krzysztofmarczak)
 
 ## License
 
-GNU GPL v3
+GNU GPL v3.
