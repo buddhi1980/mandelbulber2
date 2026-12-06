@@ -128,7 +128,9 @@ private:
 		double depth = 0.0;
 		double distThresh = 0.0;
 		int objectId = 0;
-		int seqIndex = 0;
+		// -1 means "no fractal sequence identified for this hit" (primitives and rays that
+		// resolved nothing). Consumers must check it before using the sequence.
+		int seqIndex = -1;
 		bool hasTransformedPoint = false;
 		bool found = false;
 		;
@@ -179,13 +181,16 @@ private:
 		double lastDist;
 		double delta; // initial step distance for shaders based on distance form camera
 		double depth;
-		sStep *stepBuff;
-		int stepCount;
-		int objectId;
-		int seqIndex;
+		sStep *stepBuff = nullptr;
+		int stepCount = 0;
+		// identification of the hit object; seqIndex -1 means that no fractal sequence belongs
+		// to the hit (a primitive, or a ray that resolved no object) - shaders must check it
+		// before asking for a sequence
+		int objectId = -1;
+		int seqIndex = -1;
 		bool hasTransformedPoint = false;
-		bool invertMode;
-		cMaterial *material;
+		bool invertMode = false;
+		cMaterial *material = nullptr;
 		sRGBFloat texDiffuse;
 		sRGBFloat texColor;
 		sRGBFloat texLuminosity;
@@ -223,6 +228,11 @@ private:
 	void PrepareReflectionBuffer();
 	void PrepareObjectStack();
 	void RayMarching(sRayMarchingIn &in, sRayMarchingInOut *inOut, sRayMarchingOut *out) const;
+	// Takes the object identification (objectId / fractal sequence / local point) from a
+	// distance query. Queries that resolved no scene object are ignored, so a ray hit keeps
+	// the identification of the surface it really hit instead of getting a fractured state
+	// (a real objectId combined with a missing fractal sequence).
+	void UpdateHitObject(const sDistanceOut &distanceOut, sRayMarchingOut *out) const;
 	double CalcDistThresh(CVector3 point) const;
 	double CalcDelta(CVector3 point) const;
 	static double IterOpacity(

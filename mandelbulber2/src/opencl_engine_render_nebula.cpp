@@ -66,6 +66,7 @@ void cOpenClEngineRenderNebula::SetParameters(
 	for (int s = 0; s < hybridSequences.GetNumberOfSequences(); s++)
 	{
 		const cHybridFractalSequences::sSequence *seq = hybridSequences.GetSequence(s);
+		if (!seq) continue;
 		for (int f = 0; f < seq->numberOfFractalsInTheSequence; f++)
 		{
 			const cHybridFractalSequences::sFractalData &fractData = seq->fractData[f];
@@ -136,6 +137,7 @@ void cOpenClEngineRenderNebula::SetParameters(
 	for (int s = 0; s < hybridSequences.GetNumberOfSequences(); s++)
 	{
 		const cHybridFractalSequences::sSequence *seq = hybridSequences.GetSequence(s);
+		if (!seq) continue;
 		if (seq->isHybrid)
 		{
 			isHybrid = true;
@@ -153,7 +155,11 @@ void cOpenClEngineRenderNebula::SetParameters(
 
 	definesCollector += " -DNEBULA_MODE";
 
-	maxiter = hybridSequences.GetSequence(0)->length;
+	// A scene without any fractal sequence (primitives only, or an empty tree) has no
+	// sequence 0. Keep a minimal positive value: maxiter feeds the kernel define and the
+	// brightness normalization (divided by sqrt(maxiter)), so it must not be 0.
+	const cHybridFractalSequences::sSequence *firstNebulaSeq = hybridSequences.GetSequence(0);
+	maxiter = (firstNebulaSeq != nullptr && firstNebulaSeq->length > 0) ? firstNebulaSeq->length : 1;
 	definesCollector += " -DMAX_ITERATIONS=" + QString::number(maxiter);
 
 	if (paramRender->common.foldings.boxEnable) definesCollector += " -DBOX_FOLDING";

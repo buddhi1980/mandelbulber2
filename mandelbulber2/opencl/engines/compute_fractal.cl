@@ -124,6 +124,13 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 	// fractalIndex is the local index of the first formula in this sequence
 	// - used only for defaultFractal and initialScale, not updated per iteration
 	int fractalIndex = seqArray[0];
+	// A table may legitimately start with the legacy 'none' marker (-1): the main loop
+	// terminates the orbit on it, but the default-fractal lookup below must not read outside
+	// of the sequence data (same protection as the CPU Compute() has).
+	if (fractalIndex < 0 || fractalIndex >= seq->numberOfFractalsInTheSequence)
+	{
+		fractalIndex = 0;
+	}
 	// globalFractalIndex is used to index fractalsArray (global across all sequences)
 	int globalFractalIndex = fractalIndex + seq->formulaBaseIndex;
 
