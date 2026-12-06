@@ -547,25 +547,31 @@ void cOpenClEngineRenderFractal::SetParametersForDistanceEstimationMethod(
 	}
 	if (useAnalyticDEType) definesCollector += " -DANALYTIC_DE";
 
-	// Check if any boolean nodes exist in the node tree (after BuildNodesData)
-	for (const auto &node : renderData->nodesDataForRendering)
+	// Check if any boolean nodes exist in the node tree (after BuildNodesData).
+	// Some UI paths (view reset, trace behind) call SetParameters with a null
+	// renderData, so the node scan must be guarded; without scene nodes there
+	// is nothing to detect and the flags simply stay false.
+	if (renderData)
 	{
-		if (node.type == enumNodeType::booleanAdd || node.type == enumNodeType::booleanMul
-				|| node.type == enumNodeType::booleanSub)
+		for (const auto &node : renderData->nodesDataForRendering)
 		{
-			hasBooleanNodes = true;
-		}
-		if (node.type == enumNodeType::booleanSub)
-		{
-			hasBooleanSub = true;
-		}
-		if (node.type == enumNodeType::booleanMul)
-		{
-			hasBooleanMul = true;
-		}
-		if (node.type == enumNodeType::hybrid)
-		{
-			hasHybridNodes = true;
+			if (node.type == enumNodeType::booleanAdd || node.type == enumNodeType::booleanMul
+					|| node.type == enumNodeType::booleanSub)
+			{
+				hasBooleanNodes = true;
+			}
+			if (node.type == enumNodeType::booleanSub)
+			{
+				hasBooleanSub = true;
+			}
+			if (node.type == enumNodeType::booleanMul)
+			{
+				hasBooleanMul = true;
+			}
+			if (node.type == enumNodeType::hybrid)
+			{
+				hasHybridNodes = true;
+			}
 		}
 	}
 
