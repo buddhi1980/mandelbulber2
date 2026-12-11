@@ -24,11 +24,32 @@ cHybridFractalSequences::cHybridFractalSequences()
 	// TODO Auto-generated constructor stub
 }
 
+// Sets hybridSequenceIndex of the node that owns a sequence: the standalone fractal node
+// given by its position (nodeIndex >= 0), or the hybrid node looked up by its tree id.
+// A negative sequenceIndex marks a node without a usable sequence.
+static void setNodeSequenceIndex(std::vector<cObjectsTree::sNodeDataForRendering> &nodes,
+	int nodeIndex, int hybridNodeId, int sequenceIndex)
+{
+	if (nodeIndex >= 0 && nodeIndex < static_cast<int>(nodes.size()))
+	{
+		nodes[nodeIndex].hybridSequenceIndex = sequenceIndex;
+		return;
+	}
+	for (cObjectsTree::sNodeDataForRendering &n : nodes)
+	{
+		if (n.id == hybridNodeId)
+		{
+			n.hybridSequenceIndex = sequenceIndex;
+			return;
+		}
+	}
+}
+
 void cHybridFractalSequences::CreateSequences(std::shared_ptr<const cParameterContainer> generalPar,
 	std::shared_ptr<const cFractalContainer> fractPar,
-	const std::vector<cObjectsTree::sNodeDataForRendering> &_objectsNodes)
+	std::vector<cObjectsTree::sNodeDataForRendering> &nodes)
 {
-	objectsNodes = _objectsNodes;
+	objectsNodes = nodes;
 	PrepareData(generalPar, fractPar);
 
 	// create sequences based on objects tree
@@ -96,14 +117,7 @@ void cHybridFractalSequences::CreateSequences(std::shared_ptr<const cParameterCo
 			if (formulaIndices.empty() && !singleFractal)
 			{
 				// Mark the hybrid node as not having a valid sequence
-				for (auto &n : objectsNodes)
-				{
-					if (n.id == hybridNodeId)
-					{
-						n.hybridSequenceIndex = -1;
-						break;
-					}
-				}
+				setNodeSequenceIndex(objectsNodes, -1, hybridNodeId, -1);
 				hybridNodeEntered = false;
 				formulaIndices.clear();
 				levelOfHybrid = -1;
@@ -137,11 +151,25 @@ void cHybridFractalSequences::CreateSequences(std::shared_ptr<const cParameterCo
 
 			sequences.push_back(sequence);
 
+			// Publish the index of the sequence that was really created. cObjectsTree numbers
+			// hybrid and standalone fractal nodes while walking the tree; a hybrid that ends up
+			// without formulas produces no sequence at all, which would shift every following
+			// index and make nodes reference a wrong or non-existing sequence (GetSequence()
+			// then returns nullptr and the object silently disappears / shading gets invalid
+			// data). Here the numbering is derived from sequences.size(), so it always matches.
+			setNodeSequenceIndex(objectsNodes, singleFractal ? nodeIndex : -1, hybridNodeId,
+				static_cast<int>(sequences.size()) - 1);
+
 			hybridNodeEntered = false;
 			formulaIndices.clear();
 			levelOfHybrid = -1;
 		}
 	}
+
+	// Hand the corrected sequence indexes back to the caller: the same node list is used by
+	// the CPU distance traversal and by the OpenCL buffer builder, and both resolve
+	// hybridSequenceIndex against this object's sequences.
+	nodes = objectsNodes;
 
 	// DebugOutput();
 }

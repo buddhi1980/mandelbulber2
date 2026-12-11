@@ -56,6 +56,7 @@
 #include "settings.hpp"
 #include "system.hpp"
 #include "system_directories.hpp"
+#include "texture.hpp"
 #include "write_log.hpp"
 
 QString Test::testFolder()
@@ -382,6 +383,140 @@ void Test::testFlight() const
 		QVERIFY2(flightAnimation->slotRenderFlight(), "flight render failed.");
 }
 
+// keyframe interpolation with linearly extrapolated end points (issue #695)
+void Test::testMorphSplineEnds() const
+{
+	using namespace parameterContainer;
+	if (IsBenchmarking()) return;
+
+	const int subFrames = 100;
+	const QList<double> plainValues = {-1.0, 1.0, 4.0, 0.0, 3.0, -2.0, 1.0};
+	const QList<double> angleValues = {170.0, -170.0, -150.0, -120.0, -100.0, -90.0, -80.0};
+	const int n = plainValues.size();
+	const int lastFrame = (n - 1) * subFrames;
+
+	struct sCase
+	{
+		enumMorphType type;
+		bool angular;
+		bool spline;
+		cMorph::gslSplineType gslType;
+	};
+	const QList<sCase> cases = {{morphCatMullRom, false, false, cMorph::gslSplineAkima},
+		{morphCatMullRomAngle, true, false, cMorph::gslSplineAkima},
+		{morphAkima, false, true, cMorph::gslSplineAkima},
+		{morphAkimaAngle, true, true, cMorph::gslSplineAkima},
+		{morphCubic, false, true, cMorph::gslSplineCubic},
+		{morphSteffen, false, true, cMorph::gslSplineSteffen},
+		{morphSteffenAngle, true, true, cMorph::gslSplineSteffen}};
+
+	for (const sCase &c : cases)
+	{
+		const QList<double> &values = c.angular ? angleValues : plainValues;
+
+		// the same data as cKeyframes::InterpolateSingleParameter() makes: the last keyframe has
+		// one sub-frame
+		auto fillMorph = [&](cMorph &morph, bool extrapolate)
+		{
+			morph.SetExtrapolateEnds(extrapolate);
+			for (int k = 0; k < n; k++)
+			{
+				cOneParameter par;
+				par.Set(0.0, valueDefault);
+				par.Set(values[k], valueActual);
+				par.SetMorphType(c.type);
+				morph.AddData(k, k < n - 1 ? subFrames : 1, par);
+			}
+		};
+		cMorph morphOff;
+		cMorph morphOn;
+		fillMorph(morphOff, false);
+		fillMorph(morphOn, true);
+		auto valueAt = [](cMorph &morph, int frame)
+		{ return morph.Interpolate(frame).Get<double>(valueActual); };
+
+		// option off: identical to the original algorithm, which repeats the end values
+		for (int frame = 0; frame <= lastFrame; frame++)
+		{
+			const int key = frame / subFrames;
+			const double factor = double(frame % subFrames) / subFrames;
+			auto v = [&](int k) { return values[qBound(0, k, n - 1)]; };
+			double expected;
+			if (!c.spline)
+			{
+				expected = cMorph::CatmullRomInterpolate(
+					factor, v(key - 1), v(key), v(key + 1), v(key + 2), c.angular);
+			}
+			else
+			{
+				auto sub = [&](int k) { return double(k == n - 1 ? 1 : subFrames); };
+				const double base = sub(key);
+				double x[6];
+				x[2] = 0.0;
+				x[3] = 1.0;
+				x[4] = x[3] + sub(qMin(key + 1, n - 1)) / base;
+				x[5] = x[4] + sub(qMin(key + 2, n - 1)) / base;
+				x[1] = x[2] - sub(qMax(key - 1, 0)) / base;
+				x[0] = x[1] - sub(qMax(key - 2, 0)) / base;
+				expected = morphOff.GslSplineInterpolate(factor, x, v(key - 2), v(key - 1), v(key),
+					v(key + 1), v(key + 2), v(key + 3), c.gslType, c.angular);
+			}
+			QVERIFY2(valueAt(morphOff, frame) == expected, QString("type %1 frame %2: %3 instead of %4")
+																											 .arg(c.type)
+																											 .arg(frame)
+																											 .arg(valueAt(morphOff, frame))
+																											 .arg(expected)
+																											 .toStdString()
+																											 .c_str());
+		}
+
+		// option on: interior segments which don't reach beyond the ends are unchanged
+		const int reach = c.spline ? 2 : 1; // keyframes needed before the segment start
+		for (int key = reach; key < n - 1 - reach; key++)
+		{
+			for (int frame = key * subFrames; frame < (key + 1) * subFrames; frame++)
+			{
+				QVERIFY2(valueAt(morphOn, frame) == valueAt(morphOff, frame),
+					QString("type %1 frame %2 changed").arg(c.type).arg(frame).toStdString().c_str());
+			}
+		}
+
+		// option on: the slope at the first and last keyframe is the slope of the end segment
+		auto angleDelta = [&](double a, double b)
+		{
+			double d = a - b;
+			if (c.angular) d = remainder(d, 360.0);
+			return d;
+		};
+		const double slopeFirst = angleDelta(valueAt(morphOn, 1), valueAt(morphOn, 0)) * subFrames;
+		const double slopeLast =
+			angleDelta(valueAt(morphOn, lastFrame), valueAt(morphOn, lastFrame - 1)) * subFrames;
+		const double segmentFirst = angleDelta(values[1], values[0]);
+		const double segmentLast = angleDelta(values[n - 1], values[n - 2]);
+		const double slopeFirstOff = angleDelta(valueAt(morphOff, 1), valueAt(morphOff, 0)) * subFrames;
+		qDebug() << "type" << c.type << "first slope off/on/segment" << slopeFirstOff << slopeFirst
+						 << segmentFirst << "last slope on/segment" << slopeLast << segmentLast;
+		// a natural cubic spline only approaches the segment slope; the others match it
+		const double tolerance = c.type == morphCubic ? 0.25 : 0.05;
+		if (c.type == morphCubic)
+			QVERIFY(fabs(slopeFirst - segmentFirst) < fabs(slopeFirstOff - segmentFirst));
+		QVERIFY2(fabs(slopeFirst - segmentFirst) < tolerance * fabs(segmentFirst),
+			QString("type %1 first slope %2, expected about %3")
+				.arg(c.type)
+				.arg(slopeFirst)
+				.arg(segmentFirst)
+				.toStdString()
+				.c_str());
+		QVERIFY2(fabs(slopeLast - segmentLast) < tolerance * fabs(segmentLast),
+			QString("type %1 last slope %2, expected about %3")
+				.arg(c.type)
+				.arg(slopeLast)
+				.arg(segmentLast)
+				.toStdString()
+				.c_str());
+	}
+}
+
 void Test::testKeyframeWrapper() const
 {
 	if (IsBenchmarking())
@@ -443,6 +578,45 @@ void Test::testKeyframe() const
 		testKeyframeAnimation->slotRenderKeyframes();
 	else
 		QVERIFY2(testKeyframeAnimation->slotRenderKeyframes(), "keyframe render failed.");
+}
+
+void Test::settingsAuthorText() const
+{
+	// author text added to the description of saved settings (issue #299)
+	const QDateTime first(QDate(2026, 11, 21), QTime(14, 5));
+	const QDateTime second(QDate(2027, 1, 2), QTime(9, 30));
+	const QString author("by tester %date% %time%");
+
+	QCOMPARE(cSettings::AddAuthorTextToDescription("scene", "", first), QString("scene"));
+	QCOMPARE(cSettings::AddAuthorTextToDescription("scene", "  ", first), QString("scene"));
+	QCOMPARE(cSettings::AddAuthorTextToDescription("", author, first),
+		QString("by tester 2026-11-21 14:05"));
+	QCOMPARE(cSettings::AddAuthorTextToDescription("scene\nmore", author, first),
+		QString("scene\nmore\nby tester 2026-11-21 14:05"));
+	QCOMPARE(cSettings::AddAuthorTextToDescription("scene\n", author, first),
+		QString("scene\nby tester 2026-11-21 14:05"));
+
+	// saving again updates the date of the earlier line instead of adding a second one
+	const QString saved = cSettings::AddAuthorTextToDescription("scene", author, first);
+	QCOMPARE(cSettings::AddAuthorTextToDescription(saved, author, second),
+		QString("scene\nby tester 2027-01-02 09:30"));
+	QCOMPARE(cSettings::AddAuthorTextToDescription(saved, author, first), saved);
+
+	// text without tokens is added once
+	QCOMPARE(
+		cSettings::AddAuthorTextToDescription("by tester", "by tester", first), QString("by tester"));
+	// a line that only contains the author text is not a match
+	QCOMPARE(cSettings::AddAuthorTextToDescription("made by tester", "by tester", first),
+		QString("made by tester\nby tester"));
+	// regular expression characters in the author text are taken literally
+	QCOMPARE(cSettings::AddAuthorTextToDescription("a.b (c)", "a.b (c)", first), QString("a.b (c)"));
+	QCOMPARE(cSettings::AddAuthorTextToDescription("axb (c)", "a.b (c)", first),
+		QString("axb (c)\na.b (c)"));
+
+	// a line looking like a section header would end the description when loading
+	const QString cc = cSettings::AddAuthorTextToDescription("scene", "[CC BY 4.0]", first);
+	QCOMPARE(cc, QString("scene\n[CC BY 4.0] "));
+	QCOMPARE(cSettings::AddAuthorTextToDescription(cc, "[CC BY 4.0]", second), cc);
 }
 
 void Test::renderSimpleWrapper() const
@@ -780,4 +954,107 @@ void Test::ensureFileExtension() const
 	QCOMPARE(EnsureFileExtension("my.ply.d/mesh", "ply"), QString("my.ply.d/mesh.ply"));
 	QCOMPARE(EnsureFileExtension("mesh_ply", "ply"), QString("mesh_ply.ply"));
 	QCOMPARE(EnsureFileExtension("", "ply"), QString(""));
+}
+
+void Test::animatedTextureFrames() const
+{
+	// speed of animated textures (issue #704): 1.0 keeps the animation frame number, with or
+	// without blending
+	for (int frame = 0; frame < 1000; frame++)
+	{
+		for (bool blend : {false, true})
+		{
+			const sAnimatedTextureFrames frames = AnimatedTextureFrames(frame, 1.0, blend);
+			QCOMPARE(frames.first, frame);
+			QCOMPARE(frames.second, frame);
+			QCOMPARE(frames.weight, 0.0);
+		}
+	}
+
+	// without blending: clean integer steps
+	const int half[] = {0, 0, 1, 1, 2, 2, 3, 3};
+	for (int frame = 0; frame < 8; frame++)
+	{
+		const sAnimatedTextureFrames frames = AnimatedTextureFrames(frame, 0.5, false);
+		QCOMPARE(frames.first, half[frame]);
+		QCOMPARE(frames.second, half[frame]);
+		QCOMPARE(frames.weight, 0.0);
+	}
+	QCOMPARE(AnimatedTextureFrames(3, 2.0, false).first, 6);
+	QCOMPARE(AnimatedTextureFrames(5, 0.0, false).first, 0);
+	QCOMPARE(AnimatedTextureFrames(100, 0.29, false).first, 29);
+	QCOMPARE(AnimatedTextureFrames(9, 0.1, false).first, 0);
+	QCOMPARE(AnimatedTextureFrames(10, 0.1, false).first, 1);
+
+	// with blending: the two neighbouring images, weighted by the fractional position
+	for (int frame = 0; frame < 8; frame++)
+	{
+		const sAnimatedTextureFrames frames = AnimatedTextureFrames(frame, 0.5, true);
+		QCOMPARE(frames.first, half[frame]);
+		if (frame % 2 == 0)
+		{
+			QCOMPARE(frames.second, frames.first);
+			QCOMPARE(frames.weight, 0.0);
+		}
+		else
+		{
+			QCOMPARE(frames.second, frames.first + 1);
+			QCOMPARE(frames.weight, 0.5);
+		}
+	}
+	sAnimatedTextureFrames frames = AnimatedTextureFrames(9, 0.25, true);
+	QCOMPARE(frames.first, 2);
+	QCOMPARE(frames.second, 3);
+	QCOMPARE(frames.weight, 0.25);
+	frames = AnimatedTextureFrames(100, 0.29, true); // 28.999... is image 29, not a blend
+	QCOMPARE(frames.first, 29);
+	QCOMPARE(frames.weight, 0.0);
+	frames = AnimatedTextureFrames(5, 0.0, true);
+	QCOMPARE(frames.first, 0);
+	QCOMPARE(frames.weight, 0.0);
+}
+
+void Test::textureBlend() const
+{
+	// blending two images of an animated texture (issue #704)
+	QString dir = testFolder() + QDir::separator() + "texture_blend";
+	QDir(dir).removeRecursively();
+	QVERIFY(QDir().mkpath(dir));
+	const QColor colors[] = {QColor(200, 0, 40), QColor(0, 100, 240)};
+	for (int i = 0; i < 2; i++)
+	{
+		QImage image(4, 4, QImage::Format_RGB888);
+		image.fill(colors[i]);
+		QVERIFY(image.save(dir + QDir::separator() + QString("tex%1.png").arg(i, 4, 10, QChar('0'))));
+	}
+	const QString pattern = dir + QDir::separator() + "tex%%%%.png";
+
+	cTexture first(pattern, cTexture::useMipmaps, 0, true, false);
+	const cTexture second(pattern, cTexture::useMipmaps, 1, true, false);
+	QVERIFY(first.IsLoaded());
+	QVERIFY(second.IsLoaded());
+	const QString firstName = first.GetFileName();
+
+	cTexture blended = first;
+	blended.Blend(second, 0.25f, cTexture::useMipmaps);
+	QVERIFY(blended.GetFileName() != firstName);
+	QVERIFY(blended.GetFileName() != second.GetFileName());
+	for (int y = 0; y < 4; y++)
+	{
+		for (int x = 0; x < 4; x++)
+		{
+			const sRGBFloat a = first.FastPixel(x, y);
+			const sRGBFloat b = second.FastPixel(x, y);
+			const sRGBFloat c = blended.FastPixel(x, y);
+			QVERIFY(qAbs(c.R - (a.R * 0.75f + b.R * 0.25f)) < 1e-6f);
+			QVERIFY(qAbs(c.G - (a.G * 0.75f + b.G * 0.25f)) < 1e-6f);
+			QVERIFY(qAbs(c.B - (a.B * 0.75f + b.B * 0.25f)) < 1e-6f);
+		}
+	}
+
+	// the same image (a texture which is not animated) is not changed
+	cTexture same = first;
+	same.Blend(first, 0.5f, cTexture::useMipmaps);
+	QCOMPARE(same.GetFileName(), firstName);
+	QCOMPARE(same.FastPixel(1, 1).R, first.FastPixel(1, 1).R);
 }

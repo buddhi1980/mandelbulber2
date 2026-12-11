@@ -103,9 +103,16 @@ public:
 		}
 	};
 
+	// Builds one sequence per hybrid node and per standalone fractal node.
+	// generalPar/par: global and per-fractal parameter containers used for the sequence data.
+	// nodes: rendering nodes of the objects tree. It is an in/out argument: the function
+	// writes back the sequence index that each node really owns (hybridSequenceIndex, -1 for
+	// nodes without a sequence), because the numbering pre-assigned by cObjectsTree can be
+	// wrong when a hybrid produces no sequence. Every consumer (CPU distance traversal,
+	// OpenCL buffers) must use the returned numbering.
 	void CreateSequences(std::shared_ptr<const cParameterContainer> generalPar,
 		std::shared_ptr<const cFractalContainer> par,
-		const std::vector<cObjectsTree::sNodeDataForRendering> &_objectsNodes);
+		std::vector<cObjectsTree::sNodeDataForRendering> &nodes);
 	sSequence *GetSequence(int seqIndex)
 	{
 		return (seqIndex >= 0 && seqIndex < static_cast<int>(sequences.size())) ? &sequences[seqIndex]

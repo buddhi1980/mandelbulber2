@@ -700,6 +700,27 @@ double cRenderWorker::CalcDelta(CVector3 point) const
 	return delta;
 }
 
+// Move the identification of the hit (which object, which fractal sequence, which local
+// point) from a distance query into the ray-marching result.
+//
+// The refinement phases of RayMarching() re-sample the scene around the found surface: the
+// binary search can overshoot a thin surface into empty space, and the invertMode /
+// iterThreshMode corrections probe points that are not on any object. Such a query resolves
+// no object (the distance code only clamps objectId to 0 to keep it indexable), so copying
+// it blindly would leave the hit with a valid objectId but with a missing fractal sequence -
+// the inconsistent state that made the shaders look up a sequence that does not exist.
+// Keeping the last identification that resolved an object avoids that.
+void cRenderWorker::UpdateHitObject(const sDistanceOut &distanceOut, sRayMarchingOut *out) const
+{
+	if (distanceOut.hasTransformedPoint || distanceOut.seqIndex >= 0)
+	{
+		out->objectId = distanceOut.objectId;
+		out->seqIndex = distanceOut.seqIndex;
+		out->transformedPoint = distanceOut.transformedPoint;
+		out->hasTransformedPoint = distanceOut.hasTransformedPoint;
+	}
+}
+
 // Adaptive raymarching using SDF (Signed Distance Field) distance estimation.
 // Steps along the ray, querying the fractal scene at each position to find
 // the closest surface. Uses an adaptive step size based on the estimated
@@ -736,6 +757,10 @@ void cRenderWorker::RayMarching(
 	(*inOut->buffCount) = 0;
 	double distThresh = 0;
 	out->objectId = 0;
+	// -1 = no fractal sequence identified yet. It is replaced by the first distance query
+	// that resolved an object. Primitives legitimately have no sequence, so -1 must stay a
+	// valid value that the shaders handle (see UpdateHitObject()).
+	out->seqIndex = -1;
 	out->transformedPoint = in.start + in.direction * in.minScan;
 	out->hasTransformedPoint = false;
 
@@ -787,10 +812,7 @@ void cRenderWorker::RayMarching(
 			dist = distThresh * 1.99 - dist;
 			if (dist < 0.0) dist = 0.0;
 		}
-		out->objectId = distanceOut.objectId;
-		out->seqIndex = distanceOut.seqIndex;
-		out->transformedPoint = distanceOut.transformedPoint;
-		out->hasTransformedPoint = distanceOut.hasTransformedPoint;
+		UpdateHitObject(distanceOut, out);
 
 		//-------------------- 4.18us for Calculate distance --------------
 
@@ -910,10 +932,9 @@ void cRenderWorker::RayMarching(
 				if (dist < 0.0) dist = 0.0;
 			}
 
-			out->objectId = distanceOut.objectId;
-			out->seqIndex = distanceOut.seqIndex;
-			out->transformedPoint = distanceOut.transformedPoint;
-			out->hasTransformedPoint = distanceOut.hasTransformedPoint;
+			// Keep the identification of the surface that was actually hit: the refinement
+			// steps may sample points where no object was resolved.
+			UpdateHitObject(distanceOut, out);
 
 			data->statistics.histogramIterations.Add(distanceOut.iters);
 			data->statistics.totalNumberOfIterations += distanceOut.totalIters;
@@ -942,10 +963,9 @@ void cRenderWorker::RayMarching(
 				distThresh *= distanceOut.detailLevelMultiplier;
 			}
 
-			out->objectId = distanceOut.objectId;
-			out->seqIndex = distanceOut.seqIndex;
-			out->transformedPoint = distanceOut.transformedPoint;
-			out->hasTransformedPoint = distanceOut.hasTransformedPoint;
+			// The backed-off point may be outside of any object; keep the identification of
+			// the real hit in that case (see UpdateHitObject()).
+			UpdateHitObject(distanceOut, out);
 		}
 	}
 

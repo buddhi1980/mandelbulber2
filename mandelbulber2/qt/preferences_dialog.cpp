@@ -674,4 +674,28 @@ void cPreferencesDialog::on_pushButton_select_clang_format_path_clicked()
 	}
 }
 
+// Deletes the cache of compiled OpenCL programs (Mandelbulber build cache
+// and NVIDIA driver compute cache). Kernels are recompiled on next render.
+void cPreferencesDialog::on_pushButton_clear_opencl_cache_clicked() const
+{
+	// count cached build files for the confirmation message
+	QDir openclCacheDir(systemDirectories.GetOpenCLCacheFolder());
+	openclCacheDir.setFilter(QDir::Files | QDir::NoDotAndDotDot);
+	const int openclCacheFileCount = openclCacheDir.count();
+
+	// confirmation dialog before clearing, same convention as thumbnail cache
+	QMessageBox::StandardButton reply;
+	reply = QMessageBox::question(nullptr, QObject::tr("Are you sure to clear the OpenCL cache?"),
+		QObject::tr("Are you sure to clear the OpenCL cache?\nThere are currently %1 files cached. "
+								"These will be deleted and recompiled during the next render, which "
+								"takes extra time.\nClear now?")
+			.arg(openclCacheFileCount),
+		QMessageBox::Yes | QMessageBox::No);
+
+	if (reply == QMessageBox::Yes)
+	{
+		cOpenClEngine::DeleteKernelCache();
+	}
+}
+
 #endif

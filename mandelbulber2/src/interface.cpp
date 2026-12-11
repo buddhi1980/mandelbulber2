@@ -670,7 +670,7 @@ void cInterface::StartRender(bool noUndo)
 
 	DisableJuliaPointMode();
 
-	int temporaryScale = int(pow(int(2), gPar->Get<int>("temporary_scale")));
+	int temporaryScale = cRenderJob::GetTemporaryScaleFactor(gPar);
 	timerForAbortWarnings.start();
 
 	cRenderJob *renderJob = new cRenderJob(gPar, gParFractal, mainImage, temporaryScale, &stopRequest,
@@ -1040,14 +1040,16 @@ void cInterface::ResetView(QWidget *navigationWidget,
 	cHybridFractalSequences fractals;
 	fractals.CreateSequences(parTemp, parFractalContainer, nodes);
 
-	// Always pass renderData when nodes exist (primitives can have nodes without fractal sequences)
-	sRenderData renderData;
-	renderData.nodesDataForRendering = nodes;
-	renderData.hybridFractalSequences = fractals;
+	// Always pass renderData when nodes exist (primitives can have nodes without fractal sequences).
+	// It is a shared_ptr because the OpenCL path (SetParameters) needs it to upload the node
+	// data and to derive the boolean/hybrid defines.
+	std::shared_ptr<sRenderData> renderData(new sRenderData());
+	renderData->nodesDataForRendering = nodes;
+	renderData->hybridFractalSequences = fractals;
 
 	// Traversal stack buffer, allocated once for the whole size-measurement loop
 	std::vector<ObjectTreeStackFrame> objectStack(
-		GetObjectTreeRequiredStackDepth(renderData.nodesDataForRendering));
+		GetObjectTreeRequiredStackDepth(renderData->nodesDataForRendering));
 
 	bool openClEnabled = false;
 #ifdef USE_OPENCL
@@ -1066,7 +1068,7 @@ void cInterface::ResetView(QWidget *navigationWidget,
 		gOpenCl->openClEngineRenderFractal->Lock();
 		gOpenCl->openClEngineRenderFractal->SetDistanceMode();
 		gOpenCl->openClEngineRenderFractal->SetParameters(
-			parTemp, gParFractal, params, hybridFractals, nullptr, false);
+			parTemp, gParFractal, params, hybridFractals, renderData, false);
 		if (gOpenCl->openClEngineRenderFractal->LoadSourcesAndCompile(parTemp))
 		{
 			gOpenCl->openClEngineRenderFractal->CreateKernel4Program(parTemp);
@@ -1107,7 +1109,7 @@ void cInterface::ResetView(QWidget *navigationWidget,
 			}
 			else
 			{
-				dist = CalculateDistance(*params, fractals, in, &out, &renderData, &objectStack);
+				dist = CalculateDistance(*params, fractals, in, &out, renderData.get(), &objectStack);
 			}
 			if (dist < 0.1)
 			{

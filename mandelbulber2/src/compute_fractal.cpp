@@ -44,6 +44,31 @@
 
 using namespace fractal;
 
+// A sequence is usable only when it really describes at least one fractal formula and
+// carries an iteration table. cHybridFractalSequences::GetSequence() returns nullptr for
+// an invalid index (in particular for seqIndex == -1, which is produced by primitives and
+// by ray-march hits that resolved no object at all). Sequences with empty data can also
+// exist: a hybrid node without enabled fractal children is created without a table.
+static bool isSequenceUsable(const cHybridFractalSequences::sSequence *seq)
+{
+	return seq != nullptr && !seq->fractData.empty() && !seq->seqence.empty();
+}
+
+// Neutral result used when the fractal cannot be evaluated. The distance is deliberately
+// huge so the ray-marcher treats the point as empty space, and all color accumulators are
+// zeroed to keep the shaders away from uninitialized data. maxiter = false means "the orbit
+// escaped", i.e. the point is not inside the fractal.
+static void fillNoFractalResult(const sFractalIn &in, sFractalOut *out)
+{
+	out->z = in.point;
+	out->distance = 1e20;
+	out->colorIndex = 0.0;
+	out->fakeAO = 0.0;
+	out->orbitTrapR = 0.0;
+	out->iters = 0;
+	out->maxiter = false;
+}
+
 // Core fractal iteration function, instantiated as a template for different calculation modes.
 // Each mode specialization serves a distinct purpose in the rendering pipeline:
 //
@@ -68,6 +93,19 @@ template <fractal::enumCalculationMode Mode>
 void Compute(const cHybridFractalSequences::sSequence *seq, const sFractalIn &in, sFractalOut *out)
 {
 	cAbstractFractal *fractalFormulaFunction;
+
+	// Safety net: never dereference a missing sequence. The OpenCL engine clamps the
+	// sequence index to a valid entry (see Fractal() in compute_fractal.cl), the CPU path
+	// reports the point as empty space instead of crashing the render thread.
+	// in.common is needed by every mode (foldings, fake-lights range). in.material is needed
+	// by the coloring pass (fractalColoring) and by the texture-fractalize pass
+	// (textureFractalize*), so it is only required in those two modes.
+	if (!isSequenceUsable(seq) || in.common == nullptr
+			|| ((Mode == calcModeColouring || Mode == calcModeCubeOrbitTrap) && in.material == nullptr))
+	{
+		fillNoFractalResult(in, out);
+		return;
+	}
 
 	// z is the main variable, initialized to the input point as a 4D vector.
 	// The 4th component (z.w) is used for hypercomplex/4D fractals (e.g., Mandelbox).
@@ -94,7 +132,14 @@ void Compute(const cHybridFractalSequences::sSequence *seq, const sFractalIn &in
 
 	// Get the first fractal formula from the hybrid sequence.
 	// defaultFractal provides fallback parameters (e.g., mandelbox.scale for vary scale).
-	int fractalIndex = seq->seqence[0];
+	// The table may legitimately start with the legacy 'none' marker (-1); that case is
+	// terminated by the main loop below, so only this fallback pointer has to be sanitized
+	// to avoid an out-of-range access to fractData.
+	int fractalIndex = seq->GetSequence(0);
+	if (fractalIndex < 0 || fractalIndex >= static_cast<int>(seq->fractData.size()))
+	{
+		fractalIndex = 0;
+	}
 	const sFractal *defaultFractal = &seq->fractData[fractalIndex].fractalParameters;
 
 	// sExtendedAux carries per-iteration state between fractal formula calls.

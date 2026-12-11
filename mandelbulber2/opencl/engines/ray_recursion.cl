@@ -161,6 +161,16 @@ void RayMarching(sRayMarchingIn in, sRayMarchingOut *out, __constant sClInConsta
 	float searchAccuracy = 0.001f * consts->params.detailLevel;
 	float searchLimit = 1.0f - searchAccuracy;
 
+	// Identification of the hit object. Initialize it as "nothing resolved yet", so a ray
+	// that never reaches the sampling loop (minScan >= maxScan) cannot leave uninitialized
+	// values in the struct. The first sample that really resolved an object replaces them
+	// (see the update below). Primitives legitimately keep sequenceIndex -1: they have no
+	// fractal sequence at all. Same rule as the CPU RayMarching() and UpdateHitObject().
+	out->objectId = 0;
+	out->sequenceIndex = -1;
+	out->transformedPoint = in.start + in.direction * in.minScan;
+	out->hasTransformedPoint = false;
+
 	// ray-marching
 	for (count = 0; count < MAX_RAYMARCHING && scan < in.maxScan; count++)
 	{
@@ -175,10 +185,17 @@ void RayMarching(sRayMarchingIn in, sRayMarchingOut *out, __constant sClInConsta
 		rmStats->deCalls++;
 		rmStats->itersSum += (uint)outF.iters;
 
-		out->objectId = outF.objectId;
-		out->sequenceIndex = outF.sequenceIndex;
-		out->transformedPoint = outF.transformedPoint;
-		out->hasTransformedPoint = outF.hasTransformedPoint;
+		// Only a sample that resolved a scene object may define the hit. A sample in empty
+		// space reports objectId 0 with sequenceIndex -1, and taking it would leave the hit
+		// with an objectId that has no fractal sequence - the state that makes the shaders
+		// (and fractal coloring in particular) work on invalid data.
+		if (outF.hasTransformedPoint || outF.sequenceIndex >= 0)
+		{
+			out->objectId = outF.objectId;
+			out->sequenceIndex = outF.sequenceIndex;
+			out->transformedPoint = outF.transformedPoint;
+			out->hasTransformedPoint = outF.hasTransformedPoint;
+		}
 		out->detailLevelMultiplier = 1.0f;
 		if (outF.objectId >= 0 && outF.objectId < renderData->numberOfObjects)
 		{
@@ -266,10 +283,15 @@ void RayMarching(sRayMarchingIn in, sRayMarchingOut *out, __constant sClInConsta
 			rmStats->deCalls++;
 			rmStats->itersSum += (uint)outF.iters;
 
-			out->objectId = outF.objectId;
-			out->sequenceIndex = outF.sequenceIndex;
-			out->transformedPoint = outF.transformedPoint;
-			out->hasTransformedPoint = outF.hasTransformedPoint;
+			// Keep the identification of the surface that was really hit: a refinement
+			// sample may land in empty space and resolve no object (same rule as above).
+			if (outF.hasTransformedPoint || outF.sequenceIndex >= 0)
+			{
+				out->objectId = outF.objectId;
+				out->sequenceIndex = outF.sequenceIndex;
+				out->transformedPoint = outF.transformedPoint;
+				out->hasTransformedPoint = outF.hasTransformedPoint;
+			}
 
 			// #ifdef USE_REFRACTION
 			if (in.invertMode)
@@ -381,6 +403,17 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 			shaderInputData.transformedPoint = rayMarchingOut.transformedPoint;
 			shaderInputData.hasTransformedPoint = rayMarchingOut.hasTransformedPoint;
 
+			// The distance code only clamps objectId to be non-negative. Keep it inside the
+			// objects array as well, so a hit that resolved no object cannot address the data
+			// of an unrelated (or non-existing) object - the CPU shaders use the same bound.
+			if (shaderInputData.objectId >= renderData->numberOfObjects)
+			{
+				shaderInputData.objectId = renderData->numberOfObjects - 1;
+			}
+			if (shaderInputData.objectId < 0)
+			{
+				shaderInputData.objectId = 0;
+			}
 			__global sObjectDataCl *objectData = &renderData->objectsData[shaderInputData.objectId];
 			shaderInputData.material = renderData->materials[objectData->materialId];
 			shaderInputData.palette = renderData->palettes[objectData->materialId];
@@ -688,6 +721,17 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 			shaderInputData.sequenceIndex = rayMarchingOut.sequenceIndex;
 			shaderInputData.transformedPoint = rayMarchingOut.transformedPoint;
 			shaderInputData.hasTransformedPoint = rayMarchingOut.hasTransformedPoint;
+			// The distance code only clamps objectId to be non-negative. Keep it inside the
+			// objects array as well, so a hit that resolved no object cannot address the data
+			// of an unrelated (or non-existing) object - the CPU shaders use the same bound.
+			if (shaderInputData.objectId >= renderData->numberOfObjects)
+			{
+				shaderInputData.objectId = renderData->numberOfObjects - 1;
+			}
+			if (shaderInputData.objectId < 0)
+			{
+				shaderInputData.objectId = 0;
+			}
 			__global sObjectDataCl *objectData = &renderData->objectsData[shaderInputData.objectId];
 			shaderInputData.material = renderData->materials[objectData->materialId];
 			shaderInputData.palette = renderData->palettes[objectData->materialId];
@@ -1015,10 +1059,10 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 				resultShader.xyz = backgroundShader;
 				resultShader.w = 0.0f;
 				rayMarchingOut.depth = 1e20f;
-				shaderInputData.normal = shaderInputData.viewVector;
+				// same as the CPU engine: the background normal points back to the camera
+				shaderInputData.normal = Matrix33MulFloat3(renderData->mRot, (float3){0.0f, -1.0f, 0.0f});
 				recursionOut.outShadow = 1.0f;
 				recursionOut.outGlobalIllumination = 0.0f;
-				// vn = mRot.RotateVector(CVector3(0.0, -1.0, 0.0));
 			}
 
 			float opacityOut = 0.0f;
