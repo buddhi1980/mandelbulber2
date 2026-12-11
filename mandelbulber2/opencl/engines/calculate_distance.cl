@@ -736,6 +736,18 @@ formulaOut CalculateDistance(__constant sClInConstants *consts, float3 point,
 	out.hasTransformedPoint = stack[0].hasTransformedPoint;
 	out.sequenceIndex = stack[0].closestObjectSequence;
 
+	// When no leaf was resolved at this point (all nodes disabled, a hybrid without a
+	// sequence, or the point outside of every object), objectId above is only clamped to 0
+	// so the shaders can index objectsData safely. The rest of the identification has to
+	// describe the same "no object" state, otherwise a real objectId would be paired with a
+	// sequence index that does not belong to it (mirrors the CPU traversal).
+	if (stack[0].closestObjectId < 0)
+	{
+		out.sequenceIndex = -1;
+		out.hasTransformedPoint = false;
+		out.transformedPoint = point;
+	}
+
 	out.detailLevelMultiplier = 1.0f;
 	if (stack[0].closestObjectId >= 0 && stack[0].closestObjectId < numberOfObjects)
 	{

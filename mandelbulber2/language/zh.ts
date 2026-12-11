@@ -92,47 +92,47 @@
 <context>
     <name>CommonMyWidgetWrapper</name>
     <message>
-        <location filename="../qt/common_my_widget_wrapper.cpp" line="75"/>
+        <location filename="../qt/common_my_widget_wrapper.cpp" line="101"/>
         <source>Reset to default</source>
         <translation>重置为默认值</translation>
     </message>
     <message>
-        <location filename="../qt/common_my_widget_wrapper.cpp" line="89"/>
+        <location filename="../qt/common_my_widget_wrapper.cpp" line="126"/>
         <source>Add to flight animation</source>
         <translation>添加到漫游动画</translation>
     </message>
     <message>
-        <location filename="../qt/common_my_widget_wrapper.cpp" line="95"/>
+        <location filename="../qt/common_my_widget_wrapper.cpp" line="119"/>
         <source>Remove from flight animation</source>
         <translation>从漫游动画中移除</translation>
     </message>
     <message>
-        <location filename="../qt/common_my_widget_wrapper.cpp" line="103"/>
+        <location filename="../qt/common_my_widget_wrapper.cpp" line="140"/>
         <source>Add to keyframe animation</source>
         <translation>添加到关键帧动画</translation>
     </message>
     <message>
-        <location filename="../qt/common_my_widget_wrapper.cpp" line="109"/>
+        <location filename="../qt/common_my_widget_wrapper.cpp" line="133"/>
         <source>Remove from keyframe animation</source>
         <translation>从关键帧动画中移除</translation>
     </message>
     <message>
-        <location filename="../qt/common_my_widget_wrapper.cpp" line="113"/>
+        <location filename="../qt/common_my_widget_wrapper.cpp" line="144"/>
         <source>Edit script</source>
         <translation>编辑脚本</translation>
     </message>
     <message>
-        <location filename="../qt/common_my_widget_wrapper.cpp" line="115"/>
+        <location filename="../qt/common_my_widget_wrapper.cpp" line="146"/>
         <source>Copy parameter name</source>
         <translation>复制参数名</translation>
     </message>
     <message>
-        <location filename="../qt/common_my_widget_wrapper.cpp" line="191"/>
+        <location filename="../qt/common_my_widget_wrapper.cpp" line="231"/>
         <source>Parameter&amp;nbsp;name:&amp;nbsp;</source>
         <translation>参数名称</translation>
     </message>
     <message>
-        <location filename="../qt/common_my_widget_wrapper.cpp" line="193"/>
+        <location filename="../qt/common_my_widget_wrapper.cpp" line="233"/>
         <source>Default&amp;nbsp;value:&amp;nbsp;</source>
         <translation>默认值</translation>
     </message>
@@ -177,7 +177,7 @@
 <context>
     <name>ImageFileSaveEXR</name>
     <message>
-        <location filename="../src/file_image.hpp" line="324"/>
+        <location filename="../src/file_image.hpp" line="340"/>
         <source>Saving %1</source>
         <translation>节省 %1</translation>
     </message>
@@ -185,7 +185,7 @@
 <context>
     <name>ImageFileSaveHDR</name>
     <message>
-        <location filename="../src/file_image.hpp" line="303"/>
+        <location filename="../src/file_image.hpp" line="319"/>
         <source>Saving %1</source>
         <translation>节省 %1</translation>
     </message>
@@ -193,7 +193,7 @@
 <context>
     <name>ImageFileSaveJPG</name>
     <message>
-        <location filename="../src/file_image.hpp" line="218"/>
+        <location filename="../src/file_image.hpp" line="219"/>
         <source>Saving %1</source>
         <translation>节省 %1</translation>
     </message>
@@ -201,7 +201,7 @@
 <context>
     <name>ImageFileSaveJXL</name>
     <message>
-        <location filename="../src/file_image.hpp" line="262"/>
+        <location filename="../src/file_image.hpp" line="267"/>
         <source>Saving %1</source>
         <translation>节省 %1</translation>
     </message>
@@ -209,7 +209,7 @@
 <context>
     <name>ImageFileSavePNG</name>
     <message>
-        <location filename="../src/file_image.hpp" line="192"/>
+        <location filename="../src/file_image.hpp" line="193"/>
         <source>Saving %1</source>
         <translation>节省 %1</translation>
     </message>
@@ -217,7 +217,7 @@
 <context>
     <name>ImageFileSaveTIFF</name>
     <message>
-        <location filename="../src/file_image.hpp" line="237"/>
+        <location filename="../src/file_image.hpp" line="238"/>
         <source>Saving %1</source>
         <translation>节省 %1</translation>
     </message>
@@ -428,97 +428,102 @@
         <translation>将值复制到所有关键帧</translation>
     </message>
     <message>
-        <location filename="../qt/my_table_widget_keyframes.cpp" line="150"/>
+        <location filename="../qt/my_table_widget_keyframes.cpp" line="155"/>
+        <source>Delete selected keyframes</source>
+        <translation>删除选定的关键帧</translation>
+    </message>
+    <message>
+        <location filename="../qt/my_table_widget_keyframes.cpp" line="160"/>
         <source>Delete this keyframe</source>
         <translation>删除此关键帧</translation>
     </message>
     <message>
-        <location filename="../qt/my_table_widget_keyframes.cpp" line="151"/>
+        <location filename="../qt/my_table_widget_keyframes.cpp" line="162"/>
         <source>Delete all keyframes to here</source>
         <translation>删除此处的所有关键帧</translation>
     </message>
     <message>
-        <location filename="../qt/my_table_widget_keyframes.cpp" line="152"/>
+        <location filename="../qt/my_table_widget_keyframes.cpp" line="163"/>
         <source>Delete all keyframes from here</source>
         <translation>从这里删除所有关键帧</translation>
     </message>
     <message>
-        <location filename="../qt/my_table_widget_keyframes.cpp" line="156"/>
+        <location filename="../qt/my_table_widget_keyframes.cpp" line="167"/>
         <source>Insert keyframe in between</source>
         <translation>在中间插入关键帧</translation>
     </message>
     <message>
-        <location filename="../qt/my_table_widget_keyframes.cpp" line="159"/>
+        <location filename="../qt/my_table_widget_keyframes.cpp" line="170"/>
         <source>Delete rendered frames for this keyframe</source>
         <translation>删除此关键帧的已渲染帧</translation>
     </message>
     <message>
-        <location filename="../qt/my_table_widget_keyframes.cpp" line="203"/>
+        <location filename="../qt/my_table_widget_keyframes.cpp" line="214"/>
         <source>Remove &apos;%1&apos; from animation</source>
         <translation>从动画中移除&quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../qt/my_table_widget_keyframes.cpp" line="204"/>
+        <location filename="../qt/my_table_widget_keyframes.cpp" line="215"/>
         <source>Interpolation type</source>
         <translation>插值类型</translation>
     </message>
     <message>
-        <location filename="../qt/my_table_widget_keyframes.cpp" line="205"/>
+        <location filename="../qt/my_table_widget_keyframes.cpp" line="216"/>
         <source>None</source>
         <translation>没有</translation>
     </message>
     <message>
-        <location filename="../qt/my_table_widget_keyframes.cpp" line="206"/>
+        <location filename="../qt/my_table_widget_keyframes.cpp" line="217"/>
         <source>Linear</source>
         <translation>线性</translation>
     </message>
     <message>
-        <location filename="../qt/my_table_widget_keyframes.cpp" line="207"/>
+        <location filename="../qt/my_table_widget_keyframes.cpp" line="218"/>
         <source>Linear angle</source>
         <translation>线性角度</translation>
     </message>
     <message>
-        <location filename="../qt/my_table_widget_keyframes.cpp" line="208"/>
+        <location filename="../qt/my_table_widget_keyframes.cpp" line="219"/>
         <source>CatMulRom</source>
         <translation>Catmull?Rom</translation>
     </message>
     <message>
-        <location filename="../qt/my_table_widget_keyframes.cpp" line="209"/>
+        <location filename="../qt/my_table_widget_keyframes.cpp" line="220"/>
         <source>CatMulRom angle</source>
         <translation>Catmull?Rom 角</translation>
     </message>
     <message>
-        <location filename="../qt/my_table_widget_keyframes.cpp" line="210"/>
+        <location filename="../qt/my_table_widget_keyframes.cpp" line="221"/>
         <source>Akima</source>
         <translation>阿克玛</translation>
     </message>
     <message>
-        <location filename="../qt/my_table_widget_keyframes.cpp" line="211"/>
+        <location filename="../qt/my_table_widget_keyframes.cpp" line="222"/>
         <source>Akima angle</source>
         <translation>阿克玛角</translation>
     </message>
     <message>
-        <location filename="../qt/my_table_widget_keyframes.cpp" line="212"/>
+        <location filename="../qt/my_table_widget_keyframes.cpp" line="223"/>
         <source>Cubic</source>
         <translation>立方体</translation>
     </message>
     <message>
-        <location filename="../qt/my_table_widget_keyframes.cpp" line="213"/>
+        <location filename="../qt/my_table_widget_keyframes.cpp" line="224"/>
         <source>Cubic angle</source>
         <translation>立方角</translation>
     </message>
     <message>
-        <location filename="../qt/my_table_widget_keyframes.cpp" line="214"/>
+        <location filename="../qt/my_table_widget_keyframes.cpp" line="225"/>
         <source>Steffen</source>
         <translation>斯特芬</translation>
     </message>
     <message>
-        <location filename="../qt/my_table_widget_keyframes.cpp" line="215"/>
+        <location filename="../qt/my_table_widget_keyframes.cpp" line="226"/>
         <source>Steffen angle</source>
         <translation>斯特芬角度</translation>
     </message>
     <message>
-        <location filename="../qt/my_table_widget_keyframes.cpp" line="294"/>
+        <location filename="../qt/my_table_widget_keyframes.cpp" line="305"/>
         <source>Refresh all thumbnails</source>
         <translation>刷新所有缩略图</translation>
     </message>
@@ -548,61 +553,61 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/animation_flight.cpp" line="231"/>
-        <location filename="../src/animation_keyframes.cpp" line="392"/>
+        <location filename="../src/animation_flight.cpp" line="234"/>
+        <location filename="../src/animation_keyframes.cpp" line="431"/>
         <source>No frames to render</source>
         <translation>没有帧要渲染</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="237"/>
-        <location filename="../src/animation_keyframes.cpp" line="397"/>
+        <location filename="../src/animation_flight.cpp" line="240"/>
+        <location filename="../src/animation_keyframes.cpp" line="436"/>
         <source>The folder %1 does not exist. Please specify a valid location.</source>
         <translation>文件夹 %1 不存在。请指定一个有效位置。</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="265"/>
+        <location filename="../src/animation_flight.cpp" line="268"/>
         <source>Are you sure to start recording of new animation?</source>
         <translation>你确定要开始录制新的动画吗?</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="266"/>
-        <location filename="../src/animation_flight.cpp" line="844"/>
-        <location filename="../src/animation_flight.cpp" line="1431"/>
-        <location filename="../src/animation_keyframes.cpp" line="822"/>
-        <location filename="../src/animation_keyframes.cpp" line="1484"/>
+        <location filename="../src/animation_flight.cpp" line="269"/>
+        <location filename="../src/animation_flight.cpp" line="853"/>
+        <location filename="../src/animation_flight.cpp" line="1462"/>
+        <location filename="../src/animation_keyframes.cpp" line="866"/>
+        <location filename="../src/animation_keyframes.cpp" line="1558"/>
         <source>This will delete all images in the image folder.
 Proceed?</source>
         <translation>这将删除图像文件夹中的所有图像。继续吗?</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="283"/>
+        <location filename="../src/animation_flight.cpp" line="286"/>
         <source>No frames recorded before. Unable to continue.</source>
         <translation>之前未记录任何帧。无法继续。</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="292"/>
-        <location filename="../src/animation_flight.cpp" line="1003"/>
-        <location filename="../src/interface.cpp" line="1585"/>
+        <location filename="../src/animation_flight.cpp" line="295"/>
+        <location filename="../src/animation_flight.cpp" line="1012"/>
+        <location filename="../src/interface.cpp" line="1586"/>
         <source>Rendering engine is busy. Stop unfinished rendering before starting new one</source>
         <translation>渲染引擎繁忙。请先停止未完成的渲染,再开始新的渲染</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="402"/>
-        <location filename="../src/animation_flight.cpp" line="410"/>
+        <location filename="../src/animation_flight.cpp" line="408"/>
+        <location filename="../src/animation_flight.cpp" line="416"/>
         <source>Recording flight animation</source>
         <translation>录制漫游动画</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="838"/>
-        <location filename="../src/animation_flight.cpp" line="1430"/>
-        <location filename="../src/animation_keyframes.cpp" line="817"/>
-        <location filename="../src/animation_keyframes.cpp" line="1483"/>
+        <location filename="../src/animation_flight.cpp" line="847"/>
+        <location filename="../src/animation_flight.cpp" line="1461"/>
+        <location filename="../src/animation_keyframes.cpp" line="861"/>
+        <location filename="../src/animation_keyframes.cpp" line="1557"/>
         <source>Truncate Image Folder</source>
         <translation>截断图像文件夹</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="840"/>
-        <location filename="../src/animation_keyframes.cpp" line="819"/>
+        <location filename="../src/animation_flight.cpp" line="849"/>
+        <location filename="../src/animation_keyframes.cpp" line="863"/>
         <source>The animation has already been rendered completely.
  Do you want to purge the output folder?
 </source>
@@ -611,125 +616,125 @@ Proceed?</source>
 </translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="957"/>
+        <location filename="../src/animation_flight.cpp" line="966"/>
         <source>Animation start</source>
         <translation>动画开始</translation>
     </message>
     <message>
-        <location filename="../qt/player_widget.cpp" line="196"/>
-        <location filename="../src/animation_flight.cpp" line="958"/>
+        <location filename="../qt/player_widget.cpp" line="232"/>
+        <location filename="../src/animation_flight.cpp" line="967"/>
         <source>Frame %1 of %2</source>
         <translation>第 %1 帧,共 %2 帧</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="305"/>
+        <location filename="../src/animation_flight.cpp" line="308"/>
         <source>Recording flight path</source>
         <translation>记录漫游路径</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="1143"/>
-        <location filename="../src/animation_flight.cpp" line="1146"/>
-        <location filename="../src/animation_keyframes.cpp" line="1166"/>
-        <location filename="../src/animation_keyframes.cpp" line="1170"/>
+        <location filename="../src/animation_flight.cpp" line="1168"/>
+        <location filename="../src/animation_flight.cpp" line="1171"/>
+        <location filename="../src/animation_keyframes.cpp" line="1234"/>
+        <location filename="../src/animation_keyframes.cpp" line="1238"/>
         <source>Animation finished</source>
         <translation>动画制作完成</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="1162"/>
-        <location filename="../src/animation_keyframes.cpp" line="1185"/>
+        <location filename="../src/animation_flight.cpp" line="1190"/>
+        <location filename="../src/animation_keyframes.cpp" line="1256"/>
         <source>Rendering terminated</source>
         <translation>渲染已终止</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="1163"/>
-        <location filename="../src/animation_keyframes.cpp" line="1186"/>
+        <location filename="../src/animation_flight.cpp" line="1191"/>
+        <location filename="../src/animation_keyframes.cpp" line="1257"/>
         <source>Error occured, see log output</source>
         <translation>发生错误,请查看日志输出</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="1230"/>
-        <location filename="../src/animation_keyframes.cpp" line="1266"/>
+        <location filename="../src/animation_flight.cpp" line="1261"/>
+        <location filename="../src/animation_keyframes.cpp" line="1340"/>
         <source>Refreshing animation</source>
         <translation>刷新动画</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="1332"/>
-        <location filename="../src/animation_keyframes.cpp" line="1351"/>
+        <location filename="../src/animation_flight.cpp" line="1363"/>
+        <location filename="../src/animation_keyframes.cpp" line="1425"/>
         <source>Animation Image Folder</source>
         <translation>动画图像文件夹</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="1335"/>
-        <location filename="../src/animation_keyframes.cpp" line="1354"/>
+        <location filename="../src/animation_flight.cpp" line="1366"/>
+        <location filename="../src/animation_keyframes.cpp" line="1428"/>
         <source>Choose Animation Image Folder</source>
         <translation>选择动画图像文件夹</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="1594"/>
+        <location filename="../src/animation_flight.cpp" line="1625"/>
         <source>Export flight to keyframes</source>
         <translation>导出航班到关键帧</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="1595"/>
+        <location filename="../src/animation_flight.cpp" line="1626"/>
         <source>There are already captured keyframes present.
 Discard current keyframes?</source>
         <translation>已捕获关键帧。是否丢弃当前关键帧?</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="300"/>
         <location filename="../src/animation_keyframes.cpp" line="320"/>
+        <location filename="../src/animation_keyframes.cpp" line="357"/>
         <source>No keyframe selected</source>
         <translation>未选择关键帧</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="791"/>
-        <location filename="../src/animation_keyframes.cpp" line="738"/>
+        <location filename="../src/animation_flight.cpp" line="800"/>
+        <location filename="../src/animation_keyframes.cpp" line="782"/>
         <source>There is no frame to render: first frame to render and last frame to render are equals.</source>
         <translation>没有帧需要渲染:要渲染的第一帧和要渲染的最后一帧是相同的。</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="776"/>
-        <location filename="../src/animation_keyframes.cpp" line="1801"/>
+        <location filename="../src/animation_keyframes.cpp" line="820"/>
+        <location filename="../src/animation_keyframes.cpp" line="1882"/>
         <source>Camera collides with fractal at following frames:
 </source>
         <translation>相机在以下几帧中与分形发生碰撞:
 </translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="962"/>
+        <location filename="../src/animation_keyframes.cpp" line="1006"/>
         <source>Rendering animation</source>
         <translation>渲染动画</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="963"/>
+        <location filename="../src/animation_keyframes.cpp" line="1007"/>
         <source>Frame %1 of %2 (key %3)</source>
         <translation>第 %1 帧,共 %2 帧(关键帧 %3)</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="975"/>
+        <location filename="../src/animation_keyframes.cpp" line="1019"/>
         <source>Rendering engine is busy. Stop unfinished rendering before starting rendering animation</source>
         <translation>渲染引擎繁忙。请先停止未完成的渲染,再开始新的渲染</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1675"/>
+        <location filename="../src/animation_keyframes.cpp" line="1756"/>
         <source>Export keyframes to flight</source>
         <translation>将关键帧导出为漫游</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1676"/>
+        <location filename="../src/animation_keyframes.cpp" line="1757"/>
         <source>There are already captured flight frames present.
 Discard current flight frames ?</source>
         <translation>已捕获到漫游帧。是否丢弃当前漫游帧?</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1806"/>
+        <location filename="../src/animation_keyframes.cpp" line="1887"/>
         <source>No collisions detected
 </source>
         <translation>未检测到碰撞
 </translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="2204"/>
+        <location filename="../src/animation_keyframes.cpp" line="2285"/>
         <source>This will delete rendered frames from %1 to %2
 in the image folder.
 %3
@@ -737,33 +742,33 @@ Proceed?</source>
         <translation>这将删除图像文件夹中从 %1 到 %2 的已渲染帧。%3 继续吗?</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1697"/>
+        <location filename="../src/animation_keyframes.cpp" line="1778"/>
         <source>Exporting</source>
         <translation>正在导出</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1770"/>
-        <location filename="../src/animation_keyframes.cpp" line="1777"/>
+        <location filename="../src/animation_keyframes.cpp" line="1851"/>
+        <location filename="../src/animation_keyframes.cpp" line="1858"/>
         <source>Checking for collisions</source>
         <translation>检测碰撞</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1771"/>
+        <location filename="../src/animation_keyframes.cpp" line="1852"/>
         <source>Checking for collisions on keyframe # %1</source>
         <translation>检查关键帧 # %1 上的碰撞</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1778"/>
+        <location filename="../src/animation_keyframes.cpp" line="1859"/>
         <source>Checking for collisions finished</source>
         <translation>碰撞检查完成</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1884"/>
+        <location filename="../src/animation_keyframes.cpp" line="1965"/>
         <source>Cannot change target distance. Missing camera parameters in keyframes</source>
         <translation>无法更改目标距离。关键帧中缺少相机参数</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="2203"/>
+        <location filename="../src/animation_keyframes.cpp" line="2284"/>
         <source>Deleting rendered frames</source>
         <translation>删除已渲染的帧</translation>
     </message>
@@ -839,100 +844,100 @@ Note: </source>
 提示: </translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="205"/>
-        <location filename="../src/file_image.cpp" line="286"/>
-        <location filename="../src/file_image.cpp" line="347"/>
-        <location filename="../src/file_image.cpp" line="461"/>
-        <location filename="../src/file_image.cpp" line="532"/>
-        <location filename="../src/file_image.cpp" line="1041"/>
+        <location filename="../src/file_image.cpp" line="226"/>
+        <location filename="../src/file_image.cpp" line="307"/>
+        <location filename="../src/file_image.cpp" line="368"/>
+        <location filename="../src/file_image.cpp" line="482"/>
+        <location filename="../src/file_image.cpp" line="592"/>
+        <location filename="../src/file_image.cpp" line="1281"/>
         <source>Saving channel: %1</source>
         <translation>节省通道:%1</translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="210"/>
+        <location filename="../src/file_image.cpp" line="231"/>
         <source>Started</source>
         <translation>开始</translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="214"/>
+        <location filename="../src/file_image.cpp" line="235"/>
         <source>Finished</source>
         <translation>完成</translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="246"/>
+        <location filename="../src/file_image.cpp" line="267"/>
         <source>Cannot create directory for image!
 </source>
         <translation>无法创建图像目录！
 </translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="254"/>
+        <location filename="../src/file_image.cpp" line="275"/>
         <source>Directory for new image is not accessible!
 </source>
         <translation>新镜像的目录无法访问！
 </translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="835"/>
+        <location filename="../src/file_image.cpp" line="898"/>
         <source>JxlEncoderCreate failed</source>
         <translation>JxlEncoderCreate 失败</translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="877"/>
+        <location filename="../src/file_image.cpp" line="940"/>
         <source>JxlEncoderSetBasicInfo failed</source>
         <translation>JxlEncoderSetBasicInfo 失败</translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="902"/>
+        <location filename="../src/file_image.cpp" line="965"/>
         <source>JxlEncoderSetColorEncoding failed</source>
         <translation>JxlEncoderSetColorEncoding 失败</translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="930"/>
+        <location filename="../src/file_image.cpp" line="993"/>
         <source>JxlEncoderAddBox failed</source>
         <translation>JxlEncoderAddBox 失败</translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="937"/>
+        <location filename="../src/file_image.cpp" line="1000"/>
         <source>JxlEncoderUseBoxes failed</source>
         <translation>JxlEncoderUseBoxes 失败</translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="968"/>
+        <location filename="../src/file_image.cpp" line="1033"/>
         <source>JxlEncoderAddImageFrame failed</source>
         <translation>JxlEncoderAddImageFrame 失败</translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="1004"/>
+        <location filename="../src/file_image.cpp" line="1069"/>
         <source>JxlEncoderProcessOutput failed</source>
         <translation>JxlEncoderProcessOutput 失败</translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="1016"/>
+        <location filename="../src/file_image.cpp" line="1081"/>
         <source>Can&apos;t save image to JPEG XL file!
 </source>
         <translation>无法将图像保存为 JPEG XL 文件！</translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="1177"/>
+        <location filename="../src/file_image.cpp" line="1425"/>
         <source>Can&apos;t save image to HDR file!
 </source>
         <translation>无法将图像保存为 HDR 文件！</translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="1526"/>
-        <location filename="../src/file_image.cpp" line="1598"/>
+        <location filename="../src/file_image.cpp" line="1774"/>
+        <location filename="../src/file_image.cpp" line="1840"/>
         <source>Can&apos;t save image to PNG file!
 </source>
         <translation>无法将图像保存为PNG文件！
 </translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="1795"/>
-        <location filename="../src/file_image.cpp" line="1859"/>
-        <location filename="../src/file_image.cpp" line="1905"/>
-        <location filename="../src/file_image.cpp" line="1936"/>
-        <location filename="../src/file_image.cpp" line="1963"/>
+        <location filename="../src/file_image.cpp" line="2032"/>
+        <location filename="../src/file_image.cpp" line="2096"/>
+        <location filename="../src/file_image.cpp" line="2142"/>
+        <location filename="../src/file_image.cpp" line="2173"/>
+        <location filename="../src/file_image.cpp" line="2200"/>
         <source>Can&apos;t save image to JPEG file!
 </source>
         <translation>无法将图像保存为JPEG文件！
@@ -945,90 +950,90 @@ Note: </source>
     </message>
     <message>
         <location filename="../qt/navigator_window.cpp" line="479"/>
-        <location filename="../src/interface.cpp" line="700"/>
+        <location filename="../src/interface.cpp" line="701"/>
         <source>Cannot init renderJob, see log output for more information.</source>
         <translation>无法初始化 renderJob,请查看日志输出以获取更多信息。</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1087"/>
+        <location filename="../src/interface.cpp" line="1088"/>
         <source>Fractal size calculation</source>
         <translation>分形尺寸计算</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1122"/>
-        <location filename="../src/interface.cpp" line="1298"/>
+        <location filename="../src/interface.cpp" line="1123"/>
+        <location filename="../src/interface.cpp" line="1299"/>
         <source>Done</source>
         <translation>完毕</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1230"/>
-        <location filename="../src/interface.cpp" line="1240"/>
-        <location filename="../src/interface.cpp" line="1250"/>
-        <location filename="../src/interface.cpp" line="1260"/>
-        <location filename="../src/interface.cpp" line="1270"/>
-        <location filename="../src/interface.cpp" line="1280"/>
-        <location filename="../src/interface.cpp" line="1298"/>
+        <location filename="../src/interface.cpp" line="1231"/>
+        <location filename="../src/interface.cpp" line="1241"/>
+        <location filename="../src/interface.cpp" line="1251"/>
+        <location filename="../src/interface.cpp" line="1261"/>
+        <location filename="../src/interface.cpp" line="1271"/>
+        <location filename="../src/interface.cpp" line="1281"/>
+        <location filename="../src/interface.cpp" line="1299"/>
         <source>bounding box as limit</source>
         <translation>边界框作为限制</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1230"/>
+        <location filename="../src/interface.cpp" line="1231"/>
         <source>Negative X Limit</source>
         <translation>负X轴极限</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1240"/>
+        <location filename="../src/interface.cpp" line="1241"/>
         <source>Negative Y Limit</source>
         <translation>负Y轴极限</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1250"/>
+        <location filename="../src/interface.cpp" line="1251"/>
         <source>Negative Z Limit</source>
         <translation>负Z轴极限</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1260"/>
+        <location filename="../src/interface.cpp" line="1261"/>
         <source>Positive X Limit</source>
         <translation>正X轴极限</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1270"/>
+        <location filename="../src/interface.cpp" line="1271"/>
         <source>Positive Y Limit</source>
         <translation>正Y轴极限</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1280"/>
+        <location filename="../src/interface.cpp" line="1281"/>
         <source>Positive Z Limit</source>
         <translation>正Z轴极限</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1466"/>
+        <location filename="../src/interface.cpp" line="1467"/>
         <source>Application has not been closed properly
 Do you want to recover your latest work?</source>
         <translation>应用程序未正确关闭。您是否要恢复最近的工作?</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1502"/>
+        <location filename="../src/interface.cpp" line="1503"/>
         <source>In Mandelbulber 2.10 the default data structure changed for linux and MacOS:
 Instead of keeping all working folders/files in ~/.mandelbulber these are now split into&lt;ul&gt;&lt;li&gt;&lt;b&gt;.mandelbulber&lt;/b&gt; for program internal folders/files:&lt;br&gt;undo, toolbar, queue, thumbnails, mandelbulber.ini, miscellaneous meta files&lt;/li&gt;&lt;li&gt;&lt;b&gt;mandelbulber&lt;/b&gt; for user defined folders/files:&lt;br&gt;settings, images, materials, slices, animation, textures&lt;/li&gt;&lt;/ul&gt;
 Do you want to upgrade now to this new structure? Program will restart after upgrade.</source>
         <translation>在 Mandelbulber 2.10 中,Linux 和 macOS 的默认数据结构发生了变化:不再将所有工作文件夹/文件都保存在 ~/.mandelbulber 目录下,而是将它们拆分为两个目录:&lt;ul&gt;&lt;li&gt;&lt;b&gt;.mandelbulber&lt;/b&gt; 用于存放程序内部文件夹/文件:&lt;br&gt;撤销记录、工具栏、渲染队列、缩略图、mandelbulber.ini、各类杂项元文件&lt;/li&gt;&lt;li&gt;&lt;b&gt;mandelbulber&lt;/b&gt; 用于存放用户自定义文件夹/文件:&lt;br&gt;设置、图像、材质、切片、动画、纹理&lt;/li&gt;&lt;/ul&gt;是否现在升级为该新结构?升级后程序将重启。</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="1415"/>
-        <location filename="../src/render_job.cpp" line="1442"/>
+        <location filename="../src/render_job.cpp" line="1453"/>
+        <location filename="../src/render_job.cpp" line="1480"/>
         <source>You cannot apply changes during rendering. You will do this after rendering.</source>
         <translation>渲染过程中无法进行更改,必须在渲染完成后才能进行更改。</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="1273"/>
-        <location filename="../src/render_job.cpp" line="1382"/>
+        <location filename="../src/render_job.cpp" line="1311"/>
+        <location filename="../src/render_job.cpp" line="1420"/>
         <source>Not enough free memory in OpenCL device to render SSAO effect!</source>
         <translation>OpenCL 设备没有足够的可用内存来渲染 SSAO 效果！</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1086"/>
-        <location filename="../src/interface.cpp" line="1122"/>
+        <location filename="../src/interface.cpp" line="1087"/>
+        <location filename="../src/interface.cpp" line="1123"/>
         <source>Resetting view</source>
         <translation>重置视图</translation>
     </message>
@@ -1038,88 +1043,88 @@ Do you want to upgrade now to this new structure? Program will restart after upg
         <translation> 无法加载原始对象 UI 文件</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1319"/>
+        <location filename="../src/interface.cpp" line="1320"/>
         <source>No action</source>
         <translation>无任何行动</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1323"/>
+        <location filename="../src/interface.cpp" line="1324"/>
         <source>Move the camera</source>
         <translation>移动摄像机</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1327"/>
+        <location filename="../src/interface.cpp" line="1328"/>
         <source>Set fog visibility</source>
         <translation>设置雾能见度</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1331"/>
+        <location filename="../src/interface.cpp" line="1332"/>
         <source>Set DOF focus</source>
         <translation>设置景深对焦</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1335"/>
+        <location filename="../src/interface.cpp" line="1336"/>
         <source>Get Julia constant</source>
         <translation>获取朱利亚常数</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="736"/>
+        <location filename="../src/interface.cpp" line="737"/>
         <source>Are you sure to stop this long render?</source>
         <translation>你确定要停止这个耗时很长的渲染吗?</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="738"/>
+        <location filename="../src/interface.cpp" line="739"/>
         <source>Abort?</source>
         <translation>中止?</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1344"/>
+        <location filename="../src/interface.cpp" line="1345"/>
         <source>Place light #%1</source>
         <translation>放置灯 #%1</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1349"/>
+        <location filename="../src/interface.cpp" line="1350"/>
         <source>Place random light center</source>
         <translation>随机放置光源中心</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1353"/>
+        <location filename="../src/interface.cpp" line="1354"/>
         <source>Get point coordinates</source>
         <translation>获取点坐标</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1357"/>
+        <location filename="../src/interface.cpp" line="1358"/>
         <source>Wrap Limits around object</source>
         <translation>对象环绕限制</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1374"/>
+        <location filename="../src/interface.cpp" line="1375"/>
         <source>Place </source>
         <translation>放置 </translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1512"/>
+        <location filename="../src/interface.cpp" line="1513"/>
         <source>Data folder upgrade</source>
         <translation>数据文件夹升级</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1517"/>
+        <location filename="../src/interface.cpp" line="1518"/>
         <source>No, don&apos;t ask again</source>
         <translation>否,不再询问</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1621"/>
-        <location filename="../src/interface.cpp" line="1666"/>
+        <location filename="../src/interface.cpp" line="1622"/>
+        <location filename="../src/interface.cpp" line="1667"/>
         <source>Looking for optimal DE factor</source>
         <translation>搜寻最优距离估计系数</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1667"/>
+        <location filename="../src/interface.cpp" line="1668"/>
         <source>Percentage of wrong distance estimations: %1</source>
         <translation>错误距离估计占比:%1</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1677"/>
+        <location filename="../src/interface.cpp" line="1678"/>
         <source>Optimal DE factor is: %1 which gives %2% of bad distance estimations</source>
         <translation>最优DE因子为:%1,这会导致%2%的距离估计错误</translation>
     </message>
@@ -1129,22 +1134,22 @@ Do you want to upgrade now to this new structure? Program will restart after upg
         <translation>工具栏设置: </translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1401"/>
+        <location filename="../src/interface.cpp" line="1402"/>
         <source>Are you sure to close the application?</source>
         <translation>您确定要关闭应用程序吗?</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1403"/>
+        <location filename="../src/interface.cpp" line="1404"/>
         <source>Quit?</source>
         <translation>退出?</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1408"/>
+        <location filename="../src/interface.cpp" line="1409"/>
         <source>Yes, don&apos;t ask again</source>
         <translation>是的,不再询问</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1465"/>
+        <location filename="../src/interface.cpp" line="1466"/>
         <source>Auto recovery</source>
         <translation>自动恢复</translation>
     </message>
@@ -1165,32 +1170,32 @@ Is there already a mandelbulber server instance running on this port?</source>
 </translation>
     </message>
     <message>
-        <location filename="../src/netrender_server.cpp" line="393"/>
+        <location filename="../src/netrender_server.cpp" line="406"/>
         <source>NetRender - Client version mismatch!
  Client address:</source>
         <translation>NetRender - 客户端版本不匹配！客户端地址:</translation>
     </message>
     <message>
-        <location filename="../src/old_settings.cpp" line="76"/>
+        <location filename="../src/old_settings.cpp" line="80"/>
         <source>Can&apos;t import old settings
 </source>
         <translation>无法导入旧设置
 </translation>
     </message>
     <message>
-        <location filename="../src/old_settings.cpp" line="77"/>
+        <location filename="../src/old_settings.cpp" line="81"/>
         <source>File with default values doesn&apos;t exist
 </source>
         <translation>默认值参数文件不存在
 </translation>
     </message>
     <message>
-        <location filename="../src/old_settings.cpp" line="1447"/>
+        <location filename="../src/old_settings.cpp" line="1487"/>
         <source>Hybrid fractal can&apos;t be converted</source>
         <translation>混合分形无法转换</translation>
     </message>
     <message>
-        <location filename="../qt/player_widget.cpp" line="128"/>
+        <location filename="../qt/player_widget.cpp" line="142"/>
         <source>No frames to play</source>
         <translation>没有帧可播放</translation>
     </message>
@@ -1206,35 +1211,35 @@ Is there already a mandelbulber server instance running on this port?</source>
     </message>
     <message>
         <location filename="../src/render_image.cpp" line="161"/>
-        <location filename="../src/render_job.cpp" line="377"/>
+        <location filename="../src/render_job.cpp" line="403"/>
         <source>Rendering image</source>
         <translation>渲染图像</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1676"/>
+        <location filename="../src/interface.cpp" line="1677"/>
         <location filename="../src/render_image.cpp" line="541"/>
         <location filename="../src/render_ssao.cpp" line="208"/>
         <source>Idle</source>
         <translation>空闲</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="181"/>
-        <location filename="../src/render_job.cpp" line="323"/>
+        <location filename="../src/render_job.cpp" line="180"/>
+        <location filename="../src/render_job.cpp" line="349"/>
         <source>Initialization</source>
         <translation>初始化</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="181"/>
+        <location filename="../src/render_job.cpp" line="180"/>
         <source>Setting up image buffers</source>
         <translation>设置图像缓冲区</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="323"/>
+        <location filename="../src/render_job.cpp" line="349"/>
         <source>Loading textures</source>
         <translation>载入纹理</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="377"/>
+        <location filename="../src/render_job.cpp" line="403"/>
         <source>Starting rendering of image</source>
         <translation>开始渲染图像</translation>
     </message>
@@ -1244,129 +1249,129 @@ Is there already a mandelbulber server instance running on this port?</source>
         <translation>SSAO效果渲染进行中</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="195"/>
+        <location filename="../src/render_window_menu.cpp" line="198"/>
         <source>News</source>
         <translation>消息</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="337"/>
+        <location filename="../src/render_window_menu.cpp" line="340"/>
         <source>HotKeys Cheatsheet</source>
         <translation>快捷键速查表</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="382"/>
+        <location filename="../src/render_window_menu.cpp" line="385"/>
         <source>Description</source>
         <translation>描述</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="386"/>
+        <location filename="../src/render_window_menu.cpp" line="389"/>
         <source>Ok, don&apos;t show again</source>
         <translation>好的,不再显示</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="830"/>
+        <location filename="../src/render_window_menu.cpp" line="855"/>
         <source>Settings saved to clipboard</source>
         <translation>设置已保存到剪贴板</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="534"/>
+        <location filename="../src/render_window_menu.cpp" line="537"/>
         <source>Cannot load settings from clipboard!</source>
         <translation>无法从剪贴板加载设置！</translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="549"/>
+        <location filename="../src/settings.cpp" line="593"/>
         <source>It&apos;s not valid Mandelbulber settings file. No header</source>
         <translation>无效的 Mandelbulber 设置文件,缺少文件头部</translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="554"/>
+        <location filename="../src/settings.cpp" line="598"/>
         <source>It&apos;s not valid Mandelbulber settings file. Wrong header</source>
         <translation>无效的 Mandelbulber 设置文件,头部错误</translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="560"/>
+        <location filename="../src/settings.cpp" line="604"/>
         <source>It&apos;s not valid Mandelbulber settings file. No information about version of file</source>
         <translation>无效的 Mandelbulber 设置文件,无文件版本信息</translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="569"/>
+        <location filename="../src/settings.cpp" line="613"/>
         <source>It&apos;s not valid Mandelbulber settings file. Wrong file version number</source>
         <translation>无效的 Mandelbulber 设置文件,文件版本号错误</translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="572"/>
+        <location filename="../src/settings.cpp" line="616"/>
         <source>File was saved in newer version of Mandelbulber
 File version: </source>
         <translation>文件已保存为较新版本的 Mandelbulber
 文件版本: </translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="591"/>
+        <location filename="../src/settings.cpp" line="635"/>
         <source>It&apos;s not valid Mandelbulber settings file. Format not specified in the header</source>
         <translation>无效的 Mandelbulber 设置文件,文件头部未指定格式</translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="888"/>
-        <location filename="../src/settings.cpp" line="937"/>
+        <location filename="../src/settings.cpp" line="895"/>
+        <location filename="../src/settings.cpp" line="944"/>
         <source>Error in settings file. Line: </source>
         <translation>设置文件出错。行数: </translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="898"/>
-        <location filename="../src/settings.cpp" line="946"/>
+        <location filename="../src/settings.cpp" line="905"/>
+        <location filename="../src/settings.cpp" line="953"/>
         <source>Too many errors in settings file</source>
         <translation>设置文件中错误过多</translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="1112"/>
-        <location filename="../src/settings.cpp" line="1137"/>
-        <location filename="../src/settings.cpp" line="1170"/>
-        <location filename="../src/settings.cpp" line="1203"/>
+        <location filename="../src/settings.cpp" line="1119"/>
+        <location filename="../src/settings.cpp" line="1144"/>
+        <location filename="../src/settings.cpp" line="1177"/>
+        <location filename="../src/settings.cpp" line="1221"/>
         <source>Unknown parameter: </source>
         <translation>未知参数: </translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="1216"/>
+        <location filename="../src/settings.cpp" line="1234"/>
         <source>Missing value for parameter %1</source>
         <translation>参数 %1 的值缺失</translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="1780"/>
+        <location filename="../src/settings.cpp" line="1300"/>
         <source>Missing column &apos;frame&apos; in the list of animation frames</source>
         <translation>动画帧列表中缺少 &quot;frame&quot; 列</translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="1788"/>
+        <location filename="../src/settings.cpp" line="1308"/>
         <source>Missing column &apos;framesPerKeyframe&apos; in the list of animation frames</source>
         <translation>动画帧列表中缺少 &quot;framesPerKeyframe&quot;列</translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="1886"/>
+        <location filename="../src/settings.cpp" line="1406"/>
         <source>Unknown parameter in animation frames: </source>
         <translation>动画帧中存在未知参数: </translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="1892"/>
+        <location filename="../src/settings.cpp" line="1412"/>
         <source>No valid list of parameters for animation frames</source>
         <translation>动画帧参数列表无效</translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="1929"/>
+        <location filename="../src/settings.cpp" line="1449"/>
         <source>Interpolation row is allowed only in the keyframes section</source>
         <translation>插值行仅允许出现在关键帧部分</translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="1962"/>
+        <location filename="../src/settings.cpp" line="1482"/>
         <source>Wrong number of interpolation columns</source>
         <translation>插值列数错误</translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="2051"/>
+        <location filename="../src/settings.cpp" line="1571"/>
         <source>Missing frame no </source>
         <translation>缺失帧号 </translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="2056"/>
+        <location filename="../src/settings.cpp" line="1576"/>
         <source>Wrong number of columns</source>
         <translation>列数错误</translation>
     </message>
@@ -1400,12 +1405,12 @@ File version: </source>
         <translation>不再重做</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.cpp" line="248"/>
+        <location filename="../qt/preferences_dialog.cpp" line="261"/>
         <source>Are you sure to clear the thumbnail cache?</source>
         <translation>你确定要清除缩略图缓存吗?</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.cpp" line="249"/>
+        <location filename="../qt/preferences_dialog.cpp" line="262"/>
         <source>Are you sure to clear the thumbnail cache?
 There are currently %1 thumbnails cached. These will be deleted and rerendered when necessary.
  Clear now?</source>
@@ -1427,66 +1432,80 @@ Clear now?</source>
         <translation type="vanished">您确定要清除缩略图缓存吗?目前缓存了 %1 个缩略图。这些缓存将在必要时被删除并重新渲染。现在清除吗?</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.cpp" line="302"/>
+        <location filename="../qt/preferences_dialog.cpp" line="315"/>
         <source>Are you sure to generate all example thumbnail cache files?</source>
         <translation>您确定要生成所有示例缩略图缓存文件吗?</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.cpp" line="424"/>
+        <location filename="../qt/preferences_dialog.cpp" line="437"/>
         <source>Retrieve toolbar</source>
         <translation>检索工具栏</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.cpp" line="425"/>
+        <location filename="../qt/preferences_dialog.cpp" line="438"/>
         <source>Are you sure to retrieve default presets into toolbar?
 It could overwrite some of existing presets.
 Proceed?</source>
         <translation>您确定要将默认预设导入工具栏吗?这可能会覆盖一些现有的预设。继续吗?</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.cpp" line="439"/>
+        <location filename="../qt/preferences_dialog.cpp" line="452"/>
         <source>Are you sure to retrieve default materials into materials folder?
 It could overwrite some of existing materials.
 Proceed?</source>
         <translation>您确定要将默认材质文件导入材质文件夹吗?这可能会覆盖一些现有材质。继续吗?</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.cpp" line="438"/>
+        <location filename="../qt/preferences_dialog.cpp" line="688"/>
+        <source>Are you sure to clear the OpenCL cache?</source>
+        <translation>您确定要清除 OpenCL 缓存吗?</translation>
+    </message>
+    <message>
+        <location filename="../qt/preferences_dialog.cpp" line="689"/>
+        <source>Are you sure to clear the OpenCL cache?
+There are currently %1 files cached. These will be deleted and recompiled during the next render, which takes extra time.
+Clear now?</source>
+        <translation>您确定要清除 OpenCL 缓存吗?
+当前缓存了 %1 个文件。它们将被删除并在下次渲染时重新编译，这会花费额外的时间。
+现在清除吗?</translation>
+    </message>
+    <message>
+        <location filename="../qt/preferences_dialog.cpp" line="451"/>
         <source>Retrieve materials</source>
         <translation>检索材质</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="452"/>
+        <location filename="../src/command_line_interface.cpp" line="508"/>
         <source>Some useful example commands:</source>
         <translation>一些可用示例命令:</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="455"/>
+        <location filename="../src/command_line_interface.cpp" line="511"/>
         <source>Simple render</source>
         <translation>简单渲染</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="458"/>
+        <location filename="../src/command_line_interface.cpp" line="514"/>
         <source>Renders the file on the cli (no window required).</source>
         <translation>在命令行界面渲染文件(无需窗口)。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="460"/>
+        <location filename="../src/command_line_interface.cpp" line="516"/>
         <source>Animation render</source>
         <translation>动画渲染</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="464"/>
+        <location filename="../src/command_line_interface.cpp" line="520"/>
         <source>Renders the keyframe animation of the file keyframe_fractal.fract within frames 200 till 300.</source>
         <translation>渲染文件 keyframe_fractal.fract 中第 200 帧到第 300 帧的关键帧动画。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="469"/>
+        <location filename="../src/command_line_interface.cpp" line="525"/>
         <source>Network render</source>
         <translation>网络渲染</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="475"/>
+        <location filename="../src/command_line_interface.cpp" line="531"/>
         <source>In a network you can render on multiple machines. One is a server (2) and multiple clients (1) can connect to help rendering.
 On each client run (1), 192.168.100.1 should be substituted with the IP address of the server.
 On the server run (2) with the settings required for the render and additionally &apos;--server&apos;.
@@ -1494,22 +1513,22 @@ The server will start and wait a short time for the clients to connect. Then the
         <translation>在网络中,您可以在多台机器上进行渲染。其中一台是服务器 (2),多台客户端 (1) 可以连接以辅助渲染。在每个客户端运行命令 (1) 时,应将 192.168.100.1 替换为服务器的 IP 地址。在服务器上运行命令 (2),并配置渲染所需的设置,同时添加参数&quot;--server&quot;。服务器启动后会等待一段时间,直到客户端连接成功。然后整个系统将开始渲染。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="484"/>
+        <location filename="../src/command_line_interface.cpp" line="540"/>
         <source>Voxel volume render</source>
         <translation>体素体积渲染</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="491"/>
+        <location filename="../src/command_line_interface.cpp" line="547"/>
         <source>Renders the voxel volume in the bounding box of [x(-1 - 1); y(-1 - 1); z(-1 - 1)] with a resolution of 200x200x200 in the ply format and saves as working folder/slices/output.ply.</source>
         <translation>在 [x(-1 - 1); y(-1 - 1); z(-1 - 1)] 的边界框内,以 200x200x200 的分辨率渲染 ply 格式的体素体积,并保存为 working folder/slices/output.ply。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="497"/>
+        <location filename="../src/command_line_interface.cpp" line="553"/>
         <source>Queue render</source>
         <translation>队列渲染</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="501"/>
+        <location filename="../src/command_line_interface.cpp" line="557"/>
         <source>Runs the mandelbulber instance in queue mode and daemonizes it.
 Mandelbulber runs in background and waits for jobs.
 The output will be written to /tmp/queue.log.
@@ -1517,7 +1536,7 @@ The output will be written to /tmp/queue.log.
         <translation>以队列模式运行 Mandelbulber 实例并将其守护进程化。Mandelbulber 在后台运行并等待任务。输出将写入 /tmp/queue.log。(在 Windows 下无法运行)</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="515"/>
+        <location filename="../src/command_line_interface.cpp" line="571"/>
         <source>Mandelbulber also accepts an arbitrary number of input files
 These files can be of type:
   .fract File - An ordinary fractal file
@@ -1533,7 +1552,7 @@ fractlist 文件 - 队列文件，队列文件中的所有条目都将被添加�
 </translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="537"/>
+        <location filename="../src/command_line_interface.cpp" line="594"/>
         <source>Mandelbulber can utilize OpenCL to accelerate rendering.
 When Mandelbulber is already configured to use OpenCL, it will also run OpenCL from commandline by default.
 The configuration can also be done directly from this commandline by setting the optional settings directly.
@@ -1541,64 +1560,64 @@ These can be given by the default --override option, available opencl specific o
         <translation>Mandelbulber 可以利用 OpenCL 加速渲染。如果 Mandelbulber 已配置为使用 OpenCL,则默认情况下也会从命令行运行 OpenCL。也可以直接通过命令行设置可选参数来完成配置。这些参数可以通过默认的 `--override` 选项指定,可用的 OpenCL 特定选项包括:</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="544"/>
+        <location filename="../src/command_line_interface.cpp" line="601"/>
         <source>boolean to enable OpenCL</source>
         <translation>布尔值,用于启用 OpenCL</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="546"/>
+        <location filename="../src/command_line_interface.cpp" line="603"/>
         <source>platform index to use, see available platforms below</source>
         <translation>要使用的平台索引,请参见下方可用平台</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="547"/>
+        <location filename="../src/command_line_interface.cpp" line="604"/>
         <source>Possible device types of the platform to use</source>
         <translation>可使用的平台设备类型</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="549"/>
-        <location filename="../src/command_line_interface.cpp" line="559"/>
-        <location filename="../src/command_line_interface.cpp" line="566"/>
+        <location filename="../src/command_line_interface.cpp" line="606"/>
+        <location filename="../src/command_line_interface.cpp" line="616"/>
+        <location filename="../src/command_line_interface.cpp" line="623"/>
         <source>possible values: [%1]</source>
         <translation>可能的值:[%1]</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="552"/>
+        <location filename="../src/command_line_interface.cpp" line="609"/>
         <source>right now only one device at a time is supported.</source>
         <translation>目前一次只能支持一台设备。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="555"/>
+        <location filename="../src/command_line_interface.cpp" line="612"/>
         <source>Mode of the render engine, &apos;fast&apos; has no effects, &apos;limited&apos; has basic effects, &apos;full&apos; contains all shaders.</source>
         <translation>渲染引擎模式,&quot;快速&quot;模式无特效,&quot;有限&quot;模式有基本特效,&quot;完整&quot;模式包含所有着色器。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="562"/>
+        <location filename="../src/command_line_interface.cpp" line="619"/>
         <source>Floating point precision of Render (single is faster, but less accurate)</source>
         <translation>渲染浮点精度(单精度速度更快,但精度更低)</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="568"/>
+        <location filename="../src/command_line_interface.cpp" line="625"/>
         <source>Memory limit in MB</source>
         <translation>内存限制(MB)</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="572"/>
+        <location filename="../src/command_line_interface.cpp" line="629"/>
         <source>Available platforms are:</source>
         <translation>可用平台包括:</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="584"/>
+        <location filename="../src/command_line_interface.cpp" line="641"/>
         <source>Available devices for the selected platform (%1) are:</source>
         <translation>适用于所选平台(%1)的设备有:</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="602"/>
+        <location filename="../src/command_line_interface.cpp" line="659"/>
         <source>Example invocation:</source>
         <translation>调用示例:</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="631"/>
+        <location filename="../src/command_line_interface.cpp" line="688"/>
         <source>
 List of fractal parameters:
 </source>
@@ -1607,128 +1626,128 @@ List of fractal parameters:
 </translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="701"/>
+        <location filename="../src/command_line_interface.cpp" line="835"/>
         <source>Example output path invalid
 </source>
         <translation>示例输出路径无效
 </translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="772"/>
+        <location filename="../src/command_line_interface.cpp" line="907"/>
         <source>Specified server port is invalid
 </source>
         <translation>指定的服务器端口无效
 </translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="785"/>
+        <location filename="../src/command_line_interface.cpp" line="920"/>
         <source>NetRender - Waiting for clients
 </source>
         <translation>NetRender - 等待客户端
 </translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="805"/>
+        <location filename="../src/command_line_interface.cpp" line="940"/>
         <source>Specified client port is invalid
 </source>
         <translation>指定的客户端端口无效
 </translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="876"/>
+        <location filename="../src/command_line_interface.cpp" line="1011"/>
         <source>Cannot load file!
 </source>
         <translation>文件无法加载！
 </translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="969"/>
+        <location filename="../src/command_line_interface.cpp" line="1104"/>
         <source>Specified resolution not valid
 both dimensions need to be &gt; 0</source>
         <translation>指定的分辨率无效两个维度都必须大于 0</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="979"/>
+        <location filename="../src/command_line_interface.cpp" line="1114"/>
         <source>Specified resolution not valid
 resolution has to be in the form WIDTHxHEIGHT</source>
         <translation>指定的分辨率不是有效的分辨率必须采用 宽x高 的格式</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="992"/>
+        <location filename="../src/command_line_interface.cpp" line="1127"/>
         <source>Specified frames per key not valid
 need to be &gt; 0</source>
         <translation>每个键指定的帧数无效必须大于0</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="1006"/>
+        <location filename="../src/command_line_interface.cpp" line="1141"/>
         <source>Specified imageFileFormat is not valid
 allowed formats are: </source>
         <translation>指定的图像文件格式无效
 允许的格式有: </translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="1168"/>
+        <location filename="../src/command_line_interface.cpp" line="1303"/>
         <source>Specified voxel format is not valid
 allowed formats are: </source>
         <translation>指定的体素格式无效
 允许的格式有: </translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="829"/>
-        <location filename="../src/command_line_interface.cpp" line="895"/>
+        <location filename="../src/command_line_interface.cpp" line="964"/>
+        <location filename="../src/command_line_interface.cpp" line="1030"/>
         <location filename="../src/main.cpp" line="217"/>
         <source>Cannot init queue: </source>
         <translation>无法初始化队列: </translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="1032"/>
+        <location filename="../src/command_line_interface.cpp" line="1167"/>
         <source>There are no flight animation frames in specified settings file</source>
         <translation>指定的设置文件中没有漫游动画帧</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="1043"/>
+        <location filename="../src/command_line_interface.cpp" line="1178"/>
         <source>You cannot render keyframe animation at the same time as flight animation</source>
         <translation>您不能同时渲染关键帧动画和漫游动画</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="1056"/>
+        <location filename="../src/command_line_interface.cpp" line="1191"/>
         <source>There are no keyframes in specified settings file</source>
         <translation>指定的设置文件中没有关键帧</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="1076"/>
-        <location filename="../src/command_line_interface.cpp" line="1094"/>
-        <location filename="../src/command_line_interface.cpp" line="1125"/>
-        <location filename="../src/command_line_interface.cpp" line="1154"/>
+        <location filename="../src/command_line_interface.cpp" line="1211"/>
+        <location filename="../src/command_line_interface.cpp" line="1229"/>
+        <location filename="../src/command_line_interface.cpp" line="1260"/>
+        <location filename="../src/command_line_interface.cpp" line="1289"/>
         <source>Animation has only %1 frames</source>
         <translation>动画只有 %1 帧</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="1116"/>
-        <location filename="../src/command_line_interface.cpp" line="1146"/>
+        <location filename="../src/command_line_interface.cpp" line="1251"/>
+        <location filename="../src/command_line_interface.cpp" line="1281"/>
         <source>End frame has to be greater than start frame which is %1</source>
         <translation>结束帧必须大于起始帧,即 %1</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="1204"/>
-        <location filename="../src/command_line_interface.cpp" line="1241"/>
+        <location filename="../src/command_line_interface.cpp" line="1340"/>
+        <location filename="../src/command_line_interface.cpp" line="1378"/>
         <source>No opencl platforms found</source>
         <translation>未找到 OpenCL 平台</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="1213"/>
-        <location filename="../src/command_line_interface.cpp" line="1250"/>
+        <location filename="../src/command_line_interface.cpp" line="1349"/>
+        <location filename="../src/command_line_interface.cpp" line="1387"/>
         <source>No opencl devices found</source>
         <translation>未找到 OpenCL 设备</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="1222"/>
-        <location filename="../src/command_line_interface.cpp" line="1265"/>
+        <location filename="../src/command_line_interface.cpp" line="1358"/>
+        <location filename="../src/command_line_interface.cpp" line="1402"/>
         <source>Not compiled for opencl</source>
         <translation>未编译为 OpenCL</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="381"/>
+        <location filename="../src/command_line_interface.cpp" line="437"/>
         <source>You have to specify a settings file, for this configuration!</source>
         <translation>此配置需要指定一个配置文件！</translation>
     </message>
@@ -1768,13 +1787,13 @@ allowed formats are: </source>
         <translation>你不能删除最后的内容！</translation>
     </message>
     <message>
-        <location filename="../qt/mesh_export_dialog.cpp" line="133"/>
+        <location filename="../qt/mesh_export_dialog.cpp" line="137"/>
         <location filename="../qt/voxel_export_dialog.cpp" line="125"/>
         <source>Voxel Export is busy. Stop unfinished rendering before starting new voxel export job.</source>
         <translation>体素导出任务正忙。请先停止未完成的渲染,然后再开始新的体素导出任务。</translation>
     </message>
     <message>
-        <location filename="../qt/mesh_export_dialog.cpp" line="184"/>
+        <location filename="../qt/mesh_export_dialog.cpp" line="188"/>
         <source>Mesh Export is busy. Stop unfinished rendering before closing the mesh export dialog.</source>
         <translation>网格导出进程正在繁忙运行。请在关闭网格导出对话框之前停止未完成的渲染。</translation>
     </message>
@@ -1863,7 +1882,7 @@ allowed formats are: </source>
     </message>
     <message>
         <location filename="../qt/voxel_export_dialog.cpp" line="117"/>
-        <location filename="../src/command_line_interface.cpp" line="1180"/>
+        <location filename="../src/command_line_interface.cpp" line="1315"/>
         <source>Cannot start voxel export. Specified folder (%1) does not exist.</source>
         <translation>无法启动体素导出。指定的文件夹(%1)不存在。</translation>
     </message>
@@ -1883,8 +1902,8 @@ allowed formats are: </source>
         <translation>定位灯 %1 / %2</translation>
     </message>
     <message>
-        <location filename="../qt/audio_selector.cpp" line="374"/>
-        <location filename="../qt/audio_selector.cpp" line="405"/>
+        <location filename="../qt/audio_selector.cpp" line="401"/>
+        <location filename="../qt/audio_selector.cpp" line="432"/>
         <source>%1 / %2</source>
         <translation>%1 / %2</translation>
     </message>
@@ -1933,15 +1952,15 @@ Current clang-format path is: %1</source>
         <location filename="../src/opencl_engine.cpp" line="518"/>
         <location filename="../src/opencl_engine.cpp" line="535"/>
         <location filename="../src/opencl_engine.cpp" line="551"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="1329"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="1346"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="1362"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="1380"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="1398"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="1321"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="1338"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="1354"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="1372"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="1390"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="348"/>
         <location filename="../src/opencl_engine_render_nebula.cpp" line="362"/>
         <location filename="../src/opencl_engine_render_nebula.cpp" line="376"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="390"/>
-        <location filename="../src/opencl_hardware.cpp" line="257"/>
+        <location filename="../src/opencl_hardware.cpp" line="258"/>
         <source>OpenCL %1 cannot be created!</source>
         <translation>OpenCL %1 无法创建！</translation>
     </message>
@@ -1967,19 +1986,19 @@ Current clang-format path is: %1</source>
     </message>
     <message>
         <location filename="../src/opencl_engine.cpp" line="561"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="1408"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="1400"/>
         <source>OpenCL context is not ready</source>
         <translation>OpenCL 上下文尚未准备就绪</translation>
     </message>
     <message>
         <location filename="../src/opencl_engine.cpp" line="611"/>
         <location filename="../src/opencl_engine.cpp" line="635"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2701"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2724"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2746"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2768"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2790"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="409"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2693"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2716"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2738"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2760"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2782"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="395"/>
         <source>Cannot enqueue writing OpenCL %1</source>
         <translation>无法将写入 OpenCL %1 加入队列</translation>
     </message>
@@ -2010,21 +2029,21 @@ Calculation probably took too long and triggered timeout error in graphics drive
         <location filename="../src/opencl_engine.cpp" line="710"/>
         <location filename="../src/opencl_engine.cpp" line="722"/>
         <location filename="../src/opencl_engine.cpp" line="736"/>
-        <location filename="../src/opencl_engine_render_dof_phase1.cpp" line="176"/>
-        <location filename="../src/opencl_engine_render_dof_phase2.cpp" line="179"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2586"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2599"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2611"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2625"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2640"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2654"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2666"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2677"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="428"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="438"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="458"/>
-        <location filename="../src/opencl_engine_render_post_filter.cpp" line="218"/>
-        <location filename="../src/opencl_engine_render_ssao.cpp" line="180"/>
+        <location filename="../src/opencl_engine_render_dof_phase1.cpp" line="162"/>
+        <location filename="../src/opencl_engine_render_dof_phase2.cpp" line="165"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2578"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2591"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2603"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2617"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2632"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2646"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2658"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2669"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="414"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="424"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="444"/>
+        <location filename="../src/opencl_engine_render_post_filter.cpp" line="204"/>
+        <location filename="../src/opencl_engine_render_ssao.cpp" line="166"/>
         <source>Cannot set OpenCL argument for %1</source>
         <translation>无法为 %1 设置 OpenCL 参数</translation>
     </message>
@@ -2059,52 +2078,52 @@ Calculation probably took too long and triggered timeout error in graphics drive
         <translation>初始化阶段 2</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_dof_phase1.cpp" line="176"/>
-        <location filename="../src/opencl_engine_render_dof_phase2.cpp" line="179"/>
+        <location filename="../src/opencl_engine_render_dof_phase1.cpp" line="162"/>
+        <location filename="../src/opencl_engine_render_dof_phase2.cpp" line="165"/>
         <source>DOF params</source>
         <translation>景深参数</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_dof_phase1.cpp" line="198"/>
-        <location filename="../src/opencl_engine_render_dof_phase2.cpp" line="213"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2825"/>
-        <location filename="../src/opencl_engine_render_post_filter.cpp" line="252"/>
-        <location filename="../src/opencl_engine_render_ssao.cpp" line="213"/>
+        <location filename="../src/opencl_engine_render_dof_phase1.cpp" line="184"/>
+        <location filename="../src/opencl_engine_render_dof_phase2.cpp" line="199"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2817"/>
+        <location filename="../src/opencl_engine_render_post_filter.cpp" line="238"/>
+        <location filename="../src/opencl_engine_render_ssao.cpp" line="199"/>
         <location filename="../src/opencl_worker_thread.cpp" line="256"/>
         <source>Cannot enqueue OpenCL rendering jobs</source>
         <translation>无法入队 OpenCL 渲染任务</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_dof_phase2.cpp" line="221"/>
+        <location filename="../src/opencl_engine_render_dof_phase2.cpp" line="207"/>
         <source>Cannot finish rendering DOF</source>
         <translation>无法完成景深渲染</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="649"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="111"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="635"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="97"/>
         <source>Custom formula %1 has missing function name CustomIteration()!</source>
         <translation>自定义公式 %1 缺少函数名称 CustomIteration()！</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="1329"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="1346"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="362"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="1321"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="1338"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="348"/>
         <source>buffer for constants</source>
         <translation>常量缓冲区</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="1362"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="376"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="1354"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="362"/>
         <source>buffer for variable data</source>
         <translation>用于存储可变数据的缓冲区</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="1380"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="1372"/>
         <source>buffer for texture data</source>
         <translation>用于纹理数据的缓冲区</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="1399"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="1391"/>
         <source>buffer for perlin noise seeds</source>
         <translation>用于柏林噪声种子的缓冲区</translation>
     </message>
@@ -2113,7 +2132,7 @@ Calculation probably took too long and triggered timeout error in graphics drive
         <translation type="vanished">输入数据</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2599"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2591"/>
         <source>input texture data</source>
         <translation>输入纹理数据</translation>
     </message>
@@ -2126,113 +2145,138 @@ Calculation probably took too long and triggered timeout error in graphics drive
         <translation type="vanished">恒定网格数据</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2586"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="438"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2578"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="424"/>
         <source>input inOut</source>
         <translation>输入 输入输出</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2611"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="428"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2603"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="414"/>
         <source>constant inOut</source>
         <translation>常量 输入输出</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2625"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2617"/>
         <source>constant mesh inOut</source>
         <translation>常量网格 输入输出</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2640"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2632"/>
         <source>background image</source>
         <translation>背景图片</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2654"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2746"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2755"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2646"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2738"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2747"/>
         <source>perlin noise seeds</source>
         <translation>柏林噪声种子</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2666"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="458"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2658"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="444"/>
         <source>random seed</source>
         <translation>随机种子</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2678"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2670"/>
         <source>pointToCalculateDistance</source>
         <translation>要计算距离的点</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2701"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2710"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="409"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2693"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2702"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="395"/>
         <source>input buffers</source>
         <translation>输入缓冲区</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2710"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2733"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2755"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2777"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2799"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2702"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2725"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2747"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2769"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2791"/>
         <source>Cannot finish writing OpenCL %1</source>
         <translation>无法完成 OpenCL %1 的写入</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2724"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2733"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2716"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2725"/>
         <source>input texture buffers</source>
         <translation>输入纹理缓冲</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2768"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2777"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2760"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2769"/>
         <source>constant buffers</source>
         <translation>常量缓冲区</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2791"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2800"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2783"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2792"/>
         <source>constant mesh export buffers</source>
         <translation>恒定网格导出缓冲区</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_ssao.cpp" line="180"/>
+        <location filename="../src/opencl_engine_render_ssao.cpp" line="166"/>
         <source>SSAO params</source>
         <translation>SSAO 参数</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_ssao.cpp" line="221"/>
+        <location filename="../src/opencl_engine_render_ssao.cpp" line="207"/>
         <source>Cannot finish rendering SSAO</source>
         <translation>无法完成 SSAO 渲染</translation>
     </message>
     <message>
-        <location filename="../src/opencl_hardware.cpp" line="132"/>
+        <location filename="../src/opencl_hardware.cpp" line="133"/>
         <source>There are no valid OpenCl platforms in the system</source>
         <translation>系统中不存在有效的 OpenCL 平台</translation>
     </message>
     <message>
-        <location filename="../src/opencl_hardware.cpp" line="140"/>
+        <location filename="../src/opencl_hardware.cpp" line="141"/>
         <source>Missing OpenCL.dll in the system</source>
         <translation>系统中缺少 OpenCL.dll 文件</translation>
     </message>
     <message>
-        <location filename="../src/opencl_hardware.cpp" line="257"/>
+        <location filename="../src/opencl_hardware.cpp" line="258"/>
         <source>context</source>
         <translation>语境</translation>
     </message>
     <message>
-        <location filename="../src/opencl_hardware.cpp" line="375"/>
+        <location filename="../src/opencl_hardware.cpp" line="376"/>
         <source>There are no available devices for selected OpenCL platform</source>
         <translation>所选 OpenCL 平台没有可用的设备</translation>
     </message>
     <message>
-        <location filename="../src/opencl_hardware.cpp" line="381"/>
+        <location filename="../src/opencl_hardware.cpp" line="382"/>
         <source>Cannot list devices from selected OpenCL platform</source>
         <translation>无法列出所选 OpenCL 平台中的设备</translation>
+    </message>
+    <message>
+        <location filename="../src/opencl_hardware.cpp" line="462"/>
+        <source>No OpenCL device is selected.</source>
+        <translation>未选择任何 OpenCL 设备。</translation>
+    </message>
+    <message>
+        <location filename="../src/opencl_hardware.cpp" line="463"/>
+        <source>The selected OpenCL devices are not available.</source>
+        <translation>所选的 OpenCL 设备不可用。</translation>
+    </message>
+    <message>
+        <location filename="../src/opencl_hardware.cpp" line="465"/>
+        <source>Using the first available device: %1</source>
+        <translation>使用第一个可用的设备: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/opencl_hardware.cpp" line="470"/>
+        <source>Use -g or -G to select GPU devices from the command line, or see --help-opencl to choose devices with opencl_device_list.</source>
+        <translation>使用 -g 或 -G 从命令行选择 GPU 设备，或查看 --help-opencl 以使用 opencl_device_list 选择设备。</translation>
+    </message>
+    <message>
+        <location filename="../src/opencl_hardware.cpp" line="474"/>
+        <source>Select the OpenCL devices in the program preferences.</source>
+        <translation>请在程序首选项中选择 OpenCL 设备。</translation>
     </message>
     <message>
         <location filename="../src/post_effect_hdr_blur.cpp" line="64"/>
@@ -2240,12 +2284,12 @@ Calculation probably took too long and triggered timeout error in graphics drive
         <translation>渲染 HDR 模糊效果</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_post_filter.cpp" line="219"/>
+        <location filename="../src/opencl_engine_render_post_filter.cpp" line="205"/>
         <source>%1 params</source>
         <translation>%1 参数</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_post_filter.cpp" line="259"/>
+        <location filename="../src/opencl_engine_render_post_filter.cpp" line="245"/>
         <source>Cannot finish rendering %1</source>
         <translation>无法完成渲染 %1</translation>
     </message>
@@ -2505,27 +2549,27 @@ Folder - if the specified argument is a folder all .fract files inside the folde
         <translation>没有</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="390"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="376"/>
         <source>buffer for render data</source>
         <translation>渲染数据缓冲区</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="448"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="434"/>
         <source>Cannot write OpenCL %1</source>
         <translation>无法写入 OpenCL %1</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="448"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="434"/>
         <source>render data</source>
         <translation>渲染数据</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="474"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="460"/>
         <source>Cannot enqueue OpenCL rendering jobs. Error %1</source>
         <translation>无法提交 OpenCL 渲染任务,错误:%1</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="483"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="469"/>
         <source>Cannot finish rendering nebula</source>
         <translation>无法完成星云渲染</translation>
     </message>
@@ -2542,79 +2586,86 @@ Folder - if the specified argument is a folder all .fract files inside the folde
 %1</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="159"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="162"/>
         <source>A flat rectangle bounded by a single plane. Useful as a wall, card or a light/texture backdrop.</source>
         <translation>由单一平面界定的扁平矩形。适合用作墙壁、卡片或光照/纹理背景。</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="162"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="165"/>
         <source>A flat disc bounded by a single plane with an adjustable radius.</source>
         <translation>由单一平面界定的扁平圆盘，半径可调。</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="164"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="167"/>
         <source>A closed cuboid defined by its three side lengths and corner rounding.</source>
         <translation>由三条棱长和圆角半径定义的封闭长方体。</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="167"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="170"/>
         <source>A cylinder along its axis with an adjustable height and radius; can be capped or open.</source>
         <translation>沿其轴的圆柱，高度和半径可调；可以有盖或无盖。</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="170"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="173"/>
         <source>A cone tapering from the base radius to the apex point.</source>
         <translation>从底面半径收窄至顶点的圆锥。</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="171"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="174"/>
         <source>A solid ball limited by its radius.</source>
         <translation>由半径界定的实体球。</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="173"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="176"/>
         <source>A donut shape defined by the ring radius and the tube radius.</source>
         <translation>由环半径和管半径定义的圆环面（面包圈）形状。</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="175"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="178"/>
         <source>An infinite plane dividing space into an inner and an outer half; only the side defined as inside is visible.</source>
         <translation>无限平面将空间分为内外两半；只有定义为内侧的一面可见。</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="178"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="181"/>
         <source>A special water surface plane with wave displacement, used to render sea and ocean surfaces.</source>
         <translation>带有波浪位移的特殊水面平面，用于渲染海面和大洋表面。</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="181"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="184"/>
         <source>A closed prism/polyhedron built from faces with an adjustable apex angle; produces shapes such as tetrahedra and pyramids.</source>
         <translation>由可调整顶角的面构成的封闭棱柱/多面体；可生成四面体、棱锥等形状。</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="184"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="187"/>
         <source>A stretched sphere with independent radii along the X, Y and Z axes.</source>
         <translation>沿 X、Y 和 Z 轴具有独立半径的拉伸球体。</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="428"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="453"/>
         <source>Creates a hybrid fractal group: the formulas of the child fractal objects are combined into one iteration sequence. The iteration count table defines how the formulas are mixed over the orbit, which allows morphing between the shapes.</source>
         <translation>创建混合分形组：子分形对象的公式组合为一个迭代序列。迭代次数表定义了公式沿轨道的混合方式，从而可在形状之间渐变。</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="434"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="459"/>
         <source>Creates a Boolean union group: all child objects are merged into one, the result shows every point contained in any of them. Surfaces of the children can be smoothly fused using the &apos;Smooth DE combine&apos; option.</source>
         <translation>创建布尔并集组：所有子对象合并为一个，结果显示其中任意对象包含的所有点。可使用“Smooth DE combine”选项将子对象表面平滑融合。</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="440"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="465"/>
         <source>Creates a Boolean intersection group: only the volume lying inside all child objects at once is kept (the common part of the children).</source>
         <translation>创建布尔交集组：仅保留同时位于所有子对象内部的体积（子对象的公共部分）。</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="445"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="470"/>
         <source>Creates a Boolean subtraction group: the volume of the following children is cut out from the first child (A - B - C ...).</source>
         <translation>创建布尔差集组：从第一个子对象中切除后续子对象的体积（A - B - C ...）。</translation>
+    </message>
+    <message>
+        <location filename="../src/audio_track_collection.cpp" line="233"/>
+        <source>Can&apos;t load audio file for animation by sound!
+</source>
+        <translation>无法加载用于声音动画的音频文件！
+</translation>
     </message>
 </context>
 <context>
@@ -2702,7 +2753,7 @@ Folder - if the specified argument is a folder all .fract files inside the folde
     <message>
         <location filename="../qt/render_window.ui" line="459"/>
         <location filename="../qt/ui_render_window.h" line="1295"/>
-        <location filename="../src/render_window_menu.cpp" line="216"/>
+        <location filename="../src/render_window_menu.cpp" line="219"/>
         <source>File</source>
         <translation>文件</translation>
     </message>
@@ -2981,7 +3032,7 @@ Folder - if the specified argument is a folder all .fract files inside the folde
     <message>
         <location filename="../qt/render_window.ui" line="544"/>
         <location filename="../qt/ui_render_window.h" line="1301"/>
-        <location filename="../src/render_window_menu.cpp" line="166"/>
+        <location filename="../src/render_window_menu.cpp" line="169"/>
         <source>Help</source>
         <translation>帮助</translation>
     </message>
@@ -3132,7 +3183,7 @@ Folder - if the specified argument is a folder all .fract files inside the folde
     <message>
         <location filename="../qt/render_window.ui" line="1377"/>
         <location filename="../qt/ui_render_window.h" line="1198"/>
-        <location filename="../src/interface.cpp" line="177"/>
+        <location filename="../src/interface.cpp" line="178"/>
         <source>About &amp;User Manual</source>
         <translation>关于用户手册 (&amp;U)</translation>
     </message>
@@ -3269,388 +3320,388 @@ Folder - if the specified argument is a folder all .fract files inside the folde
         <translation>信息</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="66"/>
-        <location filename="../src/render_window_menu.cpp" line="467"/>
-        <location filename="../src/render_window_menu.cpp" line="798"/>
+        <location filename="../src/render_window_menu.cpp" line="69"/>
+        <location filename="../src/render_window_menu.cpp" line="470"/>
+        <location filename="../src/render_window_menu.cpp" line="820"/>
         <source>Fractals (*.txt *.fract)</source>
         <translation>分形文件(*.txt *.fract)</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="622"/>
+        <location filename="../src/render_window_menu.cpp" line="625"/>
         <source>images (*.jpg *.jpeg *.png *.exr *.tiff *.jxl *.hdr)</source>
         <translation>图像 (*.jpg *.jpeg *.png *.exr *.tiff *.jxl *.hdr)</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="673"/>
+        <location filename="../src/render_window_menu.cpp" line="676"/>
         <source>TIFF images (*.tiff)</source>
         <translation>TIFF 图像 (*.tiff)</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="222"/>
-        <location filename="../src/render_window_menu.cpp" line="804"/>
+        <location filename="../src/render_window_menu.cpp" line="225"/>
+        <location filename="../src/render_window_menu.cpp" line="826"/>
         <source>Save settings...</source>
         <translation>保存设置……</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="166"/>
+        <location filename="../src/render_window_menu.cpp" line="169"/>
         <source>User manual not found in:
 %1</source>
         <translation>未找到用户手册，位置：
 %1</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="202"/>
+        <location filename="../src/render_window_menu.cpp" line="205"/>
         <source>Ctrl</source>
         <translation>Ctrl</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="204"/>
+        <location filename="../src/render_window_menu.cpp" line="207"/>
         <source>Alt</source>
         <translation>全部</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="206"/>
+        <location filename="../src/render_window_menu.cpp" line="209"/>
         <source>Shift</source>
         <translation>转移</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="212"/>
+        <location filename="../src/render_window_menu.cpp" line="215"/>
         <source>Main Program Hotkeys</source>
         <translation>主程序快捷键</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="217"/>
-        <location filename="../src/render_window_menu.cpp" line="472"/>
+        <location filename="../src/render_window_menu.cpp" line="220"/>
+        <location filename="../src/render_window_menu.cpp" line="475"/>
         <source>Load settings...</source>
         <translation>加载设置……</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="219"/>
+        <location filename="../src/render_window_menu.cpp" line="222"/>
         <source>Load settings from clipboard...</source>
         <translation>从剪贴板加载设置……</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="220"/>
+        <location filename="../src/render_window_menu.cpp" line="223"/>
         <source>Load example...</source>
         <translation>加载示例……</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="224"/>
+        <location filename="../src/render_window_menu.cpp" line="227"/>
         <source>Save settings to clipboard...</source>
         <translation>将设置保存到剪贴板...</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="226"/>
+        <location filename="../src/render_window_menu.cpp" line="229"/>
         <source>Import legacy settings...</source>
         <translation>导入旧版设置...</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="228"/>
+        <location filename="../src/render_window_menu.cpp" line="231"/>
         <source>Export Mesh</source>
         <translation>导出网格</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="229"/>
+        <location filename="../src/render_window_menu.cpp" line="232"/>
         <source>Save as Image...</source>
         <translation>另存为图像...</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="231"/>
+        <location filename="../src/render_window_menu.cpp" line="234"/>
         <source>Program Preferences</source>
         <translation>程序首选项</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="232"/>
+        <location filename="../src/render_window_menu.cpp" line="235"/>
         <source>Quit</source>
         <translation>退出</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="233"/>
+        <location filename="../src/render_window_menu.cpp" line="236"/>
         <source>Full screen</source>
         <translation>全屏</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="238"/>
+        <location filename="../src/render_window_menu.cpp" line="241"/>
         <source>Other</source>
         <translation>其他</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="239"/>
+        <location filename="../src/render_window_menu.cpp" line="242"/>
         <source>Undo</source>
         <translation>撤销</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="240"/>
+        <location filename="../src/render_window_menu.cpp" line="243"/>
         <source>Redo</source>
         <translation>重做</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="241"/>
+        <location filename="../src/render_window_menu.cpp" line="244"/>
         <source>Show User Manual</source>
         <translation>显示用户手册</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="242"/>
+        <location filename="../src/render_window_menu.cpp" line="245"/>
         <source>Show (these) Hotkeys</source>
         <translation>显示(这些)快捷键</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="244"/>
+        <location filename="../src/render_window_menu.cpp" line="247"/>
         <source>Terminate all calculations</source>
         <translation>终止所有计算</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="250"/>
+        <location filename="../src/render_window_menu.cpp" line="253"/>
         <source>Render Window Hotkeys</source>
         <translation>渲染窗口快捷键</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="254"/>
+        <location filename="../src/render_window_menu.cpp" line="257"/>
         <source>Movement</source>
         <translation>移动</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="256"/>
+        <location filename="../src/render_window_menu.cpp" line="259"/>
         <source>Mouse left button click</source>
         <translation>单击鼠标左键</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="256"/>
+        <location filename="../src/render_window_menu.cpp" line="259"/>
         <source>jump forward</source>
         <translation>向前跳跃</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="258"/>
+        <location filename="../src/render_window_menu.cpp" line="261"/>
         <source>Mouse right button click</source>
         <translation>鼠标右键点击</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="258"/>
+        <location filename="../src/render_window_menu.cpp" line="261"/>
         <source>jump backward</source>
         <translation>向后跳跃</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="260"/>
+        <location filename="../src/render_window_menu.cpp" line="263"/>
         <source>Mouse left+right buttons drag</source>
         <translation>鼠标左右键拖动</translation>
     </message>
     <message>
         <location filename="../qt/render_window.ui" line="349"/>
         <location filename="../qt/ui_render_window.h" line="1282"/>
-        <location filename="../src/render_window_menu.cpp" line="260"/>
+        <location filename="../src/render_window_menu.cpp" line="263"/>
         <source>Move camera</source>
         <translation>移动相机</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="263"/>
-        <location filename="../src/render_window_menu.cpp" line="292"/>
+        <location filename="../src/render_window_menu.cpp" line="266"/>
+        <location filename="../src/render_window_menu.cpp" line="295"/>
         <source>up</source>
         <translation>向上</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="264"/>
-        <location filename="../src/render_window_menu.cpp" line="293"/>
+        <location filename="../src/render_window_menu.cpp" line="267"/>
+        <location filename="../src/render_window_menu.cpp" line="296"/>
         <source>down</source>
         <translation>向下</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="265"/>
-        <location filename="../src/render_window_menu.cpp" line="267"/>
-        <location filename="../src/render_window_menu.cpp" line="294"/>
+        <location filename="../src/render_window_menu.cpp" line="268"/>
+        <location filename="../src/render_window_menu.cpp" line="270"/>
+        <location filename="../src/render_window_menu.cpp" line="297"/>
         <source>left</source>
         <translation>左边</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="267"/>
-        <location filename="../src/render_window_menu.cpp" line="294"/>
-        <location filename="../src/render_window_menu.cpp" line="296"/>
+        <location filename="../src/render_window_menu.cpp" line="270"/>
+        <location filename="../src/render_window_menu.cpp" line="297"/>
+        <location filename="../src/render_window_menu.cpp" line="299"/>
         <source>Arrow left</source>
         <translation>向左箭头</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="268"/>
-        <location filename="../src/render_window_menu.cpp" line="270"/>
-        <location filename="../src/render_window_menu.cpp" line="295"/>
+        <location filename="../src/render_window_menu.cpp" line="271"/>
+        <location filename="../src/render_window_menu.cpp" line="273"/>
+        <location filename="../src/render_window_menu.cpp" line="298"/>
         <source>right</source>
         <translation>正确</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="270"/>
-        <location filename="../src/render_window_menu.cpp" line="295"/>
+        <location filename="../src/render_window_menu.cpp" line="273"/>
         <location filename="../src/render_window_menu.cpp" line="298"/>
+        <location filename="../src/render_window_menu.cpp" line="301"/>
         <source>Arrow right</source>
         <translation>向右箭头</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="271"/>
-        <location filename="../src/render_window_menu.cpp" line="273"/>
-        <location filename="../src/render_window_menu.cpp" line="275"/>
+        <location filename="../src/render_window_menu.cpp" line="274"/>
+        <location filename="../src/render_window_menu.cpp" line="276"/>
+        <location filename="../src/render_window_menu.cpp" line="278"/>
         <source>forward</source>
         <translation>向前</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="273"/>
-        <location filename="../src/render_window_menu.cpp" line="275"/>
-        <location filename="../src/render_window_menu.cpp" line="292"/>
+        <location filename="../src/render_window_menu.cpp" line="276"/>
+        <location filename="../src/render_window_menu.cpp" line="278"/>
+        <location filename="../src/render_window_menu.cpp" line="295"/>
         <source>Arrow up</source>
         <translation>向上箭头</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="276"/>
-        <location filename="../src/render_window_menu.cpp" line="277"/>
         <location filename="../src/render_window_menu.cpp" line="279"/>
+        <location filename="../src/render_window_menu.cpp" line="280"/>
+        <location filename="../src/render_window_menu.cpp" line="282"/>
         <source>backward</source>
         <translation>向后</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="277"/>
-        <location filename="../src/render_window_menu.cpp" line="279"/>
-        <location filename="../src/render_window_menu.cpp" line="293"/>
+        <location filename="../src/render_window_menu.cpp" line="280"/>
+        <location filename="../src/render_window_menu.cpp" line="282"/>
+        <location filename="../src/render_window_menu.cpp" line="296"/>
         <source>Arrow down</source>
         <translation>向下箭头</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="259"/>
+        <location filename="../src/render_window_menu.cpp" line="262"/>
         <source>Mouse Wheel</source>
         <translation>鼠标滚轮</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="259"/>
+        <location filename="../src/render_window_menu.cpp" line="262"/>
         <source>forward / backward</source>
         <translation>前进/后退</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="285"/>
+        <location filename="../src/render_window_menu.cpp" line="288"/>
         <source>Rotation</source>
         <translation>旋转</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="287"/>
+        <location filename="../src/render_window_menu.cpp" line="290"/>
         <source>Mouse left button drag</source>
         <translation>鼠标左键拖动</translation>
     </message>
     <message>
         <location filename="../qt/render_window.ui" line="289"/>
         <location filename="../qt/ui_render_window.h" line="1270"/>
-        <location filename="../src/render_window_menu.cpp" line="287"/>
+        <location filename="../src/render_window_menu.cpp" line="290"/>
         <source>Rotate camera</source>
         <translation>旋转摄像头</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="288"/>
+        <location filename="../src/render_window_menu.cpp" line="291"/>
         <source>Mouse right button drag</source>
         <translation>鼠标右键拖动</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="289"/>
+        <location filename="../src/render_window_menu.cpp" line="292"/>
         <source>Rotate camera around point</source>
         <translation>绕点旋转相机</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="291"/>
+        <location filename="../src/render_window_menu.cpp" line="294"/>
         <source>Mouse middle button drag</source>
         <translation>鼠标中键拖动</translation>
     </message>
     <message>
         <location filename="../qt/render_window.ui" line="309"/>
         <location filename="../qt/ui_render_window.h" line="1274"/>
-        <location filename="../src/render_window_menu.cpp" line="291"/>
+        <location filename="../src/render_window_menu.cpp" line="294"/>
         <source>Roll camera</source>
         <translation>相机滚转</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="296"/>
+        <location filename="../src/render_window_menu.cpp" line="299"/>
         <source>Roll left</source>
         <translation>向左滚动</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="298"/>
+        <location filename="../src/render_window_menu.cpp" line="301"/>
         <source>Roll right</source>
         <translation>向右滚动</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="304"/>
+        <location filename="../src/render_window_menu.cpp" line="307"/>
         <source>Render Window Keyframe / Flight</source>
         <translation>渲染窗口关键帧/漫游</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="308"/>
+        <location filename="../src/render_window_menu.cpp" line="311"/>
         <source>Flight</source>
         <translation>漫游</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="309"/>
+        <location filename="../src/render_window_menu.cpp" line="312"/>
         <source>Left mouse click</source>
         <translation>鼠标左键单击</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="309"/>
+        <location filename="../src/render_window_menu.cpp" line="312"/>
         <source>Increase speed</source>
         <translation>提升速度</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="310"/>
+        <location filename="../src/render_window_menu.cpp" line="313"/>
         <source>Right mouse click</source>
         <translation>右键单击</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="310"/>
+        <location filename="../src/render_window_menu.cpp" line="313"/>
         <source>Decrease speed</source>
         <translation>降低速度</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="312"/>
-        <location filename="../src/render_window_menu.cpp" line="313"/>
+        <location filename="../src/render_window_menu.cpp" line="315"/>
+        <location filename="../src/render_window_menu.cpp" line="316"/>
         <source>Arrow keys</source>
         <translation>方向键</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="312"/>
+        <location filename="../src/render_window_menu.cpp" line="315"/>
         <source>Move forward and sideward</source>
         <translation>向前和向侧移动</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="313"/>
+        <location filename="../src/render_window_menu.cpp" line="316"/>
         <source>Move sideward only</source>
         <translation>仅横向移动</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="315"/>
+        <location filename="../src/render_window_menu.cpp" line="318"/>
         <source>Spacebar</source>
         <translation>空格键</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="315"/>
+        <location filename="../src/render_window_menu.cpp" line="318"/>
         <source>Pause / Unpause</source>
         <translation>暂停/取消暂停</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="316"/>
+        <location filename="../src/render_window_menu.cpp" line="319"/>
         <source>Roll rotation</source>
         <translation>滚动旋转</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="321"/>
+        <location filename="../src/render_window_menu.cpp" line="324"/>
         <source>Keyframe</source>
         <translation>关键帧</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="322"/>
+        <location filename="../src/render_window_menu.cpp" line="325"/>
         <source>Add Keyframe</source>
         <translation>添加关键帧</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="323"/>
+        <location filename="../src/render_window_menu.cpp" line="326"/>
         <source>Modify current Keyframe</source>
         <translation>修改当前关键帧</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="324"/>
+        <location filename="../src/render_window_menu.cpp" line="327"/>
         <source>Move to next Keyframe</source>
         <translation>移动到下一个关键帧</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="325"/>
+        <location filename="../src/render_window_menu.cpp" line="328"/>
         <source>Move to previous Keyframe</source>
         <translation>移动到上一个关键帧</translation>
     </message>
@@ -3659,61 +3710,61 @@ Folder - if the specified argument is a folder all .fract files inside the folde
         <translation type="vanished">图片(*.jpg *.jpeg *.png *.exr *.tiff)</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="627"/>
+        <location filename="../src/render_window_menu.cpp" line="630"/>
         <source>Save image to file...</source>
         <translation>将图像保存到文件...</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="654"/>
+        <location filename="../src/render_window_menu.cpp" line="657"/>
         <source>JPEG images (*.jpg *.jpeg)</source>
         <translation>JPEG 图像(*.jpg *.jpeg)</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="681"/>
+        <location filename="../src/render_window_menu.cpp" line="684"/>
         <source>JPEG XL images (*.jxl)</source>
         <translation>JPEG XL 图像 (*.jxl)</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="688"/>
+        <location filename="../src/render_window_menu.cpp" line="691"/>
         <source>Radiance HDR images (*.hdr)</source>
         <translation>Radiance HDR 图像 (*.hdr)</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="700"/>
-        <location filename="../src/render_window_menu.cpp" line="731"/>
-        <location filename="../src/render_window_menu.cpp" line="764"/>
+        <location filename="../src/render_window_menu.cpp" line="703"/>
+        <location filename="../src/render_window_menu.cpp" line="734"/>
+        <location filename="../src/render_window_menu.cpp" line="767"/>
         <source>Save image to %1 file...</source>
         <translation>将图像保存到 %1 文件...</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="738"/>
-        <location filename="../src/render_window_menu.cpp" line="749"/>
-        <location filename="../src/render_window_menu.cpp" line="771"/>
-        <location filename="../src/render_window_menu.cpp" line="782"/>
+        <location filename="../src/render_window_menu.cpp" line="741"/>
+        <location filename="../src/render_window_menu.cpp" line="752"/>
+        <location filename="../src/render_window_menu.cpp" line="774"/>
+        <location filename="../src/render_window_menu.cpp" line="785"/>
         <source>Saving %1 image</source>
         <translation>正在保存 %1 图像</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="739"/>
-        <location filename="../src/render_window_menu.cpp" line="772"/>
+        <location filename="../src/render_window_menu.cpp" line="742"/>
+        <location filename="../src/render_window_menu.cpp" line="775"/>
         <source>Saving image started</source>
         <translation>图像保存开始</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="750"/>
-        <location filename="../src/render_window_menu.cpp" line="783"/>
+        <location filename="../src/render_window_menu.cpp" line="753"/>
+        <location filename="../src/render_window_menu.cpp" line="786"/>
         <source>Saving image finished</source>
         <translation>图像保存完成</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="659"/>
-        <location filename="../src/render_window_menu.cpp" line="727"/>
-        <location filename="../src/render_window_menu.cpp" line="760"/>
+        <location filename="../src/render_window_menu.cpp" line="662"/>
+        <location filename="../src/render_window_menu.cpp" line="730"/>
+        <location filename="../src/render_window_menu.cpp" line="763"/>
         <source>PNG images (*.png)</source>
         <translation>PNG 图片 (*.png)</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="665"/>
+        <location filename="../src/render_window_menu.cpp" line="668"/>
         <source>EXR images (*.exr)</source>
         <translation>EXR 图像 (*.exr)</translation>
     </message>
@@ -3730,22 +3781,22 @@ Folder - if the specified argument is a folder all .fract files inside the folde
         <translation>将设置保存到选定文件中</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="71"/>
+        <location filename="../src/render_window_menu.cpp" line="74"/>
         <source>Import settings from old Mandelbulber (v1.21)...</source>
         <translation>从旧版 Mandelbulber (v1.21) 导入设置...</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="175"/>
+        <location filename="../src/interface.cpp" line="176"/>
         <source>Info &amp;Qt</source>
         <translation>信息 Qt组件 (&amp;Q)</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="179"/>
+        <location filename="../src/interface.cpp" line="180"/>
         <source>&amp;Info Mandelbulber</source>
         <translation>Mandelbulber 信息 (&amp;I)</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="181"/>
+        <location filename="../src/interface.cpp" line="182"/>
         <source>Info &amp;Third Party</source>
         <translation>信息 第三方组件 (&amp;T)</translation>
     </message>
@@ -6669,27 +6720,27 @@ hold shift key - orthogonal strafe</source>
         <translation>频谱</translation>
     </message>
     <message>
-        <location filename="../qt/audio_selector.cpp" line="80"/>
+        <location filename="../qt/audio_selector.cpp" line="86"/>
         <source>Audio files (*.wav *.mp3 *.flac *.ogg)</source>
         <translation>音频文件(*.wav *.mp3 *.flac *.ogg)</translation>
     </message>
     <message>
-        <location filename="../qt/audio_selector.cpp" line="82"/>
+        <location filename="../qt/audio_selector.cpp" line="88"/>
         <source>Select audio file...</source>
         <translation>选择音频文件...</translation>
     </message>
     <message>
-        <location filename="../qt/audio_selector.cpp" line="123"/>
+        <location filename="../qt/audio_selector.cpp" line="130"/>
         <source>Set animation controlled by audio file for parameter %1</source>
         <translation>设置由参数 %1 的音频文件控制的动画</translation>
     </message>
     <message>
-        <location filename="../qt/audio_selector.cpp" line="429"/>
+        <location filename="../qt/audio_selector.cpp" line="456"/>
         <source>Pause Audio</source>
         <translation>暂停音频</translation>
     </message>
     <message>
-        <location filename="../qt/audio_selector.cpp" line="434"/>
+        <location filename="../qt/audio_selector.cpp" line="461"/>
         <source>Play Audio</source>
         <translation>播放音频</translation>
     </message>
@@ -6711,7 +6762,7 @@ hold shift key - orthogonal strafe</source>
         <translation>解压缩音频文件</translation>
     </message>
     <message>
-        <location filename="../src/audio_track.cpp" line="295"/>
+        <location filename="../src/audio_track.cpp" line="299"/>
         <source>Calculating FFT</source>
         <translation>计算快速傅里叶变换</translation>
     </message>
@@ -6939,159 +6990,159 @@ hold shift key - orthogonal strafe</source>
     <name>cDockAnimation</name>
     <message>
         <location filename="../qt/dock_animation.ui" line="14"/>
-        <location filename="../qt/ui_dock_animation.h" line="1104"/>
+        <location filename="../qt/ui_dock_animation.h" line="1112"/>
         <source>Form</source>
         <translation>形态</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="83"/>
-        <location filename="../qt/ui_dock_animation.h" line="1109"/>
+        <location filename="../qt/ui_dock_animation.h" line="1117"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;In record flight mode, the camera is operated like in a flight simulator game. Flight path is recorded. It recommended to use low image resolution for better recording performance. &lt;/p&gt;&lt;p&gt;Render animation button starts rendering of the recorded flight path. For final rendering you can select higher image resolution.&lt;/p&gt;&lt;p&gt;To add a parameter, right click on the selected parameter&apos;s edit field and select from context menu &lt;span style=&quot; font-style:italic;&quot;&gt;Add to flight animation&lt;/span&gt;&lt;/p&gt;&lt;p&gt;You can modify frame parameters directly in the animation table or by editing parameters in fractal or effects edit fields (double click keyframe preview or right click on a keyframe, and choose &lt;span style=&quot; font-style:italic;&quot;&gt;Render this keyframe&lt;/span&gt; , this updates parameters in window, then modify parameters and click &lt;span style=&quot; font-style:italic;&quot;&gt;Modify keyframe&lt;/span&gt; to get modified parameters into table)&lt;/p&gt;&lt;p&gt;You can click on &lt;span style=&quot; font-style:italic;&quot;&gt;Export to keyframes&lt;/span&gt; to continue editing animation in &lt;span style=&quot; font-style:italic;&quot;&gt;Keyframe animation&lt;/span&gt; editor&lt;/p&gt;&lt;p&gt;Animation is stored in a settings file in CSV format, therefore it is possible to edit animation with external tools (e.g spreadsheet editor or text editor).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在漫游记录模式下,相机的操作方式与飞行模拟游戏类似。漫游路径将被记录。建议使用较低的图像分辨率以获得更好的录制效果。&lt;/p&gt;&lt;p&gt;渲染动画按钮用于开始渲染已记录的漫游路径。&lt;/p&gt;对于最终渲染,您可以选择更高的图像分辨率。&lt;/p&gt;&lt;p&gt;要添加参数,请右键单击所选参数的编辑字段,然后从上下文菜单中选择&quot;添加到漫游动画&quot;。&lt;/p&gt;&lt;p&gt;您可以直接在动画表中修改帧参数,也可以通过在分形或效果编辑字段中编辑参数来修改(双击关键帧预览或右键单击关键帧,然后选择&quot;渲染此关键帧&quot;,这将更新窗口中的参数,然后修改参数并单击&quot;修改关键帧&quot;以将修改后的参数添加到表格中)。&lt;/p&gt;&lt;p&gt;您可以单击&quot;导出到关键帧&quot;以在&quot;关键帧动画&quot;编辑器中继续编辑动画。&lt;/p&gt;&lt;p&gt;动画以 CSV 格式存储在设置文件中,因此可以使用外部工具(例如电子表格编辑器或文本编辑器)编辑动画。&lt;/p (编辑)。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="182"/>
-        <location filename="../qt/ui_dock_animation.h" line="1116"/>
+        <location filename="../qt/ui_dock_animation.h" line="1124"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Starts rendering of previously recorded flight path&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;开始渲染之前记录的漫游路径&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="185"/>
-        <location filename="../qt/ui_dock_animation.h" line="1118"/>
+        <location filename="../qt/ui_dock_animation.h" line="1126"/>
         <source>Render flight animation</source>
         <translation>渲染漫游动画</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="205"/>
-        <location filename="../qt/ui_dock_animation.h" line="1122"/>
+        <location filename="../qt/ui_dock_animation.h" line="1130"/>
         <source>Record flight path</source>
         <translation>记录漫游路径</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="222"/>
-        <location filename="../qt/ui_dock_animation.h" line="1124"/>
+        <location filename="../qt/ui_dock_animation.h" line="1132"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Deletes all already rendered image frames in selected folder (&lt;span style=&quot; font-style:italic;&quot;&gt;Path for images&lt;/span&gt;). &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;删除所选文件夹(&lt;span style=&quot; font-style:italic;&quot;&gt;图像路径&lt;/span&gt;)中所有已渲染的图像帧。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="225"/>
         <location filename="../qt/dock_animation.ui" line="1001"/>
-        <location filename="../qt/ui_dock_animation.h" line="1126"/>
-        <location filename="../qt/ui_dock_animation.h" line="1250"/>
+        <location filename="../qt/ui_dock_animation.h" line="1134"/>
+        <location filename="../qt/ui_dock_animation.h" line="1258"/>
         <source>Delete all images</source>
         <translation>删除所有图片</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="242"/>
-        <location filename="../qt/ui_dock_animation.h" line="1128"/>
+        <location filename="../qt/ui_dock_animation.h" line="1136"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Plays rendered animation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;播放渲染好的动画。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="245"/>
         <location filename="../qt/dock_animation.ui" line="925"/>
-        <location filename="../qt/ui_dock_animation.h" line="1130"/>
-        <location filename="../qt/ui_dock_animation.h" line="1234"/>
+        <location filename="../qt/ui_dock_animation.h" line="1138"/>
+        <location filename="../qt/ui_dock_animation.h" line="1242"/>
         <source>Show Animation</source>
         <translation>动画</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="262"/>
-        <location filename="../qt/ui_dock_animation.h" line="1132"/>
+        <location filename="../qt/ui_dock_animation.h" line="1140"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Continues recording previously stopped rendering. The flight will start from the last point from the table, and will be continued with the latest direction and speed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;继续记录之前停止的渲染。漫游将从表格中的最后一个点开始,并以最新的方向和速度继续。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="265"/>
-        <location filename="../qt/ui_dock_animation.h" line="1134"/>
+        <location filename="../qt/ui_dock_animation.h" line="1142"/>
         <source>Continue recording</source>
         <translation>继续录制</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="282"/>
         <location filename="../qt/dock_animation.ui" line="1018"/>
-        <location filename="../qt/ui_dock_animation.h" line="1136"/>
-        <location filename="../qt/ui_dock_animation.h" line="1252"/>
+        <location filename="../qt/ui_dock_animation.h" line="1144"/>
+        <location filename="../qt/ui_dock_animation.h" line="1260"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Refreshes animation table and keyframe previews.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;刷新动画表格和关键帧预览。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="285"/>
         <location filename="../qt/dock_animation.ui" line="1021"/>
-        <location filename="../qt/ui_dock_animation.h" line="1138"/>
-        <location filename="../qt/ui_dock_animation.h" line="1254"/>
+        <location filename="../qt/ui_dock_animation.h" line="1146"/>
+        <location filename="../qt/ui_dock_animation.h" line="1262"/>
         <source>Refresh table</source>
         <translation>刷新表格</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="302"/>
-        <location filename="../qt/ui_dock_animation.h" line="1140"/>
+        <location filename="../qt/ui_dock_animation.h" line="1148"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Exports flight path to keyframe animation.  &lt;span style=&quot; font-style:italic;&quot;&gt;Keyframe animation/frames per keyframe&lt;/span&gt; parameter is used to determine how many frames will be exported as new keyframes. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;将漫游路径导出为关键帧动画。&lt;span style=&quot; font-style:italic;&quot;&gt;关键帧动画/每关键帧帧数&lt;/span&gt;参数用于确定要导出多少帧作为新的关键帧。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="305"/>
-        <location filename="../qt/ui_dock_animation.h" line="1142"/>
+        <location filename="../qt/ui_dock_animation.h" line="1150"/>
         <source>Export to Keyframes</source>
         <translation>导出为关键帧</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="346"/>
         <location filename="../qt/dock_animation.ui" line="1171"/>
-        <location filename="../qt/ui_dock_animation.h" line="1143"/>
-        <location filename="../qt/ui_dock_animation.h" line="1270"/>
+        <location filename="../qt/ui_dock_animation.h" line="1151"/>
+        <location filename="../qt/ui_dock_animation.h" line="1278"/>
         <source>path for images:</source>
         <translation>图片路径:</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="353"/>
         <location filename="../qt/dock_animation.ui" line="1321"/>
-        <location filename="../qt/ui_dock_animation.h" line="1144"/>
-        <location filename="../qt/ui_dock_animation.h" line="1293"/>
+        <location filename="../qt/ui_dock_animation.h" line="1152"/>
+        <location filename="../qt/ui_dock_animation.h" line="1301"/>
         <source>image type:</source>
         <translation>图片类型:</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="360"/>
-        <location filename="../qt/ui_dock_animation.h" line="1145"/>
+        <location filename="../qt/ui_dock_animation.h" line="1153"/>
         <source>inertia:</source>
         <translation>惯性:</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="367"/>
-        <location filename="../qt/ui_dock_animation.h" line="1146"/>
+        <location filename="../qt/ui_dock_animation.h" line="1154"/>
         <source>speed:</source>
         <translation>速度:</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="380"/>
         <location filename="../qt/dock_animation.ui" line="1366"/>
-        <location filename="../qt/ui_dock_animation.h" line="1148"/>
-        <location filename="../qt/ui_dock_animation.h" line="1299"/>
+        <location filename="../qt/ui_dock_animation.h" line="1156"/>
+        <location filename="../qt/ui_dock_animation.h" line="1307"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Path to stored rendered animation frames.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;存储的已渲染动画帧的路径。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="393"/>
-        <location filename="../qt/ui_dock_animation.h" line="1154"/>
+        <location filename="../qt/ui_dock_animation.h" line="1162"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Determines how camera speed will be calculated.&lt;/p&gt;&lt;p&gt;In &lt;span style=&quot; font-style:italic;&quot;&gt;Relative to distance&lt;/span&gt; mode, camera speed will decrease when camera is nearer to the fractal surface. This mode will help you to not collide with the fractal. In this mode you can still control speed by &lt;span style=&quot; font-style:italic;&quot;&gt;speed&lt;/span&gt; parameter and by mouse buttons.&lt;/p&gt;&lt;p&gt;In Constant mode, the camera speed is only controlled by &lt;span style=&quot; font-style:italic;&quot;&gt;speed&lt;/span&gt; parameter and mouse buttons&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;决定相机速度的计算方式。&lt;/p&gt;&lt;p&gt;在&quot;相对于距离&quot;模式下,当相机靠近分形表面时,相机速度会降低。此模式有助于避免与分形发生碰撞。在此模式下,您仍然可以通过&quot;速度&quot;参数和鼠标按钮来控制速度。&lt;/p&gt;&lt;p&gt;在&quot;恒定&quot;模式下,相机速度仅通过&quot;速度&quot;参数和鼠标按钮来控制。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="397"/>
-        <location filename="../qt/ui_dock_animation.h" line="1150"/>
+        <location filename="../qt/ui_dock_animation.h" line="1158"/>
         <source>Relative to distance</source>
         <translation>相对于距离</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="402"/>
-        <location filename="../qt/ui_dock_animation.h" line="1151"/>
+        <location filename="../qt/ui_dock_animation.h" line="1159"/>
         <source>Constant</source>
         <translation>常量</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="410"/>
-        <location filename="../qt/ui_dock_animation.h" line="1156"/>
+        <location filename="../qt/ui_dock_animation.h" line="1164"/>
         <source>speed control:</source>
         <translation>速度控制:</translation>
     </message>
@@ -7103,44 +7154,44 @@ hold shift key - orthogonal strafe</source>
     <message>
         <location filename="../qt/dock_animation.ui" line="490"/>
         <location filename="../qt/dock_animation.ui" line="1271"/>
-        <location filename="../qt/ui_dock_animation.h" line="1178"/>
-        <location filename="../qt/ui_dock_animation.h" line="1290"/>
+        <location filename="../qt/ui_dock_animation.h" line="1186"/>
+        <location filename="../qt/ui_dock_animation.h" line="1298"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Selection for image format for animation frames.&lt;/p&gt;&lt;p&gt;For more image format settings go to to &lt;span style=&quot; font-style:italic;&quot;&gt;File/Program Preferences&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;选择动画帧的图像格式。&lt;/p&gt;&lt;p&gt;更多图像格式设置,请转到&lt;span style=&quot; font-style:italic;&quot;&gt;文件/程序首选项&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="547"/>
-        <location filename="../qt/ui_dock_animation.h" line="1183"/>
+        <location filename="../qt/ui_dock_animation.h" line="1191"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls flight speed. &lt;/p&gt;&lt;p&gt;If you click left mouse button, speed will be increased&lt;/p&gt;&lt;p&gt;If you click right mouse button, speed will be decreased&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;控制漫游速度。&lt;/p&gt;&lt;p&gt;单击鼠标左键,速度增加。&lt;/p&gt;&lt;p&gt;单击鼠标右键,速度降低。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="1078"/>
-        <location filename="../qt/ui_dock_animation.h" line="1264"/>
+        <location filename="../qt/ui_dock_animation.h" line="1272"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add all parameters with non-default value to the animation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;将所有非默认值参数添加到动画中&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="1081"/>
-        <location filename="../qt/ui_dock_animation.h" line="1266"/>
+        <location filename="../qt/ui_dock_animation.h" line="1274"/>
         <source>Add all parameters</source>
         <translation>添加所有参数</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="1373"/>
-        <location filename="../qt/ui_dock_animation.h" line="1301"/>
+        <location filename="../qt/ui_dock_animation.h" line="1309"/>
         <source>Set in all</source>
         <translation>全部</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="1386"/>
-        <location filename="../qt/ui_dock_animation.h" line="1303"/>
+        <location filename="../qt/ui_dock_animation.h" line="1311"/>
         <source>Interpolates first and last frames to make a loop</source>
         <translation>对首帧和末帧做插值，生成循环动画</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="1389"/>
-        <location filename="../qt/ui_dock_animation.h" line="1305"/>
+        <location filename="../qt/ui_dock_animation.h" line="1313"/>
         <source>Loop</source>
         <translation>循环</translation>
     </message>
@@ -7152,132 +7203,132 @@ keyframes</source>
         <translation type="vanished">为所有关键帧设置相同的相机目标距离</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1534"/>
-        <location filename="../qt/ui_dock_animation.h" line="1330"/>
+        <location filename="../qt/dock_animation.ui" line="1550"/>
+        <location filename="../qt/ui_dock_animation.h" line="1342"/>
         <source>Show camera path</source>
         <translation>显示摄像机路径</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1547"/>
-        <location filename="../qt/ui_dock_animation.h" line="1331"/>
+        <location filename="../qt/dock_animation.ui" line="1563"/>
+        <location filename="../qt/ui_dock_animation.h" line="1343"/>
         <source>Show target path</source>
         <translation>显示目标路径</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1560"/>
-        <location filename="../qt/ui_dock_animation.h" line="1332"/>
+        <location filename="../qt/dock_animation.ui" line="1576"/>
+        <location filename="../qt/ui_dock_animation.h" line="1344"/>
         <source>Show light #1 path</source>
         <translation>灯光 #1 路径</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1573"/>
-        <location filename="../qt/ui_dock_animation.h" line="1333"/>
+        <location filename="../qt/dock_animation.ui" line="1589"/>
+        <location filename="../qt/ui_dock_animation.h" line="1345"/>
         <source>Show light #2 path</source>
         <translation>灯光 #2 路径</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1586"/>
-        <location filename="../qt/ui_dock_animation.h" line="1334"/>
+        <location filename="../qt/dock_animation.ui" line="1602"/>
+        <location filename="../qt/ui_dock_animation.h" line="1346"/>
         <source>Show light #3 path</source>
         <translation>灯光 #3 路径</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1599"/>
-        <location filename="../qt/ui_dock_animation.h" line="1335"/>
+        <location filename="../qt/dock_animation.ui" line="1615"/>
+        <location filename="../qt/ui_dock_animation.h" line="1347"/>
         <source>Show light #4 path</source>
         <translation>灯光 #4 路径</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1650"/>
-        <location filename="../qt/dock_animation.ui" line="1661"/>
-        <location filename="../qt/ui_dock_animation.h" line="1336"/>
-        <location filename="../qt/ui_dock_animation.h" line="1337"/>
+        <location filename="../qt/dock_animation.ui" line="1666"/>
+        <location filename="../qt/dock_animation.ui" line="1677"/>
+        <location filename="../qt/ui_dock_animation.h" line="1348"/>
+        <location filename="../qt/ui_dock_animation.h" line="1349"/>
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1672"/>
-        <location filename="../qt/ui_dock_animation.h" line="1338"/>
+        <location filename="../qt/dock_animation.ui" line="1688"/>
+        <location filename="../qt/ui_dock_animation.h" line="1350"/>
         <source>0</source>
         <translation>0</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1704"/>
-        <location filename="../qt/ui_dock_animation.h" line="1339"/>
+        <location filename="../qt/dock_animation.ui" line="1720"/>
+        <location filename="../qt/ui_dock_animation.h" line="1351"/>
         <source>+</source>
         <translation>+</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1714"/>
-        <location filename="../qt/ui_dock_animation.h" line="1340"/>
+        <location filename="../qt/dock_animation.ui" line="1730"/>
+        <location filename="../qt/ui_dock_animation.h" line="1352"/>
         <source>‒</source>
         <translation>‒</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="423"/>
         <location filename="../qt/dock_animation.ui" line="1314"/>
-        <location filename="../qt/ui_dock_animation.h" line="1157"/>
-        <location filename="../qt/ui_dock_animation.h" line="1292"/>
+        <location filename="../qt/ui_dock_animation.h" line="1165"/>
+        <location filename="../qt/ui_dock_animation.h" line="1300"/>
         <source>Select folder</source>
         <translation>选择文件夹</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="430"/>
-        <location filename="../qt/ui_dock_animation.h" line="1158"/>
+        <location filename="../qt/ui_dock_animation.h" line="1166"/>
         <source>seconds per frame:</source>
         <translation>每帧秒数:</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="560"/>
-        <location filename="../qt/ui_dock_animation.h" line="1186"/>
+        <location filename="../qt/ui_dock_animation.h" line="1194"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Inertia of camera. &lt;/p&gt;&lt;p&gt;Higher inertia makes flight more smooth but more difficult to change speed or direction.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;相机的惯性。&lt;/p&gt;&lt;p&gt;惯性越大,漫游越平稳,但改变速度或方向也越困难。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="694"/>
-        <location filename="../qt/ui_dock_animation.h" line="1207"/>
+        <location filename="../qt/ui_dock_animation.h" line="1215"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This parameters controls frame rate during flight path recording. Higher values give slower rendering but are more detailed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;此参数控制漫游路径录制期间的帧速率。值越高,渲染速度越慢,但细节更丰富。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="437"/>
-        <location filename="../qt/ui_dock_animation.h" line="1159"/>
+        <location filename="../qt/ui_dock_animation.h" line="1167"/>
         <source>roll speed:</source>
         <translation>滚动速度:</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="588"/>
-        <location filename="../qt/ui_dock_animation.h" line="1191"/>
+        <location filename="../qt/ui_dock_animation.h" line="1199"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rotation speed of camera&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;相机旋转速度&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="450"/>
-        <location filename="../qt/ui_dock_animation.h" line="1161"/>
+        <location filename="../qt/ui_dock_animation.h" line="1169"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables rendering of keyframe previews in animation table.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用动画表中的关键帧预览渲染。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="453"/>
-        <location filename="../qt/ui_dock_animation.h" line="1163"/>
+        <location filename="../qt/ui_dock_animation.h" line="1171"/>
         <source>Show thumbnails</source>
         <translation>显示缩略图</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="460"/>
-        <location filename="../qt/ui_dock_animation.h" line="1164"/>
+        <location filename="../qt/ui_dock_animation.h" line="1172"/>
         <source>rotation speed:</source>
         <translation>旋转速度:</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="616"/>
-        <location filename="../qt/ui_dock_animation.h" line="1196"/>
+        <location filename="../qt/ui_dock_animation.h" line="1204"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Roll speed of camera&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;摄像机的滚动速度&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="473"/>
-        <location filename="../qt/ui_dock_animation.h" line="1166"/>
+        <location filename="../qt/ui_dock_animation.h" line="1174"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable this parameter  if you want to record a flight path in parts. It allows the program to continue recording the flight with the same speed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;如果您想分段记录漫游路径,请启用此参数。它允许程序以相同的速度继续记录漫游。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -7286,34 +7337,34 @@ keyframes</source>
         <location filename="../qt/dock_animation.ui" line="669"/>
         <location filename="../qt/dock_animation.ui" line="1235"/>
         <location filename="../qt/dock_animation.ui" line="1334"/>
-        <location filename="../qt/ui_dock_animation.h" line="1201"/>
-        <location filename="../qt/ui_dock_animation.h" line="1204"/>
-        <location filename="../qt/ui_dock_animation.h" line="1278"/>
-        <location filename="../qt/ui_dock_animation.h" line="1295"/>
+        <location filename="../qt/ui_dock_animation.h" line="1209"/>
+        <location filename="../qt/ui_dock_animation.h" line="1212"/>
+        <location filename="../qt/ui_dock_animation.h" line="1286"/>
+        <location filename="../qt/ui_dock_animation.h" line="1303"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Limits range of frames to render&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;限制要渲染的帧范围&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="527"/>
         <location filename="../qt/dock_animation.ui" line="1353"/>
-        <location filename="../qt/ui_dock_animation.h" line="1180"/>
-        <location filename="../qt/ui_dock_animation.h" line="1297"/>
+        <location filename="../qt/ui_dock_animation.h" line="1188"/>
+        <location filename="../qt/ui_dock_animation.h" line="1305"/>
         <source>first frame to render:</source>
         <translation>要渲染的第一帧:</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="534"/>
         <location filename="../qt/dock_animation.ui" line="1222"/>
-        <location filename="../qt/ui_dock_animation.h" line="1181"/>
-        <location filename="../qt/ui_dock_animation.h" line="1276"/>
+        <location filename="../qt/ui_dock_animation.h" line="1189"/>
+        <location filename="../qt/ui_dock_animation.h" line="1284"/>
         <source>last frame to render:</source>
         <translation>待渲染的最后一帧:</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="494"/>
         <location filename="../qt/dock_animation.ui" line="1275"/>
-        <location filename="../qt/ui_dock_animation.h" line="1170"/>
-        <location filename="../qt/ui_dock_animation.h" line="1282"/>
+        <location filename="../qt/ui_dock_animation.h" line="1178"/>
+        <location filename="../qt/ui_dock_animation.h" line="1290"/>
         <source>PNG</source>
         <translation>PNG</translation>
     </message>
@@ -7321,15 +7372,15 @@ keyframes</source>
         <location filename="../qt/dock_animation.ui" line="64"/>
         <location filename="../qt/dock_animation.ui" line="139"/>
         <location filename="../qt/dock_animation.ui" line="819"/>
-        <location filename="../qt/ui_dock_animation.h" line="1106"/>
-        <location filename="../qt/ui_dock_animation.h" line="1113"/>
-        <location filename="../qt/ui_dock_animation.h" line="1217"/>
+        <location filename="../qt/ui_dock_animation.h" line="1114"/>
+        <location filename="../qt/ui_dock_animation.h" line="1121"/>
+        <location filename="../qt/ui_dock_animation.h" line="1225"/>
         <source>Opens the user manual with the description of this part of the interface.</source>
         <translation>打开用户手册并显示此界面部分的说明。</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="476"/>
-        <location filename="../qt/ui_dock_animation.h" line="1168"/>
+        <location filename="../qt/ui_dock_animation.h" line="1176"/>
         <source>Add flight and rotation speed to parameters
     (needed to continue recording animation)</source>
         <translation>将飞行和旋转速度添加到参数中
@@ -7338,192 +7389,204 @@ keyframes</source>
     <message>
         <location filename="../qt/dock_animation.ui" line="499"/>
         <location filename="../qt/dock_animation.ui" line="1280"/>
-        <location filename="../qt/ui_dock_animation.h" line="1171"/>
-        <location filename="../qt/ui_dock_animation.h" line="1283"/>
+        <location filename="../qt/ui_dock_animation.h" line="1179"/>
+        <location filename="../qt/ui_dock_animation.h" line="1291"/>
         <source>JPG</source>
         <translation>JPG</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="504"/>
         <location filename="../qt/dock_animation.ui" line="1285"/>
-        <location filename="../qt/ui_dock_animation.h" line="1172"/>
-        <location filename="../qt/ui_dock_animation.h" line="1284"/>
+        <location filename="../qt/ui_dock_animation.h" line="1180"/>
+        <location filename="../qt/ui_dock_animation.h" line="1292"/>
         <source>EXR</source>
         <translation>EXR</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="509"/>
         <location filename="../qt/dock_animation.ui" line="1290"/>
-        <location filename="../qt/ui_dock_animation.h" line="1173"/>
-        <location filename="../qt/ui_dock_animation.h" line="1285"/>
+        <location filename="../qt/ui_dock_animation.h" line="1181"/>
+        <location filename="../qt/ui_dock_animation.h" line="1293"/>
         <source>TIFF</source>
         <translation>TIFF</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="514"/>
         <location filename="../qt/dock_animation.ui" line="1295"/>
-        <location filename="../qt/ui_dock_animation.h" line="1174"/>
-        <location filename="../qt/ui_dock_animation.h" line="1286"/>
+        <location filename="../qt/ui_dock_animation.h" line="1182"/>
+        <location filename="../qt/ui_dock_animation.h" line="1294"/>
         <source>JPEG XL</source>
         <translation>JPEG XL</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="519"/>
         <location filename="../qt/dock_animation.ui" line="1300"/>
-        <location filename="../qt/ui_dock_animation.h" line="1175"/>
-        <location filename="../qt/ui_dock_animation.h" line="1287"/>
+        <location filename="../qt/ui_dock_animation.h" line="1183"/>
+        <location filename="../qt/ui_dock_animation.h" line="1295"/>
         <source>HDR</source>
         <translation>HDR</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="862"/>
-        <location filename="../qt/ui_dock_animation.h" line="1220"/>
+        <location filename="../qt/ui_dock_animation.h" line="1228"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Insert keyframe before selected keyframe&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在选定关键帧之前插入关键帧&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="865"/>
-        <location filename="../qt/ui_dock_animation.h" line="1222"/>
+        <location filename="../qt/ui_dock_animation.h" line="1230"/>
         <source>Insert keyframe</source>
         <translation>插入关键帧</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="882"/>
-        <location filename="../qt/ui_dock_animation.h" line="1224"/>
+        <location filename="../qt/ui_dock_animation.h" line="1232"/>
         <source>Delete selected keyframe</source>
         <translation>删除选定的关键帧</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="885"/>
-        <location filename="../qt/ui_dock_animation.h" line="1226"/>
+        <location filename="../qt/ui_dock_animation.h" line="1234"/>
         <source>Delete keyframe</source>
         <translation>删除关键帧</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="902"/>
-        <location filename="../qt/ui_dock_animation.h" line="1228"/>
+        <location filename="../qt/ui_dock_animation.h" line="1236"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add keyframe at the end&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在末尾添加关键帧&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="905"/>
-        <location filename="../qt/ui_dock_animation.h" line="1230"/>
+        <location filename="../qt/ui_dock_animation.h" line="1238"/>
         <source>Add keyframe</source>
         <translation>添加关键帧</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="922"/>
-        <location filename="../qt/ui_dock_animation.h" line="1232"/>
+        <location filename="../qt/ui_dock_animation.h" line="1240"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Play rendered animation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;播放渲染动画&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="942"/>
-        <location filename="../qt/ui_dock_animation.h" line="1236"/>
+        <location filename="../qt/ui_dock_animation.h" line="1244"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Starts rendering of animation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;开始渲染动画&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="945"/>
-        <location filename="../qt/ui_dock_animation.h" line="1238"/>
+        <location filename="../qt/ui_dock_animation.h" line="1246"/>
         <source>Render animation</source>
         <translation>渲染动画</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="962"/>
         <location filename="../qt/dock_animation.ui" line="1058"/>
-        <location filename="../qt/ui_dock_animation.h" line="1240"/>
-        <location filename="../qt/ui_dock_animation.h" line="1260"/>
+        <location filename="../qt/ui_dock_animation.h" line="1248"/>
+        <location filename="../qt/ui_dock_animation.h" line="1268"/>
         <source>Modify selected keyframe</source>
         <translation>修改选定的关键帧</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="965"/>
-        <location filename="../qt/ui_dock_animation.h" line="1242"/>
+        <location filename="../qt/ui_dock_animation.h" line="1250"/>
         <source>Modify keyframe</source>
         <translation>修改关键帧</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="982"/>
-        <location filename="../qt/ui_dock_animation.h" line="1244"/>
+        <location filename="../qt/ui_dock_animation.h" line="1252"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Export all keyframes to &lt;span style=&quot; font-style:italic;&quot;&gt;Flight animation&lt;/span&gt;. All keyframes will be interpolated. &lt;/p&gt;&lt;p&gt;This feature will allow editing of each animation frame separately in Flight animation editor (or external CSV editor) &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;将所有关键帧导出为&lt;span style=&quot; font-style:italic;&quot;&gt;漫游动画&lt;/span&gt;。所有关键帧都将进行插值。&lt;/p&gt;&lt;p&gt;此功能允许在漫游动画编辑器(或外部 CSV 编辑器)中单独编辑每个动画帧。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="985"/>
-        <location filename="../qt/ui_dock_animation.h" line="1246"/>
+        <location filename="../qt/ui_dock_animation.h" line="1254"/>
         <source>Export to Flight</source>
         <translation>输出为漫游动画</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="998"/>
-        <location filename="../qt/ui_dock_animation.h" line="1248"/>
+        <location filename="../qt/ui_dock_animation.h" line="1256"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Delete all rendered frames in animation folder ( selected by &lt;span style=&quot; font-style:italic;&quot;&gt;path for images)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;删除动画文件夹中所有已渲染的帧(按&lt;span style=&quot; font-style:italic;&quot;&gt;图像路径&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="1038"/>
-        <location filename="../qt/ui_dock_animation.h" line="1256"/>
+        <location filename="../qt/ui_dock_animation.h" line="1264"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Checks if there is no collision between camera and fractal at all interpolated frames.&lt;/p&gt;&lt;p&gt;Collision is defined as event where distance of camera to fractal object is lower than &lt;span style=&quot; font-style:italic;&quot;&gt;collision distance&lt;/span&gt; parameter&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;检查所有插值帧中相机与分形之间是否存在碰撞。&lt;/p&gt;&lt;p&gt;碰撞定义为相机到分形对象的距离小于&lt;span style=&quot; font-style:italic;&quot;&gt;碰撞距离&lt;/span&gt;参数的事件。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="1041"/>
-        <location filename="../qt/ui_dock_animation.h" line="1258"/>
+        <location filename="../qt/ui_dock_animation.h" line="1266"/>
         <source>Validate</source>
         <translation>验证</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="1061"/>
-        <location filename="../qt/ui_dock_animation.h" line="1262"/>
+        <location filename="../qt/ui_dock_animation.h" line="1270"/>
         <source>Randomize</source>
         <translation>随机化</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="1117"/>
-        <location filename="../qt/ui_dock_animation.h" line="1267"/>
+        <location filename="../qt/ui_dock_animation.h" line="1275"/>
         <source>Information</source>
         <translation>信息</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="1135"/>
-        <location filename="../qt/ui_dock_animation.h" line="1268"/>
+        <location filename="../qt/ui_dock_animation.h" line="1276"/>
         <source>Camera distance from selected keyframe: </source>
         <translation>相机与选定关键帧的距离: </translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="1148"/>
-        <location filename="../qt/ui_dock_animation.h" line="1269"/>
+        <location filename="../qt/ui_dock_animation.h" line="1277"/>
         <source>Animation parameters</source>
         <translation>动画参数</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1401"/>
-        <location filename="../qt/ui_dock_animation.h" line="1306"/>
+        <location filename="../qt/dock_animation.ui" line="1402"/>
+        <location filename="../qt/ui_dock_animation.h" line="1315"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Catmull-Rom, Akima, cubic and Steffen interpolations continue the first and last segment in a straight line beyond the first and last keyframe, so values keep moving at the start and the end of the animation instead of starting and stopping with zero slope.&lt;/p&gt;&lt;p&gt;Not used for looped animations.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Catmull-Rom、Akima、三次和 Steffen 插值会在首尾关键帧之外沿直线延续第一段和最后一段，因此动画开始和结束处的数值保持移动，而不是以零斜率起始和停止。&lt;/p&gt;&lt;p&gt;循环动画不使用此选项。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_animation.ui" line="1405"/>
+        <location filename="../qt/ui_dock_animation.h" line="1317"/>
+        <source>Non-zero slope at first and last keyframe</source>
+        <translation>首尾关键帧处非零斜率</translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_animation.ui" line="1417"/>
+        <location filename="../qt/ui_dock_animation.h" line="1318"/>
         <source>Validation and cleaning up</source>
         <translation>验证和清理</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1450"/>
-        <location filename="../qt/ui_dock_animation.h" line="1314"/>
+        <location filename="../qt/dock_animation.ui" line="1466"/>
+        <location filename="../qt/ui_dock_animation.h" line="1326"/>
         <source>collision distance:</source>
         <translation>碰撞距离:</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="1258"/>
-        <location filename="../qt/ui_dock_animation.h" line="1281"/>
+        <location filename="../qt/ui_dock_animation.h" line="1289"/>
         <source>frames per keyframe:</source>
         <translation>每关键帧帧数:</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="1184"/>
-        <location filename="../qt/ui_dock_animation.h" line="1272"/>
+        <location filename="../qt/ui_dock_animation.h" line="1280"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;It sets how many frames will be interpolated for each keyframe. &lt;/p&gt;&lt;p&gt;Total number of animation frames is &apos;number of keyframes&apos; multiplied by &apos;frames per keyframe&apos; &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;此参数设置每个关键帧插值多少帧。&lt;/p&gt;&lt;p&gt;动画总帧数等于&quot;关键帧数&quot;乘以&quot;每个关键帧的帧数&quot;。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1466"/>
-        <location filename="../qt/ui_dock_animation.h" line="1318"/>
+        <location filename="../qt/dock_animation.ui" line="1482"/>
+        <location filename="../qt/ui_dock_animation.h" line="1330"/>
         <source>Set the same
     camera target
     distance for all
@@ -7533,76 +7596,76 @@ keyframes</source>
     距离</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1494"/>
-        <location filename="../qt/ui_dock_animation.h" line="1325"/>
+        <location filename="../qt/dock_animation.ui" line="1510"/>
+        <location filename="../qt/ui_dock_animation.h" line="1337"/>
         <source>Display settings</source>
         <translation>显示设置</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1518"/>
-        <location filename="../qt/ui_dock_animation.h" line="1327"/>
+        <location filename="../qt/dock_animation.ui" line="1534"/>
+        <location filename="../qt/ui_dock_animation.h" line="1339"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables rendering of keyframe previews in the animation table.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用动画表中的关键帧预览渲染。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1521"/>
-        <location filename="../qt/ui_dock_animation.h" line="1329"/>
+        <location filename="../qt/dock_animation.ui" line="1537"/>
+        <location filename="../qt/ui_dock_animation.h" line="1341"/>
         <source>Show keyframe preview thumbnails</source>
         <translation>显示关键帧预览缩略图</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1443"/>
-        <location filename="../qt/ui_dock_animation.h" line="1312"/>
+        <location filename="../qt/dock_animation.ui" line="1459"/>
+        <location filename="../qt/ui_dock_animation.h" line="1324"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Minimum distance between camera and fractal which is allowed during &lt;span style=&quot; font-style:italic;&quot;&gt;Validate&lt;/span&gt; function (collision detection)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在验证函数(碰撞检测)期间允许的相机与分形之间的最小距离&lt;/span style=&quot; font-style:italic;&quot;&gt;验证&lt;/span&gt;函数(碰撞检测)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="86"/>
-        <location filename="../qt/ui_dock_animation.h" line="1211"/>
+        <location filename="../qt/ui_dock_animation.h" line="1219"/>
         <source>Flight animation (every frame)</source>
         <translation>逐帧漫游动画</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="202"/>
-        <location filename="../qt/ui_dock_animation.h" line="1120"/>
+        <location filename="../qt/ui_dock_animation.h" line="1128"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Starts recording flight path. &lt;/p&gt;&lt;p&gt;It is recommended to decrease image resolution for better rendering performance.&lt;/p&gt;&lt;p&gt;The mouse pointer is used as the controller. &lt;br/&gt;Move the mouse pointer to change flight direction.&lt;br/&gt;Left mouse button increases flight speed. Right mouse button decreases speed.&lt;br/&gt;Arrow keys moves camera up, down, left and right (move sidewards)&lt;br/&gt;Z and X keys rotate the camera (roll)&lt;br/&gt;Spacebar pauses flight path recording . &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;开始记录漫游路径。&lt;/p&gt;&lt;p&gt;建议降低图像分辨率以获得更好的渲染性能。&lt;/p&gt;&lt;p&gt;使用鼠标指针作为控制器。&lt;br/&gt;移动鼠标指针改变漫游方向。&lt;br/&gt;鼠标左键增加漫游速度。鼠标右键降低速度。&lt;br/&gt;方向键上下左右移动相机(横向移动)。&lt;br/&gt;Z 和 X 键旋转镜头(翻滚)。&lt;br/&gt;空格键暂停漫游路径记录。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="763"/>
-        <location filename="../qt/ui_dock_animation.h" line="1213"/>
+        <location filename="../qt/ui_dock_animation.h" line="1221"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This feature is for rendering animations by interpolating between keyframes.&lt;/p&gt;&lt;p&gt;You can create multiple keyframes, each with different parameters (i.e.camera, fractal and environment parameters values). Intermediate frames will be calculated during rendering of the animation. &lt;/p&gt;&lt;p&gt;To add a keyframe to the animation table, click &lt;span style=&quot; font-style:italic;&quot;&gt;Add keyframe&lt;/span&gt;. &lt;/p&gt;&lt;p&gt;To add a parameter, right click on the selected parameter&apos;s edit field and select from context menu &lt;span style=&quot; font-style:italic;&quot;&gt;Add to keyframe animation&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Build an animation by adding, inserting and deleting keyframes. Modify parameters directly in the animation table, or in fractal or effects edit fields (double click keyframe preview or right click on a keyframe, and choose &lt;span style=&quot; font-style:italic;&quot;&gt;Render this keyframe&lt;/span&gt; , this updates parameters in window, then modify parameters and click &lt;span style=&quot; font-style:italic;&quot;&gt;Modify keyframe&lt;/span&gt; to refresh animation table.)&lt;/p&gt;&lt;p&gt;Each parameter can have assigned different type of interpolation (right click on animation parameter name.)&lt;/p&gt;&lt;p&gt;Animation is stored in a settings file in CSV format, therefore it is possible to edit animation with external tools (e.g spreadsheet editor or text editor).&lt;/p&gt;&lt;p&gt;Animation can be exported to Flight Animation, where it is possible to edit each frame.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;此功能用于通过关键帧之间的插值来渲染动画。&lt;/p&gt;&lt;p&gt;您可以创建多个关键帧,每个关键帧可以具有不同的参数(例如相机、分形和环境参数值)。动画渲染期间将计算中间帧。&lt;/p&gt;&lt;p&gt;要向动画表中添加关键帧,请单击&lt;span style=&quot; font-style:italic;&quot;&gt;添加关键帧&lt;/span&gt;。&lt;/p&gt;&lt;p&gt;要添加参数,请右键单击所选参数的编辑字段,然后从上下文菜单中选择&lt;span style=&quot; font-style:italic;&quot;&gt;添加到关键帧动画&lt;/span&gt;&lt;/p&gt;&lt;p&gt;通过添加、插入和删除关键帧来构建动画。&lt;/p&gt;直接在动画表格中修改参数,或在分形或特效编辑字段中修改(双击关键帧预览或右键单击关键帧,然后选择&quot;渲染此关键帧&quot;,这将更新窗口中的参数,然后修改参数并单击&quot;修改关键帧&quot;以刷新动画表格)。&lt;/p&gt;&lt;p&gt;每个参数都可以分配不同的插值类型(右键单击动画参数名称)。&lt;/p&gt;&lt;p&gt;动画以 CSV 格式存储在设置文件中,因此可以使用外部工具(例如电子表格编辑器或文本编辑器)编辑动画。&lt;/p&gt;&lt;p&gt;动画可以导出到漫游动画,在那里可以编辑每一帧。&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="766"/>
-        <location filename="../qt/ui_dock_animation.h" line="1341"/>
+        <location filename="../qt/ui_dock_animation.h" line="1353"/>
         <source>Keyframe animation (only keyframes)</source>
         <translation>关键帧动画(仅关键帧)</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1425"/>
-        <location filename="../qt/ui_dock_animation.h" line="1308"/>
+        <location filename="../qt/dock_animation.ui" line="1441"/>
+        <location filename="../qt/ui_dock_animation.h" line="1320"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable checking for collisions before starting rendering of animation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用动画渲染前的碰撞检测。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1428"/>
-        <location filename="../qt/ui_dock_animation.h" line="1310"/>
+        <location filename="../qt/dock_animation.ui" line="1444"/>
+        <location filename="../qt/ui_dock_animation.h" line="1322"/>
         <source>Validate before render</source>
         <translation>渲染前进行验证</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1463"/>
-        <location filename="../qt/dock_animation.ui" line="1482"/>
-        <location filename="../qt/ui_dock_animation.h" line="1316"/>
-        <location filename="../qt/ui_dock_animation.h" line="1323"/>
+        <location filename="../qt/dock_animation.ui" line="1479"/>
+        <location filename="../qt/dock_animation.ui" line="1498"/>
+        <location filename="../qt/ui_dock_animation.h" line="1328"/>
+        <location filename="../qt/ui_dock_animation.h" line="1335"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sets the same distance between camera target and camera for all keyframes. It doesn&apos;t modify camera position and rotation, so it doesn&apos;t modify camera movement path. It makes camera rotation smooth through entire animation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;设置所有关键帧中摄像机目标与摄像机之间的距离相同。它不会改变摄像机的位置和旋转,因此不会改变摄像机的运动路径。它使摄像机的旋转在整个动画过程中平滑过渡。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="1251"/>
-        <location filename="../qt/ui_dock_animation.h" line="1280"/>
+        <location filename="../qt/ui_dock_animation.h" line="1288"/>
         <source>frames per second:</source>
         <translation>每秒帧数:</translation>
     </message>
@@ -7631,1221 +7694,1239 @@ keyframes</source>
     <name>cDockEffects</name>
     <message>
         <location filename="../qt/dock_effects.ui" line="14"/>
-        <location filename="../qt/ui_dock_effects.h" line="3327"/>
+        <location filename="../qt/ui_dock_effects.h" line="3420"/>
         <source>Form</source>
         <translation>形态</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="34"/>
-        <location filename="../qt/ui_dock_effects.h" line="3329"/>
+        <location filename="../qt/ui_dock_effects.h" line="3422"/>
         <source>Loads settings from a selected fractal file into all parameters of the Effects window.</source>
         <translation>从所选分形文件加载设置到效果窗口的所有参数。</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="44"/>
-        <location filename="../qt/ui_dock_effects.h" line="3333"/>
+        <location filename="../qt/ui_dock_effects.h" line="3426"/>
         <source>Saves all parameters of the Effects window to a selected file.</source>
         <translation>将效果窗口的所有参数保存到所选文件。</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="54"/>
-        <location filename="../qt/ui_dock_effects.h" line="3337"/>
+        <location filename="../qt/ui_dock_effects.h" line="3430"/>
         <source>Restores all parameters of the Effects window to their default values.</source>
         <translation>将效果窗口的所有参数恢复为默认值。</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="64"/>
-        <location filename="../qt/ui_dock_effects.h" line="3341"/>
+        <location filename="../qt/ui_dock_effects.h" line="3434"/>
         <source>Randomizes parameters of the Effects window to generate new, random settings.</source>
         <translation>随机化效果窗口参数以生成新的随机设置。</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="74"/>
-        <location filename="../qt/ui_dock_effects.h" line="3345"/>
+        <location filename="../qt/ui_dock_effects.h" line="3438"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Opens navigator window which allows changes to the effects parameters with instant preview.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;打开导航器窗口，可即时预览地修改效果参数。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="90"/>
-        <location filename="../qt/ui_dock_effects.h" line="3349"/>
+        <location filename="../qt/ui_dock_effects.h" line="3442"/>
         <source>Opens the user manual with the description of this part of the interface.</source>
         <translation>打开用户手册并显示此界面部分的说明。</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="124"/>
-        <location filename="../qt/ui_dock_effects.h" line="3352"/>
+        <location filename="../qt/ui_dock_effects.h" line="3445"/>
         <source>&lt;p&gt;&lt;b&gt;Effects settings organized into tabs:&lt;/b&gt; Raytracing, Volumetric, Background, Lights and Post-effects.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;效果设置按选项卡组织：&lt;/b&gt;光线追踪、体积、背景、光照和后处理。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="140"/>
-        <location filename="../qt/ui_dock_effects.h" line="3586"/>
+        <location filename="../qt/ui_dock_effects.h" line="3698"/>
         <source>Ray-tracing</source>
         <translation>光线追踪</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="163"/>
-        <location filename="../qt/ui_dock_effects.h" line="3355"/>
+        <location filename="../qt/ui_dock_effects.h" line="3448"/>
         <source>Loads settings from a selected fractal file into all parameters of the Raytracing tab.</source>
         <translation>从所选分形文件加载设置到光线追踪选项卡的所有参数。</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="173"/>
-        <location filename="../qt/ui_dock_effects.h" line="3359"/>
+        <location filename="../qt/ui_dock_effects.h" line="3452"/>
         <source>Saves all parameters of the Raytracing tab to a selected file.</source>
         <translation>将光线追踪选项卡的所有参数保存到所选文件。</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="183"/>
-        <location filename="../qt/ui_dock_effects.h" line="3363"/>
+        <location filename="../qt/ui_dock_effects.h" line="3456"/>
         <source>Restores all parameters of the Raytracing tab to their default values.</source>
         <translation>将光线追踪选项卡的所有参数恢复为默认值。</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="193"/>
-        <location filename="../qt/ui_dock_effects.h" line="3367"/>
+        <location filename="../qt/ui_dock_effects.h" line="3460"/>
         <source>Randomizes parameters of the Raytracing tab to generate new, random settings.</source>
         <translation>随机化光线追踪选项卡参数以生成新的随机设置。</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="203"/>
-        <location filename="../qt/ui_dock_effects.h" line="3371"/>
+        <location filename="../qt/ui_dock_effects.h" line="3464"/>
         <source>Opens the user manual section about ray-traced effects.</source>
         <translation>打开用户手册中关于光线追踪效果的章节。</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="264"/>
-        <location filename="../qt/ui_dock_effects.h" line="3376"/>
+        <location filename="../qt/ui_dock_effects.h" line="3469"/>
         <source>Ray-&amp;traced reflections and transparency</source>
         <translation>光线追踪反射和透明度 (&amp;T)</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="309"/>
-        <location filename="../qt/ui_dock_effects.h" line="3380"/>
+        <location filename="../qt/ui_dock_effects.h" line="3473"/>
         <source>Reflections depth:</source>
         <translation>反射深度:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="321"/>
-        <location filename="../qt/ui_dock_effects.h" line="3382"/>
+        <location filename="../qt/ui_dock_effects.h" line="3475"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Depth of field is the effect in which objects within some range of distances in a scene appear in focus, and objects nearer or farther than this range appear out of focus.&lt;/p&gt;&lt;p&gt;note: using DOF prevents one-pass anaglyph rendering, unless Monte carlo algorithm mode is selected.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;景深是指场景中一定距离范围内的物体清晰对焦,而超出此范围的物体则模糊对焦的效果。&lt;/p&gt;&lt;p&gt;注意:使用景深会阻止单次渲染立体图像,除非选择蒙特卡罗算法模式。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="324"/>
-        <location filename="../qt/ui_dock_effects.h" line="3384"/>
+        <location filename="../qt/ui_dock_effects.h" line="3477"/>
         <source>Depth of field</source>
         <translation>景深</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="353"/>
-        <location filename="../qt/ui_dock_effects.h" line="3385"/>
+        <location filename="../qt/ui_dock_effects.h" line="3478"/>
         <source>Focus distance:</source>
         <translation>对焦距离:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="360"/>
-        <location filename="../qt/ui_dock_effects.h" line="3386"/>
+        <location filename="../qt/ui_dock_effects.h" line="3479"/>
         <source>Radius:</source>
         <translation>半径:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="367"/>
-        <location filename="../qt/ui_dock_effects.h" line="3388"/>
+        <location filename="../qt/ui_dock_effects.h" line="3481"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;It&apos;s the distance where objects appear in focus.&lt;/p&gt;&lt;p&gt;Distance can be set bu using button &lt;span style=&quot; font-style:italic;&quot;&gt;Set focus distance by mouse&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;low focus distance&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;high focus distance&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - DOF - focus close.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - DOF - focus far.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;这是物体清晰对焦的距离。&lt;/p&gt;&lt;p&gt;可以使用按钮设置距离:&lt;span style=&quot; font-style:italic;&quot;&gt;使用鼠标设置对焦距离&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;低对焦距离&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;高对焦距离&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - DOF - focus close.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - DOF - focus far.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="380"/>
-        <location filename="../qt/ui_dock_effects.h" line="3391"/>
+        <location filename="../qt/ui_dock_effects.h" line="3484"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensity of DOF effect (average radius of blur)&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;radius = 10&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;radius = 50&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - DOF - radius 10.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - DOF - radius 50.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;景深效果强度(平均模糊半径)&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;半径 = 10&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;半径 = 50&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - DOF - radius 10.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - DOF - radius 50.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="408"/>
-        <location filename="../qt/ui_dock_effects.h" line="3395"/>
+        <location filename="../qt/ui_dock_effects.h" line="3488"/>
         <source>Number of passes:</source>
         <translation>渲染遍数:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="434"/>
-        <location filename="../qt/ui_dock_effects.h" line="3399"/>
+        <location filename="../qt/ui_dock_effects.h" line="3492"/>
         <source>Blur opacity:</source>
         <translation>模糊不透明度:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="524"/>
-        <location filename="../qt/ui_dock_effects.h" line="3412"/>
+        <location filename="../qt/ui_dock_effects.h" line="3505"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Update image after changes of DOF settings. Can be updated even after image rendering.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;景深设置更改后更新图像。即使图像渲染后也可以更新。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="527"/>
-        <location filename="../qt/dock_effects.ui" line="5329"/>
-        <location filename="../qt/ui_dock_effects.h" line="3414"/>
-        <location filename="../qt/ui_dock_effects.h" line="4294"/>
+        <location filename="../qt/dock_effects.ui" line="5504"/>
+        <location filename="../qt/ui_dock_effects.h" line="3507"/>
+        <location filename="../qt/ui_dock_effects.h" line="4414"/>
         <source>Update image</source>
         <translation>更新图像</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="540"/>
-        <location filename="../qt/ui_dock_effects.h" line="3416"/>
+        <location filename="../qt/ui_dock_effects.h" line="3509"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Setting of focus distance by mouse pointer. &lt;/p&gt;&lt;p&gt;Click on this button and then point the object on image which you want to appear in focus.&lt;/p&gt;&lt;p&gt;After using it don&apos;t forget to change &lt;span style=&quot; font-style:italic;&quot;&gt;Navigation&lt;/span&gt; / &lt;span style=&quot; font-style:italic;&quot;&gt;Mouse click function&lt;/span&gt; to continue work with the camera.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;通过鼠标指针设置对焦距离。&lt;/p&gt;&lt;p&gt;点击此按钮,然后将鼠标指针指向图像中想要对焦的对象。&lt;/p&gt;&lt;p&gt;使用后,请记得将&lt;span style=&quot; font-style:italic;&quot;&gt;导航&lt;/span&gt; / &lt;span style=&quot; font-style:italic;&quot;&gt;鼠标点击功能&lt;/span&gt;更改为其他设置,以便继续使用相机。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="543"/>
-        <location filename="../qt/ui_dock_effects.h" line="3418"/>
+        <location filename="../qt/ui_dock_effects.h" line="3511"/>
         <source>Set focus distance by mouse</source>
         <translation>通过鼠标设置对焦距离</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="553"/>
-        <location filename="../qt/ui_dock_effects.h" line="3420"/>
+        <location filename="../qt/ui_dock_effects.h" line="3513"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables Monte Carlo algorithms for rendering the depth of field (DOF), global illumination, ambient occlusion (with multiple rays) and soft shadows effects. This mode is extremely slow for rendering, but gives a very realistic appearance of effects.&lt;/p&gt;&lt;p&gt;In addition Monte Carlo algorithm provides high quality adaptive anti-aliasing.&lt;/p&gt;&lt;p&gt;Every pixel (or tile) of the image is rendered multiple times with randomly changed parameters. Every repeat reduces noise. Sampling of each pixel (or tile) is stopped when noise is reduced to defined level (defined by &amp;quot;Max noise level&amp;quot; parameter) or when maximum number of repeats is reached (defined by &amp;quot;Max number of samples&amp;quot;). &lt;/p&gt;&lt;p&gt;Remark: This effect cannot work properly when screen space ambient occlusion is enabled. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;为景深 (DOF)、全局光照、环境光遮蔽（多光线）和软阴影启用蒙特卡洛算法。此模式渲染极慢，但效果非常真实。&lt;/p&gt;&lt;p&gt;此外，蒙特卡洛算法提供高质量自适应抗锯齿。&lt;/p&gt;&lt;p&gt;图像的每个像素（或图块）会用随机改变的参数渲染多次。每次重复都会减少噪点。当噪点降到定义水平（由“最大噪声水平”参数定义）或达到最大重复次数（由“最大采样数”定义）时，停止对该像素（或图块）的采样。 &lt;/p&gt;&lt;p&gt;备注：启用屏幕空间环境光遮蔽时，此效果无法正常工作。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="668"/>
-        <location filename="../qt/ui_dock_effects.h" line="3447"/>
+        <location filename="../qt/ui_dock_effects.h" line="3540"/>
         <source>&lt;p&gt;Shows what percentage of image pixels are already finished (masked from further calculation) during the current Monte Carlo rendering.&lt;/p&gt;</source>
         <translation>&lt;p&gt;在当前蒙特卡洛渲染期间显示已完成的图像像素百分比（被遮罩不再继续计算）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="678"/>
-        <location filename="../qt/ui_dock_effects.h" line="3451"/>
+        <location filename="../qt/ui_dock_effects.h" line="3544"/>
         <source>Shows what percentage of image tiles are finished during the current rendering.</source>
         <translation>显示当前渲染中已完成的图像图块百分比。</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="706"/>
-        <location filename="../qt/ui_dock_effects.h" line="3459"/>
+        <location filename="../qt/ui_dock_effects.h" line="3552"/>
         <source>&lt;p&gt;Shows the estimated noise level of every tile directly on the image during Monte Carlo rendering.&lt;/p&gt;</source>
         <translation>&lt;p&gt;在蒙特卡洛渲染期间，直接在图像上显示每个图块的估计噪声水平。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="712"/>
-        <location filename="../qt/ui_dock_effects.h" line="3461"/>
+        <location filename="../qt/ui_dock_effects.h" line="3554"/>
         <source>Show detailed noise levels durining rendering</source>
         <translation>渲染期间显示详细噪声水平</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="722"/>
-        <location filename="../qt/ui_dock_effects.h" line="3463"/>
+        <location filename="../qt/ui_dock_effects.h" line="3556"/>
         <source>&lt;p&gt;Enable the Monte Carlo denoiser to reduce noise in rendered images. This post-processing step smooths out grainy patterns caused by limited sampling, resulting in cleaner and more visually appealing results, especially at lower sample counts.&lt;/p&gt;</source>
         <translation>&lt;p&gt;启用蒙特卡洛降噪器以减少渲染图像的噪点。该后处理步骤平滑由有限采样产生的颗粒图案，在低采样数时尤其能产生更干净、更悦目的结果。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="842"/>
-        <location filename="../qt/ui_dock_effects.h" line="3488"/>
+        <location filename="../qt/ui_dock_effects.h" line="3581"/>
         <source>&lt;p&gt;Biases the Monte Carlo global illumination rays toward the mirror reflection direction with a probability given by the material&apos;s reflectance, so glossy surfaces can reflect indirect light. Works only in the OpenCL rendering mode.&lt;/p&gt;</source>
         <translation>&lt;p&gt;按材质反射率给定的概率将蒙特卡洛全局光照的光线偏向镜面反射方向，使光泽表面可反射间接光照。仅在 OpenCL 渲染模式下有效。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="851"/>
-        <location filename="../qt/ui_dock_effects.h" line="3490"/>
+        <location filename="../qt/ui_dock_effects.h" line="3583"/>
         <source>Use reflectance for GI</source>
         <translation>GI 使用反射率</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="902"/>
-        <location filename="../qt/ui_dock_effects.h" line="3500"/>
+        <location filename="../qt/ui_dock_effects.h" line="3593"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables calculation of realistic soft shadows using Monte Carlo algorithm.&lt;/p&gt;&lt;p&gt;Soft shadow cone for main light source is defined by &lt;span style=&quot; font-style:italic;&quot;&gt;Soft shadow cone angle&lt;/span&gt; (&lt;span style=&quot; font-style:italic;&quot;&gt;Lights&lt;/span&gt; tab)&lt;/p&gt;&lt;p&gt;Soft shadow cone for auxiliary lights is defined by &lt;span style=&quot; font-style:italic;&quot;&gt;Custom lights options&lt;/span&gt; / &lt;span style=&quot; font-style:italic;&quot;&gt;Size.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用蒙特卡洛算法计算真实软阴影。&lt;/p&gt;&lt;p&gt;主光源的软阴影锥由&lt;span style=&quot; font-style:italic;&quot;&gt;软阴影锥角&lt;/span&gt;（&lt;span style=&quot; font-style:italic;&quot;&gt;光照&lt;/span&gt;选项卡）定义&lt;/p&gt;&lt;p&gt;辅助光源的软阴影锥由&lt;span style=&quot; font-style:italic;&quot;&gt;自定义光照选项&lt;/span&gt; / &lt;span style=&quot; font-style:italic;&quot;&gt;大小&lt;/span&gt;定义。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="944"/>
-        <location filename="../qt/ui_dock_effects.h" line="3508"/>
+        <location filename="../qt/ui_dock_effects.h" line="3601"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Higher value makes dispersion of refracted light more visible on transparent objects.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;值越大，透明物体上折射光的色散越明显。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="986"/>
-        <location filename="../qt/ui_dock_effects.h" line="3516"/>
+        <location filename="../qt/ui_dock_effects.h" line="3609"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Settings for scattered light effect&lt;/p&gt;&lt;p&gt;Types of ambient occlusion effect:&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Screen Space Ambient Occlusion (SSAO)&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Multiple rays&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Fast&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - ambient occlusion 1.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - ambient occlusion high quality.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - ambient occlusion fast mode.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;SSAO&lt;/span&gt; - relatively fast post-effect based on z-Buffer&lt;br/&gt;note: using SSAO prevents one-pass anaglyph rendering&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Multiple rays&lt;/span&gt; - based on calculation of rays in different directions. It uses texture to create colored light map. This effect slows down rendering.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Fast&lt;/span&gt; - simple and fast method to calculate scattered light effect. This the least accurate effect.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;散射光效果设置&lt;/p&gt;&lt;p&gt;环境光遮蔽效果类型:&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;屏幕空间环境光遮蔽 (SSAO)&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;多光线&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;快速&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - ambient occlusion 1.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - ambient occlusion high quality.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - ambient occlusion fast mode.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;SSAO&lt;/span&gt; - 基于屏幕空间环境光遮蔽的相对快速的后期特效z-Buffer&lt;br/&gt;注意:使用 SSAO 会阻止单遍立体渲染&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;多光线&lt;/span&gt; - 基于不同方向光线的计算。它使用纹理创建彩色光照贴图。此效果会降低渲染速度。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;快速&lt;/span&gt; - 计算散射光效果的简单快速方法。这是精度最低的效果。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="989"/>
-        <location filename="../qt/ui_dock_effects.h" line="3519"/>
+        <location filename="../qt/ui_dock_effects.h" line="3612"/>
         <source>Ambient occl&amp;usion</source>
         <translation>环境阻塞 (&amp;U)</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1018"/>
-        <location filename="../qt/ui_dock_effects.h" line="3520"/>
+        <location filename="../qt/ui_dock_effects.h" line="3613"/>
         <source>Quality:</source>
         <translation>质量:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1025"/>
-        <location filename="../qt/ui_dock_effects.h" line="3521"/>
+        <location filename="../qt/ui_dock_effects.h" line="3614"/>
         <source>Type:</source>
         <translation>类型:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1038"/>
-        <location filename="../qt/ui_dock_effects.h" line="3523"/>
+        <location filename="../qt/ui_dock_effects.h" line="3616"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Quality of ambient occlusion effect. Higher quality increases rendering time.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;环境光遮蔽效果的质量。质量越高,渲染时间越长。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1054"/>
-        <location filename="../qt/ui_dock_effects.h" line="3526"/>
+        <location filename="../qt/ui_dock_effects.h" line="3619"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This parameter controls brightness of fast ambient occlusion effect.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;此参数控制快速环境光遮蔽效果的亮度。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1131"/>
-        <location filename="../qt/ui_dock_effects.h" line="3537"/>
+        <location filename="../qt/ui_dock_effects.h" line="3630"/>
         <source>Fast</source>
         <translation>快速</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1136"/>
-        <location filename="../qt/ui_dock_effects.h" line="3538"/>
+        <location filename="../qt/ui_dock_effects.h" line="3631"/>
         <source>Multiple rays with light map</source>
         <translation>多条光线及其光照贴图</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1141"/>
-        <location filename="../qt/ui_dock_effects.h" line="3539"/>
+        <location filename="../qt/ui_dock_effects.h" line="3632"/>
         <source>Screen space</source>
         <translation>屏幕空间</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1079"/>
-        <location filename="../qt/ui_dock_effects.h" line="3530"/>
+        <location filename="../qt/ui_dock_effects.h" line="3623"/>
         <source>Fast AO tune:</source>
         <translation>快速环境光遮蔽调节:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1086"/>
-        <location filename="../qt/dock_effects.ui" line="1787"/>
-        <location filename="../qt/dock_effects.ui" line="4317"/>
-        <location filename="../qt/dock_effects.ui" line="5409"/>
-        <location filename="../qt/ui_dock_effects.h" line="3531"/>
-        <location filename="../qt/ui_dock_effects.h" line="3644"/>
-        <location filename="../qt/ui_dock_effects.h" line="4099"/>
-        <location filename="../qt/ui_dock_effects.h" line="4305"/>
+        <location filename="../qt/dock_effects.ui" line="1932"/>
+        <location filename="../qt/dock_effects.ui" line="4478"/>
+        <location filename="../qt/dock_effects.ui" line="5584"/>
+        <location filename="../qt/ui_dock_effects.h" line="3624"/>
+        <location filename="../qt/ui_dock_effects.h" line="3756"/>
+        <location filename="../qt/ui_dock_effects.h" line="4215"/>
+        <location filename="../qt/ui_dock_effects.h" line="4425"/>
         <source>Intensity:</source>
         <translation>强度:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1099"/>
-        <location filename="../qt/ui_dock_effects.h" line="3533"/>
+        <location filename="../qt/ui_dock_effects.h" line="3626"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensity of scattered light&lt;/p&gt;&lt;p&gt;example of effect:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - ambient occlusion 1.0.jpg&quot;/&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;散射光强度&lt;/p&gt;&lt;p&gt;效果示例:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - ambient occlusion 1.0.jpg&quot;/&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1180"/>
-        <location filename="../qt/ui_dock_effects.h" line="3550"/>
+        <location filename="../qt/ui_dock_effects.h" line="3643"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables random directions of ray vectors&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用光线向量的随机方向&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1183"/>
-        <location filename="../qt/ui_dock_effects.h" line="3552"/>
+        <location filename="../qt/ui_dock_effects.h" line="3645"/>
         <source>SSAO random mode</source>
         <translation>SSAO随机模式</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1217"/>
-        <location filename="../qt/ui_dock_effects.h" line="3553"/>
+        <location filename="../qt/ui_dock_effects.h" line="3646"/>
         <source>Light map texture:</source>
         <translation>光照贴图纹理:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1402"/>
-        <location filename="../qt/ui_dock_effects.h" line="3577"/>
+        <location filename="../qt/ui_dock_effects.h" line="3670"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Environment mapping is an image-based lighting technique for approximating the appearance of a reflective surface by means of a precomputed texture image. The texture is used to store the image of the distant environment surrounding the rendered object.&lt;/p&gt;&lt;p&gt;To adjust effect intensity use &lt;span style=&quot; font-style:italic;&quot;&gt;reflection&lt;/span&gt; slider&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;环境贴图是一种基于图像的光照技术,它通过预先计算的纹理图像来近似模拟反射表面的外观。该纹理用于存储渲染对象周围远处环境的图像。&lt;/p&gt;&lt;p&gt;要调整效果强度,请使用&lt;span style=&quot; font-style:italic;&quot;&gt;反射&lt;/span&gt;滑块。&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1405"/>
-        <location filename="../qt/ui_dock_effects.h" line="3579"/>
+        <location filename="../qt/ui_dock_effects.h" line="3672"/>
         <source>Environment mappin&amp;g</source>
         <translation>环境映射 (&amp;G)</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1445"/>
-        <location filename="../qt/dock_effects.ui" line="3768"/>
-        <location filename="../qt/ui_dock_effects.h" line="3582"/>
-        <location filename="../qt/ui_dock_effects.h" line="4008"/>
+        <location filename="../qt/dock_effects.ui" line="3913"/>
+        <location filename="../qt/ui_dock_effects.h" line="3675"/>
+        <location filename="../qt/ui_dock_effects.h" line="4120"/>
         <source>Texture path:</source>
         <translation>纹理路径:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1488"/>
-        <location filename="../qt/ui_dock_effects.h" line="3921"/>
+        <location filename="../qt/dock_effects.ui" line="1633"/>
+        <location filename="../qt/ui_dock_effects.h" line="4033"/>
         <source>Volumetric</source>
         <translation>体积</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1618"/>
-        <location filename="../qt/ui_dock_effects.h" line="3609"/>
+        <location filename="../qt/dock_effects.ui" line="1763"/>
+        <location filename="../qt/ui_dock_effects.h" line="3721"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables fog effect. Density of fog is constant over entire space.&lt;/p&gt;&lt;p&gt;Example:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - fog.jpeg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用雾效。雾的密度在整个空间内保持恒定。&lt;/p&gt;&lt;p&gt;示例:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - fog.jpeg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1621"/>
-        <location filename="../qt/ui_dock_effects.h" line="3611"/>
+        <location filename="../qt/dock_effects.ui" line="1766"/>
+        <location filename="../qt/ui_dock_effects.h" line="3723"/>
         <source>Basic fog</source>
         <translation>基础雾</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1165"/>
-        <location filename="../qt/dock_effects.ui" line="1679"/>
-        <location filename="../qt/dock_effects.ui" line="4991"/>
-        <location filename="../qt/ui_dock_effects.h" line="3548"/>
-        <location filename="../qt/ui_dock_effects.h" line="3621"/>
-        <location filename="../qt/ui_dock_effects.h" line="4234"/>
+        <location filename="../qt/dock_effects.ui" line="1824"/>
+        <location filename="../qt/dock_effects.ui" line="5166"/>
+        <location filename="../qt/ui_dock_effects.h" line="3641"/>
+        <location filename="../qt/ui_dock_effects.h" line="3733"/>
+        <location filename="../qt/ui_dock_effects.h" line="4354"/>
         <source>Color:</source>
         <translation>颜色:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1693"/>
-        <location filename="../qt/ui_dock_effects.h" line="3624"/>
+        <location filename="../qt/dock_effects.ui" line="1838"/>
+        <location filename="../qt/ui_dock_effects.h" line="3736"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of fog effect&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;雾效颜色&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1158"/>
-        <location filename="../qt/dock_effects.ui" line="1696"/>
-        <location filename="../qt/dock_effects.ui" line="1797"/>
-        <location filename="../qt/dock_effects.ui" line="1807"/>
-        <location filename="../qt/dock_effects.ui" line="1904"/>
-        <location filename="../qt/dock_effects.ui" line="2003"/>
-        <location filename="../qt/dock_effects.ui" line="2046"/>
-        <location filename="../qt/dock_effects.ui" line="2240"/>
-        <location filename="../qt/dock_effects.ui" line="2266"/>
-        <location filename="../qt/dock_effects.ui" line="2318"/>
-        <location filename="../qt/dock_effects.ui" line="2555"/>
-        <location filename="../qt/dock_effects.ui" line="3318"/>
-        <location filename="../qt/dock_effects.ui" line="3363"/>
-        <location filename="../qt/dock_effects.ui" line="3387"/>
-        <location filename="../qt/dock_effects.ui" line="4095"/>
-        <location filename="../qt/dock_effects.ui" line="4606"/>
-        <location filename="../qt/dock_effects.ui" line="4616"/>
-        <location filename="../qt/dock_effects.ui" line="4853"/>
-        <location filename="../qt/dock_effects.ui" line="5066"/>
-        <location filename="../qt/dock_effects.ui" line="5110"/>
-        <location filename="../qt/ui_dock_effects.h" line="3547"/>
-        <location filename="../qt/ui_dock_effects.h" line="3626"/>
-        <location filename="../qt/ui_dock_effects.h" line="3648"/>
-        <location filename="../qt/ui_dock_effects.h" line="3652"/>
-        <location filename="../qt/ui_dock_effects.h" line="3673"/>
-        <location filename="../qt/ui_dock_effects.h" line="3699"/>
-        <location filename="../qt/ui_dock_effects.h" line="3713"/>
-        <location filename="../qt/ui_dock_effects.h" line="3746"/>
-        <location filename="../qt/ui_dock_effects.h" line="3754"/>
-        <location filename="../qt/ui_dock_effects.h" line="3765"/>
-        <location filename="../qt/ui_dock_effects.h" line="3812"/>
-        <location filename="../qt/ui_dock_effects.h" line="3942"/>
-        <location filename="../qt/ui_dock_effects.h" line="3951"/>
-        <location filename="../qt/ui_dock_effects.h" line="3957"/>
-        <location filename="../qt/ui_dock_effects.h" line="4057"/>
-        <location filename="../qt/ui_dock_effects.h" line="4165"/>
+        <location filename="../qt/dock_effects.ui" line="1841"/>
+        <location filename="../qt/dock_effects.ui" line="1942"/>
+        <location filename="../qt/dock_effects.ui" line="1952"/>
+        <location filename="../qt/dock_effects.ui" line="2049"/>
+        <location filename="../qt/dock_effects.ui" line="2148"/>
+        <location filename="../qt/dock_effects.ui" line="2191"/>
+        <location filename="../qt/dock_effects.ui" line="2385"/>
+        <location filename="../qt/dock_effects.ui" line="2411"/>
+        <location filename="../qt/dock_effects.ui" line="2463"/>
+        <location filename="../qt/dock_effects.ui" line="2700"/>
+        <location filename="../qt/dock_effects.ui" line="3463"/>
+        <location filename="../qt/dock_effects.ui" line="3508"/>
+        <location filename="../qt/dock_effects.ui" line="3532"/>
+        <location filename="../qt/dock_effects.ui" line="4240"/>
+        <location filename="../qt/dock_effects.ui" line="4767"/>
+        <location filename="../qt/dock_effects.ui" line="4777"/>
+        <location filename="../qt/dock_effects.ui" line="5028"/>
+        <location filename="../qt/dock_effects.ui" line="5241"/>
+        <location filename="../qt/dock_effects.ui" line="5285"/>
+        <location filename="../qt/ui_dock_effects.h" line="3640"/>
+        <location filename="../qt/ui_dock_effects.h" line="3738"/>
+        <location filename="../qt/ui_dock_effects.h" line="3760"/>
+        <location filename="../qt/ui_dock_effects.h" line="3764"/>
+        <location filename="../qt/ui_dock_effects.h" line="3785"/>
+        <location filename="../qt/ui_dock_effects.h" line="3811"/>
+        <location filename="../qt/ui_dock_effects.h" line="3825"/>
+        <location filename="../qt/ui_dock_effects.h" line="3858"/>
+        <location filename="../qt/ui_dock_effects.h" line="3866"/>
+        <location filename="../qt/ui_dock_effects.h" line="3877"/>
+        <location filename="../qt/ui_dock_effects.h" line="3924"/>
+        <location filename="../qt/ui_dock_effects.h" line="4054"/>
+        <location filename="../qt/ui_dock_effects.h" line="4063"/>
+        <location filename="../qt/ui_dock_effects.h" line="4069"/>
         <location filename="../qt/ui_dock_effects.h" line="4169"/>
-        <location filename="../qt/ui_dock_effects.h" line="4217"/>
-        <location filename="../qt/ui_dock_effects.h" line="4248"/>
-        <location filename="../qt/ui_dock_effects.h" line="4257"/>
+        <location filename="../qt/ui_dock_effects.h" line="4281"/>
+        <location filename="../qt/ui_dock_effects.h" line="4285"/>
+        <location filename="../qt/ui_dock_effects.h" line="4337"/>
+        <location filename="../qt/ui_dock_effects.h" line="4368"/>
+        <location filename="../qt/ui_dock_effects.h" line="4377"/>
         <source>PushButton</source>
         <translation>按钮</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1672"/>
-        <location filename="../qt/ui_dock_effects.h" line="3620"/>
+        <location filename="../qt/dock_effects.ui" line="1817"/>
+        <location filename="../qt/ui_dock_effects.h" line="3732"/>
         <source>Visibility distance:</source>
         <translation>可视距离:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1724"/>
-        <location filename="../qt/ui_dock_effects.h" line="3634"/>
+        <location filename="../qt/dock_effects.ui" line="1869"/>
+        <location filename="../qt/ui_dock_effects.h" line="3746"/>
         <source>Set visibility distance by mouse</source>
         <translation>通过鼠标设置可视距离</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1734"/>
-        <location filename="../qt/ui_dock_effects.h" line="3636"/>
+        <location filename="../qt/dock_effects.ui" line="1879"/>
+        <location filename="../qt/ui_dock_effects.h" line="3748"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Glow effect based on ray-marching step count&lt;/p&gt;&lt;p&gt;Example:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - glow.jpeg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;基于光线步进步数的发光效果&lt;/p&gt;&lt;p&gt;示例:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - glow.jpeg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1737"/>
-        <location filename="../qt/ui_dock_effects.h" line="3638"/>
+        <location filename="../qt/dock_effects.ui" line="1882"/>
+        <location filename="../qt/ui_dock_effects.h" line="3750"/>
         <source>&amp;Glow</source>
         <translation>辉光 (&amp;G)</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1766"/>
-        <location filename="../qt/dock_effects.ui" line="1928"/>
-        <location filename="../qt/dock_effects.ui" line="2343"/>
-        <location filename="../qt/dock_effects.ui" line="3325"/>
-        <location filename="../qt/ui_dock_effects.h" line="3639"/>
-        <location filename="../qt/ui_dock_effects.h" line="3678"/>
-        <location filename="../qt/ui_dock_effects.h" line="3771"/>
-        <location filename="../qt/ui_dock_effects.h" line="3943"/>
+        <location filename="../qt/dock_effects.ui" line="1911"/>
+        <location filename="../qt/dock_effects.ui" line="2073"/>
+        <location filename="../qt/dock_effects.ui" line="2488"/>
+        <location filename="../qt/dock_effects.ui" line="3470"/>
+        <location filename="../qt/ui_dock_effects.h" line="3751"/>
+        <location filename="../qt/ui_dock_effects.h" line="3790"/>
+        <location filename="../qt/ui_dock_effects.h" line="3883"/>
+        <location filename="../qt/ui_dock_effects.h" line="4055"/>
         <source>Color #1:</source>
         <translation>颜色 1:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1773"/>
-        <location filename="../qt/dock_effects.ui" line="1949"/>
-        <location filename="../qt/dock_effects.ui" line="2153"/>
-        <location filename="../qt/dock_effects.ui" line="3370"/>
-        <location filename="../qt/ui_dock_effects.h" line="3640"/>
-        <location filename="../qt/ui_dock_effects.h" line="3683"/>
-        <location filename="../qt/ui_dock_effects.h" line="3729"/>
-        <location filename="../qt/ui_dock_effects.h" line="3952"/>
+        <location filename="../qt/dock_effects.ui" line="1918"/>
+        <location filename="../qt/dock_effects.ui" line="2094"/>
+        <location filename="../qt/dock_effects.ui" line="2298"/>
+        <location filename="../qt/dock_effects.ui" line="3515"/>
+        <location filename="../qt/ui_dock_effects.h" line="3752"/>
+        <location filename="../qt/ui_dock_effects.h" line="3795"/>
+        <location filename="../qt/ui_dock_effects.h" line="3841"/>
+        <location filename="../qt/ui_dock_effects.h" line="4064"/>
         <source>Color #2:</source>
         <translation>颜色#2:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1804"/>
-        <location filename="../qt/ui_dock_effects.h" line="3650"/>
+        <location filename="../qt/dock_effects.ui" line="1949"/>
+        <location filename="../qt/ui_dock_effects.h" line="3762"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of bright areas&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;明亮区域颜色&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1794"/>
-        <location filename="../qt/ui_dock_effects.h" line="3646"/>
+        <location filename="../qt/dock_effects.ui" line="1939"/>
+        <location filename="../qt/ui_dock_effects.h" line="3758"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of dark areas&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;深色区域颜色&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1780"/>
-        <location filename="../qt/ui_dock_effects.h" line="3642"/>
+        <location filename="../qt/dock_effects.ui" line="1925"/>
+        <location filename="../qt/ui_dock_effects.h" line="3754"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensity of effect&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;效果强度&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1822"/>
-        <location filename="../qt/ui_dock_effects.h" line="3656"/>
+        <location filename="../qt/dock_effects.ui" line="1967"/>
+        <location filename="../qt/ui_dock_effects.h" line="3768"/>
         <source>Fog based on dis&amp;tance</source>
         <translation>基于距离的雾效 (&amp;T)</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2017"/>
-        <location filename="../qt/ui_dock_effects.h" line="3701"/>
+        <location filename="../qt/dock_effects.ui" line="2162"/>
+        <location filename="../qt/ui_dock_effects.h" line="3813"/>
         <source>Fog distance factor:</source>
         <translation>雾距离系数:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2010"/>
-        <location filename="../qt/ui_dock_effects.h" line="3700"/>
+        <location filename="../qt/dock_effects.ui" line="2155"/>
+        <location filename="../qt/ui_dock_effects.h" line="3812"/>
         <source>Distance of color #2:</source>
         <translation>颜色#2的距离:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1993"/>
-        <location filename="../qt/ui_dock_effects.h" line="3695"/>
+        <location filename="../qt/dock_effects.ui" line="2138"/>
+        <location filename="../qt/ui_dock_effects.h" line="3807"/>
         <source>Distance of color #1:</source>
         <translation>颜色#1的距离:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2000"/>
-        <location filename="../qt/ui_dock_effects.h" line="3697"/>
+        <location filename="../qt/dock_effects.ui" line="2145"/>
+        <location filename="../qt/ui_dock_effects.h" line="3809"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of fog which is used from fractal surface to distance #1&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;从分形表面到距离 #1 区间使用的雾颜色&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1935"/>
-        <location filename="../qt/dock_effects.ui" line="2484"/>
-        <location filename="../qt/ui_dock_effects.h" line="3679"/>
-        <location filename="../qt/ui_dock_effects.h" line="3796"/>
+        <location filename="../qt/dock_effects.ui" line="2080"/>
+        <location filename="../qt/dock_effects.ui" line="2629"/>
+        <location filename="../qt/ui_dock_effects.h" line="3791"/>
+        <location filename="../qt/ui_dock_effects.h" line="3908"/>
         <source>Density:</source>
         <translation>密度:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1901"/>
-        <location filename="../qt/ui_dock_effects.h" line="3671"/>
+        <location filename="../qt/dock_effects.ui" line="2046"/>
+        <location filename="../qt/ui_dock_effects.h" line="3783"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of fog which is used between distance #1  and distance #2&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;距离 1 和距离 2 之间使用的雾的颜色&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1979"/>
-        <location filename="../qt/dock_effects.ui" line="2090"/>
-        <location filename="../qt/dock_effects.ui" line="3377"/>
-        <location filename="../qt/ui_dock_effects.h" line="3691"/>
-        <location filename="../qt/ui_dock_effects.h" line="3718"/>
-        <location filename="../qt/ui_dock_effects.h" line="3953"/>
+        <location filename="../qt/dock_effects.ui" line="2124"/>
+        <location filename="../qt/dock_effects.ui" line="2235"/>
+        <location filename="../qt/dock_effects.ui" line="3522"/>
+        <location filename="../qt/ui_dock_effects.h" line="3803"/>
+        <location filename="../qt/ui_dock_effects.h" line="3830"/>
+        <location filename="../qt/ui_dock_effects.h" line="4065"/>
         <source>Color #3:</source>
         <translation>颜色#3:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2043"/>
-        <location filename="../qt/ui_dock_effects.h" line="3711"/>
+        <location filename="../qt/dock_effects.ui" line="2188"/>
+        <location filename="../qt/ui_dock_effects.h" line="3823"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of fog which is used farther than distance #2&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;用于距离较远的雾的颜色 #2&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1857"/>
-        <location filename="../qt/ui_dock_effects.h" line="3658"/>
+        <location filename="../qt/dock_effects.ui" line="2002"/>
+        <location filename="../qt/ui_dock_effects.h" line="3770"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Calculates optimal settings for fog effect.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;计算雾效的最佳设置。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1860"/>
-        <location filename="../qt/ui_dock_effects.h" line="3660"/>
+        <location filename="../qt/dock_effects.ui" line="2005"/>
+        <location filename="../qt/ui_dock_effects.h" line="3772"/>
         <source>Optimal distances calculation</source>
         <translation>最优距离计算</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2061"/>
-        <location filename="../qt/ui_dock_effects.h" line="3717"/>
+        <location filename="../qt/dock_effects.ui" line="2206"/>
+        <location filename="../qt/ui_dock_effects.h" line="3829"/>
         <source>Fog based on iteration co&amp;unt</source>
         <translation>基于迭代次数的雾效 (&amp;U)</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2237"/>
-        <location filename="../qt/ui_dock_effects.h" line="3744"/>
+        <location filename="../qt/dock_effects.ui" line="2382"/>
+        <location filename="../qt/ui_dock_effects.h" line="3856"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color #1 of fog effect&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;雾效颜色 #1&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2103"/>
-        <location filename="../qt/dock_effects.ui" line="2173"/>
-        <location filename="../qt/ui_dock_effects.h" line="3720"/>
-        <location filename="../qt/ui_dock_effects.h" line="3732"/>
+        <location filename="../qt/dock_effects.ui" line="2248"/>
+        <location filename="../qt/dock_effects.ui" line="2318"/>
+        <location filename="../qt/ui_dock_effects.h" line="3832"/>
+        <location filename="../qt/ui_dock_effects.h" line="3844"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;There is no fog in volume where iteration count is lower than this value. When this parameter is high then fog is only just by fractal surface.&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;trim = 4&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;trim = 6&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;trim = 8&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - 4 - 16000.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - 6 - 30000.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - 8 - 40000.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;当迭代次数低于此值时,体积中不存在雾。当此参数值较高时,雾仅由分形表面产生。&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;trim = 4&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;trim = 6&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;trim = 8&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - 4 - 16000.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - 6 - 30000.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - 8 - 40000.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2131"/>
-        <location filename="../qt/ui_dock_effects.h" line="3725"/>
+        <location filename="../qt/dock_effects.ui" line="2276"/>
+        <location filename="../qt/ui_dock_effects.h" line="3837"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color #1 is used for iteration count lower than this value&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;颜色 #1 用于迭代次数小于此值的情况&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2336"/>
-        <location filename="../qt/ui_dock_effects.h" line="3769"/>
+        <location filename="../qt/dock_effects.ui" line="2481"/>
+        <location filename="../qt/ui_dock_effects.h" line="3881"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Opacity of fog. Higher value gives denser fog.&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;opacity = 1000&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;opacity = 4000&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;opacity = 16000&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - 4 - 1000.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - 4 - 4000.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - 4 - 16000.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;雾的不透明度。值越高,雾越浓。&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;opacity = 1000&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;opacity = 4000&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;opacity = 16000&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - 4 - 1000.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - 4 - 4000.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - 4 - 16000.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2315"/>
-        <location filename="../qt/ui_dock_effects.h" line="3763"/>
+        <location filename="../qt/dock_effects.ui" line="2460"/>
+        <location filename="../qt/ui_dock_effects.h" line="3875"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color #3 of fog effect&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;雾效颜色 #3&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2263"/>
-        <location filename="../qt/ui_dock_effects.h" line="3752"/>
+        <location filename="../qt/dock_effects.ui" line="2408"/>
+        <location filename="../qt/ui_dock_effects.h" line="3864"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color #2 of fog effect&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;雾效颜色 #2&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2279"/>
-        <location filename="../qt/ui_dock_effects.h" line="3756"/>
+        <location filename="../qt/dock_effects.ui" line="2424"/>
+        <location filename="../qt/ui_dock_effects.h" line="3868"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color #2 is used for iteration count lower than this value. &lt;/p&gt;&lt;p&gt;Color #3 is used for iteration count greater than this value.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;迭代次数小于此值时使用颜色 #2。&lt;/p&gt;&lt;p&gt;迭代次数大于此值时使用颜色 #3。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2160"/>
-        <location filename="../qt/dock_effects.ui" line="2572"/>
-        <location filename="../qt/ui_dock_effects.h" line="3730"/>
-        <location filename="../qt/ui_dock_effects.h" line="3817"/>
+        <location filename="../qt/dock_effects.ui" line="2305"/>
+        <location filename="../qt/dock_effects.ui" line="2717"/>
+        <location filename="../qt/ui_dock_effects.h" line="3842"/>
+        <location filename="../qt/ui_dock_effects.h" line="3929"/>
         <source>Opacity:</source>
         <translation>不透明度:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2202"/>
-        <location filename="../qt/ui_dock_effects.h" line="3737"/>
+        <location filename="../qt/dock_effects.ui" line="2347"/>
+        <location filename="../qt/ui_dock_effects.h" line="3849"/>
         <source>Low iterations trim:</source>
         <translation>低迭代截断:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2301"/>
-        <location filename="../qt/ui_dock_effects.h" line="3760"/>
+        <location filename="../qt/dock_effects.ui" line="2446"/>
+        <location filename="../qt/ui_dock_effects.h" line="3872"/>
         <source>Max iter. for color#2:</source>
         <translation>颜色#2 的最大迭代次数:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2308"/>
-        <location filename="../qt/ui_dock_effects.h" line="3761"/>
+        <location filename="../qt/dock_effects.ui" line="2453"/>
+        <location filename="../qt/ui_dock_effects.h" line="3873"/>
         <source>Max iter. for color#1:</source>
         <translation>颜色#1 的最大迭代次数:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3181"/>
-        <location filename="../qt/ui_dock_effects.h" line="4030"/>
+        <location filename="../qt/dock_effects.ui" line="3326"/>
+        <location filename="../qt/ui_dock_effects.h" line="4142"/>
         <source>Background</source>
         <translation>背景</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3289"/>
-        <location filename="../qt/ui_dock_effects.h" line="3938"/>
+        <location filename="../qt/dock_effects.ui" line="3434"/>
+        <location filename="../qt/ui_dock_effects.h" line="4050"/>
         <source>Colored background</source>
         <translation>彩色背景</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3384"/>
-        <location filename="../qt/ui_dock_effects.h" line="3955"/>
+        <location filename="../qt/dock_effects.ui" line="3529"/>
+        <location filename="../qt/ui_dock_effects.h" line="4067"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of background at horizon&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;地平线背景颜色&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3315"/>
-        <location filename="../qt/ui_dock_effects.h" line="3940"/>
+        <location filename="../qt/dock_effects.ui" line="3460"/>
+        <location filename="../qt/ui_dock_effects.h" line="4052"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of background at zenith&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;天顶背景颜色&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="585"/>
-        <location filename="../qt/ui_dock_effects.h" line="3423"/>
+        <location filename="../qt/ui_dock_effects.h" line="3516"/>
         <source>Max number of samples
 per pixel:</source>
         <translation>每个像素的最大采样数:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="593"/>
-        <location filename="../qt/ui_dock_effects.h" line="3425"/>
+        <location filename="../qt/ui_dock_effects.h" line="3518"/>
         <source>Min number of samples
 per pixel:</source>
         <translation>每个像素的最小采样数:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="644"/>
-        <location filename="../qt/ui_dock_effects.h" line="3441"/>
+        <location filename="../qt/ui_dock_effects.h" line="3534"/>
         <source>Max noise level
 (percentage)</source>
         <translation>最大噪声等级(百分比)</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="752"/>
-        <location filename="../qt/ui_dock_effects.h" line="3472"/>
+        <location filename="../qt/ui_dock_effects.h" line="3565"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sets the strength of the Monte Carlo denoiser for noise reduction in rendered images:&lt;/p&gt;&lt;p&gt;Light: Minimal denoising with the smallest blur radius. Preserves the most detail but leaves some noise.&lt;/p&gt;&lt;p&gt;Medium: Balanced setting with moderate blur. Reduces noise while retaining most image details.&lt;/p&gt;&lt;p&gt;Strong: Aggressive denoising with a larger blur radius. Produces smoother images but may blur fine details.&lt;/p&gt;&lt;p&gt;Extreme: Maximum denoising with the largest blur. Greatly reduces noise but can noticeably smooth out textures and edges.&lt;/p&gt;&lt;p&gt;Choose a strength based on your preference for image smoothness versus detail preservation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;设置蒙特卡洛降噪器对渲染图像降噪的强度：&lt;/p&gt;&lt;p&gt;轻度：最小降噪，模糊半径最小。保留最多细节但留有部分噪点。&lt;/p&gt;&lt;p&gt;中度：平衡设置，适度模糊。减少噪点同时保留大部分图像细节。&lt;/p&gt;&lt;p&gt;强：较大模糊半径的激进降噪。图像更平滑，但可能模糊细部。&lt;/p&gt;&lt;p&gt;极强：最大降噪和最大模糊。大幅减少噪点，但可能明显抹平纹理和边缘。&lt;/p&gt;&lt;p&gt;根据您在平滑度与细节保留之间的偏好选择强度。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="792"/>
-        <location filename="../qt/ui_dock_effects.h" line="3476"/>
+        <location filename="../qt/ui_dock_effects.h" line="3569"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Preserve geometry and edges during denoising. &lt;/p&gt;&lt;p&gt;When enabled, the denoiser uses depth and surface normal information to keep object boundaries and fine details sharp, reducing unwanted blurring of shapes. &lt;/p&gt;&lt;p&gt;Note: In scenes with strong depth of field (DOF), enabling this option may lead to unnatural appearance near blurred edges.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在降噪期间保留几何与边缘。 &lt;/p&gt;&lt;p&gt;启用后，降噪器使用深度和表面法线信息保持物体边界和细节清晰，减少对形状的意外模糊。 &lt;/p&gt;&lt;p&gt;注意：景深（DOF）较强的场景中启用此选项可能使模糊边缘附近外观不自然。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="867"/>
-        <location filename="../qt/ui_dock_effects.h" line="3492"/>
+        <location filename="../qt/ui_dock_effects.h" line="3585"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable global illumination for volumetric effects such as fog and clouds. &lt;/p&gt;&lt;p&gt;When checked, indirect lighting will account for light scattering inside volumes, resulting in more realistic illumination for scenes with participating media. &lt;/p&gt;&lt;p&gt;This may increase rendering time.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;为雾和云等体积效果启用全局光照。 &lt;/p&gt;&lt;p&gt;勾选后，间接光照将考虑体积内的光散射，使参与介质的场景照明更真实。 &lt;/p&gt;&lt;p&gt;这会增加渲染时间。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="886"/>
-        <location filename="../qt/ui_dock_effects.h" line="3496"/>
+        <location filename="../qt/ui_dock_effects.h" line="3589"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable global illumination for volumetric fog. &lt;/p&gt;&lt;p&gt;When checked, indirect lighting (from global illumination) will contribute to the brightness and realism of fog and other volumetric effects, allowing light to scatter and bounce inside fog. &lt;/p&gt;&lt;p&gt;This results in more realistic lighting but may increase render time.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;为体积雾启用全局光照。 &lt;/p&gt;&lt;p&gt;勾选后，间接光照（来自全局光照）将增强雾及其他体积效果的亮度与真实感，使光在雾中散射和反弹。 &lt;/p&gt;&lt;p&gt;照明更真实，但可能增加渲染时间。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="889"/>
-        <location filename="../qt/ui_dock_effects.h" line="3498"/>
+        <location filename="../qt/ui_dock_effects.h" line="3591"/>
         <source>Illumination of fog</source>
         <translation>雾的照明</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1429"/>
-        <location filename="../qt/ui_dock_effects.h" line="3580"/>
+        <location filename="../qt/ui_dock_effects.h" line="3673"/>
         <source>Remark: It is simple reflections mapping.
 To do mapping of radiance use HDRI texture as a background texture.</source>
         <translation>备注:这是简易反射映射。若要实现辐射度映射,请将 HDRI 纹理用作背景纹理。</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1608"/>
-        <location filename="../qt/ui_dock_effects.h" line="3606"/>
+        <location filename="../qt/dock_effects.ui" line="1488"/>
+        <location filename="../qt/ui_dock_effects.h" line="3682"/>
+        <source>&lt;p&gt;Rotation of the environment (reflection) map around the X axis (degrees). Changes which part of the map image is reflected by the surfaces.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;环境（反射）贴图绕 X 轴旋转（度）。改变表面反射出贴图图像的哪一部分。&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_effects.ui" line="1532"/>
+        <location filename="../qt/ui_dock_effects.h" line="3688"/>
+        <source>&lt;p&gt;Rotation of the environment (reflection) map around the Y axis (degrees). Changes which part of the map image is reflected by the surfaces.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;环境（反射）贴图绕 Y 轴旋转（度）。改变表面反射出贴图图像的哪一部分。&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_effects.ui" line="1576"/>
+        <location filename="../qt/ui_dock_effects.h" line="3694"/>
+        <source>&lt;p&gt;Rotation of the environment (reflection) map around the Z axis (degrees). Changes which part of the map image is reflected by the surfaces.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;环境（反射）贴图绕 Z 轴旋转（度）。改变表面反射出贴图图像的哪一部分。&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_effects.ui" line="1753"/>
+        <location filename="../qt/ui_dock_effects.h" line="3718"/>
         <source>Custom DE Step multiplier
 for volumetric effects:</source>
         <translation>自定义距离场步进系数用于体积效果:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1664"/>
-        <location filename="../qt/dock_effects.ui" line="2035"/>
-        <location filename="../qt/dock_effects.ui" line="2361"/>
-        <location filename="../qt/dock_effects.ui" line="2770"/>
-        <location filename="../qt/ui_dock_effects.h" line="3615"/>
-        <location filename="../qt/ui_dock_effects.h" line="3705"/>
-        <location filename="../qt/ui_dock_effects.h" line="3773"/>
-        <location filename="../qt/ui_dock_effects.h" line="3851"/>
+        <location filename="../qt/dock_effects.ui" line="1809"/>
+        <location filename="../qt/dock_effects.ui" line="2180"/>
+        <location filename="../qt/dock_effects.ui" line="2506"/>
+        <location filename="../qt/dock_effects.ui" line="2915"/>
+        <location filename="../qt/ui_dock_effects.h" line="3727"/>
+        <location filename="../qt/ui_dock_effects.h" line="3817"/>
+        <location filename="../qt/ui_dock_effects.h" line="3885"/>
+        <location filename="../qt/ui_dock_effects.h" line="3963"/>
         <source>None</source>
         <translation>没有</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1686"/>
-        <location filename="../qt/dock_effects.ui" line="1894"/>
-        <location filename="../qt/dock_effects.ui" line="2350"/>
-        <location filename="../qt/dock_effects.ui" line="2759"/>
-        <location filename="../qt/ui_dock_effects.h" line="3622"/>
-        <location filename="../qt/ui_dock_effects.h" line="3669"/>
-        <location filename="../qt/ui_dock_effects.h" line="3772"/>
-        <location filename="../qt/ui_dock_effects.h" line="3850"/>
+        <location filename="../qt/dock_effects.ui" line="1831"/>
+        <location filename="../qt/dock_effects.ui" line="2039"/>
+        <location filename="../qt/dock_effects.ui" line="2495"/>
+        <location filename="../qt/dock_effects.ui" line="2904"/>
+        <location filename="../qt/ui_dock_effects.h" line="3734"/>
+        <location filename="../qt/ui_dock_effects.h" line="3781"/>
+        <location filename="../qt/ui_dock_effects.h" line="3884"/>
+        <location filename="../qt/ui_dock_effects.h" line="3962"/>
         <source>Shape from primitive:</source>
         <translation>从基元获取形状：</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1703"/>
-        <location filename="../qt/ui_dock_effects.h" line="3628"/>
+        <location filename="../qt/dock_effects.ui" line="1848"/>
+        <location filename="../qt/ui_dock_effects.h" line="3740"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables full shadow interaction for basic fog. &lt;/p&gt;&lt;p&gt;When activated, basic fog volumes will both cast shadows onto scene geometry and receive shadows from other objects and light sources. &lt;/p&gt;&lt;p&gt;This affects how light propagates through the fog, allowing occlusion effects and shadowed regions within and behind fog areas. &lt;/p&gt;&lt;p&gt;The result is a more physically accurate and visually integrated rendering of fog, though enabling this may increase computational complexity and rendering time due to additional light and shadow sampling.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;为基础雾启用完整阴影交互。 &lt;/p&gt;&lt;p&gt;启用后，基础雾体积既向场景几何投射阴影，也接收其他物体和光源的阴影。 &lt;/p&gt;&lt;p&gt;这影响光在雾中的传播方式，可实现遮蔽效果以及雾区内外的阴影区域。 &lt;/p&gt;&lt;p&gt;结果的雾渲染在物理上更准确并与画面更融合，但启用后因额外的光照/阴影采样可能增加计算复杂度和渲染时间。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1706"/>
-        <location filename="../qt/ui_dock_effects.h" line="3630"/>
+        <location filename="../qt/dock_effects.ui" line="1851"/>
+        <location filename="../qt/ui_dock_effects.h" line="3742"/>
         <source>Cast / receive shadows</source>
         <translation>投射 / 接收阴影</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2325"/>
-        <location filename="../qt/ui_dock_effects.h" line="3766"/>
+        <location filename="../qt/dock_effects.ui" line="2470"/>
+        <location filename="../qt/ui_dock_effects.h" line="3878"/>
         <source>Brightness boost.
 Set 100 to keep compatibility with version &lt;=2.12</source>
         <translation>亮度增强。设置为100以保持与版本 &lt;=2.12 的兼容性</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2377"/>
-        <location filename="../qt/ui_dock_effects.h" line="3781"/>
+        <location filename="../qt/dock_effects.ui" line="2522"/>
+        <location filename="../qt/ui_dock_effects.h" line="3893"/>
         <source>Clouds</source>
         <translation>云</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2409"/>
-        <location filename="../qt/ui_dock_effects.h" line="3782"/>
+        <location filename="../qt/dock_effects.ui" line="2554"/>
+        <location filename="../qt/ui_dock_effects.h" line="3894"/>
         <source>Color</source>
         <translation>颜色</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2422"/>
-        <location filename="../qt/ui_dock_effects.h" line="3784"/>
+        <location filename="../qt/dock_effects.ui" line="2567"/>
+        <location filename="../qt/ui_dock_effects.h" line="3896"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of noise octaves used to generate cloud density. &lt;/p&gt;&lt;p&gt;Higher values add finer, more turbulent detail and richer structure, but increase computation time due to additional noise sampling. Typical useful range: 5–12. Adjust together with Cloud Period and Detail Accuracy; higher iterations with a small period produce very high-frequency features. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;用于生成云密度的噪声倍频数量。 &lt;/p&gt;&lt;p&gt;值越大细节越精细、湍流和结构越丰富，但因额外噪声采样会增加计算时间。典型可用范围：5–12。与云周期和细节精度一起调节；周期小且迭代次数高会产生极高频率的特征。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2435"/>
-        <location filename="../qt/ui_dock_effects.h" line="3786"/>
+        <location filename="../qt/dock_effects.ui" line="2580"/>
+        <location filename="../qt/ui_dock_effects.h" line="3898"/>
         <source>Noise iterations:</source>
         <translation>噪声迭代:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2448"/>
-        <location filename="../qt/ui_dock_effects.h" line="3788"/>
+        <location filename="../qt/dock_effects.ui" line="2593"/>
+        <location filename="../qt/ui_dock_effects.h" line="3900"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Base density/coverage of the volumetric cloud field (0–1). Higher values produce thicker, more continuous clouds; lower values yield sparse, broken clouds. &lt;/p&gt;&lt;p&gt;Tune together with Cloud Opacity (overall strength), Period (scale), and Noise Iterations (detail). Typical range: 0.15–0.60; 0 = clear, 1 = near-solid overcast.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;体积云场的基础密度/覆盖率（0–1）。值越大云层越厚越连续；值越小云层越稀疏破碎。 &lt;/p&gt;&lt;p&gt;应与云的透明度（整体强度）、周期（尺度）和噪声迭代次数（细节）一起调节。典型范围：0.15–0.60；0 = 晴朗，1 = 几乎实心的阴天。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2470"/>
-        <location filename="../qt/ui_dock_effects.h" line="3792"/>
+        <location filename="../qt/dock_effects.ui" line="2615"/>
+        <location filename="../qt/ui_dock_effects.h" line="3904"/>
         <source>Period:</source>
         <translation>周期:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2477"/>
-        <location filename="../qt/ui_dock_effects.h" line="3794"/>
+        <location filename="../qt/dock_effects.ui" line="2622"/>
+        <location filename="../qt/ui_dock_effects.h" line="3906"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Spatial scale of the procedural cloud noise (period, in scene units). Larger values yield bigger, smoother cloud structures; smaller values create finer, more turbulent detail. &lt;/p&gt;&lt;p&gt;Interacts with Noise Iterations and Detail Accuracy; very small periods may increase render time and require higher Detail Accuracy to avoid aliasing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;程序化云噪声的空间尺度（周期，以场景单位计）。较大值产生更大更平滑的云结构；较小值产生更细更湍流的细节。 &lt;/p&gt;&lt;p&gt;与噪声迭代次数和细节精度相互作用；周期过小可能增加渲染时间，需要更高细节精度以避免锯齿。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2497"/>
-        <location filename="../qt/ui_dock_effects.h" line="3798"/>
+        <location filename="../qt/dock_effects.ui" line="2642"/>
+        <location filename="../qt/ui_dock_effects.h" line="3910"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Random seed for the procedural noise field driving clouds. Changing it generates a different (statistically equivalent) cloud layout/phase without altering density, scale (period), or octave structure. Keep constant for deterministic, reproducible renders and animations; vary to explore alternative compositions. Integer value, typically 0–1,000,000.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;驱动云层的程序化噪声场的随机种子。更改它会生成不同（统计等价）的云布局/相位，而不改变密度、尺度（周期）或倍频结构。保持恒定以获得确定性、可复现的渲染与动画；改变它可探索其他构图。整数值，通常 0–1,000,000。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2513"/>
-        <location filename="../qt/ui_dock_effects.h" line="3801"/>
+        <location filename="../qt/dock_effects.ui" line="2658"/>
+        <location filename="../qt/ui_dock_effects.h" line="3913"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ambient light contribution for clouds (0–1). &lt;/p&gt;&lt;p&gt;Blends uniform ambient illumination into cloud lighting: &lt;/p&gt;&lt;p&gt;0 = only direct lights with full shadow contrast; &lt;/p&gt;&lt;p&gt;1 = fully ambient, very soft/flat shadows. &lt;/p&gt;&lt;p&gt;Increase to brighten interiors and soften shadows; decrease for crisper shading. &lt;/p&gt;&lt;p&gt;Does not affect opacity. &lt;/p&gt;&lt;p&gt;Typical range: 0.05–0.30.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;云层的环境光贡献（0–1）。 &lt;/p&gt;&lt;p&gt;将均匀环境光混入云层照明： &lt;/p&gt;&lt;p&gt;0 = 仅直接光照，具有完整阴影对比； &lt;/p&gt;&lt;p&gt;1 = 完全环境光，阴影非常柔和/平坦。 &lt;/p&gt;&lt;p&gt;增大可提亮内部并柔化阴影；减小可获得更清晰的着色。 &lt;/p&gt;&lt;p&gt;不影响不透明度。 &lt;/p&gt;&lt;p&gt;典型范围：0.05–0.30。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2535"/>
-        <location filename="../qt/ui_dock_effects.h" line="3805"/>
+        <location filename="../qt/dock_effects.ui" line="2680"/>
+        <location filename="../qt/ui_dock_effects.h" line="3917"/>
         <source>Visible light and trap light boost:</source>
         <translation>可见光和捕获光增强:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2545"/>
-        <location filename="../qt/ui_dock_effects.h" line="3807"/>
+        <location filename="../qt/dock_effects.ui" line="2690"/>
+        <location filename="../qt/ui_dock_effects.h" line="3919"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Boosts intensity of visible light beams and orbit‑trap “fake lights” inside clouds. Scales their contribution with cloud density/opacity: higher values make light shafts brighter and more pronounced, especially in dense regions. &lt;/p&gt;&lt;p&gt;Does not affect direct/ambient light or cloud opacity. &lt;/p&gt;&lt;p&gt;0 = no boost. Typical range 0–2; use higher for strong god‑ray effects (may increase noise).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;增强云层中可见光束和轨道陷阱“伪光”的强度。按云的密度/不透明度缩放其贡献：值越大，光柱越亮越明显，尤其在密集区域。 &lt;/p&gt;&lt;p&gt;不影响直接光/环境光或云的不透明度。 &lt;/p&gt;&lt;p&gt;0 = 无增强。典型范围 0–2；较高值可产生强烈耶稣光（可能增加噪点）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2562"/>
-        <location filename="../qt/ui_dock_effects.h" line="3814"/>
+        <location filename="../qt/dock_effects.ui" line="2707"/>
+        <location filename="../qt/ui_dock_effects.h" line="3926"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Generates a new random seed for the procedural cloud noise, changing the cloud pattern without altering density, period, or noise iterations. &lt;/p&gt;&lt;p&gt;Click repeatedly to explore variations; keep the chosen seed fixed for reproducible renders and animations.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;为程序化云噪声生成新的随机种子，在不改变密度、周期或噪声迭代的情况下改变云的图案。 &lt;/p&gt;&lt;p&gt;可反复点击以探索变化；固定所选种子即可复现渲染与动画。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2579"/>
-        <location filename="../qt/ui_dock_effects.h" line="3818"/>
+        <location filename="../qt/dock_effects.ui" line="2724"/>
+        <location filename="../qt/ui_dock_effects.h" line="3930"/>
         <source>Random seed:</source>
         <translation>随机种子:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2586"/>
-        <location filename="../qt/ui_dock_effects.h" line="3820"/>
+        <location filename="../qt/dock_effects.ui" line="2731"/>
+        <location filename="../qt/ui_dock_effects.h" line="3932"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Global multiplier for volumetric cloud opacity (thickness). Higher values make clouds denser and more opaque; lower values make them more transparent (0 = invisible). Works together with Cloud Density, Noise Iterations, and Sharp Edges. Accepts positive real values; typical range 10–1000 depending on scene. Has minimal impact on render time.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;体积云不透明度（厚度）的全局倍率。值越大云越密越不透明；值越小越透明（0 = 不可见）。与云密度、噪声迭代次数和锐利边缘配合。接受正实数；按场景典型范围 10–1000。对渲染时间影响极小。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2593"/>
-        <location filename="../qt/ui_dock_effects.h" line="3822"/>
+        <location filename="../qt/dock_effects.ui" line="2738"/>
+        <location filename="../qt/ui_dock_effects.h" line="3934"/>
         <source>Ambient light:</source>
         <translation>环境光:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2606"/>
-        <location filename="../qt/ui_dock_effects.h" line="3824"/>
+        <location filename="../qt/dock_effects.ui" line="2751"/>
+        <location filename="../qt/ui_dock_effects.h" line="3936"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable cloud shadowing. When checked, clouds receive and cast shadows from scene lights, giving more realistic occlusion and higher contrast; this is slower. When unchecked, faster shading without shadows. Tip: raise Clouds Ambient Light to soften shadows; use Lights Boost to emphasize light shafts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用云层阴影。勾选后云会接收并投射场景中光源的阴影，遮挡更真实、对比更高，但速度更慢。未勾选则为更快的无阴影着色。提示：提高云环境光可柔化阴影；用光照增强可突出光柱。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2609"/>
-        <location filename="../qt/ui_dock_effects.h" line="3826"/>
+        <location filename="../qt/dock_effects.ui" line="2754"/>
+        <location filename="../qt/ui_dock_effects.h" line="3938"/>
         <source>Receive shadows</source>
         <translation>接收阴影</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2618"/>
-        <location filename="../qt/ui_dock_effects.h" line="3828"/>
+        <location filename="../qt/dock_effects.ui" line="2763"/>
+        <location filename="../qt/ui_dock_effects.h" line="3940"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable hard‑edged clouds by sharpening the density threshold. When on, use Sharpness to control edge steepness: higher values produce crisper, thinner transitions; lower values keep edges softer. &lt;/p&gt;&lt;p&gt;Great for dramatic silhouettes and pronounced shadows. &lt;/p&gt;&lt;p&gt;May increase noise/aliasing—raise Clouds Noise Iterations or Detail Accuracy if needed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;通过锐化密度阈值启用硬边缘云。开启时用“锐度”控制边缘陡度：值越大过渡越清晰纤细；值越小边缘越柔和。 &lt;/p&gt;&lt;p&gt;适合戏剧性的轮廓和明显的阴影。 &lt;/p&gt;&lt;p&gt;可能增加噪点/锯齿——必要时提高云噪声迭代次数或细节精度。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2621"/>
-        <location filename="../qt/ui_dock_effects.h" line="3830"/>
+        <location filename="../qt/dock_effects.ui" line="2766"/>
+        <location filename="../qt/ui_dock_effects.h" line="3942"/>
         <source>Sharp edges</source>
         <translation>锋利的边缘</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2648"/>
-        <location filename="../qt/ui_dock_effects.h" line="3831"/>
+        <location filename="../qt/dock_effects.ui" line="2793"/>
+        <location filename="../qt/ui_dock_effects.h" line="3943"/>
         <source>Sharpness:</source>
         <translation>清晰度:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2661"/>
-        <location filename="../qt/ui_dock_effects.h" line="3833"/>
+        <location filename="../qt/dock_effects.ui" line="2806"/>
+        <location filename="../qt/ui_dock_effects.h" line="3945"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Edge steepness for Sharp edges clouds. Higher values sharpen the density threshold (crisper, thinner cloud contours); lower values keep transitions soft. &lt;/p&gt;&lt;p&gt;Very high values may introduce aliasing/noise—consider increasing Clouds Noise Iterations or Clouds Detail Accuracy.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;锐利边缘云的边缘陡度。值越大，密度阈值越锐利（云轮廓越清晰纤细）；值越小，过渡越柔和。 &lt;/p&gt;&lt;p&gt;非常大的值可能引入锯齿/噪点——考虑增加云噪声迭代次数或云细节精度。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2701"/>
-        <location filename="../qt/dock_effects.ui" line="2897"/>
-        <location filename="../qt/ui_dock_effects.h" line="3840"/>
-        <location filename="../qt/ui_dock_effects.h" line="3873"/>
+        <location filename="../qt/dock_effects.ui" line="2846"/>
+        <location filename="../qt/dock_effects.ui" line="3042"/>
+        <location filename="../qt/ui_dock_effects.h" line="3952"/>
+        <location filename="../qt/ui_dock_effects.h" line="3985"/>
         <source>y</source>
         <translation>y</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2711"/>
-        <location filename="../qt/dock_effects.ui" line="2877"/>
-        <location filename="../qt/ui_dock_effects.h" line="3841"/>
-        <location filename="../qt/ui_dock_effects.h" line="3871"/>
+        <location filename="../qt/dock_effects.ui" line="2856"/>
+        <location filename="../qt/dock_effects.ui" line="3022"/>
+        <location filename="../qt/ui_dock_effects.h" line="3953"/>
+        <location filename="../qt/ui_dock_effects.h" line="3983"/>
         <source>z</source>
         <translation>z</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2721"/>
-        <location filename="../qt/ui_dock_effects.h" line="3843"/>
+        <location filename="../qt/dock_effects.ui" line="2866"/>
+        <location filename="../qt/ui_dock_effects.h" line="3955"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;X-axis drift speed of the clouds. Controls how fast the noise field moves along +X over time (animation). &lt;/p&gt;&lt;p&gt;Positive = moves toward +X, negative = toward −X; 0 = no motion. &lt;/p&gt;&lt;p&gt;Effective speed scales with Clouds Period. &lt;/p&gt;&lt;p&gt;Use small values (e.g., ±0.001 to ±0.05). &lt;/p&gt;&lt;p&gt;Combine with Y/Z for wind direction.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;云沿 X 轴的漂移速度。控制噪声场沿 +X 随时间（动画）移动的快慢。 &lt;/p&gt;&lt;p&gt;正数 = 向 +X 移动，负数 = 向 −X；0 = 不动。 &lt;/p&gt;&lt;p&gt;有效速度随云周期缩放。 &lt;/p&gt;&lt;p&gt;使用小值（如 ±0.001 至 ±0.05）。 &lt;/p&gt;&lt;p&gt;与 Y/Z 组合可设置风向。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2728"/>
-        <location filename="../qt/dock_effects.ui" line="2999"/>
-        <location filename="../qt/ui_dock_effects.h" line="3845"/>
-        <location filename="../qt/ui_dock_effects.h" line="3889"/>
+        <location filename="../qt/dock_effects.ui" line="2873"/>
+        <location filename="../qt/dock_effects.ui" line="3144"/>
+        <location filename="../qt/ui_dock_effects.h" line="3957"/>
+        <location filename="../qt/ui_dock_effects.h" line="4001"/>
         <source>x</source>
         <translation>x</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2745"/>
-        <location filename="../qt/ui_dock_effects.h" line="3849"/>
+        <location filename="../qt/dock_effects.ui" line="2890"/>
+        <location filename="../qt/ui_dock_effects.h" line="3961"/>
         <source>Clouds movement speed:</source>
         <translation>云层移动速度:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2780"/>
-        <location filename="../qt/ui_dock_effects.h" line="3857"/>
+        <location filename="../qt/dock_effects.ui" line="2925"/>
+        <location filename="../qt/ui_dock_effects.h" line="3969"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable planar cloud layer. Constrains clouds to a band around a rotated plane with a soft vertical falloff. &lt;/p&gt;&lt;p&gt;Use Height to set layer thickness, and Center/Rotation to position and tilt the layer. &lt;/p&gt;&lt;p&gt;Useful for horizon-like cloud sheets and can speed up rendering by limiting the cloud volume.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用平面云层。将云限制在旋转平面附近的带状区域内，垂直方向柔和衰减。 &lt;/p&gt;&lt;p&gt;用高度设置层厚，用中心/旋转定位和倾斜该层。 &lt;/p&gt;&lt;p&gt;适合地平线状云幕，并可通过限制云体积加快渲染。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2783"/>
-        <location filename="../qt/ui_dock_effects.h" line="3859"/>
+        <location filename="../qt/dock_effects.ui" line="2928"/>
+        <location filename="../qt/ui_dock_effects.h" line="3971"/>
         <source>Plane shape</source>
         <translation>平面形状</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2812"/>
-        <location filename="../qt/ui_dock_effects.h" line="3860"/>
+        <location filename="../qt/dock_effects.ui" line="2957"/>
+        <location filename="../qt/ui_dock_effects.h" line="3972"/>
         <source>alpha</source>
         <translation>alpha</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2856"/>
-        <location filename="../qt/ui_dock_effects.h" line="3866"/>
+        <location filename="../qt/dock_effects.ui" line="3001"/>
+        <location filename="../qt/ui_dock_effects.h" line="3978"/>
         <source>Clouds center:</source>
         <translation>云层中心:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2870"/>
-        <location filename="../qt/ui_dock_effects.h" line="3870"/>
+        <location filename="../qt/dock_effects.ui" line="3015"/>
+        <location filename="../qt/ui_dock_effects.h" line="3982"/>
         <source>Geometry rotation:</source>
         <translation>几何体旋转:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2887"/>
-        <location filename="../qt/ui_dock_effects.h" line="3872"/>
+        <location filename="../qt/dock_effects.ui" line="3032"/>
+        <location filename="../qt/ui_dock_effects.h" line="3984"/>
         <source>beta</source>
         <translation>测试版</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2907"/>
-        <location filename="../qt/ui_dock_effects.h" line="3874"/>
+        <location filename="../qt/dock_effects.ui" line="3052"/>
+        <location filename="../qt/ui_dock_effects.h" line="3986"/>
         <source>Clouds layer height:</source>
         <translation>云层高度:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2955"/>
-        <location filename="../qt/ui_dock_effects.h" line="3883"/>
+        <location filename="../qt/dock_effects.ui" line="3100"/>
+        <location filename="../qt/ui_dock_effects.h" line="3995"/>
         <source>gamma</source>
         <translation>伽马</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3016"/>
-        <location filename="../qt/ui_dock_effects.h" line="3894"/>
+        <location filename="../qt/dock_effects.ui" line="3161"/>
+        <location filename="../qt/ui_dock_effects.h" line="4006"/>
         <source>Height above the fractal base at which the main cloud layer appears.</source>
         <translation>主云层出现时距分形底部的高度。</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3028"/>
-        <location filename="../qt/ui_dock_effects.h" line="3897"/>
+        <location filename="../qt/dock_effects.ui" line="3173"/>
+        <location filename="../qt/ui_dock_effects.h" line="4009"/>
         <source>Generate clouds which are within specified distance from the fractal.</source>
         <translation>生成距分形指定距离范围内的云。</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3031"/>
-        <location filename="../qt/ui_dock_effects.h" line="3899"/>
+        <location filename="../qt/dock_effects.ui" line="3176"/>
+        <location filename="../qt/ui_dock_effects.h" line="4011"/>
         <source>Clouds at distance from fractal</source>
         <translation>远离分形的云</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3057"/>
-        <location filename="../qt/ui_dock_effects.h" line="3900"/>
+        <location filename="../qt/dock_effects.ui" line="3202"/>
+        <location filename="../qt/ui_dock_effects.h" line="4012"/>
         <source>Distance from fractal</source>
         <translation>与分形的距离</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3064"/>
-        <location filename="../qt/ui_dock_effects.h" line="3902"/>
+        <location filename="../qt/dock_effects.ui" line="3209"/>
+        <location filename="../qt/ui_dock_effects.h" line="4014"/>
         <source>Distance from the fractal surface to the start of the clouds volume.</source>
         <translation>从分形表面到云体积起始处的距离。</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3071"/>
-        <location filename="../qt/ui_dock_effects.h" line="3904"/>
+        <location filename="../qt/dock_effects.ui" line="3216"/>
+        <location filename="../qt/ui_dock_effects.h" line="4016"/>
         <source>Clouds layer height</source>
         <translation>云层高度</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3090"/>
-        <location filename="../qt/ui_dock_effects.h" line="3908"/>
+        <location filename="../qt/dock_effects.ui" line="3235"/>
+        <location filename="../qt/ui_dock_effects.h" line="4020"/>
         <source>Accuracy control</source>
         <translation>精度控制</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3120"/>
-        <location filename="../qt/ui_dock_effects.h" line="3912"/>
+        <location filename="../qt/dock_effects.ui" line="3265"/>
+        <location filename="../qt/ui_dock_effects.h" line="4024"/>
         <source>Details accuracy</source>
         <translation>细节准确性</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3134"/>
-        <location filename="../qt/ui_dock_effects.h" line="3916"/>
+        <location filename="../qt/dock_effects.ui" line="3279"/>
+        <location filename="../qt/ui_dock_effects.h" line="4028"/>
         <source>Approaching DE multiplier</source>
         <translation>接近DE乘数</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3141"/>
-        <location filename="../qt/ui_dock_effects.h" line="3917"/>
+        <location filename="../qt/dock_effects.ui" line="3286"/>
+        <location filename="../qt/ui_dock_effects.h" line="4029"/>
         <source>Clouds DE multiplier</source>
         <translation>倍增云</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3360"/>
-        <location filename="../qt/ui_dock_effects.h" line="3949"/>
+        <location filename="../qt/dock_effects.ui" line="3505"/>
+        <location filename="../qt/ui_dock_effects.h" line="4061"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of background at nadir&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;最低点背景颜色&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3448"/>
-        <location filename="../qt/ui_dock_effects.h" line="3964"/>
+        <location filename="../qt/dock_effects.ui" line="3593"/>
+        <location filename="../qt/ui_dock_effects.h" line="4076"/>
         <source>Gamma</source>
         <translation>伽马值</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3461"/>
-        <location filename="../qt/ui_dock_effects.h" line="3966"/>
+        <location filename="../qt/dock_effects.ui" line="3606"/>
+        <location filename="../qt/ui_dock_effects.h" line="4078"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gamma correction for the background (colors or texture), applied after Background brightness. &lt;/p&gt;&lt;p&gt;1.0 = no change; &amp;gt;1 brightens midtones; &amp;lt;1 darkens. &lt;/p&gt;&lt;p&gt;Affects only the background, not scene lighting or objects. &lt;/p&gt;&lt;p&gt;Typical range: ~0.8–2.5.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;背景（颜色或纹理）的伽马校正，在背景亮度之后应用。 &lt;/p&gt;&lt;p&gt;1.0 = 不改变；&amp;gt;1 提亮中间调；&amp;lt;1 压暗。 &lt;/p&gt;&lt;p&gt;仅影响背景，不影响场景光照或物体。 &lt;/p&gt;&lt;p&gt;典型范围：约 0.8–2.5。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3488"/>
-        <location filename="../qt/ui_dock_effects.h" line="3971"/>
+        <location filename="../qt/dock_effects.ui" line="3633"/>
+        <location filename="../qt/ui_dock_effects.h" line="4083"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables covering of background sphere with selected image.&lt;/p&gt;&lt;p&gt;Example:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - backhround texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用此功能,用选定的图像覆盖背景球体。&lt;/p&gt;&lt;p&gt;示例:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - backhround texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3526"/>
-        <location filename="../qt/ui_dock_effects.h" line="3974"/>
+        <location filename="../qt/dock_effects.ui" line="3671"/>
+        <location filename="../qt/ui_dock_effects.h" line="4086"/>
         <source>Map type:</source>
         <translation>地图类型:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3552"/>
-        <location filename="../qt/ui_dock_effects.h" line="3981"/>
+        <location filename="../qt/dock_effects.ui" line="3697"/>
+        <location filename="../qt/ui_dock_effects.h" line="4093"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;It determines, how texture will be mapped on background sphere&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Equirectangular: &lt;br/&gt;&lt;/span&gt;&lt;span style=&quot; font-weight:400;&quot;&gt;Texture has to be created used equirectangular projection. It&apos;s the most popular format for textures dedicated for sphere mapping.&lt;br/&gt;Example:&lt;br/&gt;&lt;/span&gt;&lt;img src=&quot;:/tooltips/tooltips_images/equirectangular_bkg.jpg&quot;/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Double hemisphere:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Texture has to be created as a pair of images of hemispheres. Mapping has to be the same as &lt;span style=&quot; font-style:italic;&quot;&gt;Full dome projection&lt;/span&gt; (or &lt;span style=&quot; font-style:italic;&quot;&gt;Fish eye&lt;/span&gt;)&lt;br/&gt;Example texture with indicated axes and directions:&lt;br/&gt;&lt;img src=&quot;:/tooltips/tooltips_images/full_dome_bkg_axes.png&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;它决定了纹理如何映射到背景球体上&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;等距柱状投影:&lt;br/&gt;&lt;/span&gt;&lt;span style=&quot; font-weight:400;&quot;&gt;纹理必须使用等距柱状投影创建。这是最流行的球体映射纹理格式。&lt;br/&gt;示例:&lt;br/&gt;&lt;/span&gt;&lt;img src=&quot;:/tooltips/tooltips_images/equirectangular_bkg.jpg&quot;/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;双半球:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;纹理必须创建为一对半球图像。映射必须与&lt;span style=&quot; font-style:italic;&quot;&gt;全穹顶投影&lt;/span&gt;(或&lt;span style=&quot; font-style:italic;&quot;&gt;鱼眼&lt;/span&gt;)相同。&lt;br/&gt;示例纹理,已标明轴和方向:&lt;br/&gt;&lt;img src=&quot;:/tooltips/tooltips_images/full_dome_bkg_axes.png&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3556"/>
-        <location filename="../qt/ui_dock_effects.h" line="3976"/>
+        <location filename="../qt/dock_effects.ui" line="3701"/>
+        <location filename="../qt/ui_dock_effects.h" line="4088"/>
         <source>Equirectangular</source>
         <translation>等距柱状投影</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3561"/>
-        <location filename="../qt/ui_dock_effects.h" line="3977"/>
+        <location filename="../qt/dock_effects.ui" line="3706"/>
+        <location filename="../qt/ui_dock_effects.h" line="4089"/>
         <source>Double hemisphere</source>
         <translation>双半球</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3566"/>
-        <location filename="../qt/ui_dock_effects.h" line="3978"/>
+        <location filename="../qt/dock_effects.ui" line="3711"/>
+        <location filename="../qt/ui_dock_effects.h" line="4090"/>
         <source>Flat</source>
         <translation>平面</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3407"/>
-        <location filename="../qt/ui_dock_effects.h" line="3958"/>
+        <location filename="../qt/dock_effects.ui" line="3552"/>
+        <location filename="../qt/ui_dock_effects.h" line="4070"/>
         <source>Brightness:</source>
         <translation>亮度:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3932"/>
-        <location filename="../qt/ui_dock_effects.h" line="4274"/>
+        <location filename="../qt/dock_effects.ui" line="4077"/>
+        <location filename="../qt/ui_dock_effects.h" line="4394"/>
         <source>Lights</source>
         <translation>灯光</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4040"/>
-        <location filename="../qt/ui_dock_effects.h" line="4047"/>
+        <location filename="../qt/dock_effects.ui" line="4185"/>
+        <location filename="../qt/ui_dock_effects.h" line="4159"/>
         <source>Common light options</source>
         <translation>常用灯光选项</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4461"/>
-        <location filename="../qt/ui_dock_effects.h" line="4128"/>
+        <location filename="../qt/dock_effects.ui" line="4622"/>
+        <location filename="../qt/ui_dock_effects.h" line="4244"/>
         <source>Cast shadows</source>
         <translation>投射阴影</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4359"/>
-        <location filename="../qt/ui_dock_effects.h" line="4107"/>
+        <location filename="../qt/dock_effects.ui" line="4520"/>
+        <location filename="../qt/ui_dock_effects.h" line="4223"/>
         <source>Size:</source>
         <translation>尺寸:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="37"/>
         <location filename="../qt/dock_effects.ui" line="166"/>
-        <location filename="../qt/dock_effects.ui" line="1514"/>
-        <location filename="../qt/dock_effects.ui" line="3207"/>
-        <location filename="../qt/dock_effects.ui" line="3958"/>
-        <location filename="../qt/dock_effects.ui" line="5241"/>
-        <location filename="../qt/ui_dock_effects.h" line="3331"/>
-        <location filename="../qt/ui_dock_effects.h" line="3357"/>
-        <location filename="../qt/ui_dock_effects.h" line="3590"/>
-        <location filename="../qt/ui_dock_effects.h" line="3925"/>
-        <location filename="../qt/ui_dock_effects.h" line="4034"/>
-        <location filename="../qt/ui_dock_effects.h" line="4278"/>
+        <location filename="../qt/dock_effects.ui" line="1659"/>
+        <location filename="../qt/dock_effects.ui" line="3352"/>
+        <location filename="../qt/dock_effects.ui" line="4103"/>
+        <location filename="../qt/dock_effects.ui" line="5416"/>
+        <location filename="../qt/ui_dock_effects.h" line="3424"/>
+        <location filename="../qt/ui_dock_effects.h" line="3450"/>
+        <location filename="../qt/ui_dock_effects.h" line="3702"/>
+        <location filename="../qt/ui_dock_effects.h" line="4037"/>
+        <location filename="../qt/ui_dock_effects.h" line="4146"/>
+        <location filename="../qt/ui_dock_effects.h" line="4398"/>
         <source>Load</source>
         <translation>加载</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="47"/>
         <location filename="../qt/dock_effects.ui" line="176"/>
-        <location filename="../qt/dock_effects.ui" line="1524"/>
-        <location filename="../qt/dock_effects.ui" line="3217"/>
-        <location filename="../qt/dock_effects.ui" line="3968"/>
-        <location filename="../qt/dock_effects.ui" line="5251"/>
-        <location filename="../qt/ui_dock_effects.h" line="3335"/>
-        <location filename="../qt/ui_dock_effects.h" line="3361"/>
-        <location filename="../qt/ui_dock_effects.h" line="3594"/>
-        <location filename="../qt/ui_dock_effects.h" line="3929"/>
-        <location filename="../qt/ui_dock_effects.h" line="4038"/>
-        <location filename="../qt/ui_dock_effects.h" line="4282"/>
+        <location filename="../qt/dock_effects.ui" line="1669"/>
+        <location filename="../qt/dock_effects.ui" line="3362"/>
+        <location filename="../qt/dock_effects.ui" line="4113"/>
+        <location filename="../qt/dock_effects.ui" line="5426"/>
+        <location filename="../qt/ui_dock_effects.h" line="3428"/>
+        <location filename="../qt/ui_dock_effects.h" line="3454"/>
+        <location filename="../qt/ui_dock_effects.h" line="3706"/>
+        <location filename="../qt/ui_dock_effects.h" line="4041"/>
+        <location filename="../qt/ui_dock_effects.h" line="4150"/>
+        <location filename="../qt/ui_dock_effects.h" line="4402"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="57"/>
         <location filename="../qt/dock_effects.ui" line="186"/>
-        <location filename="../qt/dock_effects.ui" line="1534"/>
-        <location filename="../qt/dock_effects.ui" line="3227"/>
-        <location filename="../qt/dock_effects.ui" line="3978"/>
-        <location filename="../qt/dock_effects.ui" line="5261"/>
-        <location filename="../qt/ui_dock_effects.h" line="3339"/>
-        <location filename="../qt/ui_dock_effects.h" line="3365"/>
-        <location filename="../qt/ui_dock_effects.h" line="3598"/>
-        <location filename="../qt/ui_dock_effects.h" line="3933"/>
-        <location filename="../qt/ui_dock_effects.h" line="4042"/>
-        <location filename="../qt/ui_dock_effects.h" line="4286"/>
+        <location filename="../qt/dock_effects.ui" line="1679"/>
+        <location filename="../qt/dock_effects.ui" line="3372"/>
+        <location filename="../qt/dock_effects.ui" line="4123"/>
+        <location filename="../qt/dock_effects.ui" line="5436"/>
+        <location filename="../qt/ui_dock_effects.h" line="3432"/>
+        <location filename="../qt/ui_dock_effects.h" line="3458"/>
+        <location filename="../qt/ui_dock_effects.h" line="3710"/>
+        <location filename="../qt/ui_dock_effects.h" line="4045"/>
+        <location filename="../qt/ui_dock_effects.h" line="4154"/>
+        <location filename="../qt/ui_dock_effects.h" line="4406"/>
         <source>Reset</source>
         <translation>重置</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="67"/>
         <location filename="../qt/dock_effects.ui" line="196"/>
-        <location filename="../qt/dock_effects.ui" line="1544"/>
-        <location filename="../qt/dock_effects.ui" line="2565"/>
-        <location filename="../qt/dock_effects.ui" line="3237"/>
-        <location filename="../qt/dock_effects.ui" line="3988"/>
-        <location filename="../qt/dock_effects.ui" line="5271"/>
-        <location filename="../qt/ui_dock_effects.h" line="3343"/>
-        <location filename="../qt/ui_dock_effects.h" line="3369"/>
-        <location filename="../qt/ui_dock_effects.h" line="3602"/>
-        <location filename="../qt/ui_dock_effects.h" line="3816"/>
-        <location filename="../qt/ui_dock_effects.h" line="3937"/>
-        <location filename="../qt/ui_dock_effects.h" line="4046"/>
-        <location filename="../qt/ui_dock_effects.h" line="4290"/>
+        <location filename="../qt/dock_effects.ui" line="1689"/>
+        <location filename="../qt/dock_effects.ui" line="2710"/>
+        <location filename="../qt/dock_effects.ui" line="3382"/>
+        <location filename="../qt/dock_effects.ui" line="4133"/>
+        <location filename="../qt/dock_effects.ui" line="5446"/>
+        <location filename="../qt/ui_dock_effects.h" line="3436"/>
+        <location filename="../qt/ui_dock_effects.h" line="3462"/>
+        <location filename="../qt/ui_dock_effects.h" line="3714"/>
+        <location filename="../qt/ui_dock_effects.h" line="3928"/>
+        <location filename="../qt/ui_dock_effects.h" line="4049"/>
+        <location filename="../qt/ui_dock_effects.h" line="4158"/>
+        <location filename="../qt/ui_dock_effects.h" line="4410"/>
         <source>Randomize</source>
         <translation>随机化</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="299"/>
-        <location filename="../qt/ui_dock_effects.h" line="3378"/>
+        <location filename="../qt/ui_dock_effects.h" line="3471"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum number of ray bounces which are calculated for a given pixel.&lt;/p&gt;&lt;p&gt;This value affects reflections, refraction and MC Global Illumination &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;计算给定像素的最大光线反弹次数。&lt;/p&gt;&lt;p&gt;此值会影响反射、折射和 MC 全局光照。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="421"/>
-        <location filename="../qt/ui_dock_effects.h" line="3397"/>
+        <location filename="../qt/ui_dock_effects.h" line="3490"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of passes of rendering DOF effect. One pass is enough for most of cases. But for more realistic blur it can be increased (e.g to 4) and blur opacity should be accordingly decreased (e.g. to 1.0)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;渲染景深效果的遍数。大多数情况下,一遍就足够了。但为了获得更逼真的模糊效果,可以增加遍数(例如 4 遍),并相应地降低模糊不透明度(例如 1.0)。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="447"/>
-        <location filename="../qt/ui_dock_effects.h" line="3401"/>
+        <location filename="../qt/ui_dock_effects.h" line="3494"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Opacity of blur effect used during second phase of rendering the DOF effect. 4.0 is correct for most of cases. But for more realistic blur the number of passes can be increased (e.g to 4) and blur opacity should be accordingly decreased (e.g. to 1.0)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;在渲染景深效果的第二阶段使用的模糊效果不透明度。4.0 在大多数情况下都是合适的。但为了获得更逼真的模糊效果,可以增加渲染次数(例如增加到 4 次),并相应地降低模糊不透明度(例如降低到 1.0)。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="475"/>
-        <location filename="../qt/ui_dock_effects.h" line="3405"/>
+        <location filename="../qt/ui_dock_effects.h" line="3498"/>
         <source>Maximum blur radius:</source>
         <translation>最大模糊半径:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="488"/>
-        <location filename="../qt/ui_dock_effects.h" line="3407"/>
+        <location filename="../qt/ui_dock_effects.h" line="3500"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum radius of generated blur. Lower value can speed up rendering but effect will be less realistic.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;生成模糊的最大半径。数值越低渲染速度越快,但效果会越不逼真。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -8855,121 +8936,121 @@ Set 100 to keep compatibility with version &lt;=2.12</source>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="556"/>
-        <location filename="../qt/ui_dock_effects.h" line="3422"/>
+        <location filename="../qt/ui_dock_effects.h" line="3515"/>
         <source>&amp;Monte Carlo algorithm</source>
         <translation>蒙特卡罗算法 (&amp;M)</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="634"/>
-        <location filename="../qt/ui_dock_effects.h" line="3439"/>
+        <location filename="../qt/ui_dock_effects.h" line="3532"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Minimum number of MC samples calculated for each image pixel. Increasing this parameter can reduce visible noise, ( by improving calculation of noise level estimation).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;每个图像像素计算的最小蒙特卡罗采样数。增加此参数可以降低可见噪声(通过改进噪声水平估计的计算)。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="658"/>
-        <location filename="../qt/ui_dock_effects.h" line="3444"/>
+        <location filename="../qt/ui_dock_effects.h" line="3537"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of MC samples calculated for each image pixel. Higher values reduce the noise on the image but increase the rendering time. &lt;/p&gt;&lt;p&gt;For instance if the number of samples is 100, then the rendering will take 100 times longer compared to the effect disabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;针对每个图像像素计算的蒙特卡罗采样数。数值越高,图像噪点越少,但渲染时间越长。&lt;/p&gt;&lt;p&gt;例如,如果采样数为 100,则渲染时间将比禁用该效果时长 100 倍。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="611"/>
-        <location filename="../qt/ui_dock_effects.h" line="3432"/>
+        <location filename="../qt/ui_dock_effects.h" line="3525"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Limit of noise level for each image pixel. Every pixel is calculated multiple times until estimated noise reaches maximum noise level percentage.&lt;/p&gt;&lt;p&gt;A lower value reduces visible noise on the final image, but increases rendering time. Decreasing the maximum noise level by half, increases the rendering time by 4.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;每个图像像素的噪声级别限制。每个像素都会被多次计算,直到估计噪声达到最大噪声级别百分比。&lt;/p&gt;&lt;p&gt;较低的值会减少最终图像上的可见噪声,但会增加渲染时间。将最大噪声级别降低一半,渲染时间将增加 4 倍。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="601"/>
-        <location filename="../qt/ui_dock_effects.h" line="3428"/>
+        <location filename="../qt/ui_dock_effects.h" line="3521"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Average number of MC samples that have been calculated  for each image pixel.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;每个图像像素已计算的蒙特卡罗样本平均数。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="83"/>
-        <location filename="../qt/ui_dock_effects.h" line="3347"/>
+        <location filename="../qt/ui_dock_effects.h" line="3440"/>
         <source>Navi</source>
         <translation>导航简版</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="261"/>
-        <location filename="../qt/ui_dock_effects.h" line="3374"/>
+        <location filename="../qt/ui_dock_effects.h" line="3467"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Activate calculation of ray-traced reflections and transparency. Reflectance can be set by &lt;span style=&quot; font-style:italic;&quot;&gt;Material/Reflection. &lt;/span&gt;Transparency settings are in the same tab as reflection.&lt;br/&gt;Also enable with Monte Carlo global illumination.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用光线追踪反射和透明度计算。反射率可通过&lt;span style=&quot; font-style:italic;&quot;&gt;材质/反射&lt;/span&gt;设置。透明度设置与反射设置在同一选项卡中。&lt;br/&gt;同时启用蒙特卡罗全局光照。&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="604"/>
-        <location filename="../qt/ui_dock_effects.h" line="3430"/>
+        <location filename="../qt/ui_dock_effects.h" line="3523"/>
         <source>Average number of MC samples:</source>
         <translation>蒙特卡罗平均采样数:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="618"/>
-        <location filename="../qt/ui_dock_effects.h" line="3435"/>
+        <location filename="../qt/ui_dock_effects.h" line="3528"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Estimated average noise caused by Monte Carlo effects.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;蒙特卡罗效应引起的估计平均噪声。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="621"/>
-        <location filename="../qt/ui_dock_effects.h" line="3437"/>
+        <location filename="../qt/ui_dock_effects.h" line="3530"/>
         <source>Average noise:</source>
         <translation>平均噪声:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="671"/>
-        <location filename="../qt/ui_dock_effects.h" line="3449"/>
+        <location filename="../qt/ui_dock_effects.h" line="3542"/>
         <source>Masked pixels:</source>
         <translation>蒙版像素:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="681"/>
-        <location filename="../qt/ui_dock_effects.h" line="3453"/>
+        <location filename="../qt/ui_dock_effects.h" line="3546"/>
         <source>Tiles done:</source>
         <translation>瓷砖铺贴完成:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="696"/>
-        <location filename="../qt/ui_dock_effects.h" line="3455"/>
+        <location filename="../qt/ui_dock_effects.h" line="3548"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables additonal optimization of MC rendering. The noise level is calculated separatelly for each pixel. If noise level is enough low, then the pixel is no longer calculated.&lt;/p&gt;&lt;p&gt;If the image is very noisy and there is low value of &lt;span style=&quot; font-style:italic;&quot;&gt;Min number of samples&lt;/span&gt;, then enabling this option can cause dark random pixels left on the image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用 MC 渲染的额外优化。噪声级别将针对每个像素单独计算。如果噪声级别足够低,则不再计算该像素。&lt;/p&gt;&lt;p&gt;如果图像噪声很大,且&lt;span style=&quot; font-style:italic;&quot;&gt;最小采样数&lt;/span&gt;值较低,则启用此选项可能会导致图像上残留一些随机的暗像素。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="699"/>
-        <location filename="../qt/ui_dock_effects.h" line="3457"/>
+        <location filename="../qt/ui_dock_effects.h" line="3550"/>
         <source>Enable pixel level optimization</source>
         <translation>启用像素级优化</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="725"/>
-        <location filename="../qt/ui_dock_effects.h" line="3465"/>
+        <location filename="../qt/ui_dock_effects.h" line="3558"/>
         <source>Denoiser</source>
         <translation>降噪器</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="756"/>
-        <location filename="../qt/ui_dock_effects.h" line="3466"/>
+        <location filename="../qt/ui_dock_effects.h" line="3559"/>
         <source>Light</source>
         <translation>灯光</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="761"/>
-        <location filename="../qt/ui_dock_effects.h" line="3467"/>
+        <location filename="../qt/ui_dock_effects.h" line="3560"/>
         <source>Medium</source>
         <translation>中等</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="766"/>
-        <location filename="../qt/ui_dock_effects.h" line="3468"/>
+        <location filename="../qt/ui_dock_effects.h" line="3561"/>
         <source>Strong</source>
         <translation>强</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="771"/>
-        <location filename="../qt/ui_dock_effects.h" line="3469"/>
+        <location filename="../qt/ui_dock_effects.h" line="3562"/>
         <source>Extreme</source>
         <translation>极高</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="779"/>
-        <location filename="../qt/ui_dock_effects.h" line="3474"/>
+        <location filename="../qt/ui_dock_effects.h" line="3567"/>
         <source>Strength</source>
         <translation>力量</translation>
     </message>
@@ -8979,37 +9060,37 @@ Set 100 to keep compatibility with version &lt;=2.12</source>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="795"/>
-        <location filename="../qt/ui_dock_effects.h" line="3478"/>
+        <location filename="../qt/ui_dock_effects.h" line="3571"/>
         <source>Preserve geometry</source>
         <translation>保持几何形状</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="811"/>
-        <location filename="../qt/ui_dock_effects.h" line="3480"/>
+        <location filename="../qt/ui_dock_effects.h" line="3573"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables calculation of realistic global illumination using Monte Carlo algorithm. &lt;/p&gt;&lt;p&gt;Number of light bounces is defined by the &amp;quot;reflections depth&amp;quot; parameter at the top of tab.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用蒙特卡罗算法计算逼真的全局光照。&lt;/p&gt;&lt;p&gt;光线反弹次数由选项卡顶部的&quot;反射深度&quot;参数定义。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="814"/>
-        <location filename="../qt/ui_dock_effects.h" line="3482"/>
+        <location filename="../qt/ui_dock_effects.h" line="3575"/>
         <source>Calculate MC global illumination</source>
         <translation>计算蒙特卡罗全局光照</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="833"/>
-        <location filename="../qt/ui_dock_effects.h" line="3486"/>
+        <location filename="../qt/ui_dock_effects.h" line="3579"/>
         <source>Radiance limit for GI</source>
         <translation>全局光照辐亮度上限</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="826"/>
-        <location filename="../qt/ui_dock_effects.h" line="3484"/>
+        <location filename="../qt/ui_dock_effects.h" line="3577"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Limit for intensity of bounced light. Lower value reduces noise caused by very bright spots on HDR background textures.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;限制反射光强度。较低的值可以减少HDR背景纹理上极亮区域产生的噪点。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="870"/>
-        <location filename="../qt/ui_dock_effects.h" line="3494"/>
+        <location filename="../qt/ui_dock_effects.h" line="3587"/>
         <source>Global illumination by volumetric effects</source>
         <translation>基于体积效果的全局光照</translation>
     </message>
@@ -9019,19 +9100,19 @@ Set 100 to keep compatibility with version &lt;=2.12</source>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="905"/>
-        <location filename="../qt/ui_dock_effects.h" line="3502"/>
+        <location filename="../qt/ui_dock_effects.h" line="3595"/>
         <source>Calculate MC soft shadows</source>
         <translation>计算蒙特卡罗软阴影</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="912"/>
-        <location filename="../qt/ui_dock_effects.h" line="3504"/>
+        <location filename="../qt/ui_dock_effects.h" line="3597"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables rendering of chromatic aberration. This effect simulates the way an actual lens refracts light slightly differently based on wavelength.&lt;/p&gt;&lt;p&gt;It will give a &quot;rainbow&quot; type effect that gets stronger closer to the edges of the image. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用色差渲染。此效果模拟实际相机根据波长略微不同地折射光线的方式。&lt;/p&gt;&lt;p&gt;它会产生一种&quot;彩虹&quot;效果,在图像边缘附近效果更强。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="915"/>
-        <location filename="../qt/ui_dock_effects.h" line="3506"/>
+        <location filename="../qt/ui_dock_effects.h" line="3599"/>
         <source>Calculate chromatic aberration</source>
         <translation>计算色差</translation>
     </message>
@@ -9041,73 +9122,73 @@ Set 100 to keep compatibility with version &lt;=2.12</source>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="951"/>
-        <location filename="../qt/ui_dock_effects.h" line="3510"/>
+        <location filename="../qt/ui_dock_effects.h" line="3603"/>
         <source>Dispersion gain of light refraction:</source>
         <translation>光折射的色散增益:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="961"/>
-        <location filename="../qt/ui_dock_effects.h" line="3511"/>
+        <location filename="../qt/ui_dock_effects.h" line="3604"/>
         <source>Camera lenses dispersion:</source>
         <translation>相机镜头色散:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="971"/>
-        <location filename="../qt/ui_dock_effects.h" line="3513"/>
+        <location filename="../qt/ui_dock_effects.h" line="3606"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Higher value makes simulated dispersion of camera lenses more visible.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;数值越高,模拟相机镜头色散的效果越明显。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1127"/>
-        <location filename="../qt/ui_dock_effects.h" line="3542"/>
+        <location filename="../qt/ui_dock_effects.h" line="3635"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Selection of method to calculate ambient occlusion effect.&lt;br/&gt;Do not use SSAO method with Monte Carlo option.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;环境光遮蔽效应计算方法的选择。&lt;br/&gt;请勿使用带蒙特卡罗选项的SSAO方法。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1235"/>
-        <location filename="../qt/ui_dock_effects.h" line="3555"/>
+        <location filename="../qt/ui_dock_effects.h" line="3648"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;File-path to light map image. For ambient occlusion effect based on multiple rays&lt;/p&gt;&lt;p&gt;To use animated textures (image sequences), replace numbers by &apos;%&apos; symbol. Example: If sequence of images is as showed below: &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Then use following file name: texture%%%%.jpg&lt;br/&gt;This tells the program to treat this as not a single image but as a sequence of images with 4 digit index.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;光照贴图图像的文件路径。用于基于多条光线的环境光遮蔽效果。&lt;/p&gt;&lt;p&gt;要使用动画纹理(图像序列),请将数字替换为&quot;%&quot;符号。例如:如果图像序列如下所示:&lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;等等。&lt;/p&gt;&lt;p&gt;则使用以下文件名:texture%%%%.jpg&lt;br/&gt;这将告诉程序将此图像视为一个具有 4 位索引的图像序列,而不是单个图像。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1458"/>
-        <location filename="../qt/ui_dock_effects.h" line="3584"/>
+        <location filename="../qt/ui_dock_effects.h" line="3677"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;File-path to reflection map image .&lt;/p&gt;&lt;p&gt;To use animated textures (image sequences), replace numbers by &apos;%&apos; symbol. Example: If sequence of images is as showed below: &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Then use following file name: texture%%%%.jpg&lt;br/&gt;This tells the program to treat this as not a single image but as a sequence of images with 4 digit index.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;反射贴图图像的文件路径。&lt;/p&gt;&lt;p&gt;要使用动画纹理(图像序列),请将数字替换为&quot;%&quot;符号。例如:如果图像序列如下所示:&lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;等等&lt;/p&gt;&lt;p&gt;则使用以下文件名:texture%%%%.jpg&lt;br/&gt;这将告诉程序将此图像视为一个具有 4 位索引的图像序列,而不是单个图像。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1601"/>
-        <location filename="../qt/ui_dock_effects.h" line="3604"/>
+        <location filename="../qt/dock_effects.ui" line="1746"/>
+        <location filename="../qt/ui_dock_effects.h" line="3716"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This value controls the quality of the volumetric light effect.  The step for volumetric light is calculated in each iteration as: &lt;/p&gt;&lt;p&gt;step = DE * DE_FACTOR[global] * DE_FACTOR[volumetric].&lt;/p&gt;&lt;p&gt;A higher value gives a faster render but of poorer quality.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;此值控制体积光效果的质量。体积光的步长在每次迭代中计算如下:&lt;/p&gt;&lt;p&gt;步长 = DE * DE_FACTOR[global] * DE_FACTOR[volumetric]。&lt;/p&gt;&lt;p&gt;值越高,渲染速度越快,但质量越差。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1650"/>
-        <location filename="../qt/ui_dock_effects.h" line="3613"/>
+        <location filename="../qt/dock_effects.ui" line="1795"/>
+        <location filename="../qt/ui_dock_effects.h" line="3725"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Visibility distance of fog. Visibility can be set by using &apos;&lt;span style=&quot; font-style:italic;&quot;&gt;Set visibility distance by mouse&apos;&lt;/span&gt; button&lt;/p&gt;&lt;p&gt;Lower values produce denser fog,&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;雾的能见度距离。可通过&quot;&lt;span style=&quot; font-style:italic;&quot;&gt;用鼠标设置能见度距离&lt;/span&gt;&quot;按钮设置能见度。&lt;/p&gt;&lt;p&gt;数值越低,雾越浓。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1721"/>
-        <location filename="../qt/ui_dock_effects.h" line="3632"/>
+        <location filename="../qt/dock_effects.ui" line="1866"/>
+        <location filename="../qt/ui_dock_effects.h" line="3744"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sets visibility distance using mouse pointer. Point the object which should be the farthest visible.&lt;/p&gt;&lt;p&gt;After using it don&apos;t forget to change &lt;span style=&quot; font-style:italic;&quot;&gt;Navigation&lt;/span&gt; / &lt;span style=&quot; font-style:italic;&quot;&gt;Mouse click function&lt;/span&gt; to continue work with the camera.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用鼠标指针设置可见距离。指向最远可见的物体。&lt;/p&gt;&lt;p&gt;使用后,请不要忘记更改&lt;span style=&quot; font-style:italic;&quot;&gt;导航&lt;/span&gt; / &lt;span style=&quot; font-style:italic;&quot;&gt;鼠标点击功能&lt;/span&gt;,以便继续使用相机。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1819"/>
-        <location filename="../qt/ui_dock_effects.h" line="3654"/>
+        <location filename="../qt/dock_effects.ui" line="1964"/>
+        <location filename="../qt/ui_dock_effects.h" line="3766"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fog where density depends on the distance from the fractal surface.&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Example of high values of distance&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Examples of low values of distance &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - distance glow.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - distance glow 2.jpeg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;雾的密度取决于与分形表面的距离。&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;距离值较高时的示例&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;距离值较低时的示例&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - distance glow.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - distance glow 2.jpeg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1870"/>
-        <location filename="../qt/ui_dock_effects.h" line="3664"/>
+        <location filename="../qt/dock_effects.ui" line="2015"/>
+        <location filename="../qt/ui_dock_effects.h" line="3776"/>
         <source>x2</source>
         <translation>x2</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1880"/>
-        <location filename="../qt/ui_dock_effects.h" line="3668"/>
+        <location filename="../qt/dock_effects.ui" line="2025"/>
+        <location filename="../qt/ui_dock_effects.h" line="3780"/>
         <source>÷2</source>
         <translation>÷2</translation>
     </message>
@@ -9116,885 +9197,921 @@ Set 100 to keep compatibility with version &lt;=2.12</source>
         <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;根据与分形表面的距离调整雾的密度。数值越高,雾的范围就越广。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4072"/>
-        <location filename="../qt/ui_dock_effects.h" line="4049"/>
+        <location filename="../qt/dock_effects.ui" line="4217"/>
+        <location filename="../qt/ui_dock_effects.h" line="4161"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Global intensity multiplier for all lights (Light #1…#N). Multiplies each light’s Intensity value: 1.0 = no change, 0 = lights off, &amp;gt;1 brightens, &amp;lt;1 dims. &lt;/p&gt;&lt;p&gt;Useful for balancing overall lighting without editing each light.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;所有光照（光照 #1…#N）的强度全局倍率。将每个光照的“强度”值相乘：1.0 = 不变，0 = 关闭光照，&amp;gt;1 增亮，&amp;lt;1 变暗。 &lt;/p&gt;&lt;p&gt;适合在不编辑单个光照的情况下平衡整体照明。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4085"/>
-        <location filename="../qt/ui_dock_effects.h" line="4052"/>
+        <location filename="../qt/dock_effects.ui" line="4230"/>
+        <location filename="../qt/ui_dock_effects.h" line="4164"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Global size multiplier for all lights’ visible glow/halo. Multiplies each light’s Size value: 1.0 = no change; &amp;gt;1 enlarges halos, &amp;lt;1 shrinks them. &lt;/p&gt;&lt;p&gt;Also scales the apparent angular size for directional lights.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;所有光照可见辉光/光晕的全局尺寸倍率。将每个光照的“大小”值相乘：1.0 = 不变；&amp;gt;1 放大光晕，&amp;lt;1 缩小。 &lt;/p&gt;&lt;p&gt;同时缩放定向光照的表观视角尺寸。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4122"/>
-        <location filename="../qt/ui_dock_effects.h" line="4061"/>
+        <location filename="../qt/dock_effects.ui" line="4267"/>
+        <location filename="../qt/ui_dock_effects.h" line="4173"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Strength of blue Rayleigh scattering for volumetric effects (atmosphere). &lt;/p&gt;&lt;p&gt;Higher values add a blue, angle‑dependent tint around lights (∝ 1 + cos²θ). Set to 0 to disable. &lt;/p&gt;&lt;p&gt;Use with Rayleigh scattering red to balance the effect.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;体积效果（大气）中蓝色瑞利散射的强度。 &lt;/p&gt;&lt;p&gt;值越大，光照周围角度相关的蓝色色调越明显 (∝ 1 + cos²θ)。设为 0 禁用。 &lt;/p&gt;&lt;p&gt;与红色瑞利散射配合使用以平衡效果。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4135"/>
-        <location filename="../qt/ui_dock_effects.h" line="4064"/>
+        <location filename="../qt/dock_effects.ui" line="4280"/>
+        <location filename="../qt/ui_dock_effects.h" line="4176"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Global multiplier for all lights’ Visibility (the visible glow/illuminated fog around lights). &lt;/p&gt;&lt;p&gt;Multiplies each light’s Visibility value: 1.0 = no change, 0 = hide visible lights, &amp;gt;1 increases glow.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;所有光照“可见性”（光照周围的可见辉光/被照亮的雾）的全局倍率。 &lt;/p&gt;&lt;p&gt;将每个光照的可见性值相乘：1.0 = 不变，0 = 隐藏可见光照，&amp;gt;1 增强辉光。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4156"/>
-        <location filename="../qt/ui_dock_effects.h" line="4068"/>
+        <location filename="../qt/dock_effects.ui" line="4301"/>
+        <location filename="../qt/ui_dock_effects.h" line="4180"/>
         <source>Rayleigh scattering blue:</source>
         <translation>蓝色瑞利散射：</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4163"/>
-        <location filename="../qt/ui_dock_effects.h" line="4069"/>
+        <location filename="../qt/dock_effects.ui" line="4308"/>
+        <location filename="../qt/ui_dock_effects.h" line="4181"/>
         <source>Rayleigh scattering red:</source>
         <translation>红色瑞利散射：</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4176"/>
-        <location filename="../qt/ui_dock_effects.h" line="4071"/>
+        <location filename="../qt/dock_effects.ui" line="4321"/>
+        <location filename="../qt/ui_dock_effects.h" line="4183"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Strength of red Mie scattering for volumetric effects (atmosphere). Increases warm, forward‑scattering glow when looking toward the light direction (stronger near beams/god‑rays). &lt;/p&gt;&lt;p&gt;1.0 = noticeable effect; 0 = off. &lt;/p&gt;&lt;p&gt;Use together with Rayleigh scattering blue to balance overall color.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;体积效果（大气）中红色米氏散射的强度。朝光源方向观察时增强温暖的前向散射辉光（靠近光束/耶稣光处更强）。 &lt;/p&gt;&lt;p&gt;1.0 = 明显效果；0 = 关闭。 &lt;/p&gt;&lt;p&gt;与蓝色瑞利散射配合以平衡整体颜色。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4227"/>
-        <location filename="../qt/ui_dock_effects.h" line="4078"/>
+        <location filename="../qt/dock_effects.ui" line="4372"/>
+        <location filename="../qt/ui_dock_effects.h" line="4190"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt;When placing a light with the mouse, position it &lt;b&gt;behind&lt;/b&gt; the clicked surface (traced through the fractal). When disabled, the light is placed &lt;b&gt;in front&lt;/b&gt; of the surface at the manual placement distance.&lt;/p&gt; &lt;p&gt;Use to hide the emitter behind geometry while keeping its illumination/visible glow. Applies to the “Place light” mouse action.&lt;/p&gt; &lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt;用鼠标放置光源时，将其放置在所点击表面的&lt;b&gt;后方&lt;/b&gt;（穿过分形追踪）。禁用时，光源按手动放置距离放置在表面&lt;b&gt;前方&lt;/b&gt;。&lt;/p&gt; &lt;p&gt;用于将发光体藏在几何体后面同时保留其照明/可见辉光。适用于“放置光源”鼠标动作。&lt;/p&gt; &lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4303"/>
-        <location filename="../qt/ui_dock_effects.h" line="4094"/>
+        <location filename="../qt/dock_effects.ui" line="4464"/>
+        <location filename="../qt/ui_dock_effects.h" line="4210"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Per‑light brightness for auto‑generated random lights.&lt;/p&gt;&lt;p&gt;Does not depend on “Number of random lights” — adding more lights does not auto‑scale intensity. Increase for brighter illumination; very high values can cause overexposure. Adjust together with Visibility and Size for desired look.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;自动生成随机光源的单体亮度。&lt;/p&gt;&lt;p&gt;不依赖“随机光源数量”——增加光源数量不会自动缩放强度。增大可获得更亮的照明；过高值会导致过曝。与可见性和大小一起调节以获得期望效果。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4310"/>
-        <location filename="../qt/ui_dock_effects.h" line="4097"/>
+        <location filename="../qt/dock_effects.ui" line="4471"/>
+        <location filename="../qt/ui_dock_effects.h" line="4213"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum distance from the fractal surface used when placing auto-generated random lights. Only positions within this distance from the surface are accepted.&lt;/p&gt;&lt;p&gt;Lower values keep lights close to the surface; higher values allow them to float farther out. Very small values may slow placement or yield few/no lights. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;放置自动生成的随机光源时使用的距分形表面的最大距离。仅接受距表面在此距离内的位置。&lt;/p&gt;&lt;p&gt;较低值使光源靠近表面；较高值允许它们漂浮更远。值过小可能拖慢放置或导致几乎没有光源。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4345"/>
-        <location filename="../qt/dock_effects.ui" line="4525"/>
-        <location filename="../qt/dock_effects.ui" line="4546"/>
-        <location filename="../qt/ui_dock_effects.h" line="4104"/>
-        <location filename="../qt/ui_dock_effects.h" line="4141"/>
-        <location filename="../qt/ui_dock_effects.h" line="4146"/>
+        <location filename="../qt/dock_effects.ui" line="4506"/>
+        <location filename="../qt/dock_effects.ui" line="4686"/>
+        <location filename="../qt/dock_effects.ui" line="4707"/>
+        <location filename="../qt/ui_dock_effects.h" line="4220"/>
+        <location filename="../qt/ui_dock_effects.h" line="4257"/>
+        <location filename="../qt/ui_dock_effects.h" line="4262"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Center point (X/Y/Z) for placing auto-generated random lights. Lights are distributed around this point within the Distribution radius.&lt;/p&gt;&lt;p&gt;Use “Place random light center” to pick it with the mouse. Works together with “Maximum distance from fractal” to keep lights near the surface.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;放置自动生成随机光源的中心点 (X/Y/Z)。光源按分布半径围绕该点分布。&lt;/p&gt;&lt;p&gt;使用“放置随机光源中心”用鼠标选取。与“距分形的最大距离”配合，使光源保持在表面附近。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4380"/>
-        <location filename="../qt/ui_dock_effects.h" line="4116"/>
+        <location filename="../qt/dock_effects.ui" line="4541"/>
+        <location filename="../qt/ui_dock_effects.h" line="4232"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose how auto‑generated random lights are colored.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Random colors&lt;/span&gt; — each light gets a random color.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Single color&lt;/span&gt; — all lights use the First color.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Two colors&lt;/span&gt; — each light randomly uses the First or Second color.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Two colors based on distance&lt;/span&gt; — color blends between First and Second color based on the light’s distance to the fractal surface (closer → First, farther → Second).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;选择自动生成的随机光源的着色方式。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;随机颜色&lt;/span&gt; — 每个光源获得随机颜色。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;单一颜色&lt;/span&gt; — 所有光源使用第一颜色。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;两种颜色&lt;/span&gt; — 每个光源随机使用第一或第二颜色。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;按距离双色&lt;/span&gt; — 颜色根据光源到分形表面的距离在第一和第二颜色之间混合（较近→第一，较远→第二）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4413"/>
-        <location filename="../qt/ui_dock_effects.h" line="4119"/>
+        <location filename="../qt/dock_effects.ui" line="4574"/>
+        <location filename="../qt/ui_dock_effects.h" line="4235"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of auto-generated random lights. &lt;/p&gt;&lt;p&gt;Lights are placed around the Center of distribution within the Distribution radius, constrained by Maximum distance from fractal, and initialized using the Random seed. &lt;/p&gt;&lt;p&gt;Higher values may slow rendering and clutter the scene.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;自动生成的随机光源数量。 &lt;/p&gt;&lt;p&gt;光源在分布中心周围、分布半径内放置，受“距分形的最大距离”约束，并用随机种子初始化。 &lt;/p&gt;&lt;p&gt;数值较高可能拖慢渲染并使场景杂乱。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4429"/>
-        <location filename="../qt/ui_dock_effects.h" line="4122"/>
+        <location filename="../qt/dock_effects.ui" line="4590"/>
+        <location filename="../qt/ui_dock_effects.h" line="4238"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Random seed for generating auto-created lights. With the same seed and settings, the random lights’ positions/colors are reproducible; change it to get a different arrangement.&lt;/p&gt;&lt;p&gt;Integer 0–999999. Does not change the number of lights, only their randomized outcome.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;生成自动创建光源的随机种子。相同种子和设置下，随机光源的位置/颜色可复现；更改以获得不同布局。&lt;/p&gt;&lt;p&gt;整数 0–999999。不改变光源数量，仅改变其随机结果。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4458"/>
-        <location filename="../qt/ui_dock_effects.h" line="4126"/>
+        <location filename="../qt/dock_effects.ui" line="4619"/>
+        <location filename="../qt/ui_dock_effects.h" line="4242"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable shadow casting for auto‑generated random lights.&lt;/p&gt;&lt;p&gt;When on, these lights occlude geometry and produce shadows. Turn off to use them as non‑shadowing fill lights and speed up rendering. For soft, blurry shadows, also enable “Calculate MC soft shadows” and adjust “Soft shadow cone”. Otherwise shadows are hard.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;为自动生成的随机光源启用投射阴影。&lt;/p&gt;&lt;p&gt;开启时这些光源会遮挡几何体并产生阴影。关闭可将其用作无阴影补光并加快渲染。如需柔和模糊的阴影，请同时启用“计算 MC 软阴影”并调整“软阴影锥角”，否则阴影是硬的。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4495"/>
-        <location filename="../qt/ui_dock_effects.h" line="4133"/>
+        <location filename="../qt/dock_effects.ui" line="4656"/>
+        <location filename="../qt/ui_dock_effects.h" line="4249"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pick the center for auto-generated random lights by clicking in the image.&lt;/p&gt;&lt;p&gt;Sets the mouse mode to “Place random light center”. On click, it also auto-sets Distribution radius to 50% and Maximum distance from fractal to 10% of the distance from the chosen center to the camera.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;通过在图像上点击选取自动生成随机光源的中心。&lt;/p&gt;&lt;p&gt;将鼠标模式设为“放置随机光源中心”。点击时还会自动将分布半径设为距中心到相机距离的 50%，距分形最大距离设为 10%。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4512"/>
-        <location filename="../qt/ui_dock_effects.h" line="4138"/>
+        <location filename="../qt/dock_effects.ui" line="4673"/>
+        <location filename="../qt/ui_dock_effects.h" line="4254"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Radius of the area around the Center of distribution where auto-generated random lights are placed (±radius along X/Y/Z).&lt;/p&gt;&lt;p&gt;Increase to spread lights wider; decrease to cluster them near the center. Works with “Maximum distance from fractal” to keep lights near the surface. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;自动生成随机光源所放置的、围绕分布中心的区域半径（沿 X/Y/Z 的 ±半径）。&lt;/p&gt;&lt;p&gt;增大可扩大光的分布；减小可使其聚集在中心附近。与“距分形的最大距离”配合使光靠近表面。 &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4566"/>
-        <location filename="../qt/ui_dock_effects.h" line="4150"/>
+        <location filename="../qt/dock_effects.ui" line="4727"/>
+        <location filename="../qt/ui_dock_effects.h" line="4266"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Soft shadow cone angle for auto‑generated random lights (degrees).&lt;/p&gt;&lt;p&gt;Sets the angular radius used by Monte Carlo soft‑shadow sampling. 0 = hard, crisp shadows; higher values produce softer, blurrier shadows.&lt;/p&gt;&lt;p&gt;Effective when “Cast shadows” is on, and “Calculate MC soft shadows” is enabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;自动生成随机光源的软阴影锥角（度）。&lt;/p&gt;&lt;p&gt;设置蒙特卡洛软阴影采样使用的角半径。0 = 硬而清晰的阴影；值越大阴影越柔和模糊。&lt;/p&gt;&lt;p&gt;启用“投射阴影”且“计算 MC 软阴影”时有效。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4579"/>
-        <location filename="../qt/ui_dock_effects.h" line="4153"/>
+        <location filename="../qt/dock_effects.ui" line="4740"/>
+        <location filename="../qt/ui_dock_effects.h" line="4269"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow auto‑generated random lights to penetrate geometry.&lt;/p&gt;&lt;p&gt;When enabled, these lights are partally blocked by objects and can illuminate through walls or inside cavities—useful as fill lights. For realistic, blocked lighting and shadows, turn this off.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;允许自动生成的随机光源穿透几何体。&lt;/p&gt;&lt;p&gt;启用时，这些光源会被物体部分遮挡，并可穿过墙壁或在空腔内照明——可用作补光。若需要真实遮挡的照明和阴影，请关闭此选项。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4589"/>
-        <location filename="../qt/ui_dock_effects.h" line="4157"/>
+        <location filename="../qt/dock_effects.ui" line="4750"/>
+        <location filename="../qt/ui_dock_effects.h" line="4273"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Emitter size (radius) of each auto‑generated random light.&lt;/p&gt;&lt;p&gt;Larger values behave more like area lights, producing softer shadows and broader highlights; smaller values approach point lights with sharper shadows. Very large sizes can flatten contrast.&lt;/p&gt;&lt;p&gt;Effective when “Random lights group” is enabled. Default: 0.1.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;每个自动生成的随机光源的发光体尺寸（半径）。&lt;/p&gt;&lt;p&gt;值越大越像面光源，产生更柔和的阴影和更宽的亮部；值越小越接近点光源，阴影更锐利。过大的尺寸会削弱对比度。&lt;/p&gt;&lt;p&gt;启用“随机光源组”时有效。默认值：0.1。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4596"/>
-        <location filename="../qt/ui_dock_effects.h" line="4160"/>
+        <location filename="../qt/dock_effects.ui" line="4757"/>
+        <location filename="../qt/ui_dock_effects.h" line="4276"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Brightness of the visible light source (glow/halo) for each auto‑generated random light.&lt;/p&gt;&lt;p&gt;Affects only how strongly the emitter itself is drawn on screen; it does not change scene illumination (use “Intensity” for that). Works together with “Size” to define the halo’s radius. Not used for directional lights.&lt;/p&gt;&lt;p&gt;Higher values make brighter, more noticeable bulbs.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;每个自动生成随机光源的可见发光体（辉光/光晕）亮度。&lt;/p&gt;&lt;p&gt;只影响发光体本身在屏幕上的绘制方式；不改变场景照明（请用“强度”）。与“大小”共同定义光晕半径。不用于定向光源。&lt;/p&gt;&lt;p&gt;值越大，灯泡越亮越显眼。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4666"/>
-        <location filename="../qt/ui_dock_effects.h" line="4175"/>
+        <location filename="../qt/dock_effects.ui" line="4827"/>
+        <location filename="../qt/ui_dock_effects.h" line="4291"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Interpret the Orbit trap center relative to the fractal’s origin.&lt;/p&gt;&lt;p&gt;When enabled, the orbit‑trap distance is computed using coordinates relative to the fractal start/constant (z − C), effectively anchoring the trap to the fractal’s local origin. When disabled, the distance uses absolute coordinates (z), so the trap center is in world space.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;相对于分形原点解释轨道陷阱中心。&lt;/p&gt;&lt;p&gt;启用时，轨道陷阱距离使用相对于分形起点/常数 C 的坐标 (z − C) 计算，从而将陷阱锚定在分形的局部原点。禁用时，距离使用绝对坐标 (z)，陷阱中心位于世界空间。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4669"/>
-        <location filename="../qt/ui_dock_effects.h" line="4177"/>
+        <location filename="../qt/dock_effects.ui" line="4830"/>
+        <location filename="../qt/ui_dock_effects.h" line="4293"/>
         <source>Orbit trap center relative to the origin</source>
         <translation>轨道陷阱中心相对于原点</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4683"/>
-        <location filename="../qt/ui_dock_effects.h" line="4180"/>
+        <location filename="../qt/dock_effects.ui" line="4844"/>
+        <location filename="../qt/ui_dock_effects.h" line="4296"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Size of the Orbit trap shape used by Fake lights.&lt;/p&gt;&lt;p&gt;Meaning depends on Shape: - Circle: ring radius - Square: half edge length - Sphere: shell radius - Cube: half edge length - Point/Line: this value is not used&lt;/p&gt;&lt;p&gt;Applied in the trap’s local space around the Orbit trap center. Use “Thickness” to control the shell’s falloff width.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;伪光照使用的轨道陷阱形状大小。&lt;/p&gt;&lt;p&gt;含义取决于形状：- 圆：环半径 - 方：半边长 - 球：壳半径 - 立方体：半边长 - 点/线：不使用该值&lt;/p&gt;&lt;p&gt;在陷阱局部空间围绕陷阱中心应用。用“厚度”控制壳的衰减宽度。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4757"/>
-        <location filename="../qt/ui_dock_effects.h" line="4205"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt;Select the orbit‑trap shape used by Fake lights (lighting is driven by the distance to this shape).&lt;/p&gt; &lt;p&gt;&lt;i&gt;Point&lt;/i&gt; — a single point source near the trap center (default).&lt;/p&gt; &lt;p&gt;&lt;i&gt;Line&lt;/i&gt; — an infinite line through the center; use Orbit rotation to set its direction.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Circle&lt;/i&gt; — a circular ring around a central axis; Size = ring radius; Rotation sets the axis.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Square&lt;/i&gt; — a square ring; Size = half edge; Rotation sets orientation.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Sphere&lt;/i&gt; — a spherical shell; Size = radius.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Cube&lt;/i&gt; — a cubic shell; Size = half edge length.&lt;/p&gt; &lt;p&gt;Tip: Use Thickness to control falloff width, Visibility/Visibility size for reach, and set center/Relative center and Orbit rotation as needed. Effective when “Fake lights” is enabled.&lt;/p&gt; &lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt;选择伪光照使用的轨道陷阱形状（光照由到该形状的距离驱动）。&lt;/p&gt; &lt;p&gt;&lt;i&gt;点&lt;/i&gt; — 靠近陷阱中心的单个点光源（默认）。&lt;/p&gt; &lt;p&gt;&lt;i&gt;线&lt;/i&gt; — 穿过中心的无限直线；用轨道旋转设置其方向。&lt;/p&gt; &lt;p&gt;&lt;i&gt;圆&lt;/i&gt; — 围绕中心轴的圆环；大小 = 环半径；旋转设置轴向。&lt;/p&gt; &lt;p&gt;&lt;i&gt;方&lt;/i&gt; — 方形环；大小 = 半边长；旋转设置方向。&lt;/p&gt; &lt;p&gt;&lt;i&gt;球&lt;/i&gt; — 球壳；大小 = 半径。&lt;/p&gt; &lt;p&gt;&lt;i&gt;立方体&lt;/i&gt; — 立方壳；大小 = 半边长。&lt;/p&gt; &lt;p&gt;提示：用厚度控制衰减宽度，用可见性/可见性尺寸控制范围，并按需设置中心/相对中心和轨道旋转。启用“伪光照”时有效。&lt;/p&gt; &lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt;选择伪光照使用的轨道陷阱形状（光照由到该形状的距离驱动）。&lt;/p&gt; &lt;p&gt;&lt;i&gt;点&lt;/i&gt; — 靠近陷阱中心的单个点光源（默认）。&lt;/p&gt; &lt;p&gt;&lt;i&gt;线&lt;/i&gt; — 穿过中心的无限直线；用轨道旋转设置其方向。&lt;/p&gt; &lt;p&gt;&lt;i&gt;圆&lt;/i&gt; — 围绕中心轴的圆环；大小 = 环半径；旋转设置轴向。&lt;/p&gt; &lt;p&gt;&lt;i&gt;方&lt;/i&gt; — 方形环；大小 = 半边长；旋转设置方向。&lt;/p&gt; &lt;p&gt;&lt;i&gt;球&lt;/i&gt; — 球壳；大小 = 半径。&lt;/p&gt; &lt;p&gt;&lt;i&gt;立方体&lt;/i&gt; — 立方壳；大小 = 半边长。&lt;/p&gt; &lt;p&gt;提示：用厚度控制衰减宽度，用可见性/可见性尺寸控制范围，并按需设置中心/相对中心和轨道旋转。启用“伪光照”时有效。&lt;/p&gt; &lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4882"/>
-        <location filename="../qt/dock_effects.ui" line="4913"/>
-        <location filename="../qt/dock_effects.ui" line="5004"/>
-        <location filename="../qt/ui_dock_effects.h" line="4220"/>
-        <location filename="../qt/ui_dock_effects.h" line="4225"/>
-        <location filename="../qt/ui_dock_effects.h" line="4236"/>
+        <location filename="../qt/dock_effects.ui" line="5057"/>
+        <location filename="../qt/dock_effects.ui" line="5088"/>
+        <location filename="../qt/dock_effects.ui" line="5179"/>
+        <location filename="../qt/ui_dock_effects.h" line="4340"/>
+        <location filename="../qt/ui_dock_effects.h" line="4345"/>
+        <location filename="../qt/ui_dock_effects.h" line="4356"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rotate the Orbit trap shape around the selected axis (degrees).&lt;/p&gt;&lt;p&gt;Effects by shape: - Line: sets the line direction. - Circle: sets the ring’s axis. - Square: sets the plane/orientation. - Cube: sets the cube orientation. - Sphere: usually no visible effect. - Point: no effect.&lt;/p&gt;&lt;p&gt;Notes: - Angles are in degrees; internal order is Z → Y → X. - Rotation is applied around the Orbit trap center (see “Relative center”).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;围绕选定轴旋转轨道陷阱形状（度）。&lt;/p&gt;&lt;p&gt;各形状的效果：- 线：设置线的方向。- 圆：设置环的轴。- 方：设置平面/朝向。- 立方体：设置立方体朝向。- 球：通常无可见效果。- 点：无效果。&lt;/p&gt;&lt;p&gt;注意：- 角度单位为度；内部顺序为 Z → Y → X。- 旋转围绕轨道陷阱中心应用（见“相对中心”）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5032"/>
-        <location filename="../qt/ui_dock_effects.h" line="4243"/>
+        <location filename="../qt/dock_effects.ui" line="5207"/>
+        <location filename="../qt/ui_dock_effects.h" line="4363"/>
         <source>Enable color 2 (for second and further iterations)</source>
         <translation>启用颜色 2（用于第二次及以后迭代）</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5056"/>
-        <location filename="../qt/ui_dock_effects.h" line="4244"/>
+        <location filename="../qt/dock_effects.ui" line="5231"/>
+        <location filename="../qt/ui_dock_effects.h" line="4364"/>
         <source>Color 2:</source>
         <translation>颜色 2：</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5076"/>
-        <location filename="../qt/ui_dock_effects.h" line="4252"/>
+        <location filename="../qt/dock_effects.ui" line="5251"/>
+        <location filename="../qt/ui_dock_effects.h" line="4372"/>
         <source>Enable color 3 (for third and further iterations)</source>
         <translation>启用颜色 3（用于第三次及以后迭代）</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5100"/>
-        <location filename="../qt/ui_dock_effects.h" line="4253"/>
+        <location filename="../qt/dock_effects.ui" line="5275"/>
+        <location filename="../qt/ui_dock_effects.h" line="4373"/>
         <source>Color 3:</source>
         <translation>颜色 3：</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5238"/>
-        <location filename="../qt/ui_dock_effects.h" line="4276"/>
+        <location filename="../qt/dock_effects.ui" line="5413"/>
+        <location filename="../qt/ui_dock_effects.h" line="4396"/>
         <source>Loads settings from a selected fractal file into all parameters of the Post-effects tab.</source>
         <translation>从所选分形文件加载设置到后处理选项卡的所有参数。</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5248"/>
-        <location filename="../qt/ui_dock_effects.h" line="4280"/>
+        <location filename="../qt/dock_effects.ui" line="5423"/>
+        <location filename="../qt/ui_dock_effects.h" line="4400"/>
         <source>Saves all parameters of the Post-effects tab to a selected file.</source>
         <translation>将后处理选项卡的所有参数保存到所选文件。</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5258"/>
-        <location filename="../qt/ui_dock_effects.h" line="4284"/>
+        <location filename="../qt/dock_effects.ui" line="5433"/>
+        <location filename="../qt/ui_dock_effects.h" line="4404"/>
         <source>Restores all parameters of the Post-effects tab to their default values.</source>
         <translation>将后处理选项卡的所有参数恢复为默认值。</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5268"/>
-        <location filename="../qt/ui_dock_effects.h" line="4288"/>
+        <location filename="../qt/dock_effects.ui" line="5443"/>
+        <location filename="../qt/ui_dock_effects.h" line="4408"/>
         <source>Randomizes parameters of the Post-effects tab to generate new, random settings.</source>
         <translation>随机化后处理选项卡参数以生成新的随机设置。</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5326"/>
-        <location filename="../qt/ui_dock_effects.h" line="4292"/>
+        <location filename="../qt/dock_effects.ui" line="5501"/>
+        <location filename="../qt/ui_dock_effects.h" line="4412"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Update image after changes of post effects settings. Can be updated even after image rendering.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;变更后处理效果设置后更新图像。图像渲染完成后仍可更新。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5336"/>
-        <location filename="../qt/ui_dock_effects.h" line="4296"/>
+        <location filename="../qt/dock_effects.ui" line="5511"/>
+        <location filename="../qt/ui_dock_effects.h" line="4416"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable the HDR Blur post effect (bloom-like glow on bright areas).&lt;/p&gt;&lt;p&gt;This applies a weighted blur in HDR space after rendering. Controls below: - Radius: overall spread of the blur (image-size relative). - Intensity: strength/threshold of the blur contribution.&lt;/p&gt;&lt;p&gt;Notes: - Operates on HDR image data; does not change lighting or exposure. - Uses OpenCL if available, otherwise CPU. - Larger Radius increases render time.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用 HDR 模糊后期效果（亮部的泛光样辉光）。&lt;/p&gt;&lt;p&gt;在渲染后于 HDR 空间应用加权模糊。控件：- 半径：模糊的整体扩散（相对图像尺寸）。- 强度：模糊贡献的力度/阈值。&lt;/p&gt;&lt;p&gt;注意：- 作用于 HDR 数据；不改变光照或曝光。- 可用时使用 OpenCL，否则使用 CPU。- 半径越大渲染时间越长。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5374"/>
-        <location filename="../qt/ui_dock_effects.h" line="4300"/>
+        <location filename="../qt/dock_effects.ui" line="5549"/>
+        <location filename="../qt/ui_dock_effects.h" line="4420"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sets the radius (spread) of the HDR Blur bloom.&lt;/p&gt;&lt;p&gt;The blur size is relative to image dimensions. Approximate pixel radius = radius × (image width + image height) × 0.001.&lt;/p&gt;&lt;p&gt;Larger values give a wider, softer glow; smaller values keep highlights tight. Bigger radius increases processing time. Works with Intensity to control strength.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;设置 HDR 模糊泛光的半径（扩散范围）。&lt;/p&gt;&lt;p&gt;模糊尺寸相对于图像尺寸。近似像素半径 = 半径 ×（图像宽 + 图像高）× 0.001。&lt;/p&gt;&lt;p&gt;较大值产生更宽更柔和的光晕；较小值保持高光紧凑。半径越大处理时间越长。与“强度”配合控制力度。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5455"/>
-        <location filename="../qt/ui_dock_effects.h" line="4312"/>
+        <location filename="../qt/dock_effects.ui" line="5630"/>
+        <location filename="../qt/ui_dock_effects.h" line="4432"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable the Chromatic Aberration post effect (RGB channel separation).&lt;/p&gt;&lt;p&gt;This simulates lens dispersion by shifting color channels radially from the image center.&lt;/p&gt;&lt;p&gt;Controls inside: - Radius: overall spread of the separation (relative to image size). - Aberration intensity: strength of the channel offset. - Reverse: flip direction (outward vs inward shift).&lt;/p&gt;&lt;p&gt;Notes: - Post-processing only; does not affect lighting or geometry. - Uses OpenCL if available.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用色差后期效果（RGB 通道分离）。&lt;/p&gt;&lt;p&gt;通过将颜色通道从图像中心径向偏移来模拟镜头色散。&lt;/p&gt;&lt;p&gt;内部控件：- 半径：分离的整体扩散（相对图像尺寸）。- 色差强度：通道偏移的幅度。- 反转：翻转方向（向外或向内偏移）。&lt;/p&gt;&lt;p&gt;注意：- 仅后期处理；不影响光照或几何。- 可用时使用 OpenCL。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5458"/>
-        <location filename="../qt/ui_dock_effects.h" line="4314"/>
+        <location filename="../qt/dock_effects.ui" line="5633"/>
+        <location filename="../qt/ui_dock_effects.h" line="4434"/>
         <source>Chromatic aberration</source>
         <translation>色差</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5487"/>
-        <location filename="../qt/ui_dock_effects.h" line="4315"/>
+        <location filename="../qt/dock_effects.ui" line="5662"/>
+        <location filename="../qt/ui_dock_effects.h" line="4435"/>
         <source>Aberration intensity:</source>
         <translation>像差强度:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5500"/>
-        <location filename="../qt/ui_dock_effects.h" line="4317"/>
+        <location filename="../qt/dock_effects.ui" line="5675"/>
+        <location filename="../qt/ui_dock_effects.h" line="4437"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls the strength of RGB channel separation (color fringing) in Chromatic Aberration.&lt;/p&gt;&lt;p&gt;Higher values increase the offset between color channels and widen the visible fringes, especially toward the image edges. Lower values keep the effect subtle. Works together with Radius (spread) and does not change direction (use Reverse to flip).&lt;/p&gt;&lt;p&gt;Notes: - Stronger intensity can increase processing time. - Post-processing only; does not affect lighting or geometry.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;控制色差中 RGB 通道分离（彩色边缘）的强度。&lt;/p&gt;&lt;p&gt;值越大，颜色通道间的偏移越大、可见色边越宽，尤其在图像边缘。较低值使效果保持轻微。与半径（扩散程度）配合，不改变方向（用“反转”翻转）。&lt;/p&gt;&lt;p&gt;注意：- 强度越大可能增加处理时间。- 仅为后期处理；不影响光照或几何。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5534"/>
-        <location filename="../qt/ui_dock_effects.h" line="4322"/>
+        <location filename="../qt/dock_effects.ui" line="5709"/>
+        <location filename="../qt/ui_dock_effects.h" line="4442"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sets the base radius (spread) of Chromatic Aberration.&lt;/p&gt;&lt;p&gt;The effective spread is relative to image size and grows with distance from the image center, producing wider color fringing toward the edges. Increase for more pronounced, wider separation; decrease to keep fringes tight.&lt;/p&gt;&lt;p&gt;Notes: - Works with Aberration intensity (strength); does not change direction (see Reverse). - Larger values increase processing time.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;设置色差的基准半径（扩散范围）。&lt;/p&gt;&lt;p&gt;有效扩散相对于图像尺寸，并随距图像中心的距离增大，在边缘产生更宽的彩色边缘。增大可获得更明显更宽的分离；减小可保持窄边。&lt;/p&gt;&lt;p&gt;注意：- 与色差强度（力度）配合；不改变方向（见“反转”）。- 较大值增加处理时间。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5569"/>
-        <location filename="../qt/ui_dock_effects.h" line="4328"/>
+        <location filename="../qt/dock_effects.ui" line="5744"/>
+        <location filename="../qt/ui_dock_effects.h" line="4448"/>
         <source>&lt;p&gt;Flip the direction of Chromatic Aberration (RGB channel offset). When enabled, the color fringing shifts in the opposite radial direction: channels move inward toward the image center instead of outward, which also swaps the apparent order of the colored fringes.&lt;/p&gt;</source>
         <translation>&lt;p&gt;翻转色差（RGB 通道偏移）的方向。启用时，彩色边缘沿相反的径向移动：通道向图像中心而非向外偏移，同时也会交换彩色条纹的表观顺序。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5578"/>
-        <location filename="../qt/ui_dock_effects.h" line="4330"/>
+        <location filename="../qt/dock_effects.ui" line="5753"/>
+        <location filename="../qt/ui_dock_effects.h" line="4450"/>
         <source>Reverse color order</source>
         <translation>反转颜色顺序</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1921"/>
-        <location filename="../qt/ui_dock_effects.h" line="3676"/>
+        <location filename="../qt/dock_effects.ui" line="2066"/>
+        <location filename="../qt/ui_dock_effects.h" line="3788"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Density of fog. Higher values produce denser fog. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;雾的浓度。数值越高,雾越浓。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1942"/>
-        <location filename="../qt/ui_dock_effects.h" line="3681"/>
+        <location filename="../qt/dock_effects.ui" line="2087"/>
+        <location filename="../qt/ui_dock_effects.h" line="3793"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum fog distance of color #2 from the fractal surface, and minimum fog distance for color #3.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;颜色#2与分形表面的最大雾化距离,以及颜色#3与分形表面的最小雾化距离。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1972"/>
-        <location filename="../qt/ui_dock_effects.h" line="3689"/>
+        <location filename="../qt/dock_effects.ui" line="2117"/>
+        <location filename="../qt/ui_dock_effects.h" line="3801"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum fog distance of color #1 from the fractal surface, and minimum fog distance for color #2.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;颜色#1 与分形表面的最大雾化距离,以及颜色 #2 与分形表面的最小雾化距离。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1911"/>
-        <location filename="../qt/ui_dock_effects.h" line="3674"/>
+        <location filename="../qt/dock_effects.ui" line="2056"/>
+        <location filename="../qt/ui_dock_effects.h" line="3786"/>
         <source>Distance from fractal surface:</source>
         <translation>距分形表面的距离:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2058"/>
-        <location filename="../qt/ui_dock_effects.h" line="3715"/>
+        <location filename="../qt/dock_effects.ui" line="2203"/>
+        <location filename="../qt/ui_dock_effects.h" line="3827"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fog effect, where the density of the fog is dependent on the iteration count of the fractal formula. Fog is denser in areas of higher iteration count.&lt;/p&gt;&lt;p&gt;Fog receives shadows, and casts shadows on fractal surface and on itself.&lt;/p&gt;&lt;p&gt;Example of fog with additional light sources:&lt;br/&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - lights.jpeg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;雾效,雾的密度取决于分形公式的迭代次数。迭代次数越高,雾越浓。&lt;/p&gt;&lt;p&gt;雾会接收阴影,并在分形表面和自身上投射阴影。&lt;/p&gt;&lt;p&gt;带有额外光源的雾效示例:&lt;br/&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - lights.jpeg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2215"/>
-        <location filename="../qt/ui_dock_effects.h" line="3739"/>
+        <location filename="../qt/dock_effects.ui" line="2360"/>
+        <location filename="../qt/ui_dock_effects.h" line="3851"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This parameter can be used to increase brightness of fog illuminated by auxiliary light sources.&lt;/p&gt;&lt;p&gt;In Mandelbulber version &amp;lt;= 2.12 this value was hardcoded and default value was 100. &lt;/p&gt;&lt;p&gt;When brightness boost is 1.0 then there is correct proportion of illuminating fractal surface and fog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;此参数可用于增加辅助光源照射的雾的亮度。&lt;/p&gt;&lt;p&gt;在 Mandelbulber 版本 &lt;= 2.12 中,此值是硬编码的,默认值为 100。&lt;/p&gt;&lt;p&gt;当亮度提升为 1.0 时,分形表面和雾的照明比例正确。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1965"/>
-        <location filename="../qt/dock_effects.ui" line="2256"/>
-        <location filename="../qt/ui_dock_effects.h" line="3687"/>
-        <location filename="../qt/ui_dock_effects.h" line="3750"/>
+        <location filename="../qt/dock_effects.ui" line="2110"/>
+        <location filename="../qt/dock_effects.ui" line="2401"/>
+        <location filename="../qt/ui_dock_effects.h" line="3799"/>
+        <location filename="../qt/ui_dock_effects.h" line="3862"/>
         <source>Cast/receive shadows</source>
         <translation>投射/接收阴影</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2195"/>
-        <location filename="../qt/ui_dock_effects.h" line="3736"/>
+        <location filename="../qt/dock_effects.ui" line="2340"/>
+        <location filename="../qt/ui_dock_effects.h" line="3848"/>
         <source>High iterations trim:</source>
         <translation>高迭代截断:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3334"/>
-        <location filename="../qt/ui_dock_effects.h" line="3945"/>
+        <location filename="../qt/dock_effects.ui" line="3479"/>
+        <location filename="../qt/ui_dock_effects.h" line="4057"/>
         <source>Enables colored gradient on background. When disabled only color #1 is used.</source>
         <translation>启用背景彩色渐变。禁用时,仅使用颜色 #1。</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3337"/>
-        <location filename="../qt/ui_dock_effects.h" line="3947"/>
+        <location filename="../qt/dock_effects.ui" line="3482"/>
+        <location filename="../qt/ui_dock_effects.h" line="4059"/>
         <source>&amp;3-color gradient</source>
         <translation>3色渐变 (&amp;3)</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3420"/>
-        <location filename="../qt/ui_dock_effects.h" line="3960"/>
+        <location filename="../qt/dock_effects.ui" line="3565"/>
+        <location filename="../qt/ui_dock_effects.h" line="4072"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Brightness of background&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;背景亮度&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3491"/>
-        <location filename="../qt/ui_dock_effects.h" line="3973"/>
+        <location filename="../qt/dock_effects.ui" line="3636"/>
+        <location filename="../qt/ui_dock_effects.h" line="4085"/>
         <source>Text&amp;ured background</source>
         <translation>带纹理的背景</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3539"/>
-        <location filename="../qt/ui_dock_effects.h" line="3975"/>
+        <location filename="../qt/dock_effects.ui" line="3684"/>
+        <location filename="../qt/ui_dock_effects.h" line="4087"/>
         <source>Vertical scale:</source>
         <translation>垂直缩放:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1249"/>
-        <location filename="../qt/dock_effects.ui" line="3574"/>
-        <location filename="../qt/ui_dock_effects.h" line="3557"/>
-        <location filename="../qt/ui_dock_effects.h" line="3983"/>
+        <location filename="../qt/dock_effects.ui" line="1522"/>
+        <location filename="../qt/dock_effects.ui" line="3719"/>
+        <location filename="../qt/ui_dock_effects.h" line="3650"/>
+        <location filename="../qt/ui_dock_effects.h" line="3686"/>
+        <location filename="../qt/ui_dock_effects.h" line="4095"/>
         <source>Beta:</source>
         <translation>Beta:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3590"/>
-        <location filename="../qt/ui_dock_effects.h" line="3985"/>
+        <location filename="../qt/dock_effects.ui" line="3735"/>
+        <location filename="../qt/ui_dock_effects.h" line="4097"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Path to the background image. Acceptable formats are BMP, GIF, JPG, PNG&lt;/p&gt;&lt;p&gt;To use animated textures (image sequences), replace numbers by &apos;%&apos; symbol. Example: If sequence of images is as showed below: &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Then use following file name: texture%%%%.jpg&lt;br/&gt;This tells the program to treat this as not a single image but as a sequence of images with 4 digit index.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;背景图像路径。可接受的格式为 BMP、GIF、JPG、PNG&lt;/p&gt;&lt;p&gt;要使用动画纹理(图像序列),请将数字替换为&quot;%&quot;符号。例如:如果图像序列如下所示:&lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;等等&lt;/p&gt;&lt;p&gt;则使用以下文件名:texture%%%%.jpg&lt;br/&gt;这将告诉程序将此视为一个图像序列,而不是单个图像,并使用 4 位数字索引。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1259"/>
-        <location filename="../qt/dock_effects.ui" line="3628"/>
-        <location filename="../qt/ui_dock_effects.h" line="3558"/>
-        <location filename="../qt/ui_dock_effects.h" line="3992"/>
+        <location filename="../qt/dock_effects.ui" line="1478"/>
+        <location filename="../qt/dock_effects.ui" line="3773"/>
+        <location filename="../qt/ui_dock_effects.h" line="3651"/>
+        <location filename="../qt/ui_dock_effects.h" line="3680"/>
+        <location filename="../qt/ui_dock_effects.h" line="4104"/>
         <source>Alpha:</source>
         <translation>alpha:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1282"/>
-        <location filename="../qt/dock_effects.ui" line="3638"/>
-        <location filename="../qt/ui_dock_effects.h" line="3560"/>
-        <location filename="../qt/ui_dock_effects.h" line="3993"/>
+        <location filename="../qt/dock_effects.ui" line="1566"/>
+        <location filename="../qt/dock_effects.ui" line="3783"/>
+        <location filename="../qt/ui_dock_effects.h" line="3653"/>
+        <location filename="../qt/ui_dock_effects.h" line="3692"/>
+        <location filename="../qt/ui_dock_effects.h" line="4105"/>
         <source>Gamma:</source>
         <translation>伽马值:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3654"/>
-        <location filename="../qt/ui_dock_effects.h" line="3994"/>
+        <location filename="../qt/dock_effects.ui" line="3799"/>
+        <location filename="../qt/ui_dock_effects.h" line="4106"/>
         <source>Texture offset:</source>
         <translation>纹理偏移:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1275"/>
-        <location filename="../qt/dock_effects.ui" line="3698"/>
-        <location filename="../qt/ui_dock_effects.h" line="3559"/>
-        <location filename="../qt/ui_dock_effects.h" line="4000"/>
+        <location filename="../qt/dock_effects.ui" line="1471"/>
+        <location filename="../qt/dock_effects.ui" line="3843"/>
+        <location filename="../qt/ui_dock_effects.h" line="3652"/>
+        <location filename="../qt/ui_dock_effects.h" line="3679"/>
+        <location filename="../qt/ui_dock_effects.h" line="4112"/>
         <source>Rotation:</source>
         <translation>旋转:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3755"/>
-        <location filename="../qt/ui_dock_effects.h" line="4007"/>
+        <location filename="../qt/dock_effects.ui" line="3900"/>
+        <location filename="../qt/ui_dock_effects.h" line="4119"/>
         <source>Horizontal scale:</source>
         <translation>水平缩放:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4142"/>
-        <location filename="../qt/ui_dock_effects.h" line="4066"/>
+        <location filename="../qt/dock_effects.ui" line="4287"/>
+        <location filename="../qt/ui_dock_effects.h" line="4178"/>
         <source>All lights visibility</source>
         <translation>所有灯光可见</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4102"/>
-        <location filename="../qt/ui_dock_effects.h" line="4058"/>
+        <location filename="../qt/dock_effects.ui" line="4247"/>
+        <location filename="../qt/ui_dock_effects.h" line="4170"/>
         <source>All lights intensity</source>
         <translation>所有灯光强度</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4149"/>
-        <location filename="../qt/ui_dock_effects.h" line="4067"/>
+        <location filename="../qt/dock_effects.ui" line="4294"/>
+        <location filename="../qt/ui_dock_effects.h" line="4179"/>
         <source>Fill light color:</source>
         <translation>填充灯光颜色:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4109"/>
-        <location filename="../qt/ui_dock_effects.h" line="4059"/>
+        <location filename="../qt/dock_effects.ui" line="4254"/>
+        <location filename="../qt/ui_dock_effects.h" line="4171"/>
         <source>All lights size</source>
         <translation>所有灯具尺寸</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1155"/>
-        <location filename="../qt/ui_dock_effects.h" line="3545"/>
+        <location filename="../qt/ui_dock_effects.h" line="3638"/>
         <source>&lt;p&gt;Color of the scattered (ambient) light which is modulated by the ambient occlusion effect.&lt;/p&gt;</source>
         <translation>&lt;p&gt;受环境光遮蔽效果调制的散射（环境）光颜色。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1292"/>
-        <location filename="../qt/ui_dock_effects.h" line="3562"/>
+        <location filename="../qt/ui_dock_effects.h" line="3655"/>
         <source>&lt;p&gt;Rotation of the ambient occlusion lightmap image around the X axis (degrees). Changes the direction from which the colored light of the lightmap arrives. Used only by the &apos;&lt;i&gt;Multiple rays&lt;/i&gt;&apos; ambient occlusion mode.&lt;/p&gt;</source>
         <translation>&lt;p&gt;环境光遮蔽 lightmap 图像绕 X 轴旋转（度）。改变 lightmap 有色光线的来向。仅“&lt;i&gt;多光线&lt;/i&gt;”环境光遮蔽模式使用。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1326"/>
-        <location filename="../qt/ui_dock_effects.h" line="3567"/>
+        <location filename="../qt/ui_dock_effects.h" line="3660"/>
         <source>&lt;p&gt;Rotation of the ambient occlusion lightmap image around the Y axis (degrees). Changes the direction from which the colored light of the lightmap arrives. Used only by the &apos;&lt;i&gt;Multiple rays&lt;/i&gt;&apos; ambient occlusion mode.&lt;/p&gt;</source>
         <translation>&lt;p&gt;环境光遮蔽 lightmap 图像绕 Y 轴旋转（度）。改变 lightmap 有色光线的来向。仅“&lt;i&gt;多光线&lt;/i&gt;”环境光遮蔽模式使用。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1360"/>
-        <location filename="../qt/ui_dock_effects.h" line="3572"/>
+        <location filename="../qt/ui_dock_effects.h" line="3665"/>
         <source>&lt;p&gt;Rotation of the ambient occlusion lightmap image around the Z axis (degrees). Changes the direction from which the colored light of the lightmap arrives. Used only by the &apos;&lt;i&gt;Multiple rays&lt;/i&gt;&apos; ambient occlusion mode.&lt;/p&gt;</source>
         <translation>&lt;p&gt;环境光遮蔽 lightmap 图像绕 Z 轴旋转（度）。改变 lightmap 有色光线的来向。仅“&lt;i&gt;多光线&lt;/i&gt;”环境光遮蔽模式使用。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1511"/>
-        <location filename="../qt/ui_dock_effects.h" line="3588"/>
+        <location filename="../qt/dock_effects.ui" line="1656"/>
+        <location filename="../qt/ui_dock_effects.h" line="3700"/>
         <source>Loads settings from a selected fractal file into all parameters of the Volumetric tab.</source>
         <translation>从所选分形文件加载设置到体积选项卡的所有参数。</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1521"/>
-        <location filename="../qt/ui_dock_effects.h" line="3592"/>
+        <location filename="../qt/dock_effects.ui" line="1666"/>
+        <location filename="../qt/ui_dock_effects.h" line="3704"/>
         <source>Saves all parameters of the Volumetric tab to a selected file.</source>
         <translation>将体积选项卡的所有参数保存到所选文件。</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1531"/>
-        <location filename="../qt/ui_dock_effects.h" line="3596"/>
+        <location filename="../qt/dock_effects.ui" line="1676"/>
+        <location filename="../qt/ui_dock_effects.h" line="3708"/>
         <source>Restores all parameters of the Volumetric tab to their default values.</source>
         <translation>将体积选项卡的所有参数恢复为默认值。</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1541"/>
-        <location filename="../qt/ui_dock_effects.h" line="3600"/>
+        <location filename="../qt/dock_effects.ui" line="1686"/>
+        <location filename="../qt/ui_dock_effects.h" line="3712"/>
         <source>Randomizes parameters of the Volumetric tab to generate new, random settings.</source>
         <translation>随机化体积选项卡参数以生成新的随机设置。</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1660"/>
-        <location filename="../qt/ui_dock_effects.h" line="3618"/>
+        <location filename="../qt/dock_effects.ui" line="1805"/>
+        <location filename="../qt/ui_dock_effects.h" line="3730"/>
         <source>&lt;p&gt;Selects the geometric primitive used to define the spatial boundaries of basic fog. The chosen shape (such as box, sphere, or other available primitives) determines where in the scene the basic fog effect will be applied, allowing for precise control over the fog’s location and extent.&lt;/p&gt;</source>
         <translation>&lt;p&gt;选择用于定义基础雾空间边界的几何体基元。所选形状（如立方体、球体或其他可用基元）决定基础雾效果在场景中的应用位置，可精确控制雾的位置与范围。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1867"/>
-        <location filename="../qt/ui_dock_effects.h" line="3662"/>
+        <location filename="../qt/dock_effects.ui" line="2012"/>
+        <location filename="../qt/ui_dock_effects.h" line="3774"/>
         <source>&lt;p&gt;Multiplies all fog distance parameters (color distances, distance factor and distance from surface) by 2.&lt;/p&gt;</source>
         <translation>&lt;p&gt;将所有雾距离参数（颜色距离、距离系数和距表面距离）乘以 2。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1877"/>
-        <location filename="../qt/ui_dock_effects.h" line="3666"/>
+        <location filename="../qt/dock_effects.ui" line="2022"/>
+        <location filename="../qt/ui_dock_effects.h" line="3778"/>
         <source>&lt;p&gt;Divides all fog distance parameters (color distances, distance factor and distance from surface) by 2.&lt;/p&gt;</source>
         <translation>&lt;p&gt;将所有雾距离参数（颜色距离、距离系数和距表面距离）除以 2。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1962"/>
-        <location filename="../qt/ui_dock_effects.h" line="3685"/>
+        <location filename="../qt/dock_effects.ui" line="2107"/>
+        <location filename="../qt/ui_dock_effects.h" line="3797"/>
         <source>&lt;p&gt;Enables full shadow interaction for the distance based fog. When activated, fog volumes cast shadows onto scene geometry and receive shadows from other objects and light sources. This gives more realistic occlusion inside and behind the fog, but increases rendering time due to additional light sampling.&lt;/p&gt;</source>
         <translation>&lt;p&gt;为基于距离的雾启用完整阴影交互。启用后，雾体积向场景几何投射阴影，并接收其他物体和光源的阴影。这使雾内和雾后的遮挡更真实，但因额外光照采样会增加渲染时间。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="1986"/>
-        <location filename="../qt/ui_dock_effects.h" line="3693"/>
+        <location filename="../qt/dock_effects.ui" line="2131"/>
+        <location filename="../qt/ui_dock_effects.h" line="3805"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls the width of the fog band around the chosen distance from the fractal surface. Higher values produce fog which reaches further from the surface.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;控制围绕所选分形表面距离的雾带宽度。值越大，雾延伸得离表面越远。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2024"/>
-        <location filename="../qt/ui_dock_effects.h" line="3703"/>
+        <location filename="../qt/dock_effects.ui" line="2169"/>
+        <location filename="../qt/ui_dock_effects.h" line="3815"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sets the distance from the fractal surface at which the fog is most dense. Increasing it moves the fog band away from the surface.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;设置雾最浓时距分形表面的距离。增大可将雾带移离表面。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2031"/>
-        <location filename="../qt/ui_dock_effects.h" line="3708"/>
+        <location filename="../qt/dock_effects.ui" line="2176"/>
+        <location filename="../qt/ui_dock_effects.h" line="3820"/>
         <source>&lt;p&gt;Selects the geometric primitive used to define the spatial boundaries of the distance fog. The chosen shape (such as box or sphere) determines where in the scene the fog is applied.&lt;/p&gt;</source>
         <translation>&lt;p&gt;选择用于定义基于距离的雾空间边界的几何体基元。所选形状（如立方体或球体）决定雾在场景中的应用位置。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2253"/>
-        <location filename="../qt/ui_dock_effects.h" line="3748"/>
+        <location filename="../qt/dock_effects.ui" line="2398"/>
+        <location filename="../qt/ui_dock_effects.h" line="3860"/>
         <source>&lt;p&gt;Enables full shadow interaction for the iteration count based fog. When activated, fog volumes cast shadows onto scene geometry and receive shadows from other objects and light sources. This gives more realistic occlusion inside and behind the fog, but increases rendering time due to additional light sampling.&lt;/p&gt;</source>
         <translation>&lt;p&gt;为基于迭代次数的雾启用完整阴影交互。启用后，雾体积向场景几何投射阴影，并接收其他物体和光源的阴影。这使雾内和雾后的遮挡更真实，但因额外光照采样会增加渲染时间。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2357"/>
-        <location filename="../qt/ui_dock_effects.h" line="3776"/>
+        <location filename="../qt/dock_effects.ui" line="2502"/>
+        <location filename="../qt/ui_dock_effects.h" line="3888"/>
         <source>&lt;p&gt;Selects the geometric primitive used to define the spatial boundaries of the iteration count based fog. The chosen shape (such as box or sphere) determines where in the scene the fog is applied.&lt;/p&gt;</source>
         <translation>&lt;p&gt;选择用于定义基于迭代次数的雾空间边界的几何体基元。所选形状（如立方体或球体）决定雾在场景中的应用位置。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2374"/>
-        <location filename="../qt/ui_dock_effects.h" line="3779"/>
+        <location filename="../qt/dock_effects.ui" line="2519"/>
+        <location filename="../qt/ui_dock_effects.h" line="3891"/>
         <source>&lt;p&gt;Enable procedural volumetric clouds. When checked, the renderer integrates noise-based cloud volumes along view rays, with per-light illumination and optional shadow casting/receiving (if enabled in Clouds settings). Configure color, density, scale (period), noise iterations, height/plane shape, distance mode, and motion below. Increases render time due to volumetric sampling and shadow queries.&lt;/p&gt;</source>
         <translation>&lt;p&gt;启用程序化体积云。勾选后，渲染器沿视线射线积分基于噪声的云体积，并按光源照明，可选择投射/接收阴影（需在云设置中启用）。下面配置颜色、密度、尺度（周期）、噪声迭代次数、高度/平面形状、距离模式和运动。由于体积采样和阴影查询，会增加渲染时间。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2552"/>
-        <location filename="../qt/ui_dock_effects.h" line="3810"/>
+        <location filename="../qt/dock_effects.ui" line="2697"/>
+        <location filename="../qt/ui_dock_effects.h" line="3922"/>
         <source>&lt;p&gt;Color of the clouds. The light scattered inside the cloud volume is multiplied by this color.&lt;/p&gt;</source>
         <translation>&lt;p&gt;云的颜色。云体积内散射的光会乘以该颜色。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2694"/>
-        <location filename="../qt/ui_dock_effects.h" line="3838"/>
+        <location filename="../qt/dock_effects.ui" line="2839"/>
+        <location filename="../qt/ui_dock_effects.h" line="3950"/>
         <source>&lt;p&gt;Y-axis drift speed of the clouds. Controls how fast the noise field moves along +Y over time (animation). Positive = toward +Y, negative = toward -Y; 0 = no motion. Combine with X/Z for wind direction.&lt;/p&gt;</source>
         <translation>&lt;p&gt;云沿 Y 轴的漂移速度。控制噪声场沿 +Y 随时间（动画）移动的快慢。正数 = 向 +Y，负数 = 向 -Y；0 = 不动。与 X/Z 组合可设置风向。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2738"/>
-        <location filename="../qt/ui_dock_effects.h" line="3847"/>
+        <location filename="../qt/dock_effects.ui" line="2883"/>
+        <location filename="../qt/ui_dock_effects.h" line="3959"/>
         <source>&lt;p&gt;Z-axis drift speed of the clouds. Controls how fast the noise field moves along +Z over time (animation). Positive = toward +Z, negative = toward -Z; 0 = no motion. Combine with X/Y for wind direction.&lt;/p&gt;</source>
         <translation>&lt;p&gt;云沿 Z 轴的漂移速度。控制噪声场沿 +Z 随时间（动画）移动的快慢。正数 = 向 +Z，负数 = 向 -Z；0 = 不动。与 X/Y 组合可设置风向。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2766"/>
-        <location filename="../qt/ui_dock_effects.h" line="3854"/>
+        <location filename="../qt/dock_effects.ui" line="2911"/>
+        <location filename="../qt/ui_dock_effects.h" line="3966"/>
         <source>&lt;p&gt;Selects the geometric primitive used to define the spatial boundaries of the clouds. The chosen shape (such as box or sphere) determines where in the scene the clouds are generated.&lt;/p&gt;</source>
         <translation>&lt;p&gt;选择用于定义云层空间边界的几何体基元。所选形状（如立方体或球体）决定云在场景中的生成位置。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2822"/>
-        <location filename="../qt/ui_dock_effects.h" line="3862"/>
+        <location filename="../qt/dock_effects.ui" line="2967"/>
+        <location filename="../qt/ui_dock_effects.h" line="3974"/>
         <source>&lt;p&gt;Rotation of the cloud layer around the Z axis (degrees, around the Clouds center). Tilts the plane layer and rotates the cloud noise field together with it. Works only when &apos;&lt;i&gt;Plane shape&lt;/i&gt;&apos; is enabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;云层绕 Z 轴旋转（度，围绕云中心）。倾斜平面层并随之旋转云噪声场。仅在启用“&lt;i&gt;平面形状&lt;/i&gt;”时有效。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2863"/>
-        <location filename="../qt/ui_dock_effects.h" line="3868"/>
+        <location filename="../qt/dock_effects.ui" line="3008"/>
+        <location filename="../qt/ui_dock_effects.h" line="3980"/>
         <source>&lt;p&gt;Position of the clouds volume center along the Z axis, relative to the fractal. Used as the origin of the &apos;&lt;i&gt;Plane shape&lt;/i&gt;&apos; layer; the layer is measured along the rotated Z axis.&lt;/p&gt;</source>
         <translation>&lt;p&gt;云体积中心沿 Z 轴的位置，相对于分形。用作“&lt;i&gt;平面形状&lt;/i&gt;”层的原点；该层沿旋转后的 Z 轴度量。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2914"/>
-        <location filename="../qt/ui_dock_effects.h" line="3876"/>
+        <location filename="../qt/dock_effects.ui" line="3059"/>
+        <location filename="../qt/ui_dock_effects.h" line="3988"/>
         <source>&lt;p&gt;Position of the clouds volume center along the X axis, relative to the fractal. Used as the origin of the &apos;&lt;i&gt;Plane shape&lt;/i&gt;&apos; layer and of its rotation.&lt;/p&gt;</source>
         <translation>&lt;p&gt;云体积中心沿 X 轴的位置，相对于分形。用作“&lt;i&gt;平面形状&lt;/i&gt;”层及其旋转的原点。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2921"/>
-        <location filename="../qt/ui_dock_effects.h" line="3879"/>
+        <location filename="../qt/dock_effects.ui" line="3066"/>
+        <location filename="../qt/ui_dock_effects.h" line="3991"/>
         <source>&lt;p&gt;Rotation of the cloud layer around the Y axis (degrees, around the Clouds center). Tilts the plane layer and rotates the cloud noise field together with it. Works only when &apos;&lt;i&gt;Plane shape&lt;/i&gt;&apos; is enabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;云层绕 Y 轴旋转（度，围绕云中心）。倾斜平面层并随之旋转云噪声场。仅在启用“&lt;i&gt;平面形状&lt;/i&gt;”时有效。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="2965"/>
-        <location filename="../qt/ui_dock_effects.h" line="3885"/>
+        <location filename="../qt/dock_effects.ui" line="3110"/>
+        <location filename="../qt/ui_dock_effects.h" line="3997"/>
         <source>&lt;p&gt;Rotation of the cloud layer around the X axis (degrees, around the Clouds center). Tilts the plane layer and rotates the cloud noise field together with it. Works only when &apos;&lt;i&gt;Plane shape&lt;/i&gt;&apos; is enabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;云层绕 X 轴旋转（度，围绕云中心）。倾斜平面层并随之旋转云噪声场。仅在启用“&lt;i&gt;平面形状&lt;/i&gt;”时有效。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3009"/>
-        <location filename="../qt/ui_dock_effects.h" line="3891"/>
+        <location filename="../qt/dock_effects.ui" line="3154"/>
+        <location filename="../qt/ui_dock_effects.h" line="4003"/>
         <source>&lt;p&gt;Position of the clouds volume center along the Y axis, relative to the fractal. Used as the origin of the &apos;&lt;i&gt;Plane shape&lt;/i&gt;&apos; layer and of its rotation.&lt;/p&gt;</source>
         <translation>&lt;p&gt;云体积中心沿 Y 轴的位置，相对于分形。用作“&lt;i&gt;平面形状&lt;/i&gt;”层及其旋转的原点。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3078"/>
-        <location filename="../qt/ui_dock_effects.h" line="3906"/>
+        <location filename="../qt/dock_effects.ui" line="3223"/>
+        <location filename="../qt/ui_dock_effects.h" line="4018"/>
         <source>&lt;p&gt;Vertical thickness of the clouds layer, controlling how deep clouds extend from their base.&lt;/p&gt;</source>
         <translation>&lt;p&gt;云层的垂直厚度，控制云从底部向上延伸的深浅。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3113"/>
-        <location filename="../qt/ui_dock_effects.h" line="3910"/>
+        <location filename="../qt/dock_effects.ui" line="3258"/>
+        <location filename="../qt/ui_dock_effects.h" line="4022"/>
         <source>&lt;p&gt;Step size for distance estimation when approaching the clouds; lower values increase accuracy but reduce performance.&lt;/p&gt;</source>
         <translation>&lt;p&gt;接近云层时的距离估计步长；较低值提高精度但降低性能。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3127"/>
-        <location filename="../qt/ui_dock_effects.h" line="3914"/>
+        <location filename="../qt/dock_effects.ui" line="3272"/>
+        <location filename="../qt/ui_dock_effects.h" line="4026"/>
         <source>&lt;p&gt;Controls the rendering accuracy for fine details in the clouds; higher values improve detail but increase render time.&lt;/p&gt;</source>
         <translation>&lt;p&gt;控制云层细节的渲染精度；值越高细节越好，但渲染时间增加。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3148"/>
-        <location filename="../qt/ui_dock_effects.h" line="3919"/>
+        <location filename="../qt/dock_effects.ui" line="3293"/>
+        <location filename="../qt/ui_dock_effects.h" line="4031"/>
         <source>&lt;p&gt;Multiplier for the distance estimation step size in clouds rendering. Increasing this value can speed up rendering but may reduce accuracy and detail in cloud boundaries. Lower values provide more precise results at the cost of performance.&lt;/p&gt;</source>
         <translation>&lt;p&gt;云渲染中距离估计步长倍率。增大该值可加快渲染，但可能降低云边界精度与细节。较低值以牺牲性能换取更精确的结果。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3204"/>
-        <location filename="../qt/ui_dock_effects.h" line="3923"/>
+        <location filename="../qt/dock_effects.ui" line="3349"/>
+        <location filename="../qt/ui_dock_effects.h" line="4035"/>
         <source>Loads settings from a selected fractal file into all parameters of the Background tab.</source>
         <translation>从所选分形文件加载设置到背景选项卡的所有参数。</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3214"/>
-        <location filename="../qt/ui_dock_effects.h" line="3927"/>
+        <location filename="../qt/dock_effects.ui" line="3359"/>
+        <location filename="../qt/ui_dock_effects.h" line="4039"/>
         <source>Saves all parameters of the Background tab to a selected file.</source>
         <translation>将背景选项卡的所有参数保存到所选文件。</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3224"/>
-        <location filename="../qt/ui_dock_effects.h" line="3931"/>
+        <location filename="../qt/dock_effects.ui" line="3369"/>
+        <location filename="../qt/ui_dock_effects.h" line="4043"/>
         <source>Restores all parameters of the Background tab to their default values.</source>
         <translation>将背景选项卡的所有参数恢复为默认值。</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3234"/>
-        <location filename="../qt/ui_dock_effects.h" line="3935"/>
+        <location filename="../qt/dock_effects.ui" line="3379"/>
+        <location filename="../qt/ui_dock_effects.h" line="4047"/>
         <source>Randomizes parameters of the Background tab to generate new, random settings.</source>
         <translation>随机化背景选项卡参数以生成新的随机设置。</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3597"/>
-        <location filename="../qt/ui_dock_effects.h" line="3988"/>
+        <location filename="../qt/dock_effects.ui" line="3742"/>
+        <location filename="../qt/ui_dock_effects.h" line="4100"/>
         <source>&lt;p&gt;Shifts the background texture horizontally, in units of the texture width (1.0 = one full image width).&lt;/p&gt;</source>
         <translation>&lt;p&gt;水平偏移背景纹理，以纹理宽度为单位（1.0 = 一个完整图像宽度）。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3661"/>
-        <location filename="../qt/ui_dock_effects.h" line="3996"/>
+        <location filename="../qt/dock_effects.ui" line="3806"/>
+        <location filename="../qt/ui_dock_effects.h" line="4108"/>
         <source>&lt;p&gt;Shifts the background texture vertically, in units of the texture height (1.0 = one full image height).&lt;/p&gt;</source>
         <translation>&lt;p&gt;垂直偏移背景纹理，以纹理高度为单位（1.0 = 一个完整图像高度）。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3715"/>
-        <location filename="../qt/ui_dock_effects.h" line="4003"/>
+        <location filename="../qt/dock_effects.ui" line="3860"/>
+        <location filename="../qt/ui_dock_effects.h" line="4115"/>
         <source>&lt;p&gt;Rotation of the background sphere (color gradient or texture) around the X axis (degrees).&lt;/p&gt;</source>
         <translation>&lt;p&gt;背景球（颜色渐变或纹理）绕 X 轴旋转（度）。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3775"/>
-        <location filename="../qt/ui_dock_effects.h" line="4010"/>
+        <location filename="../qt/dock_effects.ui" line="3920"/>
+        <location filename="../qt/ui_dock_effects.h" line="4122"/>
         <source>&lt;p&gt;Scales the background texture vertically. Values greater than 1 make the texture pattern smaller (more of the image is visible), values lower than 1 enlarge it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;垂直缩放背景纹理。大于 1 使纹理图案变小（可见更多图像），小于 1 则放大。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3803"/>
-        <location filename="../qt/ui_dock_effects.h" line="4015"/>
+        <location filename="../qt/dock_effects.ui" line="3948"/>
+        <location filename="../qt/ui_dock_effects.h" line="4127"/>
         <source>&lt;p&gt;Rotation of the background sphere (color gradient or texture) around the Z axis (degrees).&lt;/p&gt;</source>
         <translation>&lt;p&gt;背景球（颜色渐变或纹理）绕 Z 轴旋转（度）。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3837"/>
-        <location filename="../qt/ui_dock_effects.h" line="4020"/>
+        <location filename="../qt/dock_effects.ui" line="3982"/>
+        <location filename="../qt/ui_dock_effects.h" line="4132"/>
         <source>&lt;p&gt;Scales the background texture horizontally. Values greater than 1 make the texture pattern smaller (more of the image is visible), values lower than 1 enlarge it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;水平缩放背景纹理。大于 1 使纹理图案变小（可见更多图像），小于 1 则放大。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3865"/>
-        <location filename="../qt/ui_dock_effects.h" line="4025"/>
+        <location filename="../qt/dock_effects.ui" line="4010"/>
+        <location filename="../qt/ui_dock_effects.h" line="4137"/>
         <source>&lt;p&gt;Rotation of the background sphere (color gradient or texture) around the Y axis (degrees).&lt;/p&gt;</source>
         <translation>&lt;p&gt;背景球（颜色渐变或纹理）绕 Y 轴旋转（度）。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3955"/>
-        <location filename="../qt/ui_dock_effects.h" line="4032"/>
+        <location filename="../qt/dock_effects.ui" line="4100"/>
+        <location filename="../qt/ui_dock_effects.h" line="4144"/>
         <source>Loads settings from a selected fractal file into all parameters of the Lights tab.</source>
         <translation>从所选分形文件加载设置到光照选项卡的所有参数。</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3965"/>
-        <location filename="../qt/ui_dock_effects.h" line="4036"/>
+        <location filename="../qt/dock_effects.ui" line="4110"/>
+        <location filename="../qt/ui_dock_effects.h" line="4148"/>
         <source>Saves all parameters of the Lights tab to a selected file.</source>
         <translation>将光照选项卡的所有参数保存到所选文件。</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3975"/>
-        <location filename="../qt/ui_dock_effects.h" line="4040"/>
+        <location filename="../qt/dock_effects.ui" line="4120"/>
+        <location filename="../qt/ui_dock_effects.h" line="4152"/>
         <source>Restores all parameters of the Lights tab to their default values.</source>
         <translation>将光照选项卡的所有参数恢复为默认值。</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3985"/>
-        <location filename="../qt/ui_dock_effects.h" line="4044"/>
+        <location filename="../qt/dock_effects.ui" line="4130"/>
+        <location filename="../qt/ui_dock_effects.h" line="4156"/>
         <source>Randomizes parameters of the Lights tab to generate new, random settings.</source>
         <translation>随机化光照选项卡参数以生成新的随机设置。</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4188"/>
-        <location filename="../qt/ui_dock_effects.h" line="4073"/>
+        <location filename="../qt/dock_effects.ui" line="4333"/>
+        <location filename="../qt/ui_dock_effects.h" line="4185"/>
         <source>Light placement options</source>
         <translation>灯光放置选项</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4214"/>
-        <location filename="../qt/ui_dock_effects.h" line="4075"/>
+        <location filename="../qt/dock_effects.ui" line="4359"/>
+        <location filename="../qt/ui_dock_effects.h" line="4187"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls distance from the fractal surface where the light will be placed with mouse pointer. When it&apos;s zero, the light will be set on fractal surface. A higher value moves the light towards the camera.&lt;/p&gt;&lt;p&gt;This parameter can be controlled with mouse wheel + alt key.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;控制鼠标指针指向分形表面的距离。当值为零时,光源将放置在分形表面上。值越大,光源越靠近摄像机。&lt;/p&gt;&lt;p&gt;此参数可通过鼠标滚轮 + Alt 键进行控制。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4237"/>
-        <location filename="../qt/ui_dock_effects.h" line="4081"/>
+        <location filename="../qt/dock_effects.ui" line="4388"/>
+        <location filename="../qt/ui_dock_effects.h" line="4194"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When enabled, placing a light with the mouse also sets its intensity automatically from the distance between the light and the fractal surface.&lt;/p&gt;&lt;p&gt;When disabled, only the position of the light is changed and its intensity is kept.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用后，用鼠标放置光源时还会根据光源与分形表面之间的距离自动设置其强度。&lt;/p&gt;&lt;p&gt;禁用时，只改变光源位置，保持其强度不变。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_effects.ui" line="4391"/>
+        <location filename="../qt/ui_dock_effects.h" line="4196"/>
+        <source>Set light intensity automatically</source>
+        <translation>自动设置光源强度</translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_effects.ui" line="4398"/>
+        <location filename="../qt/ui_dock_effects.h" line="4197"/>
         <source>Placement distance
 (by mouse):</source>
         <translation>放置距离(鼠标控制):</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4250"/>
-        <location filename="../qt/ui_dock_effects.h" line="4084"/>
+        <location filename="../qt/dock_effects.ui" line="4411"/>
+        <location filename="../qt/ui_dock_effects.h" line="4200"/>
         <source>&lt;p&gt;Manager of light sources. Each tab is one light, which can be added, removed, duplicated and enabled or disabled with the checkbox on its tab.&lt;/p&gt;</source>
         <translation>&lt;p&gt;光源管理器。每个选项卡是一个光照，可添加、删除、复制，并通过选项卡上的复选框启用或禁用。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4289"/>
-        <location filename="../qt/ui_dock_effects.h" line="4091"/>
+        <location filename="../qt/dock_effects.ui" line="4450"/>
+        <location filename="../qt/ui_dock_effects.h" line="4207"/>
         <source>Visibility:</source>
         <translation>能见度:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4384"/>
-        <location filename="../qt/ui_dock_effects.h" line="4110"/>
+        <location filename="../qt/dock_effects.ui" line="4545"/>
+        <location filename="../qt/ui_dock_effects.h" line="4226"/>
         <source>Random colors</source>
         <translation>随机颜色</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4389"/>
-        <location filename="../qt/ui_dock_effects.h" line="4111"/>
+        <location filename="../qt/dock_effects.ui" line="4550"/>
+        <location filename="../qt/ui_dock_effects.h" line="4227"/>
         <source>Single color</source>
         <translation>单色</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4394"/>
-        <location filename="../qt/ui_dock_effects.h" line="4112"/>
+        <location filename="../qt/dock_effects.ui" line="4555"/>
+        <location filename="../qt/ui_dock_effects.h" line="4228"/>
         <source>Two colors</source>
         <translation>两种颜色</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4399"/>
-        <location filename="../qt/ui_dock_effects.h" line="4113"/>
+        <location filename="../qt/dock_effects.ui" line="4560"/>
+        <location filename="../qt/ui_dock_effects.h" line="4229"/>
         <source>Two colors based on distance</source>
         <translation>根据距离选择两种颜色</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4505"/>
-        <location filename="../qt/ui_dock_effects.h" line="4136"/>
+        <location filename="../qt/dock_effects.ui" line="4666"/>
+        <location filename="../qt/ui_dock_effects.h" line="4252"/>
         <source>Second color:</source>
         <translation>第二种颜色:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4603"/>
-        <location filename="../qt/ui_dock_effects.h" line="4163"/>
+        <location filename="../qt/dock_effects.ui" line="4764"/>
+        <location filename="../qt/ui_dock_effects.h" line="4279"/>
         <source>&lt;p&gt;Second color of the random lights. Used only when the coloring type is &apos;&lt;i&gt;Two colors&lt;/i&gt;&apos; or &apos;&lt;i&gt;Two colors based on distance&lt;/i&gt;&apos;.&lt;/p&gt;</source>
         <translation>&lt;p&gt;随机光源的第二颜色。仅在着色类型为“&lt;i&gt;两种颜色&lt;/i&gt;”或“&lt;i&gt;按距离双色&lt;/i&gt;”时使用。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4613"/>
-        <location filename="../qt/ui_dock_effects.h" line="4167"/>
+        <location filename="../qt/dock_effects.ui" line="4774"/>
+        <location filename="../qt/ui_dock_effects.h" line="4283"/>
         <source>&lt;p&gt;First color of the auto-generated random lights. Used by all lights for the &apos;&lt;i&gt;Single color&lt;/i&gt;&apos; type and as the first of two colors for the remaining colored types.&lt;/p&gt;</source>
         <translation>&lt;p&gt;自动生成随机光源的第一颜色。“&lt;i&gt;单一颜色&lt;/i&gt;”类型时所有光源使用它；其他着色类型时作为两种颜色中的第一种。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4628"/>
-        <location filename="../qt/ui_dock_effects.h" line="4171"/>
+        <location filename="../qt/dock_effects.ui" line="4789"/>
+        <location filename="../qt/ui_dock_effects.h" line="4287"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Simulates a large amount of lights and is relatively fast to render.&lt;/p&gt;&lt;p&gt;An orbit trap is a point, a 2D, or 3D shape defined in 3D space. The brightness of the point is dependent on how close the point&apos;s orbit gets to the orbit trap shape during the chosen iterations.&lt;/p&gt;&lt;p&gt;This effect is difficult to setup and often you need to try many different orbit trap settings.&lt;/p&gt;&lt;p&gt;These light sources illuminate the fractal surface, but do not cast shadows.&lt;/p&gt;&lt;p&gt;Example:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - orbit trap lights.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;模拟大量光源,渲染速度相对较快。&lt;/p&gt;&lt;p&gt;轨道捕获是在三维空间中定义的点、二维或三维形状。点的亮度取决于在选定的迭代次数内,点的轨道与轨道捕获形状的接近程度。&lt;/p&gt;&lt;p&gt;此效果设置较为复杂,通常需要尝试多种不同的轨道捕获设置。&lt;/p&gt;&lt;p&gt;这些光源照亮分形表面,但不投射阴影。&lt;/p&gt;&lt;p&gt;示例:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - orbit trap lights.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4631"/>
-        <location filename="../qt/ui_dock_effects.h" line="4173"/>
+        <location filename="../qt/dock_effects.ui" line="4792"/>
+        <location filename="../qt/ui_dock_effects.h" line="4289"/>
         <source>Orbit &amp;trap lights</source>
         <translation>轨道和捕获灯 (&amp;T)</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4750"/>
-        <location filename="../qt/ui_dock_effects.h" line="4195"/>
+        <location filename="../qt/dock_effects.ui" line="4911"/>
+        <location filename="../qt/ui_dock_effects.h" line="4310"/>
+        <source>Line length:</source>
+        <translation>线长:</translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_effects.ui" line="4918"/>
+        <location filename="../qt/ui_dock_effects.h" line="4312"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Total length of the &lt;i&gt;Line&lt;/i&gt; orbit trap shape, centered on the Orbit trap center and oriented by Orbit rotation. Past the ends of the segment the distance is measured to the nearest end point.&lt;/p&gt;&lt;p&gt;0 means an infinite line (default). Used only by the &lt;i&gt;Line&lt;/i&gt; shape.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;i&gt;线&lt;/i&gt; 形轨道陷阱形状的总长度，以轨道陷阱中心为中心，并由轨道旋转定向。超出线段端点后，距离按最近的端点计算。&lt;/p&gt;&lt;p&gt;0 表示无限长的线（默认）。仅 &lt;i&gt;线&lt;/i&gt; 形状使用。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_effects.ui" line="4925"/>
+        <location filename="../qt/ui_dock_effects.h" line="4315"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Relative thickness of the light glow around the orbit trap shape. Higher values soften and widen the light falloff.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;轨道陷阱形状周围光晕的相对厚度。值越大，光衰减越柔和越宽。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5029"/>
-        <location filename="../qt/ui_dock_effects.h" line="4241"/>
+        <location filename="../qt/dock_effects.ui" line="4932"/>
+        <location filename="../qt/ui_dock_effects.h" line="4325"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt;Select the orbit‑trap shape used by Fake lights (lighting is driven by the distance to this shape).&lt;/p&gt; &lt;p&gt;&lt;i&gt;Point&lt;/i&gt; — a single point source near the trap center (default).&lt;/p&gt; &lt;p&gt;&lt;i&gt;Line&lt;/i&gt; — a line through the center; Line length = total length (0 = infinite); use Orbit rotation to set its direction.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Circle&lt;/i&gt; — a circular ring around a central axis; Size = ring radius; Rotation sets the axis.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Square&lt;/i&gt; — a square ring; Size = half edge; Rotation sets orientation.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Sphere&lt;/i&gt; — a spherical shell; Size = radius.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Cube&lt;/i&gt; — a cubic shell; Size = half edge length.&lt;/p&gt; &lt;p&gt;Tip: Use Thickness to control falloff width, Visibility/Visibility size for reach, and set center/Relative center and Orbit rotation as needed. Effective when “Fake lights” is enabled.&lt;/p&gt; &lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt;选择伪光照使用的轨道陷阱形状（光照由到该形状的距离驱动）。&lt;/p&gt; &lt;p&gt;&lt;i&gt;点&lt;/i&gt; — 靠近陷阱中心的单个点光源（默认）。&lt;/p&gt; &lt;p&gt;&lt;i&gt;线&lt;/i&gt; — 穿过中心的直线；线长 = 总长度（0 = 无限长）；用轨道旋转设置其方向。&lt;/p&gt; &lt;p&gt;&lt;i&gt;圆&lt;/i&gt; — 围绕中心轴的圆环；大小 = 环半径；旋转设置轴向。&lt;/p&gt; &lt;p&gt;&lt;i&gt;方&lt;/i&gt; — 方形环；大小 = 半边长；旋转设置方向。&lt;/p&gt; &lt;p&gt;&lt;i&gt;球&lt;/i&gt; — 球壳；大小 = 半径。&lt;/p&gt; &lt;p&gt;&lt;i&gt;立方体&lt;/i&gt; — 立方壳；大小 = 半边长。&lt;/p&gt; &lt;p&gt;提示：用厚度控制衰减宽度，用可见性/可见性尺寸控制范围，并按需设置中心/相对中心和轨道旋转。启用“伪光照”时有效。&lt;/p&gt; &lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_effects.ui" line="5204"/>
+        <location filename="../qt/ui_dock_effects.h" line="4361"/>
         <source>&lt;p&gt;Adds a second set of orbit trap lights. When enabled, color 1 is used only for the first captured iteration and color 2 for the second and further iterations.&lt;/p&gt;</source>
         <translation>&lt;p&gt;添加第二组轨道陷阱光。启用时，颜色 1 仅用于第一次捕获的迭代，颜色 2 用于第二次及以后。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5073"/>
-        <location filename="../qt/ui_dock_effects.h" line="4250"/>
+        <location filename="../qt/dock_effects.ui" line="5248"/>
+        <location filename="../qt/ui_dock_effects.h" line="4370"/>
         <source>&lt;p&gt;Adds a third set of orbit trap lights. When enabled, color 2 is used only for the second captured iteration and color 3 for the third and further iterations.&lt;/p&gt;</source>
         <translation>&lt;p&gt;添加第三组轨道陷阱光。启用时，颜色 2 仅用于第二次捕获的迭代，颜色 3 用于第三次及以后。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5177"/>
-        <location filename="../qt/ui_dock_effects.h" line="4269"/>
+        <location filename="../qt/dock_effects.ui" line="5352"/>
+        <location filename="../qt/ui_dock_effects.h" line="4389"/>
         <source>Orbit trap center:</source>
         <translation>轨道捕获中心:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5422"/>
-        <location filename="../qt/ui_dock_effects.h" line="4307"/>
+        <location filename="../qt/dock_effects.ui" line="5597"/>
+        <location filename="../qt/ui_dock_effects.h" line="4427"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls the strength of the HDR Blur contribution. Lower values produce a stronger, brighter bloom; higher values dampen the effect.&lt;/p&gt;&lt;p&gt;Works together with Radius (spread) but does not change the blur size.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;控制 HDR 模糊贡献的强度。较低值产生更强更亮的泛光；较高值减弱效果。&lt;/p&gt;&lt;p&gt;与半径（扩散）配合使用，但不改变模糊尺寸。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5123"/>
-        <location filename="../qt/ui_dock_effects.h" line="4259"/>
+        <location filename="../qt/dock_effects.ui" line="5298"/>
+        <location filename="../qt/ui_dock_effects.h" line="4379"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensity of illumination of fractal surface&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;分形表面的照明强度&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5221"/>
-        <location filename="../qt/ui_dock_effects.h" line="4331"/>
+        <location filename="../qt/dock_effects.ui" line="5396"/>
+        <location filename="../qt/ui_dock_effects.h" line="4451"/>
         <source>Post effects</source>
         <translation>后期效果</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5339"/>
-        <location filename="../qt/ui_dock_effects.h" line="4298"/>
+        <location filename="../qt/dock_effects.ui" line="5514"/>
+        <location filename="../qt/ui_dock_effects.h" line="4418"/>
         <source>HDR Bl&amp;ur</source>
         <translation>高动态范围模糊 (&amp;U)</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5402"/>
-        <location filename="../qt/dock_effects.ui" line="5562"/>
-        <location filename="../qt/ui_dock_effects.h" line="4304"/>
-        <location filename="../qt/ui_dock_effects.h" line="4326"/>
+        <location filename="../qt/dock_effects.ui" line="5577"/>
+        <location filename="../qt/dock_effects.ui" line="5737"/>
+        <location filename="../qt/ui_dock_effects.h" line="4424"/>
+        <location filename="../qt/ui_dock_effects.h" line="4446"/>
         <source>Blur radius:</source>
         <translation>模糊半径:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3705"/>
-        <location filename="../qt/dock_effects.ui" line="4559"/>
-        <location filename="../qt/dock_effects.ui" line="4733"/>
-        <location filename="../qt/dock_effects.ui" line="4951"/>
-        <location filename="../qt/ui_dock_effects.h" line="4001"/>
-        <location filename="../qt/ui_dock_effects.h" line="4148"/>
-        <location filename="../qt/ui_dock_effects.h" line="4192"/>
-        <location filename="../qt/ui_dock_effects.h" line="4230"/>
+        <location filename="../qt/dock_effects.ui" line="3850"/>
+        <location filename="../qt/dock_effects.ui" line="4720"/>
+        <location filename="../qt/dock_effects.ui" line="4894"/>
+        <location filename="../qt/dock_effects.ui" line="5126"/>
+        <location filename="../qt/ui_dock_effects.h" line="4113"/>
+        <location filename="../qt/ui_dock_effects.h" line="4264"/>
+        <location filename="../qt/ui_dock_effects.h" line="4308"/>
+        <location filename="../qt/ui_dock_effects.h" line="4350"/>
         <source>x:</source>
         <translation>x:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="3899"/>
-        <location filename="../qt/dock_effects.ui" line="4445"/>
-        <location filename="../qt/dock_effects.ui" line="4866"/>
-        <location filename="../qt/dock_effects.ui" line="4974"/>
-        <location filename="../qt/ui_dock_effects.h" line="4029"/>
-        <location filename="../qt/ui_dock_effects.h" line="4124"/>
-        <location filename="../qt/ui_dock_effects.h" line="4218"/>
-        <location filename="../qt/ui_dock_effects.h" line="4232"/>
+        <location filename="../qt/dock_effects.ui" line="4044"/>
+        <location filename="../qt/dock_effects.ui" line="4606"/>
+        <location filename="../qt/dock_effects.ui" line="5041"/>
+        <location filename="../qt/dock_effects.ui" line="5149"/>
+        <location filename="../qt/ui_dock_effects.h" line="4141"/>
+        <location filename="../qt/ui_dock_effects.h" line="4240"/>
+        <location filename="../qt/ui_dock_effects.h" line="4338"/>
+        <location filename="../qt/ui_dock_effects.h" line="4352"/>
         <source>y:</source>
         <translation>y:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4474"/>
-        <location filename="../qt/dock_effects.ui" line="4817"/>
-        <location filename="../qt/dock_effects.ui" line="4840"/>
-        <location filename="../qt/ui_dock_effects.h" line="4129"/>
-        <location filename="../qt/ui_dock_effects.h" line="4209"/>
-        <location filename="../qt/ui_dock_effects.h" line="4213"/>
+        <location filename="../qt/dock_effects.ui" line="4635"/>
+        <location filename="../qt/dock_effects.ui" line="4992"/>
+        <location filename="../qt/dock_effects.ui" line="5015"/>
+        <location filename="../qt/ui_dock_effects.h" line="4245"/>
+        <location filename="../qt/ui_dock_effects.h" line="4329"/>
+        <location filename="../qt/ui_dock_effects.h" line="4333"/>
         <source>z:</source>
         <translation>z:</translation>
     </message>
@@ -10003,197 +10120,197 @@ Set 100 to keep compatibility with version &lt;=2.12</source>
         <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;光源亮度&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4092"/>
-        <location filename="../qt/dock_effects.ui" line="4850"/>
-        <location filename="../qt/dock_effects.ui" line="5063"/>
-        <location filename="../qt/dock_effects.ui" line="5107"/>
-        <location filename="../qt/ui_dock_effects.h" line="4055"/>
-        <location filename="../qt/ui_dock_effects.h" line="4215"/>
-        <location filename="../qt/ui_dock_effects.h" line="4246"/>
-        <location filename="../qt/ui_dock_effects.h" line="4255"/>
+        <location filename="../qt/dock_effects.ui" line="4237"/>
+        <location filename="../qt/dock_effects.ui" line="5025"/>
+        <location filename="../qt/dock_effects.ui" line="5238"/>
+        <location filename="../qt/dock_effects.ui" line="5282"/>
+        <location filename="../qt/ui_dock_effects.h" line="4167"/>
+        <location filename="../qt/ui_dock_effects.h" line="4335"/>
+        <location filename="../qt/ui_dock_effects.h" line="4366"/>
+        <location filename="../qt/ui_dock_effects.h" line="4375"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of light source&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;光源颜色&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4230"/>
-        <location filename="../qt/ui_dock_effects.h" line="4080"/>
+        <location filename="../qt/dock_effects.ui" line="4375"/>
+        <location filename="../qt/ui_dock_effects.h" line="4192"/>
         <source>Place light behind the object</source>
         <translation>在物体后面放置光源</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4257"/>
-        <location filename="../qt/ui_dock_effects.h" line="4087"/>
+        <location filename="../qt/dock_effects.ui" line="4418"/>
+        <location filename="../qt/ui_dock_effects.h" line="4203"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/random lights placement.png&quot;/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Random seed: &lt;/span&gt;random seed for lights distribution &lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Maximum distance from the fractal: &lt;/span&gt;random lights are placed within this distance from the fractal surface &lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Centre of distribution X, Y, Z: &lt;/span&gt;the centre point for random light distribution. To set this point by mouse pointer, select &amp;quot;Set position of centre for random lights&amp;quot; in Mouse click function combo box in Mandelbulber Render Window &lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Distribution radius of lights: &lt;/span&gt;maximum distance from Centre of distribution where lights can be placed. The random lights appear in the region that matches the condition of being both within this radius and also within the maximum distance from fractal surface.&lt;/p&gt;&lt;p&gt;If this radius is too small to generate random lights, then the program will automatically increase this radius. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/random lights placement.png&quot;/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;随机种子:&lt;/span&gt;用于灯光分布的随机种子&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;距分形的最大距离:&lt;/span&gt;随机灯光将放置在距分形表面此距离范围内&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;分布中心 X、Y、Z:&lt;/span&gt;随机灯光分布的中心点。要使用鼠标指针设置此点,请在 Mandelbulber 渲染窗口的&quot;鼠标点击功能&quot;组合框中选择&quot;设置随机灯光的中心位置&quot;。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;灯光分布半径:&lt;/span&gt;灯光可以放置的最大距离,即距分布中心的距离。随机光点出现在满足以下条件的区域内:该区域既位于指定半径内,又位于距分形表面的最大距离内。&lt;/p&gt;&lt;p&gt;如果该半径太小而无法生成随机光点,程序将自动增大该半径。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4260"/>
-        <location filename="../qt/ui_dock_effects.h" line="4090"/>
+        <location filename="../qt/dock_effects.ui" line="4421"/>
+        <location filename="../qt/ui_dock_effects.h" line="4206"/>
         <source>Random li&amp;ghts options</source>
         <translation>随机灯光选项 (&amp;G)</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4332"/>
-        <location filename="../qt/ui_dock_effects.h" line="4102"/>
+        <location filename="../qt/dock_effects.ui" line="4493"/>
+        <location filename="../qt/ui_dock_effects.h" line="4218"/>
         <source>Coloring type:</source>
         <translation>着色类型:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4352"/>
-        <location filename="../qt/ui_dock_effects.h" line="4106"/>
+        <location filename="../qt/dock_effects.ui" line="4513"/>
+        <location filename="../qt/ui_dock_effects.h" line="4222"/>
         <source>First color:</source>
         <translation>起始颜色:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4366"/>
-        <location filename="../qt/ui_dock_effects.h" line="4108"/>
+        <location filename="../qt/dock_effects.ui" line="4527"/>
+        <location filename="../qt/ui_dock_effects.h" line="4224"/>
         <source>Soft shadow cone:</source>
         <translation>软阴影锥体:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4373"/>
-        <location filename="../qt/ui_dock_effects.h" line="4109"/>
+        <location filename="../qt/dock_effects.ui" line="4534"/>
+        <location filename="../qt/ui_dock_effects.h" line="4225"/>
         <source>Random Seed:</source>
         <translation>随机种子:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4296"/>
-        <location filename="../qt/ui_dock_effects.h" line="4092"/>
+        <location filename="../qt/dock_effects.ui" line="4457"/>
+        <location filename="../qt/ui_dock_effects.h" line="4208"/>
         <source>Center of distribution:</source>
         <translation>分布中心:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4324"/>
-        <location filename="../qt/ui_dock_effects.h" line="4100"/>
+        <location filename="../qt/dock_effects.ui" line="4485"/>
+        <location filename="../qt/ui_dock_effects.h" line="4216"/>
         <source>Maximum distance
 from fractal:</source>
         <translation>距分形的最大距离:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4481"/>
-        <location filename="../qt/ui_dock_effects.h" line="4130"/>
+        <location filename="../qt/dock_effects.ui" line="4642"/>
+        <location filename="../qt/ui_dock_effects.h" line="4246"/>
         <source>Number of random
 lights:</source>
         <translation>随机光源数量:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4498"/>
-        <location filename="../qt/ui_dock_effects.h" line="4135"/>
+        <location filename="../qt/dock_effects.ui" line="4659"/>
+        <location filename="../qt/ui_dock_effects.h" line="4251"/>
         <source>Place random light center by mouse</source>
         <translation>用鼠标随机放置光源中心</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4532"/>
-        <location filename="../qt/ui_dock_effects.h" line="4143"/>
+        <location filename="../qt/dock_effects.ui" line="4693"/>
+        <location filename="../qt/ui_dock_effects.h" line="4259"/>
         <source>Distribution radius
 of lights:</source>
         <translation>光源分布半径:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4717"/>
-        <location filename="../qt/ui_dock_effects.h" line="4190"/>
+        <location filename="../qt/dock_effects.ui" line="4878"/>
+        <location filename="../qt/ui_dock_effects.h" line="4306"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;First iteration taken for orbit trap calculation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;第一次迭代用于轨道捕获计算&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4984"/>
-        <location filename="../qt/ui_dock_effects.h" line="4233"/>
+        <location filename="../qt/dock_effects.ui" line="5159"/>
+        <location filename="../qt/ui_dock_effects.h" line="4353"/>
         <source>Softness:</source>
         <translation>柔软度:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5136"/>
-        <location filename="../qt/ui_dock_effects.h" line="4262"/>
+        <location filename="../qt/dock_effects.ui" line="5311"/>
+        <location filename="../qt/ui_dock_effects.h" line="4382"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Last iteration taken for orbit trap calculation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;最后一次迭代用于轨道捕获计算&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4676"/>
-        <location filename="../qt/ui_dock_effects.h" line="4178"/>
+        <location filename="../qt/dock_effects.ui" line="4837"/>
+        <location filename="../qt/ui_dock_effects.h" line="4294"/>
         <source>Minimum iteration:</source>
         <translation>最小迭代次数:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4794"/>
-        <location filename="../qt/ui_dock_effects.h" line="4207"/>
+        <location filename="../qt/dock_effects.ui" line="4969"/>
+        <location filename="../qt/ui_dock_effects.h" line="4327"/>
         <source>Intensity on surface:</source>
         <translation>表面强度:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5152"/>
-        <location filename="../qt/ui_dock_effects.h" line="4265"/>
+        <location filename="../qt/dock_effects.ui" line="5327"/>
+        <location filename="../qt/ui_dock_effects.h" line="4385"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Size of visible lights (scale is logarithmic)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;可见光的大小(对数刻度)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4827"/>
-        <location filename="../qt/ui_dock_effects.h" line="4211"/>
+        <location filename="../qt/dock_effects.ui" line="5002"/>
+        <location filename="../qt/ui_dock_effects.h" line="4331"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Brightness of visible lights. It is volumetric effect.&lt;/p&gt;&lt;p&gt;Quality of this effect can by controled by &lt;span style=&quot; font-style:italic;&quot;&gt;Effects / Volumetric / Custom DE step multiplier for volumetric effects&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;可见光的亮度。这是一种体积效果。&lt;/p&gt;&lt;p&gt;此效果的质量可通过&lt;span style=&quot; font-style:italic;&quot;&gt;效果 / 体积 / 自定义体积效果的 DE 步长乘数&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4801"/>
-        <location filename="../qt/ui_dock_effects.h" line="4208"/>
+        <location filename="../qt/dock_effects.ui" line="4976"/>
+        <location filename="../qt/ui_dock_effects.h" line="4328"/>
         <source>Visibility of glow (volumetric effect):</source>
         <translation>发光可见性(体积效应):</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4938"/>
-        <location filename="../qt/ui_dock_effects.h" line="4229"/>
+        <location filename="../qt/dock_effects.ui" line="5113"/>
+        <location filename="../qt/ui_dock_effects.h" line="4349"/>
         <source>Shape:</source>
         <translation>形状:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4743"/>
-        <location filename="../qt/ui_dock_effects.h" line="4193"/>
+        <location filename="../qt/dock_effects.ui" line="4904"/>
+        <location filename="../qt/ui_dock_effects.h" line="4309"/>
         <source>Shape size:</source>
         <translation>形状尺寸:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4761"/>
-        <location filename="../qt/ui_dock_effects.h" line="4197"/>
+        <location filename="../qt/dock_effects.ui" line="4936"/>
+        <location filename="../qt/ui_dock_effects.h" line="4317"/>
         <source>Point</source>
         <translation>点</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4766"/>
-        <location filename="../qt/ui_dock_effects.h" line="4198"/>
+        <location filename="../qt/dock_effects.ui" line="4941"/>
+        <location filename="../qt/ui_dock_effects.h" line="4318"/>
         <source>Line</source>
         <translation>线条</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4771"/>
-        <location filename="../qt/ui_dock_effects.h" line="4199"/>
+        <location filename="../qt/dock_effects.ui" line="4946"/>
+        <location filename="../qt/ui_dock_effects.h" line="4319"/>
         <source>Circle</source>
         <translation>圆圈</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4776"/>
-        <location filename="../qt/ui_dock_effects.h" line="4200"/>
+        <location filename="../qt/dock_effects.ui" line="4951"/>
+        <location filename="../qt/ui_dock_effects.h" line="4320"/>
         <source>Square</source>
         <translation>正方形</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4781"/>
-        <location filename="../qt/ui_dock_effects.h" line="4201"/>
+        <location filename="../qt/dock_effects.ui" line="4956"/>
+        <location filename="../qt/ui_dock_effects.h" line="4321"/>
         <source>Sphere</source>
         <translation>球体</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4786"/>
-        <location filename="../qt/ui_dock_effects.h" line="4202"/>
+        <location filename="../qt/dock_effects.ui" line="4961"/>
+        <location filename="../qt/ui_dock_effects.h" line="4322"/>
         <source>Cube</source>
         <translation>立方体</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4961"/>
-        <location filename="../qt/ui_dock_effects.h" line="4231"/>
+        <location filename="../qt/dock_effects.ui" line="5136"/>
+        <location filename="../qt/ui_dock_effects.h" line="4351"/>
         <source>Shape rotation:</source>
         <translation>形状旋转:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5184"/>
-        <location filename="../qt/ui_dock_effects.h" line="4270"/>
+        <location filename="../qt/dock_effects.ui" line="5359"/>
+        <location filename="../qt/ui_dock_effects.h" line="4390"/>
         <source>Relative thickness:</source>
         <translation>相对厚度:</translation>
     </message>
@@ -10202,24 +10319,24 @@ of lights:</source>
         <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;可见光的亮度&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4690"/>
-        <location filename="../qt/ui_dock_effects.h" line="4182"/>
+        <location filename="../qt/dock_effects.ui" line="4851"/>
+        <location filename="../qt/ui_dock_effects.h" line="4298"/>
         <source>Maximum iteration:</source>
         <translation>最大迭代次数:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4582"/>
-        <location filename="../qt/ui_dock_effects.h" line="4155"/>
+        <location filename="../qt/dock_effects.ui" line="4743"/>
+        <location filename="../qt/ui_dock_effects.h" line="4271"/>
         <source>Penetrating</source>
         <translation>穿透</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4697"/>
-        <location filename="../qt/dock_effects.ui" line="4704"/>
-        <location filename="../qt/dock_effects.ui" line="5191"/>
-        <location filename="../qt/ui_dock_effects.h" line="4184"/>
-        <location filename="../qt/ui_dock_effects.h" line="4187"/>
-        <location filename="../qt/ui_dock_effects.h" line="4272"/>
+        <location filename="../qt/dock_effects.ui" line="4858"/>
+        <location filename="../qt/dock_effects.ui" line="4865"/>
+        <location filename="../qt/dock_effects.ui" line="5366"/>
+        <location filename="../qt/ui_dock_effects.h" line="4300"/>
+        <location filename="../qt/ui_dock_effects.h" line="4303"/>
+        <location filename="../qt/ui_dock_effects.h" line="4392"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Position of orbit trap point&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;轨道捕获点的位置&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -10782,73 +10899,73 @@ Do you want to enable hybrid fractals or boolean mode?</source>
     <name>cDockImageAdjustments</name>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="14"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="681"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="683"/>
         <source>Form</source>
         <translation>形态</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="92"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="697"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="699"/>
         <source>Image resolution</source>
         <translation>图像分辨率</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="177"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="711"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="713"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Height of rendered image in pixel&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;渲染图像的高度(像素)&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="200"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="714"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="716"/>
         <source>Image width:</source>
         <translation>图片宽度:</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="164"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="709"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="711"/>
         <source>Image height:</source>
         <translation>图像高度:</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="148"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="707"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="709"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Width of rendered image in pixel&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;渲染图像的宽度(像素)&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="193"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="713"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="715"/>
         <source>Image proportion:</source>
         <translation>图像比例:</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="123"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="701"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="703"/>
         <source>×2</source>
         <translation>×2</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="37"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="685"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="687"/>
         <source>Load</source>
         <translation>加载</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="47"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="689"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="691"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="57"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="693"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="695"/>
         <source>Reset</source>
         <translation>重置</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="133"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="705"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="707"/>
         <source>÷2</source>
         <translation>÷2</translation>
     </message>
@@ -10858,363 +10975,381 @@ Do you want to enable hybrid fractals or boolean mode?</source>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="217"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="715"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="717"/>
         <source>Free</source>
         <translation>自由</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="222"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="716"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="718"/>
         <source>1:1</source>
         <translation>0.0423611111111111</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="227"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="717"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="719"/>
         <source>4:3</source>
         <translation>0.16875</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="232"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="718"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="720"/>
         <source>3:2</source>
         <translation>0.126388888888888</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="237"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="719"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="721"/>
         <source>16:9</source>
         <translation>0.672916666666666</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="242"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="720"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="722"/>
         <source>16:10</source>
         <translation>0.673611111111111</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="247"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="721"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="723"/>
         <source>2:1</source>
         <translation>0.0840277777777777</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="257"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="727"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="729"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt;Enable anti-aliasing (supersampling) to reduce jagged edges and shimmering.&lt;/p&gt; &lt;p&gt;How it works: - Renders multiple subpixel samples per pixel and averages them. - “Number of samples (n × n)” sets the subpixel grid; total samples per pixel = n² (e.g., 2 × 2 = 4 samples).&lt;/p&gt; &lt;p&gt;Notes: - Improves edge smoothness and animation stability (less flicker). - Increases render time approximately proportional to n². - Uncheck to disable anti-aliasing entirely.&lt;/p&gt; &lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt;启用抗锯齿(超采样),减少锯齿边缘与闪烁。&lt;/p&gt; &lt;p&gt;工作原理:- 每个像素渲染多个子像素样本并取平均值。- &quot;样本数量(n × n)&quot;设置子像素网格;单个像素总样本数 = n²(例如,2 × 2 = 4个样本)。&lt;/p&gt; &lt;p&gt;备注:- 提升边缘平滑度与动画稳定性(减少闪烁)。- 渲染耗时大约与 n² 成正比。- 取消勾选将完全关闭抗锯齿。&lt;/p&gt; &lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="260"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="729"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="731"/>
         <source>Anti-aliasin&amp;g</source>
         <translation>抗锯齿&amp;g</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="289"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="730"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="732"/>
         <source>Number of samples (n x n):</source>
         <translation>样本数量(n×n):</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="302"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="732"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="734"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt;Set the anti-aliasing sample grid size (n).&lt;/p&gt; &lt;p&gt;Each pixel is sampled on an n × n subpixel grid and averaged; total samples per pixel = n².&lt;/p&gt; &lt;p&gt;Notes: - 1 = no supersampling (fastest). - Higher n reduces jagged edges and shimmering but increases render time roughly by n². - Takes effect only when Anti-aliasing is enabled.&lt;/p&gt; &lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt;设置抗锯齿采样网格大小 (n)。&lt;/p&gt; &lt;p&gt;每个像素在 n × n 子像素网格上采样并平均；每像素总采样数 = n²。&lt;/p&gt; &lt;p&gt;注意：- 1 = 超采样关闭（最快）。- 较大的 n 减少锯齿和闪烁，但渲染时间约按 n² 增加。- 仅在启用抗锯齿时生效。&lt;/p&gt; &lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="324"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="742"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="744"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt;Select the total number of OpenCL anti-aliasing samples per pixel.&lt;/p&gt; &lt;p&gt;Use in OpenCL anti-aliasing mode only. Higher values reduce jaggies and shimmering but increase render time roughly proportionally.&lt;/p&gt; &lt;p&gt;Options (samples/pixel): 5, 9, 45, 81, 405, 729.&lt;/p&gt; &lt;p&gt;Notes: - Effective only when OpenCL AA is enabled; the regular “n × n” grid is ignored in this mode. - With “Adaptive (faster)” enabled, fewer samples may be used in low-detail areas.&lt;/p&gt; &lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt;选择每像素 OpenCL 抗锯齿的总采样数。&lt;/p&gt; &lt;p&gt;仅用于 OpenCL 抗锯齿模式。值越大锯齿和闪烁越少，但渲染时间大致按比例增加。&lt;/p&gt; &lt;p&gt;选项（采样/像素）：5、9、45、81、405、729。&lt;/p&gt; &lt;p&gt;注意：- 仅在启用 OpenCL AA 时有效；该模式下忽略常规“n × n”网格。- 启用“自适应（更快）”时，低细节区域可能使用较少采样。&lt;/p&gt; &lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="328"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="734"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="736"/>
         <source>5</source>
         <translation>5</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="333"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="735"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="737"/>
         <source>9</source>
         <translation>9</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="338"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="736"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="738"/>
         <source>45</source>
         <translation>45</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="343"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="737"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="739"/>
         <source>81</source>
         <translation>81</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="348"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="738"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="740"/>
         <source>405</source>
         <translation>405</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="353"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="739"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="741"/>
         <source>729</source>
         <translation>729</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="364"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="744"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="746"/>
         <source>Number of samples (OpenCL mode):</source>
         <translation>样本数量(OpenCL 模式):</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="374"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="746"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="748"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Adaptive anti-aliasing (OpenCL): vary samples per pixel based on image detail to speed up rendering.&lt;/p&gt;&lt;p&gt;Behavior: - Uses fewer samples in flat/low-contrast areas; uses up to the selected maximum near edges and fine detail. - Usually faster with minimal quality loss, but may increase noise or flicker in animations.&lt;/p&gt;&lt;p&gt;Notes: - Effective only in OpenCL anti-aliasing mode; ignored in regular n × n CPU AA. - “Number of samples (OpenCL mode)” sets the maximum samples per pixel.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;自适应抗锯齿（OpenCL）：根据图像细节改变每像素采样数以加快渲染。&lt;/p&gt;&lt;p&gt;行为：- 在平坦/低对比区域使用较少采样；在边缘和细部附近使用直到所选最大值。- 通常以极小质量损失获得更快速度，但可能增加动画中的噪点或闪烁。&lt;/p&gt;&lt;p&gt;注意：- 仅在 OpenCL 抗锯齿模式下有效；常规 n × n CPU AA 时忽略。“采样数（OpenCL 模式）”设置每像素最大采样数。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="377"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="748"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="750"/>
         <source>Adaptive (faster)</source>
         <translation>自适应(速度更快)</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="389"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="750"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="752"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When this option is enabled, the fractal appearance is maintained at all resolutions. &lt;/p&gt;&lt;p&gt;The fractal detail level will be automatically adjusted to match any change of image resolution. &lt;/p&gt;&lt;p&gt;For instance, if the resolution is doubled then the detail level will be reduced by half.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用此选项后,分形外观在所有分辨率下均保持不变。&lt;/p&gt;&lt;p&gt;分形细节级别将自动调整以匹配图像分辨率的任何变化。&lt;/p&gt;&lt;p&gt;例如,如果分辨率加倍,则细节级别将减半。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="392"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="752"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="754"/>
         <source>Connect fractal detail level with image resolution</source>
         <translation>关联分形细节层级与图像分辨率</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="399"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="754"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="756"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Presets for rendered image size&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;渲染图像尺寸预设&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="402"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="756"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="758"/>
         <source>Presets</source>
         <translation>预设</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="431"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="758"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="760"/>
         <source>&lt;p&gt;Sets the image resolution to preset 1 (default 720x480; right-click the button to change the stored value).&lt;/p&gt;</source>
         <translation>&lt;p&gt;将图像分辨率设为预设 1（默认 720x480；右键点击按钮可更改存储值）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="447"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="762"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="764"/>
         <source>&lt;p&gt;Sets the image resolution to preset 2 (default 1280x720; right-click the button to change the stored value).&lt;/p&gt;</source>
         <translation>&lt;p&gt;将图像分辨率设为预设 2（默认 1280x720；右键点击按钮可更改存储值）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="463"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="766"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="768"/>
         <source>&lt;p&gt;Sets the image resolution to preset 9 (default 1600x1200; right-click the button to change the stored value).&lt;/p&gt;</source>
         <translation>&lt;p&gt;将图像分辨率设为预设 9（默认 1600x1200；右键点击按钮可更改存储值）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="479"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="770"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="772"/>
         <source>&lt;p&gt;Sets the image resolution to preset 3 (default 1920x1080; right-click the button to change the stored value).&lt;/p&gt;</source>
         <translation>&lt;p&gt;将图像分辨率设为预设 3（默认 1920x1080；右键点击按钮可更改存储值）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="495"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="774"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="776"/>
         <source>&lt;p&gt;Sets the image resolution to preset 4 (default 2560x1440; right-click the button to change the stored value).&lt;/p&gt;</source>
         <translation>&lt;p&gt;将图像分辨率设为预设 4（默认 2560x1440；右键点击按钮可更改存储值）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="511"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="778"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="780"/>
         <source>&lt;p&gt;Sets the image resolution to preset 5 (default 4096x2160; right-click the button to change the stored value).&lt;/p&gt;</source>
         <translation>&lt;p&gt;将图像分辨率设为预设 5（默认 4096x2160；右键点击按钮可更改存储值）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="527"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="782"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="784"/>
         <source>&lt;p&gt;Sets the image resolution to preset 6 (default 7680x4320; right-click the button to change the stored value).&lt;/p&gt;</source>
         <translation>&lt;p&gt;将图像分辨率设为预设 6（默认 7680x4320；右键点击按钮可更改存储值）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="543"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="786"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="788"/>
         <source>&lt;p&gt;Sets the image resolution to preset 7 (default 320x240; right-click the button to change the stored value).&lt;/p&gt;</source>
         <translation>&lt;p&gt;将图像分辨率设为预设 7（默认 320x240；右键点击按钮可更改存储值）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="559"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="790"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="792"/>
         <source>&lt;p&gt;Sets the image resolution to preset 8 (default 800x600; right-click the button to change the stored value).&lt;/p&gt;</source>
         <translation>&lt;p&gt;将图像分辨率设为预设 8（默认 800x600；右键点击按钮可更改存储值）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="583"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="794"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="796"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables rendering of stereoscopic images and animations for viewing with 3D glasses.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用立体图像和动画渲染,以便使用 3D 眼镜观看。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="615"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="797"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="799"/>
         <source>Distance between eyes</source>
         <translation>两眼之间的距离</translation>
     </message>
     <message>
+        <location filename="../qt/dock_image_adjustments.ui" line="622"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="807"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Defines how stereoscopic image will be rendered.&lt;/p&gt;&lt;p&gt;Left-right - View for left eye will be rendered on the left side of the image. View for right eye will be on the right side.&lt;/p&gt;&lt;p&gt;Top-bottom - View for left eye will be rendered on the top half of the image. View for right eye will be on the bottom half of the image.&lt;/p&gt;&lt;p&gt;Anaglyph red/cyan - Image will be rendered as an anaglyph dedicated for red/cyan 3D glasses. Using this option it is possible to edit the fractal with 3D view directly in the application window using regular display.  Cheap 3D glasses are all that is required. For fractal exploration it is recommended to not use SSAO ambient occlusion, because it is rendered in 2 passes (try to use &amp;quot;Fast&amp;quot; ambient occlusion).&lt;/p&gt;&lt;p&gt;Left eye only / Right eye only - Only the view for one eye will be rendered, as a full image with the set resolution. It is the same image as the corresponding half of the Left - right mode, so both eyes can be rendered separately (e.g. on two computers).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;定义立体图像的渲染方式。&lt;/p&gt;&lt;p&gt;左右 - 左眼视图渲染在图像左侧,右眼视图渲染在图像右侧。&lt;/p&gt;&lt;p&gt;上下 - 左眼视图渲染在图像上半部分,右眼视图渲染在图像下半部分。&lt;/p&gt;&lt;p&gt;红/青立体 - 图像将渲染为专为红/青 3D 眼镜设计的立体图像。使用此选项,可以直接在应用程序窗口中使用普通显示器编辑分形 3D 视图。只需一副廉价的 3D 眼镜即可。建议不要使用 SSAO 环境光遮蔽进行分形探索,因为它需要两次渲染(请尝试使用&quot;快速&quot;环境光遮蔽)。&lt;/p&gt;&lt;p&gt;仅左眼 / 仅右眼 - 只渲染一只眼的视图，输出为设定分辨率的完整图像。该图像与左右模式中对应的半幅图像相同，因此可以分别渲染两只眼（例如在两台计算机上）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <location filename="../qt/dock_image_adjustments.ui" line="626"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="798"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="800"/>
         <source>Left - right</source>
         <translation>左右</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="631"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="799"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="801"/>
         <source>Top - bottom</source>
         <translation>自上而下</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="636"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="800"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="802"/>
         <source>Anaglyph - red/cyan</source>
         <translation>立体图像 - 红/青</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="674"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="812"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="641"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="803"/>
+        <source>Left eye only</source>
+        <translation>仅左眼</translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_image_adjustments.ui" line="646"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="804"/>
+        <source>Right eye only</source>
+        <translation>仅右眼</translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_image_adjustments.ui" line="684"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="817"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The distance between two virtual eyes. Higher values make the 3D effect more intense. &lt;/p&gt;&lt;p&gt;The optimal distance between eyes is about 1%-5% of the distance to the viewed object. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;双眼之间的距离。数值越高,3D效果越强烈。&lt;/p&gt;&lt;p&gt;最佳双眼距离约为被观看物体距离的1%-5%。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="644"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="805"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="654"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="810"/>
         <source>Mode:</source>
         <translation>模式:</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="34"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="683"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="685"/>
         <source>&lt;p&gt;Loads settings from a selected fractal file into all parameters of the Image adjustments window.&lt;/p&gt;</source>
         <translation>&lt;p&gt;从所选分形文件加载设置到图像调整窗口的所有参数。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="44"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="687"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="689"/>
         <source>Saves all parameters of the Image adjustments window to a selected file.</source>
         <translation>将图像调整窗口的所有参数保存到所选文件。</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="54"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="691"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="693"/>
         <source>Restores all parameters of the Image adjustments window to their default values.</source>
         <translation>将图像调整窗口的所有参数恢复为默认值。</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="64"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="695"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="697"/>
         <source>Opens the user manual with the description of this part of the interface.</source>
         <translation>打开用户手册并显示此界面部分的说明。</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="120"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="699"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="701"/>
         <source>Multiplies both the image width and height by 2.</source>
         <translation>将图像宽高各乘以 2。</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="130"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="703"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="705"/>
         <source>Divides both the image width and height by 2.</source>
         <translation>将图像宽高各除以 2。</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="213"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="724"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="726"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Force image proportion. When a proportion is selected, the image width is calculated automatically from the current height. The &apos;Free&apos; option allows to set the width manually.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;强制图像比例。选择比例后，图像宽度由当前高度自动计算。“Free”选项允许手动设置宽度。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="657"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="807"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="667"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="812"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Swaps left and right eye on rendered image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;交换渲染图像中的左右眼。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="660"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="809"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="670"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="814"/>
         <source>Swap eyes</source>
         <translation>交换双眼</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="667"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="810"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="677"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="815"/>
         <source>Infinite distance correction</source>
         <translation>无限距离校正</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="687"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="815"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="697"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="820"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Adjusts the appearance of the 3D effect for the furthest objects (or background). If the value of this parameter is higher then the background objects will appear further away. &lt;/p&gt;&lt;p&gt;As an example, the optimal value of this parameter for a 24 inch display could be about 0.4. For bigger display this value should be lower. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;调整最远处物体(或背景)的 3D 效果。此参数值越高,背景物体看起来就越远。&lt;/p&gt;&lt;p&gt;例如,对于 24 英寸显示器,此参数的最佳值约为 0.4。对于更大的显示器,此值应降低。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="717"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="820"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="727"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="825"/>
         <source>&lt;p&gt;Calculates the distance between the eyes as 5% of the current distance from the camera to the fractal.&lt;/p&gt;</source>
         <translation>&lt;p&gt;将两眼中距计算为当前相机到分形距离的 5%。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="720"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="822"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="730"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="827"/>
         <source>Calculate optimal distance
 between eyes</source>
         <translation>计算两眼之间的最佳距离</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="731"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="824"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="741"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="829"/>
         <source>Image quality presets</source>
         <translation>图像质量预设</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="769"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="828"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="779"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="833"/>
         <source>Normal</source>
         <translation>普通</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="782"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="830"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="792"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="835"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A fast preset but with low quality.&lt;/p&gt;&lt;p&gt;Ambient occlusion is turned off.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;快速预设,但画质较低。&lt;/p&gt;&lt;p&gt;环境光遮蔽已关闭。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="785"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="832"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="795"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="837"/>
         <source>Low
 (no ambient occlusion)</source>
         <translation>低(无环境光遮蔽)</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="799"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="835"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="809"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="840"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The highest quality preset and the slowest.&lt;/p&gt;&lt;p&gt;Ambient occlusion is turned on in Multiple Rays mode. Raymarching step is decreased to 0.2 to reduce fractal calculation errors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;最高画质预设,但速度最慢。&lt;/p&gt;&lt;p&gt;多光线模式下开启环境光遮蔽。光线步进步长减小至 0.2,以减少分形计算误差。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="802"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="837"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="812"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="842"/>
         <source> High
 (HQ ambient occlusion
 accurate raymarching)</source>
@@ -11223,88 +11358,86 @@ accurate raymarching)</source>
 精确光线步进)</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="817"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="841"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="827"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="846"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This is the fastest preset but with the lowest quality.&lt;/p&gt;&lt;p&gt;Shadows, ambient occlusion and raytraced reflections are turned off. Detail level is decreased to 0.5.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;这是速度最快的预设,但画质最低。&lt;/p&gt;&lt;p&gt;阴影、环境光遮蔽和光线追踪反射已关闭。细节级别降低至 0.5。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="820"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="843"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="830"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="848"/>
         <source>Very low
 (no shadows
 no ambient occlusion)</source>
         <translation>非常低(无阴影,无环境光遮蔽)</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="834"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="847"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="844"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="852"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Adjustments for image colors. Can be changed after rendering&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;调整图像颜色。渲染后可以更改&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="837"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="849"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="847"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="854"/>
         <source>Picture</source>
         <translation>图片</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="869"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="851"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="879"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="856"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Contrast of image&lt;/p&gt;&lt;p&gt;Use &lt;span style=&quot; font-style:italic;&quot;&gt;apply changes&lt;/span&gt; button to update image&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;图像对比度&lt;/p&gt;&lt;p&gt;使用&lt;span style=&quot; font-style:italic;&quot;&gt;应用更改&lt;/span&gt;按钮更新图像&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="897"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="856"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="907"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="861"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gamma of image&lt;/p&gt;&lt;p&gt;Use &lt;span style=&quot; font-style:italic;&quot;&gt;apply changes&lt;/span&gt; button to update image&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;图像的伽玛值&lt;/p&gt;&lt;p&gt;使用&lt;span style=&quot; font-style:italic;&quot;&gt;应用更改&lt;/span&gt;按钮更新图像&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="947"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="865"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="957"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="870"/>
         <source>Gamma:</source>
         <translation>伽马值:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="925"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="861"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="935"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="866"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Brightness of image&lt;/p&gt;&lt;p&gt;Use &lt;span style=&quot; font-style:italic;&quot;&gt;apply changes&lt;/span&gt; button to update image&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;图像亮度&lt;/p&gt;&lt;p&gt;使用&lt;span style=&quot; font-style:italic;&quot;&gt;应用更改&lt;/span&gt;按钮更新图像&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_image_adjustments.ui" line="586"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="796"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="798"/>
         <source>S&amp;tereoscopic rendering</source>
         <translation>立体渲染 (&amp;T)</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="622"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="803"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Defines how stereoscopic image will be rendered.&lt;/p&gt;&lt;p&gt;Left-right - View for left eye will be rendered on the left side of the image. View for right eye will be on the right side.&lt;/p&gt;&lt;p&gt;Top-bottom - View for left eye will be rendered on the top half of the image. View for right eye will be on the bottom half of the image.&lt;/p&gt;&lt;p&gt;Anaglyph red/cyan - Image will be rendered as an anaglyph dedicated for red/cyan 3D glasses. Using this option it is possible to edit the fractal with 3D view directly in the application window using regular display.  Cheap 3D glasses are all that is required. For fractal exploration it is recommended to not use SSAO ambient occlusion, because it is rendered in 2 passes (try to use &amp;quot;Fast&amp;quot; ambient occlusion).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;定义立体图像的渲染方式。&lt;/p&gt;&lt;p&gt;左右 - 左眼视图渲染在图像左侧,右眼视图渲染在图像右侧。&lt;/p&gt;&lt;p&gt;上下 - 左眼视图渲染在图像上半部分,右眼视图渲染在图像下半部分。&lt;/p&gt;&lt;p&gt;红/青立体 - 图像将渲染为专为红/青 3D 眼镜设计的立体图像。使用此选项,可以直接在应用程序窗口中使用普通显示器编辑分形 3D 视图。只需一副廉价的 3D 眼镜即可。建议不要使用 SSAO 环境光遮蔽进行分形探索,因为它需要两次渲染(请尝试使用&quot;快速&quot;环境光遮蔽)。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;定义立体图像的渲染方式。&lt;/p&gt;&lt;p&gt;左右 - 左眼视图渲染在图像左侧,右眼视图渲染在图像右侧。&lt;/p&gt;&lt;p&gt;上下 - 左眼视图渲染在图像上半部分,右眼视图渲染在图像下半部分。&lt;/p&gt;&lt;p&gt;红/青立体 - 图像将渲染为专为红/青 3D 眼镜设计的立体图像。使用此选项,可以直接在应用程序窗口中使用普通显示器编辑分形 3D 视图。只需一副廉价的 3D 眼镜即可。建议不要使用 SSAO 环境光遮蔽进行分形探索,因为它需要两次渲染(请尝试使用&quot;快速&quot;环境光遮蔽)。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="766"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="826"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="776"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="831"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Normal quality preset.&lt;/p&gt;&lt;p&gt;Ambient occlusion is turned on in Screen Space Ambient Occlusion (SSAO) mode.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;普通画质预设。&lt;/p&gt;&lt;p&gt;环境光遮蔽已在屏幕空间环境光遮蔽 (SSAO) 模式下启用。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="954"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="866"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="964"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="871"/>
         <source>Brightness:</source>
         <translation>亮度:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="961"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="867"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="971"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="872"/>
         <source>Contrast:</source>
         <translation>对比:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="968"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="868"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="978"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="873"/>
         <source>Saturation</source>
         <translation>饱和度</translation>
     </message>
@@ -11313,113 +11446,113 @@ no ambient occlusion)</source>
         <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;高动态范围效果。降低最亮像素的亮度,防止过饱和。&lt;/p&gt;&lt;p&gt;使用&lt;span style=&quot; font-style:italic;&quot;&gt;应用更改&lt;/span&gt;按钮更新图像。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="1008"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="877"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="1018"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="882"/>
         <source>High Dynamic Range (HDR)</source>
         <translation>高动态范围 (HDR)</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="1015"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="879"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="1025"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="884"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Apply changes of image colors&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;应用图像颜色更改&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="1018"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="881"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="1028"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="886"/>
         <source>Apply changes</source>
         <translation>更改</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="1032"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="882"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="1042"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="887"/>
         <source>Camera</source>
         <translation>相机</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="1065"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="885"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="1075"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="890"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Field of view of camera. Higher value gives wider view.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;相机视野范围。数值越高,视野越宽广。&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="1085"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="894"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="1095"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="899"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type of perspective projection.&lt;/p&gt;&lt;p&gt;- Three-point perspective  projection, has two vanishing points on the horizon line and one on zenith or nadir&lt;/p&gt;&lt;p&gt;- Fish eye - simulates fish eye camera. &lt;span style=&quot; font-style:italic;&quot;&gt;Field of view&lt;/span&gt; = 1.0 corresponds to 180 degree&lt;/p&gt;&lt;p&gt;- Equirectangular - is dedicated to render 360 degree panoramas. Image proportion should be set to 2:1 and &lt;span style=&quot; font-style:italic;&quot;&gt;Field of view&lt;/span&gt; = 1.0&lt;/p&gt;&lt;p&gt;- Fulldome - is dedicated to render images for displaying in fulldome.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;透视投影类型。&lt;/p&gt;&lt;p&gt;- 三点透视投影,在地平线上有两个消失点,在天顶或天底处有一个消失点。&lt;/p&gt;&lt;p&gt;- 鱼眼 - 模拟鱼眼相机。&lt;span style=&quot; font-style:italic;&quot;&gt;视场角&lt;/span&gt; = 1.0 对应 180 度。&lt;/p&gt;&lt;p&gt;- 等距柱状投影 - 专用于渲染 360 度全景图。图像比例应设置为 2:1,&lt;span style=&quot; font-style:italic;&quot;&gt;视场角&lt;/span&gt; = 1.0。&lt;/p&gt;&lt;p&gt;- 全景投影 - 专用于渲染用于在全景屏幕上显示的图像。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="1055"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="883"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="1065"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="888"/>
         <source>Field of view (degrees):</source>
         <translation>视场角(度):</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="981"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="870"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="991"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="875"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Saturation of image&lt;/p&gt;&lt;p&gt;Use &lt;span style=&quot; font-style:italic;&quot;&gt;apply changes&lt;/span&gt; button to update image&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;图像饱和度&lt;/p&gt;&lt;p&gt;使用&lt;span style=&quot; font-style:italic;&quot;&gt;应用更改&lt;/span&gt;按钮更新图像&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="1005"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="875"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="1015"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="880"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt;Enable High Dynamic Range (HDR) tone mapping to preserve highlight and shadow detail.&lt;/p&gt; &lt;p&gt;What it does: - Compresses very bright pixels to prevent clipping/oversaturation. - Improves perceived contrast while retaining details.&lt;/p&gt; &lt;p&gt;Notes: - Post-effect on the rendered image; it doesn’t change scene lighting. - Works together with Brightness/Contrast/Gamma and Saturation controls.&lt;/p&gt; &lt;p&gt;Use &lt;span style=&quot; font-style:italic;&quot;&gt;Apply changes&lt;/span&gt; to update the image.&lt;/p&gt; &lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt;启用高动态范围(HDR)色调映射,保留高光与阴影细节。&lt;/p&gt; &lt;p&gt;功能说明:- 压缩极亮像素,防止溢色/过饱和。- 在保留细节的同时提升视觉对比度。&lt;/p&gt; &lt;p&gt;备注:- 属于渲染图像的后期效果,不会修改场景光照。- 和亮度/对比度/伽马、饱和度控件协同生效。&lt;/p&gt; &lt;p&gt;点击&lt;span style=&quot; font-style:italic;&quot;&gt;应用更改&lt;/span&gt;更新图像。&lt;/p&gt; &lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="1089"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="888"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="1099"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="893"/>
         <source>Three-point perspective</source>
         <translation>三点透视</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="1094"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="889"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="1104"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="894"/>
         <source>Fish eye</source>
         <translation>鱼眼</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="1099"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="890"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="1109"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="895"/>
         <source>Equirectangular</source>
         <translation>等距柱状投影</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="1104"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="891"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="1114"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="896"/>
         <source>Fulldome</source>
         <translation>穹顶全屏模式</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="1072"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="887"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="1082"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="892"/>
         <source>Perspective type:</source>
         <translation>透视类型:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="1114"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="897"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="1124"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="902"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;For compatibility of coordinate system with old Mandelbulber v. 1.21 .fract files&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;为了与旧版 Mandelbulber v. 1.21 的 .fract 文件兼容,坐标系进行了调整&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.ui" line="1117"/>
-        <location filename="../qt/ui_dock_image_adjustments.h" line="899"/>
+        <location filename="../qt/dock_image_adjustments.ui" line="1127"/>
+        <location filename="../qt/ui_dock_image_adjustments.h" line="904"/>
         <source>Coordinate system like in Mandelbulber v1.21</source>
         <translation>类似 Mandelbulber v1.21 中的坐标系</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.cpp" line="379"/>
+        <location filename="../qt/dock_image_adjustments.cpp" line="388"/>
         <source>Change preset</source>
         <translation>更改预设</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.cpp" line="399"/>
+        <location filename="../qt/dock_image_adjustments.cpp" line="408"/>
         <source>Edit resolution preset</source>
         <translation>编辑分辨率预设</translation>
     </message>
     <message>
-        <location filename="../qt/dock_image_adjustments.cpp" line="400"/>
+        <location filename="../qt/dock_image_adjustments.cpp" line="409"/>
         <source>Type new preset in format WIDTHxHEIGHT</source>
         <translation>输入格式为 宽x高 的新预设</translation>
     </message>
@@ -13817,68 +13950,76 @@ of raymarching steps</source>
         <translation>分形迭代次数直方图</translation>
     </message>
     <message>
-        <location filename="../qt/dock_statistics.ui" line="82"/>
-        <location filename="../qt/ui_dock_statistics.h" line="163"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Histogram of fractal iteration count.&lt;/b&gt; For every point evaluated by the distance estimation along the traced rays, the program records the iteration at which the fractal formula stopped (bailout iteration).&lt;/p&gt;&lt;p&gt;X axis: iteration count, from 0 up to the last non-empty bin. The range is limited by the Maximum iterations value; samples that reach this limit fall into an overflow bin which is not drawn.&lt;/p&gt;&lt;p&gt;Y axis: number of samples per bin, normalized so that the most common value fills the plot height.&lt;/p&gt;&lt;p&gt;Text overlay: min and max are the 0.3 and 99.7 percentiles of the distribution, mode is the most common value, avg is the average iteration count per evaluated point.&lt;/p&gt;&lt;p&gt;Values close to the maximum indicate interior points or thin surface details that use the whole iteration budget.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;分形迭代次数直方图。&lt;/b&gt; 对沿追踪光线被距离估计评估的每个点，程序记录分形公式停止的迭代（逃逸迭代）。&lt;/p&gt;&lt;p&gt;X 轴：迭代次数，从 0 到最后一个非空分箱。范围受“最大迭代次数”限制；达到该限制的样本落入不绘制溢出的分箱。&lt;/p&gt;&lt;p&gt;Y 轴：每分箱样本数，归一化使最常见的值填满图表高度。&lt;/p&gt;&lt;p&gt;文字叠加：min 和 max 为分布的 0.3 和 99.7 百分位，mode 为众数，avg 为每个评估点的平均迭代次数。&lt;/p&gt;&lt;p&gt;接近最大值的值表示内部点或耗尽全部迭代预算的薄表面细节。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;分形迭代次数直方图。&lt;/b&gt; 对沿追踪光线被距离估计评估的每个点，程序记录分形公式停止的迭代（逃逸迭代）。&lt;/p&gt;&lt;p&gt;X 轴：迭代次数，从 0 到最后一个非空分箱。范围受“最大迭代次数”限制；达到该限制的样本落入不绘制溢出的分箱。&lt;/p&gt;&lt;p&gt;Y 轴：每分箱样本数，归一化使最常见的值填满图表高度。&lt;/p&gt;&lt;p&gt;文字叠加：min 和 max 为分布的 0.3 和 99.7 百分位，mode 为众数，avg 为每个评估点的平均迭代次数。&lt;/p&gt;&lt;p&gt;接近最大值的值表示内部点或耗尽全部迭代预算的薄表面细节。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_statistics.ui" line="105"/>
-        <location filename="../qt/ui_dock_statistics.h" line="166"/>
+        <location filename="../qt/ui_dock_statistics.h" line="167"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Histogram of ray-marching step count&lt;/b&gt; (green bars): shows how many distance estimation steps were needed to trace each ray. See the chart below for details.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;光线推进步数直方图&lt;/b&gt;（绿色柱）：显示追踪每条光线所需的距离估计步数。详情见下方图表。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_statistics.ui" line="108"/>
-        <location filename="../qt/ui_dock_statistics.h" line="168"/>
+        <location filename="../qt/ui_dock_statistics.h" line="169"/>
         <source>Histogram of ray-marching step count</source>
         <translation>光线步进采样步数直方图</translation>
     </message>
     <message>
-        <location filename="../qt/dock_statistics.ui" line="130"/>
-        <location filename="../qt/ui_dock_statistics.h" line="170"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Histogram of ray-marching step count.&lt;/b&gt; Each traced ray (primary rays as well as reflection and refraction bounces) contributes one sample: the number of distance estimation evaluations made before the surface was found or the maximum raymarching steps limit was reached.&lt;/p&gt;&lt;p&gt;X axis: step count, up to 1000 bins; rays needing more steps fall into an overflow bin which is not drawn.&lt;/p&gt;&lt;p&gt;Y axis: number of rays per bin, normalized so that the most common value fills the plot height.&lt;/p&gt;&lt;p&gt;Text overlay: min and max are the 0.3 and 99.7 percentiles of the distribution, mode is the most common step count, avg is the average number of steps per ray.&lt;/p&gt;&lt;p&gt;A long right tail means the scene is expensive to trace, for example because of large scene depth, low DE factor or volumetric effects.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;光线推进步数直方图。&lt;/b&gt; 每条追踪的光线（主光线以及反射/折射弹射）贡献一个样本：在找到表面或达到最大光线推进步数之前执行的距离估计评估次数。&lt;/p&gt;&lt;p&gt;X 轴：步数，最多 1000 个分箱；需要更多步数的光线落入不绘制溢出的分箱。&lt;/p&gt;&lt;p&gt;Y 轴：每分箱光线数，归一化使最常见的值填满图表高度。&lt;/p&gt;&lt;p&gt;文字叠加：min 和 max 为分布的 0.3 和 99.7 百分位，mode 为众数步数，avg 为每光线平均步数。&lt;/p&gt;&lt;p&gt;右侧长尾表示场景追踪开销大，例如场景深度大、DE 因子低或存在体积效果。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;光线推进步数直方图。&lt;/b&gt; 每条追踪的光线（主光线以及反射/折射弹射）贡献一个样本：在找到表面或达到最大光线推进步数之前执行的距离估计评估次数。&lt;/p&gt;&lt;p&gt;X 轴：步数，最多 1000 个分箱；需要更多步数的光线落入不绘制溢出的分箱。&lt;/p&gt;&lt;p&gt;Y 轴：每分箱光线数，归一化使最常见的值填满图表高度。&lt;/p&gt;&lt;p&gt;文字叠加：min 和 max 为分布的 0.3 和 99.7 百分位，mode 为众数步数，avg 为每光线平均步数。&lt;/p&gt;&lt;p&gt;右侧长尾表示场景追踪开销大，例如场景深度大、DE 因子低或存在体积效果。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_statistics.ui" line="82"/>
+        <location filename="../qt/ui_dock_statistics.h" line="163"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Histogram of fractal iteration count.&lt;/b&gt; For every point evaluated by the distance estimation along the traced rays, the program records the iteration at which the fractal formula stopped (bailout iteration).&lt;/p&gt;&lt;p&gt;X axis: iteration count, from 0 up to the 99.7 percentile of the distribution, so that a short tail of extreme values does not squash the chart. Bins beyond this limit are not drawn; an arrow at the right edge of the plot marks them. The whole range is limited by the Maximum iterations value; samples that reach this limit fall into an overflow bin which is not drawn.&lt;/p&gt;&lt;p&gt;Y axis: number of samples per bin, normalized so that the most common value fills the plot height.&lt;/p&gt;&lt;p&gt;Text overlay: min is the 0.3 percentile of the distribution, mode is the most common value, max is the highest iteration count actually recorded, avg is the average iteration count per evaluated point.&lt;/p&gt;&lt;p&gt;Values close to the maximum indicate interior points or thin surface details that use the whole iteration budget.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;分形迭代次数直方图&lt;/b&gt;：对沿追踪光线经距离估算评估的每个点，程序记录分形公式停止时的迭代次数（逃逸迭代）。&lt;/p&gt;&lt;p&gt;X 轴：迭代次数，从 0 到分布的 99.7 百分位，以免一小段极端值长尾把图表压扁。超过此限制的桶不绘制；图表右边缘的箭头标记它们。整个范围受最大迭代次数值限制；达到该限制的样本落入不绘制的溢出桶。&lt;/p&gt;&lt;p&gt;Y 轴：每个桶的样本数，按最常见的值填满图表高度归一化。&lt;/p&gt;&lt;p&gt;叠加文字：min 为分布的 0.3 百分位，mode 为最常见的值，max 为实际记录到的最高迭代次数，avg 为每个被评估点的平均迭代次数。&lt;/p&gt;&lt;p&gt;接近最大值的表示内部点或耗尽全部迭代预算的细薄表面细节。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_statistics.ui" line="130"/>
+        <location filename="../qt/ui_dock_statistics.h" line="171"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Histogram of ray-marching step count.&lt;/b&gt; Each traced ray (primary rays as well as reflection and refraction bounces) contributes one sample: the number of distance estimation evaluations made before the surface was found or the maximum raymarching steps limit was reached.&lt;/p&gt;&lt;p&gt;X axis: step count, from 0 up to the 99.7 percentile of the distribution, so that a short tail of long rays does not squash the chart. Bins beyond this limit are not drawn; an arrow at the right edge of the plot marks them. The chart has 1000 bins in total; rays needing more steps fall into an overflow bin which is not drawn.&lt;/p&gt;&lt;p&gt;Y axis: number of rays per bin, normalized so that the most common value fills the plot height.&lt;/p&gt;&lt;p&gt;Text overlay: min is the 0.3 percentile of the distribution, mode is the most common step count, max is the highest step count actually recorded, avg is the average number of steps per ray.&lt;/p&gt;&lt;p&gt;A long right tail means the scene is expensive to trace, for example because of large scene depth, low DE factor or volumetric effects.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;光线推进步数直方图&lt;/b&gt;：每条追踪的光线（主光线以及反射和折射弹射）贡献一个样本：在找到表面或达到最大 raymarching 步数限制之前进行的距离估计评估次数。&lt;/p&gt;&lt;p&gt;X 轴：步数，从 0 到分布的 99.7 百分位，以免一小段长光线尾把图表压扁。超过此限制的桶不绘制；图表右边缘的箭头标记它们。图表共有 1000 个桶；需要更多步数的光线落入不绘制的溢出桶。&lt;/p&gt;&lt;p&gt;Y 轴：每个桶的光线数，按最常见的值填满图表高度归一化。&lt;/p&gt;&lt;p&gt;叠加文字：min 为分布的 0.3 百分位，mode 为最常见的步数，max 为实际记录到的最高步数，avg 为每条光线的平均步数。&lt;/p&gt;&lt;p&gt;右侧长尾表示场景追踪代价高，例如场景深度大、DE 因子低或有体积效果。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_statistics.ui" line="147"/>
-        <location filename="../qt/ui_dock_statistics.h" line="202"/>
+        <location filename="../qt/ui_dock_statistics.h" line="204"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rendering statistics collected during the current frame:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Total number of iterations:&lt;/b&gt; sum of all fractal formula iterations executed while evaluating points along the traced rays.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Number of iterations per pixel:&lt;/b&gt; the total divided by the number of rendered pixels.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Number of iterations per second:&lt;/b&gt; the total divided by the elapsed rendering time; a measure of the rendering performance.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Distance estimation algorithm:&lt;/b&gt; name of the algorithm used to calculate the distance to the fractal surface.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Percentage of wrong distance estimations:&lt;/b&gt; share of rays whose surface hit was deeper than ten percent of the expected distance threshold, which means the distance estimation overshot the surface; high values indicate possible shading artifacts.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Distance of camera to fractal surface:&lt;/b&gt; estimated distance from the camera position to the nearest fractal surface; recalculated when rendering starts or the camera is moved, and used to scale the camera navigation step to the scene size.&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;当前帧收集到的渲染统计信息：&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;总迭代次数：&lt;/b&gt; 沿追踪光线评估各点时执行的全部分形公式迭代次数之和。&lt;/li&gt;&lt;li&gt;&lt;b&gt;每像素迭代次数：&lt;/b&gt; 总数除以已渲染像素数。&lt;/li&gt;&lt;li&gt;&lt;b&gt;每秒迭代次数：&lt;/b&gt; 总数除以渲染用时；衡量渲染性能。&lt;/li&gt;&lt;li&gt;&lt;b&gt;距离估计算法：&lt;/b&gt; 计算到分形表面距离所用的算法名称。&lt;/li&gt;&lt;li&gt;&lt;b&gt;错误距离估计百分比：&lt;/b&gt; 命中表面深度超出预期距离阈值百分之十的光线占比，意味着距离估计冲过了表面；高值表示可能出现着色瑕疵。&lt;/li&gt;&lt;li&gt;&lt;b&gt;相机到分形表面的距离：&lt;/b&gt; 从相机位置到最近分形表面的估计距离；在开始渲染或移动相机时重算，用于按场景大小缩放相机导航步长。&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_statistics.ui" line="172"/>
-        <location filename="../qt/ui_dock_statistics.h" line="175"/>
+        <location filename="../qt/ui_dock_statistics.h" line="177"/>
         <source>Total number of iterations</source>
         <translation>总迭代次数</translation>
     </message>
     <message>
         <location filename="../qt/dock_statistics.ui" line="177"/>
-        <location filename="../qt/ui_dock_statistics.h" line="177"/>
+        <location filename="../qt/ui_dock_statistics.h" line="179"/>
         <source>Number of iterations per pixel</source>
         <translation>每个像素的迭代次数</translation>
     </message>
     <message>
         <location filename="../qt/dock_statistics.ui" line="182"/>
-        <location filename="../qt/ui_dock_statistics.h" line="179"/>
+        <location filename="../qt/ui_dock_statistics.h" line="181"/>
         <source>Number of iterations per second</source>
         <translation>每秒迭代次数</translation>
     </message>
     <message>
         <location filename="../qt/dock_statistics.ui" line="187"/>
-        <location filename="../qt/ui_dock_statistics.h" line="181"/>
+        <location filename="../qt/ui_dock_statistics.h" line="183"/>
         <source>Distance estimation algorithm</source>
         <translation>距离估计算法</translation>
     </message>
     <message>
         <location filename="../qt/dock_statistics.ui" line="192"/>
-        <location filename="../qt/ui_dock_statistics.h" line="183"/>
+        <location filename="../qt/ui_dock_statistics.h" line="185"/>
         <source>Percentage of wrong distance estimations</source>
         <translation>错误距离估计占比</translation>
     </message>
     <message>
         <location filename="../qt/dock_statistics.ui" line="197"/>
-        <location filename="../qt/ui_dock_statistics.h" line="185"/>
+        <location filename="../qt/ui_dock_statistics.h" line="187"/>
         <source>Distance of the camera to the surface</source>
         <translation>相机到表面的距离</translation>
     </message>
@@ -13888,7 +14029,7 @@ of raymarching steps</source>
     </message>
     <message>
         <location filename="../qt/dock_statistics.ui" line="202"/>
-        <location filename="../qt/ui_dock_statistics.h" line="173"/>
+        <location filename="../qt/ui_dock_statistics.h" line="175"/>
         <source>Value</source>
         <translation>值</translation>
     </message>
@@ -13898,11 +14039,11 @@ of raymarching steps</source>
         <location filename="../qt/dock_statistics.ui" line="217"/>
         <location filename="../qt/dock_statistics.ui" line="227"/>
         <location filename="../qt/dock_statistics.ui" line="232"/>
-        <location filename="../qt/ui_dock_statistics.h" line="190"/>
         <location filename="../qt/ui_dock_statistics.h" line="192"/>
         <location filename="../qt/ui_dock_statistics.h" line="194"/>
         <location filename="../qt/ui_dock_statistics.h" line="196"/>
         <location filename="../qt/ui_dock_statistics.h" line="198"/>
+        <location filename="../qt/ui_dock_statistics.h" line="200"/>
         <source>0</source>
         <translation>0</translation>
     </message>
@@ -13976,28 +14117,28 @@ of raymarching steps</source>
 <context>
     <name>cFlightAnimation</name>
     <message>
-        <location filename="../src/animation_flight.cpp" line="306"/>
+        <location filename="../src/animation_flight.cpp" line="309"/>
         <source>waiting %1 seconds</source>
         <translation>等待 %1 秒</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="403"/>
+        <location filename="../src/animation_flight.cpp" line="409"/>
         <source>Recording flight animation. Frame: </source>
         <translation>录制漫游动画。帧: </translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="411"/>
+        <location filename="../src/animation_flight.cpp" line="417"/>
         <source>Paused. Frame: </source>
         <translation>暂停。帧: </translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="593"/>
-        <location filename="../src/animation_flight.cpp" line="595"/>
+        <location filename="../src/animation_flight.cpp" line="599"/>
+        <location filename="../src/animation_flight.cpp" line="601"/>
         <source>preview</source>
         <translation>预览</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="1231"/>
+        <location filename="../src/animation_flight.cpp" line="1262"/>
         <source>Refreshing animation frames</source>
         <translation>刷新动画帧</translation>
     </message>
@@ -14786,29 +14927,44 @@ for 4D fractals</source>
         <translation>更改颜色数量……</translation>
     </message>
     <message>
-        <location filename="../qt/gradient_edit_widget.cpp" line="591"/>
+        <location filename="../qt/gradient_edit_widget.cpp" line="592"/>
+        <source>Shift hue ...</source>
+        <translation>偏移色相 ...</translation>
+    </message>
+    <message>
+        <location filename="../qt/gradient_edit_widget.cpp" line="593"/>
         <source>Grab colors from image ...</source>
         <translation>从图像拾取颜色……</translation>
     </message>
     <message>
-        <location filename="../qt/gradient_edit_widget.cpp" line="592"/>
+        <location filename="../qt/gradient_edit_widget.cpp" line="594"/>
         <source>Load colors from file ...</source>
         <translation>从文件加载颜色……</translation>
     </message>
     <message>
-        <location filename="../qt/gradient_edit_widget.cpp" line="593"/>
+        <location filename="../qt/gradient_edit_widget.cpp" line="595"/>
         <source>Save colors to file ...</source>
         <translation>将颜色保存到文件...</translation>
     </message>
     <message>
-        <location filename="../qt/gradient_edit_widget.cpp" line="594"/>
+        <location filename="../qt/gradient_edit_widget.cpp" line="596"/>
         <source>Copy</source>
         <translation>复制</translation>
     </message>
     <message>
-        <location filename="../qt/gradient_edit_widget.cpp" line="595"/>
+        <location filename="../qt/gradient_edit_widget.cpp" line="597"/>
         <source>Paste</source>
         <translation>粘贴</translation>
+    </message>
+    <message>
+        <location filename="../qt/gradient_edit_widget.cpp" line="730"/>
+        <source>Shift hue</source>
+        <translation>偏移色相</translation>
+    </message>
+    <message>
+        <location filename="../qt/gradient_edit_widget.cpp" line="731"/>
+        <source>Shift hue of all colors in gradient (degrees):</source>
+        <translation>偏移渐变中所有颜色的色相（度）:</translation>
     </message>
 </context>
 <context>
@@ -14875,22 +15031,22 @@ for 4D fractals</source>
 </translation>
     </message>
     <message>
-        <location filename="../src/headless.cpp" line="349"/>
+        <location filename="../src/headless.cpp" line="350"/>
         <source>Total number of iters</source>
         <translation>迭代总数</translation>
     </message>
     <message>
-        <location filename="../src/headless.cpp" line="353"/>
+        <location filename="../src/headless.cpp" line="354"/>
         <source>Number of iters / pixel</source>
         <translation>每像素迭代次数</translation>
     </message>
     <message>
-        <location filename="../src/headless.cpp" line="358"/>
+        <location filename="../src/headless.cpp" line="359"/>
         <source>Number of iters / second</source>
         <translation>每秒迭代次数</translation>
     </message>
     <message>
-        <location filename="../src/headless.cpp" line="363"/>
+        <location filename="../src/headless.cpp" line="364"/>
         <source>Percentage of wrong DE</source>
         <translation>错误DE占比</translation>
     </message>
@@ -14907,7 +15063,7 @@ for 4D fractals</source>
     <name>cImageSaveDialog</name>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="14"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="590"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="604"/>
         <source>Save Image</source>
         <translation>保存图像</translation>
     </message>
@@ -14917,7 +15073,7 @@ for 4D fractals</source>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="57"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="596"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="610"/>
         <source>Image Settings</source>
         <translation>图像设置</translation>
     </message>
@@ -14929,30 +15085,30 @@ for 4D fractals</source>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="91"/>
         <location filename="../qt/image_save_dialog.ui" line="414"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="599"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="642"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="613"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="656"/>
         <source>Image Channel</source>
         <translation>图像通道</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="98"/>
         <location filename="../qt/image_save_dialog.ui" line="332"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="600"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="629"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="614"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="643"/>
         <source>Quality</source>
         <translation>质量</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="105"/>
         <location filename="../qt/image_save_dialog.ui" line="346"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="601"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="631"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="615"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="645"/>
         <source>Postfix</source>
         <translation>后缀</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="112"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="602"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="616"/>
         <source>Color</source>
         <translation>颜色</translation>
     </message>
@@ -14968,17 +15124,17 @@ for 4D fractals</source>
         <location filename="../qt/image_save_dialog.ui" line="541"/>
         <location filename="../qt/image_save_dialog.ui" line="560"/>
         <location filename="../qt/image_save_dialog.ui" line="586"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="603"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="609"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="615"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="633"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="644"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="649"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="655"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="660"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="666"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="670"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="675"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="617"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="623"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="629"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="647"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="658"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="663"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="669"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="674"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="680"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="684"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="689"/>
         <source>8 bit</source>
         <translation>8 位</translation>
     </message>
@@ -14994,17 +15150,17 @@ for 4D fractals</source>
         <location filename="../qt/image_save_dialog.ui" line="546"/>
         <location filename="../qt/image_save_dialog.ui" line="565"/>
         <location filename="../qt/image_save_dialog.ui" line="591"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="604"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="610"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="616"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="634"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="645"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="650"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="656"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="661"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="667"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="671"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="676"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="618"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="624"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="630"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="648"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="659"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="664"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="670"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="675"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="681"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="685"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="690"/>
         <source>16 bit</source>
         <translation>16 位</translation>
     </message>
@@ -15020,217 +15176,237 @@ for 4D fractals</source>
         <location filename="../qt/image_save_dialog.ui" line="551"/>
         <location filename="../qt/image_save_dialog.ui" line="570"/>
         <location filename="../qt/image_save_dialog.ui" line="596"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="605"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="611"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="617"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="635"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="646"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="651"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="657"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="662"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="668"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="672"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="677"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="619"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="625"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="631"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="649"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="660"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="665"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="671"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="676"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="682"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="686"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="691"/>
         <source>32 bit</source>
         <translation>32 位</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="148"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="608"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="622"/>
         <source>Alpha</source>
         <translation>alpha</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="181"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="614"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="628"/>
         <source>Z Buffer</source>
         <translation>Z缓冲区</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="219"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="620"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="634"/>
         <source>Z-buffer options</source>
         <translation>Z缓冲区选项</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="240"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="621"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="635"/>
         <source>Invert z-buffer</source>
         <translation>反转深度缓冲</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="247"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="622"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="636"/>
         <source>Logarithmic scale</source>
         <translation>对数缩放</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="254"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="623"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="637"/>
         <source>Use contant depth range</source>
         <translation>使用连续深度范围</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="278"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="624"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="638"/>
         <source>maximum z-depth</source>
         <translation>最大z轴深度</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="285"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="625"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="639"/>
         <source>minimum z-depth</source>
         <translation>最小z轴深度</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="306"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="626"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="640"/>
         <source>Optional Image Channels</source>
         <translation>可选图像通道</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="339"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="630"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="644"/>
         <source>Global illumination</source>
         <translation>全局光照</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="447"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="648"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="662"/>
         <source>Shadows</source>
         <translation>阴影</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="680"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="685"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="699"/>
         <source>Save stereoscopic left and right images in separate files
 (stereoscopic mode has to be &quot;left-right&quot;)</source>
         <translation>将立体左右图像分别保存到不同的文件中(立体模式必须为&quot;左-右&quot;)</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="695"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="688"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="702"/>
         <source>JPEG XL effort:</source>
         <translation>JPEG XL 编码器功耗：</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="702"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="690"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="704"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Encoder effort from 1 (fastest) to 9 (smallest file). The encoder runs multi-threaded, so even high effort values are usable on modern CPUs.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;编码器功耗，从 1（最快）到 9（文件最小）。编码器多线程运行，在现代 CPU 上高功耗值也可用。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="715"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="692"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="706"/>
         <source>JPEG XL distance:</source>
         <translation>JPEG XL 距离：</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="722"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="694"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="708"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Butteraugli distance: lower means higher quality. 1.0 is visually lossless, values close to 0.0 are near-lossless. Ignored when lossless mode is enabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Butteraugli 距离：越小质量越高。1.0 为视觉无损，接近 0.0 的值近乎无损。启用无损模式时忽略。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="738"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="696"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="710"/>
         <source>JPEG XL HDR mode:</source>
         <translation>JPEG XL HDR 模式：</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="745"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="702"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="716"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR: image stored with 8 or 16 bit precision and sRGB transfer function.&lt;/p&gt;&lt;p&gt;Float HDR: full 32 bit values matching the screen (brightness, contrast, saturation, hdr and gamma adjustments applied), highlights above 1.0 are kept, like an EXR file. Viewers tone-map them to the display.&lt;/p&gt;&lt;p&gt;PQ BT.2100: screen matched values converted with the SMPTE ST 2084 curve for HDR displays, using the SDR white point below.&lt;/p&gt;&lt;p&gt;Only affects the color channel with 32 bit quality; data channels (zbuffer, normals, ...) are always stored linear.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR：图像以 8 或 16 位精度和 sRGB 传输函数存储。&lt;/p&gt;&lt;p&gt;Float HDR：与屏幕匹配的完整 32 位值（已应用亮度、对比度、饱和度、hdr 和 gamma 调整），高于 1.0 的高光被保留，如同 EXR 文件。查看器会将其色调映射到显示器。&lt;/p&gt;&lt;p&gt;PQ BT.2100：与屏幕匹配的值使用 SMPTE ST 2084 曲线为 HDR 显示器转换，采用下方的 SDR 白点。&lt;/p&gt;&lt;p&gt;仅影响 32 位质量的色通道；数据通道（zbuffer、法线……）始终以线性存储。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qt/image_save_dialog.ui" line="754"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="712"/>
+        <source>Float HDR (32 bit, screen matched)</source>
+        <translation>浮点 HDR（32 位，与屏幕一致）</translation>
+    </message>
+    <message>
+        <location filename="../qt/image_save_dialog.ui" line="807"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="724"/>
+        <source>PNG compression level:</source>
+        <translation>PNG 压缩级别:</translation>
+    </message>
+    <message>
+        <location filename="../qt/image_save_dialog.ui" line="814"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="726"/>
+        <source>&lt;p&gt;zlib compression level of the saved PNG images, from 0 (no compression, fastest saving, largest files) to 9 (smallest files, slowest saving). 6 is the libpng default. The image data is lossless at every level.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;所保存 PNG 图像的 zlib 压缩级别，从 0（不压缩，保存最快，文件最大）到 9（文件最小，保存最慢）。6 是 libpng 的默认值。任何级别下图像数据都是无损的。&lt;/p&gt;</translation>
+    </message>
+    <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR: image stored with 8 or 16 bit precision and sRGB transfer function.&lt;/p&gt;&lt;p&gt;Float linear: full 32 bit scene linear values (may exceed 1.0), like an EXR file. Viewers tone-map them to the display.&lt;/p&gt;&lt;p&gt;PQ BT.2100: values converted with the SMPTE ST 2084 curve for HDR displays, using the SDR white point below.&lt;/p&gt;&lt;p&gt;Only affects the color channel with 32 bit quality; data channels (zbuffer, normals, ...) are always stored linear.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR：图像以 8 或 16 位精度和 sRGB 传输函数存储。&lt;/p&gt;&lt;p&gt;浮点线性：完整 32 位场景线性值（可超过 1.0），如同 EXR 文件。查看器会将其色调映射到显示器。&lt;/p&gt;&lt;p&gt;PQ BT.2100：使用 SMPTE ST 2084 曲线为 HDR 显示器转换值，采用下方的 SDR 白点。&lt;/p&gt;&lt;p&gt;仅影响 32 位质量的色通道；数据通道（zbuffer、法线……）始终以线性存储。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR：图像以 8 或 16 位精度和 sRGB 传输函数存储。&lt;/p&gt;&lt;p&gt;浮点线性：完整 32 位场景线性值（可超过 1.0），如同 EXR 文件。查看器会将其色调映射到显示器。&lt;/p&gt;&lt;p&gt;PQ BT.2100：使用 SMPTE ST 2084 曲线为 HDR 显示器转换值，采用下方的 SDR 白点。&lt;/p&gt;&lt;p&gt;仅影响 32 位质量的色通道；数据通道（zbuffer、法线……）始终以线性存储。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="749"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="697"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="711"/>
         <source>SDR (8/16 bit, sRGB)</source>
         <translation>SDR（8/16 位，sRGB）</translation>
     </message>
     <message>
-        <location filename="../qt/image_save_dialog.ui" line="754"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="698"/>
         <source>Float linear (32 bit, scene HDR)</source>
-        <translation>浮点线性（32 位，场景 HDR）</translation>
+        <translation type="vanished">浮点线性（32 位，场景 HDR）</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="759"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="699"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="713"/>
         <source>PQ BT.2100 (32 bit, display HDR)</source>
         <translation>PQ BT.2100（32 位，显示 HDR）</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="767"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="704"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="718"/>
         <source>JPEG XL SDR white (nits):</source>
         <translation>JPEG XL SDR 白点（尼特）：</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="774"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="706"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="720"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Display luminance that a scene linear value of 1.0 is mapped to in PQ mode. Typical values are 203 (PQ SDR reference) or 100 (legacy).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PQ 模式下场景线性值 1.0 映射到的显示亮度。典型值为 203（PQ SDR 基准）或 100（传统）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="793"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="708"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="722"/>
         <source>Save JPEG XL in lossless mode (overrides distance)</source>
         <translation>以无损模式保存 JPEG XL（覆盖距离）</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="800"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="709"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="723"/>
         <source>Append alpha to image (JPEG XL)</source>
         <translation>将 alpha 追加到图像（JPEG XL）</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="532"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="664"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="678"/>
         <source>Following channels are only rendered on demand
 and will only be present after enabling and re-render.</source>
         <translation>以下通道仅按需渲染,启用并重新渲染后才会生效。</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="688"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="687"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="701"/>
         <source>Save fractal settings together with the image</source>
         <translation>将分形设置与图像一起保存</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="480"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="654"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="668"/>
         <source>Surface Normal</source>
         <translation>表面法线</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="393"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="639"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="653"/>
         <source>Specular</source>
         <translation>镜面</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="407"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="641"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="655"/>
         <source>World</source>
         <translation>世界</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="379"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="637"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="651"/>
         <source>Diffuse</source>
         <translation>扩散</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="54"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="592"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="606"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;JPG&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The quality value will be ignored, since JPG only supports 8 bit precision.&lt;/p&gt;&lt;p&gt;Every image channel will be saved as a separate file with appended postfix.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;PNG&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The quality value can be 8 bit or 16 bit (32 bit will result in 16 bit precision).&lt;/p&gt;&lt;p&gt;Every image channel will be saved as a separate file. &lt;/p&gt;&lt;p&gt;Only exception can be alpha channel:&lt;/p&gt;&lt;p&gt;If both Color and Alpha channel are selected and &amp;quot;Append alpha to image (only PNG and TIFF)&amp;quot;, then color + alpha will be saved to a RGBA image with quality and postfix of color row.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;TIFF&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The quality value can be 8 bit, 16 bit or 32 bit.&lt;/p&gt;&lt;p&gt;Every image channel will be saved as a separate file. &lt;/p&gt;&lt;p&gt;Only exception can be alpha channel:&lt;/p&gt;&lt;p&gt;If both Color and Alpha channel are selected and &amp;quot;Append alpha to image (only PNG and TIFF)&amp;quot;, then color + alpha will be saved to a RGBA image with quality and postfix of color row.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;JPEG XL&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The quality value can be 8 bit, 16 bit or 32 bit. 32 bit stores full float precision and preserves HDR values above 1.0.&lt;/p&gt;&lt;p&gt;Every image channel will be saved as a separate file. &lt;/p&gt;&lt;p&gt;Only exception can be alpha channel:&lt;/p&gt;&lt;p&gt;If both Color and Alpha channel are selected and &amp;quot;Append alpha to image (JPEG XL)&amp;quot;, then color + alpha will be saved to a RGBA image with quality and postfix of color row.&lt;/p&gt;&lt;p&gt;Extra options: encoder effort, distance, lossless mode and HDR mode (SDR, float linear or PQ BT.2100 with the configured SDR white point).&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;HDR (Radiance)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The quality value is ignored, the RGBE format has a fixed precision (shared exponent per pixel).&lt;/p&gt;&lt;p&gt;The color channel stores the scene linear image, so values above 1.0 are kept and no gamma correction is applied.&lt;/p&gt;&lt;p&gt;The format has no alpha channel, so every image channel (including alpha) is saved as a separate file.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;EXR&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The quality value can be 16 bit or 32 bit (8 bit will result in 16 bit precision).&lt;/p&gt;&lt;p&gt;The postfix will be ignored since all image channels will be saved to one file.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;JPG&lt;/span&gt;&lt;/p&gt;&lt;p&gt;质量值将被忽略，因为 JPG 仅支持 8 位精度。&lt;/p&gt;&lt;p&gt;每个图像通道将以附加后缀单独保存为文件。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;PNG&lt;/span&gt;&lt;/p&gt;&lt;p&gt;质量值可为 8 位或 16 位（32 位将转为 16 位精度）。&lt;/p&gt;&lt;p&gt;每个图像通道将以单独文件保存。 &lt;/p&gt;&lt;p&gt;唯一例外可能是 Alpha 通道：&lt;/p&gt;&lt;p&gt;如果同时选择颜色和 Alpha 通道并启用“将 alpha 追加到图像（仅 PNG 和 TIFF）”，则颜色 + alpha 将按颜色行的质量和后缀保存为 RGBA 图像。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;TIFF&lt;/span&gt;&lt;/p&gt;&lt;p&gt;质量值可为 8、16 或 32 位。&lt;/p&gt;&lt;p&gt;每个图像通道将以单独文件保存。 &lt;/p&gt;&lt;p&gt;唯一例外可能是 Alpha 通道：&lt;/p&gt;&lt;p&gt;如果同时选择颜色和 Alpha 通道并启用“将 alpha 追加到图像（仅 PNG 和 TIFF）”，则颜色 + alpha 将按颜色行的质量和后缀保存为 RGBA 图像。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;JPEG XL&lt;/span&gt;&lt;/p&gt;&lt;p&gt;质量值可为 8、16 或 32 位。32 位存储完整浮点精度并保留大于 1.0 的 HDR 值。&lt;/p&gt;&lt;p&gt;每个图像通道将以单独文件保存。 &lt;/p&gt;&lt;p&gt;唯一例外可能是 Alpha 通道：&lt;/p&gt;&lt;p&gt;如果同时选择颜色和 Alpha 通道并启用“将 alpha 追加到图像（JPEG XL）”，则颜色 + alpha 将按颜色行的质量和后缀保存为 RGBA 图像。&lt;/p&gt;&lt;p&gt;额外选项：编码器功耗、距离、无损模式和 HDR 模式（SDR、浮点线性或 PQ BT.2100，使用配置的 SDR 白点）。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;HDR (Radiance)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;质量值被忽略，RGBE 格式精度固定（每像素共享指数）。&lt;/p&gt;&lt;p&gt;颜色通道存储场景线性图像，因此大于 1.0 的值会保留且不应用伽马校正。&lt;/p&gt;&lt;p&gt;该格式没有 Alpha 通道，因此每个图像通道（包括 Alpha）都单独保存为文件。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;EXR&lt;/span&gt;&lt;/p&gt;&lt;p&gt;质量值可为 16 或 32 位（8 位将转为 16 位精度）。&lt;/p&gt;&lt;p&gt;后缀将被忽略，因为所有图像通道保存到同一文件。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="78"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="597"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="611"/>
         <source>These settings affect &quot;Save as JPG/PNG/EXR/TIFF/JPEG XL/HDR&quot; actions
  and saving animation frames.</source>
         <translation>这些设置影响“另存为 JPG/PNG/EXR/TIFF/JPEG XL/HDR”操作
@@ -15238,43 +15414,43 @@ and will only be present after enabling and re-render.</source>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="386"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="638"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="652"/>
         <source>World Normal</source>
         <translation>世界法线</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="578"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="674"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="688"/>
         <source>Not denoised</source>
         <translation>未去噪</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="616"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="680"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="694"/>
         <source>Misc Image Settings</source>
         <translation>其他图像设置</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="666"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="683"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="697"/>
         <source>Use linear colorspace (only EXR)</source>
         <translation>使用线性色彩空间(仅限 EXR)</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="659"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="682"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="696"/>
         <source>JPEG quality:</source>
         <translation>JPEG 质量:</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="673"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="684"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="698"/>
         <source>Save each channel in separate folder</source>
         <translation>将每个通道保存在单独的文件夹中</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="642"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="681"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="695"/>
         <source>Append alpha to image (only PNG and TIFF)</source>
         <translation>为图像添加透明通道(仅限PNG和TIFF格式)</translation>
     </message>
@@ -15282,44 +15458,44 @@ and will only be present after enabling and re-render.</source>
 <context>
     <name>cInterface</name>
     <message>
-        <location filename="../src/interface.cpp" line="2014"/>
-        <location filename="../src/interface.cpp" line="2037"/>
+        <location filename="../src/interface.cpp" line="2015"/>
+        <location filename="../src/interface.cpp" line="2038"/>
         <source>Fractals (*.txt *.fract)</source>
         <translation>分形文件(*.txt *.fract)</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2019"/>
+        <location filename="../src/interface.cpp" line="2020"/>
         <source>Save settings from %1</source>
         <translation>保存设置(%1)</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2042"/>
+        <location filename="../src/interface.cpp" line="2043"/>
         <source>Load settings to %1</source>
         <translation>将设置载入到 %1</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2174"/>
+        <location filename="../src/interface.cpp" line="2188"/>
         <source>Cleaning up</source>
         <translation>清理</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2175"/>
+        <location filename="../src/interface.cpp" line="2189"/>
         <source>Do you want to clean up settings?
 It will take a while</source>
         <translation>您想清理设置吗?这需要一些时间</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2196"/>
+        <location filename="../src/interface.cpp" line="2210"/>
         <source>Image auto-saved to %1</source>
         <translation>图像自动保存至 %1</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2288"/>
+        <location filename="../src/interface.cpp" line="2306"/>
         <source>Missing texture</source>
         <translation>纹理缺失</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2291"/>
+        <location filename="../src/interface.cpp" line="2309"/>
         <source>Parameter %1
 uses texture file
 %2
@@ -15334,42 +15510,42 @@ What you would like to do?</source>
 想要执行什么操作？</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2294"/>
+        <location filename="../src/interface.cpp" line="2312"/>
         <source>Use default</source>
         <translation>使用默认值</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2295"/>
+        <location filename="../src/interface.cpp" line="2313"/>
         <source>Select file...</source>
         <translation>选择文件...</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2296"/>
+        <location filename="../src/interface.cpp" line="2314"/>
         <source>Search...</source>
         <translation>搜索...</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2297"/>
+        <location filename="../src/interface.cpp" line="2315"/>
         <source>Ignore</source>
         <translation>忽略</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2321"/>
+        <location filename="../src/interface.cpp" line="2339"/>
         <source>Images (*.jpg *.jpeg *.png *.bmp *.hdr)</source>
         <translation>图片(*.jpg *.jpeg *.png *.bmp *.hdr)</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2325"/>
+        <location filename="../src/interface.cpp" line="2343"/>
         <source>Select file for %1</source>
         <translation>选择文件 %1</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2371"/>
+        <location filename="../src/interface.cpp" line="2389"/>
         <source>Some files of the same were found:</source>
         <translation>找到一些相似的文件：</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2372"/>
+        <location filename="../src/interface.cpp" line="2390"/>
         <source>Select one from proposed files</source>
         <translation>从建议的文件中选择一个</translation>
     </message>
@@ -15377,52 +15553,52 @@ What you would like to do?</source>
 <context>
     <name>cKeyframeAnimation</name>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="442"/>
-        <location filename="../src/animation_keyframes.cpp" line="444"/>
+        <location filename="../src/animation_keyframes.cpp" line="481"/>
+        <location filename="../src/animation_keyframes.cpp" line="483"/>
         <source>Keyframe
 previews</source>
         <translation>关键帧预览</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="447"/>
-        <location filename="../src/animation_keyframes.cpp" line="448"/>
+        <location filename="../src/animation_keyframes.cpp" line="486"/>
+        <location filename="../src/animation_keyframes.cpp" line="487"/>
         <source>Frames/keyframe</source>
         <translation>每关键帧帧数</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="452"/>
-        <location filename="../src/animation_keyframes.cpp" line="453"/>
+        <location filename="../src/animation_keyframes.cpp" line="491"/>
+        <location filename="../src/animation_keyframes.cpp" line="492"/>
         <source>Camera speed [units/frame]</source>
         <translation>相机速度 [单位/帧]</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1267"/>
+        <location filename="../src/animation_keyframes.cpp" line="1341"/>
         <source>Refreshing animation frames</source>
         <translation>刷新动画帧</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1697"/>
+        <location filename="../src/animation_keyframes.cpp" line="1778"/>
         <source>Exporting keyframes to flight</source>
         <translation>正在将关键帧导出为漫游</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1896"/>
+        <location filename="../src/animation_keyframes.cpp" line="1977"/>
         <source>Audio</source>
         <translation>声音</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="2040"/>
+        <location filename="../src/animation_keyframes.cpp" line="2121"/>
         <source>Camera distance from selected keyframe: %1</source>
         <translation>相机与选定关键帧的距离:%1</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="2424"/>
-        <location filename="../src/animation_keyframes.cpp" line="2426"/>
+        <location filename="../src/animation_keyframes.cpp" line="2505"/>
+        <location filename="../src/animation_keyframes.cpp" line="2507"/>
         <source>Frame: 000000</source>
         <translation>帧:000000</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="2429"/>
+        <location filename="../src/animation_keyframes.cpp" line="2510"/>
         <source>Frame: %1</source>
         <translation>帧: %1</translation>
     </message>
@@ -15939,17 +16115,17 @@ light</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用鼠标指针放置光源。&lt;/p&gt;&lt;p&gt;光源位置(针对选定的光源选项卡)可通过以下方式操作:&lt;/p&gt;&lt;p&gt;- 单击图像,将光源放置在选定点的前方(偏移放置距离)。可以使用鼠标滚轮 + Alt 键调整光源与选定点的距离。&lt;/p&gt;&lt;p&gt;- 按住鼠标左键并拖动鼠标指针,即可移动光源。移动光源时保持与选定点的距离。&lt;/p&gt;&lt;p&gt;- 按住 Control 键并滚动鼠标滚轮,即可将光源向前/向后移动。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/light_sources_manager.cpp" line="330"/>
+        <location filename="../qt/light_sources_manager.cpp" line="346"/>
         <source>Rename light #%1</source>
         <translation>重命名灯光 #%1</translation>
     </message>
     <message>
-        <location filename="../qt/light_sources_manager.cpp" line="341"/>
+        <location filename="../qt/light_sources_manager.cpp" line="357"/>
         <source>Renaming light #%1</source>
         <translation>重命名灯光 #%1</translation>
     </message>
     <message>
-        <location filename="../qt/light_sources_manager.cpp" line="342"/>
+        <location filename="../qt/light_sources_manager.cpp" line="358"/>
         <source>Enter name of the light #%1</source>
         <translation>请输入灯具名称 #%1</translation>
     </message>
@@ -15958,111 +16134,111 @@ light</source>
     <name>cMaterialEditor</name>
     <message>
         <location filename="../qt/material_editor.ui" line="14"/>
-        <location filename="../qt/ui_material_editor.h" line="3327"/>
+        <location filename="../qt/ui_material_editor.h" line="3358"/>
         <source>Form</source>
         <translation>形态</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="37"/>
-        <location filename="../qt/ui_material_editor.h" line="3329"/>
+        <location filename="../qt/ui_material_editor.h" line="3360"/>
         <source>Restores all material parameters in the editor to their default values. </source>
         <translation>将编辑器中的所有材料参数恢复为默认值。</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="40"/>
-        <location filename="../qt/ui_material_editor.h" line="3331"/>
+        <location filename="../qt/ui_material_editor.h" line="3362"/>
         <source>Reset</source>
         <translation>重置</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="63"/>
-        <location filename="../qt/ui_material_editor.h" line="3337"/>
+        <location filename="../qt/ui_material_editor.h" line="3368"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Opens navigator window which allows changes to material parameters with instant preview.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;打开导航窗口,允许更改材质参数并即时预览。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="66"/>
-        <location filename="../qt/ui_material_editor.h" line="3339"/>
+        <location filename="../qt/ui_material_editor.h" line="3370"/>
         <source>Navi</source>
         <translation>导航简版</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="73"/>
-        <location filename="../qt/ui_material_editor.h" line="3341"/>
+        <location filename="../qt/ui_material_editor.h" line="3372"/>
         <source>Opens the user manual chapter about materials.</source>
         <translation>打开用户手册中关于材料的章节。</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="116"/>
-        <location filename="../qt/ui_material_editor.h" line="3343"/>
+        <location filename="../qt/ui_material_editor.h" line="3374"/>
         <source>Material name:</source>
         <translation>材质名称:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="129"/>
-        <location filename="../qt/ui_material_editor.h" line="3345"/>
+        <location filename="../qt/ui_material_editor.h" line="3376"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Material name used in Material Manager&lt;/p&gt;&lt;p&gt;Tip: Well named materials will be easier to find in Material Manager&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;物料管理器中使用的物料名称&lt;/p&gt;&lt;p&gt;提示:命名良好的物料更容易在物料管理器中查找&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="174"/>
-        <location filename="../qt/ui_material_editor.h" line="3348"/>
+        <location filename="../qt/ui_material_editor.h" line="3379"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables coloring of fractal surface using mathematical algorithms and a color palette. &lt;/p&gt;&lt;p&gt;This option works only for fractal objects, (not for primitive objects.)&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;palette off&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;palette on&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - resolution 1.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - colouring enabled.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用使用数学算法和调色板为分形表面着色。&lt;/p&gt;&lt;p&gt;此选项仅适用于分形对象(不适用于原始对象)。&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;调色板关闭&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;调色板开启&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - resolution 1.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - colouring enabled.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="177"/>
-        <location filename="../qt/ui_material_editor.h" line="3350"/>
+        <location filename="../qt/ui_material_editor.h" line="3381"/>
         <source>&amp;Use colors from gradients</source>
         <translation>使用渐变色 (&amp;U)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="201"/>
-        <location filename="../qt/ui_material_editor.h" line="3352"/>
+        <location filename="../qt/ui_material_editor.h" line="3383"/>
         <source>&lt;p&gt;When enabled, the surface color is selected from the gradient below according to the fractal color index. When disabled, the single surface color is used instead.&lt;/p&gt;</source>
         <translation>&lt;p&gt;启用时，根据分形颜色索引从下方渐变中选择表面颜色。禁用时改用单一表面颜色。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="204"/>
         <location filename="../qt/material_editor.ui" line="2764"/>
-        <location filename="../qt/ui_material_editor.h" line="3354"/>
-        <location filename="../qt/ui_material_editor.h" line="3741"/>
+        <location filename="../qt/ui_material_editor.h" line="3385"/>
+        <location filename="../qt/ui_material_editor.h" line="3772"/>
         <source>Surface color</source>
         <translation>表面颜色</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="228"/>
-        <location filename="../qt/ui_material_editor.h" line="3356"/>
+        <location filename="../qt/ui_material_editor.h" line="3387"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gradient which defines the colors of the fractal surface.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;定义分形表面颜色的渐变。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="238"/>
-        <location filename="../qt/ui_material_editor.h" line="3359"/>
+        <location filename="../qt/ui_material_editor.h" line="3390"/>
         <source>&lt;p&gt;When enabled, the specular highlight color is multiplied by the gradient color selected by the fractal color index.&lt;/p&gt;</source>
         <translation>&lt;p&gt;启用时，镜面高光颜色乘以由分形颜色索引选定的渐变颜色。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="241"/>
-        <location filename="../qt/ui_material_editor.h" line="3361"/>
+        <location filename="../qt/ui_material_editor.h" line="3392"/>
         <source>Specular highlights</source>
         <translation>镜面高光</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="265"/>
-        <location filename="../qt/ui_material_editor.h" line="3363"/>
+        <location filename="../qt/ui_material_editor.h" line="3394"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gradient which defines the colors of the specular highlights.&lt;/p&gt;&lt;p&gt;Brighter colors increase the highlights intensity. A black color creates no highlights.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;渐变用于定义镜面高光的颜色。&lt;/p&gt;&lt;p&gt;颜色越亮,高光强度越高。黑色不产生高光。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="275"/>
-        <location filename="../qt/ui_material_editor.h" line="3366"/>
+        <location filename="../qt/ui_material_editor.h" line="3397"/>
         <source>&lt;p&gt;When enabled, the gradient modulates the glossiness of the specular highlights (brighter colors produce a glossier surface) and tints the diffusely scattered reflections.&lt;/p&gt;</source>
         <translation>&lt;p&gt;启用时，渐变调制镜面高光的光泽度（较亮颜色产生更光洁的表面）并为漫散射反射着色。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="278"/>
-        <location filename="../qt/ui_material_editor.h" line="3368"/>
+        <location filename="../qt/ui_material_editor.h" line="3399"/>
         <source>Diffuse (brighter -&gt; higher glossiness)</source>
         <translation>漫射(更亮 -&gt; 光泽度更高)</translation>
     </message>
@@ -16073,14 +16249,14 @@ light</source>
     <message>
         <location filename="../qt/material_editor.ui" line="315"/>
         <location filename="../qt/material_editor.ui" line="3659"/>
-        <location filename="../qt/ui_material_editor.h" line="3375"/>
-        <location filename="../qt/ui_material_editor.h" line="3867"/>
+        <location filename="../qt/ui_material_editor.h" line="3406"/>
+        <location filename="../qt/ui_material_editor.h" line="3898"/>
         <source>Luminosity</source>
         <translation>自发光</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="339"/>
-        <location filename="../qt/ui_material_editor.h" line="3377"/>
+        <location filename="../qt/ui_material_editor.h" line="3408"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gradient which defines the luminosity of the fractal.&lt;/p&gt;&lt;p&gt;Higher brighness of gradient colors provides a higher luminosity.&lt;/p&gt;&lt;p&gt;This effect works only when the luminosity value is greater than zero.&lt;/p&gt;&lt;p&gt;To illuminate other objects by this gradient, &lt;span style=&quot; font-style:italic;&quot;&gt;Monte Carlo Algorithm&lt;/span&gt; / &lt;span style=&quot; font-style:italic;&quot;&gt;Calculate MC Global Illumination &lt;/span&gt;must be enabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;定义分形亮度的渐变。&lt;/p&gt;&lt;p&gt;渐变颜色亮度越高,亮度越高。&lt;/p&gt;&lt;p&gt;此效果仅在亮度值大于零时生效。&lt;/p&gt;&lt;p&gt;要使用此渐变照亮其他对象,必须启用&lt;span style=&quot; font-style:italic;&quot;&gt;蒙特卡罗算法&lt;/span&gt; / &lt;span style=&quot; font-style:italic;&quot;&gt;计算蒙特卡罗全局光照&lt;/span&gt;。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -16090,82 +16266,82 @@ light</source>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="352"/>
-        <location filename="../qt/ui_material_editor.h" line="3382"/>
+        <location filename="../qt/ui_material_editor.h" line="3413"/>
         <source>Roughness (brighter -&gt; higher roughness)</source>
         <translation>粗糙度(越亮越粗糙)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="376"/>
-        <location filename="../qt/ui_material_editor.h" line="3384"/>
+        <location filename="../qt/ui_material_editor.h" line="3415"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gradient which defines the roughness of the fractal surface.&lt;/p&gt;&lt;p&gt;A higher value provides higher roughness. A black color makes a smooth surface.&lt;/p&gt;&lt;p&gt;This gradient works only when &amp;quot;Rough surface&amp;quot; is enabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;定义分形表面粗糙度的渐变。&lt;/p&gt;&lt;p&gt;数值越高,粗糙度越大。黑色表示光滑表面。&lt;/p&gt;&lt;p&gt;此渐变仅在启用&quot;粗糙表面&quot;时有效。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="386"/>
-        <location filename="../qt/ui_material_editor.h" line="3387"/>
+        <location filename="../qt/ui_material_editor.h" line="3418"/>
         <source>&lt;p&gt;When enabled, the reflectance is multiplied by the gradient color selected by the fractal color index. Perlin noise for reflectance also uses this gradient.&lt;/p&gt;</source>
         <translation>&lt;p&gt;启用时，反射率乘以由分形颜色索引选定的渐变颜色。反射率的 Perlin 噪声也使用该渐变。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="389"/>
-        <location filename="../qt/ui_material_editor.h" line="3389"/>
+        <location filename="../qt/ui_material_editor.h" line="3420"/>
         <source>Reflectance</source>
         <translation>反射率</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="413"/>
-        <location filename="../qt/ui_material_editor.h" line="3391"/>
+        <location filename="../qt/ui_material_editor.h" line="3422"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gradient which defines the reflected light colors.&lt;/p&gt;&lt;p&gt;Brighter colors increase reflectance. A black color creates no reflections.&lt;/p&gt;&lt;p&gt;This gradient works only when &lt;span style=&quot; font-style:italic;&quot;&gt;reflectance&lt;/span&gt; is greater than zero.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;定义反射光颜色的渐变。&lt;/p&gt;&lt;p&gt;颜色越亮,反射率越高。黑色不产生反射。&lt;/p&gt;&lt;p&gt;此渐变仅在反射率大于零时有效。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="423"/>
-        <location filename="../qt/ui_material_editor.h" line="3394"/>
+        <location filename="../qt/ui_material_editor.h" line="3425"/>
         <source>&lt;p&gt;When enabled, the transparency color is multiplied by the gradient color selected by the fractal color index. Perlin noise for transparency also uses this gradient.&lt;/p&gt;</source>
         <translation>&lt;p&gt;启用时，透明颜色乘以由分形颜色索引选定的渐变颜色。透明度的 Perlin 噪声也使用该渐变。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="426"/>
         <location filename="../qt/material_editor.ui" line="4279"/>
-        <location filename="../qt/ui_material_editor.h" line="3396"/>
-        <location filename="../qt/ui_material_editor.h" line="3965"/>
+        <location filename="../qt/ui_material_editor.h" line="3427"/>
+        <location filename="../qt/ui_material_editor.h" line="3996"/>
         <source>Transparency</source>
         <translation>透明度</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="450"/>
-        <location filename="../qt/ui_material_editor.h" line="3398"/>
+        <location filename="../qt/ui_material_editor.h" line="3429"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gradient which defines the transparency colors of the fractal.&lt;/p&gt;&lt;p&gt;Brighter colors increase transparency. A black color creates no transparency.&lt;/p&gt;&lt;p&gt;This gradient works only if &lt;span style=&quot; font-style:italic;&quot;&gt;transparency of surface&lt;/span&gt; is greater than zero.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;定义分形透明颜色的渐变。&lt;/p&gt;&lt;p&gt;颜色越亮,透明度越高。黑色不透明。&lt;/p&gt;&lt;p&gt;此渐变仅在&lt;span style=&quot; font-style:italic;&quot;&gt;表面透明度&lt;/span&gt;大于零时有效。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="479"/>
-        <location filename="../qt/ui_material_editor.h" line="3402"/>
+        <location filename="../qt/ui_material_editor.h" line="3433"/>
         <source>Orbit trap
 sphere radius:</source>
         <translation>轨道捕获球半径:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="496"/>
-        <location filename="../qt/ui_material_editor.h" line="3405"/>
+        <location filename="../qt/ui_material_editor.h" line="3436"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Direction vector of the line used in the orbit trap coloring algorithm&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;轨道捕获着色算法中使用的线段方向向量&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="552"/>
-        <location filename="../qt/ui_material_editor.h" line="3413"/>
+        <location filename="../qt/ui_material_editor.h" line="3444"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color palette speed sets the frequency of color changing&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;speed 0.3&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;speed 1.0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;speed 5.0&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - colour speed 0.3.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - colouring enabled.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - colour speed 5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;颜色调色板速度设置颜色变化的频率&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;速度 0.3&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;速度 1.0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;速度 5.0&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - colour speed 0.3.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - colouring enabled.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - colour speed 5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="592"/>
-        <location filename="../qt/ui_material_editor.h" line="3418"/>
+        <location filename="../qt/ui_material_editor.h" line="3449"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Radius of the sphere used in the orbit trap coloring algorithm &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;轨道捕获着色算法中使用的球体半径&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="629"/>
-        <location filename="../qt/ui_material_editor.h" line="3429"/>
+        <location filename="../qt/ui_material_editor.h" line="3460"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Selection between different coloring algorithms based on an orbit trap calculation, (distance of point from orbit trap.)&lt;/p&gt;&lt;p&gt;- Standard: orbit trap defined as a point at the origin.  The value is the value at the &lt;span style=&quot; text-decoration: underline;&quot;&gt;end&lt;/span&gt; of orbit trap iterations&lt;/p&gt;&lt;p&gt;The rest of the algorithms use the minimum value recorded &lt;span style=&quot; text-decoration: underline;&quot;&gt;during&lt;/span&gt; the orbit trap iterations.&lt;/p&gt;&lt;p&gt;- orbit trap: z.Dot(point): orbit trap defined as the starting coordinates of the point being iterated&lt;/p&gt;&lt;p&gt;- orbit trap: Sphere: orbit trap defined as a sphere surface&lt;/p&gt;&lt;p&gt;- orbit trap: Cross: orbit trap defined as a cross&lt;/p&gt;&lt;p&gt;- orbit trap: Line: orbit trap defined as a line in set direction&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;基于轨道捕获计算(点到轨道捕获的距离)选择不同的着色算法。&lt;/p&gt;&lt;p&gt;- 标准:轨道捕获定义为原点。该值是轨道捕获迭代&lt;span style=&quot; text-decoration: underline;&quot;&gt;结束&lt;/span&gt;时的值。&lt;/p&gt;&lt;p&gt;其余算法使用&lt;span style=&quot; text-decoration: underline;&quot;&gt;在&lt;/span&gt;轨道捕获迭代期间记录的最小值。&lt;/p&gt;&lt;p&gt;- 轨道捕获:z.Dot(point):轨道捕获定义为迭代点的起始坐标。&lt;/p&gt;&lt;p&gt;- 轨道捕获:球面:轨道捕获定义为球面。&lt;/p&gt;&lt;p&gt;- 轨道捕获:十字:轨道捕获定义为十字。&lt;/p&gt;&lt;p&gt;- 轨道捕获:线:轨道捕获定义为沿设定方向的直线。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -16175,506 +16351,506 @@ sphere radius:</source>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="731"/>
-        <location filename="../qt/ui_material_editor.h" line="3441"/>
+        <location filename="../qt/ui_material_editor.h" line="3472"/>
         <source>w:</source>
         <translation>w:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="757"/>
-        <location filename="../qt/ui_material_editor.h" line="3445"/>
+        <location filename="../qt/ui_material_editor.h" line="3476"/>
         <source>Orbit trap line
 direction vector:</source>
         <translation>轨道捕获线方向矢量:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="767"/>
-        <location filename="../qt/ui_material_editor.h" line="3448"/>
+        <location filename="../qt/ui_material_editor.h" line="3479"/>
         <source>&lt;p&gt;When enabled, the w (4th) component of the orbit point takes part in the orbit trap coloring metric (length and dot products, minimum distance for the cross algorithm).&lt;/p&gt;</source>
         <translation>&lt;p&gt;启用时，轨道点的 w（第 4）分量参与轨道陷阱着色度量（长度与点积、十字算法的最小距离）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="777"/>
-        <location filename="../qt/ui_material_editor.h" line="3451"/>
+        <location filename="../qt/ui_material_editor.h" line="3482"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;For backwards compatibility.  If enabled, OpenCL and Non-OpenCL modes will sometimes render different coloring.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;用于向后兼容。启用后，OpenCL 与非 OpenCL 模式有时会产生不同的着色。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="787"/>
-        <location filename="../qt/ui_material_editor.h" line="3454"/>
+        <location filename="../qt/ui_material_editor.h" line="3485"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Can be used for controlling the relative size of the three color components in the Hybrid Mode.&lt;/p&gt;&lt;p&gt;These controls can also be used for pre-V2.15 backwards compatibility&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;可用于控制混合模式下三个颜色分量的相对大小。&lt;/p&gt;&lt;p&gt;这些控件也可用于向后兼容 V2.15 之前的版本。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="790"/>
-        <location filename="../qt/ui_material_editor.h" line="3456"/>
+        <location filename="../qt/ui_material_editor.h" line="3487"/>
         <source>Extra Hybrid Mode Co&amp;lor Options</source>
         <translation>附加混合模式颜色选项 (&amp;L)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="816"/>
-        <location filename="../qt/ui_material_editor.h" line="3457"/>
+        <location filename="../qt/ui_material_editor.h" line="3488"/>
         <source>Hybrid Mode Color</source>
         <translation>混合模式颜色</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="836"/>
-        <location filename="../qt/ui_material_editor.h" line="3458"/>
+        <location filename="../qt/ui_material_editor.h" line="3489"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:400;&quot;&gt;radDivDe scale:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:400;&quot;&gt;半径差分缩放系数:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="843"/>
-        <location filename="../qt/ui_material_editor.h" line="3460"/>
+        <location filename="../qt/ui_material_editor.h" line="3491"/>
         <source>Multiplier of the radius/DE component (r/DE * 5000) in the Hybrid Mode coloring.</source>
         <translation>混合模式着色中半径/DE 分量的倍率 (r/DE * 5000)。</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="880"/>
-        <location filename="../qt/ui_material_editor.h" line="3464"/>
+        <location filename="../qt/ui_material_editor.h" line="3495"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:400;&quot;&gt;aux.color scale:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:400;&quot;&gt;辅助颜色缩放系数:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="887"/>
-        <location filename="../qt/ui_material_editor.h" line="3466"/>
+        <location filename="../qt/ui_material_editor.h" line="3497"/>
         <source>Multiplier of the aux.color component (aux.color * 100) in the Hybrid Mode coloring.</source>
         <translation>混合模式着色中 aux.color 分量的倍率 (aux.color * 100)。</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="918"/>
-        <location filename="../qt/ui_material_editor.h" line="3471"/>
+        <location filename="../qt/ui_material_editor.h" line="3502"/>
         <source>Multiplier of the orbit trap component (minimumR * 1000) in the Hybrid Mode coloring.</source>
         <translation>混合模式着色中轨道陷阱分量的倍率 (minimumR * 1000)。</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="955"/>
-        <location filename="../qt/ui_material_editor.h" line="3475"/>
+        <location filename="../qt/ui_material_editor.h" line="3506"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:400;&quot;&gt;orbit trap scale:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:400;&quot;&gt;轨道捕获缩放:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="967"/>
-        <location filename="../qt/ui_material_editor.h" line="3477"/>
+        <location filename="../qt/ui_material_editor.h" line="3508"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;At Default Color_Speed the distance between two colors is 256. With these functions this distance = 1.0, e.g. a radius of 1.0 is one color step from the color at the origin. Similarly an addition of 1.0 = 256, cos period 1 =256.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;At the end of these functions, the colorValue is then multiplied by * 256.&lt;/p&gt;&lt;p&gt;Settings vary widely depending on such factors as fractal type &amp;amp; size, location and number of iterations.&lt;/p&gt;&lt;p&gt;Adjusting the color speed may be required.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;默认颜色速度下,两种颜色之间的距离为 256。使用这些函数时,该距离为 1.0,例如,半径为 1.0 表示与原点颜色相差一个颜色步长。类似地,加上 1.0 等于 256,cos 周期 1 = 256。&lt;/p&gt;&lt;p&gt;&lt;br/&gt;在这些函数的最后,颜色值会乘以 256。&lt;/p&gt;&lt;p&gt;设置会因分形类型、大小、位置和迭代次数等因素而异。&lt;/p&gt;&lt;p&gt;可能需要调整颜色速度。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="970"/>
-        <location filename="../qt/ui_material_editor.h" line="3479"/>
+        <location filename="../qt/ui_material_editor.h" line="3510"/>
         <source>C&amp;olor by numbers</source>
         <translation>按数字着色 (&amp;O)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1005"/>
-        <location filename="../qt/ui_material_editor.h" line="3480"/>
+        <location filename="../qt/ui_material_editor.h" line="3511"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:400;&quot;&gt;initial colorValue:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:400;&quot;&gt;初始颜色值:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1018"/>
-        <location filename="../qt/ui_material_editor.h" line="3482"/>
+        <location filename="../qt/ui_material_editor.h" line="3513"/>
         <source>&lt;p&gt;Base colorValue for every point, added before the other components (1.0 = one whole color step at the default color speed).&lt;/p&gt;</source>
         <translation>&lt;p&gt;每个点的基础 colorValue，在其他分量之前加入（1.0 = 默认色速下一个完整色阶）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1048"/>
-        <location filename="../qt/ui_material_editor.h" line="3487"/>
+        <location filename="../qt/ui_material_editor.h" line="3518"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&amp;quot;c&amp;quot; (aux.c) is the original coordinates of the point being iterated. These &amp;quot;c&amp;quot; functions, color the point domain before the fractal is iterated, e.g. assigning an Initial ColorValue (default,  all = 0.0.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&quot;c&quot;(aux.c)是迭代点的原始坐标。这些&quot;c&quot;函数在分形迭代之前为点域着色,例如,分配初始颜色值(默认值为 0.0)。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1051"/>
-        <location filename="../qt/ui_material_editor.h" line="3489"/>
+        <location filename="../qt/ui_material_editor.h" line="3520"/>
         <source>co&amp;lorValue Initial Conditions Components</source>
         <translation>颜色值 初始条件组件 (&amp;L)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1080"/>
-        <location filename="../qt/ui_material_editor.h" line="3491"/>
+        <location filename="../qt/ui_material_editor.h" line="3522"/>
         <source>&lt;p&gt;Adds the length of the starting point vector c (|c|), multiplied by its weight, to the colorValue.&lt;/p&gt;</source>
         <translation>&lt;p&gt;将起始点向量 c 的长度 (|c|) 乘以其权重后加到 colorValue。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1090"/>
-        <location filename="../qt/ui_material_editor.h" line="3493"/>
+        <location filename="../qt/ui_material_editor.h" line="3524"/>
         <source>c radius * scale:</source>
         <translation>c 半径 * 缩放:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1097"/>
-        <location filename="../qt/ui_material_editor.h" line="3494"/>
+        <location filename="../qt/ui_material_editor.h" line="3525"/>
         <source>c.z * scale:</source>
         <translation>cz * 比例:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1104"/>
-        <location filename="../qt/ui_material_editor.h" line="3495"/>
+        <location filename="../qt/ui_material_editor.h" line="3526"/>
         <source>c.x * scale:</source>
         <translation>cx * 比例:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1111"/>
-        <location filename="../qt/ui_material_editor.h" line="3496"/>
+        <location filename="../qt/ui_material_editor.h" line="3527"/>
         <source>c.y * scale:</source>
         <translation>cy * 比例:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1118"/>
-        <location filename="../qt/ui_material_editor.h" line="3498"/>
+        <location filename="../qt/ui_material_editor.h" line="3529"/>
         <source>Weight of the c radius component: colorValue += |c| * weight.</source>
         <translation>c 半径分量的权重：colorValue += |c| * 权重。</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1149"/>
-        <location filename="../qt/ui_material_editor.h" line="3503"/>
+        <location filename="../qt/ui_material_editor.h" line="3534"/>
         <source>color_cz = c.z * scale_z;  colorValue = color_cx + color_cy + color_cz.</source>
         <translation>color_cz = c.z * scale_z;  colorValue = color_cx + color_cy + color_cz.</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1180"/>
-        <location filename="../qt/ui_material_editor.h" line="3508"/>
+        <location filename="../qt/ui_material_editor.h" line="3539"/>
         <source>&lt;p&gt;Adds the scaled c.x, c.y and c.z components (original coordinates of the iterated point) to the colorValue.&lt;/p&gt;</source>
         <translation>&lt;p&gt;将缩放后的 c.x、c.y 和 c.z 分量（被迭代点的原始坐标）加到 colorValue。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1190"/>
-        <location filename="../qt/ui_material_editor.h" line="3511"/>
+        <location filename="../qt/ui_material_editor.h" line="3542"/>
         <source>color_cy = c.y * scale_y;  colorValue = color_cx + color_cy + color_cz.</source>
         <translation>color_cy = c.y * scale_y;  colorValue = color_cx + color_cy + color_cz.</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1221"/>
-        <location filename="../qt/ui_material_editor.h" line="3516"/>
+        <location filename="../qt/ui_material_editor.h" line="3547"/>
         <source>color_cx = c.x * scale_x;  colorValue = color_cx + color_cy + color_cz.</source>
         <translation>color_cx = c.x * scale_x;  colorValue = color_cx + color_cy + color_cz.</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1254"/>
-        <location filename="../qt/ui_material_editor.h" line="3521"/>
+        <location filename="../qt/ui_material_editor.h" line="3552"/>
         <source>&lt;p&gt;Disables the abs() operation on the c coordinates before weighting (default: abs() is applied). With signed values the colorValue can cancel out, so it may need to be increased.&lt;/p&gt;</source>
         <translation>&lt;p&gt;在加权前禁用对 c 坐标的 abs() 运算（默认：应用 abs()）。带符号的值可能使 colorValue 相互抵消，因此可能需要增大。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1267"/>
-        <location filename="../qt/ui_material_editor.h" line="3523"/>
+        <location filename="../qt/ui_material_editor.h" line="3554"/>
         <source>Fractal Color Components</source>
         <translation>分形颜色分量</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1288"/>
-        <location filename="../qt/ui_material_editor.h" line="3525"/>
+        <location filename="../qt/ui_material_editor.h" line="3556"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;OrbitTrap weight  scales the colorValue input from the chosen Coloring Algorithm above (orbit traps). This allows blending of this input with other functions.&lt;/p&gt;&lt;p&gt;Initial minimumR is a separate limit set in the code  to control the size of this colorValue.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;OrbitTrap 权重用于缩放上述所选着色算法(轨道捕获)的 colorValue 输入。这使得该输入可以与其他函数混合。&lt;/p&gt;&lt;p&gt;初始 minimumR 是代码中设置的一个单独限制,用于控制此 colorValue 的大小。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1291"/>
-        <location filename="../qt/ui_material_editor.h" line="3527"/>
+        <location filename="../qt/ui_material_editor.h" line="3558"/>
         <source>Orbit trap com&amp;ponent</source>
         <translation>轨道捕获组件 (&amp;P)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1321"/>
-        <location filename="../qt/ui_material_editor.h" line="3528"/>
+        <location filename="../qt/ui_material_editor.h" line="3559"/>
         <source>weight of 19.5 = old default (minimumR * 5000)</source>
         <translation>权重 19.5 = 旧默认值(minimumR * 5000)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1334"/>
-        <location filename="../qt/ui_material_editor.h" line="3529"/>
+        <location filename="../qt/ui_material_editor.h" line="3560"/>
         <source>weight of 3.9 = old hybrid default (minimumR * 1000)</source>
         <translation>权重 3.9 = 旧混合默认值(minimumR * 1000)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1352"/>
-        <location filename="../qt/ui_material_editor.h" line="3530"/>
+        <location filename="../qt/ui_material_editor.h" line="3561"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:400;&quot;&gt;orbit trap weight:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:400;&quot;&gt;轨道捕获权重:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1365"/>
-        <location filename="../qt/ui_material_editor.h" line="3532"/>
+        <location filename="../qt/ui_material_editor.h" line="3563"/>
         <source>&lt;p&gt;Weight of the orbit trap component: colorValue += minimum orbit trap distance * weight. Weight 19.5 is equivalent to the old default (minimumR * 5000), 3.9 to the old hybrid default (minimumR * 1000).&lt;/p&gt;</source>
         <translation>&lt;p&gt;轨道陷阱分量的权重：colorValue += 最小轨道陷阱距离 * 权重。权重 19.5 相当于旧默认值（minimumR * 5000），3.9 相当于旧的混合默认值（minimumR * 1000）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1398"/>
-        <location filename="../qt/ui_material_editor.h" line="3537"/>
+        <location filename="../qt/ui_material_editor.h" line="3568"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;These components collect and update data with every iteration. &lt;/p&gt;&lt;p&gt;aux.color is what collects theXYZplane and radius components, as in the original Mandelbox UI: Coloring Parameters.&lt;/p&gt;&lt;p&gt;aux.colorHybrid is the input from some experimental color Transforms.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;这些组件会在每次迭代中收集并更新数据。&lt;/p&gt;&lt;p&gt;aux.color 用于收集 XYZ 平面和半径分量,就像原始 Mandelbox UI 中的&quot;着色参数&quot;一样。&lt;/p&gt;&lt;p&gt;aux.colorHybrid 是来自一些实验性颜色变换的输入。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1401"/>
-        <location filename="../qt/ui_material_editor.h" line="3539"/>
+        <location filename="../qt/ui_material_editor.h" line="3570"/>
         <source>a&amp;uxillary color components</source>
         <translation>辅助颜色分量 (&amp;U)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1431"/>
-        <location filename="../qt/ui_material_editor.h" line="3540"/>
+        <location filename="../qt/ui_material_editor.h" line="3571"/>
         <source>weight of 0.39 =  old hybrid default (aux.color * 100)</source>
         <translation>权重 0.39 = 旧混合默认值(aux.color * 100)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1449"/>
-        <location filename="../qt/ui_material_editor.h" line="3541"/>
+        <location filename="../qt/ui_material_editor.h" line="3572"/>
         <source>aux. color weight:</source>
         <translation>辅助颜色权重:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1462"/>
-        <location filename="../qt/ui_material_editor.h" line="3543"/>
+        <location filename="../qt/ui_material_editor.h" line="3574"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use with fractals that have aux.color components. aux.color must be enabled on the formula UI.&lt;/p&gt;&lt;p&gt;These functions update a running colorValue total, every iteration (may result in localized cuts in the color)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;与带有 aux.color 组件的分形一起使用。必须在公式 UI 中启用 aux.color。&lt;/p&gt;&lt;p&gt;这些函数会在每次迭代中更新运行中的颜色值总和(可能会导致颜色局部出现切割)。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1493"/>
-        <location filename="../qt/ui_material_editor.h" line="3547"/>
+        <location filename="../qt/ui_material_editor.h" line="3578"/>
         <source>aux. color hybrid weight:</source>
         <translation>辅助颜色混合重量:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1506"/>
-        <location filename="../qt/ui_material_editor.h" line="3549"/>
+        <location filename="../qt/ui_material_editor.h" line="3580"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;For BETA transforms: trans_hybrid_color &amp;amp; trans_hybrid_color2.&lt;/p&gt;&lt;p&gt;Parameter controls weight of aux.colorHybrid values.&lt;/p&gt;&lt;p&gt;Assume these functions may not be backwards compatible in later releases.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;对于 BETA 版转换:trans_hybrid_color 和 trans_hybrid_color2。&lt;/p&gt;&lt;p&gt;参数控制 aux.colorHybrid 值的权重。&lt;/p&gt;&lt;p&gt;请注意,这些函数在后续版本中可能不向下兼容。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1536"/>
-        <location filename="../qt/ui_material_editor.h" line="3554"/>
+        <location filename="../qt/ui_material_editor.h" line="3585"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ColorValue is derived from the radius of the point at termination.&lt;/p&gt;&lt;p&gt;Radius derived changes in colorValue are often inside the fractal. Can use with pseudoKleinian type structures.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;颜色值源自终止点的半径。&lt;/p&gt;&lt;p&gt;颜色值随半径的变化通常位于分形内部。可用于伪克莱因型结构。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1539"/>
-        <location filename="../qt/ui_material_editor.h" line="3556"/>
+        <location filename="../qt/ui_material_editor.h" line="3587"/>
         <source>rad&amp;ius components</source>
         <translation>半径和单位组件 (&amp;I)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1563"/>
-        <location filename="../qt/ui_material_editor.h" line="3558"/>
+        <location filename="../qt/ui_material_editor.h" line="3589"/>
         <source>Divides the radius by 1e13 before weighting (useful for fractals with very large orbits).</source>
         <translation>在加权前将半径除以 1e13（适用于轨道非常大的分形）。</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1573"/>
-        <location filename="../qt/ui_material_editor.h" line="3561"/>
+        <location filename="../qt/ui_material_editor.h" line="3592"/>
         <source>Squares the radius before weighting: rad = rad * rad.</source>
         <translation>在加权前对半径取平方：rad = rad * rad。</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1588"/>
-        <location filename="../qt/ui_material_editor.h" line="3564"/>
+        <location filename="../qt/ui_material_editor.h" line="3595"/>
         <source>&lt;p&gt;Weight of the radius component: colorValue += radius (at the end of the iterations) * weight.&lt;/p&gt;</source>
         <translation>&lt;p&gt;半径分量的权重：colorValue += 半径（迭代结束时）* 权重。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1619"/>
-        <location filename="../qt/ui_material_editor.h" line="3568"/>
+        <location filename="../qt/ui_material_editor.h" line="3599"/>
         <source>radius  * scale:</source>
         <translation>半径 * 比例:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1631"/>
-        <location filename="../qt/ui_material_editor.h" line="3570"/>
+        <location filename="../qt/ui_material_editor.h" line="3601"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ColorValue is derived from the radius of the point divided by the DE value, at termination.&lt;/p&gt;&lt;p&gt;Radius derived changes in colorValue are often inside the fractal. Can use with pseudoKleinian type structures.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;颜色值由点的半径除以终止处的DE值得出。&lt;/p&gt;&lt;p&gt;颜色值随半径的变化通常发生在分形内部。可用于伪克莱因型结构。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1634"/>
-        <location filename="../qt/ui_material_editor.h" line="3572"/>
+        <location filename="../qt/ui_material_editor.h" line="3603"/>
         <source>rad&amp;ius / DE components</source>
         <translation>半径/DE 分量 (&amp;I)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1664"/>
-        <location filename="../qt/ui_material_editor.h" line="3573"/>
+        <location filename="../qt/ui_material_editor.h" line="3604"/>
         <source>scale of 19.5 = old hybrid default ( r  * 5000) / DE )</source>
         <translation>19.5 的比例 = 旧的混合默认值 ( r * 5000) / DE )</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1671"/>
-        <location filename="../qt/ui_material_editor.h" line="3575"/>
+        <location filename="../qt/ui_material_editor.h" line="3606"/>
         <source>Divides the radius by 1e13 before dividing it by the DE value.</source>
         <translation>在除以 DE 值前将半径除以 1e13。</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1681"/>
-        <location filename="../qt/ui_material_editor.h" line="3578"/>
+        <location filename="../qt/ui_material_editor.h" line="3609"/>
         <source>Squares the radius before dividing it by the DE value.</source>
         <translation>在除以 DE 值前先对半径取平方。</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1696"/>
-        <location filename="../qt/ui_material_editor.h" line="3581"/>
+        <location filename="../qt/ui_material_editor.h" line="3612"/>
         <source>Weight of the radius/DE component: colorValue += (radius / DE) * weight.</source>
         <translation>半径/DE 分量的权重：colorValue += (radius / DE) * 权重。</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1727"/>
-        <location filename="../qt/ui_material_editor.h" line="3585"/>
+        <location filename="../qt/ui_material_editor.h" line="3616"/>
         <source>radius  / DE  * scale</source>
         <translation>半径 / DE * 比例</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1739"/>
-        <location filename="../qt/ui_material_editor.h" line="3587"/>
+        <location filename="../qt/ui_material_editor.h" line="3618"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ColorValue is derived from the coordinates of the point at termination&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;颜色值由终止点的坐标导出&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1742"/>
-        <location filename="../qt/ui_material_editor.h" line="3589"/>
+        <location filename="../qt/ui_material_editor.h" line="3620"/>
         <source>xyz &amp;bias</source>
         <translation>XYZ 偏移量 (&amp;B)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1766"/>
-        <location filename="../qt/ui_material_editor.h" line="3591"/>
+        <location filename="../qt/ui_material_editor.h" line="3622"/>
         <source>&lt;p&gt;Divides the z coordinates by 1e13 before weighting (useful for fractals with very large orbits).&lt;/p&gt;</source>
         <translation>&lt;p&gt;在加权前将 z 坐标除以 1e13（适用于轨道非常大的分形）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1781"/>
-        <location filename="../qt/ui_material_editor.h" line="3594"/>
+        <location filename="../qt/ui_material_editor.h" line="3625"/>
         <source>Squares the z.x component after scaling: z.x = z.x * z.x.</source>
         <translation>缩放后对 z.x 分量取平方：z.x = z.x * z.x。</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1791"/>
-        <location filename="../qt/ui_material_editor.h" line="3597"/>
+        <location filename="../qt/ui_material_editor.h" line="3628"/>
         <source>Squares the z.z component after scaling: z.z = z.z * z.z.</source>
         <translation>缩放后对 z.z 分量取平方：z.z = z.z * z.z。</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1801"/>
-        <location filename="../qt/ui_material_editor.h" line="3599"/>
+        <location filename="../qt/ui_material_editor.h" line="3630"/>
         <source>z.z * scale:</source>
         <translation>z.z * 缩放系数:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1814"/>
-        <location filename="../qt/ui_material_editor.h" line="3601"/>
+        <location filename="../qt/ui_material_editor.h" line="3632"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;color_y  = z.y   *  scale_y ;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;colorValue = color_x + color_y + color_z;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;color_y = zy * scale_y;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;colorValue = color_x + color_y + color_z;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1845"/>
-        <location filename="../qt/ui_material_editor.h" line="3606"/>
+        <location filename="../qt/ui_material_editor.h" line="3637"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;colorValue *= (1.0 + ( i * scale));&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;colorValue *= (1.0 + ( i * scale));&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1870"/>
-        <location filename="../qt/ui_material_editor.h" line="3611"/>
+        <location filename="../qt/ui_material_editor.h" line="3642"/>
         <source>Squares the z.y component after scaling: z.y = z.y * z.y.</source>
         <translation>缩放后对 z.y 分量取平方：z.y = z.y * z.y。</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1880"/>
-        <location filename="../qt/ui_material_editor.h" line="3613"/>
+        <location filename="../qt/ui_material_editor.h" line="3644"/>
         <source>iter scale :</source>
         <translation>迭代缩放:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1887"/>
-        <location filename="../qt/ui_material_editor.h" line="3614"/>
+        <location filename="../qt/ui_material_editor.h" line="3645"/>
         <source>z.y * scale:</source>
         <translation>z.y * 缩放系数:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1900"/>
-        <location filename="../qt/ui_material_editor.h" line="3616"/>
+        <location filename="../qt/ui_material_editor.h" line="3647"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;color_x  = z.x   *  scale_x ;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;colorValue = color_x + color_y + color_z;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;color_x = zx * scale_x ;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;colorValue = color_x + color_y + color_z;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1925"/>
-        <location filename="../qt/ui_material_editor.h" line="3620"/>
+        <location filename="../qt/ui_material_editor.h" line="3651"/>
         <source>sqrd</source>
         <translation>平方</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1938"/>
-        <location filename="../qt/ui_material_editor.h" line="3622"/>
+        <location filename="../qt/ui_material_editor.h" line="3653"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;color_z  = z.z   *  scale_z ;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;colorValue = color_x + color_y + color_z;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;color_z = zz * scale_z ;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;colorValue = color_x + color_y + color_z;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1963"/>
-        <location filename="../qt/ui_material_editor.h" line="3626"/>
+        <location filename="../qt/ui_material_editor.h" line="3657"/>
         <source>z.x * scale:</source>
         <translation>z.x * 缩放系数:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1972"/>
-        <location filename="../qt/ui_material_editor.h" line="3628"/>
+        <location filename="../qt/ui_material_editor.h" line="3659"/>
         <source>&lt;p&gt;Disables the abs() operation on the z coordinates before weighting (default: abs() is applied). With signed values the colorValue can cancel out, so it may need to be increased.&lt;/p&gt;</source>
         <translation>&lt;p&gt;在加权前禁用对 z 坐标的 abs() 运算（默认：应用 abs()）。带符号的值可能使 colorValue 相互抵消，因此可能需要增大。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1985"/>
-        <location filename="../qt/ui_material_editor.h" line="3631"/>
+        <location filename="../qt/ui_material_editor.h" line="3662"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;As these functions are simply iteration based, they will produce sharp changes in color based on the iteration count at termination.&lt;/p&gt;&lt;p&gt;Adjusting the color speed may be required, depending on the size of the fractal and location.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;由于这些函数只是基于迭代,因此在终止时,它们会根据迭代次数产生剧烈的颜色变化。&lt;/p&gt;&lt;p&gt;根据分形的大小和位置,可能需要调整颜色变化速度。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1988"/>
-        <location filename="../qt/ui_material_editor.h" line="3633"/>
+        <location filename="../qt/ui_material_editor.h" line="3664"/>
         <source>color&amp;Value iteration components</source>
         <translation>颜色值迭代组件 (&amp;V)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2017"/>
-        <location filename="../qt/ui_material_editor.h" line="3635"/>
+        <location filename="../qt/ui_material_editor.h" line="3666"/>
         <source>&lt;p&gt;Enables the iteration addition: colorValue += scale * (iteration - startIteration) for points that terminate after the start iteration.&lt;/p&gt;</source>
         <translation>&lt;p&gt;启用迭代加法：对起始迭代之后终止的点 colorValue += scale * (iteration - startIteration)。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2033"/>
-        <location filename="../qt/ui_material_editor.h" line="3638"/>
+        <location filename="../qt/ui_material_editor.h" line="3669"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;colorValue += addValue * ( i - startIter);&lt;/p&gt;&lt;p&gt;An addValue of 1.0 equals one whole color step along the palette, at default color speed of 1.0.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;colorValue += addValue * ( i - startIter);&lt;/p&gt;&lt;p&gt;默认颜色速度为 1.0 时,addValue 为 1.0 表示调色板上的颜色步长。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2058"/>
-        <location filename="../qt/ui_material_editor.h" line="3643"/>
+        <location filename="../qt/ui_material_editor.h" line="3674"/>
         <source>&lt;p&gt;Enables the iteration scaling: colorValue *= 1 + scale * (iteration - startIteration). Needs another component supplying a range of colorValues.&lt;/p&gt;</source>
         <translation>&lt;p&gt;启用迭代缩放：colorValue *= 1 + scale * (iteration - startIteration)。需要另一个提供 colorValue 范围的分量。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2068"/>
-        <location filename="../qt/ui_material_editor.h" line="3646"/>
+        <location filename="../qt/ui_material_editor.h" line="3677"/>
         <source>Iteration number at which the iteration based add and scale functions start to be used.</source>
         <translation>开始使用基于迭代的加法与缩放函数的迭代编号。</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2090"/>
-        <location filename="../qt/ui_material_editor.h" line="3649"/>
+        <location filename="../qt/ui_material_editor.h" line="3680"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;colorValue *=  1.0 +   ( scale * ( i  -  startIter));&lt;/p&gt;&lt;p&gt;This function will not work on its own, it always needs some other component supplying a range of colorValues.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;colorValue *= 1.0 + ( scale * ( i - startIter));&lt;/p&gt;&lt;p&gt;此函数无法单独运行,它始终需要其他组件提供一系列颜色值。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2115"/>
-        <location filename="../qt/ui_material_editor.h" line="3653"/>
+        <location filename="../qt/ui_material_editor.h" line="3684"/>
         <source>start function at iteration:</source>
         <translation>从第 次迭代开始执行函数:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2130"/>
-        <location filename="../qt/ui_material_editor.h" line="3654"/>
+        <location filename="../qt/ui_material_editor.h" line="3685"/>
         <source>Final ColorValue Controls</source>
         <translation>最终颜色值控件</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2148"/>
-        <location filename="../qt/ui_material_editor.h" line="3656"/>
+        <location filename="../qt/ui_material_editor.h" line="3687"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;These options deform the Final ColorValues derived from the previous functions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;这些选项会改变之前函数计算出的最终颜色值。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2151"/>
-        <location filename="../qt/ui_material_editor.h" line="3658"/>
+        <location filename="../qt/ui_material_editor.h" line="3689"/>
         <source>Palette deformin&amp;g options</source>
         <translation>调色板变形选项</translation>
     </message>
@@ -16682,39 +16858,39 @@ direction vector:</source>
         <location filename="../qt/material_editor.ui" line="2175"/>
         <location filename="../qt/material_editor.ui" line="2326"/>
         <location filename="../qt/material_editor.ui" line="2439"/>
-        <location filename="../qt/ui_material_editor.h" line="3660"/>
-        <location filename="../qt/ui_material_editor.h" line="3682"/>
-        <location filename="../qt/ui_material_editor.h" line="3698"/>
+        <location filename="../qt/ui_material_editor.h" line="3691"/>
+        <location filename="../qt/ui_material_editor.h" line="3713"/>
+        <location filename="../qt/ui_material_editor.h" line="3729"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Function produces an addition to the ColorValues based on its current value.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;函数根据当前值向 ColorValues 添加一个值。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2178"/>
-        <location filename="../qt/ui_material_editor.h" line="3662"/>
+        <location filename="../qt/ui_material_editor.h" line="3693"/>
         <source>addition curv&amp;e function</source>
         <translation>加法曲线函数 (&amp;e)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2207"/>
-        <location filename="../qt/ui_material_editor.h" line="3664"/>
+        <location filename="../qt/ui_material_editor.h" line="3695"/>
         <source>&lt;p&gt;Controls how fast the addition curve approaches its maximum (bigger values produce a wider, smoother transition).&lt;/p&gt;</source>
         <translation>&lt;p&gt;控制加法曲线接近其最大值的快慢（较大值产生更宽更平滑的过渡）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2238"/>
-        <location filename="../qt/ui_material_editor.h" line="3668"/>
+        <location filename="../qt/ui_material_editor.h" line="3699"/>
         <source>spread factor:</source>
         <translation>价差因子:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2245"/>
-        <location filename="../qt/ui_material_editor.h" line="3669"/>
+        <location filename="../qt/ui_material_editor.h" line="3700"/>
         <source>maximum add:</source>
         <translation>最大添加量:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2252"/>
-        <location filename="../qt/ui_material_editor.h" line="3671"/>
+        <location filename="../qt/ui_material_editor.h" line="3702"/>
         <source>colorValue threshold above which the addition curve starts to act.</source>
         <translation>加法曲线开始起作用的 colorValue 阈值。</translation>
     </message>
@@ -16722,201 +16898,231 @@ direction vector:</source>
         <location filename="../qt/material_editor.ui" line="2283"/>
         <location filename="../qt/material_editor.ui" line="2365"/>
         <location filename="../qt/material_editor.ui" line="2547"/>
-        <location filename="../qt/ui_material_editor.h" line="3675"/>
-        <location filename="../qt/ui_material_editor.h" line="3686"/>
-        <location filename="../qt/ui_material_editor.h" line="3713"/>
+        <location filename="../qt/ui_material_editor.h" line="3706"/>
+        <location filename="../qt/ui_material_editor.h" line="3717"/>
+        <location filename="../qt/ui_material_editor.h" line="3744"/>
         <source>start value:</source>
         <translation>起始值:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2290"/>
-        <location filename="../qt/ui_material_editor.h" line="3677"/>
+        <location filename="../qt/ui_material_editor.h" line="3708"/>
         <source>&lt;p&gt;Maximum value added to the colorValue by the curve (approached when colorValue grows far above the start value).&lt;/p&gt;</source>
         <translation>&lt;p&gt;曲线加到 colorValue 的最大值（当 colorValue 远超起始值时接近该值）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2329"/>
-        <location filename="../qt/ui_material_editor.h" line="3684"/>
+        <location filename="../qt/ui_material_editor.h" line="3715"/>
         <source>paraboli&amp;c function</source>
         <translation>抛物线函数 (&amp;C)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2358"/>
-        <location filename="../qt/ui_material_editor.h" line="3685"/>
+        <location filename="../qt/ui_material_editor.h" line="3716"/>
         <source>parab scale:</source>
         <translation>抛物线尺度:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2372"/>
-        <location filename="../qt/ui_material_editor.h" line="3688"/>
+        <location filename="../qt/ui_material_editor.h" line="3719"/>
         <source>&lt;p&gt;colorValue threshold above which the parabolic function is applied. Note: currently the formula subtracts the trig function start value as the offset.&lt;/p&gt;</source>
         <translation>&lt;p&gt;应用抛物线函数的 colorValue 阈值。注意：目前公式将三角函数的起始值作为偏移减去。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2403"/>
-        <location filename="../qt/ui_material_editor.h" line="3693"/>
+        <location filename="../qt/ui_material_editor.h" line="3724"/>
         <source>Multiplier of the parabolic term added to the colorValue.</source>
         <translation>加到 colorValue 的抛物项的倍率。</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2442"/>
-        <location filename="../qt/ui_material_editor.h" line="3700"/>
+        <location filename="../qt/ui_material_editor.h" line="3731"/>
         <source>t&amp;rig function</source>
         <translation>触发函数 (&amp;R)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2471"/>
-        <location filename="../qt/ui_material_editor.h" line="3702"/>
+        <location filename="../qt/ui_material_editor.h" line="3733"/>
         <source>Amplitude of the cosine wave added to the colorValue.</source>
         <translation>&lt;p&gt;加到 colorValue 的余弦波振幅。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2502"/>
-        <location filename="../qt/ui_material_editor.h" line="3706"/>
+        <location filename="../qt/ui_material_editor.h" line="3737"/>
         <source>cosine add:</source>
         <translation>余弦加法:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2509"/>
-        <location filename="../qt/ui_material_editor.h" line="3707"/>
+        <location filename="../qt/ui_material_editor.h" line="3738"/>
         <source>cosine period:</source>
         <translation>余弦周期:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2516"/>
-        <location filename="../qt/ui_material_editor.h" line="3709"/>
+        <location filename="../qt/ui_material_editor.h" line="3740"/>
         <source>&lt;p&gt;colorValue threshold above which the trigonometric function starts; it is also used as the phase offset of the wave.&lt;/p&gt;</source>
         <translation>&lt;p&gt;三角函数开始的 colorValue 阈值；同时用作波的相位偏移。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2554"/>
-        <location filename="../qt/ui_material_editor.h" line="3715"/>
+        <location filename="../qt/ui_material_editor.h" line="3746"/>
         <source>Period of the cosine wave in colorValue units (1.0 = 256 palette colors).</source>
         <translation>余弦波周期，以 colorValue 为单位（1.0 = 256 色盘颜色）。</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2595"/>
-        <location filename="../qt/ui_material_editor.h" line="3720"/>
+        <location filename="../qt/ui_material_editor.h" line="3751"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Function rounds adjacent colorValues to produces solid color bands (i.e. no transitions between colors.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;该函数将相邻的颜色值四舍五入,生成纯色带(即颜色之间没有过渡)。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2598"/>
-        <location filename="../qt/ui_material_editor.h" line="3722"/>
+        <location filename="../qt/ui_material_editor.h" line="3753"/>
         <source>roun&amp;d</source>
         <translation>圆 (&amp;D)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2627"/>
-        <location filename="../qt/ui_material_editor.h" line="3724"/>
+        <location filename="../qt/ui_material_editor.h" line="3755"/>
         <source>&lt;p&gt;&lt;b&gt;Quantization step of the round function:&lt;/b&gt; colorValue is divided by it, rounded to the nearest integer and multiplied back, producing flat color bands.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;取整函数的量化步长：&lt;/b&gt; colorValue 除以该值、四舍五入到最接近的整数后再乘回，产生平色带。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2658"/>
-        <location filename="../qt/ui_material_editor.h" line="3728"/>
+        <location filename="../qt/ui_material_editor.h" line="3759"/>
         <source>round scale</source>
         <translation>圆形刻度</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2677"/>
-        <location filename="../qt/ui_material_editor.h" line="3729"/>
+        <location filename="../qt/ui_material_editor.h" line="3760"/>
         <source>min colorValue</source>
         <translation>最小颜色值</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2690"/>
-        <location filename="../qt/ui_material_editor.h" line="3731"/>
+        <location filename="../qt/ui_material_editor.h" line="3762"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Limit of minimum colorValue (units are still 1.0 = 256 colorValue units).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;最小颜色值限制(单位仍为 1.0 = 256 个颜色值单位)。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2715"/>
-        <location filename="../qt/ui_material_editor.h" line="3735"/>
+        <location filename="../qt/ui_material_editor.h" line="3766"/>
         <source>max colorValue</source>
         <translation>最大颜色值</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2728"/>
-        <location filename="../qt/ui_material_editor.h" line="3737"/>
+        <location filename="../qt/ui_material_editor.h" line="3768"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Limit of maximum colorValue (units are still 1.0 = 256 colorValue units).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;最大颜色值限制(单位仍为 1.0 = 256 个颜色值单位)。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2796"/>
-        <location filename="../qt/ui_material_editor.h" line="3743"/>
+        <location filename="../qt/ui_material_editor.h" line="3774"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of the object&apos;s surface . This color is used when &apos;Use colors from palette&apos; is disabled or when the material is to be applied to a non-fractal object.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;对象表面的颜色。当&quot;使用调色板中的颜色&quot;被禁用或材质要应用于非分形对象时,将使用此颜色。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2818"/>
-        <location filename="../qt/ui_material_editor.h" line="3750"/>
+        <location filename="../qt/ui_material_editor.h" line="3781"/>
         <source>Use color texture from an &amp;image</source>
         <translation>从图像读取颜色纹理 (&amp;I)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2867"/>
-        <location filename="../qt/ui_material_editor.h" line="3754"/>
+        <location filename="../qt/ui_material_editor.h" line="3785"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Path to image with color texture&lt;/p&gt;&lt;p&gt;To use animated textures (image sequences), replace numbers by &apos;%&apos; symbol. Example: If sequence of images is as showed below: &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Then use following file name: texture%%%%.jpg&lt;br/&gt;This tells the program to treat this as not a single image but as a sequence of images with 4 digit index.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;彩色纹理图像路径&lt;/p&gt;&lt;p&gt;要使用动画纹理(图像序列),请将数字替换为&quot;%&quot;符号。例如:如果图像序列如下所示:&lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;等等&lt;/p&gt;&lt;p&gt;则使用以下文件名:texture%%%%.jpg&lt;br/&gt;这将告诉程序将此图像视为一个具有 4 位索引的图像序列,而不是单个图像。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5810"/>
-        <location filename="../qt/material_editor.ui" line="5952"/>
-        <location filename="../qt/material_editor.ui" line="6055"/>
-        <location filename="../qt/ui_material_editor.h" line="4221"/>
-        <location filename="../qt/ui_material_editor.h" line="4246"/>
-        <location filename="../qt/ui_material_editor.h" line="4263"/>
+        <location filename="../qt/material_editor.ui" line="5343"/>
+        <location filename="../qt/ui_material_editor.h" line="4179"/>
+        <source>Animated textures (image sequences)</source>
+        <translation>动画纹理（图像序列）</translation>
+    </message>
+    <message>
+        <location filename="../qt/material_editor.ui" line="5361"/>
+        <location filename="../qt/ui_material_editor.h" line="4180"/>
+        <source>Speed (images per frame):</source>
+        <translation>速度（每帧图像数）:</translation>
+    </message>
+    <message>
+        <location filename="../qt/material_editor.ui" line="5368"/>
+        <location filename="../qt/ui_material_editor.h" line="4182"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Speed of animated textures of this material (image sequences with &apos;%&apos; in the file name, e.g. texture%%%%.png) in images per animation frame.&lt;/p&gt;&lt;p&gt;1.0 uses the next image for every animation frame, 0.5 moves by half an image per frame, 2.0 skips every second image and 0 always uses the first image.&lt;/p&gt;&lt;p&gt;Without blending, a speed below 1.0 holds each image for several frames; enable blending between texture frames for a smooth change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;该材质动画纹理的速度（文件名中含 '%' 的图像序列，如 texture%%%%.png），单位为每动画帧的图像数。&lt;/p&gt;&lt;p&gt;1.0 表示每个动画帧使用下一张图像，0.5 表示每帧移动半张图像，2.0 表示跳过每隔一张的图像，0 表示始终使用第一张图像。&lt;/p&gt;&lt;p&gt;未启用混合时，低于 1.0 的速度会让每张图像保持多帧；启用纹理帧间混合可获得平滑变化。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qt/material_editor.ui" line="5384"/>
+        <location filename="../qt/ui_material_editor.h" line="4185"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When the speed of animated textures puts an animation frame between two images of the sequence, the two images are mixed linearly (e.g. at image position 2.25: 75% of image 2 and 25% of image 3), so the texture changes smoothly.&lt;/p&gt;&lt;p&gt;When disabled, the image with the position rounded down is used.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;当动画纹理的速度使某个动画帧落在序列的两张图像之间时，这两张图像会线性混合（例如在图像位置 2.25：75% 的图像 2 和 25% 的图像 3），纹理因此平滑变化。&lt;/p&gt;&lt;p&gt;禁用时，使用位置向下取整的图像。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qt/material_editor.ui" line="5387"/>
+        <location filename="../qt/ui_material_editor.h" line="4187"/>
+        <source>Blend between texture frames</source>
+        <translation>纹理帧之间混合</translation>
+    </message>
+    <message>
+        <location filename="../qt/material_editor.ui" line="5864"/>
+        <location filename="../qt/material_editor.ui" line="6006"/>
+        <location filename="../qt/material_editor.ui" line="6109"/>
+        <location filename="../qt/ui_material_editor.h" line="4261"/>
+        <location filename="../qt/ui_material_editor.h" line="4286"/>
+        <location filename="../qt/ui_material_editor.h" line="4303"/>
         <source>&lt;p&gt;Defines the period (scale) of the Perlin noise along each axis. Larger values create broader, slower variations; smaller values create finer details.&lt;/p&gt;</source>
         <translation>&lt;p&gt;定义 Perlin 噪声沿各轴的周期（尺度）。较大值产生更宽更慢的变化；较小值产生更细的细节。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5823"/>
-        <location filename="../qt/ui_material_editor.h" line="4224"/>
+        <location filename="../qt/material_editor.ui" line="5877"/>
+        <location filename="../qt/ui_material_editor.h" line="4264"/>
         <source>&lt;p&gt;If enabled, uses the absolute value of the Perlin noise (mirrored around 0.5), producing a symmetric, always positive noise pattern.&lt;/p&gt;</source>
         <translation>&lt;p&gt;启用时使用 Perlin 噪声的绝对值（围绕 0.5 镜像），产生对称且始终为正的噪声图案。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5833"/>
-        <location filename="../qt/material_editor.ui" line="6017"/>
-        <location filename="../qt/material_editor.ui" line="6072"/>
-        <location filename="../qt/ui_material_editor.h" line="4228"/>
-        <location filename="../qt/ui_material_editor.h" line="4255"/>
-        <location filename="../qt/ui_material_editor.h" line="4267"/>
+        <location filename="../qt/material_editor.ui" line="5887"/>
+        <location filename="../qt/material_editor.ui" line="6071"/>
+        <location filename="../qt/material_editor.ui" line="6126"/>
+        <location filename="../qt/ui_material_editor.h" line="4268"/>
+        <location filename="../qt/ui_material_editor.h" line="4295"/>
+        <location filename="../qt/ui_material_editor.h" line="4307"/>
         <source>&lt;p&gt;Offsets the Perlin noise pattern in 3D space, allowing you to shift the noise effect without changing its scale or orientation.&lt;/p&gt;</source>
         <translation>&lt;p&gt;在 3D 空间中偏移 Perlin 噪声图案，可在不改变尺度或朝向的情况下移动噪声效果。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5860"/>
-        <location filename="../qt/material_editor.ui" line="6030"/>
-        <location filename="../qt/material_editor.ui" line="6085"/>
-        <location filename="../qt/ui_material_editor.h" line="4233"/>
-        <location filename="../qt/ui_material_editor.h" line="4258"/>
-        <location filename="../qt/ui_material_editor.h" line="4270"/>
+        <location filename="../qt/material_editor.ui" line="5914"/>
+        <location filename="../qt/material_editor.ui" line="6084"/>
+        <location filename="../qt/material_editor.ui" line="6139"/>
+        <location filename="../qt/ui_material_editor.h" line="4273"/>
+        <location filename="../qt/ui_material_editor.h" line="4298"/>
+        <location filename="../qt/ui_material_editor.h" line="4310"/>
         <source>&lt;p&gt;Rotates the Perlin noise pattern around the respective axis, affecting the orientation of noise features.&lt;/p&gt;</source>
         <translation>&lt;p&gt;围绕相应轴旋转 Perlin 噪声图案，影响噪声特征的朝向。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5891"/>
-        <location filename="../qt/ui_material_editor.h" line="4238"/>
+        <location filename="../qt/material_editor.ui" line="5945"/>
+        <location filename="../qt/ui_material_editor.h" line="4278"/>
         <source>&lt;p&gt;Adds a constant offset to the Perlin noise value before applying it, useful for biasing the effect or controlling thresholds.&lt;/p&gt;</source>
         <translation>&lt;p&gt;在应用前给 Perlin 噪声值加上一个常量偏移，可用于调整效果偏置或控制阈值。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5988"/>
-        <location filename="../qt/ui_material_editor.h" line="4251"/>
+        <location filename="../qt/material_editor.ui" line="6042"/>
+        <location filename="../qt/ui_material_editor.h" line="4291"/>
         <source>&lt;p&gt;Sets the number of octaves (layers) for Perlin noise, increasing the complexity and detail of the noise pattern.&lt;/p&gt;</source>
         <translation>&lt;p&gt;设置 Perlin 噪声的倍频数（层数），增加噪声图案的复杂度与细节。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2910"/>
-        <location filename="../qt/ui_material_editor.h" line="3764"/>
+        <location filename="../qt/ui_material_editor.h" line="3795"/>
         <source>Use perlin noise for color</source>
         <translation>对颜色使用 Perlin 噪声</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2943"/>
-        <location filename="../qt/ui_material_editor.h" line="3766"/>
+        <location filename="../qt/ui_material_editor.h" line="3797"/>
         <source>&lt;p&gt;Strength of the Perlin noise influence on the surface color (0 = no effect, 1 = the noise fully modulates the color). When the &apos;&lt;i&gt;Surface color&lt;/i&gt;&apos; gradient is enabled, the gradient is sampled along the noise value.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Perlin 噪声对表面颜色的影响强度（0 = 无效，1 = 噪声完全调制颜色）。&lt;/p&gt;</translation>
     </message>
@@ -16925,16 +17131,16 @@ direction vector:</source>
         <location filename="../qt/material_editor.ui" line="3927"/>
         <location filename="../qt/material_editor.ui" line="4256"/>
         <location filename="../qt/material_editor.ui" line="5217"/>
-        <location filename="../qt/ui_material_editor.h" line="3770"/>
-        <location filename="../qt/ui_material_editor.h" line="3908"/>
-        <location filename="../qt/ui_material_editor.h" line="3960"/>
-        <location filename="../qt/ui_material_editor.h" line="4126"/>
+        <location filename="../qt/ui_material_editor.h" line="3801"/>
+        <location filename="../qt/ui_material_editor.h" line="3939"/>
+        <location filename="../qt/ui_material_editor.h" line="3991"/>
+        <location filename="../qt/ui_material_editor.h" line="4157"/>
         <source>intensity</source>
         <translation>强度</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2975"/>
-        <location filename="../qt/ui_material_editor.h" line="3772"/>
+        <location filename="../qt/ui_material_editor.h" line="3803"/>
         <source>Inverts the noise value (1 - value) before applying it to the surface color.</source>
         <translation>&lt;p&gt;在应用于表面颜色之前反转噪声值 (1 - 值)&lt;/p&gt;</translation>
     </message>
@@ -16945,136 +17151,136 @@ direction vector:</source>
         <location filename="../qt/material_editor.ui" line="4743"/>
         <location filename="../qt/material_editor.ui" line="4838"/>
         <location filename="../qt/material_editor.ui" line="5227"/>
-        <location filename="../qt/ui_material_editor.h" line="3774"/>
-        <location filename="../qt/ui_material_editor.h" line="3912"/>
-        <location filename="../qt/ui_material_editor.h" line="3964"/>
-        <location filename="../qt/ui_material_editor.h" line="4046"/>
-        <location filename="../qt/ui_material_editor.h" line="4062"/>
-        <location filename="../qt/ui_material_editor.h" line="4130"/>
+        <location filename="../qt/ui_material_editor.h" line="3805"/>
+        <location filename="../qt/ui_material_editor.h" line="3943"/>
+        <location filename="../qt/ui_material_editor.h" line="3995"/>
+        <location filename="../qt/ui_material_editor.h" line="4077"/>
+        <location filename="../qt/ui_material_editor.h" line="4093"/>
+        <location filename="../qt/ui_material_editor.h" line="4161"/>
         <source>invert</source>
         <translation>反转</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2991"/>
-        <location filename="../qt/ui_material_editor.h" line="3775"/>
+        <location filename="../qt/ui_material_editor.h" line="3806"/>
         <source>Shading</source>
         <translation>阴影</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3009"/>
-        <location filename="../qt/ui_material_editor.h" line="3776"/>
+        <location filename="../qt/ui_material_editor.h" line="3807"/>
         <source>(effect of angle of incidence of light)</source>
         <translation>(光线入射角的影响)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3058"/>
-        <location filename="../qt/ui_material_editor.h" line="3783"/>
+        <location filename="../qt/ui_material_editor.h" line="3814"/>
         <source>Specular highlight</source>
         <translation>高光</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3078"/>
-        <location filename="../qt/ui_material_editor.h" line="3784"/>
+        <location filename="../qt/ui_material_editor.h" line="3815"/>
         <source>Specular highlight color:</source>
         <translation>高光颜色:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3103"/>
-        <location filename="../qt/ui_material_editor.h" line="3790"/>
+        <location filename="../qt/ui_material_editor.h" line="3821"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Plastic specular reflection has color defined by &lt;span style=&quot; font-style:italic;&quot;&gt;Specular highlight color&lt;/span&gt; and depends on light source color. Surface color doesn&apos;t affect specular reflection color.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;塑料镜面反射的颜色由&lt;span style=&quot; font-style:italic;&quot;&gt;镜面高光颜色&lt;/span&gt;定义,并取决于光源颜色。表面颜色不影响镜面反射颜色。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3106"/>
-        <location filename="../qt/ui_material_editor.h" line="3792"/>
+        <location filename="../qt/ui_material_editor.h" line="3823"/>
         <source>Plastic specular reflection</source>
         <translation>塑料镜面反射</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3194"/>
         <location filename="../qt/material_editor.ui" line="3251"/>
-        <location filename="../qt/ui_material_editor.h" line="3803"/>
-        <location filename="../qt/ui_material_editor.h" line="3809"/>
+        <location filename="../qt/ui_material_editor.h" line="3834"/>
+        <location filename="../qt/ui_material_editor.h" line="3840"/>
         <source>Specular highlight brightness:</source>
         <translation>高光亮度:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3204"/>
         <location filename="../qt/material_editor.ui" line="3261"/>
-        <location filename="../qt/ui_material_editor.h" line="3804"/>
-        <location filename="../qt/ui_material_editor.h" line="3810"/>
+        <location filename="../qt/ui_material_editor.h" line="3835"/>
+        <location filename="../qt/ui_material_editor.h" line="3841"/>
         <source>Specular highlight width:</source>
         <translation>高光宽度:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3219"/>
-        <location filename="../qt/ui_material_editor.h" line="3806"/>
+        <location filename="../qt/ui_material_editor.h" line="3837"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Metallic specular reflection has color defined by &lt;span style=&quot; font-style:italic;&quot;&gt;Specular highlight color&lt;/span&gt; and depends on light source color and surface color.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;金属镜面反射的颜色由&lt;span style=&quot; font-style:italic;&quot;&gt;镜面高光颜色&lt;/span&gt;定义,并取决于光源颜色和表面颜色。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3222"/>
-        <location filename="../qt/ui_material_editor.h" line="3808"/>
+        <location filename="../qt/ui_material_editor.h" line="3839"/>
         <source>Metallic specular reflection</source>
         <translation>金属镜面反射</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3277"/>
-        <location filename="../qt/ui_material_editor.h" line="3812"/>
+        <location filename="../qt/ui_material_editor.h" line="3843"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensity of metallic specular highlights&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;brightness 0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;brightness 5&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specularity 0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specular metallic 5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;金属镜面高光强度&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;亮度 0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;亮度 5&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specularity 0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specular metallic 5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3305"/>
-        <location filename="../qt/ui_material_editor.h" line="3817"/>
+        <location filename="../qt/ui_material_editor.h" line="3848"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Width of metallic specular highlights &lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;width 0.2&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;width 2&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specular metallic width 02.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specular metallic width 2.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;金属镜面高光的宽度&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;宽度 0.2&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;宽度 2&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specular metallic width 02.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specular metallic width 2.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3330"/>
-        <location filename="../qt/ui_material_editor.h" line="3821"/>
+        <location filename="../qt/ui_material_editor.h" line="3852"/>
         <source>Roughness</source>
         <translation>粗糙度</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3346"/>
-        <location filename="../qt/ui_material_editor.h" line="3823"/>
+        <location filename="../qt/ui_material_editor.h" line="3854"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Roughness of metallic specular highlights &lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;roughness 0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;roughness 5&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specular metallic 5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specular metallic roughness 10.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;金属镜面高光的粗糙度&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;粗糙度 0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;粗糙度 5&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specular metallic 5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specular metallic roughness 10.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3379"/>
-        <location filename="../qt/ui_material_editor.h" line="3828"/>
+        <location filename="../qt/ui_material_editor.h" line="3859"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Makes surface rough. This effect works well with enabled Monte Carlo algorithms.&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - roughness 0,05.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使表面粗糙。此效果与启用的蒙特卡罗算法配合使用效果更佳。&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - roughness 0,05.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3382"/>
-        <location filename="../qt/ui_material_editor.h" line="3830"/>
+        <location filename="../qt/ui_material_editor.h" line="3861"/>
         <source>Rough surface</source>
         <translation>粗糙表面</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3411"/>
-        <location filename="../qt/ui_material_editor.h" line="3831"/>
+        <location filename="../qt/ui_material_editor.h" line="3862"/>
         <source>Roughness:</source>
         <translation>粗糙度:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3427"/>
-        <location filename="../qt/ui_material_editor.h" line="3833"/>
+        <location filename="../qt/ui_material_editor.h" line="3864"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Roughness of object surface&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;roughness 0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;roughness 0.05&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - roughness 0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - roughness 0,05.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;物体表面粗糙度&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;粗糙度 0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;粗糙度 0.05&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - roughness 0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - roughness 0,05.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3451"/>
-        <location filename="../qt/ui_material_editor.h" line="3838"/>
+        <location filename="../qt/ui_material_editor.h" line="3869"/>
         <source>&lt;p&gt;Use an image file as a roughness map texture. Brighter pixels make the surface rougher (stronger normal perturbation of the rough surface effect).&lt;/p&gt;</source>
         <translation>&lt;p&gt;使用图像文件作为粗糙度贴图纹理。较亮的像素使表面更粗糙（粗糙表面效果的法线扰动更强）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3454"/>
-        <location filename="../qt/ui_material_editor.h" line="3840"/>
+        <location filename="../qt/ui_material_editor.h" line="3871"/>
         <source>Use roughness map texture</source>
         <translation>使用粗糙度贴图纹理</translation>
     </message>
@@ -17084,19 +17290,19 @@ direction vector:</source>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3549"/>
-        <location filename="../qt/ui_material_editor.h" line="3854"/>
+        <location filename="../qt/ui_material_editor.h" line="3885"/>
         <source>Iridescence</source>
         <translation>彩虹色散效果</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3613"/>
-        <location filename="../qt/ui_material_editor.h" line="3861"/>
+        <location filename="../qt/ui_material_editor.h" line="3892"/>
         <source>Subsurface relative thickness</source>
         <translation>次表面相对厚度</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3692"/>
-        <location filename="../qt/ui_material_editor.h" line="3870"/>
+        <location filename="../qt/ui_material_editor.h" line="3901"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensity of the luminosity of the selected color.&lt;/p&gt;&lt;p&gt;Note: luminosity effect illuminates near objects only when Global Illumination is enabled.&lt;/p&gt;&lt;p&gt;Example of luminosity effect:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - luminosity.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;所选颜色的亮度强度。&lt;/p&gt;&lt;p&gt;注意:亮度效果仅在启用全局光照时才会照亮附近的物体。&lt;/p&gt;&lt;p&gt;亮度效果示例:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - luminosity.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -17106,7 +17312,7 @@ direction vector:</source>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3737"/>
-        <location filename="../qt/ui_material_editor.h" line="3879"/>
+        <location filename="../qt/ui_material_editor.h" line="3910"/>
         <source>Emission multiplier:</source>
         <translation>排放乘数:</translation>
     </message>
@@ -17116,421 +17322,421 @@ direction vector:</source>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3774"/>
-        <location filename="../qt/ui_material_editor.h" line="3886"/>
+        <location filename="../qt/ui_material_editor.h" line="3917"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use an image as a texture for luminosity effect.&lt;/p&gt;&lt;p&gt;Example:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - luminosity texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用图像作为纹理来实现亮度效果。&lt;/p&gt;&lt;p&gt;示例:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - luminosity texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3826"/>
-        <location filename="../qt/ui_material_editor.h" line="3892"/>
+        <location filename="../qt/ui_material_editor.h" line="3923"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Path to image with luminosity texture&lt;/p&gt;&lt;p&gt;To use animated textures (image sequences), replace numbers by &apos;%&apos; symbol. Example: If sequence of images is as showed below: &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Then use following file name: texture%%%%.jpg&lt;br/&gt;This tells the program to treat this as not a single image but as a sequence of images with 4 digit index.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;包含亮度纹理的图像路径&lt;/p&gt;&lt;p&gt;要使用动画纹理(图像序列),请将数字替换为&quot;%&quot;符号。例如:如果图像序列如下所示:&lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;等等&lt;/p&gt;&lt;p&gt;则使用以下文件名:texture%%%%.jpg&lt;br/&gt;这将告诉程序将此图像视为一个包含 4 位索引的图像序列,而不是单个图像。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3869"/>
-        <location filename="../qt/ui_material_editor.h" line="3902"/>
+        <location filename="../qt/ui_material_editor.h" line="3933"/>
         <source>Use perlin noise for luminosity</source>
         <translation>对发光使用 Perlin 噪声</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3902"/>
-        <location filename="../qt/ui_material_editor.h" line="3904"/>
+        <location filename="../qt/ui_material_editor.h" line="3935"/>
         <source>&lt;p&gt;Strength of the Perlin noise influence on the luminosity (0 = no effect; the noise multiplies the luminosity, or adds gradient colors when the &apos;&lt;i&gt;Luminosity&lt;/i&gt;&apos; gradient is enabled).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Perlin 噪声对发光的影响强度（0 = 无效；噪声乘以发光，或在启用“&lt;i&gt;发光&lt;/i&gt;”渐变时添加渐变颜色）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3934"/>
-        <location filename="../qt/ui_material_editor.h" line="3910"/>
+        <location filename="../qt/ui_material_editor.h" line="3941"/>
         <source>Inverts the noise value (1 - value) before applying it to the luminosity.</source>
         <translation>&lt;p&gt;在应用于发光之前反转噪声值 (1 - 值)&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3950"/>
-        <location filename="../qt/ui_material_editor.h" line="3913"/>
+        <location filename="../qt/ui_material_editor.h" line="3944"/>
         <source>Reflections and refraction</source>
         <translation>反射和折射</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3974"/>
-        <location filename="../qt/ui_material_editor.h" line="3915"/>
+        <location filename="../qt/ui_material_editor.h" line="3946"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If enabled the reflectance is calculated from Fresnel&apos;s equations.  Reflectance is dependant on the angle of incidence of the ray.&lt;/p&gt;&lt;p&gt;To apply this effect, enable ray-traced reflections in &lt;span style=&quot; font-style:italic;&quot;&gt;Raytracing&lt;/span&gt; tab&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Fresnel&apos;s equations off&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Fresnel&apos;s equations on&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - reflectance fresnel off.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - reflectance fresnel.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;如果启用,反射率将根据菲涅耳方程计算。反射率取决于光线的入射角。&lt;/p&gt;&lt;p&gt;要应用此效果,请在&lt;span style=&quot; font-style:italic;&quot;&gt;光线追踪&lt;/span&gt;选项卡中启用光线追踪反射。&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;菲涅尔方程关闭&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;菲涅尔方程开启&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - reflectance fresnel off.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - reflectance fresnel.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3999"/>
-        <location filename="../qt/ui_material_editor.h" line="3920"/>
+        <location filename="../qt/ui_material_editor.h" line="3951"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Index of refraction of the material. It has influence on transparent objects and on non-transparent reflective objects. It affects the calculation in Fresnel&apos;s equations. &lt;/p&gt;&lt;p&gt;To apply this effect, enable ray-traced reflections in &lt;span style=&quot; font-style:italic;&quot;&gt;Raytracing&lt;/span&gt; tab&lt;/p&gt;&lt;p&gt;Example values: vacuum 1.0; glass.1.5; water 1.35; diamond 2.41&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;index of refraction 1.0 (gas or vacuum)&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;index of refraction 1.5 (glass)&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;index of refraction 2.0&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency index of refraction 1.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency index of refraction 1.5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency index of refraction 2.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;材质的折射率。它对透明物体和非透明反射物体都有影响。它会影响菲涅耳方程的计算。&lt;/p&gt;&lt;p&gt;要应用此效果,请在&lt;span style=&quot; font-style:italic;&quot;&gt;光线追踪&lt;/span&gt;选项卡中启用光线追踪反射。&lt;/p&gt;&lt;p&gt;示例值:真空 1.0;玻璃 1.5;水 1.35;钻石 2.41&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;折射率 1.0(气体或真空)&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;折射率 1.5(玻璃)&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;折射率 2.0&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparent index of refraction 1.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparent index of refraction 1.5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparent index of refraction 2.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4023"/>
-        <location filename="../qt/ui_material_editor.h" line="3925"/>
+        <location filename="../qt/ui_material_editor.h" line="3956"/>
         <source>Reflections</source>
         <translation>反射</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4043"/>
-        <location filename="../qt/ui_material_editor.h" line="3927"/>
+        <location filename="../qt/ui_material_editor.h" line="3958"/>
         <source>&lt;p&gt;Color which tints the ray-traced reflected light: the reflected image is multiplied by this color. To apply this effect, enable ray-traced reflections in the Raytracing tab.&lt;/p&gt;</source>
         <translation>&lt;p&gt;对光线追踪反射光进行着色的颜色：反射图像会乘以该颜色。应用此效果需在光线追踪选项卡启用光线追踪反射。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4059"/>
-        <location filename="../qt/ui_material_editor.h" line="3930"/>
+        <location filename="../qt/ui_material_editor.h" line="3961"/>
         <source>Reflectance:</source>
         <translation>反射率:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4103"/>
-        <location filename="../qt/ui_material_editor.h" line="3938"/>
+        <location filename="../qt/ui_material_editor.h" line="3969"/>
         <source>Use an image file as a reflectance map texture. Brighter pixels reflect more light.</source>
         <translation>使用图像文件作为反射贴图纹理。较亮的像素反射更多光。</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4149"/>
-        <location filename="../qt/ui_material_editor.h" line="3944"/>
+        <location filename="../qt/ui_material_editor.h" line="3975"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Path to image with reflectance map texture&lt;/p&gt;&lt;p&gt;To use animated textures (image sequences), replace numbers by &apos;%&apos; symbol. Example: If sequence of images is as showed below: &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Then use following file name: texture%%%%.jpg&lt;br/&gt;This tells the program to treat this as not a single image but as a sequence of images with 4 digit index.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;反射贴图图像的路径&lt;/p&gt;&lt;p&gt;若要使用动画纹理（图像序列），请将数字替换为“%”符号。示例：如果图像序列如下所示： &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;等等&lt;/p&gt;&lt;p&gt;则使用文件名 texture%%%%.jpg&lt;br/&gt;这会让程序将其视为 4 位数字索引的图像序列而非单张图像。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4162"/>
-        <location filename="../qt/ui_material_editor.h" line="3947"/>
+        <location filename="../qt/ui_material_editor.h" line="3978"/>
         <source>&lt;p&gt;Controls how strongly the reflectance texture modulates the amount of reflected light (0 = texture ignored, 1 = fully applied, higher values amplify the effect). Requires ray-traced reflections or environment mapping.&lt;/p&gt;</source>
         <translation>&lt;p&gt;控制反射贴图纹理调制反射光量的强度（0 = 忽略纹理，1 = 完全应用，较大值放大的效果）。需要光线追踪反射或环境映射。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4195"/>
-        <location filename="../qt/ui_material_editor.h" line="3952"/>
+        <location filename="../qt/ui_material_editor.h" line="3983"/>
         <source>&lt;p&gt;Applies the Perlin noise pattern to the reflectance. Requires the main &apos;&lt;i&gt;Perlin noise&lt;/i&gt;&apos; option to be enabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;将 Perlin 噪声图案应用于反射率。需要启用主“&lt;i&gt;Perlin 噪声&lt;/i&gt;”选项。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4198"/>
-        <location filename="../qt/ui_material_editor.h" line="3954"/>
+        <location filename="../qt/ui_material_editor.h" line="3985"/>
         <source>Use perlin noise for reflectance</source>
         <translation>对反射率使用 Perlin 噪声</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4231"/>
-        <location filename="../qt/ui_material_editor.h" line="3956"/>
+        <location filename="../qt/ui_material_editor.h" line="3987"/>
         <source>&lt;p&gt;Strength of the Perlin noise influence on the reflectance (0 = no effect, 1 = the noise fully modulates the reflected light).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Perlin 噪声对反射率的影响强度（0 = 无效，1 = 噪声完全调制反射光）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4263"/>
-        <location filename="../qt/ui_material_editor.h" line="3962"/>
+        <location filename="../qt/ui_material_editor.h" line="3993"/>
         <source>Inverts the noise value (1 - value) before applying it to the reflectance.</source>
         <translation>&lt;p&gt;在应用于反射率之前反转噪声值 (1 - 值)&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4315"/>
-        <location filename="../qt/ui_material_editor.h" line="3968"/>
+        <location filename="../qt/ui_material_editor.h" line="3999"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Apply color gradient to the volume of the object (if transparency of volume is lower than 1)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;对对象的体积应用颜色渐变(如果体积透明度小于 1)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4318"/>
-        <location filename="../qt/ui_material_editor.h" line="3970"/>
+        <location filename="../qt/ui_material_editor.h" line="4001"/>
         <source>Use color gradient for interior</source>
         <translation>内部使用颜色渐变</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4377"/>
-        <location filename="../qt/ui_material_editor.h" line="3985"/>
+        <location filename="../qt/ui_material_editor.h" line="4016"/>
         <source>&lt;p&gt;Color which tints the light passing through the transparent surface. Used when the &apos;&lt;i&gt;Transparency&lt;/i&gt;&apos; gradient is disabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;对穿过透明表面的光进行着色的颜色。当“&lt;i&gt;透明度&lt;/i&gt;”渐变禁用时使用。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4393"/>
-        <location filename="../qt/ui_material_editor.h" line="3988"/>
+        <location filename="../qt/ui_material_editor.h" line="4019"/>
         <source>Transparency of volume:</source>
         <translation>体积透明度:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4413"/>
-        <location filename="../qt/ui_material_editor.h" line="3991"/>
+        <location filename="../qt/ui_material_editor.h" line="4022"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scatters the light inside the object. It involves calculation of shadows through the volume of the object.&lt;/p&gt;&lt;p&gt;Because the effect is slow for calculation, it is recomended to decrease Maximum number of fractal iterations to a level which does not change the appearance of the objects.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;散射物体内部的光线。它涉及计算物体体积内的阴影。&lt;/p&gt;&lt;p&gt;由于计算速度较慢,建议将最大分形迭代次数降低到不会改变物体外观的程度。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4416"/>
-        <location filename="../qt/ui_material_editor.h" line="3993"/>
+        <location filename="../qt/ui_material_editor.h" line="4024"/>
         <source>Subsurface scattering</source>
         <translation>次表面散射</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4425"/>
-        <location filename="../qt/ui_material_editor.h" line="3995"/>
+        <location filename="../qt/ui_material_editor.h" line="4026"/>
         <source>&lt;p&gt;Use an image file as a transparency color map texture: it modulates the transparency color on the surface and inside the object volume.&lt;/p&gt;</source>
         <translation>&lt;p&gt;使用图像文件作为透明颜色贴图纹理：它在表面和物体体积内调制透明颜色。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4428"/>
-        <location filename="../qt/ui_material_editor.h" line="3997"/>
+        <location filename="../qt/ui_material_editor.h" line="4028"/>
         <source>Use transparency color map texture</source>
         <translation>使用透明颜色贴图纹理</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4457"/>
-        <location filename="../qt/ui_material_editor.h" line="3999"/>
+        <location filename="../qt/ui_material_editor.h" line="4030"/>
         <source>&lt;p&gt;Controls how strongly the texture modulates the transparency color on the surface (0 = texture ignored, 1 = fully applied, higher values amplify the effect).&lt;/p&gt;</source>
         <translation>&lt;p&gt;控制纹理在表面上调制透明颜色的强度（0 = 忽略纹理，1 = 完全应用，较大值放大的效果）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4485"/>
         <location filename="../qt/material_editor.ui" line="4604"/>
-        <location filename="../qt/ui_material_editor.h" line="4003"/>
-        <location filename="../qt/ui_material_editor.h" line="4022"/>
+        <location filename="../qt/ui_material_editor.h" line="4034"/>
+        <location filename="../qt/ui_material_editor.h" line="4053"/>
         <source>Texture intensity on surface:</source>
         <translation>表面纹理强度：</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4499"/>
-        <location filename="../qt/ui_material_editor.h" line="4006"/>
+        <location filename="../qt/ui_material_editor.h" line="4037"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Path to image with transparency color map texture&lt;/p&gt;&lt;p&gt;To use animated textures (image sequences), replace numbers by &apos;%&apos; symbol. Example: If sequence of images is as showed below: &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Then use following file name: texture%%%%.jpg&lt;br/&gt;This tells the program to treat this as not a single image but as a sequence of images with 4 digit index.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;透明颜色贴图图像的路径&lt;/p&gt;&lt;p&gt;若要使用动画纹理（图像序列），请将数字替换为“%”符号。示例：如果图像序列如下所示： &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;等等&lt;/p&gt;&lt;p&gt;则使用文件名 texture%%%%.jpg&lt;br/&gt;这会让程序将其视为 4 位数字索引的图像序列而非单张图像。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4512"/>
-        <location filename="../qt/ui_material_editor.h" line="4009"/>
+        <location filename="../qt/ui_material_editor.h" line="4040"/>
         <source>&lt;p&gt;Controls how strongly the texture modulates the transparency color inside the object volume (0 = texture ignored, 1 = fully applied, higher values amplify the effect).&lt;/p&gt;</source>
         <translation>&lt;p&gt;控制纹理在物体体积内调制透明颜色的强度（0 = 忽略纹理，1 = 完全应用，较大值放大的效果）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4540"/>
         <location filename="../qt/material_editor.ui" line="4639"/>
-        <location filename="../qt/ui_material_editor.h" line="4013"/>
-        <location filename="../qt/ui_material_editor.h" line="4028"/>
+        <location filename="../qt/ui_material_editor.h" line="4044"/>
+        <location filename="../qt/ui_material_editor.h" line="4059"/>
         <source>Texture intensity in volume:</source>
         <translation>体积内纹理强度：</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4552"/>
-        <location filename="../qt/ui_material_editor.h" line="4015"/>
+        <location filename="../qt/ui_material_editor.h" line="4046"/>
         <source>&lt;p&gt;Use an image file as a transparency alpha (opacity) texture: bright pixels make the surface less transparent, dark pixels allow more light through.&lt;/p&gt;</source>
         <translation>&lt;p&gt;使用图像文件作为透明度 alpha 纹理：亮像素使表面更不透明，暗像素让更多光透过。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4555"/>
-        <location filename="../qt/ui_material_editor.h" line="4017"/>
+        <location filename="../qt/ui_material_editor.h" line="4048"/>
         <source>Use transparency texture (alpha)</source>
         <translation>使用透明度纹理 (alpha)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4584"/>
-        <location filename="../qt/ui_material_editor.h" line="4019"/>
+        <location filename="../qt/ui_material_editor.h" line="4050"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Path to image with transparency alpha texture&lt;/p&gt;&lt;p&gt;To use animated textures (image sequences), replace numbers by &apos;%&apos; symbol. Example: If sequence of images is as showed below: &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Then use following file name: texture%%%%.jpg&lt;br/&gt;This tells the program to treat this as not a single image but as a sequence of images with 4 digit index.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;透明 alpha 纹理图像的路径&lt;/p&gt;&lt;p&gt;若要使用动画纹理（图像序列），请将数字替换为“%”符号。示例：如果图像序列如下所示： &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;等等&lt;/p&gt;&lt;p&gt;则使用文件名 texture%%%%.jpg&lt;br/&gt;这会让程序将其视为 4 位数字索引的图像序列而非单张图像。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4611"/>
-        <location filename="../qt/ui_material_editor.h" line="4024"/>
+        <location filename="../qt/ui_material_editor.h" line="4055"/>
         <source>&lt;p&gt;Controls how strongly the alpha texture reduces the transparency on the surface (0 = no influence, 1 = fully applied, higher values amplify the effect).&lt;/p&gt;</source>
         <translation>&lt;p&gt;控制 alpha 纹理在表面上降低透明度的强度（0 = 无影响，1 = 完全应用，较大值放大的效果）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4646"/>
-        <location filename="../qt/ui_material_editor.h" line="4030"/>
+        <location filename="../qt/ui_material_editor.h" line="4061"/>
         <source>&lt;p&gt;Controls how strongly the alpha texture reduces the transparency inside the object volume (0 = no influence, 1 = fully applied, higher values amplify the effect).&lt;/p&gt;</source>
         <translation>&lt;p&gt;控制 alpha 纹理在物体体积内降低透明度的强度（0 = 无影响，1 = 完全应用，较大值放大的效果）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4679"/>
-        <location filename="../qt/ui_material_editor.h" line="4035"/>
+        <location filename="../qt/ui_material_editor.h" line="4066"/>
         <source>&lt;p&gt;Applies the Perlin noise pattern to the transparency color on the surface and inside the volume. Requires the main &apos;&lt;i&gt;Perlin noise&lt;/i&gt;&apos; option to be enabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;将 Perlin 噪声图案应用于表面和体积内的透明颜色。需要启用主“&lt;i&gt;Perlin 噪声&lt;/i&gt;”选项。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4682"/>
-        <location filename="../qt/ui_material_editor.h" line="4037"/>
+        <location filename="../qt/ui_material_editor.h" line="4068"/>
         <source>Use perlin noise for transparency color</source>
         <translation>对透明颜色使用 Perlin 噪声</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4715"/>
-        <location filename="../qt/ui_material_editor.h" line="4039"/>
+        <location filename="../qt/ui_material_editor.h" line="4070"/>
         <source>&lt;p&gt;Strength of the Perlin noise influence on the transparency color on the surface (0 = no effect, 1 = the noise fully modulates the color).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Perlin 噪声对表面上的透明颜色的影响强度（0 = 无效，1 = 噪声完全调制颜色）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4740"/>
-        <location filename="../qt/ui_material_editor.h" line="4044"/>
+        <location filename="../qt/ui_material_editor.h" line="4075"/>
         <source>Inverts the noise value (1 - value) before applying it to the transparency color.</source>
         <translation>&lt;p&gt;在应用于透明颜色之前反转噪声值 (1 - 值)&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4750"/>
         <location filename="../qt/material_editor.ui" line="4828"/>
-        <location filename="../qt/ui_material_editor.h" line="4047"/>
-        <location filename="../qt/ui_material_editor.h" line="4058"/>
+        <location filename="../qt/ui_material_editor.h" line="4078"/>
+        <location filename="../qt/ui_material_editor.h" line="4089"/>
         <source>intensity on surface</source>
         <translation>表面强度</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4757"/>
         <location filename="../qt/material_editor.ui" line="4876"/>
-        <location filename="../qt/ui_material_editor.h" line="4048"/>
-        <location filename="../qt/ui_material_editor.h" line="4068"/>
+        <location filename="../qt/ui_material_editor.h" line="4079"/>
+        <location filename="../qt/ui_material_editor.h" line="4099"/>
         <source>intensity in volume</source>
         <translation>体积内强度</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4770"/>
-        <location filename="../qt/ui_material_editor.h" line="4050"/>
+        <location filename="../qt/ui_material_editor.h" line="4081"/>
         <source>&lt;p&gt;Strength of the Perlin noise influence on the transparency color inside the object volume (0 = no effect, 1 = the noise fully modulates the color).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Perlin 噪声对物体体积内的透明颜色的影响强度（0 = 无效，1 = 噪声完全调制颜色）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4798"/>
-        <location filename="../qt/ui_material_editor.h" line="4055"/>
+        <location filename="../qt/ui_material_editor.h" line="4086"/>
         <source>&lt;p&gt;Applies the Perlin noise pattern to the transparency alpha: bright noise areas make the object less transparent. Requires the main &apos;&lt;i&gt;Perlin noise&lt;/i&gt;&apos; option to be enabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;将 Perlin 噪声图案应用于透明度 alpha：明亮噪声区域使物体透明度降低。需要启用主“&lt;i&gt;Perlin 噪声&lt;/i&gt;”选项。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4801"/>
-        <location filename="../qt/ui_material_editor.h" line="4057"/>
+        <location filename="../qt/ui_material_editor.h" line="4088"/>
         <source>Use perlin noise for alpha</source>
         <translation>对alpha使用 Perlin 噪声</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4835"/>
-        <location filename="../qt/ui_material_editor.h" line="4060"/>
+        <location filename="../qt/ui_material_editor.h" line="4091"/>
         <source>Inverts the noise value (1 - value) before applying it to the transparency alpha.</source>
         <translation>&lt;p&gt;在应用于透明度 alpha之前反转噪声值 (1 - 值)&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4851"/>
-        <location filename="../qt/ui_material_editor.h" line="4064"/>
+        <location filename="../qt/ui_material_editor.h" line="4095"/>
         <source>&lt;p&gt;Strength of the Perlin noise influence on the transparency alpha on the surface (0 = no effect, 1 = the noise fully controls the opacity).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Perlin 噪声对表面上的透明度 alpha的影响强度（0 = 无效，1 = 噪声完全控制不透明度）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4889"/>
-        <location filename="../qt/ui_material_editor.h" line="4070"/>
+        <location filename="../qt/ui_material_editor.h" line="4101"/>
         <source>&lt;p&gt;Strength of the Perlin noise influence on the transparency alpha inside the object volume (0 = no effect, 1 = the noise fully controls the opacity).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Perlin 噪声对物体体积内的透明度 alpha的影响强度（0 = 无效，1 = 噪声完全控制不透明度）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4917"/>
-        <location filename="../qt/ui_material_editor.h" line="4074"/>
+        <location filename="../qt/ui_material_editor.h" line="4105"/>
         <source>Note: reduce Maximum number of fractal iterations to the level which will not cause changes to the objects shape. It will significantly speed up calculations.</source>
         <translation>注意:将最大分形迭代次数降低到不会改变物体形状的程度。这将显著加快计算速度。</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4998"/>
-        <location filename="../qt/ui_material_editor.h" line="4085"/>
+        <location filename="../qt/ui_material_editor.h" line="4116"/>
         <source>&lt;p&gt;Controls how strongly the diffusion texture modulates the reflected light and the specular highlights (0 = texture ignored, 1 = fully applied).&lt;/p&gt;</source>
         <translation>&lt;p&gt;控制扩散纹理调制反射光和镜面高光的强度（0 = 忽略纹理，1 = 完全应用）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5119"/>
-        <location filename="../qt/ui_material_editor.h" line="4113"/>
+        <location filename="../qt/ui_material_editor.h" line="4144"/>
         <source>Use displacement &amp;map texture</source>
         <translation>使用置换贴图纹理 (&amp;M)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5148"/>
-        <location filename="../qt/ui_material_editor.h" line="4114"/>
+        <location filename="../qt/ui_material_editor.h" line="4145"/>
         <source>Displacement height:</source>
         <translation>位移高度:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5187"/>
-        <location filename="../qt/ui_material_editor.h" line="4123"/>
+        <location filename="../qt/ui_material_editor.h" line="4154"/>
         <source>&lt;p&gt;Displaces the object surface along the ray using the Perlin noise pattern, producing real geometric bumps. Requires the main &apos;&lt;i&gt;Perlin noise&lt;/i&gt;&apos; option to be enabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;使用 Perlin 噪声图案沿光线位移物体表面，产生真实的几何起伏。需要启用主“&lt;i&gt;Perlin 噪声&lt;/i&gt;”选项。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5190"/>
-        <location filename="../qt/ui_material_editor.h" line="4125"/>
+        <location filename="../qt/ui_material_editor.h" line="4156"/>
         <source>Use perlin noise for displacement</source>
         <translation>对位移使用 Perlin 噪声</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5224"/>
-        <location filename="../qt/ui_material_editor.h" line="4128"/>
+        <location filename="../qt/ui_material_editor.h" line="4159"/>
         <source>Inverts the noise value (1 - value), swapping bumps and dents.</source>
         <translation>&lt;p&gt;反转噪声值 (1 - 值)，使凸起和凹陷互换。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5234"/>
-        <location filename="../qt/ui_material_editor.h" line="4132"/>
+        <location filename="../qt/ui_material_editor.h" line="4163"/>
         <source>&lt;p&gt;Maximum height of the displacement produced by the Perlin noise, in the same units as object sizes.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Perlin 噪声产生的位移最大高度，与物体大小相同单位。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5265"/>
-        <location filename="../qt/ui_material_editor.h" line="4136"/>
+        <location filename="../qt/ui_material_editor.h" line="4167"/>
         <source>&lt;p&gt;When enabled, texture coordinates are taken from the fractal orbit (orbit trap inside a bounding cube) instead of the point position, wrapping the texture over the fractal structure. Works only for fractal objects.&lt;/p&gt;</source>
         <translation>&lt;p&gt;启用时，纹理坐标取自分形轨道（包围盒立方体内的轨道陷阱）而非点位置，将纹理包裹到分形结构上。仅对分形对象有效。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5315"/>
-        <location filename="../qt/ui_material_editor.h" line="4143"/>
+        <location filename="../qt/ui_material_editor.h" line="4174"/>
         <source>&lt;p&gt;Half-size of the cube which captures the orbit for the texture mapping (in units relative to the iterated point). When the orbit escapes the cube, no fractalized texture is produced.&lt;/p&gt;</source>
         <translation>&lt;p&gt;为纹理映射捕获轨道的立方体半尺寸（相对于被迭代点的单位）。轨道超出立方体时不会产生分形化纹理。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5322"/>
-        <location filename="../qt/ui_material_editor.h" line="4146"/>
+        <location filename="../qt/ui_material_editor.h" line="4177"/>
         <source>&lt;p&gt;First iteration at which the orbit can be captured into the cube for the fractalized texture mapping.&lt;/p&gt;</source>
         <translation>&lt;p&gt;可以将轨道捕获进立方体用于分形化纹理映射的首次迭代。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5756"/>
-        <location filename="../qt/ui_material_editor.h" line="4211"/>
+        <location filename="../qt/material_editor.ui" line="5810"/>
+        <location filename="../qt/ui_material_editor.h" line="4251"/>
         <source>Texture center:
 (relative to
 object size)</source>
         <translation>纹理中心:(相对于物体大小)</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5770"/>
-        <location filename="../qt/ui_material_editor.h" line="4215"/>
+        <location filename="../qt/material_editor.ui" line="5824"/>
+        <location filename="../qt/ui_material_editor.h" line="4255"/>
         <source>&lt;p&gt;Enables procedural Perlin noise for the material. Individual effects (color, luminosity, reflectance, transparency, displacement) must be enabled separately in their sections.&lt;/p&gt;</source>
         <translation>&lt;p&gt;为材料启用程序化 Perlin 噪声。各个效果（颜色、发光、反射率、透明度、位移）必须在各自部分单独启用。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5773"/>
-        <location filename="../qt/ui_material_editor.h" line="4217"/>
+        <location filename="../qt/material_editor.ui" line="5827"/>
+        <location filename="../qt/ui_material_editor.h" line="4257"/>
         <source>Perlin noise</source>
         <translation>Perlin 噪声</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5802"/>
-        <location filename="../qt/ui_material_editor.h" line="4218"/>
+        <location filename="../qt/material_editor.ui" line="5856"/>
+        <location filename="../qt/ui_material_editor.h" line="4258"/>
         <source>Noise position
 offset:</source>
         <translation>噪声位置
 偏移：</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5826"/>
-        <location filename="../qt/ui_material_editor.h" line="4226"/>
+        <location filename="../qt/material_editor.ui" line="5880"/>
+        <location filename="../qt/ui_material_editor.h" line="4266"/>
         <source>abs() function</source>
         <translation>abs() 函数</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5840"/>
-        <location filename="../qt/ui_material_editor.h" line="4230"/>
+        <location filename="../qt/material_editor.ui" line="5894"/>
+        <location filename="../qt/ui_material_editor.h" line="4270"/>
         <source>Noise period:</source>
         <translation>噪声周期：</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5847"/>
-        <location filename="../qt/ui_material_editor.h" line="4231"/>
+        <location filename="../qt/material_editor.ui" line="5901"/>
+        <location filename="../qt/ui_material_editor.h" line="4271"/>
         <source>Noise iterations</source>
         <translation>噪声迭代</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5959"/>
-        <location filename="../qt/ui_material_editor.h" line="4248"/>
+        <location filename="../qt/material_editor.ui" line="6013"/>
+        <location filename="../qt/ui_material_editor.h" line="4288"/>
         <source>Value offset</source>
         <translation>值偏移</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="6110"/>
-        <location filename="../qt/ui_material_editor.h" line="4274"/>
+        <location filename="../qt/material_editor.ui" line="6164"/>
+        <location filename="../qt/ui_material_editor.h" line="4314"/>
         <source>Noise
 rotation:</source>
         <translation>噪声
@@ -17546,27 +17752,27 @@ rotation:</source>
         <location filename="../qt/material_editor.ui" line="4972"/>
         <location filename="../qt/material_editor.ui" line="5057"/>
         <location filename="../qt/material_editor.ui" line="5155"/>
-        <location filename="../qt/ui_material_editor.h" line="3752"/>
-        <location filename="../qt/ui_material_editor.h" line="3842"/>
-        <location filename="../qt/ui_material_editor.h" line="3890"/>
-        <location filename="../qt/ui_material_editor.h" line="3942"/>
-        <location filename="../qt/ui_material_editor.h" line="4004"/>
-        <location filename="../qt/ui_material_editor.h" line="4021"/>
-        <location filename="../qt/ui_material_editor.h" line="4080"/>
-        <location filename="../qt/ui_material_editor.h" line="4094"/>
-        <location filename="../qt/ui_material_editor.h" line="4115"/>
+        <location filename="../qt/ui_material_editor.h" line="3783"/>
+        <location filename="../qt/ui_material_editor.h" line="3873"/>
+        <location filename="../qt/ui_material_editor.h" line="3921"/>
+        <location filename="../qt/ui_material_editor.h" line="3973"/>
+        <location filename="../qt/ui_material_editor.h" line="4035"/>
+        <location filename="../qt/ui_material_editor.h" line="4052"/>
+        <location filename="../qt/ui_material_editor.h" line="4111"/>
+        <location filename="../qt/ui_material_editor.h" line="4125"/>
+        <location filename="../qt/ui_material_editor.h" line="4146"/>
         <source>Texture path:</source>
         <translation>纹理路径:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5175"/>
-        <location filename="../qt/ui_material_editor.h" line="4120"/>
+        <location filename="../qt/ui_material_editor.h" line="4151"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Height of displacement. Height is in the same units as object sizes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;位移高度。高度单位与物体尺寸单位相同。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3141"/>
-        <location filename="../qt/ui_material_editor.h" line="3794"/>
+        <location filename="../qt/ui_material_editor.h" line="3825"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Size of specular highlights&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;width 0.1&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;width 1.0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;width 5.0&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - specular highlight width 0.1.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - specular highlight width 1.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - specular highlight width 5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;镜面高光的大小&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;宽度 0.1&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;宽度 1.0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;宽度 5.0&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - specular highlight width 0.1.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - specular highlight width 1.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - specular highlight width 5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -17576,11 +17782,11 @@ rotation:</source>
         <location filename="../qt/material_editor.ui" line="3806"/>
         <location filename="../qt/material_editor.ui" line="4135"/>
         <location filename="../qt/material_editor.ui" line="4965"/>
-        <location filename="../qt/ui_material_editor.h" line="3751"/>
-        <location filename="../qt/ui_material_editor.h" line="3841"/>
-        <location filename="../qt/ui_material_editor.h" line="3889"/>
-        <location filename="../qt/ui_material_editor.h" line="3941"/>
-        <location filename="../qt/ui_material_editor.h" line="4079"/>
+        <location filename="../qt/ui_material_editor.h" line="3782"/>
+        <location filename="../qt/ui_material_editor.h" line="3872"/>
+        <location filename="../qt/ui_material_editor.h" line="3920"/>
+        <location filename="../qt/ui_material_editor.h" line="3972"/>
+        <location filename="../qt/ui_material_editor.h" line="4110"/>
         <source>Texture intensity:</source>
         <translation>质地强度:</translation>
     </message>
@@ -17590,19 +17796,19 @@ rotation:</source>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3679"/>
-        <location filename="../qt/ui_material_editor.h" line="3868"/>
+        <location filename="../qt/ui_material_editor.h" line="3899"/>
         <source>Luminosity:</source>
         <translation>自发光强度:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3018"/>
-        <location filename="../qt/ui_material_editor.h" line="3777"/>
+        <location filename="../qt/ui_material_editor.h" line="3808"/>
         <source>Shading:</source>
         <translation>阴影:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="671"/>
-        <location filename="../qt/ui_material_editor.h" line="3432"/>
+        <location filename="../qt/ui_material_editor.h" line="3463"/>
         <source>Coloring algorithm:</source>
         <translation>着色算法:</translation>
     </message>
@@ -17610,129 +17816,129 @@ rotation:</source>
         <location filename="../qt/material_editor.ui" line="519"/>
         <location filename="../qt/material_editor.ui" line="687"/>
         <location filename="../qt/material_editor.ui" line="750"/>
-        <location filename="../qt/ui_material_editor.h" line="3408"/>
-        <location filename="../qt/ui_material_editor.h" line="3434"/>
-        <location filename="../qt/ui_material_editor.h" line="3443"/>
+        <location filename="../qt/ui_material_editor.h" line="3439"/>
+        <location filename="../qt/ui_material_editor.h" line="3465"/>
+        <location filename="../qt/ui_material_editor.h" line="3474"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Direction vector of line in orbit trap algorithm for coloring&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;轨道捕获算法中线的方向向量着色&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="465"/>
-        <location filename="../qt/ui_material_editor.h" line="3400"/>
+        <location filename="../qt/ui_material_editor.h" line="3431"/>
         <source>Color speed:</source>
         <translation>颜色速度:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="472"/>
-        <location filename="../qt/ui_material_editor.h" line="3401"/>
+        <location filename="../qt/ui_material_editor.h" line="3432"/>
         <source>Palette offset:</source>
         <translation>调色板偏移:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="50"/>
-        <location filename="../qt/ui_material_editor.h" line="3335"/>
+        <location filename="../qt/ui_material_editor.h" line="3366"/>
         <source>Randomize</source>
         <translation>随机化</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="661"/>
-        <location filename="../qt/material_editor.ui" line="5377"/>
-        <location filename="../qt/material_editor.ui" line="5483"/>
-        <location filename="../qt/material_editor.ui" line="5942"/>
-        <location filename="../qt/material_editor.ui" line="6007"/>
-        <location filename="../qt/ui_material_editor.h" line="3431"/>
-        <location filename="../qt/ui_material_editor.h" line="4150"/>
-        <location filename="../qt/ui_material_editor.h" line="4166"/>
-        <location filename="../qt/ui_material_editor.h" line="4244"/>
-        <location filename="../qt/ui_material_editor.h" line="4253"/>
+        <location filename="../qt/material_editor.ui" line="5431"/>
+        <location filename="../qt/material_editor.ui" line="5537"/>
+        <location filename="../qt/material_editor.ui" line="5996"/>
+        <location filename="../qt/material_editor.ui" line="6061"/>
+        <location filename="../qt/ui_material_editor.h" line="3462"/>
+        <location filename="../qt/ui_material_editor.h" line="4190"/>
+        <location filename="../qt/ui_material_editor.h" line="4206"/>
+        <location filename="../qt/ui_material_editor.h" line="4284"/>
+        <location filename="../qt/ui_material_editor.h" line="4293"/>
         <source>y:</source>
         <translation>y:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="536"/>
-        <location filename="../qt/material_editor.ui" line="5354"/>
-        <location filename="../qt/material_editor.ui" line="5499"/>
-        <location filename="../qt/material_editor.ui" line="5916"/>
-        <location filename="../qt/material_editor.ui" line="5932"/>
-        <location filename="../qt/ui_material_editor.h" line="3411"/>
-        <location filename="../qt/ui_material_editor.h" line="4148"/>
-        <location filename="../qt/ui_material_editor.h" line="4167"/>
-        <location filename="../qt/ui_material_editor.h" line="4242"/>
-        <location filename="../qt/ui_material_editor.h" line="4243"/>
+        <location filename="../qt/material_editor.ui" line="5408"/>
+        <location filename="../qt/material_editor.ui" line="5553"/>
+        <location filename="../qt/material_editor.ui" line="5970"/>
+        <location filename="../qt/material_editor.ui" line="5986"/>
+        <location filename="../qt/ui_material_editor.h" line="3442"/>
+        <location filename="../qt/ui_material_editor.h" line="4188"/>
+        <location filename="../qt/ui_material_editor.h" line="4207"/>
+        <location filename="../qt/ui_material_editor.h" line="4282"/>
+        <location filename="../qt/ui_material_editor.h" line="4283"/>
         <source>z:</source>
         <translation>z:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="47"/>
-        <location filename="../qt/ui_material_editor.h" line="3333"/>
+        <location filename="../qt/ui_material_editor.h" line="3364"/>
         <source>&lt;p&gt;Randomizes material parameters to generate a new, unique material appearance. Useful for exploring creative variations quickly.&lt;/p&gt;</source>
         <translation>&lt;p&gt;随机化材料参数以生成全新的独特材料外观。适合快速探索创意变体。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="302"/>
-        <location filename="../qt/ui_material_editor.h" line="3370"/>
+        <location filename="../qt/ui_material_editor.h" line="3401"/>
         <source>&lt;p&gt;Gradient which defines the glossiness of the surface. Brighter colors produce a more glossy surface, e.g. brighter specular highlights of a smaller width. It also tints the diffusely scattered reflections.&lt;/p&gt;</source>
         <translation>&lt;p&gt;定义表面光泽度的渐变。较亮的颜色产生更光洁的表面，例如更亮且更窄的镜面高光。同时为漫散射反射着色。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="312"/>
-        <location filename="../qt/ui_material_editor.h" line="3373"/>
+        <location filename="../qt/ui_material_editor.h" line="3404"/>
         <source>&lt;p&gt;When enabled, the luminosity color is taken from the gradient selected by the fractal color index instead of the single luminosity color.&lt;/p&gt;</source>
         <translation>&lt;p&gt;启用时，发光颜色取自由分形颜色索引选定的渐变，而不是单一发光颜色。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="349"/>
-        <location filename="../qt/ui_material_editor.h" line="3380"/>
+        <location filename="../qt/ui_material_editor.h" line="3411"/>
         <source>&lt;p&gt;When enabled, the surface roughness is modulated by the brightness of the gradient selected by the fractal color index. Works only when &apos;&lt;i&gt;Rough surface&lt;/i&gt;&apos; is enabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;启用时，表面粗糙度由分形颜色索引所选渐变的亮度调制。仅在启用“&lt;i&gt;粗糙表面&lt;/i&gt;”时有效。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="633"/>
-        <location filename="../qt/ui_material_editor.h" line="3422"/>
+        <location filename="../qt/ui_material_editor.h" line="3453"/>
         <source>Standard</source>
         <translation>标准</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="638"/>
-        <location filename="../qt/ui_material_editor.h" line="3423"/>
+        <location filename="../qt/ui_material_editor.h" line="3454"/>
         <source>orbit trap: z.Dot(point)</source>
         <translation>轨道捕获:z.Dot(点)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="643"/>
-        <location filename="../qt/ui_material_editor.h" line="3424"/>
+        <location filename="../qt/ui_material_editor.h" line="3455"/>
         <source>orbit trap: Sphere</source>
         <translation>轨道捕获:球体</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="648"/>
-        <location filename="../qt/ui_material_editor.h" line="3425"/>
+        <location filename="../qt/ui_material_editor.h" line="3456"/>
         <source>orbit trap: Cross</source>
         <translation>轨道捕获:十字</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="653"/>
-        <location filename="../qt/ui_material_editor.h" line="3426"/>
+        <location filename="../qt/ui_material_editor.h" line="3457"/>
         <source>orbit trap: Line</source>
         <translation>轨道捕获:线</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="526"/>
-        <location filename="../qt/material_editor.ui" line="5393"/>
-        <location filename="../qt/material_editor.ui" line="5409"/>
-        <location filename="../qt/material_editor.ui" line="5972"/>
-        <location filename="../qt/material_editor.ui" line="6062"/>
-        <location filename="../qt/ui_material_editor.h" line="3410"/>
-        <location filename="../qt/ui_material_editor.h" line="4151"/>
-        <location filename="../qt/ui_material_editor.h" line="4152"/>
-        <location filename="../qt/ui_material_editor.h" line="4249"/>
-        <location filename="../qt/ui_material_editor.h" line="4265"/>
+        <location filename="../qt/material_editor.ui" line="5447"/>
+        <location filename="../qt/material_editor.ui" line="5463"/>
+        <location filename="../qt/material_editor.ui" line="6026"/>
+        <location filename="../qt/material_editor.ui" line="6116"/>
+        <location filename="../qt/ui_material_editor.h" line="3441"/>
+        <location filename="../qt/ui_material_editor.h" line="4191"/>
+        <location filename="../qt/ui_material_editor.h" line="4192"/>
+        <location filename="../qt/ui_material_editor.h" line="4289"/>
+        <location filename="../qt/ui_material_editor.h" line="4305"/>
         <source>x:</source>
         <translation>x:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3091"/>
-        <location filename="../qt/ui_material_editor.h" line="3786"/>
+        <location filename="../qt/ui_material_editor.h" line="3817"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of specular highlights&lt;/p&gt;&lt;p&gt;example:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - specular highlight color.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;镜面高光的颜色&lt;/p&gt;&lt;p&gt;示例:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - specular highlight color.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -17743,60 +17949,60 @@ rotation:</source>
         <location filename="../qt/material_editor.ui" line="4052"/>
         <location filename="../qt/material_editor.ui" line="4328"/>
         <location filename="../qt/material_editor.ui" line="4386"/>
-        <location filename="../qt/ui_material_editor.h" line="3745"/>
-        <location filename="../qt/ui_material_editor.h" line="3788"/>
-        <location filename="../qt/ui_material_editor.h" line="3878"/>
-        <location filename="../qt/ui_material_editor.h" line="3929"/>
-        <location filename="../qt/ui_material_editor.h" line="3974"/>
-        <location filename="../qt/ui_material_editor.h" line="3987"/>
+        <location filename="../qt/ui_material_editor.h" line="3776"/>
+        <location filename="../qt/ui_material_editor.h" line="3819"/>
+        <location filename="../qt/ui_material_editor.h" line="3909"/>
+        <location filename="../qt/ui_material_editor.h" line="3960"/>
+        <location filename="../qt/ui_material_editor.h" line="4005"/>
+        <location filename="../qt/ui_material_editor.h" line="4018"/>
         <source>PushButton</source>
         <translation>按钮</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4302"/>
-        <location filename="../qt/ui_material_editor.h" line="3966"/>
+        <location filename="../qt/ui_material_editor.h" line="3997"/>
         <source>Transparency of surface:</source>
         <translation>表面透明度:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3714"/>
-        <location filename="../qt/ui_material_editor.h" line="3874"/>
+        <location filename="../qt/ui_material_editor.h" line="3905"/>
         <source>Luminosity color:</source>
         <translation>自发光颜色:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2806"/>
-        <location filename="../qt/ui_material_editor.h" line="3746"/>
+        <location filename="../qt/ui_material_editor.h" line="3777"/>
         <source>Single color:</source>
         <translation>单色:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4072"/>
-        <location filename="../qt/ui_material_editor.h" line="3932"/>
+        <location filename="../qt/ui_material_editor.h" line="3963"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensity of light reflection effect&lt;/p&gt;&lt;p&gt;To apply this effect, enable ray-traced reflections in &lt;span style=&quot; font-style:italic;&quot;&gt;Raytracing&lt;/span&gt; tab or environment mapping&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;reflectance 0.5&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;reflectance 0.8&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;reflectance 1.0 (perfect reflection)&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - reflectance 0.5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - reflectance 0.8.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - reflectance 1.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;光反射效果强度&lt;/p&gt;&lt;p&gt;要应用此效果,请在&lt;span style=&quot; font-style:italic;&quot;&gt;光线追踪&lt;/span&gt;选项卡或环境贴图中启用光线追踪反射&lt;/span&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;反射率 0.5&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;反射率 0.8&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;反射率 1.0(完美反射)&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - reflectance 0.5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - reflectance 0.8.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - reflectance 1.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3031"/>
-        <location filename="../qt/ui_material_editor.h" line="3779"/>
+        <location filename="../qt/ui_material_editor.h" line="3810"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;angle of incidence effects intensity&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;shading 0.0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;shading 1.0 &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - shading 0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - shading 1.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;入射角影响强度&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;着色 0.0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;着色 1.0&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - shading 0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - shading 1.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4400"/>
-        <location filename="../qt/ui_material_editor.h" line="3989"/>
+        <location filename="../qt/ui_material_editor.h" line="4020"/>
         <source>Color of volume:</source>
         <translation>体积颜色:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3986"/>
-        <location filename="../qt/ui_material_editor.h" line="3918"/>
+        <location filename="../qt/ui_material_editor.h" line="3949"/>
         <source>Index of refraction:</source>
         <translation>折射率:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2815"/>
-        <location filename="../qt/ui_material_editor.h" line="3748"/>
+        <location filename="../qt/ui_material_editor.h" line="3779"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use image file as color texture.&lt;/p&gt;&lt;p&gt;Color texture is mixed with &apos;Single Color&apos; (if palette is off) or &apos;Palette&apos; (if palette is on). &lt;/p&gt;&lt;p&gt;example:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - color texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;使用图像文件作为颜色纹理。&lt;/p&gt;&lt;p&gt;颜色纹理会与&quot;单色&quot;(如果调色板关闭)或&quot;调色板&quot;(如果调色板开启)混合。&lt;/p&gt;&lt;p&gt;示例:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - color texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -17806,129 +18012,129 @@ rotation:</source>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3977"/>
-        <location filename="../qt/ui_material_editor.h" line="3917"/>
+        <location filename="../qt/ui_material_editor.h" line="3948"/>
         <source>Fresnel&apos;s equations for reflectance</source>
         <translation>菲涅尔反射方程</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5025"/>
-        <location filename="../qt/ui_material_editor.h" line="4090"/>
+        <location filename="../qt/ui_material_editor.h" line="4121"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Normal mapping is a technique used for faking the lighting of bumps and dents – an implementation of bump mapping. Normal map texture changes locally the direction of the surface normal vector, (i.e. &lt;span style=&quot; text-decoration: underline;&quot;&gt;simulates&lt;/span&gt; local changes of the surface angle). It causes changes to the way that the light is reflected or diffused. Normal maps do not deform the object surface, but just give the appearance of deformation.&lt;/p&gt;&lt;p&gt;Normal map textures uses color components to define the direction of the deflection of a normal vector. Red represents X axis, green represents Y axis and blue represents Z axis. &lt;/p&gt;&lt;p&gt;Normal maps can be derived from height maps (bumpmaps)&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Example normal map texture:&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Example height map&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/normal_map_texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/displacement_texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;Example object with normal map texture:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - normal map texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;法线贴图是一种用于模拟凹凸表面光照的技术——它是凹凸贴图的一种实现方式。法线贴图纹理会局部改变表面法线向量的方向(即模拟表面角度的局部变化)。它会改变光线的反射或漫射方式。法线贴图不会使物体表面变形,而只是赋予其变形的视觉效果。&lt;/p&gt;&lt;p&gt;法线贴图纹理使用颜色分量来定义法线向量的偏转方向。红色代表 X 轴,绿色代表 Y 轴,蓝色代表 Z 轴。&lt;/p&gt;&lt;p&gt;法线贴图可以从高度图(凹凸贴图)导出。&lt;/br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;法线贴图示例:&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;高度贴图示例:&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/normal_map_texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/displacement_texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;带有法线贴图的示例对象:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - normal map texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3575"/>
         <location filename="../qt/material_editor.ui" line="5064"/>
-        <location filename="../qt/ui_material_editor.h" line="3855"/>
-        <location filename="../qt/ui_material_editor.h" line="4095"/>
+        <location filename="../qt/ui_material_editor.h" line="3886"/>
+        <location filename="../qt/ui_material_editor.h" line="4126"/>
         <source>Intensity:</source>
         <translation>强度:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="700"/>
-        <location filename="../qt/ui_material_editor.h" line="3437"/>
+        <location filename="../qt/ui_material_editor.h" line="3468"/>
         <source>&lt;p&gt;Offset applied to the fractal coloring palette. Shifts the color mapping along the palette, allowing fine-tuning of color distribution on the fractal surface. Used in combination with coloring speed and gradients.&lt;/p&gt;</source>
         <translation>&lt;p&gt;应用于分形着色色盘的偏移。沿色盘移动颜色映射，可微调分形表面上的颜色分布。与着色速度和渐变配合使用。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2880"/>
-        <location filename="../qt/ui_material_editor.h" line="3757"/>
+        <location filename="../qt/ui_material_editor.h" line="3788"/>
         <source>&lt;p&gt;Adjusts the influence of the loaded color texture on the material&apos;s surface color. A value of 0 uses only the base color; a value of 1 uses only the texture. Intermediate values blend between the two.&lt;/p&gt;</source>
         <translation>&lt;p&gt;调节所加载颜色纹理对材料表面颜色的影响。0 仅使用基础色；1 仅使用纹理。中间值在两者之间混合。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2907"/>
-        <location filename="../qt/ui_material_editor.h" line="3762"/>
+        <location filename="../qt/ui_material_editor.h" line="3793"/>
         <source>&lt;p&gt;Applies the Perlin noise pattern to the surface color. Requires the main &apos;&lt;i&gt;Perlin noise&lt;/i&gt;&apos; option to be enabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;将 Perlin 噪声图案应用于表面颜色。需要启用主“&lt;i&gt;Perlin 噪声&lt;/i&gt;”选项。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3497"/>
-        <location filename="../qt/ui_material_editor.h" line="3844"/>
+        <location filename="../qt/ui_material_editor.h" line="3875"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Path to image with roughness map texture&lt;/p&gt;&lt;p&gt;To use animated textures (image sequences), replace numbers by &apos;%&apos; symbol. Example: If sequence of images is as showed below: &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Then use following file name: texture%%%%.jpg&lt;br/&gt;This tells the program to treat this as not a single image but as a sequence of images with 4 digit index.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;粗糙度贴图图像的路径&lt;/p&gt;&lt;p&gt;若要使用动画纹理（图像序列），请将数字替换为“%”符号。示例：如果图像序列如下所示： &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;等等&lt;/p&gt;&lt;p&gt;则使用文件名 texture%%%%.jpg&lt;br/&gt;这会让程序将其视为 4 位数字索引的图像序列而非单张图像。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3510"/>
-        <location filename="../qt/ui_material_editor.h" line="3847"/>
+        <location filename="../qt/ui_material_editor.h" line="3878"/>
         <source>&lt;p&gt;Controls how strongly the roughness texture modulates the surface roughness (0 = texture ignored, 1 = fully applied, higher values amplify the effect).&lt;/p&gt;</source>
         <translation>&lt;p&gt;控制粗糙度贴图纹理调制表面粗糙度的强度（0 = 忽略纹理，1 = 完全应用，较大值放大的效果）。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3546"/>
-        <location filename="../qt/ui_material_editor.h" line="3852"/>
+        <location filename="../qt/ui_material_editor.h" line="3883"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Iridescence makes gradual changes of surface colour as the angle of view or the angle of illumination changes. &lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Iridescence disabled&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Iridescence enabled&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - iridescence off.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - iridescence on.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;虹彩使表面颜色随观察角度或光照角度逐渐变化。 &lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;虹彩关闭&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;虹彩开启&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - iridescence off.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - iridescence on.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3582"/>
-        <location filename="../qt/ui_material_editor.h" line="3857"/>
+        <location filename="../qt/ui_material_editor.h" line="3888"/>
         <source>&lt;p&gt;&lt;b&gt;Saturation of the rainbow colors:&lt;/b&gt; higher values produce more vivid colors, 0 disables the color changes.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;彩虹色饱和度：&lt;/b&gt; 值越大颜色越鲜艳，0 关闭颜色变化。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3623"/>
-        <location filename="../qt/ui_material_editor.h" line="3863"/>
+        <location filename="../qt/ui_material_editor.h" line="3894"/>
         <source>&lt;p&gt;Scales the estimated thickness of the thin subsurface layer. It changes how fast the rainbow color bands cycle over the surface.&lt;/p&gt;</source>
         <translation>&lt;p&gt;缩放薄次表面层的估计厚度。改变彩虹色带在表面上循环的快慢。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3727"/>
-        <location filename="../qt/ui_material_editor.h" line="3876"/>
+        <location filename="../qt/ui_material_editor.h" line="3907"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of the luminosity effect.&lt;/p&gt;&lt;p&gt;Note: the luminosity effect illuminates near objects only when Global Illumination is enabled.&lt;/p&gt;&lt;p&gt;Example of luminosity effect:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - luminosity.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;发光效果的颜色。&lt;/p&gt;&lt;p&gt;注意：仅当启用全局光照时，发光效果才照亮附近物体。&lt;/p&gt;&lt;p&gt;发光效果示例：&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - luminosity.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3750"/>
-        <location filename="../qt/ui_material_editor.h" line="3881"/>
+        <location filename="../qt/ui_material_editor.h" line="3912"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Multiplier of luminosity intensity which controls amount of emitted light in global illumination effect.&lt;/p&gt;&lt;p&gt;Note: luminosity effect illuminates near objects only when Global Illumination is enabled.&lt;/p&gt;&lt;p&gt;Example of luminosity effect:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - luminosity.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;发光强度倍率，控制全局光照效果中发射的光量。&lt;/p&gt;&lt;p&gt;注意：仅当启用全局光照时，发光效果才照亮附近物体。&lt;/p&gt;&lt;p&gt;发光效果示例：&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - luminosity.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3839"/>
-        <location filename="../qt/ui_material_editor.h" line="3895"/>
+        <location filename="../qt/ui_material_editor.h" line="3926"/>
         <source>&lt;p&gt;Controls how much the luminosity texture affects the material&apos;s self-illumination. Higher values increase the contribution of the texture to the final luminosity.&lt;/p&gt;</source>
         <translation>&lt;p&gt;控制发光纹理对材料自照明的影响程度。值越大，纹理对最终发光贡献越高。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3866"/>
-        <location filename="../qt/ui_material_editor.h" line="3900"/>
+        <location filename="../qt/ui_material_editor.h" line="3931"/>
         <source>&lt;p&gt;Applies the Perlin noise pattern to the luminosity effect. Requires the main &apos;&lt;i&gt;Perlin noise&lt;/i&gt;&apos; option to be enabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;将 Perlin 噪声图案应用于发光效果。需要启用主“&lt;i&gt;Perlin 噪声&lt;/i&gt;”选项。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5071"/>
-        <location filename="../qt/ui_material_editor.h" line="4097"/>
+        <location filename="../qt/ui_material_editor.h" line="4128"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensity of bumps.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;颠簸程度。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5094"/>
-        <location filename="../qt/ui_material_editor.h" line="4105"/>
+        <location filename="../qt/ui_material_editor.h" line="4136"/>
         <source>Normal map derived from greyscale bump map</source>
         <translation>由灰度凹凸图导出的法线贴图</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5101"/>
-        <location filename="../qt/ui_material_editor.h" line="4107"/>
+        <location filename="../qt/ui_material_editor.h" line="4138"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;There are two standards of normal maps. The difference between them is in the direction of the Y component of the normal vector. Visually when the Y component is swapped then the green component of the texture is inverted.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;standard&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;inverted&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/normal_map_texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/normal_map_texture_g_inv.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;To recognize which standard it is, check how the colors are located on the convex part of the texture.&lt;/p&gt;&lt;p&gt;Standard:   top left corner - green,  bottom right- red&lt;/p&gt;&lt;p&gt;Inverted:    bottom left corner - green,  right top - red&lt;/p&gt;&lt;p&gt;If you use inverted texture, then this check box should be ticked.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;法线贴图有两种标准。它们的区别在于法线向量的 Y 分量的方向。视觉上,当 Y 分量互换时,纹理的绿色分量也会反转。&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;标准&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;反转&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/normal_map_texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/normal_map_texture_g_inv.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;要识别标准纹理,请检查纹理凸面部分的颜色分布。&lt;/p&gt;&lt;p&gt;标准纹理:左上角 - 绿色,右下角 - 红色&lt;/p&gt;&lt;p&gt;反转纹理:左下角 - 绿色,右上角 - 红色&lt;/p&gt;&lt;p&gt;如果您使用反转纹理,则应选中此复选框。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5104"/>
-        <location filename="../qt/ui_material_editor.h" line="4109"/>
+        <location filename="../qt/ui_material_editor.h" line="4140"/>
         <source>Invert green (Y+ / Y-)</source>
         <translation>Y 轴取反(绿色通道 Y+ / Y?)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4325"/>
-        <location filename="../qt/ui_material_editor.h" line="3972"/>
+        <location filename="../qt/ui_material_editor.h" line="4003"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of interior of transparent objects.&lt;/p&gt;&lt;p&gt;To apply this effect, enable ray-traced reflections in &lt;span style=&quot; font-style:italic;&quot;&gt;Raytracing&lt;/span&gt; tab&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;透明物体内部的颜色。&lt;/p&gt;&lt;p&gt;要应用此效果,请在&lt;span style=&quot; font-style:italic;&quot;&gt;光线追踪&lt;/span&gt;选项卡中启用光线追踪反射。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3777"/>
-        <location filename="../qt/ui_material_editor.h" line="3888"/>
+        <location filename="../qt/ui_material_editor.h" line="3919"/>
         <source>Use luminosity te&amp;xture</source>
         <translation>使用亮度纹理</translation>
     </message>
@@ -17938,37 +18144,37 @@ rotation:</source>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3172"/>
-        <location filename="../qt/ui_material_editor.h" line="3799"/>
+        <location filename="../qt/ui_material_editor.h" line="3830"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensity of specular highlights&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;brightness 0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;brightness 5 &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specularity 0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specularity 5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;镜面高光强度&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;亮度 0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;亮度 5&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specularity 0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specularity 5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4094"/>
-        <location filename="../qt/ui_material_editor.h" line="3936"/>
+        <location filename="../qt/ui_material_editor.h" line="3967"/>
         <source>Color of reflections:</source>
         <translation>反射的颜色:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4106"/>
-        <location filename="../qt/ui_material_editor.h" line="3940"/>
+        <location filename="../qt/ui_material_editor.h" line="3971"/>
         <source>Use reflectance map texture</source>
         <translation>使用反射率贴图纹理</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4335"/>
-        <location filename="../qt/ui_material_editor.h" line="3976"/>
+        <location filename="../qt/ui_material_editor.h" line="4007"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transparency of the fractal interior. Thicker parts of the object will appear less transparent than thinner parts.&lt;/p&gt;&lt;p&gt;To apply this effect, enable ray-traced reflections in &lt;span style=&quot; font-style:italic;&quot;&gt;Raytracing&lt;/span&gt; tab&lt;/p&gt;&lt;p&gt;Examples for yellow color of volume&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;transparency 0.5&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;transparency 0.8&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;transparency 1.0&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency of volume 0.5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency of volume 0.8.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency of surface 1.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;分形内部的透明度。物体较厚的部分比较薄的部分透明度更低。&lt;/p&gt;&lt;p&gt;要应用此效果,请在&lt;span style=&quot; font-style:italic;&quot;&gt;光线追踪&lt;/span&gt;选项卡中启用光线追踪反射。&lt;/p&gt;&lt;p&gt;黄色体积示例&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;透明度 0.5&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;透明度 0.8&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;透明度 1.0&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparent of volume 0.5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparent of volume 0.8.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparent of surface 1.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4355"/>
-        <location filename="../qt/ui_material_editor.h" line="3980"/>
+        <location filename="../qt/ui_material_editor.h" line="4011"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transparency of fractal surface. &lt;/p&gt;&lt;p&gt;This effect simulates glass or other refractive materials. For fast rendering, it is recommended to decrease the &apos;maximum number of iterations&apos; to as low a value as will still produce acceptable  image quality ( e.g. maybe about 20 iterations).&lt;/p&gt;&lt;p&gt;To apply this effect, enable ray-traced reflections in &lt;span style=&quot; font-style:italic;&quot;&gt;Raytracing&lt;/span&gt; tab &lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;transparency 0.5&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;transparency 0.8&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;transparency 1.0&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency of surface 0.5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency of surface 0.8.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency of surface 1.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;分形表面的透明度。&lt;/p&gt;&lt;p&gt;此效果模拟玻璃或其他折射材质。为了加快渲染速度,建议将&quot;最大迭代次数&quot;降低到仍能产生可接受图像质量的最低值(例如,大约 20 次迭代)。&lt;/p&gt;&lt;p&gt;要应用此效果,请在&lt;span style=&quot; font-style:italic;&quot;&gt;光线追踪&lt;/span&gt;选项卡中启用光线追踪反射。&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;透明度 0.5&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;透明度 0.8&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;透明度 1.0&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparent of surface 0.5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparent of surface 0.8.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparent of surface 1.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4342"/>
-        <location filename="../qt/ui_material_editor.h" line="3978"/>
+        <location filename="../qt/ui_material_editor.h" line="4009"/>
         <source>Color of transparency:</source>
         <translation>透明度颜色:</translation>
     </message>
@@ -17982,182 +18188,182 @@ rotation:</source>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4933"/>
-        <location filename="../qt/ui_material_editor.h" line="4076"/>
+        <location filename="../qt/ui_material_editor.h" line="4107"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Diffusion texture controls the amount and color of the reflected light. It also controls the intensity and width of the specular reflections.&lt;/p&gt;&lt;p&gt;Areas with brighter colors will reflect more light, the specular reflection will be brighter and the size of the specular reflections will be smaller (i.e. simulates polished surface.)&lt;/p&gt;&lt;p&gt;Dark areas will not reflect light, and the specular reflections will be dark and wide (i.e. simulates a rough surface). &lt;/p&gt;&lt;p&gt;Example:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - diffusion texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;漫反射纹理控制反射光的数量和颜色。它还控制镜面反射的强度和宽度。&lt;/p&gt;&lt;p&gt;颜色较亮的区域会反射更多光线,镜面反射会更亮,且镜面反射的尺寸会更小(例如,模拟抛光表面)。&lt;/p&gt;&lt;p&gt;颜色较暗的区域不会反射光线,镜面反射会显得暗而宽(例如,模拟粗糙表面)。&lt;/p&gt;&lt;p&gt;示例:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - diffusion texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4936"/>
-        <location filename="../qt/ui_material_editor.h" line="4078"/>
+        <location filename="../qt/ui_material_editor.h" line="4109"/>
         <source>Use diffusion &amp;texture</source>
         <translation>使用漫反射纹理 (&amp;T)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="4985"/>
-        <location filename="../qt/ui_material_editor.h" line="4082"/>
+        <location filename="../qt/ui_material_editor.h" line="4113"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Path to the image to be used for diffusion texture&lt;/p&gt;&lt;p&gt;To use animated textures (image sequences), replace numbers by &apos;%&apos; symbol. Example: If sequence of images is as showed below: &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Then use following file name: texture%%%%.jpg&lt;br/&gt;This tells the program to treat this as not a single image but as a sequence of images with 4 digit index.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;用于扩散纹理的图像路径&lt;/p&gt;&lt;p&gt;要使用动画纹理(图像序列),请将数字替换为&quot;%&quot;符号。例如:如果图像序列如下所示:&lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;等等&lt;/p&gt;&lt;p&gt;则使用以下文件名:texture%%%%.jpg&lt;br/&gt;这告诉程序将此图像视为一个具有 4 位索引的图像序列,而不是单个图像。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5028"/>
-        <location filename="../qt/ui_material_editor.h" line="4093"/>
+        <location filename="../qt/ui_material_editor.h" line="4124"/>
         <source>Use normal &amp;map texture</source>
         <translation>使用法线贴图</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5084"/>
-        <location filename="../qt/ui_material_editor.h" line="4100"/>
+        <location filename="../qt/ui_material_editor.h" line="4131"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Path to the image to be used as the normal map texture&lt;/p&gt;&lt;p&gt;To use animated textures (image sequences), replace numbers by &apos;%&apos; symbol. Example: If sequence of images is as showed below: &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Then use following file name: texture%%%%.jpg&lt;br/&gt;This tells the program to treat this as not a single image but as a sequence of images with 4 digit index.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;用作法线贴图纹理的图像路径&lt;/p&gt;&lt;p&gt;要使用动画纹理(图像序列),请将数字替换为&quot;%&quot;符号。例如:如果图像序列如下所示:&lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;等等&lt;/p&gt;&lt;p&gt;则使用以下文件名:texture%%%%.jpg&lt;br/&gt;这告诉程序将此图像视为一个具有 4 位索引的图像序列,而不是单个图像。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5091"/>
-        <location filename="../qt/ui_material_editor.h" line="4103"/>
+        <location filename="../qt/ui_material_editor.h" line="4134"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables the use of greyscale heightmaps as bump maps, like on the image below. The bump map is internally converted to a normal map. &lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/displacement_texture.jpg&quot;/&gt;&lt;/p&gt;&lt;p&gt;This texture can give the following result:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - normal map texture from bumpmap.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用使用灰度高度图作为凹凸贴图,如下图所示。凹凸贴图会在内部转换为法线贴图。&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/displacement_texture.jpg&quot;/&gt;&lt;/p&gt;&lt;p&gt;此纹理可产生以下效果:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - normal map texture from bumpmap.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5116"/>
-        <location filename="../qt/ui_material_editor.h" line="4111"/>
+        <location filename="../qt/ui_material_editor.h" line="4142"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Displacement map technique uses texture to cause an effect where the actual geometric position of points over the textured surface are displaced. It gives the surfaces a greater sense of depth and detail, permitting self-shadowing. In contrast to normal mapping, it deforms object surface.&lt;/p&gt;&lt;p&gt;Example displacement map texture (in most cases it can be the same as for bump maps). Brighter pixels will give bigger embossing of surface.&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/displacement_texture.jpg&quot;/&gt;&lt;/p&gt;&lt;p&gt;Example result:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - displacement map.jpg&quot;/&gt;&lt;/p&gt;&lt;p&gt;Note: displacement map does not work with cubic mapping of texture.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;置换贴图技术利用纹理使纹理表面上的点的实际几何位置发生位移,从而赋予表面更强的深度感和细节,并允许自阴影效果。与法线贴图不同,置换贴图会使物体表面发生形变。&lt;/p&gt;&lt;p&gt;置换贴图纹理示例(在大多数情况下,它与凹凸贴图相同)。更亮的像素会使表面产生更大的浮雕效果。&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/displacement_texture.jpg&quot;/&gt;&lt;/p&gt;&lt;p&gt;效果示例:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - replacement map.jpg&quot;/&gt;&lt;/p&gt;&lt;p&gt;注意:置换贴图不适用于立方体贴图纹理。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5168"/>
-        <location filename="../qt/ui_material_editor.h" line="4117"/>
+        <location filename="../qt/ui_material_editor.h" line="4148"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Path to image with displacement map texture&lt;/p&gt;&lt;p&gt;To use animated textures (image sequences), replace numbers by &apos;%&apos; symbol. Example: If sequence of images is as showed below: &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Then use following file name: texture%%%%.jpg&lt;br/&gt;This tells the program to treat this as not a single image but as a sequence of images with 4 digit index.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;置换贴图纹理的图像路径&lt;/p&gt;&lt;p&gt;要使用动画纹理(图像序列),请将数字替换为&quot;%&quot;符号。例如:如果图像序列如下所示:&lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;等等&lt;/p&gt;&lt;p&gt;则使用以下文件名:texture%%%%.jpg&lt;br/&gt;这会告诉程序将其视为一个图像序列,而不是单个图像,并使用 4 位数字索引。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5244"/>
-        <location filename="../qt/ui_material_editor.h" line="4134"/>
+        <location filename="../qt/ui_material_editor.h" line="4165"/>
         <source>Texture mapping</source>
         <translation>纹理映射</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5268"/>
-        <location filename="../qt/ui_material_editor.h" line="4138"/>
+        <location filename="../qt/ui_material_editor.h" line="4169"/>
         <source>Fractalize texture</source>
         <translation>纹理分形化</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5286"/>
-        <location filename="../qt/ui_material_editor.h" line="4139"/>
+        <location filename="../qt/ui_material_editor.h" line="4170"/>
         <source>Map texture to fractal shape using algorithm basing on orbit traps</source>
         <translation>使用基于轨道捕获的算法将纹理映射到分形形状</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5298"/>
-        <location filename="../qt/ui_material_editor.h" line="4140"/>
+        <location filename="../qt/ui_material_editor.h" line="4171"/>
         <source>start orbit trap at iteration:</source>
         <translation>在第 次迭代中开始轨道捕获:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="5308"/>
-        <location filename="../qt/ui_material_editor.h" line="4141"/>
+        <location filename="../qt/ui_material_editor.h" line="4172"/>
         <source>Orbit trap cube size</source>
         <translation>轨道捕获立方体尺寸</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5419"/>
-        <location filename="../qt/ui_material_editor.h" line="4153"/>
+        <location filename="../qt/material_editor.ui" line="5473"/>
+        <location filename="../qt/ui_material_editor.h" line="4193"/>
         <source>Texture scale:
 (relative to
 object size)</source>
         <translation>纹理缩放比例:(相对于物体大小)</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5450"/>
-        <location filename="../qt/ui_material_editor.h" line="4163"/>
+        <location filename="../qt/material_editor.ui" line="5504"/>
+        <location filename="../qt/ui_material_editor.h" line="4203"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Geometry of texture mapping&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Planar - texture is mapped as a 2D plane&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Spherical - texture is mapped as a sphere around the object center&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - planar mapping.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - spherical mapping.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Cylindrical - texture is mapped as a cylinder around the object axis&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Cubic - texture is mapped in accordance with the surface direction of a cube.&lt;br/&gt;Note: this mapping cannot be used with a displacement map &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - cylindrical mapping.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - cubic mapping.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;纹理映射的几何体&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;平面 - 纹理映射为二维平面&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;球面 - 纹理映射为围绕物体中心的球体&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - planar mapping.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - spherical mapping.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;圆柱形 - 纹理以圆柱体的形式围绕物体轴线进行映射&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;立方体 - 纹理按照立方体的表面方向进行映射。&lt;br/&gt;注意:此映射不能与置换贴图一起使用&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - cylinder mapping.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - cubic mapping.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5509"/>
-        <location filename="../qt/ui_material_editor.h" line="4168"/>
+        <location filename="../qt/material_editor.ui" line="5563"/>
+        <location filename="../qt/ui_material_editor.h" line="4208"/>
         <source>Texture
 rotation:</source>
         <translation>纹理旋转:</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5555"/>
-        <location filename="../qt/ui_material_editor.h" line="4173"/>
+        <location filename="../qt/material_editor.ui" line="5609"/>
+        <location filename="../qt/ui_material_editor.h" line="4213"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Position of the center of the texture. Position is relative to the texture size.&lt;/p&gt;&lt;p&gt;Note: size of texture is always 1 x 1 x 1.&lt;/p&gt;&lt;p&gt;Example of changed texture center [0.3, 0.3, 0.0] &lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - cubic mapping - center 0.3 0.3 0.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;纹理中心的位置。位置相对于纹理大小。&lt;/p&gt;&lt;p&gt;注意:纹理大小始终为 1 x 1 x 1。&lt;/p&gt;&lt;p&gt;纹理中心更改示例 [0.3, 0.3, 0.0]&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - cubic mapping - center 0.3 0.3 0.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5669"/>
-        <location filename="../qt/material_editor.ui" line="5700"/>
-        <location filename="../qt/material_editor.ui" line="5731"/>
-        <location filename="../qt/ui_material_editor.h" line="4197"/>
-        <location filename="../qt/ui_material_editor.h" line="4202"/>
-        <location filename="../qt/ui_material_editor.h" line="4207"/>
+        <location filename="../qt/material_editor.ui" line="5723"/>
+        <location filename="../qt/material_editor.ui" line="5754"/>
+        <location filename="../qt/material_editor.ui" line="5785"/>
+        <location filename="../qt/ui_material_editor.h" line="4237"/>
+        <location filename="../qt/ui_material_editor.h" line="4242"/>
+        <location filename="../qt/ui_material_editor.h" line="4247"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rotation of the texture relative to the object orientation.&lt;/p&gt;&lt;p&gt;Example of rotated texture&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - planar mapping - rotated.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;纹理相对于物体方向的旋转。&lt;/p&gt;&lt;p&gt;旋转纹理示例&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - planar mapping - rotated.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5364"/>
-        <location filename="../qt/ui_material_editor.h" line="4149"/>
+        <location filename="../qt/material_editor.ui" line="5418"/>
+        <location filename="../qt/ui_material_editor.h" line="4189"/>
         <source>Mapping type:</source>
         <translation>映射类型:</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5586"/>
-        <location filename="../qt/material_editor.ui" line="5617"/>
-        <location filename="../qt/ui_material_editor.h" line="4178"/>
-        <location filename="../qt/ui_material_editor.h" line="4183"/>
+        <location filename="../qt/material_editor.ui" line="5640"/>
+        <location filename="../qt/material_editor.ui" line="5671"/>
+        <location filename="../qt/ui_material_editor.h" line="4218"/>
+        <location filename="../qt/ui_material_editor.h" line="4223"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Position of center of the texture. Position is relative to object size.&lt;/p&gt;&lt;p&gt;Note: object size of fractal object is always 1 x 1 x 1.&lt;/p&gt;&lt;p&gt;Example of changed texture center [0.3, 0.3, 0.0] &lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - cubic mapping - center 0.3 0.3 0.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;纹理中心的位置。位置相对于对象大小。&lt;/p&gt;&lt;p&gt;注意:分形对象的大小始终为 1 x 1 x 1。&lt;/p&gt;&lt;p&gt;纹理中心更改示例 [0.3, 0.3, 0.0]&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - cubic mapping - center 0.3 0.3 0.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5434"/>
-        <location filename="../qt/ui_material_editor.h" line="4156"/>
+        <location filename="../qt/material_editor.ui" line="5488"/>
+        <location filename="../qt/ui_material_editor.h" line="4196"/>
         <source>alpha:</source>
         <translation>alpha:</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5454"/>
-        <location filename="../qt/ui_material_editor.h" line="4157"/>
+        <location filename="../qt/material_editor.ui" line="5508"/>
+        <location filename="../qt/ui_material_editor.h" line="4197"/>
         <source>Spherical</source>
         <translation>球形</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5459"/>
-        <location filename="../qt/ui_material_editor.h" line="4158"/>
+        <location filename="../qt/material_editor.ui" line="5513"/>
+        <location filename="../qt/ui_material_editor.h" line="4198"/>
         <source>Cubic</source>
         <translation>立方体</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5464"/>
-        <location filename="../qt/ui_material_editor.h" line="4159"/>
+        <location filename="../qt/material_editor.ui" line="5518"/>
+        <location filename="../qt/ui_material_editor.h" line="4199"/>
         <source>Cylindrical</source>
         <translation>圆柱形</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5469"/>
-        <location filename="../qt/ui_material_editor.h" line="4160"/>
+        <location filename="../qt/material_editor.ui" line="5523"/>
+        <location filename="../qt/ui_material_editor.h" line="4200"/>
         <source>Planar</source>
         <translation>平面</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5523"/>
-        <location filename="../qt/ui_material_editor.h" line="4170"/>
+        <location filename="../qt/material_editor.ui" line="5577"/>
+        <location filename="../qt/ui_material_editor.h" line="4210"/>
         <source>beta:</source>
         <translation>测试版:</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5539"/>
-        <location filename="../qt/ui_material_editor.h" line="4171"/>
+        <location filename="../qt/material_editor.ui" line="5593"/>
+        <location filename="../qt/ui_material_editor.h" line="4211"/>
         <source>gamma:</source>
         <translation>伽马:</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5642"/>
-        <location filename="../qt/material_editor.ui" line="5649"/>
-        <location filename="../qt/material_editor.ui" line="5656"/>
-        <location filename="../qt/ui_material_editor.h" line="4188"/>
-        <location filename="../qt/ui_material_editor.h" line="4191"/>
-        <location filename="../qt/ui_material_editor.h" line="4194"/>
+        <location filename="../qt/material_editor.ui" line="5696"/>
+        <location filename="../qt/material_editor.ui" line="5703"/>
+        <location filename="../qt/material_editor.ui" line="5710"/>
+        <location filename="../qt/ui_material_editor.h" line="4228"/>
+        <location filename="../qt/ui_material_editor.h" line="4231"/>
+        <location filename="../qt/ui_material_editor.h" line="4234"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Size of the texture. Size is relative to object size.&lt;/p&gt;&lt;p&gt;Note: object size of fractal object is always 1 x 1 x 1.&lt;/p&gt;&lt;p&gt;Example of changed texture scale [0.3, 0.3, 0.3] &lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - cubic mapping - scaled down.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;纹理大小。大小相对于对象大小。&lt;/p&gt;&lt;p&gt;注意:分形对象的对象大小始终为 1 x 1 x 1。&lt;/p&gt;&lt;p&gt;纹理缩放示例 [0.3, 0.3, 0.3]&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - cubic mapping - scaled down.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -18507,19 +18713,24 @@ rotation:</source>
         <translation>停止 (&amp;S)</translation>
     </message>
     <message>
-        <location filename="../qt/mesh_export_dialog.cpp" line="94"/>
+        <location filename="../qt/mesh_export_dialog.cpp" line="98"/>
         <source>Warning</source>
         <translation>警告</translation>
     </message>
     <message>
-        <location filename="../qt/mesh_export_dialog.cpp" line="94"/>
+        <location filename="../qt/mesh_export_dialog.cpp" line="98"/>
         <source>Specified file already exists. Overwrite?</source>
         <translation>指定文件已存在。是??否覆盖?</translation>
     </message>
     <message>
-        <location filename="../qt/mesh_export_dialog.cpp" line="150"/>
+        <location filename="../qt/mesh_export_dialog.cpp" line="153"/>
         <source>Select path for mesh output</source>
         <translation>选择网格输出路径</translation>
+    </message>
+    <message>
+        <location filename="../qt/mesh_export_dialog.cpp" line="154"/>
+        <source>PLY mesh (*.ply)</source>
+        <translation>PLY 网格 (*.ply)</translation>
     </message>
     <message>
         <source>Custom &amp;Limits (leave untoggled to use global limits)</source>
@@ -18827,37 +19038,37 @@ rotation:</source>
 <context>
     <name>cNetRender</name>
     <message>
-        <location filename="../src/netrender.cpp" line="203"/>
+        <location filename="../src/netrender.cpp" line="325"/>
         <source>DISABLED</source>
         <translation>已禁用</translation>
     </message>
     <message>
-        <location filename="../src/netrender.cpp" line="204"/>
+        <location filename="../src/netrender.cpp" line="326"/>
         <source>READY</source>
         <translation>就绪</translation>
     </message>
     <message>
-        <location filename="../src/netrender.cpp" line="205"/>
+        <location filename="../src/netrender.cpp" line="327"/>
         <source>WORKING</source>
         <translation>运行中</translation>
     </message>
     <message>
-        <location filename="../src/netrender.cpp" line="206"/>
+        <location filename="../src/netrender.cpp" line="328"/>
         <source>NEW</source>
         <translation>新建</translation>
     </message>
     <message>
-        <location filename="../src/netrender.cpp" line="207"/>
+        <location filename="../src/netrender.cpp" line="329"/>
         <source>(RE-)CONNECTING</source>
         <translation>(重新)连接中</translation>
     </message>
     <message>
-        <location filename="../src/netrender.cpp" line="208"/>
+        <location filename="../src/netrender.cpp" line="330"/>
         <source>ERROR</source>
         <translation>错误</translation>
     </message>
     <message>
-        <location filename="../src/netrender.cpp" line="210"/>
+        <location filename="../src/netrender.cpp" line="332"/>
         <source>UNKNOWN</source>
         <translation>未知</translation>
     </message>
@@ -18961,77 +19172,97 @@ rotation:</source>
         <translation>&lt;p&gt;&lt;b&gt;场景中所有对象的层级：&lt;/b&gt;分形、基元与组。每行显示节点和对象 id、类型、名称、启用复选框及材料。选择某项可在下方面板编辑；拖放可移动项目并更改父组。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="458"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="483"/>
         <source>Select group type</source>
         <translation>选择组类型</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="463"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="488"/>
         <source>Hybrid fractal</source>
         <translation>混合分形</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="464"/>
-        <location filename="../qt/objects_tree_widget.cpp" line="513"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="489"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="538"/>
         <source>Boolean ADD</source>
         <translation>布尔 ADD</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="464"/>
-        <location filename="../qt/objects_tree_widget.cpp" line="513"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="489"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="538"/>
         <source>Boolean MUL</source>
         <translation>布尔 MUL</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="465"/>
-        <location filename="../qt/objects_tree_widget.cpp" line="514"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="490"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="539"/>
         <source>Boolean SUB</source>
         <translation>布尔 SUB</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="507"/>
-        <location filename="../qt/objects_tree_widget.cpp" line="2454"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="532"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="2615"/>
         <source>Change boolean operator</source>
         <translation>更改布尔运算符</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="546"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="571"/>
         <source>Select primitive type</source>
         <translation>选择基元类型</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="692"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="717"/>
         <source>World</source>
         <translation>世界</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="999"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="1025"/>
         <source>Material manager</source>
         <translation>物料经理</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="1173"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="1199"/>
         <source>fractal %1</source>
         <translation>分形 %1</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="1714"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="1740"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="1717"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="1743"/>
         <source>&lt;b&gt;Editing:&lt;/b&gt; %1 &amp;nbsp;&amp;nbsp; &lt;b&gt;Type:&lt;/b&gt; %2</source>
         <translation>&lt;b&gt;正在编辑：&lt;/b&gt;%1 &amp;nbsp;&amp;nbsp; &lt;b&gt;类型：&lt;/b&gt;%2</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="2447"/>
-        <location filename="../qt/objects_tree_widget.cpp" line="2504"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="1997"/>
+        <source>&lt;b&gt;Hybrid sequence:&lt;/b&gt; iteration to formula mapping</source>
+        <translation>&lt;b&gt;混合序列：&lt;/b&gt;迭代到公式的映射</translation>
+    </message>
+    <message>
+        <location filename="../qt/objects_tree_widget.cpp" line="2048"/>
+        <source>Iteration %1 uses fractal object %2 (%3)</source>
+        <translation>第 %1 次迭代使用分形对象 %2 (%3)</translation>
+    </message>
+    <message>
+        <location filename="../qt/objects_tree_widget.cpp" line="2052"/>
+        <source>Iteration %1: no formula in range (sequence terminates)</source>
+        <translation>第 %1 次迭代：范围内没有公式（序列终止）</translation>
+    </message>
+    <message>
+        <location filename="../qt/objects_tree_widget.cpp" line="2062"/>
+        <source>Sequence continues beyond the %1 displayed iterations</source>
+        <translation>序列延续到显示的 %1 次迭代之后</translation>
+    </message>
+    <message>
+        <location filename="../qt/objects_tree_widget.cpp" line="2608"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="2665"/>
         <source>Rename</source>
         <translation>重命名</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="2504"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="2665"/>
         <source>New name:</source>
         <translation>新名称：</translation>
     </message>
@@ -19047,27 +19278,27 @@ rotation:</source>
 <context>
     <name>cOpenClEngineRenderDOFPhase1</name>
     <message>
-        <location filename="../src/opencl_engine_render_dof_phase1.cpp" line="112"/>
+        <location filename="../src/opencl_engine_render_dof_phase1.cpp" line="98"/>
         <source>OpenCL DOF - initializing</source>
         <translation>OpenCL DOF 初始化</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_dof_phase1.cpp" line="112"/>
+        <location filename="../src/opencl_engine_render_dof_phase1.cpp" line="98"/>
         <source>Compiling sources for DOF phase 1</source>
         <translation>汇编 DOF 第一阶段的资源</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_dof_phase1.cpp" line="217"/>
+        <location filename="../src/opencl_engine_render_dof_phase1.cpp" line="203"/>
         <source>OpenCL - rendering DOF - phase 1</source>
         <translation>OpenCL - 渲染景深 - 第一阶段</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_dof_phase1.cpp" line="269"/>
+        <location filename="../src/opencl_engine_render_dof_phase1.cpp" line="255"/>
         <source>OpenCL - rendering DOF phase 1</source>
         <translation>OpenCL - 渲染 DOF 阶段 1</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_dof_phase1.cpp" line="320"/>
+        <location filename="../src/opencl_engine_render_dof_phase1.cpp" line="306"/>
         <source>OpenCL - rendering DOF phase 1 finished</source>
         <translation>OpenCL - 渲染 DOF 第一阶段完成</translation>
     </message>
@@ -19075,27 +19306,27 @@ rotation:</source>
 <context>
     <name>cOpenClEngineRenderDOFPhase2</name>
     <message>
-        <location filename="../src/opencl_engine_render_dof_phase2.cpp" line="114"/>
+        <location filename="../src/opencl_engine_render_dof_phase2.cpp" line="100"/>
         <source>OpenCL DOF - initializing</source>
         <translation>OpenCL DOF 初始化</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_dof_phase2.cpp" line="114"/>
+        <location filename="../src/opencl_engine_render_dof_phase2.cpp" line="100"/>
         <source>Compiling sources for DOF phase 2</source>
         <translation>为 DOF 第二阶段编译源代码</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_dof_phase2.cpp" line="241"/>
+        <location filename="../src/opencl_engine_render_dof_phase2.cpp" line="227"/>
         <source>OpenCL - rendering DOF - phase 1</source>
         <translation>OpenCL - 渲染景深 - 第一阶段</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_dof_phase2.cpp" line="280"/>
+        <location filename="../src/opencl_engine_render_dof_phase2.cpp" line="266"/>
         <source>OpenCL - rendering DOF - phase 2</source>
         <translation>OpenCL - 渲染景深 - 第二阶段</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_dof_phase2.cpp" line="328"/>
+        <location filename="../src/opencl_engine_render_dof_phase2.cpp" line="314"/>
         <source>OpenCL - rendering DOF phase 2 finished</source>
         <translation>OpenCL - 渲染 DOF 第二阶段完成</translation>
     </message>
@@ -19103,27 +19334,27 @@ rotation:</source>
 <context>
     <name>cOpenClEngineRenderFractal</name>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="419"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="405"/>
         <source>OpenCl - initializing</source>
         <translation>OpenCL 初始化中</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="419"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="405"/>
         <source>Compiling OpenCL programs</source>
         <translation>编译 OpenCL 程序</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2183"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2175"/>
         <source>OpenCl - rendering image (workgroup %1 pixels)</source>
         <translation>OpenCL - 渲染图像(工作组 %1 像素)</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2429"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2421"/>
         <source>OpenCl - rendering image</source>
         <translation>OpenCL - 渲染图像</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2495"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2487"/>
         <source>OpenCL - rendering image finished</source>
         <translation>OpenCL - 图像渲染完成</translation>
     </message>
@@ -19139,12 +19370,12 @@ rotation:</source>
 <context>
     <name>cOpenClEngineRenderNebula</name>
     <message>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="501"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="487"/>
         <source>OpenCl - rendering nebula fractal</source>
         <translation>OpenCL - 渲染星云分形</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="568"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="554"/>
         <source>OpenCl - rendering nebula</source>
         <translation>OpenCL - 渲染星云</translation>
     </message>
@@ -19152,23 +19383,23 @@ rotation:</source>
 <context>
     <name>cOpenClEngineRenderPostFilter</name>
     <message>
-        <location filename="../src/opencl_engine_render_post_filter.cpp" line="133"/>
+        <location filename="../src/opencl_engine_render_post_filter.cpp" line="119"/>
         <source>OpenCl %1 - initializing</source>
         <translation>OpenCL %1 - 初始化</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_post_filter.cpp" line="134"/>
+        <location filename="../src/opencl_engine_render_post_filter.cpp" line="120"/>
         <source>Compiling sources for %1</source>
         <translation>正在编译 %1 的源代码</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_post_filter.cpp" line="279"/>
-        <location filename="../src/opencl_engine_render_post_filter.cpp" line="316"/>
+        <location filename="../src/opencl_engine_render_post_filter.cpp" line="265"/>
+        <location filename="../src/opencl_engine_render_post_filter.cpp" line="302"/>
         <source>OpenCl - rendering %1</source>
         <translation>OpenCL - 渲染 %1</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_post_filter.cpp" line="368"/>
+        <location filename="../src/opencl_engine_render_post_filter.cpp" line="354"/>
         <source>OpenCl - rendering %1 finished</source>
         <translation>OpenCL - 渲染完成 %1</translation>
     </message>
@@ -19176,23 +19407,23 @@ rotation:</source>
 <context>
     <name>cOpenClEngineRenderSSAO</name>
     <message>
-        <location filename="../src/opencl_engine_render_ssao.cpp" line="116"/>
+        <location filename="../src/opencl_engine_render_ssao.cpp" line="102"/>
         <source>OpenCl SSAO - initializing</source>
         <translation>OpenCL SSAO - 初始化</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_ssao.cpp" line="116"/>
+        <location filename="../src/opencl_engine_render_ssao.cpp" line="102"/>
         <source>Compiling sources for SSAO</source>
         <translation>为 SSAO 编译源代码</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_ssao.cpp" line="239"/>
-        <location filename="../src/opencl_engine_render_ssao.cpp" line="281"/>
+        <location filename="../src/opencl_engine_render_ssao.cpp" line="225"/>
+        <location filename="../src/opencl_engine_render_ssao.cpp" line="267"/>
         <source>OpenCl - rendering SSAO</source>
         <translation>OpenCL - 渲染 SSAO</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_ssao.cpp" line="337"/>
+        <location filename="../src/opencl_engine_render_ssao.cpp" line="323"/>
         <source>OpenCl - rendering SSAO finished</source>
         <translation>OpenCL - SSAO渲染完成</translation>
     </message>
@@ -19200,7 +19431,7 @@ rotation:</source>
 <context>
     <name>cOpenClHardware</name>
     <message>
-        <location filename="../src/opencl_hardware.cpp" line="239"/>
+        <location filename="../src/opencl_hardware.cpp" line="240"/>
         <source>Timeout detection in graphics driver is not disabled
 Run TDR__disable script from %1
 as administrator
@@ -19254,19 +19485,19 @@ during rendering of difficult fractals or effects.</source>
     <name>cPreferencesDialog</name>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="83"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1690"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1757"/>
         <source>Default file paths</source>
         <translation>默认文件路径</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="116"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1694"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1761"/>
         <source>Settings:</source>
         <translation>设置:</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="130"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1698"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1765"/>
         <source>Images:</source>
         <translation>图片:</translation>
     </message>
@@ -19276,395 +19507,395 @@ during rendering of difficult fractals or effects.</source>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="482"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1773"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1840"/>
         <source>Language</source>
         <translation>语言</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="347"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1749"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1816"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Language of application texts.&lt;/p&gt;&lt;p&gt;You need to restart application to apply changes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;应用程序文本语言。&lt;/p&gt;&lt;p&gt;您需要重启应用程序才能应用更改。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="913"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1854"/>
+        <location filename="../qt/preferences_dialog.ui" line="1004"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1938"/>
         <source>Image Settings</source>
         <translation>图像设置</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1058"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1893"/>
+        <location filename="../qt/preferences_dialog.ui" line="1149"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1977"/>
         <source>Z Buffer</source>
         <translation>Z缓冲区</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="985"/>
-        <location filename="../qt/preferences_dialog.ui" line="1027"/>
-        <location filename="../qt/preferences_dialog.ui" line="1069"/>
-        <location filename="../qt/preferences_dialog.ui" line="1235"/>
-        <location filename="../qt/preferences_dialog.ui" line="1309"/>
-        <location filename="../qt/preferences_dialog.ui" line="1341"/>
-        <location filename="../qt/preferences_dialog.ui" line="1363"/>
-        <location filename="../qt/preferences_dialog.ui" line="1385"/>
-        <location filename="../qt/preferences_dialog.ui" line="1447"/>
-        <location filename="../qt/preferences_dialog.ui" line="1526"/>
-        <location filename="../qt/preferences_dialog.ui" line="1558"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1864"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1879"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1894"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1934"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1957"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1968"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1975"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1982"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2005"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2033"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2044"/>
+        <location filename="../qt/preferences_dialog.ui" line="1076"/>
+        <location filename="../qt/preferences_dialog.ui" line="1118"/>
+        <location filename="../qt/preferences_dialog.ui" line="1160"/>
+        <location filename="../qt/preferences_dialog.ui" line="1326"/>
+        <location filename="../qt/preferences_dialog.ui" line="1400"/>
+        <location filename="../qt/preferences_dialog.ui" line="1432"/>
+        <location filename="../qt/preferences_dialog.ui" line="1454"/>
+        <location filename="../qt/preferences_dialog.ui" line="1476"/>
+        <location filename="../qt/preferences_dialog.ui" line="1538"/>
+        <location filename="../qt/preferences_dialog.ui" line="1617"/>
+        <location filename="../qt/preferences_dialog.ui" line="1649"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1948"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1963"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1978"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2018"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2041"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2052"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2059"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2066"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2089"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2117"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2128"/>
         <source>8 bit</source>
         <translation>8 位</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="14"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1686"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1753"/>
         <source>Program Preferences</source>
         <translation>程序首选项</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="275"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1732"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1799"/>
         <source>To apply changes of these settings you need to restart the application</source>
         <translation>要使这些设置更改生效,您需要重启应用程序。</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="306"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1736"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1803"/>
         <source>space light</source>
         <translation>深空光</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="311"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1737"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1804"/>
         <source>space dark</source>
         <translation>暗空间</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="316"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1738"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1805"/>
         <source>space dark green</source>
         <translation>深绿空间</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="321"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1739"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1806"/>
         <source>space dark blue</source>
         <translation>深蓝空间</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="326"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1740"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1807"/>
         <source>space dark red</source>
         <translation>深红空间</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="391"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1759"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1826"/>
         <source>UI font size (points)</source>
         <translation>用户界面字体大小(磅)</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="354"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1751"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1818"/>
         <source>Toolbar icon size (pixels)</source>
         <translation>工具栏图标大小(像素)</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="36"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1688"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1755"/>
         <source>Application preferences organized in tabs: General, Image, OpenCL and Keyboard.</source>
         <translation>应用程序首选项按选项卡组织：常规、图像、OpenCL 和键盘。</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="109"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1692"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1759"/>
         <source>&lt;p&gt;Folder with the default (shared) texture files. Used as the starting location in file dialogs for textures.&lt;/p&gt;</source>
         <translation>&lt;p&gt;包含默认（共享）纹理文件的文件夹。用作纹理文件对话框的起始位置。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="123"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1696"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1763"/>
         <source>Folder where the toolbar presets are stored.</source>
         <translation>存储工具栏预设的文件夹。</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="137"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1700"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1767"/>
         <source>&lt;p&gt;Folder with fractal settings (*.fract) files. Used as the starting location in settings open/save dialogs.&lt;/p&gt;</source>
         <translation>&lt;p&gt;包含分形设置文件 (*.fract) 的文件夹。用作设置打开/保存对话框的起始位置。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="158"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1705"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1772"/>
         <source>Selects the folder with the default textures.</source>
         <translation>选择包含默认纹理的文件夹。</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="179"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1710"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1777"/>
         <source>Folder where the rendered images are saved by default.</source>
         <translation>默认保存已渲染图像的文件夹。</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="186"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1713"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1780"/>
         <source>Selects the default folder for saved images.</source>
         <translation>选择保存图像的默认文件夹。</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="200"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1717"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1784"/>
         <source>Selects the folder with the toolbar presets.</source>
         <translation>选择包含工具栏预设的文件夹。</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="214"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1721"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1788"/>
         <source>Selects the folder with the settings files.</source>
         <translation>选择包含设置文件的文件夹。</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="228"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1725"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1792"/>
         <source>&lt;p&gt;Folder for the user&apos;s own textures. Used as the starting location in file dialogs when saving new textures.&lt;/p&gt;</source>
         <translation>&lt;p&gt;用户自己的纹理文件夹。保存新纹理时作为文件对话框的起始位置。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="235"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1728"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1795"/>
         <source>Selects the folder for the user textures.</source>
         <translation>选择用户纹理文件夹。</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="287"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1743"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1810"/>
         <source>&lt;p&gt;Color skin (theme) of the interface. To apply the change you need to restart the application.&lt;/p&gt;</source>
         <translation>&lt;p&gt;界面的配色皮肤（主题）。更改后需重启应用程序才能生效。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="334"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1746"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1813"/>
         <source>&lt;p&gt;Size of the interface font in points. To apply the change you need to restart the application.&lt;/p&gt;</source>
         <translation>界面字体大小，以磅为单位。更改后需重启应用程序才能生效。</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="361"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1753"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1820"/>
         <source>&lt;p&gt;Base style of the interface widgets. To apply the change you need to restart the application.&lt;/p&gt;</source>
         <translation>&lt;p&gt;界面控件的基础样式。更改后需重启应用程序才能生效。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="368"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1756"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1823"/>
         <source>Size of the toolbar icons in pixels.</source>
         <translation>工具栏图标大小（像素）。</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="415"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1763"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1830"/>
         <source>&lt;p&gt;When enabled, the group boxes in the interface are colored using random colors generated from the seed value. It makes it easier to visually distinguish the parameter groups.&lt;/p&gt;</source>
         <translation>&lt;p&gt;启用时，界面分组框用由种子值生成的随机颜色着色，便于在视觉上区分参数组。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="418"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1765"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1832"/>
         <source>Colorize group&amp;Boxes</source>
         <translation>分组框上色 (&amp;B)</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="441"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1766"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1833"/>
         <source>Seed for random colors</source>
         <translation>随机颜色的种子</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="448"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1768"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1835"/>
         <source>&lt;p&gt;Seed of the random colors used to colorize the group boxes. Changing it generates a new color scheme.&lt;/p&gt;</source>
         <translation>&lt;p&gt;用于给分组框着色的随机颜色种子。更改它会生成新的配色方案。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="469"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1771"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1838"/>
         <source>Size of the font (points) used in the Custom Formula Editor.</source>
         <translation>自定义公式编辑器使用的字体大小（磅）。</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="489"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1775"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1842"/>
         <source>Enables showing the help tooltips when the mouse pointer hovers over interface elements.</source>
         <translation>启用鼠标指针悬停在界面元素上时显示帮助提示。</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="492"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1777"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1844"/>
         <source>Display tooltips</source>
         <translation>显示工具提示</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="499"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1779"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1846"/>
         <source>&lt;p&gt;Spacing between the widgets inside the interface layouts. Smaller values make the panels more compact.&lt;/p&gt;</source>
         <translation>&lt;p&gt;界面布局中控件之间的间距。较小的值使面板更紧凑。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="512"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1781"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1848"/>
         <source>UI layout spacing</source>
         <translation>界面布局间距</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="524"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1782"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1849"/>
         <source>Randomizer</source>
         <translation>随机发生器</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="547"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1788"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1855"/>
         <source>Size of the preview thumbnails displayed in the Randomizer dialog.</source>
         <translation>随机化器对话框中显示的预览缩略图大小。</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="551"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1783"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1850"/>
         <source>Small</source>
         <translation>小的</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="556"/>
         <location filename="../qt/preferences_dialog.ui" line="592"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1784"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1793"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1851"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1860"/>
         <source>Medium</source>
         <translation>中等</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="561"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1785"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1852"/>
         <source>Big</source>
         <translation>大</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="569"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1790"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1857"/>
         <source>Preview size</source>
         <translation>预览尺寸</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="576"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1791"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1858"/>
         <source>Preview quality</source>
         <translation>预览质量</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="583"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1797"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1864"/>
         <source>Quality of the preview images rendered by the Randomizer.</source>
         <translation>随机化器渲染的预览图像质量。</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="587"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1792"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1859"/>
         <source>Low</source>
         <translation>低</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="597"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1794"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1861"/>
         <source>High</source>
         <translation>高</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="610"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1799"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1866"/>
         <source>Advanced</source>
         <translation>先进的</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="639"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1800"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1867"/>
         <source>Max. number of CPU cores to use</source>
         <translation>要使用的最大 CPU 核心数</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="646"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1802"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1869"/>
         <source>Maximum number of CPU cores used for the rendering threads.</source>
         <translation>渲染线程使用的最大 CPU 核数。</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="666"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1806"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1873"/>
         <source>Maximum amount of RAM (in GB) reserved for the cache of loaded textures.</source>
         <translation>为已加载纹理缓存保留的最大 RAM 量（GB）。</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="689"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1808"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1875"/>
         <source>Logging verbosity level</source>
         <translation>日志详细等级</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="696"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1815"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1882"/>
         <source>&lt;p&gt;Scheduling priority of the rendering threads. Higher priority gives more CPU time to rendering but the interface may become less responsive.&lt;/p&gt;</source>
         <translation>&lt;p&gt;渲染线程的调度优先级。较高的优先级给渲染更多 CPU 时间，但界面响应可能变差。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="703"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1809"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1876"/>
         <source>Lowest priority</source>
         <translation>最低优先级</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="713"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1811"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1878"/>
         <source>Normal priority</source>
         <translation>正常优先级</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="718"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1812"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1879"/>
         <source>High priority</source>
         <translation>高优先级</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="732"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1818"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1885"/>
         <source>Interval between the automatic re-renders when &apos;Auto-refresh&apos; is enabled (seconds).</source>
         <translation>启用“自动刷新”时自动重新渲染之间的间隔（秒）。</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="764"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1823"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1890"/>
         <source>Rendering threads priority</source>
         <translation>渲染线程优先级</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="757"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1822"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1889"/>
         <source>Image auto-refresh period [seconds]</source>
         <translation>图像自动刷新周期 [秒]</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="144"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1702"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1769"/>
         <source>Default textures:</source>
         <translation>&lt;p&gt;默认纹理：&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="172"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1708"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1775"/>
         <source>User textures:</source>
         <translation>用户纹理：</translation>
     </message>
@@ -19674,31 +19905,31 @@ during rendering of difficult fractals or effects.</source>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="799"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1831"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1898"/>
         <source>Path to log file:</source>
         <translation>日志文件路径:</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="825"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1839"/>
+        <location filename="../qt/preferences_dialog.ui" line="879"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1915"/>
         <source>Do not show description on settings load</source>
         <translation>设置加载时不显示描述</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="835"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1843"/>
+        <location filename="../qt/preferences_dialog.ui" line="926"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1927"/>
         <source>Retrieve default toolbar presets</source>
         <translation>恢复默认工具栏预设</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="845"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1847"/>
+        <location filename="../qt/preferences_dialog.ui" line="936"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1931"/>
         <source>Retrieve default materials in material folder</source>
         <translation>从材质文件夹中检索默认材质</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="874"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2122"/>
+        <location filename="../qt/preferences_dialog.ui" line="965"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2210"/>
         <source>Image</source>
         <translation>图像</translation>
     </message>
@@ -19712,600 +19943,662 @@ during rendering of difficult fractals or effects.</source>
         <translation type="vanished">这些设置会影响&quot;另存为 JPG/PNG/EXR/TIFF&quot;操作和保存动画帧。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="990"/>
-        <location filename="../qt/preferences_dialog.ui" line="1032"/>
-        <location filename="../qt/preferences_dialog.ui" line="1074"/>
-        <location filename="../qt/preferences_dialog.ui" line="1240"/>
-        <location filename="../qt/preferences_dialog.ui" line="1314"/>
-        <location filename="../qt/preferences_dialog.ui" line="1346"/>
-        <location filename="../qt/preferences_dialog.ui" line="1368"/>
-        <location filename="../qt/preferences_dialog.ui" line="1390"/>
-        <location filename="../qt/preferences_dialog.ui" line="1452"/>
-        <location filename="../qt/preferences_dialog.ui" line="1531"/>
-        <location filename="../qt/preferences_dialog.ui" line="1563"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1865"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1880"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1895"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1935"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1958"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1969"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1976"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1983"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2006"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2034"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2045"/>
+        <location filename="../qt/preferences_dialog.ui" line="1081"/>
+        <location filename="../qt/preferences_dialog.ui" line="1123"/>
+        <location filename="../qt/preferences_dialog.ui" line="1165"/>
+        <location filename="../qt/preferences_dialog.ui" line="1331"/>
+        <location filename="../qt/preferences_dialog.ui" line="1405"/>
+        <location filename="../qt/preferences_dialog.ui" line="1437"/>
+        <location filename="../qt/preferences_dialog.ui" line="1459"/>
+        <location filename="../qt/preferences_dialog.ui" line="1481"/>
+        <location filename="../qt/preferences_dialog.ui" line="1543"/>
+        <location filename="../qt/preferences_dialog.ui" line="1622"/>
+        <location filename="../qt/preferences_dialog.ui" line="1654"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1949"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1964"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1979"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2019"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2042"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2053"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2060"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2067"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2090"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2118"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2129"/>
         <source>16 bit</source>
         <translation>16 位</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="995"/>
-        <location filename="../qt/preferences_dialog.ui" line="1037"/>
-        <location filename="../qt/preferences_dialog.ui" line="1079"/>
-        <location filename="../qt/preferences_dialog.ui" line="1245"/>
-        <location filename="../qt/preferences_dialog.ui" line="1319"/>
-        <location filename="../qt/preferences_dialog.ui" line="1351"/>
-        <location filename="../qt/preferences_dialog.ui" line="1373"/>
-        <location filename="../qt/preferences_dialog.ui" line="1395"/>
-        <location filename="../qt/preferences_dialog.ui" line="1457"/>
-        <location filename="../qt/preferences_dialog.ui" line="1536"/>
-        <location filename="../qt/preferences_dialog.ui" line="1568"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1866"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1881"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1896"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1936"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1959"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1970"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1977"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1984"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2007"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2035"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2046"/>
+        <location filename="../qt/preferences_dialog.ui" line="1086"/>
+        <location filename="../qt/preferences_dialog.ui" line="1128"/>
+        <location filename="../qt/preferences_dialog.ui" line="1170"/>
+        <location filename="../qt/preferences_dialog.ui" line="1336"/>
+        <location filename="../qt/preferences_dialog.ui" line="1410"/>
+        <location filename="../qt/preferences_dialog.ui" line="1442"/>
+        <location filename="../qt/preferences_dialog.ui" line="1464"/>
+        <location filename="../qt/preferences_dialog.ui" line="1486"/>
+        <location filename="../qt/preferences_dialog.ui" line="1548"/>
+        <location filename="../qt/preferences_dialog.ui" line="1627"/>
+        <location filename="../qt/preferences_dialog.ui" line="1659"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1950"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1965"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1980"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2020"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2043"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2054"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2061"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2068"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2091"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2119"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2130"/>
         <source>32 bit</source>
         <translation>32 位</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1016"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1878"/>
+        <location filename="../qt/preferences_dialog.ui" line="1107"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1962"/>
         <source>Alpha</source>
         <translation>alpha</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1102"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1905"/>
+        <location filename="../qt/preferences_dialog.ui" line="1193"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1989"/>
         <source>Z-buffer options</source>
         <translation>Z缓冲区选项</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1126"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1909"/>
+        <location filename="../qt/preferences_dialog.ui" line="1217"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1993"/>
         <source>Invert z-buffer</source>
         <translation>反转深度缓冲</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1136"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1913"/>
+        <location filename="../qt/preferences_dialog.ui" line="1227"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1997"/>
         <source>Logarithmic scale</source>
         <translation>对数缩放</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1170"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1918"/>
+        <location filename="../qt/preferences_dialog.ui" line="1261"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2002"/>
         <source>maximum z-depth</source>
         <translation>最大z轴深度</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1177"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1919"/>
+        <location filename="../qt/preferences_dialog.ui" line="1268"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2003"/>
         <source>minimum z-depth</source>
         <translation>最小z轴深度</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1209"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1929"/>
+        <location filename="../qt/preferences_dialog.ui" line="1300"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2013"/>
         <source>Op&amp;tional Image Channels</source>
         <translation>可选图像通道 (&amp;T)</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1253"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1941"/>
+        <location filename="../qt/preferences_dialog.ui" line="1344"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2025"/>
         <source>Following channels are only rendered on demand
 and will only be present after enabling and re-render.</source>
         <translation>以下通道仅按需渲染,启用并重新渲染后才会生效。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1426"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2000"/>
+        <location filename="../qt/preferences_dialog.ui" line="1517"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2084"/>
         <source>Specular</source>
         <translation>镜面</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1264"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1946"/>
+        <location filename="../qt/preferences_dialog.ui" line="1355"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2030"/>
         <source>World</source>
         <translation>世界</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1224"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1933"/>
+        <location filename="../qt/preferences_dialog.ui" line="1315"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2017"/>
         <source>Diffuse</source>
         <translation>扩散</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1495"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2024"/>
+        <location filename="../qt/preferences_dialog.ui" line="1586"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2108"/>
         <source>World Normal</source>
         <translation>世界法线</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1630"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2063"/>
+        <location filename="../qt/preferences_dialog.ui" line="1721"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2147"/>
         <source>Save each channel in separate folder</source>
         <translation>将每个通道保存在单独的文件夹中</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1620"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2059"/>
+        <location filename="../qt/preferences_dialog.ui" line="1711"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2143"/>
         <source>Use linear colorspace (only EXR)</source>
         <translation>使用线性色彩空间(仅限 EXR)</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="151"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1703"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1770"/>
         <source>Toolbar</source>
         <translation>工具栏</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="405"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1761"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1828"/>
         <source>Custom formula editor font size (points)</source>
         <translation>自定义公式编辑器字体大小(磅)</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="659"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1804"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1871"/>
         <source>Max. RAM for texture cache (GB)</source>
         <translation>纹理缓存最大内存容量(GB)</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="771"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1825"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1892"/>
         <source>&lt;p&gt;&lt;b&gt;Amount of information written to the log file:&lt;/b&gt; 0 = only important messages, 3 = full debug output.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;在日志文件中写入的信息量： logbestand geschreven informatiehoeveelheid：&lt;/b&gt; 0 = 仅重要消息，3 = 完整调试输出。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="787"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1828"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1895"/>
         <source>Enables the debug output printed to the console (stderr).</source>
         <translation>启用打印到控制台 (stderr) 的调试输出。</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="790"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1830"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1897"/>
         <source>Console debug output</source>
         <translation>控制台调试输出</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="812"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1833"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1899"/>
+        <source>Animation render times</source>
+        <translation>动画渲染时间</translation>
+    </message>
+    <message>
+        <location filename="../qt/preferences_dialog.ui" line="833"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1901"/>
+        <source>&lt;p&gt;Measures the render time of every frame of keyframe and flight animations. The times are appended to the file &lt;b&gt;render_times.csv&lt;/b&gt; in the animation output folder (keyframe animation: frame, keyframe, subframe, seconds; flight animation: frame, seconds) and the minimum, mean and maximum time is written to the log when the animation ends.&lt;/p&gt;&lt;p&gt;Frames skipped because they are already rendered are not timed. With NetRender only the frames rendered by the server are timed.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;测量关键帧动画和漫游动画每一帧的渲染时间。这些时间会追加到动画输出文件夹中的 &lt;b&gt;render_times.csv&lt;/b&gt; 文件（关键帧动画：frame、keyframe、subframe、seconds；漫游动画：frame、seconds），动画结束后日志中会写入最短、平均和最长时间。&lt;/p&gt;&lt;p&gt;因已渲染而跳过的帧不会被计时。使用 NetRender 时，只统计服务器渲染的帧。&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qt/preferences_dialog.ui" line="836"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1903"/>
+        <source>Save render time of each animation frame</source>
+        <translation>保存每帧动画的渲染时间</translation>
+    </message>
+    <message>
+        <location filename="../qt/preferences_dialog.ui" line="843"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1904"/>
+        <source>List frames slower than [seconds]</source>
+        <translation>列出慢于 [秒] 的帧</translation>
+    </message>
+    <message>
+        <location filename="../qt/preferences_dialog.ui" line="850"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1906"/>
+        <source>&lt;p&gt;When render times are saved, the frames which took longer than this number of seconds are listed in the log at the end of the animation. 0 disables the list.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;保存渲染时间时，耗时超过此秒数的帧会在动画结束时列在日志中。0 表示禁用列表。&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qt/preferences_dialog.ui" line="866"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1909"/>
         <source>Exits the application without asking for confirmation.</source>
         <translation>退出应用程序时不请求确认。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="822"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1837"/>
+        <location filename="../qt/preferences_dialog.ui" line="876"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1913"/>
         <source>&lt;p&gt;Hides the popup with the fractal description and preview shown after loading a settings file.&lt;/p&gt;</source>
         <translation>&lt;p&gt;隐藏加载设置文件后显示的分形描述与预览弹窗。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="832"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1841"/>
+        <location filename="../qt/preferences_dialog.ui" line="886"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1917"/>
+        <source>&lt;p&gt;Adds the author text to the description of the scene when the settings are saved with &lt;b&gt;Save settings&lt;/b&gt; or &lt;b&gt;Save settings to clipboard&lt;/b&gt;. The text also appears in the &lt;b&gt;Description&lt;/b&gt; tab, where it can be edited for that file.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;当使用 &lt;b&gt;保存设置&lt;/b&gt; 或 &lt;b&gt;将设置保存到剪贴板&lt;/b&gt; 保存设置时，把作者文本添加到场景描述中。该文本也会出现在 &lt;b&gt;描述&lt;/b&gt; 选项卡中，并可针对该文件编辑。&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qt/preferences_dialog.ui" line="889"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1919"/>
+        <source>Add author text to saved settings</source>
+        <translation>在保存的设置中添加作者文本</translation>
+    </message>
+    <message>
+        <location filename="../qt/preferences_dialog.ui" line="910"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1921"/>
+        <source>&lt;p&gt;Text added as a line of the description, e.g. the author name or a Creative Commons statement. &lt;b&gt;%date%&lt;/b&gt; and &lt;b&gt;%time%&lt;/b&gt; are replaced by the date and time of saving. Saving the same file again updates that line instead of adding a second one.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;作为描述的一行添加的文本，例如作者姓名或 Creative Commons 声明。&lt;b&gt;%date%&lt;/b&gt; 和 &lt;b&gt;%time%&lt;/b&gt; 会被保存时的日期和时间替换。再次保存同一文件会更新该行，而不是添加第二行。&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qt/preferences_dialog.ui" line="913"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1923"/>
+        <source>Settings by ... %date%</source>
+        <translation>设置作者 ... %date%</translation>
+    </message>
+    <message>
+        <location filename="../qt/preferences_dialog.ui" line="923"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1925"/>
         <source>&lt;p&gt;Restores the default toolbar presets. Existing files in the toolbar folder may be overwritten (the program asks for confirmation).&lt;/p&gt;</source>
         <translation>&lt;p&gt;恢复默认工具栏预设。工具栏文件夹中的现有文件可能被覆盖（程序会请求确认）。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="842"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1845"/>
+        <location filename="../qt/preferences_dialog.ui" line="933"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1929"/>
         <source>&lt;p&gt;Copies the default material pack into the materials folder. Existing files may be overwritten (the program asks for confirmation).&lt;/p&gt;</source>
         <translation>&lt;p&gt;将默认材料包复制到材料文件夹。已有文件可能被覆盖（程序会请求确认）。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="910"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1850"/>
+        <location filename="../qt/preferences_dialog.ui" line="1001"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1934"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;JPG&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The quality value will be ignored, since JPG only supports 8 bit precision.&lt;/p&gt;&lt;p&gt;Every image channel will be saved as a separate file with appended postfix.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;PNG&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The quality value can be 8 bit or 16 bit (32 bit will result in 16 bit precision).&lt;/p&gt;&lt;p&gt;Every image channel will be saved as a separate file. &lt;/p&gt;&lt;p&gt;Only exception can be alpha channel:&lt;/p&gt;&lt;p&gt;If both Color and Alpha channel are selected and &amp;quot;Append alpha to image (only PNG and TIFF)&amp;quot;, then color + alpha will be saved to a RGBA image with quality and postfix of color row.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;TIFF&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The quality value can be 8 bit, 16 bit or 32 bit.&lt;/p&gt;&lt;p&gt;Every image channel will be saved as a separate file. &lt;/p&gt;&lt;p&gt;Only exception can be alpha channel:&lt;/p&gt;&lt;p&gt;If both Color and Alpha channel are selected and &amp;quot;Append alpha to image (only PNG and TIFF)&amp;quot;, then color + alpha will be saved to a RGBA image with quality and postfix of color row.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;JPEG XL&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The quality value can be 8 bit, 16 bit or 32 bit. 32 bit stores full float precision and preserves HDR values above 1.0.&lt;/p&gt;&lt;p&gt;Every image channel will be saved as a separate file. &lt;/p&gt;&lt;p&gt;Only exception can be alpha channel:&lt;/p&gt;&lt;p&gt;If both Color and Alpha channel are selected and &amp;quot;Append alpha to image (JPEG XL)&amp;quot;, then color + alpha will be saved to a RGBA image with quality and postfix of color row.&lt;/p&gt;&lt;p&gt;Extra options: encoder effort, distance, lossless mode and HDR mode (SDR, float linear or PQ BT.2100 with the configured SDR white point).&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;HDR (Radiance)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The quality value is ignored, the RGBE format has a fixed precision (shared exponent per pixel).&lt;/p&gt;&lt;p&gt;The color channel stores the scene linear image, so values above 1.0 are kept and no gamma correction is applied.&lt;/p&gt;&lt;p&gt;The format has no alpha channel, so every image channel (including alpha) is saved as a separate file.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;EXR&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The quality value can be 16 bit or 32 bit (8 bit will result in 16 bit precision).&lt;/p&gt;&lt;p&gt;The postfix will be ignored since all image channels will be saved to one file.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;JPG&lt;/span&gt;&lt;/p&gt;&lt;p&gt;质量值将被忽略，因为 JPG 仅支持 8 位精度。&lt;/p&gt;&lt;p&gt;每个图像通道将以附加后缀单独保存为文件。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;PNG&lt;/span&gt;&lt;/p&gt;&lt;p&gt;质量值可为 8 位或 16 位（32 位将转为 16 位精度）。&lt;/p&gt;&lt;p&gt;每个图像通道将以单独文件保存。 &lt;/p&gt;&lt;p&gt;唯一例外可能是 Alpha 通道：&lt;/p&gt;&lt;p&gt;如果同时选择颜色和 Alpha 通道并启用“将 alpha 追加到图像（仅 PNG 和 TIFF）”，则颜色 + alpha 将按颜色行的质量和后缀保存为 RGBA 图像。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;TIFF&lt;/span&gt;&lt;/p&gt;&lt;p&gt;质量值可为 8、16 或 32 位。&lt;/p&gt;&lt;p&gt;每个图像通道将以单独文件保存。 &lt;/p&gt;&lt;p&gt;唯一例外可能是 Alpha 通道：&lt;/p&gt;&lt;p&gt;如果同时选择颜色和 Alpha 通道并启用“将 alpha 追加到图像（仅 PNG 和 TIFF）”，则颜色 + alpha 将按颜色行的质量和后缀保存为 RGBA 图像。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;JPEG XL&lt;/span&gt;&lt;/p&gt;&lt;p&gt;质量值可为 8、16 或 32 位。32 位存储完整浮点精度并保留大于 1.0 的 HDR 值。&lt;/p&gt;&lt;p&gt;每个图像通道将以单独文件保存。 &lt;/p&gt;&lt;p&gt;唯一例外可能是 Alpha 通道：&lt;/p&gt;&lt;p&gt;如果同时选择颜色和 Alpha 通道并启用“将 alpha 追加到图像（JPEG XL）”，则颜色 + alpha 将按颜色行的质量和后缀保存为 RGBA 图像。&lt;/p&gt;&lt;p&gt;额外选项：编码器功耗、距离、无损模式和 HDR 模式（SDR、浮点线性或 PQ BT.2100，使用配置的 SDR 白点）。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;HDR (Radiance)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;质量值被忽略，RGBE 格式精度固定（每像素共享指数）。&lt;/p&gt;&lt;p&gt;颜色通道存储场景线性图像，因此大于 1.0 的值会保留且不应用伽马校正。&lt;/p&gt;&lt;p&gt;该格式没有 Alpha 通道，因此每个图像通道（包括 Alpha）都单独保存为文件。&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;EXR&lt;/span&gt;&lt;/p&gt;&lt;p&gt;质量值可为 16 或 32 位（8 位将转为 16 位精度）。&lt;/p&gt;&lt;p&gt;后缀将被忽略，因为所有图像通道保存到同一文件。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="934"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1855"/>
+        <location filename="../qt/preferences_dialog.ui" line="1025"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1939"/>
         <source>These settings affect &quot;Save as JPG/PNG/EXR/TIFF/JPEG XL/HDR&quot; actions
  and saving animation frames.</source>
         <translation>这些设置影响“另存为 JPG/PNG/EXR/TIFF/JPEG XL/HDR”操作
 以及动画帧的保存。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="968"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1861"/>
+        <location filename="../qt/preferences_dialog.ui" line="1059"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1945"/>
         <source>Saves the color channel of the rendered image.</source>
         <translation>保存已渲染图像的颜色通道。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="981"/>
-        <location filename="../qt/preferences_dialog.ui" line="1023"/>
-        <location filename="../qt/preferences_dialog.ui" line="1065"/>
-        <location filename="../qt/preferences_dialog.ui" line="1231"/>
-        <location filename="../qt/preferences_dialog.ui" line="1305"/>
-        <location filename="../qt/preferences_dialog.ui" line="1337"/>
-        <location filename="../qt/preferences_dialog.ui" line="1359"/>
-        <location filename="../qt/preferences_dialog.ui" line="1381"/>
-        <location filename="../qt/preferences_dialog.ui" line="1443"/>
-        <location filename="../qt/preferences_dialog.ui" line="1522"/>
-        <location filename="../qt/preferences_dialog.ui" line="1554"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1869"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1884"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1899"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1939"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1962"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1973"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1980"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1987"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2010"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2038"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2049"/>
+        <location filename="../qt/preferences_dialog.ui" line="1072"/>
+        <location filename="../qt/preferences_dialog.ui" line="1114"/>
+        <location filename="../qt/preferences_dialog.ui" line="1156"/>
+        <location filename="../qt/preferences_dialog.ui" line="1322"/>
+        <location filename="../qt/preferences_dialog.ui" line="1396"/>
+        <location filename="../qt/preferences_dialog.ui" line="1428"/>
+        <location filename="../qt/preferences_dialog.ui" line="1450"/>
+        <location filename="../qt/preferences_dialog.ui" line="1472"/>
+        <location filename="../qt/preferences_dialog.ui" line="1534"/>
+        <location filename="../qt/preferences_dialog.ui" line="1613"/>
+        <location filename="../qt/preferences_dialog.ui" line="1645"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1953"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1968"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1983"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2023"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2046"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2057"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2064"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2071"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2094"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2122"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2133"/>
         <source>Bit precision of the saved image channel. Higher values increase the file size.</source>
         <translation>所保存图像通道的位精度。值越大文件越大。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1003"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1872"/>
+        <location filename="../qt/preferences_dialog.ui" line="1094"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1956"/>
         <source>Text appended to the file name of the saved &apos;color&apos; channel image.</source>
-        <translation>附加到所保存的 'color' 通道图像文件名后的文本。</translation>
+        <translation>附加到所保存的 &apos;color&apos; 通道图像文件名后的文本。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1013"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1876"/>
+        <location filename="../qt/preferences_dialog.ui" line="1104"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1960"/>
         <source>Saves the alpha channel (transparency/coverage) of the rendered image.</source>
         <translation>保存已渲染图像的 alpha 通道（透明度/覆盖率）。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1045"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1887"/>
+        <location filename="../qt/preferences_dialog.ui" line="1136"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1971"/>
         <source>Text appended to the file name of the saved &apos;alpha&apos; channel image.</source>
-        <translation>附加到所保存的 'alpha' 通道图像文件名后的文本。</translation>
+        <translation>附加到所保存的 &apos;alpha&apos; 通道图像文件名后的文本。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1055"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1891"/>
+        <location filename="../qt/preferences_dialog.ui" line="1146"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1975"/>
         <source>&lt;p&gt;&lt;b&gt;Saves the z-buffer (depth) channel:&lt;/b&gt; each pixel encodes the distance of the visible surface from the camera.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;保存 z-buffer（深度）通道：&lt;/b&gt; 每个像素编码可见表面距相机的距离。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1087"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1902"/>
+        <location filename="../qt/preferences_dialog.ui" line="1178"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1986"/>
         <source>Text appended to the file name of the saved &apos;zbuffer&apos; channel image.</source>
-        <translation>附加到所保存的 'zbuffer' 通道图像文件名后的文本。</translation>
+        <translation>附加到所保存的 &apos;zbuffer&apos; 通道图像文件名后的文本。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1123"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1907"/>
+        <location filename="../qt/preferences_dialog.ui" line="1214"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1991"/>
         <source>&lt;p&gt;&lt;b&gt;Inverts the saved depth map:&lt;/b&gt; without it the distant objects are bright, with it the near objects become bright.&lt;/p&gt;</source>
         <translation>&lt;p&gt;反转所保存的深度图：未启用时远处物体亮，启用时近处物体亮。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1133"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1911"/>
+        <location filename="../qt/preferences_dialog.ui" line="1224"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1995"/>
         <source>&lt;p&gt;Maps the depth values to the image using a logarithmic scale, which keeps more precision for the surfaces close to the camera.&lt;/p&gt;</source>
         <translation>&lt;p&gt;用对数尺度将深度值映射到图像，为靠近相机的表面保留更多精度。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1143"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1915"/>
+        <location filename="../qt/preferences_dialog.ui" line="1234"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1999"/>
         <source>&lt;p&gt;Uses the fixed minimum and maximum depth values below instead of computing the range from the rendered image.&lt;/p&gt;</source>
         <translation>&lt;p&gt;使用下方固定的最小/最大深度值，而不是从已渲染图像计算范围。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1184"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1921"/>
+        <location filename="../qt/preferences_dialog.ui" line="1275"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2005"/>
         <source>&lt;p&gt;Depth value (distance from the camera) which is mapped to the darkest pixel of the z-buffer image.&lt;/p&gt;</source>
         <translation>&lt;p&gt;映射到 z-buffer 图像最暗像素的深度值（距相机的距离）。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1191"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1924"/>
+        <location filename="../qt/preferences_dialog.ui" line="1282"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2008"/>
         <source>&lt;p&gt;Depth value (distance from the camera) which is mapped to the brightest pixel of the z-buffer image.&lt;/p&gt;</source>
         <translation>&lt;p&gt;映射到 z-buffer 图像最亮像素的深度值（距相机的距离）。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1206"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1927"/>
+        <location filename="../qt/preferences_dialog.ui" line="1297"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2011"/>
         <source>&lt;p&gt;Enables saving the additional render passes as separate images. The channels marked as on-demand require re-rendering after being enabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;启用将额外渲染通道保存为单独图像。标记为按需的通道在启用后需要重新渲染。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1221"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1931"/>
+        <location filename="../qt/preferences_dialog.ui" line="1312"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2015"/>
         <source>Saves the diffuse color pass (surface colors without the lighting effects).</source>
         <translation>保存漫反射颜色通道（不含光照效果的表面颜色）。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1261"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1944"/>
+        <location filename="../qt/preferences_dialog.ui" line="1352"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2028"/>
         <source>Saves the world position pass: coordinates of the visible surfaces encoded as colors.</source>
         <translation>保存世界位置通道：可见表面的坐标以颜色编码。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1271"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1948"/>
+        <location filename="../qt/preferences_dialog.ui" line="1362"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2032"/>
         <source>&lt;p&gt;Saves the image as it was before the denoiser was applied (available with Monte Carlo rendering).&lt;/p&gt;</source>
         <translation>&lt;p&gt;保存应用降噪前的图像（蒙特卡洛渲染时可用）。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1274"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1950"/>
+        <location filename="../qt/preferences_dialog.ui" line="1365"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2034"/>
         <source>Not denoised</source>
         <translation>未去噪</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1288"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1953"/>
+        <location filename="../qt/preferences_dialog.ui" line="1379"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2037"/>
         <source>Saves the global illumination pass: only the indirect light contribution.</source>
         <translation>保存全局光照通道：仅间接光的贡献。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1291"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1955"/>
+        <location filename="../qt/preferences_dialog.ui" line="1382"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2039"/>
         <source>Global illumination</source>
         <translation>全局光照</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1327"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1965"/>
+        <location filename="../qt/preferences_dialog.ui" line="1418"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2049"/>
         <source>&lt;p&gt;&lt;b&gt;Saves the surface normals pass:&lt;/b&gt; the orientation of the visible surfaces encoded as colors.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;保存表面法线通道：&lt;/b&gt; 可见表面的朝向以颜色编码。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1403"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1990"/>
+        <location filename="../qt/preferences_dialog.ui" line="1494"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2074"/>
         <source>Text appended to the file name of the saved &apos;specular&apos; channel image.</source>
-        <translation>附加到所保存的 'specular' 通道图像文件名后的文本。</translation>
+        <translation>附加到所保存的 &apos;specular&apos; 通道图像文件名后的文本。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1413"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1994"/>
+        <location filename="../qt/preferences_dialog.ui" line="1504"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2078"/>
         <source>Text appended to the file name of the saved &apos;world&apos; channel image.</source>
-        <translation>附加到所保存的 'world' 通道图像文件名后的文本。</translation>
+        <translation>附加到所保存的 &apos;world&apos; 通道图像文件名后的文本。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1423"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1998"/>
+        <location filename="../qt/preferences_dialog.ui" line="1514"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2082"/>
         <source>Saves the specular highlights pass.</source>
         <translation>保存镜面高光通道。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1433"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2002"/>
+        <location filename="../qt/preferences_dialog.ui" line="1524"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2086"/>
         <source>Text appended to the file name of the saved &apos;diffuse&apos; channel image.</source>
-        <translation>附加到所保存的 'diffuse' 通道图像文件名后的文本。</translation>
+        <translation>附加到所保存的 &apos;diffuse&apos; 通道图像文件名后的文本。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1465"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2013"/>
+        <location filename="../qt/preferences_dialog.ui" line="1556"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2097"/>
         <source>Text appended to the file name of the saved &apos;shadow_channel&apos; channel image.</source>
-        <translation>附加到所保存的 'shadow_channel' 通道图像文件名后的文本。</translation>
+        <translation>附加到所保存的 &apos;shadow_channel&apos; 通道图像文件名后的文本。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1475"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2017"/>
+        <location filename="../qt/preferences_dialog.ui" line="1566"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2101"/>
         <source>Text appended to the file name of the saved &apos;normalWorld&apos; channel image.</source>
-        <translation>附加到所保存的 'normalWorld' 通道图像文件名后的文本。</translation>
+        <translation>附加到所保存的 &apos;normalWorld&apos; 通道图像文件名后的文本。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1492"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2022"/>
+        <location filename="../qt/preferences_dialog.ui" line="1583"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2106"/>
         <source>&lt;p&gt;Saves the world-space surface normals pass (orientation of the surfaces relative to the world axes).&lt;/p&gt;</source>
         <translation>&lt;p&gt;保存世界空间的表面法线通道（表面相对于世界轴的朝向）。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1502"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2026"/>
+        <location filename="../qt/preferences_dialog.ui" line="1593"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2110"/>
         <source>Text appended to the file name of the saved &apos;gi_channel&apos; channel image.</source>
-        <translation>附加到所保存的 'gi_channel' 通道图像文件名后的文本。</translation>
+        <translation>附加到所保存的 &apos;gi_channel&apos; 通道图像文件名后的文本。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1512"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2030"/>
+        <location filename="../qt/preferences_dialog.ui" line="1603"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2114"/>
         <source>Saves the shadow pass: how much light is blocked at each visible surface.</source>
         <translation>保存阴影通道：每个可见表面被遮挡的光量。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1515"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2032"/>
+        <location filename="../qt/preferences_dialog.ui" line="1606"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2116"/>
         <source>Shadows</source>
         <translation>阴影</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1544"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2041"/>
+        <location filename="../qt/preferences_dialog.ui" line="1635"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2125"/>
         <source>Text appended to the file name of the saved &apos;normal&apos; channel image.</source>
-        <translation>附加到所保存的 'normal' 通道图像文件名后的文本。</translation>
+        <translation>附加到所保存的 &apos;normal&apos; 通道图像文件名后的文本。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1576"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2052"/>
+        <location filename="../qt/preferences_dialog.ui" line="1667"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2136"/>
         <source>Text appended to the file name of the saved &apos;not_denoised_channel&apos; channel image.</source>
-        <translation>附加到所保存的 'not_denoised_channel' 通道图像文件名后的文本。</translation>
+        <translation>附加到所保存的 &apos;not_denoised_channel&apos; 通道图像文件名后的文本。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1617"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2057"/>
+        <location filename="../qt/preferences_dialog.ui" line="1708"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2141"/>
         <source>Saves the image in the linear colorspace instead of sRGB. Works only for the EXR format.</source>
         <translation>以线性色彩空间而非 sRGB 保存图像。仅适用于 EXR 格式。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1627"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2061"/>
+        <location filename="../qt/preferences_dialog.ui" line="1718"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2145"/>
         <source>Stores each image channel in a separate subfolder named after the channel.</source>
         <translation>将每个图像通道保存在以通道命名的独立子文件夹中。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1637"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2065"/>
+        <location filename="../qt/preferences_dialog.ui" line="1728"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2149"/>
         <source>&lt;p&gt;Saves the left and right eye images as two separate files instead of one combined image. Works with the &apos;left-right&apos; stereoscopic mode.&lt;/p&gt;</source>
         <translation>&lt;p&gt;将左右眼图像保存为两个单独文件而非一张合成图像。适用于“left-right”立体模式。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1640"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2067"/>
+        <location filename="../qt/preferences_dialog.ui" line="1731"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2151"/>
         <source>Save stereoscopic left and right images in separate files
 (stereoscopic mode has to be &quot;left-right&quot;)</source>
         <translation>将立体左右图像分别保存到不同的文件中(立体模式必须为&quot;左-右&quot;)</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1655"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2071"/>
+        <location filename="../qt/preferences_dialog.ui" line="1746"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2155"/>
         <source>&lt;p&gt;When both color and alpha channels are enabled, they are saved together as a single RGBA image (PNG and TIFF only).&lt;/p&gt;</source>
         <translation>&lt;p&gt;同时启用颜色和 alpha 通道时，将它们一起保存为单张 RGBA 图像（仅 PNG 和 TIFF）。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1658"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2073"/>
+        <location filename="../qt/preferences_dialog.ui" line="1749"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2157"/>
         <source>Append alpha to image (only PNG and TIFF)</source>
         <translation>为图像添加透明通道(仅限PNG和TIFF格式)</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1665"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2075"/>
+        <location filename="../qt/preferences_dialog.ui" line="1756"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2159"/>
         <source>Quality of the saved JPEG images (1-100). JPEG always uses 8 bit precision.</source>
         <translation>保存的 JPEG 图像质量（1-100）。JPEG 始终使用 8 位精度。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1678"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2078"/>
+        <location filename="../qt/preferences_dialog.ui" line="1769"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2162"/>
         <source>&lt;p&gt;Embeds the fractal settings into the saved image file, so the scene can be loaded back from the image.&lt;/p&gt;</source>
         <translation>&lt;p&gt;将分形设置嵌入保存的图像文件，以便可从图像重新载入场景。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1681"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2080"/>
+        <location filename="../qt/preferences_dialog.ui" line="1772"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2164"/>
         <source>Save fractal settings together with the image</source>
         <translation>将分形设置与图像一起保存</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1688"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2081"/>
+        <location filename="../qt/preferences_dialog.ui" line="1779"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2165"/>
         <source>JPEG XL effort:</source>
         <translation>JPEG XL 编码器功耗：</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1695"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2083"/>
+        <location filename="../qt/preferences_dialog.ui" line="1786"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2167"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Encoder effort from 1 (fastest) to 9 (smallest file). The encoder runs multi-threaded, so even high effort values are usable on modern CPUs.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;编码器功耗，从 1（最快）到 9（文件最小）。编码器多线程运行，在现代 CPU 上高功耗值也可用。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1708"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2085"/>
+        <location filename="../qt/preferences_dialog.ui" line="1799"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2169"/>
         <source>JPEG XL distance:</source>
         <translation>JPEG XL 距离：</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1715"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2087"/>
+        <location filename="../qt/preferences_dialog.ui" line="1806"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2171"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Butteraugli distance: lower means higher quality. 1.0 is visually lossless, values close to 0.0 are near-lossless. Ignored when lossless mode is enabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Butteraugli 距离：越小质量越高。1.0 为视觉无损，接近 0.0 的值近乎无损。启用无损模式时忽略。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1731"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2089"/>
+        <location filename="../qt/preferences_dialog.ui" line="1822"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2173"/>
         <source>JPEG XL HDR mode:</source>
         <translation>JPEG XL HDR 模式：</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1738"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2095"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR: image stored with 8 or 16 bit precision and sRGB transfer function.&lt;/p&gt;&lt;p&gt;Float linear: full 32 bit scene linear values (may exceed 1.0), like an EXR file. Viewers tone-map them to the display.&lt;/p&gt;&lt;p&gt;PQ BT.2100: values converted with the SMPTE ST 2084 curve for HDR displays, using the SDR white point below.&lt;/p&gt;&lt;p&gt;Only affects the color channel with 32 bit quality; data channels (zbuffer, normals, ...) are always stored linear.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR：图像以 8 或 16 位精度和 sRGB 传输函数存储。&lt;/p&gt;&lt;p&gt;浮点线性：完整 32 位场景线性值（可超过 1.0），如同 EXR 文件。查看器会将其色调映射到显示器。&lt;/p&gt;&lt;p&gt;PQ BT.2100：使用 SMPTE ST 2084 曲线为 HDR 显示器转换值，采用下方的 SDR 白点。&lt;/p&gt;&lt;p&gt;仅影响 32 位质量的色通道；数据通道（zbuffer、法线……）始终以线性存储。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR：图像以 8 或 16 位精度和 sRGB 传输函数存储。&lt;/p&gt;&lt;p&gt;浮点线性：完整 32 位场景线性值（可超过 1.0），如同 EXR 文件。查看器会将其色调映射到显示器。&lt;/p&gt;&lt;p&gt;PQ BT.2100：使用 SMPTE ST 2084 曲线为 HDR 显示器转换值，采用下方的 SDR 白点。&lt;/p&gt;&lt;p&gt;仅影响 32 位质量的色通道；数据通道（zbuffer、法线……）始终以线性存储。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1742"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2090"/>
+        <location filename="../qt/preferences_dialog.ui" line="1833"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2174"/>
         <source>SDR (8/16 bit, sRGB)</source>
         <translation>SDR（8/16 位，sRGB）</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1747"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2091"/>
         <source>Float linear (32 bit, scene HDR)</source>
-        <translation>浮点线性（32 位，场景 HDR）</translation>
+        <translation type="vanished">浮点线性（32 位，场景 HDR）</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1752"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2092"/>
+        <location filename="../qt/preferences_dialog.ui" line="1843"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2176"/>
         <source>PQ BT.2100 (32 bit, display HDR)</source>
         <translation>PQ BT.2100（32 位，显示 HDR）</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1760"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2097"/>
+        <location filename="../qt/preferences_dialog.ui" line="1851"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2181"/>
         <source>JPEG XL SDR white (nits):</source>
         <translation>JPEG XL SDR 白点（尼特）：</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1767"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2099"/>
+        <location filename="../qt/preferences_dialog.ui" line="1858"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2183"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Display luminance that a scene linear value of 1.0 is mapped to in PQ mode. Typical values are 203 (PQ SDR reference) or 100 (legacy).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PQ 模式下场景线性值 1.0 映射到的显示亮度。典型值为 203（PQ SDR 基准）或 100（传统）。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1786"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2102"/>
+        <location filename="../qt/preferences_dialog.ui" line="1877"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2186"/>
         <source>Saves the JPEG XL image losslessly. Overrides the JPEG XL distance setting.</source>
         <translation>无损保存 JPEG XL 图像。覆盖 JPEG XL 距离设置。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1789"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2104"/>
+        <location filename="../qt/preferences_dialog.ui" line="1880"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2188"/>
         <source>Save JPEG XL in lossless mode (overrides distance)</source>
         <translation>以无损模式保存 JPEG XL（覆盖距离）</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1796"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2106"/>
+        <location filename="../qt/preferences_dialog.ui" line="1887"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2190"/>
         <source>&lt;p&gt;When both color and alpha channels are enabled, they are saved together as a single RGBA JPEG XL image.&lt;/p&gt;</source>
         <translation>同时启用颜色和 alpha 通道时，将它们一起保存为单张 RGBA JPEG XL 图像。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1799"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2108"/>
+        <location filename="../qt/preferences_dialog.ui" line="1890"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2192"/>
         <source>Append alpha to image (JPEG XL)</source>
         <translation>将 alpha 追加到图像（JPEG XL）</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1811"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2109"/>
+        <location filename="../qt/preferences_dialog.ui" line="1897"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2193"/>
+        <source>PNG compression level:</source>
+        <translation>PNG 压缩级别:</translation>
+    </message>
+    <message>
+        <location filename="../qt/preferences_dialog.ui" line="1904"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2195"/>
+        <source>&lt;p&gt;zlib compression level of the saved PNG images, from 0 (no compression, fastest saving, largest files) to 9 (smallest files, slowest saving). 6 is the libpng default. The image data is lossless at every level.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;所保存 PNG 图像的 zlib 压缩级别，从 0（不压缩，保存最快，文件最大）到 9（文件最小，保存最慢）。6 是 libpng 的默认值。任何级别下图像数据都是无损的。&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qt/preferences_dialog.ui" line="1922"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2197"/>
         <source>Thumbnail options</source>
         <translation>缩略图选项</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1837"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2111"/>
+        <location filename="../qt/preferences_dialog.ui" line="1948"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2199"/>
         <source>&lt;p&gt;Enables rendering of the scene thumbnails (file dialog previews, toolbar preset buttons, keyframe and queue previews, thumbnail cache) with OpenCL when it is available. When disabled, thumbnails are always rendered using the CPU, leaving the GPU free for other work. Scenes using custom formulas are always rendered with OpenCL, since they cannot be rendered on the CPU.&lt;/p&gt;</source>
         <translation>&lt;p&gt;在可用时启用用 OpenCL 渲染场景缩略图（文件对话框预览、工具栏预设按钮、关键帧与队列预览、缩略图缓存）。禁用时缩略图始终用 CPU 渲染，让 GPU 空闲用于其他工作。使用自定义公式的场景始终用 OpenCL 渲染，因为无法在 CPU 上渲染。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1847"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2115"/>
+        <location filename="../qt/preferences_dialog.ui" line="1958"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2203"/>
         <source>&lt;p&gt;Generates the thumbnail images for the files in the queue and stores them in the thumbnail cache.&lt;/p&gt;</source>
         <translation>&lt;p&gt;为队列中的文件生成缩略图并将其存入缩略图缓存。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1861"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2119"/>
+        <location filename="../qt/preferences_dialog.ui" line="1972"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2207"/>
         <source>Deletes all thumbnails stored in the cache.</source>
         <translation>&lt;p&gt;删除缓存中存储的所有缩略图。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1864"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2121"/>
+        <location filename="../qt/preferences_dialog.ui" line="1975"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2209"/>
         <source>Clear</source>
         <translation>清除</translation>
     </message>
@@ -20314,92 +20607,92 @@ and will only be present after enabling and re-render.</source>
         <translation type="vanished">加载</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2202"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2178"/>
+        <location filename="../qt/preferences_dialog.ui" line="2208"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2243"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Memory limit for single memory buffer used by OpenCL programs.&lt;/p&gt;&lt;p&gt;It should be set not higher than suggested memory limit showed below.&lt;/p&gt;&lt;p&gt;If SSAO or DOF effects need more memory than limit, they will be rendered using CPU.&lt;/p&gt;&lt;p&gt;Higher memory limit can allow rendering SSAO and DOF effects using GPU at higher resolution, but program can produce errors or be unstable.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;OpenCL 程序使用的单个内存缓冲区内存限制。&lt;/p&gt;&lt;p&gt;此限制值不应高于下方建议的内存限制。&lt;/p&gt;&lt;p&gt;如果 SSAO 或 DOF 效果需要的内存超过限制,则会使用 CPU 进行渲染。&lt;/p&gt;&lt;p&gt;更高的内存限制允许使用 GPU 以更高的分辨率渲染 SSAO 和 DOF 效果,但程序可能会出现错误或不稳定。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2015"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2134"/>
+        <location filename="../qt/preferences_dialog.ui" line="2091"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2216"/>
         <source>Device</source>
         <translation>设备</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2080"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2146"/>
+        <location filename="../qt/preferences_dialog.ui" line="2234"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2248"/>
         <source>All GPU devices</source>
         <translation>所有GPU设备</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2085"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2147"/>
+        <location filename="../qt/preferences_dialog.ui" line="2239"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2249"/>
         <source>Default device</source>
         <translation>默认设备</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2090"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2148"/>
+        <location filename="../qt/preferences_dialog.ui" line="2244"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2250"/>
         <source>All devices</source>
         <translation>所有设备</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2095"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2149"/>
+        <location filename="../qt/preferences_dialog.ui" line="2249"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2251"/>
         <source>All CPU devices</source>
         <translation>所有 CPU 设备</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2100"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2150"/>
+        <location filename="../qt/preferences_dialog.ui" line="2254"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2252"/>
         <source>All accelerators</source>
         <translation>所有加速器</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2060"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2144"/>
+        <location filename="../qt/preferences_dialog.ui" line="2098"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2217"/>
         <source>Platforms</source>
         <translation>平台</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2126"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2159"/>
+        <location filename="../qt/preferences_dialog.ui" line="2151"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2230"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;It disables &apos;compute cache&apos; used by NVidia driver. It is sometimes needed to use this option to refresh precompiled OpenCL programs after changing OpenCL source files (e.g. after upgrade of the program).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;此选项禁用NVIDIA驱动程序使用的&quot;计算缓存&quot;。有时需要使用此选项在更改OpenCL源文件后(例如,程序升级后)刷新预编译的OpenCL程序。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2129"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2161"/>
+        <location filename="../qt/preferences_dialog.ui" line="2154"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2232"/>
         <source>Disable cache for OpenCL programs</source>
         <translation>禁用 OpenCL 程序的缓存</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2136"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2163"/>
+        <location filename="../qt/preferences_dialog.ui" line="2105"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2219"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;It enables -cl-fast-relaxed-math OpenCL flag. It provides additional speed by removing some checks to the math operations like division by zero or Not-a-Number. In some cases it can lead to unpredictable results.&lt;/p&gt;&lt;p&gt;It is needed to restart the program to apply this option.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;启用 OpenCL 标志 -cl-fast-relaxed-math。它通过移除一些数学运算的检查(例如除以零或非数字检查)来提高速度。在某些情况下,这可能会导致不可预测的结果。&lt;/p&gt;&lt;p&gt;需要重启程序才能应用此选项。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2139"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2165"/>
+        <location filename="../qt/preferences_dialog.ui" line="2108"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2221"/>
         <source>Use fast relaxed math</source>
         <translation>使用快速近似运算</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2050"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2143"/>
+        <location filename="../qt/preferences_dialog.ui" line="2161"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2233"/>
         <source>Suggested memory limit:</source>
         <translation>建议内存限制:</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2002"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2132"/>
+        <location filename="../qt/preferences_dialog.ui" line="2313"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2266"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Job size multiplier increases size of OpenCL jobs (size of tiles).&lt;/p&gt;&lt;p&gt;Higher value can increase rendering speed, but too high can slow down rendering.&lt;/p&gt;&lt;p&gt;Too high value can cause higher GPU memory usage makeing the program unstable. It also increases the time of rendering a single tile, which can cause GPU driver timeouts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;任务尺寸倍率用于增大OpenCL任务的大小(分块尺寸)。&lt;/p&gt;&lt;p&gt;数值更高可提升渲染速度,但过高反而会拖慢渲染。&lt;/p&gt;&lt;p&gt;取值过大会提高GPU内存占用,造成程序不稳定;同时会增加单个分块的渲染时间,可能引发GPU驱动超时。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2067"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2145"/>
+        <location filename="../qt/preferences_dialog.ui" line="2178"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2235"/>
         <source>Job size multiplier:</source>
         <translation>任务尺寸倍率:</translation>
     </message>
@@ -20412,496 +20705,520 @@ and will only be present after enabling and re-render.</source>
         <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;预留给系统等其他进程的GPU时间百分比。&lt;/p&gt;&lt;p&gt;数值越高,启动下一个OpenCL任务前的等待时间越长。在此期间系统有机会更新界面,但会降低渲染速度。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2176"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2173"/>
+        <location filename="../qt/preferences_dialog.ui" line="2171"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2234"/>
         <source>clang-format path:</source>
         <translation>clang 格式路径:</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2183"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2175"/>
+        <location filename="../qt/preferences_dialog.ui" line="2280"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2261"/>
         <source>&lt;p&gt;List of the detected OpenCL platforms (driver stacks). Select the platforms from which the devices are taken.&lt;/p&gt;</source>
         <translation>&lt;p&gt;检测到的 OpenCL 平台（驱动堆栈）列表。选择设备取自哪些平台。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2217"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2180"/>
+        <location filename="../qt/preferences_dialog.ui" line="2326"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2269"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Deletes the cache of compiled OpenCL programs (Mandelbulber build cache and NVIDIA driver compute cache).&lt;/p&gt;&lt;p&gt;Useful after program updates or when OpenCL compilation produces strange errors. The kernels will be recompiled during the next render, which takes extra time.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;删除已编译 OpenCL 程序的缓存（Mandelbulber 构建缓存和 NVIDIA 驱动的计算缓存）。&lt;/p&gt;&lt;p&gt;在程序更新后，或 OpenCL 编译产生奇怪错误时很有用。内核将在下次渲染时重新编译，这会花费额外的时间。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qt/preferences_dialog.ui" line="2329"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2271"/>
+        <source>Clear OpenCL cache</source>
+        <translation>清除 OpenCL 缓存</translation>
+    </message>
+    <message>
+        <location filename="../qt/preferences_dialog.ui" line="2338"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2272"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mandelbulber can use OpenCL to accelerate rendering.&lt;br/&gt;For more information about setup and workflow see the User Manual&lt;br/&gt;under Menu &amp;gt; Help &amp;gt; User Manual.&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mandelbulber 可以使用 OpenCL 加速渲染。&lt;br/&gt;有关设置和工作流程的更多信息,请参阅&lt;br/&gt;用户手册(位于&quot;菜单&quot;&gt;&quot;帮助&quot;&gt;&quot;用户手册&quot;)。&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2252"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2254"/>
+        <location filename="../qt/preferences_dialog.ui" line="2372"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2346"/>
         <source>Shortcuts</source>
         <translation>快捷方式</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2260"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2183"/>
+        <location filename="../qt/preferences_dialog.ui" line="2380"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2275"/>
         <source>Restores the default keyboard layout (Q/Z/A/S/W/D for movement, arrow keys for rotation).</source>
         <translation>恢复默认键盘布局（Q/Z/A/S/W/D 移动，方向键旋转）。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2263"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2185"/>
+        <location filename="../qt/preferences_dialog.ui" line="2383"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2277"/>
         <source>Default layout</source>
         <translation>默认布局</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2270"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2187"/>
+        <location filename="../qt/preferences_dialog.ui" line="2390"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2279"/>
         <source>&lt;p&gt;Sets the Mandelbulber 3D style keyboard layout (W/S/A/D + E/C for movement, I/J/K/L for rotation, U/O for roll).&lt;/p&gt;</source>
         <translation>&lt;p&gt;设置 Mandelbulber 3D 风格键盘布局（W/S/A/D + E/C 移动，I/J/K/L 旋转，U/O 翻滚）。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2273"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2189"/>
+        <location filename="../qt/preferences_dialog.ui" line="2393"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2281"/>
         <source>MB3D layout</source>
         <translation>MB3D 界面布局</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2297"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2191"/>
+        <location filename="../qt/preferences_dialog.ui" line="2417"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2283"/>
         <source>&lt;p&gt;Shortcut for starting the rendering. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;开始渲染的快捷键。点击字段后按下按键（或组合）即可更改。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2304"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2193"/>
+        <location filename="../qt/preferences_dialog.ui" line="2424"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2285"/>
         <source>Render</source>
         <translation>渲染</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2311"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2195"/>
+        <location filename="../qt/preferences_dialog.ui" line="2431"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2287"/>
         <source>&lt;p&gt;Shortcut for stopping the rendering. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;停止渲染的快捷键。点击字段后按下按键（或组合）即可更改。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2318"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2197"/>
+        <location filename="../qt/preferences_dialog.ui" line="2438"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2289"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2325"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2199"/>
+        <location filename="../qt/preferences_dialog.ui" line="2445"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2291"/>
         <source>&lt;p&gt;Shortcut for moving the camera forward. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;相机前进移动的快捷键。点击字段后按下按键（或组合）即可更改。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2332"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2201"/>
+        <location filename="../qt/preferences_dialog.ui" line="2452"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2293"/>
         <source>Move forward</source>
         <translation>向前</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2339"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2203"/>
+        <location filename="../qt/preferences_dialog.ui" line="2459"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2295"/>
         <source>&lt;p&gt;Shortcut for moving the camera backward. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;相机后退移动的快捷键。点击字段后按下按键（或组合）即可更改。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2346"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2205"/>
+        <location filename="../qt/preferences_dialog.ui" line="2466"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2297"/>
         <source>Move backward</source>
         <translation>向后</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2353"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2207"/>
+        <location filename="../qt/preferences_dialog.ui" line="2473"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2299"/>
         <source>&lt;p&gt;Shortcut for strafing the camera left. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;相机向左平移的快捷键。点击字段后按下按键（或组合）即可更改。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2360"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2209"/>
+        <location filename="../qt/preferences_dialog.ui" line="2480"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2301"/>
         <source>Move left</source>
         <translation>向左移动</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2367"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2211"/>
+        <location filename="../qt/preferences_dialog.ui" line="2487"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2303"/>
         <source>&lt;p&gt;Shortcut for strafing the camera right. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;相机向右平移的快捷键。点击字段后按下按键（或组合）即可更改。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2374"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2213"/>
+        <location filename="../qt/preferences_dialog.ui" line="2494"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2305"/>
         <source>Move right</source>
         <translation>向右移动</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2381"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2215"/>
+        <location filename="../qt/preferences_dialog.ui" line="2501"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2307"/>
         <source>&lt;p&gt;Shortcut for lifting the camera up. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;将相机抬升的快捷键。点击字段后按下按键（或组合）即可更改。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2388"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2217"/>
+        <location filename="../qt/preferences_dialog.ui" line="2508"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2309"/>
         <source>Move up</source>
         <translation>向上</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2395"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2219"/>
+        <location filename="../qt/preferences_dialog.ui" line="2515"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2311"/>
         <source>&lt;p&gt;Shortcut for lowering the camera. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;降低相机的快捷键。点击字段后按下按键（或组合）即可更改。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2402"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2221"/>
+        <location filename="../qt/preferences_dialog.ui" line="2522"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2313"/>
         <source>Move down</source>
         <translation>向下</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2409"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2223"/>
+        <location filename="../qt/preferences_dialog.ui" line="2529"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2315"/>
         <source>&lt;p&gt;Shortcut for turning the view to the left. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;将视角向左转的快捷键。点击字段后按下按键（或组合）即可更改。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2416"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2225"/>
+        <location filename="../qt/preferences_dialog.ui" line="2536"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2317"/>
         <source>Rotate left</source>
         <translation>向左旋转</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2423"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2227"/>
+        <location filename="../qt/preferences_dialog.ui" line="2543"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2319"/>
         <source>&lt;p&gt;Shortcut for turning the view to the right. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;将视角向右转的快捷键。点击字段后按下按键（或组合）即可更改。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2430"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2229"/>
+        <location filename="../qt/preferences_dialog.ui" line="2550"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2321"/>
         <source>Rotate right</source>
         <translation>向右旋转</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2437"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2231"/>
+        <location filename="../qt/preferences_dialog.ui" line="2557"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2323"/>
         <source>&lt;p&gt;Shortcut for tilting the view up. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;将视角向上倾斜的快捷键。点击字段后按下按键（或组合）即可更改。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2444"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2233"/>
+        <location filename="../qt/preferences_dialog.ui" line="2564"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2325"/>
         <source>Rotate up</source>
         <translation>向上旋转</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2451"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2235"/>
+        <location filename="../qt/preferences_dialog.ui" line="2571"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2327"/>
         <source>&lt;p&gt;Shortcut for tilting the view down. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;将视角向下倾斜的快捷键。点击字段后按下按键（或组合）即可更改。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2458"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2238"/>
+        <location filename="../qt/preferences_dialog.ui" line="2578"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2330"/>
         <source>&lt;p&gt;Shortcut for adding an animation keyframe. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;添加动画关键帧的快捷键。点击字段后按下按键（或组合）即可更改。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2465"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2240"/>
+        <location filename="../qt/preferences_dialog.ui" line="2585"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2332"/>
         <source>Add keyframe</source>
         <translation>添加关键帧</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2472"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2242"/>
+        <location filename="../qt/preferences_dialog.ui" line="2592"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2334"/>
         <source>&lt;p&gt;Modifier used while dragging to change an animation keyframe. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;拖动时用于修改动画关键帧的修饰键。点击字段并按新键（或组合）进行修改。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2479"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2244"/>
+        <location filename="../qt/preferences_dialog.ui" line="2599"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2336"/>
         <source>Modify keyframe</source>
         <translation>修改关键帧</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2486"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2245"/>
+        <location filename="../qt/preferences_dialog.ui" line="2606"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2337"/>
         <source>Rotate down</source>
         <translation>向下旋转</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2493"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2247"/>
+        <location filename="../qt/preferences_dialog.ui" line="2613"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2339"/>
         <source>&lt;p&gt;Shortcut for rotating (rolling) the image to the left. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;将图像向左翻滚的快捷键。点击字段后按下按键（或组合）即可更改。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2500"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2250"/>
+        <location filename="../qt/preferences_dialog.ui" line="2620"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2342"/>
         <source>&lt;p&gt;Shortcut for rotating (rolling) the image to the right. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;将图像向右翻滚的快捷键。点击字段后按下按键（或组合）即可更改。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2507"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2252"/>
+        <location filename="../qt/preferences_dialog.ui" line="2627"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2344"/>
         <source>Roll left</source>
         <translation>向左滚动</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2514"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2253"/>
+        <location filename="../qt/preferences_dialog.ui" line="2634"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2345"/>
         <source>Roll right</source>
         <translation>向右滚动</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1850"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2117"/>
+        <location filename="../qt/preferences_dialog.ui" line="1961"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2205"/>
         <source>Generate</source>
         <translation>生成</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2022"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2135"/>
+        <location filename="../qt/preferences_dialog.ui" line="2306"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2264"/>
         <source>Precision</source>
         <translation>精度</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2156"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2166"/>
+        <location filename="../qt/preferences_dialog.ui" line="2195"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2236"/>
         <source>single</source>
         <translation>单个</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1146"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1917"/>
+        <location filename="../qt/preferences_dialog.ui" line="1237"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2001"/>
         <source>Use constant depth range</source>
         <translation>使用恒定深度范围</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1840"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2113"/>
+        <location filename="../qt/preferences_dialog.ui" line="1829"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2179"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR: image stored with 8 or 16 bit precision and sRGB transfer function.&lt;/p&gt;&lt;p&gt;Float HDR: full 32 bit values matching the screen (brightness, contrast, saturation, hdr and gamma adjustments applied), highlights above 1.0 are kept, like an EXR file. Viewers tone-map them to the display.&lt;/p&gt;&lt;p&gt;PQ BT.2100: screen matched values converted with the SMPTE ST 2084 curve for HDR displays, using the SDR white point below.&lt;/p&gt;&lt;p&gt;Only affects the color channel with 32 bit quality; data channels (zbuffer, normals, ...) are always stored linear.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR：图像以 8 或 16 位精度和 sRGB 传输函数存储。&lt;/p&gt;&lt;p&gt;Float HDR：与屏幕匹配的完整 32 位值（已应用亮度、对比度、饱和度、hdr 和 gamma 调整），高于 1.0 的高光被保留，如同 EXR 文件。查看器会将其色调映射到显示器。&lt;/p&gt;&lt;p&gt;PQ BT.2100：与屏幕匹配的值使用 SMPTE ST 2084 曲线为 HDR 显示器转换，采用下方的 SDR 白点。&lt;/p&gt;&lt;p&gt;仅影响 32 位质量的色通道；数据通道（zbuffer、法线……）始终以线性存储。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qt/preferences_dialog.ui" line="1838"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2175"/>
+        <source>Float HDR (32 bit, screen matched)</source>
+        <translation>浮点 HDR（32 位，与屏幕一致）</translation>
+    </message>
+    <message>
+        <location filename="../qt/preferences_dialog.ui" line="1951"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2201"/>
         <source>Render thumbnails with OpenCL (if OpenCL enabled)</source>
         <translation>使用 OpenCL 渲染缩略图(如果已启用 OpenCL)</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1902"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2181"/>
+        <location filename="../qt/preferences_dialog.ui" line="2013"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2273"/>
         <source>OpenCL (GPU)</source>
         <translation>OpenCL(GPU)</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1938"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2124"/>
+        <location filename="../qt/preferences_dialog.ui" line="2049"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2212"/>
         <source>Enables rendering acceleration using OpenCL devices (GPUs, CPUs, accelerator cards).</source>
         <translation>启用使用 OpenCL 设备（GPU、CPU、加速卡）的渲染加速。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1941"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2126"/>
+        <location filename="../qt/preferences_dialog.ui" line="2052"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2214"/>
         <source>OpenCL ena&amp;ble</source>
         <translation>启用 OpenCL (&amp;B)</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1965"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2127"/>
+        <location filename="../qt/preferences_dialog.ui" line="2076"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2215"/>
         <source>This will offload the rendering to an OpenCL device (GPU, CPU, Accelerator Card).</source>
         <translation>这将把渲染任务卸载到 OpenCL 设备(GPU、CPU、加速卡)。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1980"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2129"/>
+        <location filename="../qt/preferences_dialog.ui" line="2129"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2227"/>
         <source>&lt;p&gt;Memory limit (MB) for a single OpenCL buffer. The slider is linked with the value field next to it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;单个 OpenCL 缓冲的内存限制（MB）。滑块与旁边的值字段联动。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2029"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2137"/>
+        <location filename="../qt/preferences_dialog.ui" line="2115"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2223"/>
         <source>Selects the clang-format executable used to reformat the custom formula code.</source>
         <translation>选择用于重新格式化自定义公式代码的 clang-format 可执行程序。</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2043"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2141"/>
+        <location filename="../qt/preferences_dialog.ui" line="2221"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2246"/>
         <source>&lt;p&gt;Path to the clang-format program used by the Custom Formula Editor for formatting the formula source code.&lt;/p&gt;</source>
         <translation>&lt;p&gt;自定义公式编辑器用于格式化公式源代码的 clang-format 程序路径。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2076"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2153"/>
+        <location filename="../qt/preferences_dialog.ui" line="2230"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2255"/>
         <source>&lt;p&gt;&lt;b&gt;Which OpenCL devices are used for rendering:&lt;/b&gt; all GPU devices, the default device, all devices or all CPU devices.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;哪些 OpenCL 设备用于渲染：&lt;/b&gt; 所有 GPU 设备、默认设备、所有设备或所有 CPU 设备。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2108"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2156"/>
+        <location filename="../qt/preferences_dialog.ui" line="2262"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2258"/>
         <source>&lt;p&gt;List of the detected OpenCL devices. Check the devices which should take part in rendering.&lt;/p&gt;</source>
         <translation>&lt;p&gt;检测到的 OpenCL 设备列表。勾选应参与渲染的设备。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2146"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2170"/>
+        <location filename="../qt/preferences_dialog.ui" line="2188"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2240"/>
         <source>&lt;p&gt;Floating point precision of the OpenCL kernels: single is faster, double is more accurate and slower (not always supported by the device).&lt;/p&gt;</source>
         <translation>&lt;p&gt;OpenCL 内核的浮点精度：single 更快，double 更精确也更慢（设备不一定支持）。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2161"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2167"/>
+        <location filename="../qt/preferences_dialog.ui" line="2200"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2237"/>
         <source>double</source>
         <translation>双倍的</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2169"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2172"/>
+        <location filename="../qt/preferences_dialog.ui" line="2299"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2263"/>
         <source>Memory Limit:</source>
         <translation>内存限制:</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="954"/>
-        <location filename="../qt/preferences_dialog.ui" line="1298"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1858"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1956"/>
+        <location filename="../qt/preferences_dialog.ui" line="1045"/>
+        <location filename="../qt/preferences_dialog.ui" line="1389"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1942"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2040"/>
         <source>Quality</source>
         <translation>质量</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="961"/>
-        <location filename="../qt/preferences_dialog.ui" line="1485"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1859"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2020"/>
+        <location filename="../qt/preferences_dialog.ui" line="1052"/>
+        <location filename="../qt/preferences_dialog.ui" line="1576"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1943"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2104"/>
         <source>Postfix</source>
         <translation>后缀</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="947"/>
-        <location filename="../qt/preferences_dialog.ui" line="1281"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1857"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1951"/>
+        <location filename="../qt/preferences_dialog.ui" line="1038"/>
+        <location filename="../qt/preferences_dialog.ui" line="1372"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1941"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2035"/>
         <source>Image Channel</source>
         <translation>图像通道</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="708"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1810"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1877"/>
         <source>Low priority</source>
         <translation>低优先级</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="971"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1863"/>
+        <location filename="../qt/preferences_dialog.ui" line="1062"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1947"/>
         <source>Color</source>
         <translation>颜色</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1330"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1967"/>
+        <location filename="../qt/preferences_dialog.ui" line="1421"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2051"/>
         <source>Surface Normal</source>
         <translation>表面法线</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1591"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2055"/>
+        <location filename="../qt/preferences_dialog.ui" line="1682"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2139"/>
         <source>Misc Image Settings</source>
         <translation>其他图像设置</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="815"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1835"/>
+        <location filename="../qt/preferences_dialog.ui" line="869"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1911"/>
         <source>Do not ask for quit confirmation</source>
         <translation>不要询问退出确认</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1648"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2069"/>
+        <location filename="../qt/preferences_dialog.ui" line="1739"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2153"/>
         <source>JPEG quality:</source>
         <translation>JPEG 质量:</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="47"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1848"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1932"/>
         <source>General</source>
         <translation>通用</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="254"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1731"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1798"/>
         <source>System Look and Feel</source>
         <translation>系统外观</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="384"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1758"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1825"/>
         <source>UI Style type</source>
         <translation>UI样式类型</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="398"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1760"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1827"/>
         <source>UI Skin</source>
         <translation>UI皮肤</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="291"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1733"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1800"/>
         <source>normal</source>
         <translation>普通</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="296"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1734"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1801"/>
         <source>dark</source>
         <translation>黑暗的</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="301"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1735"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1802"/>
         <source>light</source>
         <translation>光</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.cpp" line="104"/>
+        <location filename="../qt/preferences_dialog.cpp" line="117"/>
         <source>Path to log file: %1</source>
         <translation>日志文件路径:%1</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.cpp" line="188"/>
+        <location filename="../qt/preferences_dialog.cpp" line="201"/>
         <source>Select default directory for images</source>
         <translation>选择图像的默认目录</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.cpp" line="199"/>
+        <location filename="../qt/preferences_dialog.cpp" line="212"/>
         <source>Select default directory for settings files</source>
         <translation>选择设置文件的默认目录</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.cpp" line="210"/>
+        <location filename="../qt/preferences_dialog.cpp" line="223"/>
         <source>Select default directory for textures</source>
         <translation>选择纹理的默认目录</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.cpp" line="221"/>
+        <location filename="../qt/preferences_dialog.cpp" line="234"/>
         <source>Select directory for user textures</source>
         <translation>选择用户纹理文件夹</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.cpp" line="232"/>
+        <location filename="../qt/preferences_dialog.cpp" line="245"/>
         <source>Select default directory for toolbar presets</source>
         <translation>选择工具栏预设的默认目录</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.cpp" line="360"/>
+        <location filename="../qt/preferences_dialog.cpp" line="373"/>
         <source>rendering %1, %2 of %3</source>
         <translation>渲染 %1、%2(共 %3)</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.cpp" line="639"/>
+        <location filename="../qt/preferences_dialog.cpp" line="652"/>
         <source>Suggested memory limit (based on CL_DEVICE_MAX_MEM_ALLOC_SIZE): %1 MB</source>
         <translation>建议内存限制(基于 CL_DEVICE_MAX_MEM_ALLOC_SIZE):%1 MB</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.cpp" line="651"/>
+        <location filename="../qt/preferences_dialog.cpp" line="664"/>
         <source>clang-format executable (clang-format.exe clang-format-*.exe clang-format-* clang-format)</source>
         <translation>clang-format 可执行文件(clang-format.exe clang-format-*.exe clang-format-* clang-format)</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.cpp" line="655"/>
+        <location filename="../qt/preferences_dialog.cpp" line="668"/>
         <source>Select clang-format executable (exe on windows, program name on MacOS / Linux)...</source>
         <translation>选择 clang 格式的可执行文件(Windows 系统下为 exe 文件,MacOS/Linux 系统下为程序名称)……</translation>
     </message>
@@ -21031,12 +21348,22 @@ primitive</source>
 <context>
     <name>cPushButtonAnimSound</name>
     <message>
-        <location filename="../qt/pushbutton_anim_sound.cpp" line="71"/>
+        <location filename="../qt/pushbutton_anim_sound.cpp" line="77"/>
         <source>Audio loaded</source>
         <translation>音频已加载</translation>
     </message>
     <message>
         <location filename="../qt/pushbutton_anim_sound.cpp" line="78"/>
+        <source>Animation by sound is enabled</source>
+        <translation>声音动画已启用</translation>
+    </message>
+    <message>
+        <location filename="../qt/pushbutton_anim_sound.cpp" line="79"/>
+        <source>Animation by sound is disabled (audio file is loaded)</source>
+        <translation>声音动画已禁用（音频文件已加载）</translation>
+    </message>
+    <message>
+        <location filename="../qt/pushbutton_anim_sound.cpp" line="86"/>
         <source>Anim By Sound</source>
         <translation>动画配音</translation>
     </message>
@@ -21515,27 +21842,27 @@ primitive</source>
         <translation>随机发生器(用于关键帧动画的参数)</translation>
     </message>
     <message>
-        <location filename="../qt/randomizer_dialog.cpp" line="977"/>
+        <location filename="../qt/randomizer_dialog.cpp" line="983"/>
         <source>Fractals (*.txt *.fract)</source>
         <translation>分形文件(*.txt *.fract)</translation>
     </message>
     <message>
-        <location filename="../qt/randomizer_dialog.cpp" line="983"/>
+        <location filename="../qt/randomizer_dialog.cpp" line="989"/>
         <source>Save settings...</source>
         <translation>保存设置……</translation>
     </message>
     <message>
-        <location filename="../qt/randomizer_dialog.cpp" line="1141"/>
+        <location filename="../qt/randomizer_dialog.cpp" line="1147"/>
         <source>Close Confirmation</source>
         <translation>关闭确认</translation>
     </message>
     <message>
-        <location filename="../qt/randomizer_dialog.cpp" line="1141"/>
+        <location filename="../qt/randomizer_dialog.cpp" line="1147"/>
         <source>Exit Randomizer?</source>
         <translation>退出随机生成器?</translation>
     </message>
     <message>
-        <location filename="../qt/randomizer_dialog.cpp" line="1200"/>
+        <location filename="../qt/randomizer_dialog.cpp" line="1206"/>
         <source>Version %1, time %2s</source>
         <translation>版本 %1,耗时 %2 秒</translation>
     </message>
@@ -21543,43 +21870,43 @@ primitive</source>
 <context>
     <name>cRenderJob</name>
     <message>
-        <location filename="../src/render_job.cpp" line="657"/>
-        <location filename="../src/render_job.cpp" line="698"/>
+        <location filename="../src/render_job.cpp" line="691"/>
+        <location filename="../src/render_job.cpp" line="732"/>
         <source>OpenCl - rendering - all finished</source>
         <translation>OpenCL - 渲染完成</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="719"/>
+        <location filename="../src/render_job.cpp" line="753"/>
         <source>Finished Render</source>
         <translation>渲染完成</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="719"/>
+        <location filename="../src/render_job.cpp" line="753"/>
         <source>The image has been rendered completely.</source>
         <translation>图像已完全渲染完毕。</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="776"/>
+        <location filename="../src/render_job.cpp" line="810"/>
         <source>OpenCl - rendering nebula finished</source>
         <translation>OpenCl - 星云渲染完成</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="909"/>
+        <location filename="../src/render_job.cpp" line="943"/>
         <source>OpenCl - waiting for free GPU</source>
         <translation>OpenCL - 等待空闲GPU</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="934"/>
+        <location filename="../src/render_job.cpp" line="968"/>
         <source>OpenCl - rendering finished</source>
         <translation>OpenCL - 渲染完成</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="1005"/>
+        <location filename="../src/render_job.cpp" line="1039"/>
         <source>OpenCl - rendering SSAO finished</source>
         <translation>OpenCL - SSAO渲染完成</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="1071"/>
+        <location filename="../src/render_job.cpp" line="1105"/>
         <source>OpenCl - rendering Post Filter finished</source>
         <translation>OpenCL - 渲染后过滤器完成</translation>
     </message>
@@ -21624,16 +21951,16 @@ Vector components of parameters should be after dot (e.g. &apos;camera.x&apos;)
 Vector components of destination parameter shoud be prefixed by x:, y: and z:
 Example: x: &apos;target.x&apos; * 10, y: &apos;target.y&apos; * 10, z: sin(&apos;frame_no&apos; / pi() * 0.1)
 If the script begins with # then evaluation of script is ommited</source>
-        <translation>备注：参数名需用单引号括起（如 'detail_level'）
-参数的向量分量应写在点号后（如 'camera.x'）
+        <translation>备注：参数名需用单引号括起（如 &apos;detail_level&apos;）
+参数的向量分量应写在点号后（如 &apos;camera.x&apos;）
 目标参数的向量分量应以 x:、y: 和 z: 为前缀
-示例：x: 'target.x' * 10, y: 'target.y' * 10, z: sin('frame_no' / pi() * 0.1)
+示例：x: &apos;target.x&apos; * 10, y: &apos;target.y&apos; * 10, z: sin(&apos;frame_no&apos; / pi() * 0.1)
 如果脚本以 # 开头则跳过求值</translation>
     </message>
     <message>
         <location filename="../qt/script_dialog.cpp" line="100"/>
         <source>Edit script for parameter &apos;%1_%2&apos;</source>
-        <translation>编辑参数 '%1_%2' 的脚本</translation>
+        <translation>编辑参数 &apos;%1_%2&apos; 的脚本</translation>
     </message>
 </context>
 <context>
@@ -21804,7 +22131,7 @@ If the script begins with # then evaluation of script is ommited</source>
         <translation>正在初始化</translation>
     </message>
     <message>
-        <location filename="../qt/settings_cleaner.cpp" line="223"/>
+        <location filename="../qt/settings_cleaner.cpp" line="225"/>
         <source>Trying parameter: %1:%2</source>
         <translation>尝试参数:%1:%2</translation>
     </message>
@@ -22322,59 +22649,59 @@ for 4D fractals</source>
 <context>
     <name>main</name>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="76"/>
+        <location filename="../src/command_line_interface.cpp" line="78"/>
         <source>Starts the program without a GUI.</source>
         <translation>启动程序时不显示图形用户界面。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="79"/>
+        <location filename="../src/command_line_interface.cpp" line="81"/>
         <source>Renders keyframe animation.</source>
         <translation>渲染关键帧动画。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="82"/>
+        <location filename="../src/command_line_interface.cpp" line="84"/>
         <source>Renders flight animation.</source>
         <translation>渲染漫游动画。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="85"/>
+        <location filename="../src/command_line_interface.cpp" line="87"/>
         <source>Never delete data, instead Exit CLI application.</source>
         <translation>切勿删除数据,而是退出 CLI 应用程序。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="88"/>
+        <location filename="../src/command_line_interface.cpp" line="90"/>
         <source>Starts rendering from frame number &lt;N&gt;.</source>
         <translation>从帧号&lt;N&gt;开始渲染。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="89"/>
-        <location filename="../src/command_line_interface.cpp" line="93"/>
-        <location filename="../src/command_line_interface.cpp" line="129"/>
-        <location filename="../src/command_line_interface.cpp" line="142"/>
-        <location filename="../src/command_line_interface.cpp" line="150"/>
-        <location filename="../src/command_line_interface.cpp" line="155"/>
+        <location filename="../src/command_line_interface.cpp" line="91"/>
+        <location filename="../src/command_line_interface.cpp" line="95"/>
+        <location filename="../src/command_line_interface.cpp" line="131"/>
+        <location filename="../src/command_line_interface.cpp" line="144"/>
+        <location filename="../src/command_line_interface.cpp" line="152"/>
+        <location filename="../src/command_line_interface.cpp" line="157"/>
         <source>N</source>
         <translation>N</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="92"/>
+        <location filename="../src/command_line_interface.cpp" line="94"/>
         <source>Stops rendering on frame number &lt;N&gt;.</source>
         <translation>在第&lt;N&gt;帧停止渲染。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="96"/>
+        <location filename="../src/command_line_interface.cpp" line="98"/>
         <source>&lt;KEY=VALUE&gt; overrides item &apos;&lt;KEY&gt;&apos; from settings file with new value &apos;&lt;VALUE&gt;&apos;.
 Specify multiple KEY=VALUE pairs by separating with a &apos;#&apos;: &lt;KEY1=VALUE1#KEY2=VALUE2&gt;. Quote whole expression to avoid whitespace parsing issues
 Override fractal parameter in the form &apos;fractal&lt;N&gt;_KEY=VALUE&apos; with &lt;N&gt; being index of fractal</source>
         <translation>&lt;KEY=VALUE&gt; 会将设置文件中的 `&lt;KEY&gt;` 值替换为新值 `&lt;VALUE&gt;`。多个 KEY=VALUE 对之间用 `#` 分隔:`&lt;KEY1=VALUE1#KEY2=VALUE2&gt;`。请用引号将整个表达式括起来,以避免空格解析问题。分形参数可以以 `fractal&lt;N&gt;_KEY=VALUE` 的形式覆盖,其中 `&lt;N&gt;` 是分形的索引</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="102"/>
+        <location filename="../src/command_line_interface.cpp" line="104"/>
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="105"/>
+        <location filename="../src/command_line_interface.cpp" line="107"/>
         <source>Lists all possible parameters &apos;&lt;KEY&gt;&apos; with corresponding default value &apos;&lt;VALUE&gt;&apos;.</source>
         <translation>列出全部可用参数 &apos;&lt; 键 &gt;&apos; 以及对应的默认值 &apos;&lt; 值 &gt;&apos;。</translation>
     </message>
@@ -22397,62 +22724,112 @@ Override fractal parameter in the form &apos;fractal&lt;N&gt;_KEY=VALUE&apos; wi
   png16alpha - 带透明通道的 16 位 PNG 格式</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="123"/>
+        <location filename="../src/command_line_interface.cpp" line="125"/>
         <source>Overrides image resolution. Specify as width and height separated by &apos;x&apos;</source>
         <translation>覆盖图像分辨率。指定宽度和高度,用&quot;x&quot;分隔。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="125"/>
+        <location filename="../src/command_line_interface.cpp" line="127"/>
         <source>WxH</source>
         <translation>宽x高</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="128"/>
+        <location filename="../src/command_line_interface.cpp" line="130"/>
         <source>Overrides frames per key parameter.</source>
         <translation>覆盖每关键帧数参数。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="132"/>
+        <location filename="../src/command_line_interface.cpp" line="134"/>
         <source>Sets application as a server listening for clients.</source>
         <translation>将应用程序设置为监听客户端的服务器。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="135"/>
+        <location filename="../src/command_line_interface.cpp" line="137"/>
         <source>Sets application as a client connected to server of given host address (Host can be of type IPv4, IPv6 and Domain name address).</source>
         <translation>将应用程序设置为连接到给定主机地址的服务器的客户端(主机可以是 IPv4、IPv6 和域名地址)。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="141"/>
+        <location filename="../src/command_line_interface.cpp" line="143"/>
         <source>Sets network port number for netrender (default 5555).</source>
         <translation>设置 netrender 的网络端口号(默认为 5555)。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="145"/>
+        <location filename="../src/command_line_interface.cpp" line="147"/>
         <source>Starts program without ANSI colors, when execution on CLI.</source>
         <translation>在命令行界面 (CLI) 上执行程序时,程序将不使用 ANSI 颜色启动。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="149"/>
+        <location filename="../src/command_line_interface.cpp" line="151"/>
         <source>Saves rendered image(s) to this file / folder.</source>
         <translation>将渲染后的图像保存到此文件/文件夹。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="153"/>
+        <location filename="../src/command_line_interface.cpp" line="155"/>
         <source>Specify custom system log filepath (default is: ~/.mandelbulber_log.txt).</source>
         <translation>指定自定义系统日志文件路径(默认值为:~/.mandelbulber_log.txt)。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="158"/>
+        <location filename="../src/command_line_interface.cpp" line="160"/>
         <source>Renders all images from common queue.</source>
         <translation>渲染公共队列中的所有图像。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="161"/>
+        <location filename="../src/command_line_interface.cpp" line="163"/>
         <source>Runs testcases on the mandelbulber instance</source>
         <translation>在 Mandelbulber 实例上运行测试用例</translation>
     </message>
     <message>
+        <location filename="../src/command_line_interface.cpp" line="172"/>
+        <source>Renders the regression test scenes into the folder &lt;FOLDER&gt;, to compare them later with the renders of another build.</source>
+        <translation>将回归测试场景渲染到文件夹 &lt;FOLDER&gt;，以便之后与另一构建的渲染结果进行比较。</translation>
+    </message>
+    <message>
+        <location filename="../src/command_line_interface.cpp" line="175"/>
+        <source>FOLDER</source>
+        <translation>FOLDER</translation>
+    </message>
+    <message>
         <location filename="../src/command_line_interface.cpp" line="178"/>
+        <source>Compares the regression renders in folder &lt;BEFORE&gt; with those in the folder given as argument. Writes before, after and difference images and report.txt to the [output] folder. Exits with 1 when any scene differs too much.</source>
+        <translation>将文件夹 &lt;BEFORE&gt; 中的回归渲染结果与参数给出的文件夹中的结果进行比较。将前后图像、差异图像和 report.txt 写入 [output] 文件夹。若有场景差异过大，则以状态码 1 退出。</translation>
+    </message>
+    <message>
+        <location filename="../src/command_line_interface.cpp" line="182"/>
+        <source>BEFORE</source>
+        <translation>BEFORE</translation>
+    </message>
+    <message>
+        <location filename="../src/command_line_interface.cpp" line="185"/>
+        <source>Makes --regression-render and --regression-compare handle only shard &lt;K&gt; of &lt;N&gt; equal parts of the regression scenes, so that several machines can share the work.</source>
+        <translation>使 --regression-render 和 --regression-compare 只处理回归场景的 &lt;N&gt; 等分中的第 &lt;K&gt; 份，以便多台机器分担工作。</translation>
+    </message>
+    <message>
+        <location filename="../src/command_line_interface.cpp" line="188"/>
+        <source>K/N</source>
+        <translation>K/N</translation>
+    </message>
+    <message>
+        <location filename="../src/command_line_interface.cpp" line="191"/>
+        <source>Makes --regression-render render every scene once instead of twice, for the build that is compared with another one: the noise comes from the two renders of the other build.</source>
+        <translation>使 --regression-render 对每个场景只渲染一次而不是两次，用于与另一个构建比较：噪声来自另一个构建的两次渲染。</translation>
+    </message>
+    <message>
+        <location filename="../src/command_line_interface.cpp" line="196"/>
+        <source>Makes --regression-render and --regression-compare handle only the regression scenes named in &lt;FILE&gt;, one name per line, so that a scheduler can give several machines sets of scenes that take about the same time.</source>
+        <translation>使 --regression-render 和 --regression-compare 只处理 &lt;FILE&gt; 中列出的回归场景（每行一个名称），以便调度器可以给多台机器分配耗时大致相同的场景集合。</translation>
+    </message>
+    <message>
+        <location filename="../src/command_line_interface.cpp" line="200"/>
+        <source>FILE</source>
+        <translation>FILE</translation>
+    </message>
+    <message>
+        <location filename="../src/command_line_interface.cpp" line="203"/>
+        <source>Prints a line &quot;scene: &lt;name&gt;&quot; for every regression scene, and exits.</source>
+        <translation>为每个回归场景打印一行 &quot;scene: &lt;name&gt;&quot;，然后退出。</translation>
+    </message>
+    <message>
+        <location filename="../src/command_line_interface.cpp" line="215"/>
         <source>Resaves a settings file (can be used to update a settings file)</source>
         <translation>重新保存设置文件(可用于更新设置文件)</translation>
     </message>
@@ -22467,34 +22844,34 @@ ply - 多边形文件格式(单个 3D 文件)
 </translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="189"/>
+        <location filename="../src/command_line_interface.cpp" line="226"/>
         <source>Shows statistics while rendering in CLI mode.</source>
         <translation>在命令行模式下渲染时显示统计信息。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="192"/>
+        <location filename="../src/command_line_interface.cpp" line="229"/>
         <source>Shows help about input.</source>
         <translation>显示输入方面的帮助信息。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="194"/>
+        <location filename="../src/command_line_interface.cpp" line="231"/>
         <source>Shows example commands.</source>
         <translation>显示示例命令。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="199"/>
+        <location filename="../src/command_line_interface.cpp" line="236"/>
         <source>file with fractal settings (program also tries
 to find file in ./mandelbulber/settings directory)
 When settings_file is put as a command line argument then program will start in noGUI mode&lt;settings_file&gt; can also be specified as a list, see all options with --help-input</source>
         <translation>包含分形设置的文件(程序也会尝试在 ./mandelbulber/settings 目录中查找该文件)。当 settings_file 作为命令行参数时,程序将以无 GUI 模式启动。&lt;settings_file&gt; 也可以指定为列表,使用 --help-input 查看所有选项</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="67"/>
+        <location filename="../src/command_line_interface.cpp" line="69"/>
         <source>Mandelbulber is an easy to use, handy application designed to help you render 3D Mandelbrot fractals called Mandelbulb and some other kind of 3D fractals like Mandelbox, Bulbbox, Juliabulb, Menger Sponge</source>
         <translation>Mandelbulber 是一款易于使用且便捷的应用程序,旨在帮助您渲染名为 Mandelbulb 的 3D 曼德勃罗分形以及其他一些类型的 3D 分形,例如 Mandelbox、Bulbbox、朱利亚bulb 和 Menger Sponge</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="109"/>
+        <location filename="../src/command_line_interface.cpp" line="111"/>
         <source>Image output format:
   jpg  - JPEG format (default)
   png  - PNG format
@@ -22517,28 +22894,28 @@ When settings_file is put as a command line argument then program will start in 
   png16alpha - 带 alpha 通道的 16 位 PNG 格式</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="120"/>
-        <location filename="../src/command_line_interface.cpp" line="186"/>
+        <location filename="../src/command_line_interface.cpp" line="122"/>
+        <location filename="../src/command_line_interface.cpp" line="223"/>
         <source>FORMAT</source>
         <translation>格式</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="164"/>
+        <location filename="../src/command_line_interface.cpp" line="166"/>
         <source>Runs benchmarks on the mandelbulber instance, specify optional parameter difficulty (1 -&gt; very easy, &gt; 20 -&gt; very hard, 10 -&gt; default). When [output] option is set to a folder, the example-test images will be stored there.</source>
         <translation>在 Mandelbulber 实例上运行基准测试,可指定可选参数难度(1 -&gt; 非常简单,&gt; 20 -&gt; 非常困难,10 -&gt; 默认值)。如果将 [output] 选项设置为文件夹,则示例测试图像将存储在该文件夹中。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="170"/>
+        <location filename="../src/command_line_interface.cpp" line="207"/>
         <source>Runs the program in opencl mode and selects first available gpu device.</source>
         <translation>以 OpenCL 模式运行程序,并选择第一个可用的 GPU 设备。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="174"/>
+        <location filename="../src/command_line_interface.cpp" line="211"/>
         <source>Runs the program in opencl mode and selects all available gpu devices.</source>
         <translation>以 OpenCL 模式运行程序,并选择所有可用的 GPU 设备。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="182"/>
+        <location filename="../src/command_line_interface.cpp" line="219"/>
         <source>Renders the voxel volume. Output formats are:
   slice - stack of PNG images into one folder (default)
   ply   - Polygon File Format (single 3d file)
@@ -22549,12 +22926,12 @@ ply - 多边形文件格式(单个 3D 文件)
 </translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="196"/>
+        <location filename="../src/command_line_interface.cpp" line="233"/>
         <source>Shows commands regarding OpenCL.</source>
         <translation>显示与 OpenCL 相关的命令。</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="138"/>
+        <location filename="../src/command_line_interface.cpp" line="140"/>
         <source>N.N.N.N</source>
         <translation>N.N.N.N.</translation>
     </message>

@@ -76,15 +76,23 @@ struct sFractalIn
 
 struct sFractalOut
 {
+	// Members are default-initialized: some code paths (missing fractal sequence, options
+	// that skip the fractal evaluation) use the result without running the iteration, so
+	// they must never read uninitialized values.
 	CVector3 z;
-	double distance;
-	double colorIndex;
-	double fakeAO;
-	double orbitTrapR;
-	int iters;
-	bool maxiter;
+	double distance = 0.0;
+	double colorIndex = 0.0;
+	double fakeAO = 0.0;
+	double orbitTrapR = 0.0;
+	int iters = 0;
+	bool maxiter = false;
 };
 
+// Computes one fractal pass for the given hybrid sequence.
+// sequence: the fractal sequence to iterate; nullptr or a sequence without data is
+//           accepted and reported as an escaped (empty) point - see fillNoFractalResult().
+// in: point, iteration limits, common parameters and (for coloring) the material.
+// out: receives z, distance, colorIndex, orbitTrapR, iters and the maxiter flag.
 template <fractal::enumCalculationMode Mode>
 void Compute(
 	const cHybridFractalSequences::sSequence *sequence, const sFractalIn &in, sFractalOut *out);

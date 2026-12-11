@@ -304,18 +304,598 @@
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_rec_foldXY.ui" line="248"/>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="617"/>
         <source>offset0:</source>
         <translation>offset0:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_rec_foldXY.ui" line="255"/>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="582"/>
         <source>scale1:</source>
         <translation>scale1:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_rec_foldXY.ui" line="295"/>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="730"/>
         <source>Info&amp;rmation</source>
         <translation>Info&amp;rmation</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="35"/>
+        <source>Main parameters</source>
+        <translation>Main parameters</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="56"/>
+        <source>Box fold mod</source>
+        <translation>Box fold mod</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="79"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="381"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="605"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="788"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="968"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1151"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1470"/>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1183"/>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1263"/>
+        <source>start at iteration:</source>
+        <translation>start at iteration:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="99"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="401"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="631"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="808"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="988"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1171"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1496"/>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1203"/>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1283"/>
+        <source>stop at iteration:</source>
+        <translation>stop at iteration:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="126"/>
+        <source>Folding Value X:</source>
+        <translation>Folding Value X:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="182"/>
+        <source>Folding Value Y:</source>
+        <translation>Folding Value Y:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="189"/>
+        <source>Folding Value Z:</source>
+        <translation>Folding Value Z:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="252"/>
+        <source>disable for asurf mode</source>
+        <translation>disable for asurf mode</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="358"/>
+        <source>Sphere fold</source>
+        <translation>Sphere fold</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="428"/>
+        <source>Spherical minRR:</source>
+        <translation>Spherical minRR:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="435"/>
+        <source>Spherical maxRR:</source>
+        <translation>Spherical maxRR:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="503"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="515"/>
+        <source>Scale:</source>
+        <translation>Scale:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="522"/>
+        <source>Scale Vary:</source>
+        <translation>Scale Vary:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="596"/>
+        <source>rotation1</source>
+        <translation>rotation1</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="765"/>
+        <source>add Constant (with a  c.x c.y swap)</source>
+        <translation>add Constant (with a  c.x c.y swap)</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="835"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1015"/>
+        <source>X</source>
+        <translation>X</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="945"/>
+        <source>offset</source>
+        <translation>offset</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1125"/>
+        <source>&amp;tglad box fold</source>
+        <translation>&amp;tglad box fold</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1308"/>
+        <source>&amp;Rotation2</source>
+        <translation>&amp;Rotation2</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1447"/>
+        <source>aux color components&amp;</source>
+        <translation>aux color components&amp;</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1523"/>
+        <source>DE stretch:</source>
+        <translation>DE stretch:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1530"/>
+        <source>length(oldZ - z):</source>
+        <translation>length(oldZ - z):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1537"/>
+        <source>abs(z.x * z.y):</source>
+        <translation>abs(z.x * z.y):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1659"/>
+        <source>abs(oldZ.z - z.z):</source>
+        <translation>abs(oldZ.z - z.z):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1697"/>
+        <source>abs(z.z):</source>
+        <translation>abs(z.z):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1706"/>
+        <source>output color modulus option</source>
+        <translation>output color modulus option</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1718"/>
+        <source>modulus:</source>
+        <translation>modulus:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1747"/>
+        <source>iter. offset:</source>
+        <translation>iter. offset:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1782"/>
+        <source>output color modulus option.
+controls on which iters the color is added</source>
+        <translation>output color modulus option.
+controls on which iters the color is added</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1795"/>
+        <source>aux.color coloring parameters</source>
+        <translation>aux.color coloring parameters</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1821"/>
+        <source>Absolute value of z:</source>
+        <translation>Absolute value of z:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1856"/>
+        <source>X plane component:</source>
+        <translation>X plane component:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1891"/>
+        <source>Y plane component:</source>
+        <translation>Y plane component:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1926"/>
+        <source>Z plane component:</source>
+        <translation>Z plane component:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1961"/>
+        <source>minRR:</source>
+        <translation>minRR:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1993"/>
+        <source>maxRR:</source>
+        <translation>maxRR:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="2030"/>
+        <source>&amp;Information</source>
+        <translation>&amp;Information</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car.ui" line="43"/>
+        <source>length morph</source>
+        <translation>length morph</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car.ui" line="90"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="925"/>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="629"/>
+        <source>aux color c&amp;omponents</source>
+        <translation>aux color c&amp;omponents</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car.ui" line="144"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="1049"/>
+        <source>base:</source>
+        <translation>base:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car.ui" line="179"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="1007"/>
+        <source>tyres:</source>
+        <translation>tyres:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car.ui" line="186"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="38"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="1014"/>
+        <source>chasis</source>
+        <translation>chasis</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car.ui" line="226"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="1068"/>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1519"/>
+        <source>Informa&amp;tion</source>
+        <translation>Informa&amp;tion</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="88"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="403"/>
+        <source>width</source>
+        <translation>width</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="126"/>
+        <source>vertical factor</source>
+        <translation>vertical factor</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="164"/>
+        <source>front length</source>
+        <translation>front length</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="202"/>
+        <source>chasis round</source>
+        <translation>chasis round</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="240"/>
+        <source>distort xz</source>
+        <translation>distort xz</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="278"/>
+        <source>boot</source>
+        <translation>boot</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="302"/>
+        <source>smooth minimum factor chasis and guards</source>
+        <translation>smooth minimum factor chasis and guards</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="349"/>
+        <source>base</source>
+        <translation>base</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="371"/>
+        <source>length</source>
+        <translation>length</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="413"/>
+        <source>depth</source>
+        <translation>depth</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="501"/>
+        <source>round</source>
+        <translation>round</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="520"/>
+        <source>guards and tyres</source>
+        <translation>guards and tyres</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="532"/>
+        <source>apart y</source>
+        <translation>apart y</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="539"/>
+        <source>apart x</source>
+        <translation>apart x</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="546"/>
+        <source>locate x</source>
+        <translation>locate x</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="553"/>
+        <source>locate z</source>
+        <translation>locate z</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="693"/>
+        <source>guards</source>
+        <translation>guards</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="705"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="871"/>
+        <source>width:</source>
+        <translation>width:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="712"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="916"/>
+        <source>depth:</source>
+        <translation>depth:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="790"/>
+        <source>tyres</source>
+        <translation>tyres</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="878"/>
+        <source>radius:</source>
+        <translation>radius:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="1056"/>
+        <source>abs x * y</source>
+        <translation>abs x * y</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="37"/>
+        <source>create  tiled space on iteration :</source>
+        <translation>create  tiled space on iteration :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="70"/>
+        <source>tile
+size:</source>
+        <translation>tile
+size:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="320"/>
+        <source>constant
+offset:</source>
+        <translation>constant
+offset:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="391"/>
+        <source>constant
+multiplier:</source>
+        <translation>constant
+multiplier:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="450"/>
+        <source>const = const * sign of original point</source>
+        <translation>const = const * sign of original point</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="464"/>
+        <source>Add constant (z = z + const.). </source>
+        <translation>Add constant (z = z + const.). </translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="487"/>
+        <source>const = const * sign of current z.xyz</source>
+        <translation>const = const * sign of current z.xyz</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="513"/>
+        <source>start add constant at iteration:</source>
+        <translation>start add constant at iteration:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="525"/>
+        <source>Analytic D&amp;E extra controls</source>
+        <translation>Analytic D&amp;E extra controls</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="711"/>
+        <source>abs(xy):</source>
+        <translation>abs(xy):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="718"/>
+        <source>dot(xy):</source>
+        <translation>dot(xy):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="162"/>
+        <source>&amp;helix</source>
+        <translation>&amp;helix</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="257"/>
+        <source>&amp;stretch</source>
+        <translation>&amp;stretch</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="281"/>
+        <source>stretch</source>
+        <translation>stretch</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="425"/>
+        <source>&amp;twist</source>
+        <translation>&amp;twist</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="484"/>
+        <source>xz mode</source>
+        <translation>xz mode</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="491"/>
+        <source>swap z</source>
+        <translation>swap z</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="498"/>
+        <source>zc.x = zc.z</source>
+        <translation>zc.x = zc.z</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="507"/>
+        <source>swap xz</source>
+        <translation>swap xz</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="517"/>
+        <source>&amp;abs offset</source>
+        <translation>&amp;abs offset</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="665"/>
+        <source>Custom DE</source>
+        <translation>Custom DE</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="807"/>
+        <source>standard modes radius =&gt; max()</source>
+        <translation>standard modes radius =&gt; max()</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="817"/>
+        <source>&amp;other modes</source>
+        <translation>&amp;other modes</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="846"/>
+        <source>max abs(zc.z)</source>
+        <translation>max abs(zc.z)</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="853"/>
+        <source>max zc .z^2</source>
+        <translation>max zc .z^2</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="867"/>
+        <source>sqrt d.z</source>
+        <translation>sqrt d.z</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="905"/>
+        <source>sqrt d.z d.z</source>
+        <translation>sqrt d.z d.z</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="912"/>
+        <source>radius.d.xy</source>
+        <translation>radius.d.xy</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="929"/>
+        <source>round:</source>
+        <translation>round:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="936"/>
+        <source>DE offset:</source>
+        <translation>DE offset:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1007"/>
+        <source>vertical clip&amp;</source>
+        <translation>vertical clip&amp;</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1067"/>
+        <source>size:</source>
+        <translation>size:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1105"/>
+        <source>center offset:</source>
+        <translation>center offset:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1129"/>
+        <source>disable min aux.dist</source>
+        <translation>disable min aux.dist</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1154"/>
+        <source>z = zc&amp;</source>
+        <translation>z = zc&amp;</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1234"/>
+        <source>aux.color&amp;</source>
+        <translation>aux.color&amp;</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1310"/>
+        <source>palette offset:</source>
+        <translation>palette offset:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1317"/>
+        <source>iter add scale:</source>
+        <translation>iter add scale:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1380"/>
+        <source>zc.z:</source>
+        <translation>zc.z:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1446"/>
+        <source>width (align):</source>
+        <translation>width (align):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1484"/>
+        <source>zc.y:</source>
+        <translation>zc.y:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1491"/>
+        <source>gradient</source>
+        <translation>gradient</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1507"/>
+        <source>cumulative</source>
+        <translation>cumulative</translation>
     </message>
 </context>
 <context>
@@ -976,99 +1556,80 @@ offset:</translation>
 <context>
     <name>abox_mb3d1</name>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="35"/>
         <source>Main parameters</source>
-        <translation>Main parameters</translation>
+        <translation type="vanished">Main parameters</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="61"/>
         <source>Scale:</source>
-        <translation>Scale:</translation>
+        <translation type="vanished">Scale:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="96"/>
         <source>Scale Vary:</source>
-        <translation>Scale Vary:</translation>
+        <translation type="vanished">Scale Vary:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="131"/>
         <source>Folding Value:</source>
-        <translation>Folding Value:</translation>
+        <translation type="vanished">Folding Value:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="166"/>
         <source>Spherical min radius:</source>
-        <translation>Spherical min radius:</translation>
+        <translation type="vanished">Spherical min radius:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="201"/>
         <source>Spherical fixed radius:</source>
-        <translation>Spherical fixed radius:</translation>
+        <translation type="vanished">Spherical fixed radius:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="236"/>
         <source>Function enabled (z):</source>
-        <translation>Function enabled (z):</translation>
+        <translation type="vanished">Function enabled (z):</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="258"/>
         <source>Fold X/Y/Z Mod</source>
-        <translation>Fold X/Y/Z Mod</translation>
+        <translation type="vanished">Fold X/Y/Z Mod</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="394"/>
         <source>Constant multiplier</source>
-        <translation>Constant multiplier</translation>
+        <translation type="vanished">Constant multiplier</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="420"/>
         <source>Multiplier:</source>
-        <translation>Multiplier:</translation>
+        <translation type="vanished">Multiplier:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="530"/>
         <source>&amp;Rotation</source>
-        <translation>&amp;Rotation</translation>
+        <translation type="vanished">&amp;Rotation</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="669"/>
         <source>aux.color coloring parameters</source>
-        <translation>aux.color coloring parameters</translation>
+        <translation type="vanished">aux.color coloring parameters</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="695"/>
         <source>Absolute value of z:</source>
-        <translation>Absolute value of z:</translation>
+        <translation type="vanished">Absolute value of z:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="730"/>
         <source>X plane component:</source>
-        <translation>X plane component:</translation>
+        <translation type="vanished">X plane component:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="765"/>
         <source>Y plane component:</source>
-        <translation>Y plane component:</translation>
+        <translation type="vanished">Y plane component:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="800"/>
         <source>Z plane component:</source>
-        <translation>Z plane component:</translation>
+        <translation type="vanished">Z plane component:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="835"/>
         <source>Min. radius squared:</source>
-        <translation>Min. radius squared:</translation>
+        <translation type="vanished">Min. radius squared:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="867"/>
         <source>Max. radius squared:</source>
-        <translation>Max. radius squared:</translation>
+        <translation type="vanished">Max. radius squared:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="904"/>
         <source>&amp;Information</source>
-        <translation>&amp;Information</translation>
+        <translation type="vanished">&amp;Information</translation>
     </message>
 </context>
 <context>
@@ -6167,7 +6728,7 @@ reverse offset:</translation>
     <message>
         <location filename="../formula/ui/benesi.ui" line="42"/>
         <source>best used as a juliabulb , check &quot;Don&apos;t add global C constant&quot;</source>
-        <translation>best used as a juliabulb , check &quot;Don't add global C constant&quot;</translation>
+        <translation>best used as a juliabulb , check &quot;Don&apos;t add global C constant&quot;</translation>
     </message>
     <message>
         <location filename="../formula/ui/benesi.ui" line="138"/>
@@ -10828,143 +11389,112 @@ fixed radius:</translation>
 <context>
     <name>eiffie_car</name>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="38"/>
-        <location filename="../formula/ui/eiffie_car.ui" line="1014"/>
         <source>chasis</source>
-        <translation>chasis</translation>
+        <translation type="vanished">chasis</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="88"/>
-        <location filename="../formula/ui/eiffie_car.ui" line="403"/>
         <source>width</source>
-        <translation>width</translation>
+        <translation type="vanished">width</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="126"/>
         <source>vertical factor</source>
-        <translation>vertical factor</translation>
+        <translation type="vanished">vertical factor</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="164"/>
         <source>front length</source>
-        <translation>front length</translation>
+        <translation type="vanished">front length</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="202"/>
         <source>chasis round</source>
-        <translation>chasis round</translation>
+        <translation type="vanished">chasis round</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="240"/>
         <source>distort xz</source>
-        <translation>distort xz</translation>
+        <translation type="vanished">distort xz</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="278"/>
         <source>boot</source>
-        <translation>boot</translation>
+        <translation type="vanished">boot</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="302"/>
         <source>smooth minimum factor chasis and guards</source>
-        <translation>smooth minimum factor chasis and guards</translation>
+        <translation type="vanished">smooth minimum factor chasis and guards</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="349"/>
         <source>base</source>
-        <translation>base</translation>
+        <translation type="vanished">base</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="371"/>
         <source>length</source>
-        <translation>length</translation>
+        <translation type="vanished">length</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="413"/>
         <source>depth</source>
-        <translation>depth</translation>
+        <translation type="vanished">depth</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="501"/>
         <source>round</source>
-        <translation>round</translation>
+        <translation type="vanished">round</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="520"/>
         <source>guards and tyres</source>
-        <translation>guards and tyres</translation>
+        <translation type="vanished">guards and tyres</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="532"/>
         <source>apart y</source>
-        <translation>apart y</translation>
+        <translation type="vanished">apart y</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="539"/>
         <source>apart x</source>
-        <translation>apart x</translation>
+        <translation type="vanished">apart x</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="546"/>
         <source>locate x</source>
-        <translation>locate x</translation>
+        <translation type="vanished">locate x</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="553"/>
         <source>locate z</source>
-        <translation>locate z</translation>
+        <translation type="vanished">locate z</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="693"/>
         <source>guards</source>
-        <translation>guards</translation>
+        <translation type="vanished">guards</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="705"/>
-        <location filename="../formula/ui/eiffie_car.ui" line="871"/>
         <source>width:</source>
-        <translation>width:</translation>
+        <translation type="vanished">width:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="712"/>
-        <location filename="../formula/ui/eiffie_car.ui" line="916"/>
         <source>depth:</source>
-        <translation>depth:</translation>
+        <translation type="vanished">depth:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="790"/>
         <source>tyres</source>
-        <translation>tyres</translation>
+        <translation type="vanished">tyres</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="878"/>
         <source>radius:</source>
-        <translation>radius:</translation>
+        <translation type="vanished">radius:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="925"/>
         <source>aux color c&amp;omponents</source>
-        <translation>aux color c&amp;omponents</translation>
+        <translation type="vanished">aux color c&amp;omponents</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="1007"/>
         <source>tyres:</source>
-        <translation>tyres:</translation>
+        <translation type="vanished">tyres:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="1049"/>
         <source>base:</source>
-        <translation>base:</translation>
+        <translation type="vanished">base:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="1056"/>
         <source>abs x * y</source>
-        <translation>abs x * y</translation>
+        <translation type="vanished">abs x * y</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="1068"/>
         <source>Informa&amp;tion</source>
-        <translation>Informa&amp;tion</translation>
+        <translation type="vanished">Informa&amp;tion</translation>
     </message>
 </context>
 <context>
@@ -26920,7 +27450,7 @@ controls on which iters the color is added</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig.ui" line="35"/>
         <source>amoser&apos;s complex sine formula, DE by Pupukuusikko</source>
-        <translation>amoser's complex sine formula, DE by Pupukuusikko</translation>
+        <translation>amoser&apos;s complex sine formula, DE by Pupukuusikko</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig.ui" line="42"/>
@@ -27307,7 +27837,7 @@ controls on which iters the color is added</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig_v3.ui" line="35"/>
         <source>amoser&apos;s complex sine formula</source>
-        <translation>amoser's complex sine formula</translation>
+        <translation>amoser&apos;s complex sine formula</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig_v3.ui" line="42"/>
@@ -32351,76 +32881,62 @@ multiplier:</translation>
 <context>
     <name>transf_add_cpixel_tile</name>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="37"/>
         <source>pre-transform tile iteration:</source>
-        <translation>pre-transform tile iteration:</translation>
+        <translation type="vanished">pre-transform tile iteration:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="70"/>
         <source>size:</source>
-        <translation>size:</translation>
+        <translation type="vanished">size:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="242"/>
         <source>Cpixel
 multiplier:</source>
-        <translation>Cpixel
+        <translation type="vanished">Cpixel
 multiplier:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="371"/>
         <source>offset:</source>
-        <translation>offset:</translation>
+        <translation type="vanished">offset:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="475"/>
         <source>sign c</source>
-        <translation>sign c</translation>
+        <translation type="vanished">sign c</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="506"/>
         <source>start add constant at iteration:</source>
-        <translation>start add constant at iteration:</translation>
+        <translation type="vanished">start add constant at iteration:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="515"/>
         <source>sign z</source>
-        <translation>sign z</translation>
+        <translation type="vanished">sign z</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="522"/>
         <source>Analytic D&amp;E extra controls</source>
-        <translation>Analytic D&amp;E extra controls</translation>
+        <translation type="vanished">Analytic D&amp;E extra controls</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="551"/>
         <source>offset0:</source>
-        <translation>offset0:</translation>
+        <translation type="vanished">offset0:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="614"/>
         <source>scale1:</source>
-        <translation>scale1:</translation>
+        <translation type="vanished">scale1:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="626"/>
         <source>aux color c&amp;omponents</source>
-        <translation>aux color c&amp;omponents</translation>
+        <translation type="vanished">aux color c&amp;omponents</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="652"/>
         <source>abs(xy):</source>
-        <translation>abs(xy):</translation>
+        <translation type="vanished">abs(xy):</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="687"/>
         <source>dot(xy):</source>
-        <translation>dot(xy):</translation>
+        <translation type="vanished">dot(xy):</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="727"/>
         <source>Info&amp;rmation</source>
-        <translation>Info&amp;rmation</translation>
+        <translation type="vanished">Info&amp;rmation</translation>
     </message>
 </context>
 <context>
@@ -36600,181 +37116,144 @@ offset:</translation>
 <context>
     <name>transf_difs_helix_v2</name>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="162"/>
         <source>&amp;helix</source>
-        <translation>&amp;helix</translation>
+        <translation type="vanished">&amp;helix</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="257"/>
         <source>&amp;stretch</source>
-        <translation>&amp;stretch</translation>
+        <translation type="vanished">&amp;stretch</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="281"/>
         <source>stretch</source>
-        <translation>stretch</translation>
+        <translation type="vanished">stretch</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="425"/>
         <source>&amp;twist</source>
-        <translation>&amp;twist</translation>
+        <translation type="vanished">&amp;twist</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="481"/>
         <source>xz mode</source>
-        <translation>xz mode</translation>
+        <translation type="vanished">xz mode</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="488"/>
         <source>zc.x = zc.z</source>
-        <translation>zc.x = zc.z</translation>
+        <translation type="vanished">zc.x = zc.z</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="495"/>
         <source>swap z</source>
-        <translation>swap z</translation>
+        <translation type="vanished">swap z</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="507"/>
         <source>swap xz</source>
-        <translation>swap xz</translation>
+        <translation type="vanished">swap xz</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="517"/>
         <source>&amp;abs offset</source>
-        <translation>&amp;abs offset</translation>
+        <translation type="vanished">&amp;abs offset</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="665"/>
         <source>Custom DE</source>
-        <translation>Custom DE</translation>
+        <translation type="vanished">Custom DE</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="807"/>
         <source>standard modes radius =&gt; max()</source>
-        <translation>standard modes radius =&gt; max()</translation>
+        <translation type="vanished">standard modes radius =&gt; max()</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="817"/>
         <source>&amp;other modes</source>
-        <translation>&amp;other modes</translation>
+        <translation type="vanished">&amp;other modes</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="846"/>
         <source>max abs(zc.z)</source>
-        <translation>max abs(zc.z)</translation>
+        <translation type="vanished">max abs(zc.z)</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="853"/>
         <source>max zc .z^2</source>
-        <translation>max zc .z^2</translation>
+        <translation type="vanished">max zc .z^2</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="867"/>
         <source>sqrt d.z</source>
-        <translation>sqrt d.z</translation>
+        <translation type="vanished">sqrt d.z</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="905"/>
         <source>sqrt d.z d.z</source>
-        <translation>sqrt d.z d.z</translation>
+        <translation type="vanished">sqrt d.z d.z</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="912"/>
         <source>radius.d.xy</source>
-        <translation>radius.d.xy</translation>
+        <translation type="vanished">radius.d.xy</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="929"/>
         <source>round:</source>
-        <translation>round:</translation>
+        <translation type="vanished">round:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="936"/>
         <source>DE offset:</source>
-        <translation>DE offset:</translation>
+        <translation type="vanished">DE offset:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1007"/>
         <source>vertical clip&amp;</source>
-        <translation>vertical clip&amp;</translation>
+        <translation type="vanished">vertical clip&amp;</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1067"/>
         <source>size:</source>
-        <translation>size:</translation>
+        <translation type="vanished">size:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1105"/>
         <source>center offset:</source>
-        <translation>center offset:</translation>
+        <translation type="vanished">center offset:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1129"/>
         <source>disable min aux.dist</source>
-        <translation>disable min aux.dist</translation>
+        <translation type="vanished">disable min aux.dist</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1154"/>
         <source>z = zc&amp;</source>
-        <translation>z = zc&amp;</translation>
+        <translation type="vanished">z = zc&amp;</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1196"/>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1283"/>
         <source>stop at iteration:</source>
-        <translation>stop at iteration:</translation>
+        <translation type="vanished">stop at iteration:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1203"/>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1276"/>
         <source>start at iteration:</source>
-        <translation>start at iteration:</translation>
+        <translation type="vanished">start at iteration:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1234"/>
         <source>aux.color&amp;</source>
-        <translation>aux.color&amp;</translation>
+        <translation type="vanished">aux.color&amp;</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1310"/>
         <source>palette offset:</source>
-        <translation>palette offset:</translation>
+        <translation type="vanished">palette offset:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1317"/>
         <source>iter add scale:</source>
-        <translation>iter add scale:</translation>
+        <translation type="vanished">iter add scale:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1380"/>
         <source>zc.z:</source>
-        <translation>zc.z:</translation>
+        <translation type="vanished">zc.z:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1446"/>
         <source>width:</source>
-        <translation>width:</translation>
+        <translation type="vanished">width:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1484"/>
         <source>zc.y:</source>
-        <translation>zc.y:</translation>
+        <translation type="vanished">zc.y:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1491"/>
         <source>gradient</source>
-        <translation>gradient</translation>
+        <translation type="vanished">gradient</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1507"/>
         <source>cumulative</source>
-        <translation>cumulative</translation>
+        <translation type="vanished">cumulative</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1519"/>
         <source>Informa&amp;tion</source>
-        <translation>Informa&amp;tion</translation>
+        <translation type="vanished">Informa&amp;tion</translation>
     </message>
 </context>
 <context>

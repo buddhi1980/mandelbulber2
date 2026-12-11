@@ -21,7 +21,7 @@
     <message>
         <location filename="../formula/ui/primitive_box.ui" line="53"/>
         <source>Size:</source>
-        <translation>Taille :</translation>
+        <translation>Taille&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/primitive_box.ui" line="60"/>
@@ -184,7 +184,7 @@
         <location filename="../formula/ui/primitive_ellipsoid.ui" line="297"/>
         <location filename="../formula/ui/primitive_sphere.ui" line="40"/>
         <source>Radius:</source>
-        <translation>Rayon :</translation>
+        <translation>Rayon&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/primitive_plane.ui" line="50"/>
@@ -304,18 +304,598 @@
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_rec_foldXY.ui" line="248"/>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="617"/>
         <source>offset0:</source>
         <translation>offset0:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_rec_foldXY.ui" line="255"/>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="582"/>
         <source>scale1:</source>
         <translation>scale1:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_rec_foldXY.ui" line="295"/>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="730"/>
         <source>Info&amp;rmation</source>
         <translation>Infor&amp;mations</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="35"/>
+        <source>Main parameters</source>
+        <translation>Paramètres principaux</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="56"/>
+        <source>Box fold mod</source>
+        <translation>pliage de boîte mod</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="79"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="381"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="605"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="788"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="968"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1151"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1470"/>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1183"/>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1263"/>
+        <source>start at iteration:</source>
+        <translation>démarrer à l&apos;itération :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="99"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="401"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="631"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="808"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="988"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1171"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1496"/>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1203"/>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1283"/>
+        <source>stop at iteration:</source>
+        <translation>arrêter à l&apos;itération :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="126"/>
+        <source>Folding Value X:</source>
+        <translation>Valeur de pliage X :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="182"/>
+        <source>Folding Value Y:</source>
+        <translation>Valeur de pliage Y :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="189"/>
+        <source>Folding Value Z:</source>
+        <translation>Valeur de pliage Z :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="252"/>
+        <source>disable for asurf mode</source>
+        <translation>désactiver pour le mode asurf</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="358"/>
+        <source>Sphere fold</source>
+        <translation>Pliage sphérique</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="428"/>
+        <source>Spherical minRR:</source>
+        <translation>minRR sphérique :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="435"/>
+        <source>Spherical maxRR:</source>
+        <translation>maxRR sphérique :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="503"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="515"/>
+        <source>Scale:</source>
+        <translation>Échelle :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="522"/>
+        <source>Scale Vary:</source>
+        <translation>Variation d&apos;échelle :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="596"/>
+        <source>rotation1</source>
+        <translation>rotation1</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="765"/>
+        <source>add Constant (with a  c.x c.y swap)</source>
+        <translation>ajouter une constante (avec permutation de  c.x c.y)</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="835"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1015"/>
+        <source>X</source>
+        <translation>X</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="945"/>
+        <source>offset</source>
+        <translation>décalage</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1125"/>
+        <source>&amp;tglad box fold</source>
+        <translation>&amp;tglad box fold</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1308"/>
+        <source>&amp;Rotation2</source>
+        <translation>&amp;Rotation2</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1447"/>
+        <source>aux color components&amp;</source>
+        <translation>aux color components&amp;</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1523"/>
+        <source>DE stretch:</source>
+        <translation>Étirement DE :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1530"/>
+        <source>length(oldZ - z):</source>
+        <translation>length(oldZ - z):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1537"/>
+        <source>abs(z.x * z.y):</source>
+        <translation>abs(z.x * z.y):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1659"/>
+        <source>abs(oldZ.z - z.z):</source>
+        <translation>abs(oldZ.z - z.z):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1697"/>
+        <source>abs(z.z):</source>
+        <translation>abs(z.z):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1706"/>
+        <source>output color modulus option</source>
+        <translation>option de module de couleur de sortie</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1718"/>
+        <source>modulus:</source>
+        <translation>module :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1747"/>
+        <source>iter. offset:</source>
+        <translation>iter. offset:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1782"/>
+        <source>output color modulus option.
+controls on which iters the color is added</source>
+        <translation>option de module de couleur de sortie.
+contrôle à quelles iters la couleur est ajoutée</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1795"/>
+        <source>aux.color coloring parameters</source>
+        <translation>aux.color coloring parameters</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1821"/>
+        <source>Absolute value of z:</source>
+        <translation>Valeur absolue de z :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1856"/>
+        <source>X plane component:</source>
+        <translation>Composante du plan X :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1891"/>
+        <source>Y plane component:</source>
+        <translation>Composante du plan Y :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1926"/>
+        <source>Z plane component:</source>
+        <translation>Composante du plan Z :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1961"/>
+        <source>minRR:</source>
+        <translation>minRR:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1993"/>
+        <source>maxRR:</source>
+        <translation>maxRR:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="2030"/>
+        <source>&amp;Information</source>
+        <translation>&amp;Informations</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car.ui" line="43"/>
+        <source>length morph</source>
+        <translation>morph de longueur</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car.ui" line="90"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="925"/>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="629"/>
+        <source>aux color c&amp;omponents</source>
+        <translation>aux color c&amp;omponents</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car.ui" line="144"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="1049"/>
+        <source>base:</source>
+        <translation>base :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car.ui" line="179"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="1007"/>
+        <source>tyres:</source>
+        <translation>pneus :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car.ui" line="186"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="38"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="1014"/>
+        <source>chasis</source>
+        <translation>châssis</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car.ui" line="226"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="1068"/>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1519"/>
+        <source>Informa&amp;tion</source>
+        <translation>Informa&amp;tions</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="88"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="403"/>
+        <source>width</source>
+        <translation>largeur</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="126"/>
+        <source>vertical factor</source>
+        <translation>facteur vertical</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="164"/>
+        <source>front length</source>
+        <translation>longueur avant</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="202"/>
+        <source>chasis round</source>
+        <translation>châssis arrondi</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="240"/>
+        <source>distort xz</source>
+        <translation>distordre xz</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="278"/>
+        <source>boot</source>
+        <translation>boot</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="302"/>
+        <source>smooth minimum factor chasis and guards</source>
+        <translation>facteur de lissage minimal pour châssis et protections</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="349"/>
+        <source>base</source>
+        <translation>base</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="371"/>
+        <source>length</source>
+        <translation>longueur</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="413"/>
+        <source>depth</source>
+        <translation>profondeur</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="501"/>
+        <source>round</source>
+        <translation>arrondi</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="520"/>
+        <source>guards and tyres</source>
+        <translation>protections et pneus</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="532"/>
+        <source>apart y</source>
+        <translation>à part y</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="539"/>
+        <source>apart x</source>
+        <translation>à part x</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="546"/>
+        <source>locate x</source>
+        <translation>positionner x</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="553"/>
+        <source>locate z</source>
+        <translation>positionner z</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="693"/>
+        <source>guards</source>
+        <translation>protections</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="705"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="871"/>
+        <source>width:</source>
+        <translation>largeur :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="712"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="916"/>
+        <source>depth:</source>
+        <translation>profondeur :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="790"/>
+        <source>tyres</source>
+        <translation>pneus</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="878"/>
+        <source>radius:</source>
+        <translation>rayon :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="1056"/>
+        <source>abs x * y</source>
+        <translation>abs x * y</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="37"/>
+        <source>create  tiled space on iteration :</source>
+        <translation>créer un espace carrelé à l'itération :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="70"/>
+        <source>tile
+size:</source>
+        <translation>Taille
+de la tuile :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="320"/>
+        <source>constant
+offset:</source>
+        <translation>Décalage
+de constante :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="391"/>
+        <source>constant
+multiplier:</source>
+        <translation>Multiplicateur
+de constante :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="450"/>
+        <source>const = const * sign of original point</source>
+        <translation>const = const * signe du point d'origine</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="464"/>
+        <source>Add constant (z = z + const.). </source>
+        <translation>ajouter une constante (z = z + const.). </translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="487"/>
+        <source>const = const * sign of current z.xyz</source>
+        <translation>const = const * signe du z.xyz courant</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="513"/>
+        <source>start add constant at iteration:</source>
+        <translation>début de l&apos;ajout de constante à l&apos;itération :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="525"/>
+        <source>Analytic D&amp;E extra controls</source>
+        <translation>Contrôles supplémentaires D&amp;E analytique</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="711"/>
+        <source>abs(xy):</source>
+        <translation>abs(xy):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="718"/>
+        <source>dot(xy):</source>
+        <translation>dot(xy):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="162"/>
+        <source>&amp;helix</source>
+        <translation>&amp;Hélice</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="257"/>
+        <source>&amp;stretch</source>
+        <translation>&amp;Étirement</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="281"/>
+        <source>stretch</source>
+        <translation>étirement</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="425"/>
+        <source>&amp;twist</source>
+        <translation>&amp;Torsion</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="484"/>
+        <source>xz mode</source>
+        <translation>mode xz</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="491"/>
+        <source>swap z</source>
+        <translation>permuter z</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="498"/>
+        <source>zc.x = zc.z</source>
+        <translation>zc.x = zc.z</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="507"/>
+        <source>swap xz</source>
+        <translation>permuter xz</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="517"/>
+        <source>&amp;abs offset</source>
+        <translation>&amp;abs offset</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="665"/>
+        <source>Custom DE</source>
+        <translation>DE personnalisée</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="807"/>
+        <source>standard modes radius =&gt; max()</source>
+        <translation>standard modes radius =&gt; max()</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="817"/>
+        <source>&amp;other modes</source>
+        <translation>&amp;Autres modes</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="846"/>
+        <source>max abs(zc.z)</source>
+        <translation>max abs(zc.z)</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="853"/>
+        <source>max zc .z^2</source>
+        <translation>max zc .z^2</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="867"/>
+        <source>sqrt d.z</source>
+        <translation>sqrt d.z</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="905"/>
+        <source>sqrt d.z d.z</source>
+        <translation>sqrt d.z d.z</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="912"/>
+        <source>radius.d.xy</source>
+        <translation>radius.d.xy</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="929"/>
+        <source>round:</source>
+        <translation>arrondi :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="936"/>
+        <source>DE offset:</source>
+        <translation>Décalage DE :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1007"/>
+        <source>vertical clip&amp;</source>
+        <translation>&amp;écrêtage vertical</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1067"/>
+        <source>size:</source>
+        <translation>taille :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1105"/>
+        <source>center offset:</source>
+        <translation>décalage du centre :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1129"/>
+        <source>disable min aux.dist</source>
+        <translation>disable min aux.dist</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1154"/>
+        <source>z = zc&amp;</source>
+        <translation>z = zc&amp;</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1234"/>
+        <source>aux.color&amp;</source>
+        <translation>aux.color&amp;</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1310"/>
+        <source>palette offset:</source>
+        <translation>décalage de la palette :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1317"/>
+        <source>iter add scale:</source>
+        <translation>iter add scale:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1380"/>
+        <source>zc.z:</source>
+        <translation>zc.z:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1446"/>
+        <source>width (align):</source>
+        <translation>largeur (alignement) :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1484"/>
+        <source>zc.y:</source>
+        <translation>zc.y:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1491"/>
+        <source>gradient</source>
+        <translation>gradient</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1507"/>
+        <source>cumulative</source>
+        <translation>cumulatif</translation>
     </message>
 </context>
 <context>
@@ -328,7 +908,7 @@
     <message>
         <location filename="../formula/ui/abox4d.ui" line="68"/>
         <source>Axis Slope:</source>
-        <translation>Pente de l'axe :</translation>
+        <translation>Pente de l&apos;axe :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox4d.ui" line="131"/>
@@ -379,7 +959,7 @@
     <message>
         <location filename="../formula/ui/abox4d.ui" line="688"/>
         <source>Scale Vary:</source>
-        <translation>Variation d'échelle :</translation>
+        <translation>Variation d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox4d.ui" line="695"/>
@@ -394,17 +974,17 @@
     <message>
         <location filename="../formula/ui/abox4d.ui" line="767"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox4d.ui" line="774"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox4d.ui" line="1054"/>
         <source>Addition Constant:</source>
-        <translation>Constante d'addition :</translation>
+        <translation>Constante d&apos;addition :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox4d.ui" line="1154"/>
@@ -514,7 +1094,7 @@ du domaine</translation>
     <message>
         <location filename="../formula/ui/abox_donut4d.ui" line="590"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_donut4d.ui" line="616"/>
@@ -546,7 +1126,7 @@ scale:</source>
     <message>
         <location filename="../formula/ui/abox_donut4d.ui" line="993"/>
         <source>Analytic D&amp;E tweak controls</source>
-        <translation>Contrôles d'ajustement D&amp;E analytique</translation>
+        <translation>Contrôles d&apos;ajustement D&amp;E analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_donut4d.ui" line="1078"/>
@@ -571,12 +1151,12 @@ scale:</source>
     <message>
         <location filename="../formula/ui/abox_donut4d.ui" line="1139"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_donut4d.ui" line="1159"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_donut4d.ui" line="1285"/>
@@ -681,7 +1261,7 @@ du domaine</translation>
     <message>
         <location filename="../formula/ui/abox_donut4d_v2.ui" line="955"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_donut4d_v2.ui" line="981"/>
@@ -691,7 +1271,7 @@ du domaine</translation>
     <message>
         <location filename="../formula/ui/abox_donut4d_v2.ui" line="1018"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_donut4d_v2.ui" line="1047"/>
@@ -721,12 +1301,12 @@ du domaine</translation>
     <message>
         <location filename="../formula/ui/abox_donut4d_v2.ui" line="1216"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_donut4d_v2.ui" line="1223"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_donut4d_v2.ui" line="1503"/>
@@ -753,7 +1333,7 @@ scale:</source>
     <message>
         <location filename="../formula/ui/abox_donut4d_v2.ui" line="1840"/>
         <source>Analytic D&amp;E tweak controls</source>
-        <translation>Contrôles d'ajustement D&amp;E analytique</translation>
+        <translation>Contrôles d&apos;ajustement D&amp;E analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_donut4d_v2.ui" line="1925"/>
@@ -778,12 +1358,12 @@ scale:</source>
     <message>
         <location filename="../formula/ui/abox_donut4d_v2.ui" line="1986"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_donut4d_v2.ui" line="2006"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_donut4d_v2.ui" line="2132"/>
@@ -841,12 +1421,12 @@ scale:</source>
     <message>
         <location filename="../formula/ui/abox_klein.ui" line="64"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_klein.ui" line="84"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_klein.ui" line="282"/>
@@ -885,7 +1465,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/abox_klein.ui" line="707"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_klein.ui" line="733"/>
@@ -905,7 +1485,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/abox_klein.ui" line="811"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_klein.ui" line="896"/>
@@ -976,99 +1556,80 @@ postérieur :</translation>
 <context>
     <name>abox_mb3d1</name>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="35"/>
         <source>Main parameters</source>
-        <translation>Paramètres principaux</translation>
+        <translation type="vanished">Paramètres principaux</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="61"/>
         <source>Scale:</source>
-        <translation>Échelle :</translation>
+        <translation type="vanished">Échelle :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="96"/>
         <source>Scale Vary:</source>
-        <translation>Variation d'échelle :</translation>
+        <translation type="vanished">Variation d&apos;échelle :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="131"/>
         <source>Folding Value:</source>
-        <translation>Valeur de pliage :</translation>
+        <translation type="vanished">Valeur de pliage :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="166"/>
         <source>Spherical min radius:</source>
-        <translation>Rayon min sphérique :</translation>
+        <translation type="vanished">Rayon min sphérique :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="201"/>
         <source>Spherical fixed radius:</source>
-        <translation>Rayon fixe sphérique :</translation>
+        <translation type="vanished">Rayon fixe sphérique :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="236"/>
         <source>Function enabled (z):</source>
-        <translation>Fonction activée (z) :</translation>
+        <translation type="vanished">Fonction activée (z) :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="258"/>
         <source>Fold X/Y/Z Mod</source>
-        <translation>Fold X/Y/Z Mod</translation>
+        <translation type="vanished">Fold X/Y/Z Mod</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="394"/>
         <source>Constant multiplier</source>
-        <translation>Multiplicateur constant</translation>
+        <translation type="vanished">Multiplicateur constant</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="420"/>
         <source>Multiplier:</source>
-        <translation>Multiplicateur :</translation>
+        <translation type="vanished">Multiplicateur :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="530"/>
         <source>&amp;Rotation</source>
-        <translation>&amp;Rotation</translation>
+        <translation type="vanished">&amp;Rotation</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="669"/>
         <source>aux.color coloring parameters</source>
-        <translation>aux.color coloring parameters</translation>
+        <translation type="vanished">aux.color coloring parameters</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="695"/>
         <source>Absolute value of z:</source>
-        <translation>Valeur absolue de z :</translation>
+        <translation type="vanished">Valeur absolue de z :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="730"/>
         <source>X plane component:</source>
-        <translation>Composante du plan X :</translation>
+        <translation type="vanished">Composante du plan X :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="765"/>
         <source>Y plane component:</source>
-        <translation>Composante du plan Y :</translation>
+        <translation type="vanished">Composante du plan Y :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="800"/>
         <source>Z plane component:</source>
-        <translation>Composante du plan Z :</translation>
+        <translation type="vanished">Composante du plan Z :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="835"/>
         <source>Min. radius squared:</source>
-        <translation>Rayon min. au carré :</translation>
+        <translation type="vanished">Rayon min. au carré :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="867"/>
         <source>Max. radius squared:</source>
-        <translation>Rayon max. au carré :</translation>
+        <translation type="vanished">Rayon max. au carré :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="904"/>
         <source>&amp;Information</source>
-        <translation>&amp;Informations</translation>
+        <translation type="vanished">&amp;Informations</translation>
     </message>
 </context>
 <context>
@@ -1121,12 +1682,12 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/abox_mod1.ui" line="275"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod1.ui" line="301"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod1.ui" line="325"/>
@@ -1156,7 +1717,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/abox_mod1.ui" line="490"/>
         <source>Scale Vary:</source>
-        <translation>Variation d'échelle :</translation>
+        <translation>Variation d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod1.ui" line="530"/>
@@ -1172,13 +1733,13 @@ postérieur :</translation>
         <location filename="../formula/ui/abox_mod1.ui" line="575"/>
         <location filename="../formula/ui/abox_mod1.ui" line="812"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod1.ui" line="601"/>
         <location filename="../formula/ui/abox_mod1.ui" line="845"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod1.ui" line="615"/>
@@ -1253,7 +1814,7 @@ postérieur :</translation>
         <location filename="../formula/ui/abox_mod11.ui" line="1838"/>
         <location filename="../formula/ui/abox_mod11.ui" line="2055"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod11.ui" line="81"/>
@@ -1265,7 +1826,7 @@ postérieur :</translation>
         <location filename="../formula/ui/abox_mod11.ui" line="1864"/>
         <location filename="../formula/ui/abox_mod11.ui" line="2081"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod11.ui" line="136"/>
@@ -1281,7 +1842,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/abox_mod11.ui" line="314"/>
         <source>tweak scale:</source>
-        <translation>ajustement d'échelle :</translation>
+        <translation>ajustement d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod11.ui" line="410"/>
@@ -1363,7 +1924,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/abox_mod11.ui" line="938"/>
         <source>curvi function (disable to use linear slopes only)</source>
-        <translation>fonction Curvi (désactiver pour n'utiliser que des pentes linéaires)</translation>
+        <translation>fonction Curvi (désactiver pour n&apos;utiliser que des pentes linéaires)</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod11.ui" line="945"/>
@@ -1378,7 +1939,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/abox_mod11.ui" line="980"/>
         <source>axis Slope:</source>
-        <translation>Pente de l'axe :</translation>
+        <translation>Pente de l&apos;axe :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod11.ui" line="987"/>
@@ -1403,12 +1964,12 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/abox_mod11.ui" line="1176"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod11.ui" line="1183"/>
         <source>scale vary:</source>
-        <translation>variation d'échelle :</translation>
+        <translation>variation d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod11.ui" line="1251"/>
@@ -1448,12 +2009,12 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/abox_mod11.ui" line="1830"/>
         <source>Tweak Scale</source>
-        <translation>Ajustement d'échelle</translation>
+        <translation>Ajustement d&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod11.ui" line="1888"/>
         <source>tweak scale</source>
-        <translation>ajustement d'échelle</translation>
+        <translation>ajustement d&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod11.ui" line="1928"/>
@@ -1521,7 +2082,7 @@ décalage :</translation>
         <location filename="../formula/ui/abox_mod12.ui" line="1011"/>
         <location filename="../formula/ui/abox_mod12.ui" line="1588"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod12.ui" line="97"/>
@@ -1531,7 +2092,7 @@ décalage :</translation>
         <location filename="../formula/ui/abox_mod12.ui" line="985"/>
         <location filename="../formula/ui/abox_mod12.ui" line="1614"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod12.ui" line="205"/>
@@ -1548,7 +2109,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/abox_mod12.ui" line="314"/>
         <source>Tweak Scale:</source>
-        <translation>Ajustement d'échelle :</translation>
+        <translation>Ajustement d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod12.ui" line="410"/>
@@ -1623,7 +2184,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/abox_mod12.ui" line="1237"/>
         <source>Enable &amp;variable scale</source>
-        <translation>&amp;Activer l'&amp;échelle variable</translation>
+        <translation>&amp;Activer l&apos;&amp;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod12.ui" line="1263"/>
@@ -1678,12 +2239,12 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/abox_mod12.ui" line="1825"/>
         <source>Stop Rotation at iteration:</source>
-        <translation>Arrêter la rotation à l'itération :</translation>
+        <translation>Arrêter la rotation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod12.ui" line="1858"/>
         <source>Start Rotation at iteration:</source>
-        <translation>Démarrer la rotation à l'itération :</translation>
+        <translation>Démarrer la rotation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod12.ui" line="1982"/>
@@ -1730,7 +2291,7 @@ décalage :</translation>
         <location filename="../formula/ui/abox_mod13.ui" line="1910"/>
         <location filename="../formula/ui/abox_mod13.ui" line="1991"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod13.ui" line="84"/>
@@ -1744,7 +2305,7 @@ décalage :</translation>
         <location filename="../formula/ui/abox_mod13.ui" line="1936"/>
         <location filename="../formula/ui/abox_mod13.ui" line="2017"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod13.ui" line="205"/>
@@ -1776,7 +2337,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/abox_mod13.ui" line="509"/>
         <source>tweak scale:</source>
-        <translation>ajustement d'échelle :</translation>
+        <translation>ajustement d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod13.ui" line="599"/>
@@ -1811,7 +2372,7 @@ décalage inversé :</translation>
         <location filename="../formula/ui/abox_mod13.ui" line="887"/>
         <location filename="../formula/ui/abox_mod13.ui" line="1301"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod13.ui" line="924"/>
@@ -1822,7 +2383,7 @@ décalage inversé :</translation>
     <message>
         <location filename="../formula/ui/abox_mod13.ui" line="927"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod13.ui" line="1034"/>
@@ -1936,7 +2497,7 @@ décalage inversé :</translation>
         <location filename="../formula/ui/abox_mod14.ui" line="1228"/>
         <location filename="../formula/ui/abox_mod14.ui" line="1422"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod14.ui" line="97"/>
@@ -1947,7 +2508,7 @@ décalage inversé :</translation>
         <location filename="../formula/ui/abox_mod14.ui" line="1254"/>
         <location filename="../formula/ui/abox_mod14.ui" line="1455"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod14.ui" line="205"/>
@@ -1962,7 +2523,7 @@ décalage inversé :</translation>
     <message>
         <location filename="../formula/ui/abox_mod14.ui" line="314"/>
         <source>Tweak Scale:</source>
-        <translation>Ajustement d'échelle :</translation>
+        <translation>Ajustement d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod14.ui" line="404"/>
@@ -2009,7 +2570,7 @@ décalage inversé :</translation>
     <message>
         <location filename="../formula/ui/abox_mod14.ui" line="744"/>
         <source>Enable &amp;variable scale</source>
-        <translation>&amp;Activer l'&amp;échelle variable</translation>
+        <translation>&amp;Activer l&apos;&amp;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod14.ui" line="851"/>
@@ -2034,7 +2595,7 @@ décalage inversé :</translation>
     <message>
         <location filename="../formula/ui/abox_mod14.ui" line="1129"/>
         <source>Iter. Scale:</source>
-        <translation>Échelle d'itération :</translation>
+        <translation>Échelle d&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod14.ui" line="1164"/>
@@ -2076,12 +2637,12 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/abox_mod14.ui" line="1602"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod14.ui" line="1628"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod14.ui" line="1683"/>
@@ -2122,7 +2683,7 @@ Cpixel :</translation>
         <location filename="../formula/ui/abox_mod15.ui" line="2246"/>
         <location filename="../formula/ui/abox_mod15.ui" line="2744"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod15.ui" line="90"/>
@@ -2139,19 +2700,19 @@ Cpixel :</translation>
         <location filename="../formula/ui/abox_mod15.ui" line="2272"/>
         <location filename="../formula/ui/abox_mod15.ui" line="2770"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod15.ui" line="189"/>
         <source>function order of z.x, z.y and z.z:
 (swaps order each iteration)</source>
         <translation>ordre des fonctions de z.x, z.y et z.z :
-(permute l'ordre à chaque itération)</translation>
+(permute l&apos;ordre à chaque itération)</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod15.ui" line="257"/>
         <source>reverse axis sign each iteration:</source>
-        <translation>inverser le signe de l'axe à chaque itération :</translation>
+        <translation>inverser le signe de l&apos;axe à chaque itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod15.ui" line="284"/>
@@ -2181,7 +2742,7 @@ postérieur :</translation>
         <location filename="../formula/ui/abox_mod15.ui" line="670"/>
         <location filename="../formula/ui/abox_mod15.ui" line="1272"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod15.ui" line="682"/>
@@ -2221,7 +2782,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/abox_mod15.ui" line="1196"/>
         <source>scaling</source>
-        <translation>mise à l'échelle</translation>
+        <translation>mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod15.ui" line="1279"/>
@@ -2231,7 +2792,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/abox_mod15.ui" line="1344"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod15.ui" line="1373"/>
@@ -2454,7 +3015,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/abox_mod2.ui" line="494"/>
         <source>Scale Vary:</source>
-        <translation>Variation d'échelle :</translation>
+        <translation>Variation d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod2.ui" line="534"/>
@@ -2469,12 +3030,12 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/abox_mod2.ui" line="585"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod2.ui" line="605"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod2.ui" line="730"/>
@@ -2499,12 +3060,12 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/abox_mod2.ui" line="816"/>
         <source>Stop Rotation at iteration:</source>
-        <translation>Arrêter la rotation à l'itération :</translation>
+        <translation>Arrêter la rotation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod2.ui" line="836"/>
         <source>Start Rotation at iteration:</source>
-        <translation>Démarrer la rotation à l'itération :</translation>
+        <translation>Démarrer la rotation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod2.ui" line="973"/>
@@ -2548,13 +3109,13 @@ Cpixel :</translation>
         <location filename="../formula/ui/abox_mod_kali.ui" line="197"/>
         <location filename="../formula/ui/abox_mod_kali.ui" line="581"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod_kali.ui" line="223"/>
         <location filename="../formula/ui/abox_mod_kali.ui" line="607"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod_kali.ui" line="355"/>
@@ -2569,7 +3130,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/abox_mod_kali.ui" line="492"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod_kali.ui" line="506"/>
@@ -2625,14 +3186,14 @@ Cpixel :</translation>
         <location filename="../formula/ui/abox_mod_kali_eiffie.ui" line="841"/>
         <location filename="../formula/ui/abox_mod_kali_eiffie.ui" line="1036"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod_kali_eiffie.ui" line="227"/>
         <location filename="../formula/ui/abox_mod_kali_eiffie.ui" line="867"/>
         <location filename="../formula/ui/abox_mod_kali_eiffie.ui" line="1062"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod_kali_eiffie.ui" line="254"/>
@@ -2668,7 +3229,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/abox_mod_kali_eiffie.ui" line="429"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod_kali_eiffie.ui" line="469"/>
@@ -2790,14 +3351,14 @@ Cpixel :</translation>
         <location filename="../formula/ui/abox_mod_kali_v2.ui" line="649"/>
         <location filename="../formula/ui/abox_mod_kali_v2.ui" line="872"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod_kali_v2.ui" line="335"/>
         <location filename="../formula/ui/abox_mod_kali_v2.ui" line="623"/>
         <location filename="../formula/ui/abox_mod_kali_v2.ui" line="846"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod_kali_v2.ui" line="499"/>
@@ -2833,7 +3394,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/abox_mod_kali_v2.ui" line="914"/>
         <source>Returns same sign as before the iteration</source>
-        <translation>Retourne le même signe qu'avant l'itération</translation>
+        <translation>Retourne le même signe qu&apos;avant l&apos;itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod_kali_v2.ui" line="926"/>
@@ -2882,13 +3443,13 @@ Cpixel :</translation>
         <location filename="../formula/ui/abox_mod_kali_v3.ui" line="53"/>
         <location filename="../formula/ui/abox_mod_kali_v3.ui" line="285"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod_kali_v3.ui" line="60"/>
         <location filename="../formula/ui/abox_mod_kali_v3.ui" line="292"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod_kali_v3.ui" line="187"/>
@@ -2938,7 +3499,7 @@ Cpixel :</translation>
         <location filename="../formula/ui/abox_smooth.ui" line="2359"/>
         <location filename="../formula/ui/abox_smooth.ui" line="2617"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_smooth.ui" line="97"/>
@@ -2954,7 +3515,7 @@ Cpixel :</translation>
         <location filename="../formula/ui/abox_smooth.ui" line="2385"/>
         <location filename="../formula/ui/abox_smooth.ui" line="2585"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_smooth.ui" line="132"/>
@@ -3003,7 +3564,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/abox_smooth.ui" line="871"/>
         <source>tweak scale:</source>
-        <translation>ajustement d'échelle :</translation>
+        <translation>ajustement d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_smooth.ui" line="941"/>
@@ -3045,12 +3606,12 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/abox_smooth.ui" line="1292"/>
         <source>start at iteration1:</source>
-        <translation>démarrer à l'itération 1 :</translation>
+        <translation>démarrer à l&apos;itération 1 :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_smooth.ui" line="1318"/>
         <source>stop at iteration1:</source>
-        <translation>arrêter à l'itération 1 :</translation>
+        <translation>arrêter à l&apos;itération 1 :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_smooth.ui" line="1345"/>
@@ -3060,12 +3621,12 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/abox_smooth.ui" line="1387"/>
         <source>start at iteration2:</source>
-        <translation>démarrer à l'itération 2 :</translation>
+        <translation>démarrer à l&apos;itération 2 :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_smooth.ui" line="1413"/>
         <source>stop at iteration2:</source>
-        <translation>arrêter à l'itération 2 :</translation>
+        <translation>arrêter à l&apos;itération 2 :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_smooth.ui" line="1437"/>
@@ -3075,7 +3636,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/abox_smooth.ui" line="1480"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_smooth.ui" line="1559"/>
@@ -3086,12 +3647,12 @@ postérieur :</translation>
         <location filename="../formula/ui/abox_smooth.ui" line="1622"/>
         <location filename="../formula/ui/abox_smooth.ui" line="2799"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_smooth.ui" line="1631"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_smooth.ui" line="1716"/>
@@ -3211,7 +3772,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/abox_sphere4d.ui" line="480"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_sphere4d.ui" line="506"/>
@@ -3221,7 +3782,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/abox_sphere4d.ui" line="543"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_sphere4d.ui" line="572"/>
@@ -3251,12 +3812,12 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/abox_sphere4d.ui" line="741"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_sphere4d.ui" line="748"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_sphere4d.ui" line="1173"/>
@@ -3266,7 +3827,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/abox_sphere4d.ui" line="1182"/>
         <source>Add original condition</source>
-        <translation>Ajouter la condition d'origine</translation>
+        <translation>Ajouter la condition d&apos;origine</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_sphere4d.ui" line="1345"/>
@@ -3278,7 +3839,7 @@ scale:</source>
     <message>
         <location filename="../formula/ui/abox_sphere4d.ui" line="1358"/>
         <source>Analytic D&amp;E tweak controls</source>
-        <translation>Contrôles d'ajustement D&amp;E analytique</translation>
+        <translation>Contrôles d&apos;ajustement D&amp;E analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_sphere4d.ui" line="1443"/>
@@ -3351,7 +3912,7 @@ scale:</source>
         <location filename="../formula/ui/abox_surf_box.ui" line="1283"/>
         <location filename="../formula/ui/abox_surf_box.ui" line="1464"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_surf_box.ui" line="81"/>
@@ -3361,7 +3922,7 @@ scale:</source>
         <location filename="../formula/ui/abox_surf_box.ui" line="1316"/>
         <location filename="../formula/ui/abox_surf_box.ui" line="1490"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_surf_box.ui" line="305"/>
@@ -3423,7 +3984,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/abox_surf_box.ui" line="695"/>
         <source>Enable &amp;variable scale</source>
-        <translation>&amp;Activer l'&amp;échelle variable</translation>
+        <translation>&amp;Activer l&apos;&amp;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_surf_box.ui" line="802"/>
@@ -3474,12 +4035,12 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/abox_surf_box.ui" line="1440"/>
         <source>Tweak Scale</source>
-        <translation>Ajustement d'échelle</translation>
+        <translation>Ajustement d&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_surf_box.ui" line="1497"/>
         <source>Tweak scale</source>
-        <translation>Ajustement d'échelle</translation>
+        <translation>Ajustement d&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_surf_box.ui" line="1537"/>
@@ -3567,7 +4128,7 @@ décalage préalable :</translation>
         <location filename="../formula/ui/abox_tetra.ui" line="1506"/>
         <location filename="../formula/ui/abox_tetra.ui" line="1707"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_tetra.ui" line="202"/>
@@ -3580,7 +4141,7 @@ décalage préalable :</translation>
         <location filename="../formula/ui/abox_tetra.ui" line="1480"/>
         <location filename="../formula/ui/abox_tetra.ui" line="1674"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_tetra.ui" line="229"/>
@@ -3605,7 +4166,7 @@ décalage préalable :</translation>
     <message>
         <location filename="../formula/ui/abox_tetra.ui" line="566"/>
         <source>Tweak Scale:</source>
-        <translation>Ajustement d'échelle :</translation>
+        <translation>Ajustement d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_tetra.ui" line="656"/>
@@ -3652,7 +4213,7 @@ décalage préalable :</translation>
     <message>
         <location filename="../formula/ui/abox_tetra.ui" line="996"/>
         <source>Enable &amp;variable scale</source>
-        <translation>&amp;Activer l'&amp;échelle variable</translation>
+        <translation>&amp;Activer l&apos;&amp;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_tetra.ui" line="1103"/>
@@ -3677,7 +4238,7 @@ décalage préalable :</translation>
     <message>
         <location filename="../formula/ui/abox_tetra.ui" line="1381"/>
         <source>Iter. Scale:</source>
-        <translation>Échelle d'itération :</translation>
+        <translation>Échelle d&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_tetra.ui" line="1416"/>
@@ -3774,7 +4335,7 @@ du domaine</translation>
     <message>
         <location filename="../formula/ui/abox_tetra4d.ui" line="635"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_tetra4d.ui" line="661"/>
@@ -3784,7 +4345,7 @@ du domaine</translation>
     <message>
         <location filename="../formula/ui/abox_tetra4d.ui" line="698"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_tetra4d.ui" line="727"/>
@@ -3814,12 +4375,12 @@ du domaine</translation>
     <message>
         <location filename="../formula/ui/abox_tetra4d.ui" line="896"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_tetra4d.ui" line="903"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_tetra4d.ui" line="1328"/>
@@ -3829,7 +4390,7 @@ du domaine</translation>
     <message>
         <location filename="../formula/ui/abox_tetra4d.ui" line="1337"/>
         <source>Add original condition</source>
-        <translation>Ajouter la condition d'origine</translation>
+        <translation>Ajouter la condition d&apos;origine</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_tetra4d.ui" line="1500"/>
@@ -3841,7 +4402,7 @@ scale:</source>
     <message>
         <location filename="../formula/ui/abox_tetra4d.ui" line="1513"/>
         <source>Analytic D&amp;E tweak controls</source>
-        <translation>Contrôles d'ajustement D&amp;E analytique</translation>
+        <translation>Contrôles d&apos;ajustement D&amp;E analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_tetra4d.ui" line="1598"/>
@@ -3949,7 +4510,7 @@ scale:</source>
     <message>
         <location filename="../formula/ui/abox_vs_icen1.ui" line="338"/>
         <source>Scale Vary:</source>
-        <translation>Variation d'échelle :</translation>
+        <translation>Variation d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_vs_icen1.ui" line="350"/>
@@ -3959,12 +4520,12 @@ scale:</source>
     <message>
         <location filename="../formula/ui/abox_vs_icen1.ui" line="379"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_vs_icen1.ui" line="412"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_vs_icen1.ui" line="536"/>
@@ -4059,7 +4620,7 @@ Best quality Force Delta DE</translation>
     <message>
         <location filename="../formula/ui/aexion.ui" line="187"/>
         <source>reduce Mix scale for more detail and lower ray step</source>
-        <translation>réduire l'échelle de mélange pour plus de détails et un pas de rayon plus faible</translation>
+        <translation>réduire l&apos;échelle de mélange pour plus de détails et un pas de rayon plus faible</translation>
     </message>
     <message>
         <location filename="../formula/ui/aexion.ui" line="199"/>
@@ -4101,7 +4662,7 @@ du domaine</translation>
     <message>
         <location filename="../formula/ui/aexion4d_v2.ui" line="266"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/aexion4d_v2.ui" line="448"/>
@@ -4210,7 +4771,7 @@ du domaine</translation>
         <location filename="../formula/ui/amazing_ifs.ui" line="1306"/>
         <location filename="../formula/ui/amazing_ifs.ui" line="1683"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_ifs.ui" line="97"/>
@@ -4218,7 +4779,7 @@ du domaine</translation>
         <location filename="../formula/ui/amazing_ifs.ui" line="1313"/>
         <location filename="../formula/ui/amazing_ifs.ui" line="1676"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_ifs.ui" line="307"/>
@@ -4236,7 +4797,7 @@ postérieur :</translation>
         <location filename="../formula/ui/amazing_ifs.ui" line="466"/>
         <location filename="../formula/ui/amazing_ifs.ui" line="1390"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_ifs.ui" line="481"/>
@@ -4282,7 +4843,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/amazing_ifs.ui" line="1254"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_ifs.ui" line="1355"/>
@@ -4292,7 +4853,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/amazing_ifs.ui" line="1399"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_ifs.ui" line="1484"/>
@@ -4360,7 +4921,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/amazing_surf.ui" line="40"/>
         <source>Scale and fold influence:</source>
-        <translation>Influence de l'échelle et du pliage :</translation>
+        <translation>Influence de l&apos;échelle et du pliage :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf.ui" line="47"/>
@@ -4390,7 +4951,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/amazing_surf.ui" line="251"/>
         <source>Scale Vary:</source>
-        <translation>Variation d'échelle :</translation>
+        <translation>Variation d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf.ui" line="260"/>
@@ -4428,12 +4989,12 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_klein.ui" line="90"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_klein.ui" line="97"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_klein.ui" line="307"/>
@@ -4476,7 +5037,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_klein.ui" line="670"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_klein.ui" line="696"/>
@@ -4496,7 +5057,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_klein.ui" line="774"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_klein.ui" line="859"/>
@@ -4585,7 +5146,7 @@ postérieur :</translation>
         <location filename="../formula/ui/amazing_surf_klein_v2.ui" line="1179"/>
         <location filename="../formula/ui/amazing_surf_klein_v2.ui" line="1457"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_klein_v2.ui" line="84"/>
@@ -4596,7 +5157,7 @@ postérieur :</translation>
         <location filename="../formula/ui/amazing_surf_klein_v2.ui" line="1199"/>
         <location filename="../formula/ui/amazing_surf_klein_v2.ui" line="1477"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_klein_v2.ui" line="134"/>
@@ -4666,7 +5227,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_klein_v2.ui" line="1046"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_klein_v2.ui" line="1072"/>
@@ -4686,7 +5247,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_klein_v2.ui" line="1150"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_klein_v2.ui" line="1282"/>
@@ -4765,8 +5326,8 @@ postérieur :</translation>
         <location filename="../formula/ui/amazing_surf_m3d.ui" line="41"/>
         <source>Note: M3D default along the Z axis
 Mandelbulber ldefault along the Y axis</source>
-        <translation>Note : défaut M3D le long de l'axe Z
-défaut de Mandelbulber le long de l'axe Y</translation>
+        <translation>Note : défaut M3D le long de l&apos;axe Z
+défaut de Mandelbulber le long de l&apos;axe Y</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_m3d.ui" line="49"/>
@@ -4778,19 +5339,19 @@ défaut de Mandelbulber le long de l'axe Y</translation>
         <location filename="../formula/ui/amazing_surf_m3d.ui" line="443"/>
         <location filename="../formula/ui/amazing_surf_m3d.ui" line="1055"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_m3d.ui" line="98"/>
         <location filename="../formula/ui/amazing_surf_m3d.ui" line="469"/>
         <location filename="../formula/ui/amazing_surf_m3d.ui" line="1081"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_m3d.ui" line="152"/>
         <source>reverse axis sign each iteration:</source>
-        <translation>inverser le signe de l'axe à chaque itération :</translation>
+        <translation>inverser le signe de l&apos;axe à chaque itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_m3d.ui" line="226"/>
@@ -4825,7 +5386,7 @@ défaut de Mandelbulber le long de l'axe Y</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_m3d.ui" line="563"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_m3d.ui" line="570"/>
@@ -4835,7 +5396,7 @@ défaut de Mandelbulber le long de l'axe Y</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_m3d.ui" line="577"/>
         <source>scale vary:</source>
-        <translation>variation d'échelle :</translation>
+        <translation>variation d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_m3d.ui" line="696"/>
@@ -4978,17 +5539,17 @@ de Julia :</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_mod1.ui" line="522"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod1.ui" line="529"/>
         <source>scale vary:</source>
-        <translation>variation d'échelle :</translation>
+        <translation>variation d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod1.ui" line="536"/>
         <source>scale and fold influence:</source>
-        <translation>influence de l'échelle et du pliage :</translation>
+        <translation>influence de l&apos;échelle et du pliage :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod1.ui" line="629"/>
@@ -5003,12 +5564,12 @@ de Julia :</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_mod1.ui" line="797"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod1.ui" line="823"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod1.ui" line="850"/>
@@ -5060,7 +5621,7 @@ de Julia :</translation>
         <location filename="../formula/ui/amazing_surf_mod2.ui" line="2047"/>
         <location filename="../formula/ui/amazing_surf_mod2.ui" line="2327"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod2.ui" line="90"/>
@@ -5073,7 +5634,7 @@ de Julia :</translation>
         <location filename="../formula/ui/amazing_surf_mod2.ui" line="2073"/>
         <location filename="../formula/ui/amazing_surf_mod2.ui" line="2353"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod2.ui" line="151"/>
@@ -5093,7 +5654,7 @@ de Julia :</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_mod2.ui" line="264"/>
         <source>&amp;rotate C constant before addition</source>
-        <translation>&amp;Faire pivoter la constante C avant l'addition</translation>
+        <translation>&amp;Faire pivoter la constante C avant l&apos;addition</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod2.ui" line="468"/>
@@ -5196,7 +5757,7 @@ de Julia :</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_mod2.ui" line="1244"/>
         <source>tweak scale:</source>
-        <translation>ajustement d'échelle :</translation>
+        <translation>ajustement d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod2.ui" line="1259"/>
@@ -5280,17 +5841,17 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_mod2.ui" line="2024"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod2.ui" line="2097"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod2.ui" line="2134"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod2.ui" line="2160"/>
@@ -5315,7 +5876,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_mod2.ui" line="2283"/>
         <source>enable var&amp;y scale mode B</source>
-        <translation>activer le mode B de var&amp;iation d'échelle</translation>
+        <translation>activer le mode B de var&amp;iation d&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod2.ui" line="2301"/>
@@ -5436,7 +5997,7 @@ décalage :</translation>
         <location filename="../formula/ui/amazing_surf_mod3.ui" line="2501"/>
         <location filename="../formula/ui/amazing_surf_mod3.ui" line="2696"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod3.ui" line="514"/>
@@ -5484,7 +6045,7 @@ décalage :</translation>
         <location filename="../formula/ui/amazing_surf_mod3.ui" line="2481"/>
         <location filename="../formula/ui/amazing_surf_mod3.ui" line="2676"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod3.ui" line="709"/>
@@ -5581,17 +6142,17 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_mod3.ui" line="1771"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod3.ui" line="1838"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod3.ui" line="1875"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod3.ui" line="1904"/>
@@ -5606,7 +6167,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_mod3.ui" line="1963"/>
         <source>enable var&amp;y scale mode B</source>
-        <translation>activer le mode B de var&amp;iation d'échelle</translation>
+        <translation>activer le mode B de var&amp;iation d&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod3.ui" line="1998"/>
@@ -5654,7 +6215,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_mod3.ui" line="2455"/>
         <source>&amp;rotate C constant before addition</source>
-        <translation>&amp;Faire pivoter la constante C avant l'addition</translation>
+        <translation>&amp;Faire pivoter la constante C avant l&apos;addition</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod3.ui" line="2650"/>
@@ -5727,12 +6288,12 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_mod4.ui" line="61"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod4.ui" line="81"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod4.ui" line="149"/>
@@ -5750,7 +6311,7 @@ postérieur :</translation>
         <location filename="../formula/ui/amazing_surf_mod4.ui" line="462"/>
         <location filename="../formula/ui/amazing_surf_mod4.ui" line="802"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod4.ui" line="518"/>
@@ -5775,7 +6336,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_mod4.ui" line="776"/>
         <source>scaling</source>
-        <translation>mise à l'échelle</translation>
+        <translation>mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod4.ui" line="809"/>
@@ -5785,7 +6346,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_mod4.ui" line="874"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod4.ui" line="903"/>
@@ -5975,12 +6536,12 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_multi.ui" line="527"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_multi.ui" line="662"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_multi.ui" line="669"/>
@@ -5995,7 +6556,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_multi.ui" line="688"/>
         <source>z ax&amp;is transform</source>
-        <translation>transformation de l'axe &amp;z</translation>
+        <translation>transformation de l&apos;axe &amp;z</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_multi.ui" line="714"/>
@@ -6035,7 +6596,7 @@ Cpixel :</translation>
         <location filename="../formula/ui/amazing_surf_multi.ui" line="1647"/>
         <location filename="../formula/ui/amazing_surf_multi.ui" line="1897"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_multi.ui" line="1004"/>
@@ -6045,7 +6606,7 @@ Cpixel :</translation>
         <location filename="../formula/ui/amazing_surf_multi.ui" line="1673"/>
         <location filename="../formula/ui/amazing_surf_multi.ui" line="1923"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_multi.ui" line="1028"/>
@@ -6089,12 +6650,12 @@ décalage inversé :</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_multi.ui" line="1599"/>
         <source>scale and fold influence:</source>
-        <translation>influence de l'échelle et du pliage :</translation>
+        <translation>influence de l&apos;échelle et du pliage :</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_multi.ui" line="1606"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_multi.ui" line="1618"/>
@@ -6167,7 +6728,7 @@ décalage inversé :</translation>
     <message>
         <location filename="../formula/ui/benesi.ui" line="42"/>
         <source>best used as a juliabulb , check &quot;Don&apos;t add global C constant&quot;</source>
-        <translation>à utiliser de préférence en juliabulb, cocher « Don't add global C constant »</translation>
+        <translation>à utiliser de préférence en juliabulb, cocher « Don&apos;t add global C constant »</translation>
     </message>
     <message>
         <location filename="../formula/ui/benesi.ui" line="138"/>
@@ -6189,7 +6750,7 @@ de Julia :</translation>
     <message>
         <location filename="../formula/ui/benesi_mag_transforms.ui" line="35"/>
         <source>This formula does not use the global addCpixel constant multiplier (on Global Parameters tab)</source>
-        <translation>Cette formule n'utilise pas le multiplicateur de constante global addCpixel (onglet Paramètres globaux)</translation>
+        <translation>Cette formule n&apos;utilise pas le multiplicateur de constante global addCpixel (onglet Paramètres globaux)</translation>
     </message>
     <message>
         <location filename="../formula/ui/benesi_mag_transforms.ui" line="45"/>
@@ -6229,12 +6790,12 @@ de Julia :</translation>
     <message>
         <location filename="../formula/ui/benesi_mag_transforms.ui" line="456"/>
         <source>Start PT at iteration:</source>
-        <translation>Démarrer PT à l'itération :</translation>
+        <translation>Démarrer PT à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/benesi_mag_transforms.ui" line="463"/>
         <source>Stop PT at iteration:</source>
-        <translation>Arrêter PT à l'itération :</translation>
+        <translation>Arrêter PT à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/benesi_mag_transforms.ui" line="483"/>
@@ -6276,12 +6837,12 @@ pour déterminer lesquelles fonctionnent le mieux avec les transformations chois
     <message>
         <location filename="../formula/ui/benesi_mag_transforms.ui" line="796"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/benesi_mag_transforms.ui" line="915"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/benesi_mag_transforms.ui" line="922"/>
@@ -6409,7 +6970,7 @@ pour déterminer lesquelles fonctionnent le mieux avec les transformations chois
     <message>
         <location filename="../formula/ui/benesi_pine_tree.ui" line="51"/>
         <source>This formula does not use the global addCpixel constant multiplier (on Global Parameters tab)</source>
-        <translation>Cette formule n'utilise pas le multiplicateur de constante global addCpixel (onglet Paramètres globaux)</translation>
+        <translation>Cette formule n&apos;utilise pas le multiplicateur de constante global addCpixel (onglet Paramètres globaux)</translation>
     </message>
     <message>
         <location filename="../formula/ui/benesi_pine_tree.ui" line="129"/>
@@ -6432,7 +6993,7 @@ pour déterminer lesquelles fonctionnent le mieux avec les transformations chois
     <message>
         <location filename="../formula/ui/benesi_pwr2_mandelbulb.ui" line="35"/>
         <source>This formula does not use the global addCpixel constant multiplier (on Global Parameters tab)</source>
-        <translation>Cette formule n'utilise pas le multiplicateur de constante global addCpixel (onglet Paramètres globaux)</translation>
+        <translation>Cette formule n&apos;utilise pas le multiplicateur de constante global addCpixel (onglet Paramètres globaux)</translation>
     </message>
     <message>
         <location filename="../formula/ui/benesi_pwr2_mandelbulb.ui" line="48"/>
@@ -6446,7 +7007,7 @@ pour déterminer lesquelles fonctionnent le mieux avec les transformations chois
         <location filename="../formula/ui/benesi_pwr2_mandelbulb.ui" line="1228"/>
         <location filename="../formula/ui/benesi_pwr2_mandelbulb.ui" line="1417"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/benesi_pwr2_mandelbulb.ui" line="100"/>
@@ -6456,7 +7017,7 @@ pour déterminer lesquelles fonctionnent le mieux avec les transformations chois
         <location filename="../formula/ui/benesi_pwr2_mandelbulb.ui" line="1254"/>
         <location filename="../formula/ui/benesi_pwr2_mandelbulb.ui" line="1443"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/benesi_pwr2_mandelbulb.ui" line="199"/>
@@ -6481,7 +7042,7 @@ pour déterminer lesquelles fonctionnent le mieux avec les transformations chois
     <message>
         <location filename="../formula/ui/benesi_pwr2_mandelbulb.ui" line="429"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/benesi_pwr2_mandelbulb.ui" line="628"/>
@@ -6578,7 +7139,7 @@ pour déterminer lesquelles fonctionnent le mieux avec les transformations chois
     <message>
         <location filename="../formula/ui/benesi_t1_pine_tree.ui" line="35"/>
         <source>This formula does not use the global addCpixel constant multiplier (on Options tab)</source>
-        <translation>Cette formule n'utilise pas le multiplicateur de constante global addCpixel (onglet Options)</translation>
+        <translation>Cette formule n&apos;utilise pas le multiplicateur de constante global addCpixel (onglet Options)</translation>
     </message>
     <message>
         <location filename="../formula/ui/benesi_t1_pine_tree.ui" line="55"/>
@@ -6590,19 +7151,19 @@ pour déterminer lesquelles fonctionnent le mieux avec les transformations chois
         <location filename="../formula/ui/benesi_t1_pine_tree.ui" line="592"/>
         <location filename="../formula/ui/benesi_t1_pine_tree.ui" line="780"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/benesi_t1_pine_tree.ui" line="107"/>
         <location filename="../formula/ui/benesi_t1_pine_tree.ui" line="618"/>
         <location filename="../formula/ui/benesi_t1_pine_tree.ui" line="806"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/benesi_t1_pine_tree.ui" line="134"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/benesi_t1_pine_tree.ui" line="301"/>
@@ -6682,7 +7243,7 @@ pour déterminer lesquelles fonctionnent le mieux avec les transformations chois
     <message>
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="68"/>
         <source>Axis Slope:</source>
-        <translation>Pente de l'axe :</translation>
+        <translation>Pente de l&apos;axe :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="131"/>
@@ -6704,7 +7265,7 @@ pour déterminer lesquelles fonctionnent le mieux avec les transformations chois
     <message>
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="211"/>
         <source>Period:</source>
-        <translation>Période :</translation>
+        <translation>Période&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="281"/>
@@ -6724,7 +7285,7 @@ pour déterminer lesquelles fonctionnent le mieux avec les transformations chois
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="1215"/>
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="1732"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="383"/>
@@ -6733,7 +7294,7 @@ pour déterminer lesquelles fonctionnent le mieux avec les transformations chois
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="1208"/>
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="1712"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="460"/>
@@ -6783,7 +7344,7 @@ pour déterminer lesquelles fonctionnent le mieux avec les transformations chois
     <message>
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="1091"/>
         <source>enable vary scale mode B</source>
-        <translation>activer le mode B de variation d'échelle</translation>
+        <translation>activer le mode B de variation d&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="1126"/>
@@ -6803,7 +7364,7 @@ pour déterminer lesquelles fonctionnent le mieux avec les transformations chois
     <message>
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="1495"/>
         <source>Addition Constant:</source>
-        <translation>Constante d'addition :</translation>
+        <translation>Constante d&apos;addition :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="1658"/>
@@ -6843,12 +7404,12 @@ pour déterminer lesquelles fonctionnent le mieux avec les transformations chois
     <message>
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="1923"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="1949"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="1971"/>
@@ -6912,7 +7473,7 @@ pour déterminer lesquelles fonctionnent le mieux avec les transformations chois
         <location filename="../formula/ui/box_fold_bulb_menger.ui" line="1704"/>
         <location filename="../formula/ui/box_fold_bulb_menger.ui" line="2067"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_menger.ui" line="97"/>
@@ -6923,7 +7484,7 @@ pour déterminer lesquelles fonctionnent le mieux avec les transformations chois
         <location filename="../formula/ui/box_fold_bulb_menger.ui" line="1724"/>
         <location filename="../formula/ui/box_fold_bulb_menger.ui" line="2087"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_menger.ui" line="198"/>
@@ -6990,13 +7551,13 @@ décalage :</translation>
         <location filename="../formula/ui/box_fold_bulb_menger.ui" line="865"/>
         <location filename="../formula/ui/box_fold_bulb_menger.ui" line="1258"/>
         <source>Stop at iteration count:</source>
-        <translation>Arrêter au compteur d'itérations :</translation>
+        <translation>Arrêter au compteur d&apos;itérations :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_menger.ui" line="872"/>
         <location filename="../formula/ui/box_fold_bulb_menger.ui" line="1248"/>
         <source>Start at iteration count:</source>
-        <translation>Démarrer au compteur d'itérations :</translation>
+        <translation>Démarrer au compteur d&apos;itérations :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_menger.ui" line="892"/>
@@ -7197,7 +7758,7 @@ du bulbe :</translation>
         <location filename="../formula/ui/box_fold_bulb_pow2_v2.ui" line="567"/>
         <location filename="../formula/ui/box_fold_bulb_pow2_v2.ui" line="824"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_pow2_v2.ui" line="97"/>
@@ -7205,7 +7766,7 @@ du bulbe :</translation>
         <location filename="../formula/ui/box_fold_bulb_pow2_v2.ui" line="541"/>
         <location filename="../formula/ui/box_fold_bulb_pow2_v2.ui" line="844"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_pow2_v2.ui" line="198"/>
@@ -7262,7 +7823,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/box_fold_bulb_pow2_v2.ui" line="697"/>
         <source>enable vary scale mode B</source>
-        <translation>activer le mode B de variation d'échelle</translation>
+        <translation>activer le mode B de variation d&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_pow2_v2.ui" line="732"/>
@@ -7307,12 +7868,12 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/box_fold_bulb_pow2_v2.ui" line="1035"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_pow2_v2.ui" line="1061"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_pow2_v2.ui" line="1088"/>
@@ -7361,7 +7922,7 @@ décalage :</translation>
         <location filename="../formula/ui/box_fold_bulb_pow2_v3.ui" line="2093"/>
         <location filename="../formula/ui/box_fold_bulb_pow2_v3.ui" line="2506"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_pow2_v3.ui" line="97"/>
@@ -7372,7 +7933,7 @@ décalage :</translation>
         <location filename="../formula/ui/box_fold_bulb_pow2_v3.ui" line="2113"/>
         <location filename="../formula/ui/box_fold_bulb_pow2_v3.ui" line="2526"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_pow2_v3.ui" line="307"/>
@@ -7451,7 +8012,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/box_fold_bulb_pow2_v3.ui" line="1140"/>
         <source>enable vary scale mode B</source>
-        <translation>activer le mode B de variation d'échelle</translation>
+        <translation>activer le mode B de variation d&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_pow2_v3.ui" line="1175"/>
@@ -7472,13 +8033,13 @@ décalage :</translation>
         <location filename="../formula/ui/box_fold_bulb_pow2_v3.ui" line="1270"/>
         <location filename="../formula/ui/box_fold_bulb_pow2_v3.ui" line="1663"/>
         <source>Stop at iteration count:</source>
-        <translation>Arrêter au compteur d'itérations :</translation>
+        <translation>Arrêter au compteur d&apos;itérations :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_pow2_v3.ui" line="1277"/>
         <location filename="../formula/ui/box_fold_bulb_pow2_v3.ui" line="1653"/>
         <source>Start at iteration count:</source>
-        <translation>Démarrer au compteur d'itérations :</translation>
+        <translation>Démarrer au compteur d&apos;itérations :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_pow2_v3.ui" line="1297"/>
@@ -7641,7 +8202,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/box_fold_bulb_v4.ui" line="110"/>
         <source>Stop iteration:</source>
-        <translation>Arrêter l'itération :</translation>
+        <translation>Arrêter l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_v4.ui" line="154"/>
@@ -7664,7 +8225,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/box_fold_bulb_v4.ui" line="322"/>
         <source>Beta angle offset:</source>
-        <translation>Décalage d'angle bêta :</translation>
+        <translation>Décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_v4.ui" line="329"/>
@@ -7674,7 +8235,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/box_fold_bulb_v4.ui" line="339"/>
         <source>Alpha angle offset:</source>
-        <translation>Décalage d'angle alpha :</translation>
+        <translation>Décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_v4.ui" line="381"/>
@@ -7727,7 +8288,7 @@ décalage :</translation>
         <location filename="../formula/ui/box_fold_quat.ui" line="1647"/>
         <location filename="../formula/ui/box_fold_quat.ui" line="2028"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_quat.ui" line="97"/>
@@ -7737,7 +8298,7 @@ décalage :</translation>
         <location filename="../formula/ui/box_fold_quat.ui" line="1667"/>
         <location filename="../formula/ui/box_fold_quat.ui" line="2035"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_quat.ui" line="198"/>
@@ -7799,7 +8360,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/box_fold_quat.ui" line="697"/>
         <source>enable vary scale mode B</source>
-        <translation>activer le mode B de variation d'échelle</translation>
+        <translation>activer le mode B de variation d&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_quat.ui" line="732"/>
@@ -7820,13 +8381,13 @@ décalage :</translation>
         <location filename="../formula/ui/box_fold_quat.ui" line="827"/>
         <location filename="../formula/ui/box_fold_quat.ui" line="1223"/>
         <source>Stop at iteration count:</source>
-        <translation>Arrêter au compteur d'itérations :</translation>
+        <translation>Arrêter au compteur d&apos;itérations :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_quat.ui" line="834"/>
         <location filename="../formula/ui/box_fold_quat.ui" line="1216"/>
         <source>Start at iteration count:</source>
-        <translation>Démarrer au compteur d'itérations :</translation>
+        <translation>Démarrer au compteur d&apos;itérations :</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_quat.ui" line="854"/>
@@ -7921,7 +8482,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/box_fold_quat.ui" line="2360"/>
         <source>enable Analytic DE tweak mode</source>
-        <translation>activer le mode d'ajustement DE analytique</translation>
+        <translation>activer le mode d&apos;ajustement DE analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_quat.ui" line="2372"/>
@@ -8236,14 +8797,14 @@ décalage :</translation>
         <location filename="../formula/ui/difs_amazing_ifs.ui" line="557"/>
         <location filename="../formula/ui/difs_amazing_ifs.ui" line="922"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_amazing_ifs.ui" line="301"/>
         <location filename="../formula/ui/difs_amazing_ifs.ui" line="564"/>
         <location filename="../formula/ui/difs_amazing_ifs.ui" line="929"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_amazing_ifs.ui" line="312"/>
@@ -8268,7 +8829,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/difs_amazing_ifs.ui" line="505"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_amazing_ifs.ui" line="606"/>
@@ -8392,7 +8953,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/difs_box_diagonal_v1.ui" line="660"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_box_diagonal_v1.ui" line="745"/>
@@ -8402,7 +8963,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/difs_box_diagonal_v1.ui" line="782"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_box_diagonal_v1.ui" line="898"/>
@@ -8458,12 +9019,12 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/difs_box_diagonal_v1.ui" line="1725"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_box_diagonal_v1.ui" line="1751"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_box_diagonal_v1.ui" line="1778"/>
@@ -8597,7 +9158,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/difs_box_diagonal_v3.ui" line="1377"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_box_diagonal_v3.ui" line="1462"/>
@@ -8607,7 +9168,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/difs_box_diagonal_v3.ui" line="1499"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_box_diagonal_v3.ui" line="1615"/>
@@ -8677,12 +9238,12 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/difs_box_diagonal_v3.ui" line="2506"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_box_diagonal_v3.ui" line="2532"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_box_diagonal_v3.ui" line="2559"/>
@@ -8790,7 +9351,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/difs_box_v1.ui" line="937"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_box_v1.ui" line="1022"/>
@@ -8800,7 +9361,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/difs_box_v1.ui" line="1059"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_box_v1.ui" line="1175"/>
@@ -8870,12 +9431,12 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/difs_box_v1.ui" line="2047"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_box_v1.ui" line="2073"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_box_v1.ui" line="2100"/>
@@ -8986,7 +9547,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/difs_cylinder.ui" line="922"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_cylinder.ui" line="1001"/>
@@ -8996,7 +9557,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/difs_cylinder.ui" line="1038"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_cylinder.ui" line="1182"/>
@@ -9077,7 +9638,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/difs_cylinder.ui" line="2051"/>
         <source>Radius:</source>
-        <translation>Rayon :</translation>
+        <translation>Rayon&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_cylinder.ui" line="2058"/>
@@ -9092,12 +9653,12 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/difs_cylinder.ui" line="2128"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_cylinder.ui" line="2154"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_cylinder.ui" line="2299"/>
@@ -9212,7 +9773,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/difs_ellipsoid.ui" line="929"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_ellipsoid.ui" line="1008"/>
@@ -9222,7 +9783,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/difs_ellipsoid.ui" line="1045"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_ellipsoid.ui" line="1189"/>
@@ -9252,7 +9813,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/difs_ellipsoid.ui" line="1676"/>
         <source>axis size:</source>
-        <translation>taille d'axe :</translation>
+        <translation>taille d&apos;axe :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_ellipsoid.ui" line="1732"/>
@@ -9302,12 +9863,12 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/difs_ellipsoid.ui" line="2170"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_ellipsoid.ui" line="2196"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_ellipsoid.ui" line="2223"/>
@@ -9359,7 +9920,7 @@ décalage :</translation>
         <location filename="../formula/ui/difs_greek_ifs.ui" line="859"/>
         <location filename="../formula/ui/difs_greek_ifs.ui" line="1560"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_greek_ifs.ui" line="90"/>
@@ -9368,7 +9929,7 @@ décalage :</translation>
         <location filename="../formula/ui/difs_greek_ifs.ui" line="885"/>
         <location filename="../formula/ui/difs_greek_ifs.ui" line="1586"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_greek_ifs.ui" line="250"/>
@@ -9520,13 +10081,13 @@ décalage :</translation>
         <location filename="../formula/ui/difs_hextgrid2.ui" line="90"/>
         <location filename="../formula/ui/difs_hextgrid2.ui" line="540"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_hextgrid2.ui" line="97"/>
         <location filename="../formula/ui/difs_hextgrid2.ui" line="533"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_hextgrid2.ui" line="307"/>
@@ -9554,7 +10115,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/difs_hextgrid2.ui" line="624"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_hextgrid2.ui" line="650"/>
@@ -9575,7 +10136,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/difs_hextgrid2.ui" line="740"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_hextgrid2.ui" line="884"/>
@@ -9630,12 +10191,12 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/difs_hextgrid2.ui" line="1448"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_hextgrid2.ui" line="1474"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_hextgrid2.ui" line="1529"/>
@@ -9743,7 +10304,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/difs_menger.ui" line="929"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_menger.ui" line="1008"/>
@@ -9753,7 +10314,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/difs_menger.ui" line="1045"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_menger.ui" line="1189"/>
@@ -9784,7 +10345,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/difs_menger.ui" line="1613"/>
         <source>Menger Sponge Iteration Count:</source>
-        <translation>Nombre d'itérations Menger Sponge :</translation>
+        <translation>Nombre d&apos;itérations Menger Sponge :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_menger.ui" line="1642"/>
@@ -9799,7 +10360,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/difs_menger.ui" line="1810"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_menger.ui" line="1885"/>
@@ -9809,12 +10370,12 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/difs_menger.ui" line="1908"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_menger.ui" line="1934"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_menger.ui" line="1989"/>
@@ -9857,7 +10418,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/difs_msltoe_donut.ui" line="40"/>
         <source>Ring thickness:</source>
-        <translation>Épaisseur de l'anneau :</translation>
+        <translation>Épaisseur de l&apos;anneau :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_msltoe_donut.ui" line="47"/>
@@ -9867,12 +10428,12 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/difs_msltoe_donut.ui" line="138"/>
         <source>Ring number:</source>
-        <translation>Numéro d'anneau :</translation>
+        <translation>Numéro d&apos;anneau :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_msltoe_donut.ui" line="173"/>
         <source>Ring radius:</source>
-        <translation>Rayon de l'anneau :</translation>
+        <translation>Rayon de l&apos;anneau :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_msltoe_donut.ui" line="182"/>
@@ -9882,7 +10443,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/difs_msltoe_donut.ui" line="208"/>
         <source>iteration color</source>
-        <translation>couleur d'itération</translation>
+        <translation>couleur d&apos;itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_msltoe_donut.ui" line="248"/>
@@ -9972,7 +10533,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/difs_multi_v1.ui" line="957"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_multi_v1.ui" line="1036"/>
@@ -9982,7 +10543,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/difs_multi_v1.ui" line="1073"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_multi_v1.ui" line="1217"/>
@@ -10115,12 +10676,12 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/difs_multi_v1.ui" line="2589"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_multi_v1.ui" line="2615"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_multi_v1.ui" line="2642"/>
@@ -10238,7 +10799,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/difs_prism.ui" line="929"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_prism.ui" line="1008"/>
@@ -10248,7 +10809,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/difs_prism.ui" line="1045"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_prism.ui" line="1189"/>
@@ -10307,7 +10868,7 @@ postérieur :</translation>
         <location filename="../formula/ui/difs_prism.ui" line="1899"/>
         <location filename="../formula/ui/difs_prism.ui" line="2021"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_prism.ui" line="1821"/>
@@ -10327,12 +10888,12 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/difs_prism.ui" line="2091"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_prism.ui" line="2117"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_prism.ui" line="2172"/>
@@ -10443,17 +11004,17 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/difs_sphere.ui" line="929"/>
         <source>scaling</source>
-        <translation>mise à l'échelle</translation>
+        <translation>mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_sphere.ui" line="1008"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_sphere.ui" line="1045"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_sphere.ui" line="1133"/>
@@ -10513,12 +11074,12 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/difs_sphere.ui" line="1856"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_sphere.ui" line="1882"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_sphere.ui" line="1968"/>
@@ -10631,7 +11192,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/difs_torus.ui" line="929"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_torus.ui" line="1008"/>
@@ -10641,7 +11202,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/difs_torus.ui" line="1045"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_torus.ui" line="1189"/>
@@ -10728,12 +11289,12 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/difs_torus.ui" line="2170"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_torus.ui" line="2196"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_torus.ui" line="2285"/>
@@ -10828,143 +11389,112 @@ rayon fixe :</translation>
 <context>
     <name>eiffie_car</name>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="38"/>
-        <location filename="../formula/ui/eiffie_car.ui" line="1014"/>
         <source>chasis</source>
-        <translation>châssis</translation>
+        <translation type="vanished">châssis</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="88"/>
-        <location filename="../formula/ui/eiffie_car.ui" line="403"/>
         <source>width</source>
-        <translation>largeur</translation>
+        <translation type="vanished">largeur</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="126"/>
         <source>vertical factor</source>
-        <translation>facteur vertical</translation>
+        <translation type="vanished">facteur vertical</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="164"/>
         <source>front length</source>
-        <translation>longueur avant</translation>
+        <translation type="vanished">longueur avant</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="202"/>
         <source>chasis round</source>
-        <translation>châssis arrondi</translation>
+        <translation type="vanished">châssis arrondi</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="240"/>
         <source>distort xz</source>
-        <translation>distordre xz</translation>
+        <translation type="vanished">distordre xz</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="278"/>
         <source>boot</source>
-        <translation>boot</translation>
+        <translation type="vanished">boot</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="302"/>
         <source>smooth minimum factor chasis and guards</source>
-        <translation>facteur de lissage minimal pour châssis et protections</translation>
+        <translation type="vanished">facteur de lissage minimal pour châssis et protections</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="349"/>
         <source>base</source>
-        <translation>base</translation>
+        <translation type="vanished">base</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="371"/>
         <source>length</source>
-        <translation>longueur</translation>
+        <translation type="vanished">longueur</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="413"/>
         <source>depth</source>
-        <translation>profondeur</translation>
+        <translation type="vanished">profondeur</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="501"/>
         <source>round</source>
-        <translation>arrondi</translation>
+        <translation type="vanished">arrondi</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="520"/>
         <source>guards and tyres</source>
-        <translation>protections et pneus</translation>
+        <translation type="vanished">protections et pneus</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="532"/>
         <source>apart y</source>
-        <translation>à part y</translation>
+        <translation type="vanished">à part y</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="539"/>
         <source>apart x</source>
-        <translation>à part x</translation>
+        <translation type="vanished">à part x</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="546"/>
         <source>locate x</source>
-        <translation>positionner x</translation>
+        <translation type="vanished">positionner x</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="553"/>
         <source>locate z</source>
-        <translation>positionner z</translation>
+        <translation type="vanished">positionner z</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="693"/>
         <source>guards</source>
-        <translation>protections</translation>
+        <translation type="vanished">protections</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="705"/>
-        <location filename="../formula/ui/eiffie_car.ui" line="871"/>
         <source>width:</source>
-        <translation>largeur :</translation>
+        <translation type="vanished">largeur :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="712"/>
-        <location filename="../formula/ui/eiffie_car.ui" line="916"/>
         <source>depth:</source>
-        <translation>profondeur :</translation>
+        <translation type="vanished">profondeur :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="790"/>
         <source>tyres</source>
-        <translation>pneus</translation>
+        <translation type="vanished">pneus</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="878"/>
         <source>radius:</source>
-        <translation>rayon :</translation>
+        <translation type="vanished">rayon :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="925"/>
         <source>aux color c&amp;omponents</source>
-        <translation>aux color c&amp;omponents</translation>
+        <translation type="vanished">aux color c&amp;omponents</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="1007"/>
         <source>tyres:</source>
-        <translation>pneus :</translation>
+        <translation type="vanished">pneus :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="1049"/>
         <source>base:</source>
-        <translation>base :</translation>
+        <translation type="vanished">base :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="1056"/>
         <source>abs x * y</source>
-        <translation>abs x * y</translation>
+        <translation type="vanished">abs x * y</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="1068"/>
         <source>Informa&amp;tion</source>
-        <translation>Informa&amp;tions</translation>
+        <translation type="vanished">Informa&amp;tions</translation>
     </message>
 </context>
 <context>
@@ -11049,7 +11579,7 @@ rayon fixe :</translation>
         <location filename="../formula/ui/fold_box_mod1.ui" line="911"/>
         <location filename="../formula/ui/fold_box_mod1.ui" line="1075"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/fold_box_mod1.ui" line="94"/>
@@ -11058,7 +11588,7 @@ rayon fixe :</translation>
         <location filename="../formula/ui/fold_box_mod1.ui" line="937"/>
         <location filename="../formula/ui/fold_box_mod1.ui" line="1101"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/fold_box_mod1.ui" line="482"/>
@@ -11105,7 +11635,7 @@ rayon fixe :</translation>
     <message>
         <location filename="../formula/ui/fold_box_mod1.ui" line="845"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/fold_box_mod1.ui" line="882"/>
@@ -11115,7 +11645,7 @@ rayon fixe :</translation>
     <message>
         <location filename="../formula/ui/fold_box_mod1.ui" line="885"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/fold_box_mod1.ui" line="964"/>
@@ -11168,7 +11698,7 @@ rayon fixe :</translation>
     <message>
         <location filename="../formula/ui/fold_cut_cube.ui" line="38"/>
         <source>set low number of iterations on Rendering Engine tab</source>
-        <translation>régler un faible nombre d'itérations dans l'onglet Moteur de rendu</translation>
+        <translation>régler un faible nombre d&apos;itérations dans l&apos;onglet Moteur de rendu</translation>
     </message>
     <message>
         <location filename="../formula/ui/fold_cut_cube.ui" line="50"/>
@@ -11178,7 +11708,7 @@ rayon fixe :</translation>
     <message>
         <location filename="../formula/ui/fold_cut_cube.ui" line="139"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/fold_cut_cube.ui" line="146"/>
@@ -11425,7 +11955,7 @@ de Julia :</translation>
     <message>
         <location filename="../formula/ui/hypercomplex_v2.ui" line="320"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/hypercomplex_v2.ui" line="409"/>
@@ -11435,12 +11965,12 @@ de Julia :</translation>
     <message>
         <location filename="../formula/ui/hypercomplex_v2.ui" line="451"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/hypercomplex_v2.ui" line="458"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/hypercomplex_v2.ui" line="730"/>
@@ -11521,7 +12051,7 @@ soustrait :</translation>
     <message>
         <location filename="../formula/ui/ifs_gen.ui" line="270"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/ifs_gen.ui" line="299"/>
@@ -11529,7 +12059,7 @@ soustrait :</translation>
         <location filename="../formula/ui/ifs_gen.ui" line="792"/>
         <location filename="../formula/ui/ifs_gen.ui" line="959"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/ifs_gen.ui" line="328"/>
@@ -11537,7 +12067,7 @@ soustrait :</translation>
         <location filename="../formula/ui/ifs_gen.ui" line="818"/>
         <location filename="../formula/ui/ifs_gen.ui" line="979"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/ifs_gen.ui" line="386"/>
@@ -11700,7 +12230,7 @@ soustrait :</translation>
     <message>
         <location filename="../formula/ui/ifs_xy.ui" line="1311"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/ifs_xy.ui" line="1340"/>
@@ -11715,7 +12245,7 @@ soustrait :</translation>
     <message>
         <location filename="../formula/ui/ifs_xy.ui" line="1399"/>
         <source>enable var&amp;y scale mode B</source>
-        <translation>activer le mode B de var&amp;iation d'échelle</translation>
+        <translation>activer le mode B de var&amp;iation d&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/ifs_xy.ui" line="1434"/>
@@ -11740,12 +12270,12 @@ soustrait :</translation>
     <message>
         <location filename="../formula/ui/ifs_xy.ui" line="1722"/>
         <source>Start Rotation at iteration:</source>
-        <translation>Démarrer la rotation à l'itération :</translation>
+        <translation>Démarrer la rotation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/ifs_xy.ui" line="1742"/>
         <source>Stop Rotation at iteration:</source>
-        <translation>Arrêter la rotation à l'itération :</translation>
+        <translation>Arrêter la rotation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/ifs_xy.ui" line="1875"/>
@@ -11796,7 +12326,7 @@ soustrait :</translation>
     <message>
         <location filename="../formula/ui/jos_kleinian.ui" line="48"/>
         <source>Note 2): The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Note 2) : la condition de terminaison est atteinte quand l'itération atteint Maxiter.</translation>
+        <translation>Note 2) : la condition de terminaison est atteinte quand l&apos;itération atteint Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian.ui" line="72"/>
@@ -11830,14 +12360,14 @@ postérieur :</translation>
         <location filename="../formula/ui/jos_kleinian.ui" line="967"/>
         <location filename="../formula/ui/jos_kleinian.ui" line="1150"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian.ui" line="519"/>
         <location filename="../formula/ui/jos_kleinian.ui" line="993"/>
         <location filename="../formula/ui/jos_kleinian.ui" line="1176"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian.ui" line="552"/>
@@ -11935,7 +12465,7 @@ postérieur :</translation>
         <location filename="../formula/ui/jos_kleinian.ui" line="1421"/>
         <location filename="../formula/ui/jos_kleinian.ui" line="1569"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian.ui" line="1362"/>
@@ -11977,7 +12507,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/jos_kleinian_v2.ui" line="45"/>
         <source>Note 2): The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Note 2) : la condition de terminaison est atteinte quand l'itération atteint Maxiter.</translation>
+        <translation>Note 2) : la condition de terminaison est atteinte quand l&apos;itération atteint Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v2.ui" line="62"/>
@@ -11991,7 +12521,7 @@ postérieur :</translation>
         <location filename="../formula/ui/jos_kleinian_v2.ui" line="942"/>
         <location filename="../formula/ui/jos_kleinian_v2.ui" line="1443"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v2.ui" line="124"/>
@@ -12000,7 +12530,7 @@ postérieur :</translation>
         <location filename="../formula/ui/jos_kleinian_v2.ui" line="949"/>
         <location filename="../formula/ui/jos_kleinian_v2.ui" line="1450"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v2.ui" line="334"/>
@@ -12168,7 +12698,7 @@ le cosinus</translation>
     <message>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="45"/>
         <source>Note 2): The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Note 2) : la condition de terminaison est atteinte quand l'itération atteint Maxiter.</translation>
+        <translation>Note 2) : la condition de terminaison est atteinte quand l&apos;itération atteint Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="55"/>
@@ -12185,7 +12715,7 @@ le cosinus</translation>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="1868"/>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="1959"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="124"/>
@@ -12197,7 +12727,7 @@ le cosinus</translation>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="1901"/>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="1979"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="159"/>
@@ -12293,12 +12823,12 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="1225"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="1254"/>
         <source>scale vary:</source>
-        <translation>variation d'échelle :</translation>
+        <translation>variation d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="1299"/>
@@ -12323,7 +12853,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="1538"/>
         <source>Analytic DE clamp controls</source>
-        <translation>Contrôles d'écrêtage DE analytique</translation>
+        <translation>Contrôles d&apos;écrêtage DE analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="1556"/>
@@ -12355,7 +12885,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="1687"/>
         <source>DE at iteration:</source>
-        <translation>DE à l'itération :</translation>
+        <translation>DE à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="1712"/>
@@ -12428,7 +12958,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="45"/>
         <source>Note 2): The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Note 2) : la condition de terminaison est atteinte quand l'itération atteint Maxiter.</translation>
+        <translation>Note 2) : la condition de terminaison est atteinte quand l&apos;itération atteint Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="55"/>
@@ -12447,7 +12977,7 @@ postérieur :</translation>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="2141"/>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="2232"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="124"/>
@@ -12461,7 +12991,7 @@ postérieur :</translation>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="2174"/>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="2252"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="159"/>
@@ -12486,7 +13016,7 @@ postérieur :</translation>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="460"/>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="1394"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="499"/>
@@ -12563,12 +13093,12 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="1403"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="1432"/>
         <source>scale vary:</source>
-        <translation>variation d'échelle :</translation>
+        <translation>variation d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="1545"/>
@@ -12598,7 +13128,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="1811"/>
         <source>Analytic DE clamp controls</source>
-        <translation>Contrôles d'écrêtage DE analytique</translation>
+        <translation>Contrôles d&apos;écrêtage DE analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="1829"/>
@@ -12630,7 +13160,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="1960"/>
         <source>DE at iteration:</source>
-        <translation>DE à l'itération :</translation>
+        <translation>DE à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="1985"/>
@@ -12773,7 +13303,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/kaleidoscopic_ifs.ui" line="740"/>
         <source>Rotation:</source>
-        <translation>Rotation :</translation>
+        <translation>Rotation&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/kaleidoscopic_ifs.ui" line="752"/>
@@ -12872,7 +13402,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/kalisets1.ui" line="149"/>
         <source>Enable Limits (box) on Rendering Engine tab, and change bottom parameter z: 10 to z: 0, and try low bailout of 1 or 2.</source>
-        <translation>&amp;Activer les limites (boîte) dans l'onglet Moteur de rendu, et changer le paramètre inférieur z: 10 en z: 0, et essayer un faible bailout de 1 ou 2.</translation>
+        <translation>&amp;Activer les limites (boîte) dans l&apos;onglet Moteur de rendu, et changer le paramètre inférieur z: 10 en z: 0, et essayer un faible bailout de 1 ou 2.</translation>
     </message>
     <message>
         <location filename="../formula/ui/kalisets1.ui" line="162"/>
@@ -12995,7 +13525,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/knot_v1.ui" line="611"/>
         <source>iteration color:</source>
-        <translation>couleur d'itération :</translation>
+        <translation>couleur d&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/knot_v1.ui" line="646"/>
@@ -13043,7 +13573,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/knot_v2.ui" line="272"/>
         <source>object radius</source>
-        <translation>rayon de l'objet</translation>
+        <translation>rayon de l&apos;objet</translation>
     </message>
     <message>
         <location filename="../formula/ui/knot_v2.ui" line="279"/>
@@ -13093,7 +13623,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/knot_v2.ui" line="676"/>
         <source>iteration color:</source>
-        <translation>couleur d'itération :</translation>
+        <translation>couleur d&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/knot_v2.ui" line="711"/>
@@ -13134,13 +13664,13 @@ de Koch :</translation>
         <location filename="../formula/ui/koch.ui" line="267"/>
         <location filename="../formula/ui/koch.ui" line="468"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch.ui" line="293"/>
         <location filename="../formula/ui/koch.ui" line="494"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch.ui" line="442"/>
@@ -13169,7 +13699,7 @@ de Koch :</translation>
         <location filename="../formula/ui/koch_ifs.ui" line="970"/>
         <location filename="../formula/ui/koch_ifs.ui" line="1318"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch_ifs.ui" line="167"/>
@@ -13180,7 +13710,7 @@ de Koch :</translation>
         <location filename="../formula/ui/koch_ifs.ui" line="1003"/>
         <location filename="../formula/ui/koch_ifs.ui" line="1292"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch_ifs.ui" line="260"/>
@@ -13236,7 +13766,7 @@ de Koch :</translation>
     <message>
         <location filename="../formula/ui/koch_ifs.ui" line="1040"/>
         <source>koch scaling and Y offset</source>
-        <translation>mise à l'échelle de Koch et décalage Y</translation>
+        <translation>mise à l&apos;échelle de Koch et décalage Y</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch_ifs.ui" line="1153"/>
@@ -13256,7 +13786,7 @@ de Koch :</translation>
     <message>
         <location filename="../formula/ui/koch_ifs.ui" line="1176"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch_ifs.ui" line="1205"/>
@@ -13466,7 +13996,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/koch_v3.ui" line="275"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch_v3.ui" line="287"/>
@@ -13509,7 +14039,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/koch_v4.ui" line="249"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch_v4.ui" line="331"/>
@@ -13529,7 +14059,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/koch_v4.ui" line="385"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch_v4.ui" line="470"/>
@@ -13578,7 +14108,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/koch_v4.ui" line="1075"/>
         <source>clip size:</source>
-        <translation>taille d'écrêtage :</translation>
+        <translation>taille d&apos;écrêtage :</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch_v4.ui" line="1082"/>
@@ -13598,12 +14128,12 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/koch_v4.ui" line="1152"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch_v4.ui" line="1178"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch_v4.ui" line="1205"/>
@@ -13623,7 +14153,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/koch_v4.ui" line="1338"/>
         <source>iteration add</source>
-        <translation>ajout d'itération</translation>
+        <translation>ajout d&apos;itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch_v4.ui" line="1345"/>
@@ -13653,7 +14183,7 @@ postérieur :</translation>
         <location filename="../formula/ui/koch_v5.ui" line="1318"/>
         <location filename="../formula/ui/koch_v5.ui" line="2585"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch_v5.ui" line="167"/>
@@ -13665,7 +14195,7 @@ postérieur :</translation>
         <location filename="../formula/ui/koch_v5.ui" line="1292"/>
         <location filename="../formula/ui/koch_v5.ui" line="2559"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch_v5.ui" line="260"/>
@@ -13721,7 +14251,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/koch_v5.ui" line="1040"/>
         <source>koch scaling and Y offset</source>
-        <translation>mise à l'échelle de Koch et décalage Y</translation>
+        <translation>mise à l&apos;échelle de Koch et décalage Y</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch_v5.ui" line="1153"/>
@@ -13741,7 +14271,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/koch_v5.ui" line="1176"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch_v5.ui" line="1205"/>
@@ -13835,7 +14365,7 @@ inversé :</translation>
     <message>
         <location filename="../formula/ui/koch_v5.ui" line="2250"/>
         <source>iterate clip&amp;</source>
-        <translation>&amp;itérer l'écrêtage</translation>
+        <translation>&amp;itérer l&apos;écrêtage</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch_v5.ui" line="2336"/>
@@ -13936,7 +14466,7 @@ inversé :</translation>
     <message>
         <location filename="../formula/ui/makin3d2.ui" line="35"/>
         <source>Try Force Delta DE method when not using Julia mode</source>
-        <translation>Essayer la méthode Force Delta DE quand le mode Julia n'est pas utilisé</translation>
+        <translation>Essayer la méthode Force Delta DE quand le mode Julia n&apos;est pas utilisé</translation>
     </message>
     <message>
         <location filename="../formula/ui/makin3d2.ui" line="49"/>
@@ -13990,7 +14520,7 @@ inversé :</translation>
     <message>
         <location filename="../formula/ui/mandalay_box_v1.ui" line="468"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandalay_box_v1.ui" line="494"/>
@@ -14037,7 +14567,7 @@ inversé :</translation>
         <location filename="../formula/ui/mandalay_box_v2.ui" line="844"/>
         <location filename="../formula/ui/mandalay_box_v2.ui" line="1007"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandalay_box_v2.ui" line="100"/>
@@ -14046,7 +14576,7 @@ inversé :</translation>
         <location filename="../formula/ui/mandalay_box_v2.ui" line="873"/>
         <location filename="../formula/ui/mandalay_box_v2.ui" line="1033"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandalay_box_v2.ui" line="236"/>
@@ -14077,17 +14607,17 @@ inversé :</translation>
     <message>
         <location filename="../formula/ui/mandalay_box_v2.ui" line="752"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandalay_box_v2.ui" line="778"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandalay_box_v2.ui" line="815"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandalay_box_v2.ui" line="966"/>
@@ -14139,7 +14669,7 @@ inversé :</translation>
         <location filename="../formula/ui/mandalay_kifs.ui" line="726"/>
         <location filename="../formula/ui/mandalay_kifs.ui" line="863"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandalay_kifs.ui" line="103"/>
@@ -14148,7 +14678,7 @@ inversé :</translation>
         <location filename="../formula/ui/mandalay_kifs.ui" line="697"/>
         <location filename="../formula/ui/mandalay_kifs.ui" line="896"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandalay_kifs.ui" line="211"/>
@@ -14193,17 +14723,17 @@ inversé :</translation>
     <message>
         <location filename="../formula/ui/mandalay_kifs.ui" line="605"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandalay_kifs.ui" line="631"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandalay_kifs.ui" line="668"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandalay_kifs.ui" line="812"/>
@@ -14271,7 +14801,7 @@ inversé :</translation>
     <message>
         <location filename="../formula/ui/mandelbar.ui" line="246"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbar.ui" line="316"/>
@@ -14358,7 +14888,7 @@ inversé :</translation>
         <location filename="../formula/ui/mandelbar_v3.ui" line="882"/>
         <location filename="../formula/ui/mandelbar_v3.ui" line="1076"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbar_v3.ui" line="268"/>
@@ -14369,7 +14899,7 @@ inversé :</translation>
         <location filename="../formula/ui/mandelbar_v3.ui" line="908"/>
         <location filename="../formula/ui/mandelbar_v3.ui" line="1102"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbar_v3.ui" line="275"/>
@@ -14394,7 +14924,7 @@ inversé :</translation>
     <message>
         <location filename="../formula/ui/mandelbar_v3.ui" line="856"/>
         <source>add C orig point&amp;</source>
-        <translation>&amp;Ajouter C point d'origine</translation>
+        <translation>&amp;Ajouter C point d&apos;origine</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbar_v3.ui" line="935"/>
@@ -14441,7 +14971,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/mandelbar_v3.ui" line="1274"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbar_v3.ui" line="1313"/>
@@ -14663,7 +15193,7 @@ rayon fixe :</translation>
         <location filename="../formula/ui/mandelbox_menger.ui" line="755"/>
         <location filename="../formula/ui/mandelbox_menger.ui" line="1982"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_menger.ui" line="84"/>
@@ -14672,7 +15202,7 @@ rayon fixe :</translation>
         <location filename="../formula/ui/mandelbox_menger.ui" line="781"/>
         <location filename="../formula/ui/mandelbox_menger.ui" line="2014"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_menger.ui" line="111"/>
@@ -14724,7 +15254,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/mandelbox_menger.ui" line="805"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_menger.ui" line="845"/>
@@ -14810,7 +15340,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/mandelbox_menger.ui" line="2297"/>
         <source>scale Factor:</source>
-        <translation>Facteur d'échelle :</translation>
+        <translation>Facteur d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_menger.ui" line="2333"/>
@@ -14920,7 +15450,7 @@ rayon fixe :</translation>
     <message>
         <location filename="../formula/ui/mandelbox_smooth.ui" line="202"/>
         <source>Sharpness:</source>
-        <translation>Netteté :</translation>
+        <translation>Netteté&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_smooth.ui" line="209"/>
@@ -15004,7 +15534,7 @@ rayon min :</translation>
         <source>start at
 iter:</source>
         <translation>départ
-à l'iter :</translation>
+à l&apos;iter :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_variable.ui" line="332"/>
@@ -15072,7 +15602,7 @@ décalage :</translation>
         <location filename="../formula/ui/mandelbox_variable.ui" line="2371"/>
         <location filename="../formula/ui/mandelbox_variable.ui" line="2601"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_variable.ui" line="1224"/>
@@ -15080,7 +15610,7 @@ décalage :</translation>
         <location filename="../formula/ui/mandelbox_variable.ui" line="2397"/>
         <location filename="../formula/ui/mandelbox_variable.ui" line="2627"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_variable.ui" line="1356"/>
@@ -15090,7 +15620,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/mandelbox_variable.ui" line="1371"/>
         <source>&amp;rotation of separate planes (TODO plus add more)</source>
-        <translation>&amp;Rotation de plans séparés (TODO : en ajouter d'autres)</translation>
+        <translation>&amp;Rotation de plans séparés (TODO : en ajouter d&apos;autres)</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_variable.ui" line="1395"/>
@@ -15124,17 +15654,17 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/mandelbox_variable.ui" line="2118"/>
         <source>scaling</source>
-        <translation>mise à l'échelle</translation>
+        <translation>mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_variable.ui" line="2141"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_variable.ui" line="2178"/>
         <source>enable va&amp;riable scale</source>
-        <translation>activer l'échelle &amp;variable</translation>
+        <translation>activer l&apos;échelle &amp;variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_variable.ui" line="2257"/>
@@ -15149,7 +15679,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/mandelbox_variable.ui" line="2327"/>
         <source>enable var&amp;y scale mode B</source>
-        <translation>activer le mode B de var&amp;iation d'échelle</translation>
+        <translation>activer le mode B de var&amp;iation d&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_variable.ui" line="2342"/>
@@ -15179,7 +15709,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/mandelbox_variable.ui" line="2575"/>
         <source>&amp;rotate C constant before addition</source>
-        <translation>&amp;Faire pivoter la constante C avant l'addition</translation>
+        <translation>&amp;Faire pivoter la constante C avant l&apos;addition</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_variable.ui" line="2767"/>
@@ -15189,7 +15719,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/mandelbox_variable.ui" line="3152"/>
         <source>D&amp;E tweak controls</source>
-        <translation>Contrôles d'ajustement D&amp;E</translation>
+        <translation>Contrôles d&apos;ajustement D&amp;E</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_variable.ui" line="3181"/>
@@ -15257,7 +15787,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/mandelbox_vary_scale4d.ui" line="68"/>
         <source>Axis Slope:</source>
-        <translation>Pente de l'axe :</translation>
+        <translation>Pente de l&apos;axe :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_vary_scale4d.ui" line="75"/>
@@ -15277,7 +15807,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/mandelbox_vary_scale4d.ui" line="201"/>
         <source>Vary scale:</source>
-        <translation>Variation de l'échelle :</translation>
+        <translation>Variation de l&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_vary_scale4d.ui" line="264"/>
@@ -15307,12 +15837,12 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/mandelbox_vary_scale4d.ui" line="426"/>
         <source>Stop Rotation at iteration:</source>
-        <translation>Arrêter la rotation à l'itération :</translation>
+        <translation>Arrêter la rotation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_vary_scale4d.ui" line="433"/>
         <source>Start Rotation at iteration:</source>
-        <translation>Démarrer la rotation à l'itération :</translation>
+        <translation>Démarrer la rotation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_vary_scale4d.ui" line="697"/>
@@ -15365,12 +15895,12 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/mandelbulb.ui" line="124"/>
         <source>Beta angle offset:</source>
-        <translation>Décalage d'angle bêta :</translation>
+        <translation>Décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb.ui" line="131"/>
         <source>Alpha angle offset:</source>
-        <translation>Décalage d'angle alpha :</translation>
+        <translation>Décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb.ui" line="138"/>
@@ -15414,7 +15944,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/mandelbulb4.ui" line="40"/>
         <source>Alpha angle offset:</source>
-        <translation>Décalage d'angle alpha :</translation>
+        <translation>Décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb4.ui" line="103"/>
@@ -15424,12 +15954,12 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/mandelbulb4.ui" line="110"/>
         <source>Beta angle offset:</source>
-        <translation>Décalage d'angle bêta :</translation>
+        <translation>Décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb4.ui" line="145"/>
         <source>Gamma angle offset:</source>
-        <translation>Décalage d'angle gamma :</translation>
+        <translation>Décalage d&apos;angle gamma :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb4.ui" line="182"/>
@@ -15448,13 +15978,13 @@ décalage :</translation>
         <location filename="../formula/ui/mandelbulb_abs.ui" line="95"/>
         <location filename="../formula/ui/mandelbulb_abs.ui" line="330"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_abs.ui" line="128"/>
         <location filename="../formula/ui/mandelbulb_abs.ui" line="350"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_abs.ui" line="170"/>
@@ -15469,7 +15999,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_abs.ui" line="202"/>
         <source>Alpha angle offset:</source>
-        <translation>Décalage d'angle alpha :</translation>
+        <translation>Décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_abs.ui" line="265"/>
@@ -15479,7 +16009,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_abs.ui" line="272"/>
         <source>Beta angle offset:</source>
-        <translation>Décalage d'angle bêta :</translation>
+        <translation>Décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_abs.ui" line="392"/>
@@ -15507,7 +16037,7 @@ décalage :</translation>
         <location filename="../formula/ui/mandelbulb_abs_power2.ui" line="936"/>
         <location filename="../formula/ui/mandelbulb_abs_power2.ui" line="1191"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_abs_power2.ui" line="97"/>
@@ -15517,7 +16047,7 @@ décalage :</translation>
         <location filename="../formula/ui/mandelbulb_abs_power2.ui" line="962"/>
         <location filename="../formula/ui/mandelbulb_abs_power2.ui" line="1224"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_abs_power2.ui" line="221"/>
@@ -15670,7 +16200,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_bermarte.ui" line="139"/>
         <source>Rotate about z axis:</source>
-        <translation>Rotation autour de l'axe z :</translation>
+        <translation>Rotation autour de l&apos;axe z :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_bermarte.ui" line="146"/>
@@ -15783,7 +16313,7 @@ décalage :</translation>
         <source>pow 8 (7 symmetry) polynomial mandelbulb
 based on code by Inigo Quilez</source>
         <translation>puissance 8 (7 symétries) mandelbulb polynomial
-basé sur le code d'Inigo Quilez</translation>
+basé sur le code d&apos;Inigo Quilez</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_iq_pow8.ui" line="153"/>
@@ -15818,7 +16348,7 @@ basé sur le code d'Inigo Quilez</translation>
         <source>trig mandelbulb
 based on code by Inigo Quilez</source>
         <translation>mandelbulb trig
-basé sur le code d'Inigo Quilez</translation>
+basé sur le code d&apos;Inigo Quilez</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_iq_v2.ui" line="76"/>
@@ -15873,14 +16403,14 @@ basé sur le code d'Inigo Quilez</translation>
         <location filename="../formula/ui/mandelbulb_juliabulb.ui" line="507"/>
         <location filename="../formula/ui/mandelbulb_juliabulb.ui" line="829"/>
         <source>Start at iter. count:</source>
-        <translation>Démarrer au compteur d'itér. :</translation>
+        <translation>Démarrer au compteur d&apos;itér. :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_juliabulb.ui" line="84"/>
         <location filename="../formula/ui/mandelbulb_juliabulb.ui" line="514"/>
         <location filename="../formula/ui/mandelbulb_juliabulb.ui" line="849"/>
         <source>Stop at iter. count:</source>
-        <translation>Arrêter au compteur d'itér. :</translation>
+        <translation>Arrêter au compteur d&apos;itér. :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_juliabulb.ui" line="109"/>
@@ -15910,7 +16440,7 @@ basé sur le code d'Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_juliabulb.ui" line="357"/>
         <source>Beta angle offset:</source>
-        <translation>Décalage d'angle bêta :</translation>
+        <translation>Décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_juliabulb.ui" line="364"/>
@@ -15920,7 +16450,7 @@ basé sur le code d'Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_juliabulb.ui" line="399"/>
         <source>Alpha angle offset:</source>
-        <translation>Décalage d'angle alpha :</translation>
+        <translation>Décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_juliabulb.ui" line="406"/>
@@ -16024,7 +16554,7 @@ basé sur le code d'Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_kali.ui" line="123"/>
         <source>beta angle offset2:</source>
-        <translation>décalage d'angle bêta 2 :</translation>
+        <translation>décalage d&apos;angle bêta 2 :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_kali.ui" line="193"/>
@@ -16034,7 +16564,7 @@ basé sur le code d'Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_kali.ui" line="200"/>
         <source>rotate about z axis:</source>
-        <translation>rotation autour de l'axe z :</translation>
+        <translation>rotation autour de l&apos;axe z :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_kali.ui" line="235"/>
@@ -16044,7 +16574,7 @@ basé sur le code d'Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_kali.ui" line="242"/>
         <source>beta angle offset1:</source>
-        <translation>décalage d'angle bêta 1 :</translation>
+        <translation>décalage d&apos;angle bêta 1 :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_kali.ui" line="249"/>
@@ -16087,12 +16617,12 @@ basé sur le code d'Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_kali_multi.ui" line="98"/>
         <source>rotate about z axis:</source>
-        <translation>rotation autour de l'axe z :</translation>
+        <translation>rotation autour de l&apos;axe z :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_kali_multi.ui" line="105"/>
         <source>beta angle offset1:</source>
-        <translation>décalage d'angle bêta 1 :</translation>
+        <translation>décalage d&apos;angle bêta 1 :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_kali_multi.ui" line="199"/>
@@ -16141,7 +16671,7 @@ basé sur le code d'Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_kali_multi.ui" line="447"/>
         <source>beta angle offset2:</source>
-        <translation>décalage d'angle bêta 2 :</translation>
+        <translation>décalage d&apos;angle bêta 2 :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_kali_multi.ui" line="454"/>
@@ -16219,7 +16749,7 @@ basé sur le code d'Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_kosalos.ui" line="197"/>
         <source>Theta tweak offset:</source>
-        <translation>Décalage d'ajustement theta :</translation>
+        <translation>Décalage d&apos;ajustement theta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_kosalos.ui" line="204"/>
@@ -16229,7 +16759,7 @@ basé sur le code d'Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_kosalos.ui" line="211"/>
         <source>Theta tweak scale:</source>
-        <translation>Échelle d'ajustement theta :</translation>
+        <translation>Échelle d&apos;ajustement theta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_kosalos.ui" line="220"/>
@@ -16277,12 +16807,12 @@ basé sur le code d'Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_kosalos_v2.ui" line="47"/>
         <source>Theta tweak scale:</source>
-        <translation>Échelle d'ajustement theta :</translation>
+        <translation>Échelle d&apos;ajustement theta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_kosalos_v2.ui" line="54"/>
         <source>Theta tweak offset:</source>
-        <translation>Décalage d'ajustement theta :</translation>
+        <translation>Décalage d&apos;ajustement theta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_kosalos_v2.ui" line="124"/>
@@ -16292,7 +16822,7 @@ basé sur le code d'Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_kosalos_v2.ui" line="253"/>
         <source>Theta angle offset:</source>
-        <translation>Décalage d'angle theta :</translation>
+        <translation>Décalage d&apos;angle theta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_kosalos_v2.ui" line="269"/>
@@ -16349,7 +16879,7 @@ basé sur le code d'Inigo Quilez</translation>
         <location filename="../formula/ui/mandelbulb_lambda.ui" line="572"/>
         <location filename="../formula/ui/mandelbulb_lambda.ui" line="579"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_lambda.ui" line="118"/>
@@ -16358,17 +16888,17 @@ basé sur le code d'Inigo Quilez</translation>
         <location filename="../formula/ui/mandelbulb_lambda.ui" line="552"/>
         <location filename="../formula/ui/mandelbulb_lambda.ui" line="612"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_lambda.ui" line="270"/>
         <source>Beta angle offset:</source>
-        <translation>Décalage d'angle bêta :</translation>
+        <translation>Décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_lambda.ui" line="305"/>
         <source>Alpha angle offset:</source>
-        <translation>Décalage d'angle alpha :</translation>
+        <translation>Décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_lambda.ui" line="382"/>
@@ -16398,7 +16928,7 @@ basé sur le code d'Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_lambda.ui" line="671"/>
         <source>reverse axis sign each iteration</source>
-        <translation>inverser le signe de l'axe à chaque itération</translation>
+        <translation>inverser le signe de l&apos;axe à chaque itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_lambda.ui" line="689"/>
@@ -16408,12 +16938,12 @@ basé sur le code d'Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_lambda.ui" line="718"/>
         <source>Start Rotation at iteration:</source>
-        <translation>Démarrer la rotation à l'itération :</translation>
+        <translation>Démarrer la rotation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_lambda.ui" line="738"/>
         <source>Stop Rotation at iteration:</source>
-        <translation>Arrêter la rotation à l'itération :</translation>
+        <translation>Arrêter la rotation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_lambda.ui" line="884"/>
@@ -16471,7 +17001,7 @@ basé sur le code d'Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_multi.ui" line="256"/>
         <source>Alpha angle offset:</source>
-        <translation>Décalage d'angle alpha :</translation>
+        <translation>Décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_multi.ui" line="263"/>
@@ -16491,7 +17021,7 @@ basé sur le code d'Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_multi.ui" line="396"/>
         <source>Beta angle offset:</source>
-        <translation>Décalage d'angle bêta :</translation>
+        <translation>Décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_multi.ui" line="413"/>
@@ -16563,7 +17093,7 @@ basé sur le code d'Inigo Quilez</translation>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="612"/>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="619"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="118"/>
@@ -16572,7 +17102,7 @@ basé sur le code d'Inigo Quilez</translation>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="592"/>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="659"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="259"/>
@@ -16592,12 +17122,12 @@ basé sur le code d'Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="335"/>
         <source>Beta angle offset:</source>
-        <translation>Décalage d'angle bêta :</translation>
+        <translation>Décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="398"/>
         <source>Alpha angle offset:</source>
-        <translation>Décalage d'angle alpha :</translation>
+        <translation>Décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="461"/>
@@ -16647,7 +17177,7 @@ basé sur le code d'Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="711"/>
         <source>reverse axis sign each iteration</source>
-        <translation>inverser le signe de l'axe à chaque itération</translation>
+        <translation>inverser le signe de l&apos;axe à chaque itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="731"/>
@@ -16687,12 +17217,12 @@ basé sur le code d'Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="1090"/>
         <source>Start Rotation at iteration:</source>
-        <translation>Démarrer la rotation à l'itération :</translation>
+        <translation>Démarrer la rotation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="1097"/>
         <source>Stop Rotation at iteration:</source>
-        <translation>Arrêter la rotation à l'itération :</translation>
+        <translation>Arrêter la rotation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="1243"/>
@@ -16710,12 +17240,12 @@ basé sur le code d'Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_plus_z.ui" line="151"/>
         <source>Beta angle offset:</source>
-        <translation>Décalage d'angle bêta :</translation>
+        <translation>Décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_plus_z.ui" line="158"/>
         <source>Alpha angle offset:</source>
-        <translation>Décalage d'angle alpha :</translation>
+        <translation>Décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_plus_z.ui" line="165"/>
@@ -16747,12 +17277,12 @@ Cadd :</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_plus_z.ui" line="433"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_plus_z.ui" line="466"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_plus_z.ui" line="487"/>
@@ -16797,14 +17327,14 @@ Cadd :</translation>
         <location filename="../formula/ui/mandelbulb_pow2_v1.ui" line="173"/>
         <location filename="../formula/ui/mandelbulb_pow2_v1.ui" line="278"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pow2_v1.ui" line="97"/>
         <location filename="../formula/ui/mandelbulb_pow2_v1.ui" line="199"/>
         <location filename="../formula/ui/mandelbulb_pow2_v1.ui" line="304"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pow2_v1.ui" line="147"/>
@@ -16855,7 +17385,7 @@ Cadd :</translation>
         <location filename="../formula/ui/mandelbulb_pow2_v2.ui" line="1112"/>
         <location filename="../formula/ui/mandelbulb_pow2_v2.ui" line="1356"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pow2_v2.ui" line="97"/>
@@ -16868,17 +17398,17 @@ Cadd :</translation>
         <location filename="../formula/ui/mandelbulb_pow2_v2.ui" line="1086"/>
         <location filename="../formula/ui/mandelbulb_pow2_v2.ui" line="1323"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pow2_v2.ui" line="137"/>
         <source>Switch Axis Order</source>
-        <translation>Permuter l'ordre des axes</translation>
+        <translation>Permuter l&apos;ordre des axes</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pow2_v2.ui" line="241"/>
         <source>Switch axis each iteration</source>
-        <translation>Permuter l'axe à chaque itération</translation>
+        <translation>Permuter l&apos;axe à chaque itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pow2_v2.ui" line="253"/>
@@ -17004,14 +17534,14 @@ Cadd :</translation>
         <location filename="../formula/ui/mandelbulb_pow2_v3.ui" line="238"/>
         <location filename="../formula/ui/mandelbulb_pow2_v3.ui" line="586"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pow2_v3.ui" line="84"/>
         <location filename="../formula/ui/mandelbulb_pow2_v3.ui" line="264"/>
         <location filename="../formula/ui/mandelbulb_pow2_v3.ui" line="612"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pow2_v3.ui" line="209"/>
@@ -17073,7 +17603,7 @@ Cadd :</translation>
         <location filename="../formula/ui/mandelbulb_pow2_v4.ui" line="1160"/>
         <location filename="../formula/ui/mandelbulb_pow2_v4.ui" line="1455"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pow2_v4.ui" line="80"/>
@@ -17087,7 +17617,7 @@ Cadd :</translation>
         <location filename="../formula/ui/mandelbulb_pow2_v4.ui" line="1186"/>
         <location filename="../formula/ui/mandelbulb_pow2_v4.ui" line="1481"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pow2_v4.ui" line="667"/>
@@ -17107,7 +17637,7 @@ Cadd :</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_pow2_v4.ui" line="1134"/>
         <source>add C orig point&amp;</source>
-        <translation>&amp;Ajouter C point d'origine</translation>
+        <translation>&amp;Ajouter C point d&apos;origine</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pow2_v4.ui" line="1213"/>
@@ -17169,7 +17699,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_pow2_v4.ui" line="1653"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pow2_v4.ui" line="1692"/>
@@ -17211,7 +17741,7 @@ Cpixel :</translation>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="617"/>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="624"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="125"/>
@@ -17220,7 +17750,7 @@ Cpixel :</translation>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="597"/>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="664"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="252"/>
@@ -17260,7 +17790,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="455"/>
         <source>Beta angle offset:</source>
-        <translation>Décalage d'angle bêta :</translation>
+        <translation>Décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="490"/>
@@ -17270,7 +17800,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="553"/>
         <source>Alpha angle offset:</source>
-        <translation>Décalage d'angle alpha :</translation>
+        <translation>Décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="565"/>
@@ -17285,7 +17815,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="716"/>
         <source>reverse axis sign each iteration</source>
-        <translation>inverser le signe de l'axe à chaque itération</translation>
+        <translation>inverser le signe de l&apos;axe à chaque itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="736"/>
@@ -17325,17 +17855,17 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="1095"/>
         <source>Start Rotation at iteration:</source>
-        <translation>Démarrer la rotation à l'itération :</translation>
+        <translation>Démarrer la rotation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="1102"/>
         <source>Stop Rotation at iteration:</source>
-        <translation>Arrêter la rotation à l'itération :</translation>
+        <translation>Arrêter la rotation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="1248"/>
         <source>Analytic D&amp;E tweak controls</source>
-        <translation>Contrôles d'ajustement D&amp;E analytique</translation>
+        <translation>Contrôles d&apos;ajustement D&amp;E analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="1333"/>
@@ -17371,7 +17901,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_pupuku.ui" line="35"/>
         <source>mandelbulb variation from fractal forums user Pupukuusikko</source>
-        <translation>variation de mandelbulb de l'utilisateur Pupukuusikko du forum fractal</translation>
+        <translation>variation de mandelbulb de l&apos;utilisateur Pupukuusikko du forum fractal</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pupuku.ui" line="42"/>
@@ -17386,7 +17916,7 @@ Cpixel :</translation>
         <location filename="../formula/ui/mandelbulb_pupuku.ui" line="966"/>
         <location filename="../formula/ui/mandelbulb_pupuku.ui" line="1190"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pupuku.ui" line="94"/>
@@ -17396,7 +17926,7 @@ Cpixel :</translation>
         <location filename="../formula/ui/mandelbulb_pupuku.ui" line="992"/>
         <location filename="../formula/ui/mandelbulb_pupuku.ui" line="1216"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pupuku.ui" line="174"/>
@@ -17411,7 +17941,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_pupuku.ui" line="457"/>
         <source>beta angle offset:</source>
-        <translation>décalage d'angle bêta :</translation>
+        <translation>décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pupuku.ui" line="464"/>
@@ -17426,7 +17956,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_pupuku.ui" line="478"/>
         <source>alpha angle offset:</source>
-        <translation>décalage d'angle alpha :</translation>
+        <translation>décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pupuku.ui" line="485"/>
@@ -17463,7 +17993,7 @@ de Julia :</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_pupuku.ui" line="1053"/>
         <source>Analytic D&amp;E tweak controls</source>
-        <translation>Contrôles d'ajustement D&amp;E analytique</translation>
+        <translation>Contrôles d&apos;ajustement D&amp;E analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pupuku.ui" line="1138"/>
@@ -17518,13 +18048,13 @@ de Julia :</translation>
         <location filename="../formula/ui/mandelbulb_quadrat.ui" line="157"/>
         <location filename="../formula/ui/mandelbulb_quadrat.ui" line="579"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_quadrat.ui" line="183"/>
         <location filename="../formula/ui/mandelbulb_quadrat.ui" line="605"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_quadrat.ui" line="238"/>
@@ -17536,7 +18066,7 @@ de Julia :</translation>
         <location filename="../formula/ui/mandelbulb_quadrat.ui" line="255"/>
         <location filename="../formula/ui/mandelbulb_quadrat.ui" line="796"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_quadrat.ui" line="444"/>
@@ -17596,7 +18126,7 @@ de Julia :</translation>
         <location filename="../formula/ui/mandelbulb_quat.ui" line="1115"/>
         <location filename="../formula/ui/mandelbulb_quat.ui" line="1304"/>
         <source>Start at iter. count:</source>
-        <translation>Démarrer au compteur d'itér. :</translation>
+        <translation>Démarrer au compteur d&apos;itér. :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_quat.ui" line="124"/>
@@ -17604,7 +18134,7 @@ de Julia :</translation>
         <location filename="../formula/ui/mandelbulb_quat.ui" line="696"/>
         <location filename="../formula/ui/mandelbulb_quat.ui" line="1284"/>
         <source>Stop at iter. count:</source>
-        <translation>Arrêter au compteur d'itér. :</translation>
+        <translation>Arrêter au compteur d&apos;itér. :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_quat.ui" line="133"/>
@@ -17697,7 +18227,7 @@ de Julia :</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_quat.ui" line="1549"/>
         <source>Alpha angle offset:</source>
-        <translation>Décalage d'angle alpha :</translation>
+        <translation>Décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_quat.ui" line="1584"/>
@@ -17712,7 +18242,7 @@ de Julia :</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_quat.ui" line="1598"/>
         <source>Beta angle offset:</source>
-        <translation>Décalage d'angle bêta :</translation>
+        <translation>Décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_quat.ui" line="1668"/>
@@ -17747,7 +18277,7 @@ de Julia :</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_quat.ui" line="1782"/>
         <source>reverse axis sign each iteration</source>
-        <translation>inverser le signe de l'axe à chaque itération</translation>
+        <translation>inverser le signe de l&apos;axe à chaque itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_quat.ui" line="1916"/>
@@ -17765,12 +18295,12 @@ de Julia :</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos.ui" line="110"/>
         <source>beta angle offset:</source>
-        <translation>décalage d'angle bêta :</translation>
+        <translation>décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos.ui" line="145"/>
         <source>alpha angle offset:</source>
-        <translation>décalage d'angle alpha :</translation>
+        <translation>décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos.ui" line="180"/>
@@ -17812,12 +18342,12 @@ constante :</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos.ui" line="600"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos.ui" line="626"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos.ui" line="651"/>
@@ -17850,12 +18380,12 @@ constante :</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v2.ui" line="204"/>
         <source>alpha angle offset:</source>
-        <translation>décalage d'angle alpha :</translation>
+        <translation>décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v2.ui" line="211"/>
         <source>beta angle offset:</source>
-        <translation>décalage d'angle bêta :</translation>
+        <translation>décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v2.ui" line="227"/>
@@ -17878,7 +18408,7 @@ constante :</translation>
         <location filename="../formula/ui/mandelbulb_sin_cos_v2.ui" line="516"/>
         <location filename="../formula/ui/mandelbulb_sin_cos_v2.ui" line="1019"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v2.ui" line="293"/>
@@ -17886,7 +18416,7 @@ constante :</translation>
         <location filename="../formula/ui/mandelbulb_sin_cos_v2.ui" line="542"/>
         <location filename="../formula/ui/mandelbulb_sin_cos_v2.ui" line="1045"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v2.ui" line="317"/>
@@ -17969,7 +18499,7 @@ multiply:</translation>
         <location filename="../formula/ui/mandelbulb_sin_cos_v3.ui" line="1080"/>
         <location filename="../formula/ui/mandelbulb_sin_cos_v3.ui" line="1679"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v3.ui" line="87"/>
@@ -17978,7 +18508,7 @@ multiply:</translation>
         <location filename="../formula/ui/mandelbulb_sin_cos_v3.ui" line="1106"/>
         <location filename="../formula/ui/mandelbulb_sin_cos_v3.ui" line="1705"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v3.ui" line="237"/>
@@ -18003,7 +18533,7 @@ multiply:</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v3.ui" line="477"/>
         <source>disable invert</source>
-        <translation>désactiver l'inversion</translation>
+        <translation>désactiver l&apos;inversion</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v3.ui" line="489"/>
@@ -18043,12 +18573,12 @@ multiply:</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v3.ui" line="733"/>
         <source>alpha angle offset:</source>
-        <translation>décalage d'angle alpha :</translation>
+        <translation>décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v3.ui" line="740"/>
         <source>beta angle offset:</source>
-        <translation>décalage d'angle bêta :</translation>
+        <translation>décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v3.ui" line="747"/>
@@ -18078,7 +18608,7 @@ multiply:</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v3.ui" line="865"/>
         <source>&amp;scale mode</source>
-        <translation>&amp;Mode d'échelle</translation>
+        <translation>&amp;Mode d&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v3.ui" line="1054"/>
@@ -18137,7 +18667,7 @@ multiply:</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v4.ui" line="35"/>
         <source>&amp;add sphere invert</source>
-        <translation>&amp;Ajouter l'inversion de sphère</translation>
+        <translation>&amp;Ajouter l&apos;inversion de sphère</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v4.ui" line="61"/>
@@ -18147,7 +18677,7 @@ multiply:</translation>
         <location filename="../formula/ui/mandelbulb_sin_cos_v4.ui" line="1147"/>
         <location filename="../formula/ui/mandelbulb_sin_cos_v4.ui" line="1659"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v4.ui" line="87"/>
@@ -18157,7 +18687,7 @@ multiply:</translation>
         <location filename="../formula/ui/mandelbulb_sin_cos_v4.ui" line="1173"/>
         <location filename="../formula/ui/mandelbulb_sin_cos_v4.ui" line="1685"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v4.ui" line="226"/>
@@ -18209,12 +18739,12 @@ scales</source>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v4.ui" line="599"/>
         <source>alpha angle offset:</source>
-        <translation>décalage d'angle alpha :</translation>
+        <translation>décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v4.ui" line="727"/>
         <source>beta angle offset:</source>
-        <translation>décalage d'angle bêta :</translation>
+        <translation>décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v4.ui" line="762"/>
@@ -18261,7 +18791,7 @@ scales</source>
         <source>function order of z.x, z.y and z.z:
 (swaps order each iteration)</source>
         <translation>ordre des fonctions de z.x, z.y et z.z :
-(permute l'ordre à chaque itération)</translation>
+(permute l&apos;ordre à chaque itération)</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v4.ui" line="1002"/>
@@ -18345,12 +18875,12 @@ multiply:</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_tails.ui" line="117"/>
         <source>beta angle offset:</source>
-        <translation>décalage d'angle bêta :</translation>
+        <translation>décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_tails.ui" line="152"/>
         <source>alpha angle offset:</source>
-        <translation>décalage d'angle alpha :</translation>
+        <translation>décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_tails.ui" line="187"/>
@@ -18397,12 +18927,12 @@ des queues</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_tails.ui" line="621"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_tails.ui" line="647"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_tails.ui" line="672"/>
@@ -18420,7 +18950,7 @@ des queues</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_tails_v2.ui" line="127"/>
         <source>alpha angle offset:</source>
-        <translation>décalage d'angle alpha :</translation>
+        <translation>décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_tails_v2.ui" line="134"/>
@@ -18430,7 +18960,7 @@ des queues</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_tails_v2.ui" line="141"/>
         <source>beta angle offset:</source>
-        <translation>décalage d'angle bêta :</translation>
+        <translation>décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_tails_v2.ui" line="208"/>
@@ -18456,13 +18986,13 @@ des queues</translation>
         <location filename="../formula/ui/mandelbulb_tails_v2.ui" line="366"/>
         <location filename="../formula/ui/mandelbulb_tails_v2.ui" line="720"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_tails_v2.ui" line="392"/>
         <location filename="../formula/ui/mandelbulb_tails_v2.ui" line="746"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_tails_v2.ui" line="416"/>
@@ -18517,17 +19047,17 @@ des queues</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_vary_power_v1.ui" line="73"/>
         <source>Finish varying at iteration:</source>
-        <translation>Fin de variation à l'itération :</translation>
+        <translation>Fin de variation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_vary_power_v1.ui" line="83"/>
         <source>Alpha angle offset:</source>
-        <translation>Décalage d'angle alpha :</translation>
+        <translation>Décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_vary_power_v1.ui" line="90"/>
         <source>Beta angle offset:</source>
-        <translation>Décalage d'angle bêta :</translation>
+        <translation>Décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_vary_power_v1.ui" line="97"/>
@@ -18537,7 +19067,7 @@ des queues</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_vary_power_v1.ui" line="104"/>
         <source>Start varying at iteration:</source>
-        <translation>Démarrer la variation à l'itération :</translation>
+        <translation>Démarrer la variation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_vary_power_v1.ui" line="235"/>
@@ -18555,12 +19085,12 @@ des queues</translation>
     <message>
         <location filename="../formula/ui/mandelcup.ui" line="166"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelcup.ui" line="173"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelcup.ui" line="190"/>
@@ -18570,7 +19100,7 @@ des queues</translation>
     <message>
         <location filename="../formula/ui/mandelcup.ui" line="225"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelcup.ui" line="267"/>
@@ -18639,7 +19169,7 @@ de c.x, c.y et c.z :</translation>
     <message>
         <location filename="../formula/ui/mandelcup.ui" line="632"/>
         <source>Analytic D&amp;E tweak controls</source>
-        <translation>Contrôles d'ajustement D&amp;E analytique</translation>
+        <translation>Contrôles d&apos;ajustement D&amp;E analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelcup.ui" line="717"/>
@@ -18686,7 +19216,7 @@ de c.x, c.y et c.z :</translation>
     <message>
         <location filename="../formula/ui/mandelnest.ui" line="177"/>
         <source>shift:</source>
-        <translation>décalage :</translation>
+        <translation>décalage&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelnest.ui" line="221"/>
@@ -18696,12 +19226,12 @@ de c.x, c.y et c.z :</translation>
     <message>
         <location filename="../formula/ui/mandelnest.ui" line="270"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelnest.ui" line="277"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelnest.ui" line="312"/>
@@ -18750,13 +19280,13 @@ de c.x, c.y et c.z :</translation>
         <location filename="../formula/ui/mandelnest4d.ui" line="64"/>
         <location filename="../formula/ui/mandelnest4d.ui" line="1017"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelnest4d.ui" line="97"/>
         <location filename="../formula/ui/mandelnest4d.ui" line="1024"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelnest4d.ui" line="106"/>
@@ -18814,7 +19344,7 @@ de c.x, c.y et c.z :</translation>
     <message>
         <location filename="../formula/ui/mandelnest4d.ui" line="965"/>
         <source>shift:</source>
-        <translation>décalage :</translation>
+        <translation>décalage&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelnest4d.ui" line="972"/>
@@ -18970,7 +19500,7 @@ constante :</translation>
     <message>
         <location filename="../formula/ui/mandelnest_v2.ui" line="601"/>
         <source>shift:</source>
-        <translation>décalage :</translation>
+        <translation>décalage&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelnest_v2.ui" line="622"/>
@@ -18990,12 +19520,12 @@ constante :</translation>
     <message>
         <location filename="../formula/ui/mandelnest_v2.ui" line="723"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelnest_v2.ui" line="730"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelnest_v2.ui" line="839"/>
@@ -19048,12 +19578,12 @@ constante :</translation>
     <message>
         <location filename="../formula/ui/mandeltorus.ui" line="67"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandeltorus.ui" line="106"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandeltorus.ui" line="156"/>
@@ -19126,12 +19656,12 @@ constante :</translation>
     <message>
         <location filename="../formula/ui/mandeltorus_v2.ui" line="67"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandeltorus_v2.ui" line="106"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandeltorus_v2.ui" line="156"/>
@@ -19166,12 +19696,12 @@ constante :</translation>
     <message>
         <location filename="../formula/ui/mandeltorus_v2.ui" line="376"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandeltorus_v2.ui" line="411"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandeltorus_v2.ui" line="431"/>
@@ -19259,12 +19789,12 @@ constante :</translation>
     <message>
         <location filename="../formula/ui/menger3.ui" line="579"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger3.ui" line="605"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger3.ui" line="742"/>
@@ -19330,7 +19860,7 @@ offset:</translation>
         <location filename="../formula/ui/menger4d.ui" line="811"/>
         <location filename="../formula/ui/menger4d.ui" line="1212"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger4d.ui" line="81"/>
@@ -19338,7 +19868,7 @@ offset:</translation>
         <location filename="../formula/ui/menger4d.ui" line="837"/>
         <location filename="../formula/ui/menger4d.ui" line="1238"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger4d.ui" line="256"/>
@@ -19358,7 +19888,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/menger4d.ui" line="766"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger4d.ui" line="785"/>
@@ -19380,7 +19910,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/menger4d.ui" line="939"/>
         <source>i&amp;teration weight</source>
-        <translation>poids d'&amp;itération</translation>
+        <translation>poids d&apos;&amp;itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger4d.ui" line="963"/>
@@ -19448,7 +19978,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/menger4d_mod1.ui" line="134"/>
         <source>axis slope:</source>
-        <translation>pente de l'axe :</translation>
+        <translation>pente de l&apos;axe :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger4d_mod1.ui" line="141"/>
@@ -19468,7 +19998,7 @@ offset:</translation>
         <location filename="../formula/ui/menger4d_mod1.ui" line="1031"/>
         <location filename="../formula/ui/menger4d_mod1.ui" line="1460"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger4d_mod1.ui" line="227"/>
@@ -19477,7 +20007,7 @@ offset:</translation>
         <location filename="../formula/ui/menger4d_mod1.ui" line="1057"/>
         <location filename="../formula/ui/menger4d_mod1.ui" line="1486"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger4d_mod1.ui" line="402"/>
@@ -19497,7 +20027,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/menger4d_mod1.ui" line="909"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger4d_mod1.ui" line="1005"/>
@@ -19534,7 +20064,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/menger4d_mod1.ui" line="1187"/>
         <source>i&amp;teration weight</source>
-        <translation>poids d'&amp;itération</translation>
+        <translation>poids d&apos;&amp;itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger4d_mod1.ui" line="1211"/>
@@ -19601,7 +20131,7 @@ offset:</translation>
         <location filename="../formula/ui/menger4d_mod2.ui" line="1281"/>
         <location filename="../formula/ui/menger4d_mod2.ui" line="1536"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger4d_mod2.ui" line="87"/>
@@ -19610,7 +20140,7 @@ offset:</translation>
         <location filename="../formula/ui/menger4d_mod2.ui" line="1307"/>
         <location filename="../formula/ui/menger4d_mod2.ui" line="1562"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger4d_mod2.ui" line="109"/>
@@ -19647,7 +20177,7 @@ du domaine</translation>
     <message>
         <location filename="../formula/ui/menger4d_mod2.ui" line="828"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger4d_mod2.ui" line="863"/>
@@ -19666,7 +20196,7 @@ décalage :</translation>
         <source>axis
 scale:</source>
         <translation>échelle
-d'axe :</translation>
+d&apos;axe :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger4d_mod2.ui" line="1208"/>
@@ -19725,13 +20255,13 @@ d'axe :</translation>
         <location filename="../formula/ui/menger_chebyshev.ui" line="87"/>
         <location filename="../formula/ui/menger_chebyshev.ui" line="211"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_chebyshev.ui" line="94"/>
         <location filename="../formula/ui/menger_chebyshev.ui" line="218"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_chebyshev.ui" line="143"/>
@@ -19803,12 +20333,12 @@ Décalage :</translation>
     <message>
         <location filename="../formula/ui/menger_chebyshev.ui" line="867"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_chebyshev.ui" line="893"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_chebyshev.ui" line="1030"/>
@@ -19833,7 +20363,7 @@ Décalage :</translation>
         <location filename="../formula/ui/menger_cross_kifs.ui" line="888"/>
         <location filename="../formula/ui/menger_cross_kifs.ui" line="1315"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_cross_kifs.ui" line="71"/>
@@ -19845,7 +20375,7 @@ Décalage :</translation>
         <location filename="../formula/ui/menger_cross_kifs.ui" line="849"/>
         <location filename="../formula/ui/menger_cross_kifs.ui" line="1322"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_cross_kifs.ui" line="119"/>
@@ -19951,12 +20481,12 @@ Décalage :</translation>
     <message>
         <location filename="../formula/ui/menger_cross_kifs.ui" line="1495"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_cross_kifs.ui" line="1521"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_cross_kifs.ui" line="1576"/>
@@ -19997,7 +20527,7 @@ Décalage :</translation>
         <location filename="../formula/ui/menger_cross_mod1.ui" line="795"/>
         <location filename="../formula/ui/menger_cross_mod1.ui" line="981"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_cross_mod1.ui" line="84"/>
@@ -20005,7 +20535,7 @@ Décalage :</translation>
         <location filename="../formula/ui/menger_cross_mod1.ui" line="821"/>
         <location filename="../formula/ui/menger_cross_mod1.ui" line="1007"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_cross_mod1.ui" line="106"/>
@@ -20071,7 +20601,7 @@ Décalage :</translation>
     <message>
         <location filename="../formula/ui/menger_cross_mod1.ui" line="750"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_cross_mod1.ui" line="757"/>
@@ -20129,7 +20659,7 @@ Décalage :</translation>
     <message>
         <location filename="../formula/ui/menger_ifs_mb3d.ui" line="96"/>
         <source>Scale Vary:</source>
-        <translation>Variation d'échelle :</translation>
+        <translation>Variation d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_ifs_mb3d.ui" line="131"/>
@@ -20230,14 +20760,14 @@ Décalage :</translation>
         <location filename="../formula/ui/menger_middle_mod.ui" line="882"/>
         <location filename="../formula/ui/menger_middle_mod.ui" line="1091"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="97"/>
         <location filename="../formula/ui/menger_middle_mod.ui" line="697"/>
         <location filename="../formula/ui/menger_middle_mod.ui" line="1111"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="307"/>
@@ -20300,7 +20830,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="889"/>
         <source>Stop at Iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="916"/>
@@ -20335,12 +20865,12 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="1506"/>
         <source>Start scale at iteration:</source>
-        <translation>Démarrer l'échelle à l'itération :</translation>
+        <translation>Démarrer l&apos;échelle à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="1513"/>
         <source>Stop scale at iteration:</source>
-        <translation>Arrêter l'échelle à l'itération :</translation>
+        <translation>Arrêter l&apos;échelle à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="1581"/>
@@ -20355,22 +20885,22 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="1614"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="1637"/>
         <source>Stop Scale at iteration:</source>
-        <translation>Arrêter l'échelle à l'itération :</translation>
+        <translation>Arrêter l&apos;échelle à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="1644"/>
         <source>Start Scale at iteration:</source>
-        <translation>Démarrer l'échelle à l'itération :</translation>
+        <translation>Démarrer l&apos;échelle à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="1721"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="1750"/>
@@ -20385,7 +20915,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="1809"/>
         <source>enable var&amp;y scale mode B</source>
-        <translation>activer le mode B de var&amp;iation d'échelle</translation>
+        <translation>activer le mode B de var&amp;iation d&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="1844"/>
@@ -20435,12 +20965,12 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="2236"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="2262"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="2373"/>
@@ -20496,14 +21026,14 @@ postérieur :</translation>
         <location filename="../formula/ui/menger_mod1.ui" line="591"/>
         <location filename="../formula/ui/menger_mod1.ui" line="999"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_mod1.ui" line="324"/>
         <location filename="../formula/ui/menger_mod1.ui" line="611"/>
         <location filename="../formula/ui/menger_mod1.ui" line="1025"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_mod1.ui" line="565"/>
@@ -20523,7 +21053,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/menger_mod1.ui" line="762"/>
         <source>I&amp;teration Weight</source>
-        <translation>Poids d'&amp;itération</translation>
+        <translation>Poids d&apos;&amp;itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_mod1.ui" line="792"/>
@@ -20585,7 +21115,7 @@ postérieur :</translation>
         <location filename="../formula/ui/menger_octo.ui" line="1235"/>
         <location filename="../formula/ui/menger_octo.ui" line="1398"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_octo.ui" line="53"/>
@@ -20594,7 +21124,7 @@ postérieur :</translation>
         <location filename="../formula/ui/menger_octo.ui" line="1215"/>
         <location filename="../formula/ui/menger_octo.ui" line="1418"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_octo.ui" line="121"/>
@@ -20672,7 +21202,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/menger_octo.ui" line="823"/>
         <source>Curvi function (disable to use linear slopes only)</source>
-        <translation>Fonction Curvi (désactiver pour n'utiliser que des pentes linéaires)</translation>
+        <translation>Fonction Curvi (désactiver pour n&apos;utiliser que des pentes linéaires)</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_octo.ui" line="876"/>
@@ -20728,7 +21258,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/menger_octo.ui" line="1129"/>
         <source>Axis Slope:</source>
-        <translation>Pente de l'axe :</translation>
+        <translation>Pente de l&apos;axe :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_octo.ui" line="1171"/>
@@ -20753,12 +21283,12 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/menger_octo.ui" line="1627"/>
         <source>Menger Scale Factor:</source>
-        <translation>Facteur d'échelle de Menger :</translation>
+        <translation>Facteur d&apos;échelle de Menger :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_octo.ui" line="1723"/>
         <source>I&amp;teration Weight</source>
-        <translation>Poids d'&amp;itération</translation>
+        <translation>Poids d&apos;&amp;itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_octo.ui" line="1753"/>
@@ -20803,12 +21333,12 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/menger_octo.ui" line="1960"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_octo.ui" line="1986"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_octo.ui" line="2123"/>
@@ -20826,12 +21356,12 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/menger_poly_fold.ui" line="80"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_poly_fold.ui" line="112"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_poly_fold.ui" line="123"/>
@@ -20926,12 +21456,12 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/menger_poly_fold.ui" line="1076"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_poly_fold.ui" line="1102"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_poly_fold.ui" line="1239"/>
@@ -20955,7 +21485,7 @@ décalage :</translation>
         <location filename="../formula/ui/menger_prism_shape.ui" line="1890"/>
         <location filename="../formula/ui/menger_prism_shape.ui" line="2468"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_prism_shape.ui" line="81"/>
@@ -20966,7 +21496,7 @@ décalage :</translation>
         <location filename="../formula/ui/menger_prism_shape.ui" line="1916"/>
         <location filename="../formula/ui/menger_prism_shape.ui" line="2494"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_prism_shape.ui" line="108"/>
@@ -21114,7 +21644,7 @@ décalage :</translation>
         <location filename="../formula/ui/menger_prism_shape2.ui" line="2708"/>
         <location filename="../formula/ui/menger_prism_shape2.ui" line="3286"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_prism_shape2.ui" line="76"/>
@@ -21127,7 +21657,7 @@ décalage :</translation>
         <location filename="../formula/ui/menger_prism_shape2.ui" line="2734"/>
         <location filename="../formula/ui/menger_prism_shape2.ui" line="3312"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_prism_shape2.ui" line="128"/>
@@ -21533,7 +22063,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/menger_pwr2_poly.ui" line="1277"/>
         <source>Menger Scale Factor:</source>
-        <translation>Facteur d'échelle de Menger :</translation>
+        <translation>Facteur d&apos;échelle de Menger :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_pwr2_poly.ui" line="1291"/>
@@ -21548,12 +22078,12 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/menger_pwr2_poly.ui" line="1418"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_pwr2_poly.ui" line="1438"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_pwr2_poly.ui" line="1623"/>
@@ -21590,7 +22120,7 @@ décalage :</translation>
         <location filename="../formula/ui/menger_pyramid.ui" line="1272"/>
         <location filename="../formula/ui/menger_pyramid.ui" line="1496"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_pyramid.ui" line="87"/>
@@ -21599,7 +22129,7 @@ décalage :</translation>
         <location filename="../formula/ui/menger_pyramid.ui" line="1298"/>
         <location filename="../formula/ui/menger_pyramid.ui" line="1522"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_pyramid.ui" line="133"/>
@@ -21647,7 +22177,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/menger_pyramid.ui" line="824"/>
         <source>angle scale</source>
-        <translation>échelle d'angle</translation>
+        <translation>échelle d&apos;angle</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_pyramid.ui" line="840"/>
@@ -21672,7 +22202,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/menger_pyramid.ui" line="936"/>
         <source>stretch angle</source>
-        <translation>angle d'étirement</translation>
+        <translation>angle d&apos;étirement</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_pyramid.ui" line="1032"/>
@@ -21763,18 +22293,18 @@ décalage :</translation>
         <location filename="../formula/ui/menger_pyramid.ui" line="1722"/>
         <location filename="../formula/ui/menger_pyramid.ui" line="2330"/>
         <source>start at iteration k:</source>
-        <translation>démarrer à l'itération k :</translation>
+        <translation>démarrer à l&apos;itération k :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_pyramid.ui" line="1748"/>
         <location filename="../formula/ui/menger_pyramid.ui" line="2356"/>
         <source>stop at iteration k:</source>
-        <translation>arrêter à l'itération k :</translation>
+        <translation>arrêter à l&apos;itération k :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_pyramid.ui" line="2027"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_pyramid.ui" line="2039"/>
@@ -21852,17 +22382,17 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/menger_smooth.ui" line="293"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_smooth.ui" line="300"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_smooth.ui" line="424"/>
         <source>&amp;Iteration Weight</source>
-        <translation>&amp;Poids d'itération</translation>
+        <translation>&amp;Poids d&apos;itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_smooth.ui" line="448"/>
@@ -21915,7 +22445,7 @@ décalage :</translation>
         <location filename="../formula/ui/menger_smooth_chebyshev.ui" line="1086"/>
         <location filename="../formula/ui/menger_smooth_chebyshev.ui" line="1285"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_smooth_chebyshev.ui" line="70"/>
@@ -21925,7 +22455,7 @@ décalage :</translation>
         <location filename="../formula/ui/menger_smooth_chebyshev.ui" line="1112"/>
         <location filename="../formula/ui/menger_smooth_chebyshev.ui" line="1311"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_smooth_chebyshev.ui" line="125"/>
@@ -22063,13 +22593,13 @@ de décalage :</translation>
         <location filename="../formula/ui/menger_smooth_mod1.ui" line="545"/>
         <location filename="../formula/ui/menger_smooth_mod1.ui" line="767"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_smooth_mod1.ui" line="565"/>
         <location filename="../formula/ui/menger_smooth_mod1.ui" line="747"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_smooth_mod1.ui" line="705"/>
@@ -22084,7 +22614,7 @@ de décalage :</translation>
     <message>
         <location filename="../formula/ui/menger_smooth_mod1.ui" line="898"/>
         <source>Iteration Wei&amp;ght</source>
-        <translation>Poids d'&amp;itération</translation>
+        <translation>Poids d&apos;&amp;itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_smooth_mod1.ui" line="922"/>
@@ -22142,12 +22672,12 @@ de décalage :</translation>
     <message>
         <location filename="../formula/ui/menger_sponge.ui" line="103"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_sponge.ui" line="129"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_sponge.ui" line="266"/>
@@ -22175,7 +22705,7 @@ de décalage :</translation>
     <message>
         <location filename="../formula/ui/menger_v2.ui" line="232"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v2.ui" line="258"/>
@@ -22202,7 +22732,7 @@ de décalage :</translation>
     <message>
         <location filename="../formula/ui/menger_v2.ui" line="383"/>
         <source>Menger Sponge Iteration Count:</source>
-        <translation>Nombre d'itérations Menger Sponge :</translation>
+        <translation>Nombre d&apos;itérations Menger Sponge :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v2.ui" line="426"/>
@@ -22265,12 +22795,12 @@ de décalage :</translation>
     <message>
         <location filename="../formula/ui/menger_v3.ui" line="242"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v3.ui" line="268"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v3.ui" line="308"/>
@@ -22290,7 +22820,7 @@ de décalage :</translation>
     <message>
         <location filename="../formula/ui/menger_v3.ui" line="393"/>
         <source>Menger Sponge iteration count &quot;k&quot;:</source>
-        <translation>Compteur d'itérations Menger Sponge &quot;k&quot; :</translation>
+        <translation>Compteur d&apos;itérations Menger Sponge &quot;k&quot; :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v3.ui" line="436"/>
@@ -22351,7 +22881,7 @@ de décalage :</translation>
     <message>
         <location filename="../formula/ui/menger_v3.ui" line="1114"/>
         <source>(may need to increase radius)</source>
-        <translation>(peut nécessiter d'augmenter le rayon)</translation>
+        <translation>(peut nécessiter d&apos;augmenter le rayon)</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v3.ui" line="1128"/>
@@ -22400,7 +22930,7 @@ de décalage :</translation>
         <location filename="../formula/ui/menger_v4.ui" line="1228"/>
         <location filename="../formula/ui/menger_v4.ui" line="1884"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v4.ui" line="84"/>
@@ -22411,7 +22941,7 @@ de décalage :</translation>
         <location filename="../formula/ui/menger_v4.ui" line="1254"/>
         <location filename="../formula/ui/menger_v4.ui" line="1904"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v4.ui" line="244"/>
@@ -22428,7 +22958,7 @@ de décalage :</translation>
         <location filename="../formula/ui/menger_v4.ui" line="332"/>
         <location filename="../formula/ui/menger_v4.ui" line="1162"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v4.ui" line="381"/>
@@ -22479,7 +23009,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/menger_v4.ui" line="1202"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v4.ui" line="1309"/>
@@ -22533,7 +23063,7 @@ offset:</translation>
         <location filename="../formula/ui/menger_v5.ui" line="1228"/>
         <location filename="../formula/ui/menger_v5.ui" line="1874"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v5.ui" line="84"/>
@@ -22544,7 +23074,7 @@ offset:</translation>
         <location filename="../formula/ui/menger_v5.ui" line="1254"/>
         <location filename="../formula/ui/menger_v5.ui" line="1894"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v5.ui" line="244"/>
@@ -22561,7 +23091,7 @@ offset:</translation>
         <location filename="../formula/ui/menger_v5.ui" line="332"/>
         <location filename="../formula/ui/menger_v5.ui" line="1162"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v5.ui" line="381"/>
@@ -22612,7 +23142,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/menger_v5.ui" line="1202"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v5.ui" line="1309"/>
@@ -22670,12 +23200,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/menger_v6.ui" line="74"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v6.ui" line="100"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v6.ui" line="202"/>
@@ -22725,7 +23255,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/menger_v6.ui" line="745"/>
         <source>Menger Sponge iteration count &quot;k&quot;:</source>
-        <translation>Compteur d'itérations Menger Sponge &quot;k&quot; :</translation>
+        <translation>Compteur d&apos;itérations Menger Sponge &quot;k&quot; :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v6.ui" line="788"/>
@@ -22787,8 +23317,8 @@ offset:</translation>
         <source>When run as a single formula, set maximum number
 of iterations to 1 on the Render Engine tab
 Use small ray step multiplier settings</source>
-        <translation>Lorsqu'elle est utilisée comme formule unique, régler le nombre maximum
-d'itérations à 1 dans l'onglet Moteur de rendu
+        <translation>Lorsqu&apos;elle est utilisée comme formule unique, régler le nombre maximum
+d&apos;itérations à 1 dans l&apos;onglet Moteur de rendu
 Utiliser de petits multiplicateurs de pas de rayon</translation>
     </message>
     <message>
@@ -22823,7 +23353,7 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
         <location filename="../formula/ui/menger_v7.ui" line="1739"/>
         <location filename="../formula/ui/menger_v7.ui" line="2346"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v7.ui" line="219"/>
@@ -22837,7 +23367,7 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
         <location filename="../formula/ui/menger_v7.ui" line="1765"/>
         <location filename="../formula/ui/menger_v7.ui" line="2353"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v7.ui" line="330"/>
@@ -23033,7 +23563,7 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
         <location filename="../formula/ui/mix_pinski4d.ui" line="406"/>
         <location filename="../formula/ui/mix_pinski4d.ui" line="723"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mix_pinski4d.ui" line="91"/>
@@ -23041,7 +23571,7 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
         <location filename="../formula/ui/mix_pinski4d.ui" line="413"/>
         <location filename="../formula/ui/mix_pinski4d.ui" line="690"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/mix_pinski4d.ui" line="105"/>
@@ -23089,12 +23619,12 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/modulus_mandelbulb.ui" line="124"/>
         <source>Beta angle offset:</source>
-        <translation>Décalage d'angle bêta :</translation>
+        <translation>Décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/modulus_mandelbulb.ui" line="131"/>
         <source>Alpha angle offset:</source>
-        <translation>Décalage d'angle alpha :</translation>
+        <translation>Décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/modulus_mandelbulb.ui" line="138"/>
@@ -23125,7 +23655,7 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/msltoe_donut.ui" line="40"/>
         <source>Ring thickness:</source>
-        <translation>Épaisseur de l'anneau :</translation>
+        <translation>Épaisseur de l&apos;anneau :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_donut.ui" line="47"/>
@@ -23135,12 +23665,12 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/msltoe_donut.ui" line="138"/>
         <source>Ring number:</source>
-        <translation>Numéro d'anneau :</translation>
+        <translation>Numéro d&apos;anneau :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_donut.ui" line="173"/>
         <source>Ring radius:</source>
-        <translation>Rayon de l'anneau :</translation>
+        <translation>Rayon de l&apos;anneau :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_donut.ui" line="182"/>
@@ -23257,12 +23787,12 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod.ui" line="520"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod.ui" line="533"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod.ui" line="579"/>
@@ -23272,7 +23802,7 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod.ui" line="586"/>
         <source>Enable Analytic DE Vector tweak</source>
-        <translation>&amp;Activer l'ajustement du vecteur DE analytique</translation>
+        <translation>&amp;Activer l&apos;ajustement du vecteur DE analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod.ui" line="626"/>
@@ -23383,17 +23913,17 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod3.ui" line="543"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod3.ui" line="550"/>
         <source>Stop at Iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod3.ui" line="572"/>
         <source>Enable Analytic DE Vector tweak</source>
-        <translation>&amp;Activer l'ajustement du vecteur DE analytique</translation>
+        <translation>&amp;Activer l&apos;ajustement du vecteur DE analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod3.ui" line="582"/>
@@ -23453,17 +23983,17 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod4.ui" line="511"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod4.ui" line="518"/>
         <source>stop at Iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod4.ui" line="540"/>
         <source>Enable Analytic DE Vector tweak</source>
-        <translation>&amp;Activer l'ajustement du vecteur DE analytique</translation>
+        <translation>&amp;Activer l&apos;ajustement du vecteur DE analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod4.ui" line="550"/>
@@ -23504,12 +24034,12 @@ Cpixel :</translation>
         <location filename="../formula/ui/msltoe_sym3_mod5.ui" line="689"/>
         <location filename="../formula/ui/msltoe_sym3_mod5.ui" line="910"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod5.ui" line="94"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod5.ui" line="204"/>
@@ -23540,14 +24070,14 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod5.ui" line="445"/>
         <source>&amp;PolyFold iteration controls (add/subtract polyfold integer)</source>
-        <translation>&amp;Contrôles d'itération PolyFold (ajouter/soustraire l'entier polyfold)</translation>
+        <translation>&amp;Contrôles d&apos;itération PolyFold (ajouter/soustraire l&apos;entier polyfold)</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod5.ui" line="500"/>
         <location filename="../formula/ui/msltoe_sym3_mod5.ui" line="696"/>
         <location filename="../formula/ui/msltoe_sym3_mod5.ui" line="917"/>
         <source>stop at Iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod5.ui" line="527"/>
@@ -23594,7 +24124,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod5.ui" line="1030"/>
         <source>Enable Analytic DE Vector tweak</source>
-        <translation>&amp;Activer l'ajustement du vecteur DE analytique</translation>
+        <translation>&amp;Activer l&apos;ajustement du vecteur DE analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod5.ui" line="1040"/>
@@ -23638,7 +24168,7 @@ Cpixel :</translation>
         <location filename="../formula/ui/msltoe_sym3_mod6.ui" line="1077"/>
         <location filename="../formula/ui/msltoe_sym3_mod6.ui" line="1297"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod6.ui" line="90"/>
@@ -23648,7 +24178,7 @@ Cpixel :</translation>
         <location filename="../formula/ui/msltoe_sym3_mod6.ui" line="942"/>
         <location filename="../formula/ui/msltoe_sym3_mod6.ui" line="1084"/>
         <source>stop at Iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod6.ui" line="203"/>
@@ -23674,7 +24204,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod6.ui" line="338"/>
         <source>&amp;PolyFold iteration controls (add/subtract polyfold integer)</source>
-        <translation>&amp;Contrôles d'itération PolyFold (ajouter/soustraire l'entier polyfold)</translation>
+        <translation>&amp;Contrôles d&apos;itération PolyFold (ajouter/soustraire l&apos;entier polyfold)</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod6.ui" line="420"/>
@@ -23727,7 +24257,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod6.ui" line="1055"/>
         <source>Enable Analytic DE Vector tweak</source>
-        <translation>&amp;Activer l'ajustement du vecteur DE analytique</translation>
+        <translation>&amp;Activer l&apos;ajustement du vecteur DE analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod6.ui" line="1065"/>
@@ -23767,7 +24297,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod6.ui" line="1323"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod6.ui" line="1378"/>
@@ -23802,7 +24332,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod6.ui" line="1502"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod6.ui" line="1538"/>
@@ -23899,14 +24429,14 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/msltoe_sym4_mod1.ui" line="74"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym4_mod1.ui" line="94"/>
         <location filename="../formula/ui/msltoe_sym4_mod1.ui" line="742"/>
         <location filename="../formula/ui/msltoe_sym4_mod1.ui" line="938"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym4_mod1.ui" line="129"/>
@@ -23952,13 +24482,13 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/msltoe_sym4_mod1.ui" line="694"/>
         <source>&amp;polyFold iteration controls (add/subtract polyfold integer)</source>
-        <translation>&amp;Contrôles d'itération polyFold (ajouter/soustraire l'entier polyfold)</translation>
+        <translation>&amp;Contrôles d&apos;itération polyFold (ajouter/soustraire l&apos;entier polyfold)</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym4_mod1.ui" line="749"/>
         <location filename="../formula/ui/msltoe_sym4_mod1.ui" line="945"/>
         <source>stop at Iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym4_mod1.ui" line="776"/>
@@ -23968,7 +24498,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/msltoe_sym4_mod1.ui" line="812"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym4_mod1.ui" line="847"/>
@@ -24038,12 +24568,12 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/msltoe_toroidal.ui" line="67"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_toroidal.ui" line="106"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_toroidal.ui" line="156"/>
@@ -24126,12 +24656,12 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/msltoe_toroidal_multi.ui" line="67"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_toroidal_multi.ui" line="106"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_toroidal_multi.ui" line="156"/>
@@ -24176,7 +24706,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/msltoe_toroidal_multi.ui" line="422"/>
         <source>Alpha angle offset:</source>
-        <translation>Décalage d'angle alpha :</translation>
+        <translation>Décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_toroidal_multi.ui" line="429"/>
@@ -24191,7 +24721,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/msltoe_toroidal_multi.ui" line="555"/>
         <source>Beta angle offset:</source>
-        <translation>Décalage d'angle bêta :</translation>
+        <translation>Décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_toroidal_multi.ui" line="572"/>
@@ -24265,13 +24795,13 @@ Cpixel :</translation>
         <location filename="../formula/ui/msltoe_toroidal_v2.ui" line="64"/>
         <location filename="../formula/ui/msltoe_toroidal_v2.ui" line="419"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_toroidal_v2.ui" line="90"/>
         <location filename="../formula/ui/msltoe_toroidal_v2.ui" line="445"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_toroidal_v2.ui" line="182"/>
@@ -24297,7 +24827,7 @@ Cpixel :</translation>
         <location filename="../formula/ui/msltoe_toroidal_v2.ui" line="326"/>
         <location filename="../formula/ui/msltoe_toroidal_v2.ui" line="721"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_toroidal_v2.ui" line="369"/>
@@ -24355,7 +24885,7 @@ Cpixel :</translation>
         <location filename="../formula/ui/msltoe_toroidal_v3.ui" line="1189"/>
         <location filename="../formula/ui/msltoe_toroidal_v3.ui" line="1327"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_toroidal_v3.ui" line="93"/>
@@ -24365,7 +24895,7 @@ Cpixel :</translation>
         <location filename="../formula/ui/msltoe_toroidal_v3.ui" line="1218"/>
         <location filename="../formula/ui/msltoe_toroidal_v3.ui" line="1353"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_toroidal_v3.ui" line="185"/>
@@ -24376,7 +24906,7 @@ Cpixel :</translation>
         <location filename="../formula/ui/msltoe_toroidal_v3.ui" line="224"/>
         <location filename="../formula/ui/msltoe_toroidal_v3.ui" line="1099"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_toroidal_v3.ui" line="290"/>
@@ -24396,7 +24926,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/msltoe_toroidal_v3.ui" line="430"/>
         <source>Beta angle offset:</source>
-        <translation>Décalage d'angle bêta :</translation>
+        <translation>Décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_toroidal_v3.ui" line="437"/>
@@ -24580,7 +25110,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/newton_pow3.ui" line="433"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/newton_pow3.ui" line="473"/>
@@ -24593,12 +25123,12 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/octahedron.ui" line="72"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/octahedron.ui" line="79"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/octahedron.ui" line="159"/>
@@ -24707,7 +25237,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian.ui" line="38"/>
         <source>Note 1): The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Note 1) : la condition de terminaison est atteinte quand l'itération atteint Maxiter.</translation>
+        <translation>Note 1) : la condition de terminaison est atteinte quand l&apos;itération atteint Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian.ui" line="48"/>
@@ -24729,7 +25259,7 @@ Cpixel :</translation>
         <location filename="../formula/ui/pseudo_kleinian.ui" line="1933"/>
         <location filename="../formula/ui/pseudo_kleinian.ui" line="2154"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian.ui" line="110"/>
@@ -24741,7 +25271,7 @@ Cpixel :</translation>
         <location filename="../formula/ui/pseudo_kleinian.ui" line="1959"/>
         <location filename="../formula/ui/pseudo_kleinian.ui" line="2180"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian.ui" line="338"/>
@@ -24885,7 +25415,7 @@ inversé</translation>
         <location filename="../formula/ui/pseudo_kleinian.ui" line="2342"/>
         <location filename="../formula/ui/pseudo_kleinian.ui" line="2500"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian.ui" line="2283"/>
@@ -24925,7 +25455,7 @@ inversé</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian4d.ui" line="35"/>
         <source>Note 1): SET MAXITER. The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Note 1) : DÉFINIR MAXITER. La condition de terminaison est atteinte quand l'itération atteint Maxiter.</translation>
+        <translation>Note 1) : DÉFINIR MAXITER. La condition de terminaison est atteinte quand l&apos;itération atteint Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian4d.ui" line="45"/>
@@ -24940,12 +25470,12 @@ inversé</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian4d.ui" line="110"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian4d.ui" line="117"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian4d.ui" line="383"/>
@@ -24977,7 +25507,7 @@ postérieur :</translation>
         <location filename="../formula/ui/pseudo_kleinian4d.ui" line="2222"/>
         <location filename="../formula/ui/pseudo_kleinian4d.ui" line="2481"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian4d.ui" line="666"/>
@@ -24987,7 +25517,7 @@ postérieur :</translation>
         <location filename="../formula/ui/pseudo_kleinian4d.ui" line="2248"/>
         <location filename="../formula/ui/pseudo_kleinian4d.ui" line="2449"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian4d.ui" line="675"/>
@@ -25059,7 +25589,7 @@ de boîte :</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian4d.ui" line="1675"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian4d.ui" line="1872"/>
@@ -25117,7 +25647,7 @@ de boîte :</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod1.ui" line="35"/>
         <source>Note 1): SET MAXITER. The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Note 1) : DÉFINIR MAXITER. La condition de terminaison est atteinte quand l'itération atteint Maxiter.</translation>
+        <translation>Note 1) : DÉFINIR MAXITER. La condition de terminaison est atteinte quand l&apos;itération atteint Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod1.ui" line="45"/>
@@ -25127,7 +25657,7 @@ de boîte :</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod1.ui" line="55"/>
         <source>Note 3): Disable Menger Sponge option for pseudo kleinian only</source>
-        <translation>Note 3) : désactiver l'option Menger Sponge pour le pseudo kleinian uniquement</translation>
+        <translation>Note 3) : désactiver l&apos;option Menger Sponge pour le pseudo kleinian uniquement</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod1.ui" line="68"/>
@@ -25145,7 +25675,7 @@ de boîte :</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod1.ui" line="2591"/>
         <location filename="../formula/ui/pseudo_kleinian_mod1.ui" line="3133"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod1.ui" line="120"/>
@@ -25158,7 +25688,7 @@ de boîte :</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod1.ui" line="2629"/>
         <location filename="../formula/ui/pseudo_kleinian_mod1.ui" line="3159"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod1.ui" line="320"/>
@@ -25192,7 +25722,7 @@ de boîte :</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod1.ui" line="724"/>
         <location filename="../formula/ui/pseudo_kleinian_mod1.ui" line="1108"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod1.ui" line="906"/>
@@ -25300,7 +25830,7 @@ de boîte :</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="35"/>
         <source>Note 1): SET MAXITER. The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Note 1) : DÉFINIR MAXITER. La condition de terminaison est atteinte quand l'itération atteint Maxiter.</translation>
+        <translation>Note 1) : DÉFINIR MAXITER. La condition de terminaison est atteinte quand l&apos;itération atteint Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="45"/>
@@ -25324,7 +25854,7 @@ de boîte :</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="2950"/>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="3353"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="110"/>
@@ -25338,7 +25868,7 @@ de boîte :</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="2976"/>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="3379"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="193"/>
@@ -25385,7 +25915,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="470"/>
         <source>Curvi function (disable to use linear slopes only)</source>
-        <translation>Fonction Curvi (désactiver pour n'utiliser que des pentes linéaires)</translation>
+        <translation>Fonction Curvi (désactiver pour n&apos;utiliser que des pentes linéaires)</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="495"/>
@@ -25450,7 +25980,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="818"/>
         <source>axis Slope:</source>
-        <translation>Pente de l'axe :</translation>
+        <translation>Pente de l&apos;axe :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="836"/>
@@ -25488,7 +26018,7 @@ décalage :</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="1557"/>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="1929"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="1683"/>
@@ -25548,7 +26078,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="3048"/>
         <source>tweak scale:</source>
-        <translation>ajustement d'échelle :</translation>
+        <translation>ajustement d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="3156"/>
@@ -25623,7 +26153,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="35"/>
         <source>Note 1): SET MAXITER. The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Note 1) : DÉFINIR MAXITER. La condition de terminaison est atteinte quand l'itération atteint Maxiter.</translation>
+        <translation>Note 1) : DÉFINIR MAXITER. La condition de terminaison est atteinte quand l&apos;itération atteint Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="45"/>
@@ -25638,12 +26168,12 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="110"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="117"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="327"/>
@@ -25691,7 +26221,7 @@ de boîte :</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="2094"/>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="2337"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="802"/>
@@ -25700,7 +26230,7 @@ de boîte :</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="2068"/>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="2311"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="822"/>
@@ -25741,7 +26271,7 @@ de boîte :</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="1594"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="1618"/>
@@ -25778,7 +26308,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="2259"/>
         <source>reverse axis sign each iteration:</source>
-        <translation>inverser le signe de l'axe à chaque itération :</translation>
+        <translation>inverser le signe de l&apos;axe à chaque itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="2288"/>
@@ -25811,7 +26341,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod4.ui" line="35"/>
         <source>Note 1): SET MAXITER. The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Note 1) : DÉFINIR MAXITER. La condition de terminaison est atteinte quand l'itération atteint Maxiter.</translation>
+        <translation>Note 1) : DÉFINIR MAXITER. La condition de terminaison est atteinte quand l&apos;itération atteint Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod4.ui" line="45"/>
@@ -25830,7 +26360,7 @@ Cpixel :</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod4.ui" line="1527"/>
         <location filename="../formula/ui/pseudo_kleinian_mod4.ui" line="1765"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod4.ui" line="107"/>
@@ -25839,13 +26369,13 @@ Cpixel :</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod4.ui" line="1553"/>
         <location filename="../formula/ui/pseudo_kleinian_mod4.ui" line="1791"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod4.ui" line="147"/>
         <location filename="../formula/ui/pseudo_kleinian_mod4.ui" line="1480"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod4.ui" line="154"/>
@@ -25992,7 +26522,7 @@ de boîte :</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod4.ui" line="2248"/>
         <source>reverse axis sign each iteration:</source>
-        <translation>inverser le signe de l'axe à chaque itération :</translation>
+        <translation>inverser le signe de l&apos;axe à chaque itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod4.ui" line="2270"/>
@@ -26030,7 +26560,7 @@ de boîte :</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod5.ui" line="35"/>
         <source>Note 1): SET MAXITER. The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Note 1) : DÉFINIR MAXITER. La condition de terminaison est atteinte quand l'itération atteint Maxiter.</translation>
+        <translation>Note 1) : DÉFINIR MAXITER. La condition de terminaison est atteinte quand l&apos;itération atteint Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod5.ui" line="45"/>
@@ -26054,7 +26584,7 @@ de boîte :</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod5.ui" line="397"/>
         <location filename="../formula/ui/pseudo_kleinian_mod5.ui" line="802"/>
         <source>stop iteration</source>
-        <translation>itération d'arrêt</translation>
+        <translation>itération d&apos;arrêt</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod5.ui" line="198"/>
@@ -26088,7 +26618,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod5.ui" line="749"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod5.ui" line="836"/>
@@ -26113,7 +26643,7 @@ postérieur :</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod5.ui" line="1902"/>
         <location filename="../formula/ui/pseudo_kleinian_mod5.ui" line="2404"/>
         <source>stop iteration:</source>
-        <translation>itération d'arrêt :</translation>
+        <translation>itération d&apos;arrêt :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod5.ui" line="1060"/>
@@ -26161,12 +26691,12 @@ de boîte :</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod5.ui" line="1738"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod5.ui" line="1764"/>
         <source>scale vary:</source>
-        <translation>variation d'échelle :</translation>
+        <translation>variation d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod5.ui" line="1804"/>
@@ -26311,7 +26841,7 @@ de boîte :</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod6.ui" line="35"/>
         <source>Note 1): Formula has internal loops therefore runs on maxiter 1
 or for 1 iteration in hybrid mode</source>
-        <translation>Note 1) : la formule a des boucles internes, donc s'exécute avec maxiter 1
+        <translation>Note 1) : la formule a des boucles internes, donc s&apos;exécute avec maxiter 1
 ou pour 1 itération en mode hybride</translation>
     </message>
     <message>
@@ -26360,7 +26890,7 @@ postérieur :</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod6.ui" line="1467"/>
         <location filename="../formula/ui/pseudo_kleinian_mod6.ui" line="2698"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod6.ui" line="718"/>
@@ -26381,7 +26911,7 @@ de boîte :</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod6.ui" line="1729"/>
         <location filename="../formula/ui/pseudo_kleinian_mod6.ui" line="3116"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod6.ui" line="777"/>
@@ -26390,7 +26920,7 @@ de boîte :</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod6.ui" line="1755"/>
         <location filename="../formula/ui/pseudo_kleinian_mod6.ui" line="3142"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod6.ui" line="873"/>
@@ -26445,7 +26975,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod6.ui" line="1900"/>
         <source>reverse axis sign each iteration:</source>
-        <translation>inverser le signe de l'axe à chaque itération :</translation>
+        <translation>inverser le signe de l&apos;axe à chaque itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod6.ui" line="1927"/>
@@ -26564,7 +27094,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod7.ui" line="35"/>
         <source>Note 1): SET MAXITER. The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Note 1) : DÉFINIR MAXITER. La condition de terminaison est atteinte quand l'itération atteint Maxiter.</translation>
+        <translation>Note 1) : DÉFINIR MAXITER. La condition de terminaison est atteinte quand l&apos;itération atteint Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod7.ui" line="45"/>
@@ -26581,7 +27111,7 @@ Cpixel :</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod7.ui" line="1358"/>
         <location filename="../formula/ui/pseudo_kleinian_mod7.ui" line="1454"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod7.ui" line="83"/>
@@ -26593,7 +27123,7 @@ Cpixel :</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod7.ui" line="1396"/>
         <location filename="../formula/ui/pseudo_kleinian_mod7.ui" line="1480"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod7.ui" line="110"/>
@@ -26624,7 +27154,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod7.ui" line="858"/>
         <source>Analytic D&amp;E tweak controls</source>
-        <translation>Contrôles d'ajustement D&amp;E analytique</translation>
+        <translation>Contrôles d&apos;ajustement D&amp;E analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod7.ui" line="943"/>
@@ -26739,12 +27269,12 @@ contrôle à quelles iters la couleur est ajoutée</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_std_de.ui" line="45"/>
         <source>Note 2): The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Note 2) : la condition de terminaison est atteinte quand l'itération atteint Maxiter.</translation>
+        <translation>Note 2) : la condition de terminaison est atteinte quand l&apos;itération atteint Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_std_de.ui" line="55"/>
         <source>Note 3): For Delta DE, force Pseudo Kleinian distance estimation function</source>
-        <translation>Note 3) : pour Delta DE, forcer la fonction d'estimation de distance Pseudo Kleinian</translation>
+        <translation>Note 3) : pour Delta DE, forcer la fonction d&apos;estimation de distance Pseudo Kleinian</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_std_de.ui" line="68"/>
@@ -26762,7 +27292,7 @@ contrôle à quelles iters la couleur est ajoutée</translation>
         <location filename="../formula/ui/pseudo_kleinian_std_de.ui" line="2495"/>
         <location filename="../formula/ui/pseudo_kleinian_std_de.ui" line="3004"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_std_de.ui" line="120"/>
@@ -26775,7 +27305,7 @@ contrôle à quelles iters la couleur est ajoutée</translation>
         <location filename="../formula/ui/pseudo_kleinian_std_de.ui" line="2533"/>
         <location filename="../formula/ui/pseudo_kleinian_std_de.ui" line="3030"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_std_de.ui" line="257"/>
@@ -26807,7 +27337,7 @@ contrôle à quelles iters la couleur est ajoutée</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_std_de.ui" line="736"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_std_de.ui" line="906"/>
@@ -26852,7 +27382,7 @@ contrôle à quelles iters la couleur est ajoutée</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_std_de.ui" line="2271"/>
         <source>menger scale factor:</source>
-        <translation>facteur d'échelle de Menger :</translation>
+        <translation>facteur d&apos;échelle de Menger :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_std_de.ui" line="2302"/>
@@ -26920,12 +27450,12 @@ contrôle à quelles iters la couleur est ajoutée</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig.ui" line="35"/>
         <source>amoser&apos;s complex sine formula, DE by Pupukuusikko</source>
-        <translation>formule sinus complexe d'amoser, DE par Pupukuusikko</translation>
+        <translation>formule sinus complexe d&apos;amoser, DE par Pupukuusikko</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig.ui" line="42"/>
         <source>Note 1): SET MAXITER. The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Note 1) : DÉFINIR MAXITER. La condition de terminaison est atteinte quand l'itération atteint Maxiter.</translation>
+        <translation>Note 1) : DÉFINIR MAXITER. La condition de terminaison est atteinte quand l&apos;itération atteint Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig.ui" line="52"/>
@@ -26945,7 +27475,7 @@ contrôle à quelles iters la couleur est ajoutée</translation>
         <location filename="../formula/ui/pseudo_kleinian_trig.ui" line="1285"/>
         <location filename="../formula/ui/pseudo_kleinian_trig.ui" line="1408"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig.ui" line="124"/>
@@ -26955,7 +27485,7 @@ contrôle à quelles iters la couleur est ajoutée</translation>
         <location filename="../formula/ui/pseudo_kleinian_trig.ui" line="1311"/>
         <location filename="../formula/ui/pseudo_kleinian_trig.ui" line="1434"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig.ui" line="214"/>
@@ -27003,7 +27533,7 @@ inversé :</translation>
         <location filename="../formula/ui/pseudo_kleinian_trig.ui" line="895"/>
         <location filename="../formula/ui/pseudo_kleinian_trig.ui" line="1149"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig.ui" line="939"/>
@@ -27021,8 +27551,8 @@ inversé :</translation>
 reduce scale for finer detail
 increase limit to combat clipping</source>
         <translation>Étirement DE (régler le DE est généralement nécessaire)
-réduire l'échelle pour plus de finesse
-augmenter la limite pour lutter contre l'écrêtage</translation>
+réduire l&apos;échelle pour plus de finesse
+augmenter la limite pour lutter contre l&apos;écrêtage</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig.ui" line="1086"/>
@@ -27122,7 +27652,7 @@ contrôle à quelles iters la couleur est ajoutée</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig_v2.ui" line="35"/>
         <source>Note 1): SET MAXITER. The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Note 1) : DÉFINIR MAXITER. La condition de terminaison est atteinte quand l'itération atteint Maxiter.</translation>
+        <translation>Note 1) : DÉFINIR MAXITER. La condition de terminaison est atteinte quand l&apos;itération atteint Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig_v2.ui" line="45"/>
@@ -27142,7 +27672,7 @@ contrôle à quelles iters la couleur est ajoutée</translation>
         <location filename="../formula/ui/pseudo_kleinian_trig_v2.ui" line="1269"/>
         <location filename="../formula/ui/pseudo_kleinian_trig_v2.ui" line="1518"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig_v2.ui" line="117"/>
@@ -27152,7 +27682,7 @@ contrôle à quelles iters la couleur est ajoutée</translation>
         <location filename="../formula/ui/pseudo_kleinian_trig_v2.ui" line="1295"/>
         <location filename="../formula/ui/pseudo_kleinian_trig_v2.ui" line="1544"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig_v2.ui" line="258"/>
@@ -27197,7 +27727,7 @@ inversé :</translation>
         <location filename="../formula/ui/pseudo_kleinian_trig_v2.ui" line="888"/>
         <location filename="../formula/ui/pseudo_kleinian_trig_v2.ui" line="1140"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig_v2.ui" line="932"/>
@@ -27307,12 +27837,12 @@ contrôle à quelles iters la couleur est ajoutée</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig_v3.ui" line="35"/>
         <source>amoser&apos;s complex sine formula</source>
-        <translation>formule sinus complexe d'amoser</translation>
+        <translation>formule sinus complexe d&apos;amoser</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig_v3.ui" line="42"/>
         <source>Note 1): SET MAXITER. The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Note 1) : DÉFINIR MAXITER. La condition de terminaison est atteinte quand l'itération atteint Maxiter.</translation>
+        <translation>Note 1) : DÉFINIR MAXITER. La condition de terminaison est atteinte quand l&apos;itération atteint Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig_v3.ui" line="52"/>
@@ -27333,7 +27863,7 @@ contrôle à quelles iters la couleur est ajoutée</translation>
         <location filename="../formula/ui/pseudo_kleinian_trig_v3.ui" line="1412"/>
         <location filename="../formula/ui/pseudo_kleinian_trig_v3.ui" line="1563"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig_v3.ui" line="124"/>
@@ -27344,14 +27874,14 @@ contrôle à quelles iters la couleur est ajoutée</translation>
         <location filename="../formula/ui/pseudo_kleinian_trig_v3.ui" line="1438"/>
         <location filename="../formula/ui/pseudo_kleinian_trig_v3.ui" line="1589"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig_v3.ui" line="148"/>
         <location filename="../formula/ui/pseudo_kleinian_trig_v3.ui" line="1014"/>
         <location filename="../formula/ui/pseudo_kleinian_trig_v3.ui" line="1276"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig_v3.ui" line="191"/>
@@ -27574,12 +28104,12 @@ contrôle à quelles iters la couleur est ajoutée</translation>
     <message>
         <location filename="../formula/ui/quaternion4d.ui" line="395"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/quaternion4d.ui" line="402"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/quaternion4d.ui" line="669"/>
@@ -27627,12 +28157,12 @@ contrôle à quelles iters la couleur est ajoutée</translation>
     <message>
         <location filename="../formula/ui/quaternion_cubic4d.ui" line="638"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/quaternion_cubic4d.ui" line="645"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/quaternion_cubic4d.ui" line="925"/>
@@ -27645,7 +28175,7 @@ contrôle à quelles iters la couleur est ajoutée</translation>
     <message>
         <location filename="../formula/ui/quick_dudley.ui" line="35"/>
         <source>Try Force Delta DE method when not using Julia mode</source>
-        <translation>Essayer la méthode Force Delta DE quand le mode Julia n'est pas utilisé</translation>
+        <translation>Essayer la méthode Force Delta DE quand le mode Julia n&apos;est pas utilisé</translation>
     </message>
     <message>
         <location filename="../formula/ui/quick_dudley.ui" line="49"/>
@@ -27683,7 +28213,7 @@ contrôle à quelles iters la couleur est ajoutée</translation>
     <message>
         <location filename="../formula/ui/quick_dudley_mod.ui" line="273"/>
         <source>Try Force Delta DE method when not using Julia mode</source>
-        <translation>Essayer la méthode Force Delta DE quand le mode Julia n'est pas utilisé</translation>
+        <translation>Essayer la méthode Force Delta DE quand le mode Julia n&apos;est pas utilisé</translation>
     </message>
     <message>
         <location filename="../formula/ui/quick_dudley_mod.ui" line="287"/>
@@ -27721,7 +28251,7 @@ contrôle à quelles iters la couleur est ajoutée</translation>
     <message>
         <location filename="../formula/ui/riemann_bulb_msltoe_mod2.ui" line="96"/>
         <source>Fudge Factor:</source>
-        <translation>Facteur d'ajustement :</translation>
+        <translation>Facteur d&apos;ajustement :</translation>
     </message>
     <message>
         <location filename="../formula/ui/riemann_bulb_msltoe_mod2.ui" line="152"/>
@@ -27741,7 +28271,7 @@ contrôle à quelles iters la couleur est ajoutée</translation>
     <message>
         <location filename="../formula/ui/riemann_bulb_msltoe_mod2.ui" line="285"/>
         <source>Scale (not smooth inside):</source>
-        <translation>Échelle (non lisse à l'intérieur) :</translation>
+        <translation>Échelle (non lisse à l&apos;intérieur) :</translation>
     </message>
     <message>
         <location filename="../formula/ui/riemann_bulb_msltoe_mod2.ui" line="299"/>
@@ -27804,7 +28334,7 @@ contrôle à quelles iters la couleur est ajoutée</translation>
     <message>
         <location filename="../formula/ui/riemann_sphere_hobold_multi.ui" line="68"/>
         <source>Normal range of scale is 0.7 to 1.0 for DeltaDE</source>
-        <translation>La plage normale de l'échelle est de 0.7 à 1.0 pour DeltaDE</translation>
+        <translation>La plage normale de l&apos;échelle est de 0.7 à 1.0 pour DeltaDE</translation>
     </message>
     <message>
         <location filename="../formula/ui/riemann_sphere_hobold_multi.ui" line="93"/>
@@ -27882,7 +28412,7 @@ contrôle à quelles iters la couleur est ajoutée</translation>
     <message>
         <location filename="../formula/ui/riemann_sphere_hobold_pow4.ui" line="68"/>
         <source>Normal range of scale is 0.7 to 1.0 for DeltaDE</source>
-        <translation>La plage normale de l'échelle est de 0.7 à 1.0 pour DeltaDE</translation>
+        <translation>La plage normale de l&apos;échelle est de 0.7 à 1.0 pour DeltaDE</translation>
     </message>
     <message>
         <location filename="../formula/ui/riemann_sphere_hobold_pow4.ui" line="87"/>
@@ -27955,7 +28485,7 @@ contrôle à quelles iters la couleur est ajoutée</translation>
     <message>
         <location filename="../formula/ui/riemann_sphere_hobold_pow8.ui" line="68"/>
         <source>Normal range of scale is 0.7 to 1.0 for DeltaDE</source>
-        <translation>La plage normale de l'échelle est de 0.7 à 1.0 pour DeltaDE</translation>
+        <translation>La plage normale de l&apos;échelle est de 0.7 à 1.0 pour DeltaDE</translation>
     </message>
     <message>
         <location filename="../formula/ui/riemann_sphere_hobold_pow8.ui" line="87"/>
@@ -28028,7 +28558,7 @@ contrôle à quelles iters la couleur est ajoutée</translation>
     <message>
         <location filename="../formula/ui/riemann_sphere_msltoe.ui" line="200"/>
         <source>Normal range of scale is 0.7 to 1.0</source>
-        <translation>La plage normale de l'échelle est de 0.7 à 1.0</translation>
+        <translation>La plage normale de l&apos;échelle est de 0.7 à 1.0</translation>
     </message>
     <message>
         <location filename="../formula/ui/riemann_sphere_msltoe.ui" line="240"/>
@@ -28071,7 +28601,7 @@ contrôle à quelles iters la couleur est ajoutée</translation>
     <message>
         <location filename="../formula/ui/riemann_sphere_msltoe_m3d.ui" line="173"/>
         <source>Normal range of scale is 0.7 to 1.0</source>
-        <translation>La plage normale de l'échelle est de 0.7 à 1.0</translation>
+        <translation>La plage normale de l&apos;échelle est de 0.7 à 1.0</translation>
     </message>
     <message>
         <location filename="../formula/ui/riemann_sphere_msltoe_m3d.ui" line="213"/>
@@ -28252,7 +28782,7 @@ quaternion 3D en algèbre scator.</translation>
     <message>
         <location filename="../formula/ui/scator_power2.ui" line="46"/>
         <source>Note 1): For Delta DE, force Logarithmic distance estimation function</source>
-        <translation>Note 1) : pour Delta DE, forcer la fonction d'estimation de distance logarithmique</translation>
+        <translation>Note 1) : pour Delta DE, forcer la fonction d&apos;estimation de distance logarithmique</translation>
     </message>
     <message>
         <location filename="../formula/ui/scator_power2.ui" line="60"/>
@@ -28282,12 +28812,12 @@ quaternion 3D en algèbre scator.</translation>
     <message>
         <location filename="../formula/ui/scator_power2.ui" line="276"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/scator_power2.ui" line="302"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/scator_power2.ui" line="316"/>
@@ -28347,7 +28877,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/scator_power2_imaginary.ui" line="35"/>
         <source>Enable &quot;Stop at maximum iteration&quot; for Shape control on Rendering engine tab</source>
-        <translation>&amp;Activer « Stop at maximum iteration » pour le contrôle de forme dans l'onglet Moteur de rendu</translation>
+        <translation>&amp;Activer « Stop at maximum iteration » pour le contrôle de forme dans l&apos;onglet Moteur de rendu</translation>
     </message>
     <message>
         <location filename="../formula/ui/scator_power2_imaginary.ui" line="42"/>
@@ -28365,7 +28895,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/scator_power2_real.ui" line="35"/>
         <source>Enable &quot;Stop at maximum iteration&quot; for Shape control on Rendering engine tab</source>
-        <translation>&amp;Activer « Stop at maximum iteration » pour le contrôle de forme dans l'onglet Moteur de rendu</translation>
+        <translation>&amp;Activer « Stop at maximum iteration » pour le contrôle de forme dans l&apos;onglet Moteur de rendu</translation>
     </message>
     <message>
         <location filename="../formula/ui/scator_power2_real.ui" line="42"/>
@@ -28432,7 +28962,7 @@ r = length(z);</translation>
     <message>
         <location filename="../formula/ui/scator_test.ui" line="35"/>
         <source>Enable &quot;Stop at maximum iteration&quot; for Shape control on Rendering engine tab</source>
-        <translation>&amp;Activer « Stop at maximum iteration » pour le contrôle de forme dans l'onglet Moteur de rendu</translation>
+        <translation>&amp;Activer « Stop at maximum iteration » pour le contrôle de forme dans l&apos;onglet Moteur de rendu</translation>
     </message>
     <message>
         <location filename="../formula/ui/scator_test.ui" line="75"/>
@@ -28469,12 +28999,12 @@ r = length(z);</translation>
     <message>
         <location filename="../formula/ui/scator_test.ui" line="274"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/scator_test.ui" line="300"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/scator_test.ui" line="367"/>
@@ -28507,12 +29037,12 @@ r = length(z);</translation>
     <message>
         <location filename="../formula/ui/sierpinski3d.ui" line="127"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d.ui" line="134"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d.ui" line="274"/>
@@ -28522,12 +29052,12 @@ r = length(z);</translation>
     <message>
         <location filename="../formula/ui/sierpinski3d.ui" line="303"/>
         <source>Start Rotation at iteration:</source>
-        <translation>Démarrer la rotation à l'itération :</translation>
+        <translation>Démarrer la rotation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d.ui" line="310"/>
         <source>Stop Rotation at iteration:</source>
-        <translation>Arrêter la rotation à l'itération :</translation>
+        <translation>Arrêter la rotation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d.ui" line="469"/>
@@ -28561,13 +29091,13 @@ r = length(z);</translation>
         <location filename="../formula/ui/sierpinski3d_v2.ui" line="64"/>
         <location filename="../formula/ui/sierpinski3d_v2.ui" line="1073"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d_v2.ui" line="97"/>
         <location filename="../formula/ui/sierpinski3d_v2.ui" line="1066"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d_v2.ui" line="344"/>
@@ -28592,7 +29122,7 @@ r = length(z);</translation>
     <message>
         <location filename="../formula/ui/sierpinski3d_v2.ui" line="871"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d_v2.ui" line="880"/>
@@ -28602,12 +29132,12 @@ r = length(z);</translation>
     <message>
         <location filename="../formula/ui/sierpinski3d_v2.ui" line="928"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d_v2.ui" line="935"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d_v2.ui" line="987"/>
@@ -28657,19 +29187,19 @@ r = length(z);</translation>
         <location filename="../formula/ui/sierpinski3d_v3.ui" line="540"/>
         <location filename="../formula/ui/sierpinski3d_v3.ui" line="755"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d_v3.ui" line="97"/>
         <location filename="../formula/ui/sierpinski3d_v3.ui" line="573"/>
         <location filename="../formula/ui/sierpinski3d_v3.ui" line="748"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d_v3.ui" line="492"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d_v3.ui" line="511"/>
@@ -28713,13 +29243,13 @@ r = length(z);</translation>
         <location filename="../formula/ui/sierpinski3d_v4.ui" line="90"/>
         <location filename="../formula/ui/sierpinski3d_v4.ui" line="738"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d_v4.ui" line="97"/>
         <location filename="../formula/ui/sierpinski3d_v4.ui" line="745"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d_v4.ui" line="307"/>
@@ -28781,12 +29311,12 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/sierpinski3d_v4.ui" line="914"/>
         <source>Start Rotation at iteration:</source>
-        <translation>Démarrer la rotation à l'itération :</translation>
+        <translation>Démarrer la rotation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d_v4.ui" line="921"/>
         <source>Stop Rotation at iteration:</source>
-        <translation>Arrêter la rotation à l'itération :</translation>
+        <translation>Arrêter la rotation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d_v4.ui" line="1080"/>
@@ -28825,13 +29355,13 @@ postérieur :</translation>
         <location filename="../formula/ui/sierpinski4d.ui" line="88"/>
         <location filename="../formula/ui/sierpinski4d.ui" line="312"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski4d.ui" line="121"/>
         <location filename="../formula/ui/sierpinski4d.ui" line="332"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski4d.ui" line="283"/>
@@ -28866,8 +29396,8 @@ postérieur :</translation>
         <source>When run as a single formula, set maximum number
 of iterations to 1 on the Render Engine tab
 Use small ray step multiplier settings</source>
-        <translation>Lorsqu'elle est utilisée comme formule unique, régler le nombre maximum
-d'itérations à 1 dans l'onglet Moteur de rendu
+        <translation>Lorsqu&apos;elle est utilisée comme formule unique, régler le nombre maximum
+d&apos;itérations à 1 dans l&apos;onglet Moteur de rendu
 Utiliser de petits multiplicateurs de pas de rayon</translation>
     </message>
     <message>
@@ -28888,7 +29418,7 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/sphere_cluster.ui" line="126"/>
         <source>pack ratio:</source>
-        <translation>facteur d'empilement :</translation>
+        <translation>facteur d&apos;empilement :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster.ui" line="161"/>
@@ -28918,7 +29448,7 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/sphere_cluster.ui" line="348"/>
         <source>pack ratio scale:</source>
-        <translation>échelle du facteur d'empilement :</translation>
+        <translation>échelle du facteur d&apos;empilement :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster.ui" line="383"/>
@@ -28938,7 +29468,7 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/sphere_cluster.ui" line="432"/>
         <source>excess break</source>
-        <translation>rupture d'excès</translation>
+        <translation>rupture d&apos;excès</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster.ui" line="474"/>
@@ -29015,12 +29545,12 @@ de boîte :</translation>
     <message>
         <location filename="../formula/ui/sphere_cluster.ui" line="862"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster.ui" line="869"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster.ui" line="1041"/>
@@ -29035,8 +29565,8 @@ de boîte :</translation>
         <source>When run as a single formula, set maximum number
 of iterations to 1 on the Render Engine tab
 Use small ray step multiplier settings</source>
-        <translation>Lorsqu'elle est utilisée comme formule unique, régler le nombre maximum
-d'itérations à 1 dans l'onglet Moteur de rendu
+        <translation>Lorsqu&apos;elle est utilisée comme formule unique, régler le nombre maximum
+d&apos;itérations à 1 dans l&apos;onglet Moteur de rendu
 Utiliser de petits multiplicateurs de pas de rayon</translation>
     </message>
     <message>
@@ -29052,7 +29582,7 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/sphere_cluster_v2.ui" line="129"/>
         <source>pack ratio:</source>
-        <translation>facteur d'empilement :</translation>
+        <translation>facteur d&apos;empilement :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster_v2.ui" line="192"/>
@@ -29082,7 +29612,7 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/sphere_cluster_v2.ui" line="369"/>
         <source>Iteration Loop</source>
-        <translation>Boucle d'itération</translation>
+        <translation>Boucle d&apos;itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster_v2.ui" line="384"/>
@@ -29098,13 +29628,13 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
         <location filename="../formula/ui/sphere_cluster_v2.ui" line="438"/>
         <location filename="../formula/ui/sphere_cluster_v2.ui" line="1312"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster_v2.ui" line="464"/>
         <location filename="../formula/ui/sphere_cluster_v2.ui" line="1319"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster_v2.ui" line="561"/>
@@ -29150,7 +29680,7 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/sphere_cluster_v2.ui" line="816"/>
         <source>excess option disable break</source>
-        <translation>option d'excès : désactiver la rupture</translation>
+        <translation>option d&apos;excès : désactiver la rupture</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster_v2.ui" line="828"/>
@@ -29190,7 +29720,7 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/sphere_cluster_v2.ui" line="1093"/>
         <source>pack ratio scale:</source>
-        <translation>échelle du facteur d'empilement :</translation>
+        <translation>échelle du facteur d&apos;empilement :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster_v2.ui" line="1130"/>
@@ -29255,8 +29785,8 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
         <source>When run as a single formula, set maximum number
 of iterations to 1 on the Render Engine tab
 Use small ray step multiplier settings</source>
-        <translation>Lorsqu'elle est utilisée comme formule unique, régler le nombre maximum
-d'itérations à 1 dans l'onglet Moteur de rendu
+        <translation>Lorsqu&apos;elle est utilisée comme formule unique, régler le nombre maximum
+d&apos;itérations à 1 dans l&apos;onglet Moteur de rendu
 Utiliser de petits multiplicateurs de pas de rayon</translation>
     </message>
     <message>
@@ -29272,7 +29802,7 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/sphere_cluster_v3.ui" line="129"/>
         <source>pack ratio:</source>
-        <translation>facteur d'empilement :</translation>
+        <translation>facteur d&apos;empilement :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster_v3.ui" line="192"/>
@@ -29302,7 +29832,7 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/sphere_cluster_v3.ui" line="369"/>
         <source>Iteration Loop</source>
-        <translation>Boucle d'itération</translation>
+        <translation>Boucle d&apos;itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster_v3.ui" line="384"/>
@@ -29318,13 +29848,13 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
         <location filename="../formula/ui/sphere_cluster_v3.ui" line="438"/>
         <location filename="../formula/ui/sphere_cluster_v3.ui" line="1470"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster_v3.ui" line="464"/>
         <location filename="../formula/ui/sphere_cluster_v3.ui" line="1477"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster_v3.ui" line="561"/>
@@ -29370,7 +29900,7 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/sphere_cluster_v3.ui" line="816"/>
         <source>excess option disable break</source>
-        <translation>option d'excès : désactiver la rupture</translation>
+        <translation>option d&apos;excès : désactiver la rupture</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster_v3.ui" line="828"/>
@@ -29415,7 +29945,7 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/sphere_cluster_v3.ui" line="1100"/>
         <source>pack ratio scale:</source>
-        <translation>échelle du facteur d'empilement :</translation>
+        <translation>échelle du facteur d&apos;empilement :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster_v3.ui" line="1137"/>
@@ -29447,12 +29977,12 @@ de boîte :</translation>
     <message>
         <location filename="../formula/ui/sphere_cluster_v3.ui" line="1360"/>
         <source>clip radius:</source>
-        <translation>rayon d'écrêtage :</translation>
+        <translation>rayon d&apos;écrêtage :</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster_v3.ui" line="1367"/>
         <source>clip offset</source>
-        <translation>décalage d'écrêtage</translation>
+        <translation>décalage d&apos;écrêtage</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster_v3.ui" line="1415"/>
@@ -29486,8 +30016,8 @@ de boîte :</translation>
         <location filename="../formula/ui/spheretree.ui" line="35"/>
         <source>When run as a single formula, set maximum number
 of iterations to 1 on the Render Engine tab</source>
-        <translation>Lorsqu'elle est utilisée comme formule unique, régler le nombre maximum
-d'itérations à 1 dans l'onglet Moteur de rendu</translation>
+        <translation>Lorsqu&apos;elle est utilisée comme formule unique, régler le nombre maximum
+d&apos;itérations à 1 dans l&apos;onglet Moteur de rendu</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree.ui" line="67"/>
@@ -29517,7 +30047,7 @@ d'itérations à 1 dans l'onglet Moteur de rendu</translation>
     <message>
         <location filename="../formula/ui/spheretree.ui" line="221"/>
         <source>invert scale:</source>
-        <translation>échelle d'inversion :</translation>
+        <translation>échelle d&apos;inversion :</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree.ui" line="228"/>
@@ -29532,7 +30062,7 @@ d'itérations à 1 dans l'onglet Moteur de rendu</translation>
     <message>
         <location filename="../formula/ui/spheretree.ui" line="326"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree.ui" line="340"/>
@@ -29601,8 +30131,8 @@ d'itérations à 1 dans l'onglet Moteur de rendu</translation>
         <location filename="../formula/ui/spheretree_v2.ui" line="35"/>
         <source>When run as a single formula, set maximum number
 of iterations to 1 on the Render Engine tab</source>
-        <translation>Lorsqu'elle est utilisée comme formule unique, régler le nombre maximum
-d'itérations à 1 dans l'onglet Moteur de rendu</translation>
+        <translation>Lorsqu&apos;elle est utilisée comme formule unique, régler le nombre maximum
+d&apos;itérations à 1 dans l&apos;onglet Moteur de rendu</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v2.ui" line="50"/>
@@ -29612,12 +30142,12 @@ d'itérations à 1 dans l'onglet Moteur de rendu</translation>
     <message>
         <location filename="../formula/ui/spheretree_v2.ui" line="92"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v2.ui" line="99"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v2.ui" line="289"/>
@@ -29684,7 +30214,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/spheretree_v2.ui" line="777"/>
         <source>invert scale:</source>
-        <translation>échelle d'inversion :</translation>
+        <translation>échelle d&apos;inversion :</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v2.ui" line="805"/>
@@ -29694,7 +30224,7 @@ postérieur :</translation>
     <message>
         <location filename="../formula/ui/spheretree_v2.ui" line="931"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v2.ui" line="940"/>
@@ -29760,9 +30290,9 @@ postérieur :</translation>
 When run as a single formula, set maximum number
 of iterations to 1 on the Render Engine tab
 Use small ray step multiplier settings</source>
-        <translation>La formule possède une boucle d'itération interne
-Lorsqu'elle est utilisée seule, régler le nombre maximum
-d'itérations à 1 dans l'onglet Moteur de rendu
+        <translation>La formule possède une boucle d&apos;itération interne
+Lorsqu&apos;elle est utilisée seule, régler le nombre maximum
+d&apos;itérations à 1 dans l&apos;onglet Moteur de rendu
 Utiliser de petits multiplicateurs de pas de rayon</translation>
     </message>
     <message>
@@ -29793,7 +30323,7 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/spheretree_v4.ui" line="233"/>
         <source>number of children:</source>
-        <translation>nombre d'enfants :</translation>
+        <translation>nombre d&apos;enfants :</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v4.ui" line="240"/>
@@ -29803,7 +30333,7 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/spheretree_v4.ui" line="249"/>
         <source>iteration loop</source>
-        <translation>boucle d'itération</translation>
+        <translation>boucle d&apos;itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v4.ui" line="272"/>
@@ -29833,7 +30363,7 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/spheretree_v4.ui" line="376"/>
         <source>inversion iteration controls</source>
-        <translation>contrôles d'itération de l'inversion</translation>
+        <translation>contrôles d&apos;itération de l&apos;inversion</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v4.ui" line="399"/>
@@ -29860,22 +30390,22 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/spheretree_v4.ui" line="536"/>
         <source>vary bend angle iteration controls</source>
-        <translation>contrôles d'itération de variation de l'angle de courbure</translation>
+        <translation>contrôles d&apos;itération de variation de l&apos;angle de courbure</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v4.ui" line="677"/>
         <source>angle offset:</source>
-        <translation>décalage d'angle :</translation>
+        <translation>décalage d&apos;angle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v4.ui" line="684"/>
         <source>angle scale:</source>
-        <translation>échelle d'angle :</translation>
+        <translation>échelle d&apos;angle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v4.ui" line="701"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v4.ui" line="743"/>
@@ -29920,12 +30450,12 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/spheretree_v4.ui" line="972"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v4.ui" line="979"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v4.ui" line="1001"/>
@@ -29945,8 +30475,8 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
         <source>When run as a single formula, set maximum number
 of iterations to 1 on the Render Engine tab
 Use small ray step multiplier settings</source>
-        <translation>Lorsqu'elle est utilisée comme formule unique, régler le nombre maximum
-d'itérations à 1 dans l'onglet Moteur de rendu
+        <translation>Lorsqu&apos;elle est utilisée comme formule unique, régler le nombre maximum
+d&apos;itérations à 1 dans l&apos;onglet Moteur de rendu
 Utiliser de petits multiplicateurs de pas de rayon</translation>
     </message>
     <message>
@@ -29977,7 +30507,7 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/spheretree_v5.ui" line="122"/>
         <source>number of children:</source>
-        <translation>nombre d'enfants :</translation>
+        <translation>nombre d&apos;enfants :</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v5.ui" line="129"/>
@@ -29987,7 +30517,7 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/spheretree_v5.ui" line="241"/>
         <source>iteration loop</source>
-        <translation>boucle d'itération</translation>
+        <translation>boucle d&apos;itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v5.ui" line="264"/>
@@ -30041,7 +30571,7 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/spheretree_v5.ui" line="571"/>
         <source>inversion iteration controls</source>
-        <translation>contrôles d'itération de l'inversion</translation>
+        <translation>contrôles d&apos;itération de l&apos;inversion</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v5.ui" line="653"/>
@@ -30056,17 +30586,17 @@ Utiliser de petits multiplicateurs de pas de rayon</translation>
     <message>
         <location filename="../formula/ui/spheretree_v5.ui" line="731"/>
         <source>vary bend angle iteration controls</source>
-        <translation>contrôles d'itération de variation de l'angle de courbure</translation>
+        <translation>contrôles d&apos;itération de variation de l&apos;angle de courbure</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v5.ui" line="872"/>
         <source>angle offset:</source>
-        <translation>décalage d'angle :</translation>
+        <translation>décalage d&apos;angle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v5.ui" line="879"/>
         <source>angle scale:</source>
-        <translation>échelle d'angle :</translation>
+        <translation>échelle d&apos;angle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v5.ui" line="924"/>
@@ -30134,12 +30664,12 @@ de boîte :</translation>
     <message>
         <location filename="../formula/ui/spheretree_v5.ui" line="1319"/>
         <source>clip radius:</source>
-        <translation>rayon d'écrêtage :</translation>
+        <translation>rayon d&apos;écrêtage :</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v5.ui" line="1326"/>
         <source>clip offset</source>
-        <translation>décalage d'écrêtage</translation>
+        <translation>décalage d&apos;écrêtage</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v5.ui" line="1395"/>
@@ -30174,12 +30704,12 @@ de boîte :</translation>
     <message>
         <location filename="../formula/ui/spheretree_v5.ui" line="1484"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v5.ui" line="1491"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v5.ui" line="1663"/>
@@ -30212,7 +30742,7 @@ de boîte :</translation>
     <message>
         <location filename="../formula/ui/testing.ui" line="271"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing.ui" line="297"/>
@@ -30222,7 +30752,7 @@ de boîte :</translation>
     <message>
         <location filename="../formula/ui/testing.ui" line="337"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing.ui" line="422"/>
@@ -30248,7 +30778,7 @@ de boîte :</translation>
     <message>
         <location filename="../formula/ui/testing.ui" line="619"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing.ui" line="659"/>
@@ -30378,7 +30908,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/testing4d.ui" line="68"/>
         <source>Axis Slope:</source>
-        <translation>Pente de l'axe :</translation>
+        <translation>Pente de l&apos;axe :</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing4d.ui" line="131"/>
@@ -30400,7 +30930,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/testing4d.ui" line="211"/>
         <source>Period:</source>
-        <translation>Période :</translation>
+        <translation>Période&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing4d.ui" line="281"/>
@@ -30420,7 +30950,7 @@ Cpixel :</translation>
         <location filename="../formula/ui/testing4d.ui" line="1234"/>
         <location filename="../formula/ui/testing4d.ui" line="1751"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing4d.ui" line="383"/>
@@ -30429,7 +30959,7 @@ Cpixel :</translation>
         <location filename="../formula/ui/testing4d.ui" line="1227"/>
         <location filename="../formula/ui/testing4d.ui" line="1731"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing4d.ui" line="460"/>
@@ -30474,7 +31004,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/testing4d.ui" line="1071"/>
         <source>enable vary scale mode B</source>
-        <translation>activer le mode B de variation d'échelle</translation>
+        <translation>activer le mode B de variation d&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing4d.ui" line="1106"/>
@@ -30499,7 +31029,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/testing4d.ui" line="1514"/>
         <source>Addition Constant:</source>
-        <translation>Constante d'addition :</translation>
+        <translation>Constante d&apos;addition :</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing4d.ui" line="1614"/>
@@ -30587,12 +31117,12 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/testing_log.ui" line="124"/>
         <source>Beta angle offset:</source>
-        <translation>Décalage d'angle bêta :</translation>
+        <translation>Décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing_log.ui" line="131"/>
         <source>Alpha angle offset:</source>
-        <translation>Décalage d'angle alpha :</translation>
+        <translation>Décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing_log.ui" line="138"/>
@@ -30677,7 +31207,7 @@ Cpixel :</translation>
         <location filename="../formula/ui/testing_transform.ui" line="1229"/>
         <location filename="../formula/ui/testing_transform.ui" line="1307"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing_transform.ui" line="84"/>
@@ -30687,7 +31217,7 @@ Cpixel :</translation>
         <location filename="../formula/ui/testing_transform.ui" line="1236"/>
         <location filename="../formula/ui/testing_transform.ui" line="1300"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing_transform.ui" line="130"/>
@@ -30713,7 +31243,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/testing_transform.ui" line="683"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing_transform.ui" line="692"/>
@@ -30744,7 +31274,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/testing_transform.ui" line="893"/>
         <source>clip offset:</source>
-        <translation>décalage d'écrêtage :</translation>
+        <translation>décalage d&apos;écrêtage :</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing_transform.ui" line="902"/>
@@ -30803,13 +31333,13 @@ Cpixel :</translation>
         <location filename="../formula/ui/testing_transform2.ui" line="65"/>
         <location filename="../formula/ui/testing_transform2.ui" line="509"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing_transform2.ui" line="85"/>
         <location filename="../formula/ui/testing_transform2.ui" line="529"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing_transform2.ui" line="150"/>
@@ -30857,7 +31387,7 @@ inversé :</translation>
     <message>
         <location filename="../formula/ui/testing_transform2.ui" line="785"/>
         <source>Analytic D&amp;E tweak controls</source>
-        <translation>Contrôles d'ajustement D&amp;E analytique</translation>
+        <translation>Contrôles d&apos;ajustement D&amp;E analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing_transform2.ui" line="814"/>
@@ -31019,7 +31549,7 @@ inversé :</translation>
     <message>
         <location filename="../formula/ui/transf_abs_add_conditional.ui" line="225"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_add_conditional.ui" line="366"/>
@@ -31037,7 +31567,7 @@ inversé :</translation>
     <message>
         <location filename="../formula/ui/transf_abs_add_conditional2.ui" line="61"/>
         <source>Enable Axis</source>
-        <translation>&amp;Activer l'axe</translation>
+        <translation>&amp;Activer l&apos;axe</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_add_conditional2.ui" line="117"/>
@@ -31070,12 +31600,12 @@ inversé :</translation>
     <message>
         <location filename="../formula/ui/transf_abs_add_conditional4d.ui" line="54"/>
         <source>Enable Axis</source>
-        <translation>&amp;Activer l'axe</translation>
+        <translation>&amp;Activer l&apos;axe</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_add_conditional4d.ui" line="229"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_add_conditional4d.ui" line="369"/>
@@ -31118,12 +31648,12 @@ inversé :</translation>
     <message>
         <location filename="../formula/ui/transf_abs_add_constant.ui" line="297"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_add_constant.ui" line="323"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_add_constant.ui" line="348"/>
@@ -31179,12 +31709,12 @@ inversé :</translation>
     <message>
         <location filename="../formula/ui/transf_abs_add_constant_v2.ui" line="409"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_add_constant_v2.ui" line="435"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_add_constant_v2.ui" line="460"/>
@@ -31284,17 +31814,17 @@ z = abs( z + constant) - abs( z - constant) - z;</translation>
     <message>
         <location filename="../formula/ui/transf_abs_add_tglad_fold.ui" line="182"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_add_tglad_fold.ui" line="215"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_add_tglad_fold.ui" line="304"/>
         <source>Tweak Scale:</source>
-        <translation>Ajustement d'échelle :</translation>
+        <translation>Ajustement d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_add_tglad_fold.ui" line="337"/>
@@ -31352,12 +31882,12 @@ z = abs( z + constant) - abs( z - constant) - z;</translation>
     <message>
         <location filename="../formula/ui/transf_abs_add_tglad_fold4d.ui" line="276"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_add_tglad_fold4d.ui" line="283"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_add_tglad_fold4d.ui" line="344"/>
@@ -31469,7 +31999,7 @@ z = abs( z + constant) - abs( z - constant) - z;</translation>
         <location filename="../formula/ui/transf_abs_sym3.ui" line="1309"/>
         <location filename="../formula/ui/transf_abs_sym3.ui" line="1503"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_sym3.ui" line="87"/>
@@ -31480,7 +32010,7 @@ z = abs( z + constant) - abs( z - constant) - z;</translation>
         <location filename="../formula/ui/transf_abs_sym3.ui" line="1335"/>
         <location filename="../formula/ui/transf_abs_sym3.ui" line="1529"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_sym3.ui" line="139"/>
@@ -31518,13 +32048,13 @@ z = abs( z + constant) - abs( z - constant) - z;</translation>
     <message>
         <location filename="../formula/ui/transf_abs_sym3.ui" line="1132"/>
         <source>scaling</source>
-        <translation>mise à l'échelle</translation>
+        <translation>mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_sym3.ui" line="1208"/>
         <location filename="../formula/ui/transf_abs_sym3.ui" line="1701"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_sym3.ui" line="1215"/>
@@ -31594,7 +32124,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/transf_add_constant.ui" line="41"/>
         <source>Addition Constant 1 - Julia Constant</source>
-        <translation>Constante d'addition 1 - Constante de Julia</translation>
+        <translation>Constante d&apos;addition 1 - Constante de Julia</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant.ui" line="97"/>
@@ -31609,7 +32139,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/transf_add_constant.ui" line="129"/>
         <source>Addition Constant 2 - Offset</source>
-        <translation>Constante d'addition 2 - Décalage</translation>
+        <translation>Constante d&apos;addition 2 - Décalage</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant.ui" line="246"/>
@@ -31632,7 +32162,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/transf_add_constant4d.ui" line="180"/>
         <source>Addition Constant:</source>
-        <translation>Constante d'addition :</translation>
+        <translation>Constante d&apos;addition :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant4d.ui" line="192"/>
@@ -31661,12 +32191,12 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/transf_add_constant_mod1.ui" line="224"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_mod1.ui" line="231"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_mod1.ui" line="240"/>
@@ -31699,7 +32229,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/transf_add_constant_mod2.ui" line="41"/>
         <source>Addition Constant Standard</source>
-        <translation>Constante d'addition standard</translation>
+        <translation>Constante d&apos;addition standard</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_mod2.ui" line="158"/>
@@ -31729,14 +32259,14 @@ Cpixel :</translation>
         <location filename="../formula/ui/transf_add_constant_mod2.ui" line="339"/>
         <location filename="../formula/ui/transf_add_constant_mod2.ui" line="465"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_mod2.ui" line="252"/>
         <location filename="../formula/ui/transf_add_constant_mod2.ui" line="378"/>
         <location filename="../formula/ui/transf_add_constant_mod2.ui" line="504"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_mod2.ui" line="313"/>
@@ -31751,7 +32281,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/transf_add_constant_mod2.ui" line="567"/>
         <source>scale alternate factor:</source>
-        <translation>facteur d'échelle alterné :</translation>
+        <translation>facteur d&apos;échelle alterné :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_mod2.ui" line="604"/>
@@ -31789,12 +32319,12 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/transf_add_constant_mod3.ui" line="437"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_mod3.ui" line="444"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_mod3.ui" line="484"/>
@@ -31812,22 +32342,22 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/transf_add_constant_rot_v1.ui" line="266"/>
         <source>ite&amp;ration control mode</source>
-        <translation>mode de contrôle d'i&amp;tération</translation>
+        <translation>mode de contrôle d&apos;i&amp;tération</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_rot_v1.ui" line="345"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_rot_v1.ui" line="365"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_rot_v1.ui" line="430"/>
         <source>scale alternate factor:</source>
-        <translation>facteur d'échelle alterné :</translation>
+        <translation>facteur d&apos;échelle alterné :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_rot_v1.ui" line="465"/>
@@ -31837,7 +32367,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/transf_add_constant_rot_v1.ui" line="474"/>
         <source>Analytic D&amp;E tweak controls</source>
-        <translation>Contrôles d'ajustement D&amp;E analytique</translation>
+        <translation>Contrôles d&apos;ajustement D&amp;E analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_rot_v1.ui" line="531"/>
@@ -31860,17 +32390,17 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/transf_add_constant_vary_v1.ui" line="243"/>
         <source>Addition Constant:</source>
-        <translation>Constante d'addition :</translation>
+        <translation>Constante d&apos;addition :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_vary_v1.ui" line="285"/>
         <source>Finish varying at iteration:</source>
-        <translation>Fin de variation à l'itération :</translation>
+        <translation>Fin de variation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_vary_v1.ui" line="295"/>
         <source>Start varying at iteration:</source>
-        <translation>Démarrer la variation à l'itération :</translation>
+        <translation>Démarrer la variation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_vary_v1.ui" line="307"/>
@@ -31926,7 +32456,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/transf_add_cpixel4d.ui" line="112"/>
         <source>Default is original point coordinates plus w-axis value from Global Parameters</source>
-        <translation>Par défaut, coordonnées du point d'origine plus la valeur de l'axe w des Paramètres globaux</translation>
+        <translation>Par défaut, coordonnées du point d&apos;origine plus la valeur de l&apos;axe w des Paramètres globaux</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_cpixel4d.ui" line="122"/>
@@ -32090,7 +32620,7 @@ du domaine</translation>
     <message>
         <location filename="../formula/ui/transf_add_cpixel_rotated.ui" line="179"/>
         <source>swap function order of c.x, c.y and c.z:</source>
-        <translation>permuter l'ordre des fonctions de c.x, c.y et c.z :</translation>
+        <translation>permuter l&apos;ordre des fonctions de c.x, c.y et c.z :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_cpixel_rotated.ui" line="192"/>
@@ -32105,17 +32635,17 @@ du domaine</translation>
     <message>
         <location filename="../formula/ui/transf_add_cpixel_rotated.ui" line="210"/>
         <source>Rotate Cpixel before addition</source>
-        <translation>Faire pivoter le Cpixel avant l'addition</translation>
+        <translation>Faire pivoter le Cpixel avant l&apos;addition</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_cpixel_rotated.ui" line="222"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_cpixel_rotated.ui" line="229"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_cpixel_rotated.ui" line="378"/>
@@ -32133,7 +32663,7 @@ du domaine</translation>
     <message>
         <location filename="../formula/ui/transf_add_cpixel_scator.ui" line="97"/>
         <source>invert limit:</source>
-        <translation>limite d'inversion :</translation>
+        <translation>limite d&apos;inversion :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_cpixel_scator.ui" line="106"/>
@@ -32351,76 +32881,62 @@ Cpixel :</translation>
 <context>
     <name>transf_add_cpixel_tile</name>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="37"/>
         <source>pre-transform tile iteration:</source>
-        <translation>itération de pavage de la pré-transformation :</translation>
+        <translation type="vanished">itération de pavage de la pré-transformation :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="70"/>
         <source>size:</source>
-        <translation>taille :</translation>
+        <translation type="vanished">taille :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="242"/>
         <source>Cpixel
 multiplier:</source>
-        <translation>Multiplicateur
+        <translation type="vanished">Multiplicateur
 Cpixel :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="371"/>
         <source>offset:</source>
-        <translation>décalage :</translation>
+        <translation type="vanished">décalage :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="475"/>
         <source>sign c</source>
-        <translation>signe c</translation>
+        <translation type="vanished">signe c</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="506"/>
         <source>start add constant at iteration:</source>
-        <translation>début de l'ajout de constante à l'itération :</translation>
+        <translation type="vanished">début de l&apos;ajout de constante à l&apos;itération :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="515"/>
         <source>sign z</source>
-        <translation>signe z</translation>
+        <translation type="vanished">signe z</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="522"/>
         <source>Analytic D&amp;E extra controls</source>
-        <translation>Contrôles supplémentaires D&amp;E analytique</translation>
+        <translation type="vanished">Contrôles supplémentaires D&amp;E analytique</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="551"/>
         <source>offset0:</source>
-        <translation>offset0:</translation>
+        <translation type="vanished">offset0:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="614"/>
         <source>scale1:</source>
-        <translation>scale1:</translation>
+        <translation type="vanished">scale1:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="626"/>
         <source>aux color c&amp;omponents</source>
-        <translation>aux color c&amp;omponents</translation>
+        <translation type="vanished">aux color c&amp;omponents</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="652"/>
         <source>abs(xy):</source>
-        <translation>abs(xy):</translation>
+        <translation type="vanished">abs(xy):</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="687"/>
         <source>dot(xy):</source>
-        <translation>dot(xy):</translation>
+        <translation type="vanished">dot(xy):</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="727"/>
         <source>Info&amp;rmation</source>
-        <translation>Infor&amp;mations</translation>
+        <translation type="vanished">Infor&amp;mations</translation>
     </message>
 </context>
 <context>
@@ -32433,12 +32949,12 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/transf_add_cpixel_vary_v1.ui" line="259"/>
         <source>Finish varying at iteration:</source>
-        <translation>Fin de variation à l'itération :</translation>
+        <translation>Fin de variation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_cpixel_vary_v1.ui" line="282"/>
         <source>Start varying at iteration:</source>
-        <translation>Démarrer la variation à l'itération :</translation>
+        <translation>Démarrer la variation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_cpixel_vary_v1.ui" line="307"/>
@@ -32519,7 +33035,7 @@ Cpixel :</translation>
     <message>
         <location filename="../formula/ui/transf_add_norm.ui" line="309"/>
         <source>Analytic D&amp;E tweak controls</source>
-        <translation>Contrôles d'ajustement D&amp;E analytique</translation>
+        <translation>Contrôles d&apos;ajustement D&amp;E analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_norm.ui" line="394"/>
@@ -32607,7 +33123,7 @@ scales</source>
     <message>
         <location filename="../formula/ui/transf_add_spherical_invert.ui" line="253"/>
         <source>Analytic D&amp;E tweak controls</source>
-        <translation>Contrôles d'ajustement D&amp;E analytique</translation>
+        <translation>Contrôles d&apos;ajustement D&amp;E analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_spherical_invert.ui" line="338"/>
@@ -32937,7 +33453,7 @@ often use as pre-transform, slot#1 for 1 iteration</source>
     <message>
         <location filename="../formula/ui/transf_blockify.ui" line="210"/>
         <source>normalized before rounding</source>
-        <translation>normalisé avant l'arrondi</translation>
+        <translation>normalisé avant l&apos;arrondi</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_blockify.ui" line="245"/>
@@ -33012,7 +33528,7 @@ often use as pre-transform, slot#1 for 1 iteration</source>
     <message>
         <location filename="../formula/ui/transf_blockify_v2.ui" line="94"/>
         <source>normalized before rounding</source>
-        <translation>normalisé avant l'arrondi</translation>
+        <translation>normalisé avant l&apos;arrondi</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_blockify_v2.ui" line="159"/>
@@ -33186,7 +33702,7 @@ often use as pre-transform, slot#1 for 1 iteration</source>
     <message>
         <location filename="../formula/ui/transf_box_fold4d_infy.ui" line="51"/>
         <source>enable axis</source>
-        <translation>activer l'axe</translation>
+        <translation>activer l&apos;axe</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_box_fold4d_infy.ui" line="235"/>
@@ -33260,7 +33776,7 @@ pliage :</translation>
         <source>start at
 iter:</source>
         <translation>départ
-à l'iter :</translation>
+à l&apos;iter :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_box_fold4d_tglad.ui" line="499"/>
@@ -33334,12 +33850,12 @@ variable :</translation>
     <message>
         <location filename="../formula/ui/transf_box_fold_vary_v1.ui" line="268"/>
         <source>Start varying at iteration:</source>
-        <translation>Démarrer la variation à l'itération :</translation>
+        <translation>Démarrer la variation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_box_fold_vary_v1.ui" line="278"/>
         <source>Finish varying at iteration:</source>
-        <translation>Fin de variation à l'itération :</translation>
+        <translation>Fin de variation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_box_fold_vary_v1.ui" line="297"/>
@@ -33433,7 +33949,7 @@ variable :</translation>
     <message>
         <location filename="../formula/ui/transf_box_tiling4d.ui" line="68"/>
         <source>enable axis</source>
-        <translation>activer l'axe</translation>
+        <translation>activer l&apos;axe</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_box_tiling4d.ui" line="238"/>
@@ -33501,7 +34017,7 @@ variable :</translation>
     <message>
         <location filename="../formula/ui/transf_box_tiling_v2.ui" line="54"/>
         <source>enable axis</source>
-        <translation>activer l'axe</translation>
+        <translation>activer l&apos;axe</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_box_tiling_v2.ui" line="318"/>
@@ -33656,7 +34172,7 @@ variable :</translation>
     <message>
         <location filename="../formula/ui/transf_box_wrap4d.ui" line="57"/>
         <source>enable Axis</source>
-        <translation>activer l'axe</translation>
+        <translation>activer l&apos;axe</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_box_wrap4d.ui" line="142"/>
@@ -33704,13 +34220,13 @@ de boîte :</translation>
         <location filename="../formula/ui/transf_cayley2_v1.ui" line="74"/>
         <location filename="../formula/ui/transf_cayley2_v1.ui" line="354"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_cayley2_v1.ui" line="113"/>
         <location filename="../formula/ui/transf_cayley2_v1.ui" line="328"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_cayley2_v1.ui" line="128"/>
@@ -33797,7 +34313,7 @@ de boîte :</translation>
         <location filename="../formula/ui/transf_clamp4d.ui" line="552"/>
         <location filename="../formula/ui/transf_clamp4d.ui" line="559"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_clamp4d.ui" line="615"/>
@@ -33940,7 +34456,7 @@ de boîte :</translation>
     <message>
         <location filename="../formula/ui/transf_de_controls.ui" line="456"/>
         <source>iteration color</source>
-        <translation>couleur d'itération</translation>
+        <translation>couleur d&apos;itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_de_controls.ui" line="463"/>
@@ -33984,13 +34500,13 @@ de boîte :</translation>
         <location filename="../formula/ui/transf_de_linear_cube.ui" line="42"/>
         <source>Reduce maximum Iterations Rendering Engine tab
 such that this transform is the last iteration.</source>
-        <translation>Réduire le nombre maximum d'itérations dans l'onglet Moteur de rendu
+        <translation>Réduire le nombre maximum d&apos;itérations dans l&apos;onglet Moteur de rendu
 afin que cette transformation soit la dernière itération.</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_de_linear_cube.ui" line="50"/>
         <source>Use constant detail level Rendering Engine tab.</source>
-        <translation>Utiliser le niveau de détail constant dans l'onglet Moteur de rendu.</translation>
+        <translation>Utiliser le niveau de détail constant dans l&apos;onglet Moteur de rendu.</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_de_linear_cube.ui" line="57"/>
@@ -34053,17 +34569,17 @@ afin que cette transformation soit la dernière itération.</translation>
     <message>
         <location filename="../formula/ui/transf_diagonal_fold.ui" line="97"/>
         <source>Iteration C&amp;ontrols</source>
-        <translation>&amp;Contrôles d'itération</translation>
+        <translation>&amp;Contrôles d&apos;itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_diagonal_fold.ui" line="201"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_diagonal_fold.ui" line="208"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_diagonal_fold.ui" line="241"/>
@@ -34151,12 +34667,12 @@ afin que cette transformation soit la dernière itération.</translation>
     <message>
         <location filename="../formula/ui/transf_difs_amazing_ifs.ui" line="807"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_amazing_ifs.ui" line="833"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_amazing_ifs.ui" line="916"/>
@@ -34214,12 +34730,12 @@ afin que cette transformation soit la dernière itération.</translation>
     <message>
         <location filename="../formula/ui/transf_difs_box.ui" line="212"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_box.ui" line="238"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_box.ui" line="265"/>
@@ -34313,7 +34829,7 @@ afin que cette transformation soit la dernière itération.</translation>
         <location filename="../formula/ui/transf_difs_box_frame.ui" line="1581"/>
         <location filename="../formula/ui/transf_difs_box_frame.ui" line="1665"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_box_frame.ui" line="302"/>
@@ -34324,7 +34840,7 @@ afin que cette transformation soit la dernière itération.</translation>
         <location filename="../formula/ui/transf_difs_box_frame.ui" line="1588"/>
         <location filename="../formula/ui/transf_difs_box_frame.ui" line="1639"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_box_frame.ui" line="329"/>
@@ -34340,7 +34856,7 @@ afin que cette transformation soit la dernière itération.</translation>
     <message>
         <location filename="../formula/ui/transf_difs_box_frame.ui" line="748"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_box_frame.ui" line="788"/>
@@ -34480,12 +34996,12 @@ afin que cette transformation soit la dernière itération.</translation>
     <message>
         <location filename="../formula/ui/transf_difs_box_v2.ui" line="536"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_box_v2.ui" line="562"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_box_v2.ui" line="589"/>
@@ -34568,7 +35084,7 @@ afin que cette transformation soit la dernière itération.</translation>
         <location filename="../formula/ui/transf_difs_box_v3.ui" line="505"/>
         <location filename="../formula/ui/transf_difs_box_v3.ui" line="697"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_box_v3.ui" line="521"/>
@@ -34578,7 +35094,7 @@ afin que cette transformation soit la dernière itération.</translation>
     <message>
         <location filename="../formula/ui/transf_difs_box_v3.ui" line="716"/>
         <source>angle&amp; deform</source>
-        <translation>déformation d'&amp;angle</translation>
+        <translation>déformation d&apos;&amp;angle</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_box_v3.ui" line="804"/>
@@ -34593,7 +35109,7 @@ afin que cette transformation soit la dernière itération.</translation>
     <message>
         <location filename="../formula/ui/transf_difs_box_v3.ui" line="818"/>
         <source>angle scale:</source>
-        <translation>échelle d'angle :</translation>
+        <translation>échelle d&apos;angle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_box_v3.ui" line="888"/>
@@ -34613,12 +35129,12 @@ afin que cette transformation soit la dernière itération.</translation>
     <message>
         <location filename="../formula/ui/transf_difs_box_v3.ui" line="971"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_box_v3.ui" line="997"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_box_v3.ui" line="1024"/>
@@ -34679,7 +35195,7 @@ afin que cette transformation soit la dernière itération.</translation>
         <location filename="../formula/ui/transf_difs_cayley2.ui" line="1601"/>
         <location filename="../formula/ui/transf_difs_cayley2.ui" line="1744"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_cayley2.ui" line="97"/>
@@ -34687,7 +35203,7 @@ afin que cette transformation soit la dernière itération.</translation>
         <location filename="../formula/ui/transf_difs_cayley2.ui" line="1627"/>
         <location filename="../formula/ui/transf_difs_cayley2.ui" line="1770"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_cayley2.ui" line="125"/>
@@ -34703,7 +35219,7 @@ afin que cette transformation soit la dernière itération.</translation>
     <message>
         <location filename="../formula/ui/transf_difs_cayley2.ui" line="322"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_cayley2.ui" line="331"/>
@@ -34863,12 +35379,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/transf_difs_chessboard.ui" line="204"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_chessboard.ui" line="230"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_chessboard.ui" line="255"/>
@@ -34898,7 +35414,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/transf_difs_chessboard.ui" line="488"/>
         <source>shift:</source>
-        <translation>décalage :</translation>
+        <translation>décalage&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_chessboard.ui" line="542"/>
@@ -35176,12 +35692,12 @@ inversée :</translation>
     <message>
         <location filename="../formula/ui/transf_difs_cylinder.ui" line="267"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_cylinder.ui" line="293"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_cylinder.ui" line="320"/>
@@ -35241,14 +35757,14 @@ inversée :</translation>
         <location filename="../formula/ui/transf_difs_cylinder_v2.ui" line="909"/>
         <location filename="../formula/ui/transf_difs_cylinder_v2.ui" line="983"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_cylinder_v2.ui" line="261"/>
         <location filename="../formula/ui/transf_difs_cylinder_v2.ui" line="935"/>
         <location filename="../formula/ui/transf_difs_cylinder_v2.ui" line="1009"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_cylinder_v2.ui" line="407"/>
@@ -35386,12 +35902,12 @@ inversée :</translation>
     <message>
         <location filename="../formula/ui/transf_difs_diamond.ui" line="64"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_diamond.ui" line="90"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_diamond.ui" line="114"/>
@@ -35471,7 +35987,7 @@ inversée :</translation>
     <message>
         <location filename="../formula/ui/transf_difs_diamond.ui" line="773"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_diamond.ui" line="794"/>
@@ -35491,12 +36007,12 @@ inversée :</translation>
     <message>
         <location filename="../formula/ui/transf_difs_diamond.ui" line="846"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_diamond.ui" line="872"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_diamond.ui" line="934"/>
@@ -35534,7 +36050,7 @@ inversée :</translation>
     <message>
         <location filename="../formula/ui/transf_difs_ellipsoid.ui" line="124"/>
         <source>axis size:</source>
-        <translation>taille d'axe :</translation>
+        <translation>taille d&apos;axe :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_ellipsoid.ui" line="154"/>
@@ -35544,12 +36060,12 @@ inversée :</translation>
     <message>
         <location filename="../formula/ui/transf_difs_ellipsoid.ui" line="177"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_ellipsoid.ui" line="203"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_ellipsoid.ui" line="293"/>
@@ -35577,12 +36093,12 @@ inversée :</translation>
     <message>
         <location filename="../formula/ui/transf_difs_gear_v1.ui" line="90"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_gear_v1.ui" line="97"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_gear_v1.ui" line="230"/>
@@ -35698,12 +36214,12 @@ inversée :</translation>
     <message>
         <location filename="../formula/ui/transf_difs_gear_v1.ui" line="1261"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_gear_v1.ui" line="1287"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_gear_v1.ui" line="1314"/>
@@ -35766,12 +36282,12 @@ inversée :</translation>
     <message>
         <location filename="../formula/ui/transf_difs_grid.ui" line="319"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_grid.ui" line="345"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_grid.ui" line="372"/>
@@ -35841,12 +36357,12 @@ inversée :</translation>
     <message>
         <location filename="../formula/ui/transf_difs_grid_v2.ui" line="319"/>
         <source>angle&amp; deform</source>
-        <translation>déformation d'&amp;angle</translation>
+        <translation>déformation d&apos;&amp;angle</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_grid_v2.ui" line="407"/>
         <source>angle scale:</source>
-        <translation>échelle d'angle :</translation>
+        <translation>échelle d&apos;angle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_grid_v2.ui" line="442"/>
@@ -35881,12 +36397,12 @@ inversée :</translation>
     <message>
         <location filename="../formula/ui/transf_difs_grid_v2.ui" line="679"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_grid_v2.ui" line="705"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_grid_v2.ui" line="795"/>
@@ -36047,12 +36563,12 @@ inversée :</translation>
     <message>
         <location filename="../formula/ui/transf_difs_grid_v3.ui" line="1643"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_grid_v3.ui" line="1669"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_grid_v3.ui" line="1759"/>
@@ -36102,7 +36618,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/transf_difs_heart.ui" line="312"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_heart.ui" line="352"/>
@@ -36177,12 +36693,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/transf_difs_heart.ui" line="1010"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_heart.ui" line="1036"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_heart.ui" line="1091"/>
@@ -36233,7 +36749,7 @@ offset:</translation>
         <location filename="../formula/ui/transf_difs_helix.ui" line="1445"/>
         <location filename="../formula/ui/transf_difs_helix.ui" line="1525"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_helix.ui" line="213"/>
@@ -36241,12 +36757,12 @@ offset:</translation>
         <location filename="../formula/ui/transf_difs_helix.ui" line="1471"/>
         <location filename="../formula/ui/transf_difs_helix.ui" line="1551"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_helix.ui" line="359"/>
         <source>Helix twist</source>
-        <translation>Torsion d'hélice</translation>
+        <translation>Torsion d&apos;hélice</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_helix.ui" line="692"/>
@@ -36467,14 +36983,14 @@ offset:</translation>
         <location filename="../formula/ui/transf_difs_helix_menger.ui" line="1681"/>
         <location filename="../formula/ui/transf_difs_helix_menger.ui" line="1754"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_helix_menger.ui" line="1086"/>
         <location filename="../formula/ui/transf_difs_helix_menger.ui" line="1674"/>
         <location filename="../formula/ui/transf_difs_helix_menger.ui" line="1761"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_helix_menger.ui" line="1191"/>
@@ -36600,181 +37116,144 @@ offset:</translation>
 <context>
     <name>transf_difs_helix_v2</name>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="162"/>
         <source>&amp;helix</source>
-        <translation>&amp;Hélice</translation>
+        <translation type="vanished">&amp;Hélice</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="257"/>
         <source>&amp;stretch</source>
-        <translation>&amp;Étirement</translation>
+        <translation type="vanished">&amp;Étirement</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="281"/>
         <source>stretch</source>
-        <translation>étirement</translation>
+        <translation type="vanished">étirement</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="425"/>
         <source>&amp;twist</source>
-        <translation>&amp;Torsion</translation>
+        <translation type="vanished">&amp;Torsion</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="481"/>
         <source>xz mode</source>
-        <translation>mode xz</translation>
+        <translation type="vanished">mode xz</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="488"/>
         <source>zc.x = zc.z</source>
-        <translation>zc.x = zc.z</translation>
+        <translation type="vanished">zc.x = zc.z</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="495"/>
         <source>swap z</source>
-        <translation>permuter z</translation>
+        <translation type="vanished">permuter z</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="507"/>
         <source>swap xz</source>
-        <translation>permuter xz</translation>
+        <translation type="vanished">permuter xz</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="517"/>
         <source>&amp;abs offset</source>
-        <translation>&amp;abs offset</translation>
+        <translation type="vanished">&amp;abs offset</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="665"/>
         <source>Custom DE</source>
-        <translation>DE personnalisée</translation>
+        <translation type="vanished">DE personnalisée</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="807"/>
         <source>standard modes radius =&gt; max()</source>
-        <translation>standard modes radius =&gt; max()</translation>
+        <translation type="vanished">standard modes radius =&gt; max()</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="817"/>
         <source>&amp;other modes</source>
-        <translation>&amp;Autres modes</translation>
+        <translation type="vanished">&amp;Autres modes</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="846"/>
         <source>max abs(zc.z)</source>
-        <translation>max abs(zc.z)</translation>
+        <translation type="vanished">max abs(zc.z)</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="853"/>
         <source>max zc .z^2</source>
-        <translation>max zc .z^2</translation>
+        <translation type="vanished">max zc .z^2</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="867"/>
         <source>sqrt d.z</source>
-        <translation>sqrt d.z</translation>
+        <translation type="vanished">sqrt d.z</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="905"/>
         <source>sqrt d.z d.z</source>
-        <translation>sqrt d.z d.z</translation>
+        <translation type="vanished">sqrt d.z d.z</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="912"/>
         <source>radius.d.xy</source>
-        <translation>radius.d.xy</translation>
+        <translation type="vanished">radius.d.xy</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="929"/>
         <source>round:</source>
-        <translation>arrondi :</translation>
+        <translation type="vanished">arrondi :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="936"/>
         <source>DE offset:</source>
-        <translation>Décalage DE :</translation>
+        <translation type="vanished">Décalage DE :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1007"/>
         <source>vertical clip&amp;</source>
-        <translation>&amp;écrêtage vertical</translation>
+        <translation type="vanished">&amp;écrêtage vertical</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1067"/>
         <source>size:</source>
-        <translation>taille :</translation>
+        <translation type="vanished">taille :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1105"/>
         <source>center offset:</source>
-        <translation>décalage du centre :</translation>
+        <translation type="vanished">décalage du centre :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1129"/>
         <source>disable min aux.dist</source>
-        <translation>disable min aux.dist</translation>
+        <translation type="vanished">disable min aux.dist</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1154"/>
         <source>z = zc&amp;</source>
-        <translation>z = zc&amp;</translation>
+        <translation type="vanished">z = zc&amp;</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1196"/>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1283"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation type="vanished">arrêter à l&apos;itération :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1203"/>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1276"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation type="vanished">démarrer à l&apos;itération :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1234"/>
         <source>aux.color&amp;</source>
-        <translation>aux.color&amp;</translation>
+        <translation type="vanished">aux.color&amp;</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1310"/>
         <source>palette offset:</source>
-        <translation>décalage de la palette :</translation>
+        <translation type="vanished">décalage de la palette :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1317"/>
         <source>iter add scale:</source>
-        <translation>iter add scale:</translation>
+        <translation type="vanished">iter add scale:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1380"/>
         <source>zc.z:</source>
-        <translation>zc.z:</translation>
+        <translation type="vanished">zc.z:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1446"/>
         <source>width:</source>
-        <translation>largeur :</translation>
+        <translation type="vanished">largeur :</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1484"/>
         <source>zc.y:</source>
-        <translation>zc.y:</translation>
+        <translation type="vanished">zc.y:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1491"/>
         <source>gradient</source>
-        <translation>gradient</translation>
+        <translation type="vanished">gradient</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1507"/>
         <source>cumulative</source>
-        <translation>cumulatif</translation>
+        <translation type="vanished">cumulatif</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1519"/>
         <source>Informa&amp;tion</source>
-        <translation>Informa&amp;tions</translation>
+        <translation type="vanished">Informa&amp;tions</translation>
     </message>
 </context>
 <context>
@@ -36787,7 +37266,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/transf_difs_hexprism.ui" line="78"/>
         <source>clamp at midpoint (no rounding)</source>
-        <translation>écrêter au point médian (pas d'arrondi)</translation>
+        <translation>écrêter au point médian (pas d&apos;arrondi)</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_hexprism.ui" line="116"/>
@@ -36827,12 +37306,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/transf_difs_hexprism.ui" line="267"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_hexprism.ui" line="293"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_hexprism.ui" line="320"/>
@@ -36893,7 +37372,7 @@ offset:</translation>
         <location filename="../formula/ui/transf_difs_hexprism_v2.ui" line="1090"/>
         <location filename="../formula/ui/transf_difs_hexprism_v2.ui" line="1164"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_hexprism_v2.ui" line="264"/>
@@ -36901,7 +37380,7 @@ offset:</translation>
         <location filename="../formula/ui/transf_difs_hexprism_v2.ui" line="1116"/>
         <location filename="../formula/ui/transf_difs_hexprism_v2.ui" line="1190"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_hexprism_v2.ui" line="288"/>
@@ -36921,7 +37400,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/transf_difs_hexprism_v2.ui" line="529"/>
         <source>clamp at midpoint (no rounding)</source>
-        <translation>écrêter au point médian (pas d'arrondi)</translation>
+        <translation>écrêter au point médian (pas d&apos;arrondi)</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_hexprism_v2.ui" line="592"/>
@@ -37092,12 +37571,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/transf_difs_hextgrid2.ui" line="580"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_hextgrid2.ui" line="606"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_hextgrid2.ui" line="696"/>
@@ -37121,7 +37600,7 @@ offset:</translation>
         <location filename="../formula/ui/transf_difs_hybrid_color.ui" line="41"/>
         <source>COLORING . Uses Material Tab - Color by numbers -
 auxillary coloring components - aux.color weight</source>
-        <translation>COLORATION . Utilise l'onglet Matériau - Couleur par nombres -
+        <translation>COLORATION . Utilise l&apos;onglet Matériau - Couleur par nombres -
 composantes de coloration auxiliaires - poids aux.color</translation>
     </message>
     <message>
@@ -37133,7 +37612,7 @@ composantes de coloration auxiliaires - poids aux.color</translation>
         <location filename="../formula/ui/transf_difs_hybrid_color.ui" line="68"/>
         <source>Check for bailout condition only enabled on this transform
 provides complete control</source>
-        <translation>La vérification de la condition bailout n'est activée que sur cette transformation
+        <translation>La vérification de la condition bailout n&apos;est activée que sur cette transformation
 contrôle complet</translation>
     </message>
     <message>
@@ -37155,7 +37634,7 @@ contrôle complet</translation>
     <message>
         <location filename="../formula/ui/transf_difs_hybrid_color.ui" line="203"/>
         <source>iteration color</source>
-        <translation>couleur d'itération</translation>
+        <translation>couleur d&apos;itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_hybrid_color.ui" line="210"/>
@@ -37229,7 +37708,7 @@ contrôle complet</translation>
     <message>
         <location filename="../formula/ui/transf_difs_octahedron.ui" line="248"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_octahedron.ui" line="283"/>
@@ -37245,18 +37724,18 @@ contrôle complet</translation>
         <location filename="../formula/ui/transf_difs_octahedron.ui" line="349"/>
         <location filename="../formula/ui/transf_difs_octahedron.ui" line="646"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_octahedron.ui" line="375"/>
         <location filename="../formula/ui/transf_difs_octahedron.ui" line="672"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_octahedron.ui" line="519"/>
         <source>analytic D&amp;E tweak controls</source>
-        <translation>contrôles d'ajustement D&amp;E analytique</translation>
+        <translation>contrôles d&apos;ajustement D&amp;E analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_octahedron.ui" line="604"/>
@@ -37320,7 +37799,7 @@ contrôle complet</translation>
     <message>
         <location filename="../formula/ui/transf_difs_octahedron_v2.ui" line="248"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_octahedron_v2.ui" line="283"/>
@@ -37336,13 +37815,13 @@ contrôle complet</translation>
         <location filename="../formula/ui/transf_difs_octahedron_v2.ui" line="349"/>
         <location filename="../formula/ui/transf_difs_octahedron_v2.ui" line="1215"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_octahedron_v2.ui" line="375"/>
         <location filename="../formula/ui/transf_difs_octahedron_v2.ui" line="1241"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_octahedron_v2.ui" line="512"/>
@@ -37380,7 +37859,7 @@ contrôle complet</translation>
     <message>
         <location filename="../formula/ui/transf_difs_octahedron_v2.ui" line="1088"/>
         <source>analytic D&amp;E tweak controls</source>
-        <translation>contrôles d'ajustement D&amp;E analytique</translation>
+        <translation>contrôles d&apos;ajustement D&amp;E analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_octahedron_v2.ui" line="1173"/>
@@ -37420,7 +37899,7 @@ contrôle complet</translation>
     <message>
         <location filename="../formula/ui/transf_difs_octahedron_v2.ui" line="1460"/>
         <source>clamp col:</source>
-        <translation>couleur d'écrêtage :</translation>
+        <translation>couleur d&apos;écrêtage :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_octahedron_v2.ui" line="1489"/>
@@ -37443,7 +37922,7 @@ contrôle complet</translation>
         <location filename="../formula/ui/transf_difs_piriform.ui" line="1293"/>
         <location filename="../formula/ui/transf_difs_piriform.ui" line="1367"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_piriform.ui" line="87"/>
@@ -37453,7 +37932,7 @@ contrôle complet</translation>
         <location filename="../formula/ui/transf_difs_piriform.ui" line="1319"/>
         <location filename="../formula/ui/transf_difs_piriform.ui" line="1393"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_piriform.ui" line="133"/>
@@ -37479,7 +37958,7 @@ contrôle complet</translation>
     <message>
         <location filename="../formula/ui/transf_difs_piriform.ui" line="664"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_piriform.ui" line="708"/>
@@ -37602,7 +38081,7 @@ contrôle complet</translation>
     <message>
         <location filename="../formula/ui/transf_difs_polyhedra.ui" line="167"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_polyhedra.ui" line="202"/>
@@ -37627,12 +38106,12 @@ contrôle complet</translation>
     <message>
         <location filename="../formula/ui/transf_difs_polyhedra.ui" line="360"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_polyhedra.ui" line="386"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_polyhedra.ui" line="413"/>
@@ -37705,7 +38184,7 @@ contrôle complet</translation>
     <message>
         <location filename="../formula/ui/transf_difs_polyhedra_v2.ui" line="205"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_polyhedra_v2.ui" line="240"/>
@@ -37745,12 +38224,12 @@ contrôle complet</translation>
     <message>
         <location filename="../formula/ui/transf_difs_polyhedra_v2.ui" line="430"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_polyhedra_v2.ui" line="456"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_polyhedra_v2.ui" line="483"/>
@@ -37823,12 +38302,12 @@ contrôle complet</translation>
     <message>
         <location filename="../formula/ui/transf_difs_prism.ui" line="215"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_prism.ui" line="241"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_prism.ui" line="296"/>
@@ -37933,12 +38412,12 @@ contrôle complet</translation>
     <message>
         <location filename="../formula/ui/transf_difs_prism_v2.ui" line="527"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_prism_v2.ui" line="553"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_prism_v2.ui" line="608"/>
@@ -38001,12 +38480,12 @@ contrôle complet</translation>
     <message>
         <location filename="../formula/ui/transf_difs_sphere.ui" line="142"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_sphere.ui" line="168"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_sphere.ui" line="258"/>
@@ -38039,7 +38518,7 @@ contrôle complet</translation>
     <message>
         <location filename="../formula/ui/transf_difs_sphere_grid.ui" line="204"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_sphere_grid.ui" line="341"/>
@@ -38110,13 +38589,13 @@ contrôle complet</translation>
         <location filename="../formula/ui/transf_difs_sphere_grid.ui" line="1091"/>
         <location filename="../formula/ui/transf_difs_sphere_grid.ui" line="1169"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_sphere_grid.ui" line="1098"/>
         <location filename="../formula/ui/transf_difs_sphere_grid.ui" line="1162"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_sphere_grid.ui" line="1123"/>
@@ -38169,7 +38648,7 @@ contrôle complet</translation>
     <message>
         <location filename="../formula/ui/transf_difs_sphere_grid_v2.ui" line="208"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_sphere_grid_v2.ui" line="346"/>
@@ -38230,13 +38709,13 @@ contrôle complet</translation>
         <location filename="../formula/ui/transf_difs_sphere_grid_v2.ui" line="902"/>
         <location filename="../formula/ui/transf_difs_sphere_grid_v2.ui" line="986"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_sphere_grid_v2.ui" line="909"/>
         <location filename="../formula/ui/transf_difs_sphere_grid_v2.ui" line="993"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_sphere_grid_v2.ui" line="934"/>
@@ -38324,7 +38803,7 @@ contrôle complet</translation>
     <message>
         <location filename="../formula/ui/transf_difs_sphere_grid_v3.ui" line="416"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_sphere_grid_v3.ui" line="554"/>
@@ -38391,13 +38870,13 @@ contrôle complet</translation>
         <location filename="../formula/ui/transf_difs_sphere_grid_v3.ui" line="1126"/>
         <location filename="../formula/ui/transf_difs_sphere_grid_v3.ui" line="1204"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_sphere_grid_v3.ui" line="1133"/>
         <location filename="../formula/ui/transf_difs_sphere_grid_v3.ui" line="1197"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_sphere_grid_v3.ui" line="1158"/>
@@ -38440,7 +38919,7 @@ contrôle complet</translation>
     <message>
         <location filename="../formula/ui/transf_difs_spring.ui" line="180"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_spring.ui" line="196"/>
@@ -38500,12 +38979,12 @@ contrôle complet</translation>
     <message>
         <location filename="../formula/ui/transf_difs_spring.ui" line="512"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_spring.ui" line="538"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_spring.ui" line="565"/>
@@ -38542,7 +39021,7 @@ contrôle complet</translation>
         <location filename="../formula/ui/transf_difs_supershape.ui" line="1188"/>
         <location filename="../formula/ui/transf_difs_supershape.ui" line="1559"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_supershape.ui" line="77"/>
@@ -38551,7 +39030,7 @@ contrôle complet</translation>
         <location filename="../formula/ui/transf_difs_supershape.ui" line="1181"/>
         <location filename="../formula/ui/transf_difs_supershape.ui" line="1552"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_supershape.ui" line="214"/>
@@ -38586,7 +39065,7 @@ contrôle complet</translation>
     <message>
         <location filename="../formula/ui/transf_difs_supershape.ui" line="841"/>
         <source>disable invert</source>
-        <translation>désactiver l'inversion</translation>
+        <translation>désactiver l&apos;inversion</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_supershape.ui" line="881"/>
@@ -38611,12 +39090,12 @@ contrôle complet</translation>
     <message>
         <location filename="../formula/ui/transf_difs_supershape.ui" line="1007"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_supershape.ui" line="1016"/>
         <source>Analytic D&amp;E tweak controls</source>
-        <translation>Contrôles d'ajustement D&amp;E analytique</translation>
+        <translation>Contrôles d&apos;ajustement D&amp;E analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_supershape.ui" line="1101"/>
@@ -38730,13 +39209,13 @@ contrôle complet</translation>
         <location filename="../formula/ui/transf_difs_supershape_v2.ui" line="67"/>
         <location filename="../formula/ui/transf_difs_supershape_v2.ui" line="986"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_supershape_v2.ui" line="93"/>
         <location filename="../formula/ui/transf_difs_supershape_v2.ui" line="1012"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_supershape_v2.ui" line="250"/>
@@ -38776,7 +39255,7 @@ contrôle complet</translation>
     <message>
         <location filename="../formula/ui/transf_difs_supershape_v2.ui" line="662"/>
         <source>disable invert</source>
-        <translation>désactiver l'inversion</translation>
+        <translation>désactiver l&apos;inversion</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_supershape_v2.ui" line="777"/>
@@ -38919,12 +39398,12 @@ contrôle complet</translation>
     <message>
         <location filename="../formula/ui/transf_difs_torus.ui" line="240"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus.ui" line="266"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus.ui" line="328"/>
@@ -38992,12 +39471,12 @@ contrôle complet</translation>
     <message>
         <location filename="../formula/ui/transf_difs_torus_grid.ui" line="451"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_grid.ui" line="458"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_grid.ui" line="541"/>
@@ -39087,14 +39566,14 @@ contrôle complet</translation>
         <location filename="../formula/ui/transf_difs_torus_menger.ui" line="1617"/>
         <location filename="../formula/ui/transf_difs_torus_menger.ui" line="1674"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_menger.ui" line="1135"/>
         <location filename="../formula/ui/transf_difs_torus_menger.ui" line="1610"/>
         <location filename="../formula/ui/transf_difs_torus_menger.ui" line="1700"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_menger.ui" line="1240"/>
@@ -39214,14 +39693,14 @@ contrôle complet</translation>
         <location filename="../formula/ui/transf_difs_torus_twist.ui" line="1139"/>
         <location filename="../formula/ui/transf_difs_torus_twist.ui" line="1203"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_twist.ui" line="90"/>
         <location filename="../formula/ui/transf_difs_torus_twist.ui" line="1132"/>
         <location filename="../formula/ui/transf_difs_torus_twist.ui" line="1210"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_twist.ui" line="161"/>
@@ -39271,7 +39750,7 @@ contrôle complet</translation>
     <message>
         <location filename="../formula/ui/transf_difs_torus_twist.ui" line="619"/>
         <source>pitch:</source>
-        <translation>tangage :</translation>
+        <translation>tangage&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_twist.ui" line="682"/>
@@ -39370,13 +39849,13 @@ contrôle complet</translation>
         <location filename="../formula/ui/transf_difs_torus_v2.ui" line="205"/>
         <location filename="../formula/ui/transf_difs_torus_v2.ui" line="596"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_v2.ui" line="231"/>
         <location filename="../formula/ui/transf_difs_torus_v2.ui" line="622"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_v2.ui" line="377"/>
@@ -39450,13 +39929,13 @@ contrôle complet</translation>
         <location filename="../formula/ui/transf_difs_torus_v3.ui" line="211"/>
         <location filename="../formula/ui/transf_difs_torus_v3.ui" line="752"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_v3.ui" line="237"/>
         <location filename="../formula/ui/transf_difs_torus_v3.ui" line="778"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_v3.ui" line="383"/>
@@ -39552,7 +40031,7 @@ contrôle complet</translation>
         <location filename="../formula/ui/transf_difs_torus_v4.ui" line="452"/>
         <location filename="../formula/ui/transf_difs_torus_v4.ui" line="834"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_v4.ui" line="87"/>
@@ -39560,7 +40039,7 @@ contrôle complet</translation>
         <location filename="../formula/ui/transf_difs_torus_v4.ui" line="478"/>
         <location filename="../formula/ui/transf_difs_torus_v4.ui" line="860"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_v4.ui" line="111"/>
@@ -39671,14 +40150,14 @@ contrôle complet</translation>
         <location filename="../formula/ui/transf_difs_tri_grid.ui" line="342"/>
         <location filename="../formula/ui/transf_difs_tri_grid.ui" line="1061"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_tri_grid.ui" line="274"/>
         <location filename="../formula/ui/transf_difs_tri_grid.ui" line="368"/>
         <location filename="../formula/ui/transf_difs_tri_grid.ui" line="1054"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_tri_grid.ui" line="285"/>
@@ -39786,7 +40265,7 @@ contrôle complet</translation>
         <location filename="../formula/ui/transf_difs_tube.ui" line="608"/>
         <location filename="../formula/ui/transf_difs_tube.ui" line="1237"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_tube.ui" line="87"/>
@@ -39796,7 +40275,7 @@ contrôle complet</translation>
         <location filename="../formula/ui/transf_difs_tube.ui" line="634"/>
         <location filename="../formula/ui/transf_difs_tube.ui" line="1263"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_tube.ui" line="111"/>
@@ -39926,7 +40405,7 @@ de décalage :</translation>
     <message>
         <location filename="../formula/ui/transf_dot_fold.ui" line="365"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_dot_fold.ui" line="380"/>
@@ -39979,7 +40458,7 @@ Généralement utilisées pour 1 itération</translation>
     <message>
         <location filename="../formula/ui/transf_gnarl.ui" line="333"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_gnarl.ui" line="342"/>
@@ -40027,7 +40506,7 @@ Généralement utilisées pour 1 itération</translation>
     <message>
         <location filename="../formula/ui/transf_hybrid_color.ui" line="60"/>
         <source>Read TOOLTIP for how it is accessed.</source>
-        <translation>Lire l'infobulle pour savoir comment y accéder.</translation>
+        <translation>Lire l&apos;infobulle pour savoir comment y accéder.</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_hybrid_color.ui" line="73"/>
@@ -40047,12 +40526,12 @@ Généralement utilisées pour 1 itération</translation>
     <message>
         <location filename="../formula/ui/transf_hybrid_color.ui" line="215"/>
         <source>z axis limit</source>
-        <translation>limite de l'axe z</translation>
+        <translation>limite de l&apos;axe z</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_hybrid_color.ui" line="340"/>
         <source>y axis limit</source>
-        <translation>limite de l'axe y</translation>
+        <translation>limite de l&apos;axe y</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_hybrid_color.ui" line="397"/>
@@ -40077,7 +40556,7 @@ Généralement utilisées pour 1 itération</translation>
     <message>
         <location filename="../formula/ui/transf_hybrid_color.ui" line="450"/>
         <source>x axis limit</source>
-        <translation>limite de l'axe x</translation>
+        <translation>limite de l&apos;axe x</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_hybrid_color.ui" line="475"/>
@@ -40149,7 +40628,7 @@ Généralement utilisées pour 1 itération</translation>
     <message>
         <location filename="../formula/ui/transf_hybrid_color.ui" line="1284"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_hybrid_color.ui" line="1327"/>
@@ -40162,7 +40641,7 @@ Généralement utilisées pour 1 itération</translation>
     <message>
         <location filename="../formula/ui/transf_hybrid_color2.ui" line="41"/>
         <source>COLORING . For minimum value during iteration</source>
-        <translation>COLORATION . Pour la valeur minimale pendant l'itération</translation>
+        <translation>COLORATION . Pour la valeur minimale pendant l&apos;itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_hybrid_color2.ui" line="54"/>
@@ -40173,7 +40652,7 @@ Généralement utilisées pour 1 itération</translation>
         <location filename="../formula/ui/transf_hybrid_color2.ui" line="67"/>
         <source>Check for bailout condition only enabled on this transform
 provides complete control</source>
-        <translation>La vérification de la condition bailout n'est activée que sur cette transformation
+        <translation>La vérification de la condition bailout n&apos;est activée que sur cette transformation
 contrôle complet</translation>
     </message>
     <message>
@@ -40294,7 +40773,7 @@ contrôle complet</translation>
         <location filename="../formula/ui/transf_hybrid_color2.ui" line="1286"/>
         <location filename="../formula/ui/transf_hybrid_color2.ui" line="1434"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_hybrid_color2.ui" line="1227"/>
@@ -40412,7 +40891,7 @@ du domaine</translation>
         <location filename="../formula/ui/transf_inv_cylindrical.ui" line="131"/>
         <location filename="../formula/ui/transf_inv_cylindrical.ui" line="220"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_inv_cylindrical.ui" line="138"/>
@@ -40537,7 +41016,7 @@ du domaine</translation>
         <location filename="../formula/ui/transf_juliabox.ui" line="926"/>
         <location filename="../formula/ui/transf_juliabox.ui" line="1091"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_juliabox.ui" line="73"/>
@@ -40548,7 +41027,7 @@ du domaine</translation>
         <location filename="../formula/ui/transf_juliabox.ui" line="952"/>
         <location filename="../formula/ui/transf_juliabox.ui" line="1117"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_juliabox.ui" line="100"/>
@@ -40578,12 +41057,12 @@ du domaine</translation>
     <message>
         <location filename="../formula/ui/transf_juliabox.ui" line="342"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_juliabox.ui" line="418"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_juliabox.ui" line="425"/>
@@ -40666,7 +41145,7 @@ du domaine</translation>
         <location filename="../formula/ui/transf_juliabox_v2.ui" line="1634"/>
         <location filename="../formula/ui/transf_juliabox_v2.ui" line="1806"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_juliabox_v2.ui" line="73"/>
@@ -40681,7 +41160,7 @@ du domaine</translation>
         <location filename="../formula/ui/transf_juliabox_v2.ui" line="1660"/>
         <location filename="../formula/ui/transf_juliabox_v2.ui" line="1832"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_juliabox_v2.ui" line="100"/>
@@ -40733,12 +41212,12 @@ inversé :</translation>
     <message>
         <location filename="../formula/ui/transf_juliabox_v2.ui" line="742"/>
         <source>Scaling</source>
-        <translation>Mise à l'échelle</translation>
+        <translation>Mise à l&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_juliabox_v2.ui" line="818"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_juliabox_v2.ui" line="825"/>
@@ -40748,7 +41227,7 @@ inversé :</translation>
     <message>
         <location filename="../formula/ui/transf_juliabox_v2.ui" line="890"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_juliabox_v2.ui" line="969"/>
@@ -40818,7 +41297,7 @@ inversé :</translation>
     <message>
         <location filename="../formula/ui/transf_juliabox_v2.ui" line="1938"/>
         <source>iteration color</source>
-        <translation>couleur d'itération</translation>
+        <translation>couleur d&apos;itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_juliabox_v2.ui" line="1947"/>
@@ -40900,7 +41379,7 @@ contrôle à quelles iters la couleur est ajoutée</translation>
         <source>Suggestion:
 You can use it for example as a pre-transform for bulbs or boxes.</source>
         <translation>Suggestion :
-on peut l'utiliser par exemple comme pré-transformation pour des bulbes ou des boîtes.</translation>
+on peut l&apos;utiliser par exemple comme pré-transformation pour des bulbes ou des boîtes.</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_lin_combine_cxyz.ui" line="625"/>
@@ -40987,12 +41466,12 @@ on peut l'utiliser par exemple comme pré-transformation pour des bulbes ou des 
     <message>
         <location filename="../formula/ui/transf_mandalay_fold_v2.ui" line="90"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_mandalay_fold_v2.ui" line="97"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_mandalay_fold_v2.ui" line="289"/>
@@ -41090,12 +41569,12 @@ on peut l'utiliser par exemple comme pré-transformation pour des bulbes ou des 
     <message>
         <location filename="../formula/ui/transf_menger_fold.ui" line="523"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_menger_fold.ui" line="549"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_menger_fold.ui" line="686"/>
@@ -41121,13 +41600,13 @@ offset:</translation>
         <location filename="../formula/ui/transf_menger_fold_v2.ui" line="184"/>
         <location filename="../formula/ui/transf_menger_fold_v2.ui" line="722"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_menger_fold_v2.ui" line="204"/>
         <location filename="../formula/ui/transf_menger_fold_v2.ui" line="748"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_menger_fold_v2.ui" line="346"/>
@@ -41149,7 +41628,7 @@ de pliage :</translation>
     <message>
         <location filename="../formula/ui/transf_menger_fold_v2.ui" line="656"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_menger_fold_v2.ui" line="693"/>
@@ -41159,7 +41638,7 @@ de pliage :</translation>
     <message>
         <location filename="../formula/ui/transf_menger_fold_v2.ui" line="696"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_menger_fold_v2.ui" line="803"/>
@@ -41176,7 +41655,7 @@ de pliage :</translation>
         <source>scale
 offset:</source>
         <translation>décalage
-d'échelle :</translation>
+d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_menger_fold_v2.ui" line="988"/>
@@ -41209,7 +41688,7 @@ d'échelle :</translation>
     <message>
         <location filename="../formula/ui/transf_multiple_angle.ui" line="68"/>
         <source>Angle multiplication:</source>
-        <translation>Multiplication d'angle :</translation>
+        <translation>Multiplication d&apos;angle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_multiple_angle.ui" line="77"/>
@@ -41227,7 +41706,7 @@ d'échelle :</translation>
     <message>
         <location filename="../formula/ui/transf_neg_abs_add_constant.ui" line="164"/>
         <source>Addition constant:</source>
-        <translation>Constante d'addition :</translation>
+        <translation>Constante d&apos;addition :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_neg_abs_add_constant.ui" line="173"/>
@@ -41278,7 +41757,7 @@ d'échelle :</translation>
     <message>
         <location filename="../formula/ui/transf_offset_s_curve4d.ui" line="35"/>
         <source>Offset increases away from the origin, negative offsets commonly used</source>
-        <translation>Le décalage augmente en s'éloignant de l'origine, les décalages négatifs sont couramment utilisés</translation>
+        <translation>Le décalage augmente en s&apos;éloignant de l&apos;origine, les décalages négatifs sont couramment utilisés</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_offset_s_curve4d.ui" line="122"/>
@@ -41288,7 +41767,7 @@ d'échelle :</translation>
     <message>
         <location filename="../formula/ui/transf_offset_s_curve4d.ui" line="226"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_offset_s_curve4d.ui" line="235"/>
@@ -41801,7 +42280,7 @@ d'échelle :</translation>
     <message>
         <location filename="../formula/ui/transf_poly_fold_sym_xy.ui" line="37"/>
         <source>use order 999 for smooth</source>
-        <translation>utiliser l'ordre 999 pour le lissage</translation>
+        <translation>utiliser l&apos;ordre 999 pour le lissage</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_poly_fold_sym_xy.ui" line="44"/>
@@ -41880,13 +42359,13 @@ d'échelle :</translation>
         <location filename="../formula/ui/transf_poly_xy_fold_v1.ui" line="47"/>
         <location filename="../formula/ui/transf_poly_xy_fold_v1.ui" line="476"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_poly_xy_fold_v1.ui" line="54"/>
         <location filename="../formula/ui/transf_poly_xy_fold_v1.ui" line="456"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_poly_xy_fold_v1.ui" line="178"/>
@@ -42073,12 +42552,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/transf_quaternion_fold.ui" line="35"/>
         <source>enable Quaternion sca&amp;le controls</source>
-        <translation>activer les contrôles d'&amp;échelle quaternion</translation>
+        <translation>activer les contrôles d&apos;&amp;échelle quaternion</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_quaternion_fold.ui" line="178"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_quaternion_fold.ui" line="309"/>
@@ -42088,7 +42567,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/transf_quaternion_fold.ui" line="318"/>
         <source>orientation swap x -z (use scale 2,2,1 default)</source>
-        <translation>permutation d'orientation x -z (utiliser l'échelle 2,2,1 par défaut)</translation>
+        <translation>permutation d&apos;orientation x -z (utiliser l&apos;échelle 2,2,1 par défaut)</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_quaternion_fold.ui" line="325"/>
@@ -42279,12 +42758,12 @@ mais fonctionne aussi avec les types linéaires analytiques de puissance &lt; 1.
     <message>
         <location filename="../formula/ui/transf_rotate_about_vec3.ui" line="322"/>
         <source>Vary angle each iteration</source>
-        <translation>Faire varier l'angle à chaque itération</translation>
+        <translation>Faire varier l&apos;angle à chaque itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_rotate_about_vec3.ui" line="334"/>
         <source>Analytic D&amp;E tweak controls</source>
-        <translation>Contrôles d'ajustement D&amp;E analytique</translation>
+        <translation>Contrôles d&apos;ajustement D&amp;E analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_rotate_about_vec3.ui" line="363"/>
@@ -42323,12 +42802,12 @@ mais fonctionne aussi avec les types linéaires analytiques de puissance &lt; 1.
     <message>
         <location filename="../formula/ui/transf_rotation_chebyshev.ui" line="160"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_rotation_chebyshev.ui" line="167"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_rotation_chebyshev.ui" line="174"/>
@@ -42353,7 +42832,7 @@ mais fonctionne aussi avec les types linéaires analytiques de puissance &lt; 1.
     <message>
         <location filename="../formula/ui/transf_rotation_chebyshev.ui" line="316"/>
         <source>Analytic D&amp;E tweak controls</source>
-        <translation>Contrôles d'ajustement D&amp;E analytique</translation>
+        <translation>Contrôles d&apos;ajustement D&amp;E analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_rotation_chebyshev.ui" line="401"/>
@@ -42422,7 +42901,7 @@ mais fonctionne aussi avec les types linéaires analytiques de puissance &lt; 1.
     <message>
         <location filename="../formula/ui/transf_rotation_folding.ui" line="524"/>
         <source>Enable Axis</source>
-        <translation>&amp;Activer l'axe</translation>
+        <translation>&amp;Activer l&apos;axe</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_rotation_folding.ui" line="608"/>
@@ -42507,12 +42986,12 @@ mais fonctionne aussi avec les types linéaires analytiques de puissance &lt; 1.
     <message>
         <location filename="../formula/ui/transf_rotation_iter_controls.ui" line="202"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_rotation_iter_controls.ui" line="235"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_rotation_iter_controls.ui" line="271"/>
@@ -42538,12 +43017,12 @@ mais fonctionne aussi avec les types linéaires analytiques de puissance &lt; 1.
     <message>
         <location filename="../formula/ui/transf_rotation_vary_v1.ui" line="175"/>
         <source>Finish varying at iteration:</source>
-        <translation>Fin de variation à l'itération :</translation>
+        <translation>Fin de variation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_rotation_vary_v1.ui" line="211"/>
         <source>Start varying at iteration:</source>
-        <translation>Démarrer la variation à l'itération :</translation>
+        <translation>Démarrer la variation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_rotation_vary_v1.ui" line="338"/>
@@ -42556,7 +43035,7 @@ mais fonctionne aussi avec les types linéaires analytiques de puissance &lt; 1.
     <message>
         <location filename="../formula/ui/transf_rpow3.ui" line="40"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_rpow3.ui" line="103"/>
@@ -42635,7 +43114,7 @@ mais fonctionne aussi avec les types linéaires analytiques de puissance &lt; 1.
     <message>
         <location filename="../formula/ui/transf_scale4d.ui" line="77"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_scale4d.ui" line="106"/>
@@ -42650,7 +43129,7 @@ mais fonctionne aussi avec les types linéaires analytiques de puissance &lt; 1.
     <message>
         <location filename="../formula/ui/transf_scale4d.ui" line="165"/>
         <source>enable var&amp;y scale mode B</source>
-        <translation>activer le mode B de var&amp;iation d'échelle</translation>
+        <translation>activer le mode B de var&amp;iation d&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_scale4d.ui" line="200"/>
@@ -42673,7 +43152,7 @@ mais fonctionne aussi avec les types linéaires analytiques de puissance &lt; 1.
     <message>
         <location filename="../formula/ui/transf_scale_offset.ui" line="35"/>
         <source>performs negative offset, scales, then positive offset</source>
-        <translation>effectue un décalage négatif, met à l'échelle, puis un décalage positif</translation>
+        <translation>effectue un décalage négatif, met à l&apos;échelle, puis un décalage positif</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_scale_offset.ui" line="124"/>
@@ -42763,7 +43242,7 @@ final :</translation>
     <message>
         <location filename="../formula/ui/transf_scale_vary_multi.ui" line="41"/>
         <source>Scale Vary Multi</source>
-        <translation>Variation multiple d'échelle</translation>
+        <translation>Variation multiple d&apos;échelle</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_scale_vary_multi.ui" line="53"/>
@@ -42863,12 +43342,12 @@ final :</translation>
     <message>
         <location filename="../formula/ui/transf_scale_vary_v1.ui" line="76"/>
         <source>Start varying at iteration:</source>
-        <translation>Démarrer la variation à l'itération :</translation>
+        <translation>Démarrer la variation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_scale_vary_v1.ui" line="99"/>
         <source>Stop varying at iteration:</source>
-        <translation>Arrêter la variation à l'itération :</translation>
+        <translation>Arrêter la variation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_scale_vary_v1.ui" line="129"/>
@@ -42916,12 +43395,12 @@ final :</translation>
     <message>
         <location filename="../formula/ui/transf_scale_vary_v212.ui" line="192"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_scale_vary_v212.ui" line="218"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_scale_vary_v212.ui" line="240"/>
@@ -43011,7 +43490,7 @@ final :</translation>
     <message>
         <location filename="../formula/ui/transf_scale_vary_vcl.ui" line="277"/>
         <source>Curvi function ( disable to use linear slopes only)</source>
-        <translation>Fonction Curvi ( désactiver pour n'utiliser que des pentes linéaires)</translation>
+        <translation>Fonction Curvi ( désactiver pour n&apos;utiliser que des pentes linéaires)</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_scale_vary_vcl.ui" line="284"/>
@@ -43036,7 +43515,7 @@ final :</translation>
     <message>
         <location filename="../formula/ui/transf_scale_vary_vcl.ui" line="385"/>
         <source>Axis Slope:</source>
-        <translation>Pente de l'axe :</translation>
+        <translation>Pente de l&apos;axe :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_scale_vary_vcl.ui" line="420"/>
@@ -43102,7 +43581,7 @@ final :</translation>
     <message>
         <location filename="../formula/ui/transf_sin_add.ui" line="580"/>
         <source>Analytic D&amp;E tweak controls</source>
-        <translation>Contrôles d'ajustement D&amp;E analytique</translation>
+        <translation>Contrôles d&apos;ajustement D&amp;E analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_sin_add.ui" line="665"/>
@@ -43179,7 +43658,7 @@ checkBox disabled,  result = no change</translation>
     <message>
         <location filename="../formula/ui/transf_sin_and_cos.ui" line="213"/>
         <source>Addition and multiplication modes</source>
-        <translation>Modes d'addition et de multiplication</translation>
+        <translation>Modes d&apos;addition et de multiplication</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_sin_and_cos.ui" line="224"/>
@@ -43498,7 +43977,7 @@ le cosinus</translation>
     <message>
         <location filename="../formula/ui/transf_sin_tan.ui" line="529"/>
         <source>Analytic D&amp;E tweak controls</source>
-        <translation>Contrôles d'ajustement D&amp;E analytique</translation>
+        <translation>Contrôles d&apos;ajustement D&amp;E analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_sin_tan.ui" line="614"/>
@@ -43564,7 +44043,7 @@ le cosinus</translation>
     <message>
         <location filename="../formula/ui/transf_sin_y_m3d.ui" line="529"/>
         <source>Analytic D&amp;E tweak controls</source>
-        <translation>Contrôles d'ajustement D&amp;E analytique</translation>
+        <translation>Contrôles d&apos;ajustement D&amp;E analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_sin_y_m3d.ui" line="614"/>
@@ -43592,12 +44071,12 @@ le cosinus</translation>
     <message>
         <location filename="../formula/ui/transf_sincos.ui" line="90"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_sincos.ui" line="97"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_sincos.ui" line="333"/>
@@ -43639,7 +44118,7 @@ le cosinus</translation>
         <location filename="../formula/ui/transf_sincos_helix.ui" line="1433"/>
         <location filename="../formula/ui/transf_sincos_helix.ui" line="1657"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_sincos_helix.ui" line="94"/>
@@ -43648,7 +44127,7 @@ le cosinus</translation>
         <location filename="../formula/ui/transf_sincos_helix.ui" line="1459"/>
         <location filename="../formula/ui/transf_sincos_helix.ui" line="1683"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_sincos_helix.ui" line="284"/>
@@ -43694,7 +44173,7 @@ le cosinus</translation>
     <message>
         <location filename="../formula/ui/transf_sincos_helix.ui" line="885"/>
         <source>angle scale:</source>
-        <translation>échelle d'angle :</translation>
+        <translation>échelle d&apos;angle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_sincos_helix.ui" line="901"/>
@@ -43709,7 +44188,7 @@ le cosinus</translation>
     <message>
         <location filename="../formula/ui/transf_sincos_helix.ui" line="1004"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_sincos_helix.ui" line="1041"/>
@@ -43724,7 +44203,7 @@ le cosinus</translation>
     <message>
         <location filename="../formula/ui/transf_sincos_helix.ui" line="1130"/>
         <source>pitch:</source>
-        <translation>tangage :</translation>
+        <translation>tangage&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_sincos_helix.ui" line="1145"/>
@@ -43734,7 +44213,7 @@ le cosinus</translation>
     <message>
         <location filename="../formula/ui/transf_sincos_helix.ui" line="1169"/>
         <source>stretch angle</source>
-        <translation>angle d'étirement</translation>
+        <translation>angle d&apos;étirement</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_sincos_helix.ui" line="1265"/>
@@ -43853,13 +44332,13 @@ le cosinus</translation>
         <location filename="../formula/ui/transf_sincos_v2.ui" line="74"/>
         <location filename="../formula/ui/transf_sincos_v2.ui" line="179"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_sincos_v2.ui" line="100"/>
         <location filename="../formula/ui/transf_sincos_v2.ui" line="205"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_sincos_v2.ui" line="150"/>
@@ -44207,17 +44686,17 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_chs.ui" line="193"/>
         <source>Start at iter. count:</source>
-        <translation>Démarrer au compteur d'itér. :</translation>
+        <translation>Démarrer au compteur d&apos;itér. :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_chs.ui" line="203"/>
         <source>Stop at iter. count:</source>
-        <translation>Arrêter au compteur d'itér. :</translation>
+        <translation>Arrêter au compteur d&apos;itér. :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_chs.ui" line="233"/>
         <source>Size:</source>
-        <translation>Taille :</translation>
+        <translation>Taille&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_chs.ui" line="268"/>
@@ -44259,12 +44738,12 @@ décalage inversé :</translation>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_cuboid.ui" line="109"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_cuboid.ui" line="116"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_cuboid.ui" line="185"/>
@@ -44307,7 +44786,7 @@ décalage inversé :</translation>
         <location filename="../formula/ui/transf_spherical_fold_parab.ui" line="749"/>
         <location filename="../formula/ui/transf_spherical_fold_parab.ui" line="1005"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_parab.ui" line="97"/>
@@ -44315,7 +44794,7 @@ décalage inversé :</translation>
         <location filename="../formula/ui/transf_spherical_fold_parab.ui" line="775"/>
         <location filename="../formula/ui/transf_spherical_fold_parab.ui" line="1031"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_parab.ui" line="208"/>
@@ -44533,13 +45012,13 @@ inversé :</translation>
         <location filename="../formula/ui/transf_spherical_fold_smooth.ui" line="162"/>
         <location filename="../formula/ui/transf_spherical_fold_smooth.ui" line="869"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_smooth.ui" line="188"/>
         <location filename="../formula/ui/transf_spherical_fold_smooth.ui" line="876"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_smooth.ui" line="216"/>
@@ -44549,12 +45028,12 @@ inversé :</translation>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_smooth.ui" line="245"/>
         <source>start at iteration1:</source>
-        <translation>démarrer à l'itération 1 :</translation>
+        <translation>démarrer à l&apos;itération 1 :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_smooth.ui" line="271"/>
         <source>stop at iteration1:</source>
-        <translation>arrêter à l'itération 1 :</translation>
+        <translation>arrêter à l&apos;itération 1 :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_smooth.ui" line="298"/>
@@ -44564,12 +45043,12 @@ inversé :</translation>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_smooth.ui" line="340"/>
         <source>start at iteration2:</source>
-        <translation>démarrer à l'itération 2 :</translation>
+        <translation>démarrer à l&apos;itération 2 :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_smooth.ui" line="366"/>
         <source>stop at iteration2:</source>
-        <translation>arrêter à l'itération 2 :</translation>
+        <translation>arrêter à l&apos;itération 2 :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_smooth.ui" line="390"/>
@@ -44611,7 +45090,7 @@ de lissage :</translation>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_smooth.ui" line="1036"/>
         <source>scale:</source>
-        <translation>échelle :</translation>
+        <translation>échelle&#xa0;:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_smooth.ui" line="1052"/>
@@ -44646,7 +45125,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_v1.ui" line="242"/>
         <source>Analytic D&amp;E tweak controls</source>
-        <translation>Contrôles d'ajustement D&amp;E analytique</translation>
+        <translation>Contrôles d&apos;ajustement D&amp;E analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_v1.ui" line="327"/>
@@ -44727,7 +45206,7 @@ postérieur :</translation>
         <location filename="../formula/ui/transf_spherical_fold_v3.ui" line="54"/>
         <location filename="../formula/ui/transf_spherical_fold_v3.ui" line="293"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_v3.ui" line="61"/>
@@ -44739,7 +45218,7 @@ postérieur :</translation>
         <location filename="../formula/ui/transf_spherical_fold_v3.ui" line="68"/>
         <location filename="../formula/ui/transf_spherical_fold_v3.ui" line="286"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_v3.ui" line="231"/>
@@ -44805,13 +45284,13 @@ postérieur :</translation>
         <location filename="../formula/ui/transf_spherical_fold_vary_v1.ui" line="107"/>
         <location filename="../formula/ui/transf_spherical_fold_vary_v1.ui" line="295"/>
         <source>Finish varying at iteration:</source>
-        <translation>Fin de variation à l'itération :</translation>
+        <translation>Fin de variation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_vary_v1.ui" line="117"/>
         <location filename="../formula/ui/transf_spherical_fold_vary_v1.ui" line="272"/>
         <source>Start varying at iteration:</source>
-        <translation>Démarrer la variation à l'itération :</translation>
+        <translation>Démarrer la variation à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_vary_v1.ui" line="157"/>
@@ -44879,7 +45358,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_vary_vcl.ui" line="314"/>
         <source>Parameters for varying minR2 in respect to iteration count</source>
-        <translation>Paramètres de variation de minR2 en fonction du nombre d'itérations</translation>
+        <translation>Paramètres de variation de minR2 en fonction du nombre d&apos;itérations</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_vary_vcl.ui" line="330"/>
@@ -44894,7 +45373,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_vary_vcl.ui" line="347"/>
         <source>Curvi function ( disable to use linear slopes only)</source>
-        <translation>Fonction Curvi ( désactiver pour n'utiliser que des pentes linéaires)</translation>
+        <translation>Fonction Curvi ( désactiver pour n&apos;utiliser que des pentes linéaires)</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_vary_vcl.ui" line="392"/>
@@ -44955,7 +45434,7 @@ décalage :</translation>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_vary_vcl.ui" line="702"/>
         <source>Axis Slope:</source>
-        <translation>Pente de l'axe :</translation>
+        <translation>Pente de l&apos;axe :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_vary_vcl.ui" line="772"/>
@@ -45008,13 +45487,13 @@ décalage inversé :</translation>
         <location filename="../formula/ui/transf_spherical_fold_xyz_bias.ui" line="279"/>
         <location filename="../formula/ui/transf_spherical_fold_xyz_bias.ui" line="487"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_xyz_bias.ui" line="305"/>
         <location filename="../formula/ui/transf_spherical_fold_xyz_bias.ui" line="513"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_xyz_bias.ui" line="464"/>
@@ -45160,12 +45639,12 @@ if ( z &gt; minRR) z *= 1/  rrMode</translation>
     <message>
         <location filename="../formula/ui/transf_spherical_inv.ui" line="770"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_inv.ui" line="796"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_inv.ui" line="879"/>
@@ -45224,7 +45703,7 @@ Cut off at Z=0 to see the inside.</source>
         <translation>Suggestion :
 à utiliser comme pré-transformation pour une itération, 
 il inverse le système de coordonnées complet.
-Couper en Z=0 pour voir l'intérieur.</translation>
+Couper en Z=0 pour voir l&apos;intérieur.</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_inv_c.ui" line="191"/>
@@ -45247,12 +45726,12 @@ Couper en Z=0 pour voir l'intérieur.</translation>
     <message>
         <location filename="../formula/ui/transf_spherical_inv_pnorm.ui" line="94"/>
         <source>enable &amp;variable scale</source>
-        <translation>&amp;activer l'échelle variable</translation>
+        <translation>&amp;activer l&apos;échelle variable</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_inv_pnorm.ui" line="123"/>
         <source>scale vary:</source>
-        <translation>variation d'échelle :</translation>
+        <translation>variation d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_inv_pnorm.ui" line="163"/>
@@ -45277,17 +45756,17 @@ Couper en Z=0 pour voir l'intérieur.</translation>
     <message>
         <location filename="../formula/ui/transf_spherical_inv_pnorm.ui" line="299"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_inv_pnorm.ui" line="325"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_inv_pnorm.ui" line="349"/>
         <source>scale color:</source>
-        <translation>couleur d'échelle :</translation>
+        <translation>couleur d&apos;échelle :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_inv_pnorm.ui" line="399"/>
@@ -45334,14 +45813,14 @@ Couper en Z=0 pour voir l'intérieur.</translation>
         <location filename="../formula/ui/transf_spherical_inv_v2.ui" line="550"/>
         <location filename="../formula/ui/transf_spherical_inv_v2.ui" line="899"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_inv_v2.ui" line="107"/>
         <location filename="../formula/ui/transf_spherical_inv_v2.ui" line="543"/>
         <location filename="../formula/ui/transf_spherical_inv_v2.ui" line="892"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_inv_v2.ui" line="114"/>
@@ -45420,7 +45899,7 @@ if ( z &gt; MinumumR) z *= 1/  rrMode</translation>
     <message>
         <location filename="../formula/ui/transf_spherical_inv_v2.ui" line="850"/>
         <source>testing Other Mo&amp;des</source>
-        <translation>test d'autres mo&amp;des</translation>
+        <translation>test d&apos;autres mo&amp;des</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_inv_v2.ui" line="954"/>
@@ -45622,14 +46101,14 @@ inversé :</translation>
         <location filename="../formula/ui/transf_spherical_inv_v4.ui" line="355"/>
         <location filename="../formula/ui/transf_spherical_inv_v4.ui" line="849"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_inv_v4.ui" line="294"/>
         <location filename="../formula/ui/transf_spherical_inv_v4.ui" line="381"/>
         <location filename="../formula/ui/transf_spherical_inv_v4.ui" line="875"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_inv_v4.ui" line="329"/>
@@ -45805,7 +46284,7 @@ inversé :</translation>
     <message>
         <location filename="../formula/ui/transf_spherical_offset_vcl.ui" line="99"/>
         <source>Parameters for tweaking value of radial offset in respect to iteration count</source>
-        <translation>Paramètres d'ajustement du décalage radial en fonction du nombre d'itérations</translation>
+        <translation>Paramètres d&apos;ajustement du décalage radial en fonction du nombre d&apos;itérations</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_offset_vcl.ui" line="114"/>
@@ -45850,7 +46329,7 @@ inversé :</translation>
     <message>
         <location filename="../formula/ui/transf_spherical_offset_vcl.ui" line="349"/>
         <source>Axis Slope:</source>
-        <translation>Pente de l'axe :</translation>
+        <translation>Pente de l&apos;axe :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_offset_vcl.ui" line="356"/>
@@ -46040,12 +46519,12 @@ de bloc</translation>
     <message>
         <location filename="../formula/ui/transf_supershape.ui" line="69"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_supershape.ui" line="95"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_supershape.ui" line="232"/>
@@ -46070,7 +46549,7 @@ de bloc</translation>
     <message>
         <location filename="../formula/ui/transf_supershape.ui" line="472"/>
         <source>disable invert</source>
-        <translation>désactiver l'inversion</translation>
+        <translation>désactiver l&apos;inversion</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_supershape.ui" line="512"/>
@@ -46117,7 +46596,7 @@ de bloc</translation>
     <message>
         <location filename="../formula/ui/transf_supershape.ui" line="622"/>
         <source>Analytic D&amp;E tweak controls</source>
-        <translation>Contrôles d'ajustement D&amp;E analytique</translation>
+        <translation>Contrôles d&apos;ajustement D&amp;E analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_supershape.ui" line="714"/>
@@ -46250,12 +46729,12 @@ de bloc</translation>
     <message>
         <location filename="../formula/ui/transf_surf_box_fold.ui" line="884"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_surf_box_fold.ui" line="910"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_surf_box_fold.ui" line="965"/>
@@ -46517,12 +46996,12 @@ Limite :</translation>
     <message>
         <location filename="../formula/ui/transf_surf_fold_multi.ui" line="394"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_surf_fold_multi.ui" line="420"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_surf_fold_multi.ui" line="442"/>
@@ -46552,12 +47031,12 @@ Limite :</translation>
         <source>function order of z.x, z.y and z.z:
 (swaps order each iteration)</source>
         <translation>ordre des fonctions de z.x, z.y et z.z :
-(permute l'ordre à chaque itération)</translation>
+(permute l&apos;ordre à chaque itération)</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_zvector_axis_swap.ui" line="107"/>
         <source>reverse axis sign each iteration:</source>
-        <translation>inverser le signe de l'axe à chaque itération :</translation>
+        <translation>inverser le signe de l&apos;axe à chaque itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_zvector_axis_swap.ui" line="129"/>
@@ -46572,12 +47051,12 @@ Limite :</translation>
     <message>
         <location filename="../formula/ui/transf_zvector_axis_swap.ui" line="159"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_zvector_axis_swap.ui" line="166"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_zvector_axis_swap.ui" line="210"/>
@@ -46598,7 +47077,7 @@ Limite :</translation>
         <location filename="../formula/ui/vicsek.ui" line="462"/>
         <location filename="../formula/ui/vicsek.ui" line="779"/>
         <source>Start at iteration:</source>
-        <translation>Démarrer à l'itération :</translation>
+        <translation>Démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/vicsek.ui" line="71"/>
@@ -46606,7 +47085,7 @@ Limite :</translation>
         <location filename="../formula/ui/vicsek.ui" line="482"/>
         <location filename="../formula/ui/vicsek.ui" line="772"/>
         <source>Stop at iteration:</source>
-        <translation>Arrêter à l'itération :</translation>
+        <translation>Arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/vicsek.ui" line="139"/>
@@ -46672,7 +47151,7 @@ Limite :</translation>
     <message>
         <location filename="../formula/ui/vicsek.ui" line="823"/>
         <source>I&amp;teration Weight</source>
-        <translation>Poids d'&amp;itération</translation>
+        <translation>Poids d&apos;&amp;itération</translation>
     </message>
     <message>
         <location filename="../formula/ui/vicsek.ui" line="853"/>
@@ -46775,7 +47254,7 @@ Limite :</translation>
     <message>
         <location filename="../formula/ui/xenodreambuie.ui" line="40"/>
         <source>Alpha angle offset:</source>
-        <translation>Décalage d'angle alpha :</translation>
+        <translation>Décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/xenodreambuie.ui" line="75"/>
@@ -46785,7 +47264,7 @@ Limite :</translation>
     <message>
         <location filename="../formula/ui/xenodreambuie.ui" line="138"/>
         <source>Beta angle offset:</source>
-        <translation>Décalage d'angle bêta :</translation>
+        <translation>Décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/xenodreambuie.ui" line="147"/>
@@ -46802,7 +47281,7 @@ may need to turnoff bailout check to reduce central noise
 Some settings require even maximum iterations</source>
         <translation>La formule permet des puissances négatives. Pour les puissances négatives 
 il faut parfois désactiver la vérification bailout pour réduire le bruit central
-Certains réglages exigent un nombre pair d'itérations maximum</translation>
+Certains réglages exigent un nombre pair d&apos;itérations maximum</translation>
     </message>
     <message>
         <location filename="../formula/ui/xenodreambuie_v2.ui" line="44"/>
@@ -46813,13 +47292,13 @@ Certains réglages exigent un nombre pair d'itérations maximum</translation>
         <location filename="../formula/ui/xenodreambuie_v2.ui" line="70"/>
         <location filename="../formula/ui/xenodreambuie_v2.ui" line="512"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/xenodreambuie_v2.ui" line="96"/>
         <location filename="../formula/ui/xenodreambuie_v2.ui" line="538"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/xenodreambuie_v2.ui" line="176"/>
@@ -46839,7 +47318,7 @@ Certains réglages exigent un nombre pair d'itérations maximum</translation>
     <message>
         <location filename="../formula/ui/xenodreambuie_v2.ui" line="347"/>
         <source>beta angle offset:</source>
-        <translation>décalage d'angle bêta :</translation>
+        <translation>décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/xenodreambuie_v2.ui" line="410"/>
@@ -46854,7 +47333,7 @@ Certains réglages exigent un nombre pair d'itérations maximum</translation>
     <message>
         <location filename="../formula/ui/xenodreambuie_v2.ui" line="424"/>
         <source>alpha angle offset:</source>
-        <translation>décalage d'angle alpha :</translation>
+        <translation>décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/xenodreambuie_v2.ui" line="503"/>
@@ -46876,7 +47355,7 @@ de Julia :</translation>
     <message>
         <location filename="../formula/ui/xenodreambuie_v2.ui" line="782"/>
         <source>Analytic D&amp;E tweak controls</source>
-        <translation>Contrôles d'ajustement D&amp;E analytique</translation>
+        <translation>Contrôles d&apos;ajustement D&amp;E analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/xenodreambuie_v2.ui" line="867"/>
@@ -46903,7 +47382,7 @@ may need to turnoff bailout check to reduce central noise
 Some settings require even maximum iterations</source>
         <translation>La formule permet des puissances négatives. Pour les puissances négatives 
 il faut parfois désactiver la vérification bailout pour réduire le bruit central
-Certains réglages exigent un nombre pair d'itérations maximum</translation>
+Certains réglages exigent un nombre pair d&apos;itérations maximum</translation>
     </message>
     <message>
         <location filename="../formula/ui/xenodreambuie_v3.ui" line="44"/>
@@ -46915,14 +47394,14 @@ Certains réglages exigent un nombre pair d'itérations maximum</translation>
         <location filename="../formula/ui/xenodreambuie_v3.ui" line="564"/>
         <location filename="../formula/ui/xenodreambuie_v3.ui" line="641"/>
         <source>start at iteration:</source>
-        <translation>démarrer à l'itération :</translation>
+        <translation>démarrer à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/xenodreambuie_v3.ui" line="96"/>
         <location filename="../formula/ui/xenodreambuie_v3.ui" line="590"/>
         <location filename="../formula/ui/xenodreambuie_v3.ui" line="670"/>
         <source>stop at iteration:</source>
-        <translation>arrêter à l'itération :</translation>
+        <translation>arrêter à l&apos;itération :</translation>
     </message>
     <message>
         <location filename="../formula/ui/xenodreambuie_v3.ui" line="176"/>
@@ -46932,7 +47411,7 @@ Certains réglages exigent un nombre pair d'itérations maximum</translation>
     <message>
         <location filename="../formula/ui/xenodreambuie_v3.ui" line="333"/>
         <source>beta angle offset:</source>
-        <translation>décalage d'angle bêta :</translation>
+        <translation>décalage d&apos;angle bêta :</translation>
     </message>
     <message>
         <location filename="../formula/ui/xenodreambuie_v3.ui" line="340"/>
@@ -46952,7 +47431,7 @@ Certains réglages exigent un nombre pair d'itérations maximum</translation>
     <message>
         <location filename="../formula/ui/xenodreambuie_v3.ui" line="368"/>
         <source>alpha angle offset:</source>
-        <translation>décalage d'angle alpha :</translation>
+        <translation>décalage d&apos;angle alpha :</translation>
     </message>
     <message>
         <location filename="../formula/ui/xenodreambuie_v3.ui" line="431"/>
@@ -46999,7 +47478,7 @@ de Julia :</translation>
     <message>
         <location filename="../formula/ui/xenodreambuie_v3.ui" line="995"/>
         <source>Analytic D&amp;E tweak controls</source>
-        <translation>Contrôles d'ajustement D&amp;E analytique</translation>
+        <translation>Contrôles d&apos;ajustement D&amp;E analytique</translation>
     </message>
     <message>
         <location filename="../formula/ui/xenodreambuie_v3.ui" line="1080"/>

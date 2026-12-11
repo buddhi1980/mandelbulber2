@@ -510,6 +510,11 @@ std::vector<cObjectsTree::sNodeDataForRendering> cObjectsTree::GetNodeDataListFo
 
 		bool isSingleFractal = (nodeData.type == enumNodeType::fractal) && !parentIsHybridOrInside;
 
+		// Tentative numbering of fractal sequences: one per hybrid group and per standalone
+		// fractal node. cHybridFractalSequences::CreateSequences() is the authority - it
+		// rewrites hybridSequenceIndex of the returned list to match the sequences it really
+		// created (a hybrid without formulas produces none), so consumers must always use the
+		// list as returned by the sequence builder, not the numbering assigned here.
 		if (isHybrid)
 		{
 			nodeDataForRendering.hybridSequenceIndex = sequenceIndex;

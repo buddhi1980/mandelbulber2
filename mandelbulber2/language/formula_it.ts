@@ -27,8 +27,178 @@
         <translation type="vanished">Varia Scala:</translation>
     </message>
     <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="56"/>
+        <source>Box fold mod</source>
+        <translation>Piegatura scatola mod</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="79"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="381"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="605"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="788"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="968"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1151"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1470"/>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1183"/>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1263"/>
+        <source>start at iteration:</source>
+        <translation>Inizia all&apos;iterazione:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="99"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="401"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="631"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="808"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="988"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1171"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1496"/>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1203"/>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1283"/>
+        <source>stop at iteration:</source>
+        <translation>Ferma all&apos;iterazione:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="126"/>
+        <source>Folding Value X:</source>
+        <translation>Valore piegatura X:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="182"/>
+        <source>Folding Value Y:</source>
+        <translation>Valore piegatura Y:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="189"/>
+        <source>Folding Value Z:</source>
+        <translation>Valore piegatura Z:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="252"/>
+        <source>disable for asurf mode</source>
+        <translation>disattiva per modalità asurf</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="358"/>
+        <source>Sphere fold</source>
+        <translation>Piegatura sfera</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="428"/>
+        <source>Spherical minRR:</source>
+        <translation>Sferico minRR:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="435"/>
+        <source>Spherical maxRR:</source>
+        <translation>Sferico maxRR:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="522"/>
+        <source>Scale Vary:</source>
+        <translation>Variazione scala:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="596"/>
+        <source>rotation1</source>
+        <translation>rotation1</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="765"/>
+        <source>add Constant (with a  c.x c.y swap)</source>
+        <translation>Aggiungi costante (con scambio di  c.x c.y)</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="835"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1015"/>
+        <source>X</source>
+        <translation>X</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="945"/>
+        <source>offset</source>
+        <translation>offset</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1125"/>
+        <source>&amp;tglad box fold</source>
+        <translation>&amp;Piegatura scatola tglad</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1308"/>
+        <source>&amp;Rotation2</source>
+        <translation>&amp;Rotation2</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1447"/>
+        <source>aux color components&amp;</source>
+        <translation>Componenti colore aux&amp;</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1523"/>
+        <source>DE stretch:</source>
+        <translation>Allungamento DE:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1530"/>
+        <source>length(oldZ - z):</source>
+        <translation>length(oldZ - z):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1537"/>
+        <source>abs(z.x * z.y):</source>
+        <translation>abs(z.x * z.y):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1659"/>
+        <source>abs(oldZ.z - z.z):</source>
+        <translation>abs(oldZ.z - z.z):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1697"/>
+        <source>abs(z.z):</source>
+        <translation>abs(z.z):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1706"/>
+        <source>output color modulus option</source>
+        <translation>Opzione modulo colore di uscita</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1718"/>
+        <source>modulus:</source>
+        <translation>modulo:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1747"/>
+        <source>iter. offset:</source>
+        <translation>Offset iter.:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1782"/>
+        <source>output color modulus option.
+controls on which iters the color is added</source>
+        <translation>Opzione modulo colore di uscita.
+controlla a quali iterazioni il colore viene aggiunto</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1795"/>
+        <source>aux.color coloring parameters</source>
+        <translation>Parametri di colorazione aux.color</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1961"/>
+        <source>minRR:</source>
+        <translation>minRR:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1993"/>
+        <source>maxRR:</source>
+        <translation>maxRR:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="2030"/>
         <source>&amp;Information</source>
-        <translation type="vanished">&amp;Informazioni</translation>
+        <translation>&amp;Informazioni</translation>
     </message>
     <message>
         <source>c add</source>
@@ -63,8 +233,9 @@
         <translation type="vanished">Spugna di Menger</translation>
     </message>
     <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="35"/>
         <source>Main parameters</source>
-        <translation type="vanished">Parametri principali</translation>
+        <translation>Parametri principali</translation>
     </message>
     <message>
         <source>vector offset:</source>
@@ -136,8 +307,10 @@
         <translation></translation>
     </message>
     <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="503"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="515"/>
         <source>Scale:</source>
-        <translation type="vanished">Scala:</translation>
+        <translation>Scala:</translation>
     </message>
     <message>
         <source>Menger Sponge mode</source>
@@ -285,16 +458,19 @@
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_rec_foldXY.ui" line="248"/>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="617"/>
         <source>offset0:</source>
         <translation>offset0:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_rec_foldXY.ui" line="255"/>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="582"/>
         <source>scale1:</source>
         <translation>scale1:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_rec_foldXY.ui" line="295"/>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="730"/>
         <source>Info&amp;rmation</source>
         <translation>Info&amp;rmazione</translation>
     </message>
@@ -626,12 +802,14 @@ Sferico:</translation>
         <translation type="vanished">Componente Scala</translation>
     </message>
     <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1891"/>
         <source>Y plane component:</source>
-        <translation type="vanished">Componente piano Y:</translation>
+        <translation>Componente piano Y:</translation>
     </message>
     <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1856"/>
         <source>X plane component:</source>
-        <translation type="vanished">Componente piano Y:</translation>
+        <translation>Componente piano Y:</translation>
     </message>
     <message>
         <source>Power Variable:</source>
@@ -690,12 +868,14 @@ Sferico:</translation>
         <translation type="vanished">funzione th0: </translation>
     </message>
     <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1926"/>
         <source>Z plane component:</source>
-        <translation type="vanished">componente piano Z:</translation>
+        <translation>componente piano Z:</translation>
     </message>
     <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1821"/>
         <source>Absolute value of z:</source>
-        <translation type="vanished">Valore assoluto di z:</translation>
+        <translation>Valore assoluto di z:</translation>
     </message>
     <message>
         <source>Fixed radius component:</source>
@@ -1618,8 +1798,42 @@ Sferico:</translation>
         <translation type="vanished">&amp;Modo Julia e Formula Singola</translation>
     </message>
     <message>
+        <location filename="../formula/ui/eiffie_car.ui" line="43"/>
+        <source>length morph</source>
+        <translation>morph lunghezza</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car.ui" line="90"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="925"/>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="629"/>
+        <source>aux color c&amp;omponents</source>
+        <translation>Componenti colore aux</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car.ui" line="144"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="1049"/>
+        <source>base:</source>
+        <translation>base:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car.ui" line="179"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="1007"/>
+        <source>tyres:</source>
+        <translation>gomme:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car.ui" line="186"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="38"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="1014"/>
+        <source>chasis</source>
+        <translation>telaio</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car.ui" line="226"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="1068"/>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1519"/>
         <source>Informa&amp;tion</source>
-        <translation type="vanished">Informa&amp;zione</translation>
+        <translation>Informa&amp;zione</translation>
     </message>
     <message>
         <source>Box Fold  </source>
@@ -2456,6 +2670,340 @@ Sezionare trasversalmente a z=0 ,per poter vedere l&apos;interno</translation>
         <source>Triangle height:</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="88"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="403"/>
+        <source>width</source>
+        <translation>larghezza</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="126"/>
+        <source>vertical factor</source>
+        <translation>Fattore verticale</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="164"/>
+        <source>front length</source>
+        <translation>lunghezza anteriore</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="202"/>
+        <source>chasis round</source>
+        <translation>telaio arrotondato</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="240"/>
+        <source>distort xz</source>
+        <translation>Distorci xz</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="278"/>
+        <source>boot</source>
+        <translation>Bagagliaio</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="302"/>
+        <source>smooth minimum factor chasis and guards</source>
+        <translation>Fattore minimo morbido per telaio e protezioni</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="349"/>
+        <source>base</source>
+        <translation>base</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="371"/>
+        <source>length</source>
+        <translation>lunghezza</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="413"/>
+        <source>depth</source>
+        <translation>profondità</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="501"/>
+        <source>round</source>
+        <translation>arrotondamento</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="520"/>
+        <source>guards and tyres</source>
+        <translation>protezioni e gomme</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="532"/>
+        <source>apart y</source>
+        <translation>Separa y</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="539"/>
+        <source>apart x</source>
+        <translation>Separa x</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="546"/>
+        <source>locate x</source>
+        <translation>Posiziona x</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="553"/>
+        <source>locate z</source>
+        <translation>Posiziona z</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="693"/>
+        <source>guards</source>
+        <translation>protezioni</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="705"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="871"/>
+        <source>width:</source>
+        <translation>larghezza:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="712"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="916"/>
+        <source>depth:</source>
+        <translation>profondità:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="790"/>
+        <source>tyres</source>
+        <translation>gomme</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="878"/>
+        <source>radius:</source>
+        <translation>raggio:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="1056"/>
+        <source>abs x * y</source>
+        <translation>abs x * y</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="37"/>
+        <source>create  tiled space on iteration :</source>
+        <translation>Crea spazio a mattoni su iterazione :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="70"/>
+        <source>tile
+size:</source>
+        <translation>Dimensione
+mattonella:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="320"/>
+        <source>constant
+offset:</source>
+        <translation>Offset
+costante:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="391"/>
+        <source>constant
+multiplier:</source>
+        <translation>Moltiplicatore
+costante:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="450"/>
+        <source>const = const * sign of original point</source>
+        <translation>const = const * segno del punto originale</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="464"/>
+        <source>Add constant (z = z + const.). </source>
+        <translation>Aggiungi costante (z = z + const.). </translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="487"/>
+        <source>const = const * sign of current z.xyz</source>
+        <translation>const = const * segno dello z.xyz corrente</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="513"/>
+        <source>start add constant at iteration:</source>
+        <translation>Avvia costante di addizione all&apos;iterazione:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="525"/>
+        <source>Analytic D&amp;E extra controls</source>
+        <translation>Controlli extra D&amp;E analitico</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="711"/>
+        <source>abs(xy):</source>
+        <translation>abs(xy):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="718"/>
+        <source>dot(xy):</source>
+        <translation>dot(xy):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="162"/>
+        <source>&amp;helix</source>
+        <translation>&amp;Elica</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="257"/>
+        <source>&amp;stretch</source>
+        <translation>&amp;Allungamento</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="281"/>
+        <source>stretch</source>
+        <translation>allungamento</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="425"/>
+        <source>&amp;twist</source>
+        <translation>&amp;Torsione</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="484"/>
+        <source>xz mode</source>
+        <translation>Modalità xz</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="491"/>
+        <source>swap z</source>
+        <translation>Scambia z</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="498"/>
+        <source>zc.x = zc.z</source>
+        <translation>zc.x = zc.z</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="507"/>
+        <source>swap xz</source>
+        <translation>Scambia xz</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="517"/>
+        <source>&amp;abs offset</source>
+        <translation>&amp;Offset abs</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="665"/>
+        <source>Custom DE</source>
+        <translation>DE personalizzato</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="807"/>
+        <source>standard modes radius =&gt; max()</source>
+        <translation>standard modes radius =&gt; max()</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="817"/>
+        <source>&amp;other modes</source>
+        <translation>&amp;Altre modalità</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="846"/>
+        <source>max abs(zc.z)</source>
+        <translation>max abs(zc.z)</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="853"/>
+        <source>max zc .z^2</source>
+        <translation>max zc .z^2</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="867"/>
+        <source>sqrt d.z</source>
+        <translation>sqrt d.z</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="905"/>
+        <source>sqrt d.z d.z</source>
+        <translation>sqrt d.z d.z</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="912"/>
+        <source>radius.d.xy</source>
+        <translation>radius.d.xy</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="929"/>
+        <source>round:</source>
+        <translation>arrotondamento:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="936"/>
+        <source>DE offset:</source>
+        <translation>Offset DE:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1007"/>
+        <source>vertical clip&amp;</source>
+        <translation>Ritaglio verticale&amp;</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1067"/>
+        <source>size:</source>
+        <translation>dimensione:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1105"/>
+        <source>center offset:</source>
+        <translation>Offset centro:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1129"/>
+        <source>disable min aux.dist</source>
+        <translation>Disabilita min aux.dist</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1154"/>
+        <source>z = zc&amp;</source>
+        <translation>z = zc&amp;</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1234"/>
+        <source>aux.color&amp;</source>
+        <translation>aux.color&amp;</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1310"/>
+        <source>palette offset:</source>
+        <translation>Deviazione tavolozza:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1317"/>
+        <source>iter add scale:</source>
+        <translation>Addizione scala iter:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1380"/>
+        <source>zc.z:</source>
+        <translation>zc.z:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1446"/>
+        <source>width (align):</source>
+        <translation>Larghezza (allineamento):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1484"/>
+        <source>zc.y:</source>
+        <translation>zc.y:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1491"/>
+        <source>gradient</source>
+        <translation>gradiente</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1507"/>
+        <source>cumulative</source>
+        <translation>cumulativo</translation>
+    </message>
 </context>
 <context>
     <name>abox4d</name>
@@ -2498,12 +3046,12 @@ Sezionare trasversalmente a z=0 ,per poter vedere l&apos;interno</translation>
     <message>
         <location filename="../formula/ui/abox4d.ui" line="767"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox4d.ui" line="774"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox4d.ui" line="1154"/>
@@ -3016,12 +3564,12 @@ scala:</translation>
     <message>
         <location filename="../formula/ui/abox_donut4d.ui" line="1139"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_donut4d.ui" line="1159"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_donut4d.ui" line="1285"/>
@@ -3166,12 +3714,12 @@ dominio</translation>
     <message>
         <location filename="../formula/ui/abox_donut4d_v2.ui" line="1216"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_donut4d_v2.ui" line="1223"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_donut4d_v2.ui" line="1503"/>
@@ -3223,12 +3771,12 @@ scala:</translation>
     <message>
         <location filename="../formula/ui/abox_donut4d_v2.ui" line="1986"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_donut4d_v2.ui" line="2006"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_donut4d_v2.ui" line="2132"/>
@@ -3286,12 +3834,12 @@ scala:</translation>
     <message>
         <location filename="../formula/ui/abox_klein.ui" line="64"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_klein.ui" line="84"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_klein.ui" line="282"/>
@@ -3421,99 +3969,80 @@ offset:</translation>
 <context>
     <name>abox_mb3d1</name>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="35"/>
         <source>Main parameters</source>
-        <translation>Parametri principali</translation>
+        <translation type="vanished">Parametri principali</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="61"/>
         <source>Scale:</source>
-        <translation>Scala:</translation>
+        <translation type="vanished">Scala:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="96"/>
         <source>Scale Vary:</source>
-        <translation>Variazione scala:</translation>
+        <translation type="vanished">Variazione scala:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="131"/>
         <source>Folding Value:</source>
-        <translation>Valore di piegatura:</translation>
+        <translation type="vanished">Valore di piegatura:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="166"/>
         <source>Spherical min radius:</source>
-        <translation>Raggio minimo sferico:</translation>
+        <translation type="vanished">Raggio minimo sferico:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="201"/>
         <source>Spherical fixed radius:</source>
-        <translation>Raggio fisso sferico:</translation>
+        <translation type="vanished">Raggio fisso sferico:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="236"/>
         <source>Function enabled (z):</source>
-        <translation>Function enabled (z):</translation>
+        <translation type="vanished">Function enabled (z):</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="258"/>
         <source>Fold X/Y/Z Mod</source>
-        <translation>Fold X/Y/Z Mod</translation>
+        <translation type="vanished">Fold X/Y/Z Mod</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="394"/>
         <source>Constant multiplier</source>
-        <translation>Moltiplicatore costante</translation>
+        <translation type="vanished">Moltiplicatore costante</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="420"/>
         <source>Multiplier:</source>
-        <translation>Moltiplicatore:</translation>
+        <translation type="vanished">Moltiplicatore:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="530"/>
         <source>&amp;Rotation</source>
-        <translation>&amp;Rotazione</translation>
+        <translation type="vanished">&amp;Rotazione</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="669"/>
         <source>aux.color coloring parameters</source>
-        <translation>Parametri di colorazione aux.color</translation>
+        <translation type="vanished">Parametri di colorazione aux.color</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="695"/>
         <source>Absolute value of z:</source>
-        <translation>Valore assoluto di z:</translation>
+        <translation type="vanished">Valore assoluto di z:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="730"/>
         <source>X plane component:</source>
-        <translation>Componente piano X:</translation>
+        <translation type="vanished">Componente piano X:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="765"/>
         <source>Y plane component:</source>
-        <translation>Componente piano Y:</translation>
+        <translation type="vanished">Componente piano Y:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="800"/>
         <source>Z plane component:</source>
-        <translation>Componente piano Z:</translation>
+        <translation type="vanished">Componente piano Z:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="835"/>
         <source>Min. radius squared:</source>
-        <translation>Raggio minimo al quadrato:</translation>
+        <translation type="vanished">Raggio minimo al quadrato:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="867"/>
         <source>Max. radius squared:</source>
-        <translation>Raggio massimo al quadrato:</translation>
+        <translation type="vanished">Raggio massimo al quadrato:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="904"/>
         <source>&amp;Information</source>
-        <translation>&amp;Informazioni</translation>
+        <translation type="vanished">&amp;Informazioni</translation>
     </message>
 </context>
 <context>
@@ -3560,12 +4089,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/abox_mod1.ui" line="275"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod1.ui" line="301"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod1.ui" line="325"/>
@@ -3621,13 +4150,13 @@ offset:</translation>
         <location filename="../formula/ui/abox_mod1.ui" line="575"/>
         <location filename="../formula/ui/abox_mod1.ui" line="812"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod1.ui" line="601"/>
         <location filename="../formula/ui/abox_mod1.ui" line="845"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod1.ui" line="615"/>
@@ -3702,7 +4231,7 @@ offset:</translation>
         <location filename="../formula/ui/abox_mod11.ui" line="1838"/>
         <location filename="../formula/ui/abox_mod11.ui" line="2055"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod11.ui" line="81"/>
@@ -3714,7 +4243,7 @@ offset:</translation>
         <location filename="../formula/ui/abox_mod11.ui" line="1864"/>
         <location filename="../formula/ui/abox_mod11.ui" line="2081"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod11.ui" line="136"/>
@@ -3970,7 +4499,7 @@ offset:</translation>
         <location filename="../formula/ui/abox_mod12.ui" line="1011"/>
         <location filename="../formula/ui/abox_mod12.ui" line="1588"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod12.ui" line="97"/>
@@ -3980,7 +4509,7 @@ offset:</translation>
         <location filename="../formula/ui/abox_mod12.ui" line="985"/>
         <location filename="../formula/ui/abox_mod12.ui" line="1614"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod12.ui" line="205"/>
@@ -4127,12 +4656,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/abox_mod12.ui" line="1825"/>
         <source>Stop Rotation at iteration:</source>
-        <translation>Ferma rotazione all'iterazione:</translation>
+        <translation>Ferma rotazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod12.ui" line="1858"/>
         <source>Start Rotation at iteration:</source>
-        <translation>Avvia rotazione all'iterazione:</translation>
+        <translation>Avvia rotazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod12.ui" line="1982"/>
@@ -4179,7 +4708,7 @@ offset:</translation>
         <location filename="../formula/ui/abox_mod13.ui" line="1910"/>
         <location filename="../formula/ui/abox_mod13.ui" line="1991"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod13.ui" line="84"/>
@@ -4193,7 +4722,7 @@ offset:</translation>
         <location filename="../formula/ui/abox_mod13.ui" line="1936"/>
         <location filename="../formula/ui/abox_mod13.ui" line="2017"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod13.ui" line="205"/>
@@ -4291,7 +4820,7 @@ offset inverso:</translation>
     <message>
         <location filename="../formula/ui/abox_mod13.ui" line="1278"/>
         <source>alternate add or subtract offset</source>
-        <translation>Alterna aggiunta o sottrazione dell'offset</translation>
+        <translation>Alterna aggiunta o sottrazione dell&apos;offset</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod13.ui" line="1347"/>
@@ -4385,7 +4914,7 @@ offset inverso:</translation>
         <location filename="../formula/ui/abox_mod14.ui" line="1228"/>
         <location filename="../formula/ui/abox_mod14.ui" line="1422"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod14.ui" line="97"/>
@@ -4396,7 +4925,7 @@ offset inverso:</translation>
         <location filename="../formula/ui/abox_mod14.ui" line="1254"/>
         <location filename="../formula/ui/abox_mod14.ui" line="1455"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod14.ui" line="205"/>
@@ -4525,12 +5054,12 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/abox_mod14.ui" line="1602"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod14.ui" line="1628"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod14.ui" line="1683"/>
@@ -4571,7 +5100,7 @@ Cpixel:</translation>
         <location filename="../formula/ui/abox_mod15.ui" line="2246"/>
         <location filename="../formula/ui/abox_mod15.ui" line="2744"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod15.ui" line="90"/>
@@ -4588,7 +5117,7 @@ Cpixel:</translation>
         <location filename="../formula/ui/abox_mod15.ui" line="2272"/>
         <location filename="../formula/ui/abox_mod15.ui" line="2770"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod15.ui" line="189"/>
@@ -4922,12 +5451,12 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/abox_mod2.ui" line="585"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod2.ui" line="605"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod2.ui" line="730"/>
@@ -4952,12 +5481,12 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/abox_mod2.ui" line="816"/>
         <source>Stop Rotation at iteration:</source>
-        <translation>Ferma rotazione all'iterazione:</translation>
+        <translation>Ferma rotazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod2.ui" line="836"/>
         <source>Start Rotation at iteration:</source>
-        <translation>Avvia rotazione all'iterazione:</translation>
+        <translation>Avvia rotazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod2.ui" line="973"/>
@@ -5017,13 +5546,13 @@ Cpixel:</translation>
         <location filename="../formula/ui/abox_mod_kali.ui" line="197"/>
         <location filename="../formula/ui/abox_mod_kali.ui" line="581"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod_kali.ui" line="223"/>
         <location filename="../formula/ui/abox_mod_kali.ui" line="607"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod_kali.ui" line="355"/>
@@ -5099,21 +5628,21 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/abox_mod_kali_eiffie.ui" line="192"/>
         <source>for normal use set &quot;Offset z&quot; above 0</source>
-        <translation>Per l'uso normale impostare &quot;Offset z&quot; sopra 0</translation>
+        <translation>Per l&apos;uso normale impostare &quot;Offset z&quot; sopra 0</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod_kali_eiffie.ui" line="201"/>
         <location filename="../formula/ui/abox_mod_kali_eiffie.ui" line="841"/>
         <location filename="../formula/ui/abox_mod_kali_eiffie.ui" line="1036"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod_kali_eiffie.ui" line="227"/>
         <location filename="../formula/ui/abox_mod_kali_eiffie.ui" line="867"/>
         <location filename="../formula/ui/abox_mod_kali_eiffie.ui" line="1062"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod_kali_eiffie.ui" line="254"/>
@@ -5339,14 +5868,14 @@ Cpixel:</translation>
         <location filename="../formula/ui/abox_mod_kali_v2.ui" line="649"/>
         <location filename="../formula/ui/abox_mod_kali_v2.ui" line="872"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod_kali_v2.ui" line="335"/>
         <location filename="../formula/ui/abox_mod_kali_v2.ui" line="623"/>
         <location filename="../formula/ui/abox_mod_kali_v2.ui" line="846"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod_kali_v2.ui" line="499"/>
@@ -5382,7 +5911,7 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/abox_mod_kali_v2.ui" line="914"/>
         <source>Returns same sign as before the iteration</source>
-        <translation>Restituisce lo stesso segno precedente all'iterazione</translation>
+        <translation>Restituisce lo stesso segno precedente all&apos;iterazione</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod_kali_v2.ui" line="926"/>
@@ -5431,13 +5960,13 @@ Cpixel:</translation>
         <location filename="../formula/ui/abox_mod_kali_v3.ui" line="53"/>
         <location filename="../formula/ui/abox_mod_kali_v3.ui" line="285"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod_kali_v3.ui" line="60"/>
         <location filename="../formula/ui/abox_mod_kali_v3.ui" line="292"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_mod_kali_v3.ui" line="187"/>
@@ -5487,7 +6016,7 @@ Cpixel:</translation>
         <location filename="../formula/ui/abox_smooth.ui" line="2359"/>
         <location filename="../formula/ui/abox_smooth.ui" line="2617"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_smooth.ui" line="97"/>
@@ -5503,7 +6032,7 @@ Cpixel:</translation>
         <location filename="../formula/ui/abox_smooth.ui" line="2385"/>
         <location filename="../formula/ui/abox_smooth.ui" line="2585"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_smooth.ui" line="132"/>
@@ -5800,12 +6329,12 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/abox_sphere4d.ui" line="741"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_sphere4d.ui" line="748"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_sphere4d.ui" line="1173"/>
@@ -5900,7 +6429,7 @@ scala:</translation>
         <location filename="../formula/ui/abox_surf_box.ui" line="1283"/>
         <location filename="../formula/ui/abox_surf_box.ui" line="1464"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_surf_box.ui" line="81"/>
@@ -5910,7 +6439,7 @@ scala:</translation>
         <location filename="../formula/ui/abox_surf_box.ui" line="1316"/>
         <location filename="../formula/ui/abox_surf_box.ui" line="1490"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_surf_box.ui" line="305"/>
@@ -6116,7 +6645,7 @@ pre-offset:</translation>
         <location filename="../formula/ui/abox_tetra.ui" line="1506"/>
         <location filename="../formula/ui/abox_tetra.ui" line="1707"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_tetra.ui" line="202"/>
@@ -6129,7 +6658,7 @@ pre-offset:</translation>
         <location filename="../formula/ui/abox_tetra.ui" line="1480"/>
         <location filename="../formula/ui/abox_tetra.ui" line="1674"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_tetra.ui" line="229"/>
@@ -6363,12 +6892,12 @@ dominio</translation>
     <message>
         <location filename="../formula/ui/abox_tetra4d.ui" line="896"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_tetra4d.ui" line="903"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_tetra4d.ui" line="1328"/>
@@ -6508,12 +7037,12 @@ scala:</translation>
     <message>
         <location filename="../formula/ui/abox_vs_icen1.ui" line="379"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_vs_icen1.ui" line="412"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/abox_vs_icen1.ui" line="536"/>
@@ -6783,7 +7312,7 @@ dominio</translation>
         <location filename="../formula/ui/amazing_ifs.ui" line="1306"/>
         <location filename="../formula/ui/amazing_ifs.ui" line="1683"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_ifs.ui" line="97"/>
@@ -6791,7 +7320,7 @@ dominio</translation>
         <location filename="../formula/ui/amazing_ifs.ui" line="1313"/>
         <location filename="../formula/ui/amazing_ifs.ui" line="1676"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_ifs.ui" line="307"/>
@@ -7009,12 +7538,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_klein.ui" line="90"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_klein.ui" line="97"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_klein.ui" line="307"/>
@@ -7166,7 +7695,7 @@ offset:</translation>
         <location filename="../formula/ui/amazing_surf_klein_v2.ui" line="1179"/>
         <location filename="../formula/ui/amazing_surf_klein_v2.ui" line="1457"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_klein_v2.ui" line="84"/>
@@ -7177,7 +7706,7 @@ offset:</translation>
         <location filename="../formula/ui/amazing_surf_klein_v2.ui" line="1199"/>
         <location filename="../formula/ui/amazing_surf_klein_v2.ui" line="1477"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_klein_v2.ui" line="134"/>
@@ -7346,8 +7875,8 @@ offset:</translation>
         <location filename="../formula/ui/amazing_surf_m3d.ui" line="41"/>
         <source>Note: M3D default along the Z axis
 Mandelbulber ldefault along the Y axis</source>
-        <translation>Nota: M3D predefinito lungo l'asse Z
-Mandelbulber predefinito lungo l'asse Y</translation>
+        <translation>Nota: M3D predefinito lungo l&apos;asse Z
+Mandelbulber predefinito lungo l&apos;asse Y</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_m3d.ui" line="49"/>
@@ -7359,14 +7888,14 @@ Mandelbulber predefinito lungo l'asse Y</translation>
         <location filename="../formula/ui/amazing_surf_m3d.ui" line="443"/>
         <location filename="../formula/ui/amazing_surf_m3d.ui" line="1055"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_m3d.ui" line="98"/>
         <location filename="../formula/ui/amazing_surf_m3d.ui" line="469"/>
         <location filename="../formula/ui/amazing_surf_m3d.ui" line="1081"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_m3d.ui" line="152"/>
@@ -7582,12 +8111,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_mod1.ui" line="797"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod1.ui" line="823"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod1.ui" line="850"/>
@@ -7709,7 +8238,7 @@ offset:</translation>
         <location filename="../formula/ui/amazing_surf_mod2.ui" line="2047"/>
         <location filename="../formula/ui/amazing_surf_mod2.ui" line="2327"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod2.ui" line="90"/>
@@ -7722,7 +8251,7 @@ offset:</translation>
         <location filename="../formula/ui/amazing_surf_mod2.ui" line="2073"/>
         <location filename="../formula/ui/amazing_surf_mod2.ui" line="2353"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod2.ui" line="151"/>
@@ -7742,7 +8271,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_mod2.ui" line="264"/>
         <source>&amp;rotate C constant before addition</source>
-        <translation>&amp;Ruota costante C prima dell'addizione</translation>
+        <translation>&amp;Ruota costante C prima dell&apos;addizione</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod2.ui" line="468"/>
@@ -8085,7 +8614,7 @@ offset:</translation>
         <location filename="../formula/ui/amazing_surf_mod3.ui" line="2501"/>
         <location filename="../formula/ui/amazing_surf_mod3.ui" line="2696"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod3.ui" line="514"/>
@@ -8133,7 +8662,7 @@ offset:</translation>
         <location filename="../formula/ui/amazing_surf_mod3.ui" line="2481"/>
         <location filename="../formula/ui/amazing_surf_mod3.ui" line="2676"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod3.ui" line="709"/>
@@ -8303,7 +8832,7 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_mod3.ui" line="2455"/>
         <source>&amp;rotate C constant before addition</source>
-        <translation>&amp;Ruota costante C prima dell'addizione</translation>
+        <translation>&amp;Ruota costante C prima dell&apos;addizione</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod3.ui" line="2650"/>
@@ -8376,12 +8905,12 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_mod4.ui" line="61"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod4.ui" line="81"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_mod4.ui" line="149"/>
@@ -8594,12 +9123,12 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/amazing_surf_multi.ui" line="527"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_multi.ui" line="662"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <source>Slot , Fold Type and  Iteration controls</source>
@@ -8821,7 +9350,7 @@ Sferico:</translation>
         <location filename="../formula/ui/amazing_surf_multi.ui" line="1647"/>
         <location filename="../formula/ui/amazing_surf_multi.ui" line="1897"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_multi.ui" line="1004"/>
@@ -8831,7 +9360,7 @@ Sferico:</translation>
         <location filename="../formula/ui/amazing_surf_multi.ui" line="1673"/>
         <location filename="../formula/ui/amazing_surf_multi.ui" line="1923"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/amazing_surf_multi.ui" line="1028"/>
@@ -8994,7 +9523,7 @@ offset inverso:</translation>
     <message>
         <location filename="../formula/ui/benesi.ui" line="42"/>
         <source>best used as a juliabulb , check &quot;Don&apos;t add global C constant&quot;</source>
-        <translation>best used as a juliabulb , check &quot;Don't add global C constant&quot;</translation>
+        <translation>best used as a juliabulb , check &quot;Don&apos;t add global C constant&quot;</translation>
     </message>
     <message>
         <location filename="../formula/ui/benesi.ui" line="138"/>
@@ -9196,12 +9725,12 @@ per trovare quali funzionano meglio con le trasformazioni selezionate</translati
     <message>
         <location filename="../formula/ui/benesi_mag_transforms.ui" line="796"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/benesi_mag_transforms.ui" line="915"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/benesi_mag_transforms.ui" line="922"/>
@@ -9459,7 +9988,7 @@ per trovare quali funzionano meglio con le trasformazioni selezionate</translati
         <location filename="../formula/ui/benesi_pwr2_mandelbulb.ui" line="1228"/>
         <location filename="../formula/ui/benesi_pwr2_mandelbulb.ui" line="1417"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/benesi_pwr2_mandelbulb.ui" line="100"/>
@@ -9469,7 +9998,7 @@ per trovare quali funzionano meglio con le trasformazioni selezionate</translati
         <location filename="../formula/ui/benesi_pwr2_mandelbulb.ui" line="1254"/>
         <location filename="../formula/ui/benesi_pwr2_mandelbulb.ui" line="1443"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/benesi_pwr2_mandelbulb.ui" line="199"/>
@@ -9651,14 +10180,14 @@ per trovare quali funzionano meglio con le trasformazioni selezionate</translati
         <location filename="../formula/ui/benesi_t1_pine_tree.ui" line="592"/>
         <location filename="../formula/ui/benesi_t1_pine_tree.ui" line="780"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/benesi_t1_pine_tree.ui" line="107"/>
         <location filename="../formula/ui/benesi_t1_pine_tree.ui" line="618"/>
         <location filename="../formula/ui/benesi_t1_pine_tree.ui" line="806"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/benesi_t1_pine_tree.ui" line="134"/>
@@ -9797,7 +10326,7 @@ per trovare quali funzionano meglio con le trasformazioni selezionate</translati
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="1215"/>
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="1732"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="383"/>
@@ -9806,7 +10335,7 @@ per trovare quali funzionano meglio con le trasformazioni selezionate</translati
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="1208"/>
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="1712"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="460"/>
@@ -9916,12 +10445,12 @@ per trovare quali funzionano meglio con le trasformazioni selezionate</translati
     <message>
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="1923"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="1949"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold4d_bulb_pow2.ui" line="1971"/>
@@ -9985,7 +10514,7 @@ per trovare quali funzionano meglio con le trasformazioni selezionate</translati
         <location filename="../formula/ui/box_fold_bulb_menger.ui" line="1704"/>
         <location filename="../formula/ui/box_fold_bulb_menger.ui" line="2067"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_menger.ui" line="97"/>
@@ -9996,7 +10525,7 @@ per trovare quali funzionano meglio con le trasformazioni selezionate</translati
         <location filename="../formula/ui/box_fold_bulb_menger.ui" line="1724"/>
         <location filename="../formula/ui/box_fold_bulb_menger.ui" line="2087"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_menger.ui" line="198"/>
@@ -10274,7 +10803,7 @@ Offset:</translation>
         <location filename="../formula/ui/box_fold_bulb_pow2_v2.ui" line="567"/>
         <location filename="../formula/ui/box_fold_bulb_pow2_v2.ui" line="824"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_pow2_v2.ui" line="97"/>
@@ -10282,7 +10811,7 @@ Offset:</translation>
         <location filename="../formula/ui/box_fold_bulb_pow2_v2.ui" line="541"/>
         <location filename="../formula/ui/box_fold_bulb_pow2_v2.ui" line="844"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_pow2_v2.ui" line="198"/>
@@ -10384,12 +10913,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/box_fold_bulb_pow2_v2.ui" line="1035"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_pow2_v2.ui" line="1061"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_pow2_v2.ui" line="1088"/>
@@ -10438,7 +10967,7 @@ offset:</translation>
         <location filename="../formula/ui/box_fold_bulb_pow2_v3.ui" line="2093"/>
         <location filename="../formula/ui/box_fold_bulb_pow2_v3.ui" line="2506"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_pow2_v3.ui" line="97"/>
@@ -10449,7 +10978,7 @@ offset:</translation>
         <location filename="../formula/ui/box_fold_bulb_pow2_v3.ui" line="2113"/>
         <location filename="../formula/ui/box_fold_bulb_pow2_v3.ui" line="2526"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_pow2_v3.ui" line="307"/>
@@ -10751,7 +11280,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/box_fold_bulb_v4.ui" line="339"/>
         <source>Alpha angle offset:</source>
-        <translation>Offset dell'angolo alfa:</translation>
+        <translation>Offset dell&apos;angolo alfa:</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_bulb_v4.ui" line="381"/>
@@ -10804,7 +11333,7 @@ offset:</translation>
         <location filename="../formula/ui/box_fold_quat.ui" line="1647"/>
         <location filename="../formula/ui/box_fold_quat.ui" line="2028"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_quat.ui" line="97"/>
@@ -10814,7 +11343,7 @@ offset:</translation>
         <location filename="../formula/ui/box_fold_quat.ui" line="1667"/>
         <location filename="../formula/ui/box_fold_quat.ui" line="2035"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_quat.ui" line="198"/>
@@ -10993,7 +11522,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/box_fold_quat.ui" line="2348"/>
         <source>alternate add or subtract offset</source>
-        <translation>Alterna aggiunta o sottrazione dell'offset</translation>
+        <translation>Alterna aggiunta o sottrazione dell&apos;offset</translation>
     </message>
     <message>
         <location filename="../formula/ui/box_fold_quat.ui" line="2360"/>
@@ -11339,14 +11868,14 @@ offset:</translation>
         <location filename="../formula/ui/difs_amazing_ifs.ui" line="557"/>
         <location filename="../formula/ui/difs_amazing_ifs.ui" line="922"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_amazing_ifs.ui" line="301"/>
         <location filename="../formula/ui/difs_amazing_ifs.ui" line="564"/>
         <location filename="../formula/ui/difs_amazing_ifs.ui" line="929"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_amazing_ifs.ui" line="312"/>
@@ -11561,12 +12090,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/difs_box_diagonal_v1.ui" line="1725"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_box_diagonal_v1.ui" line="1751"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_box_diagonal_v1.ui" line="1778"/>
@@ -11780,12 +12309,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/difs_box_diagonal_v3.ui" line="2506"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_box_diagonal_v3.ui" line="2532"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_box_diagonal_v3.ui" line="2559"/>
@@ -11973,12 +12502,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/difs_box_v1.ui" line="2047"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_box_v1.ui" line="2073"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_box_v1.ui" line="2100"/>
@@ -12195,12 +12724,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/difs_cylinder.ui" line="2128"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_cylinder.ui" line="2154"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_cylinder.ui" line="2299"/>
@@ -12405,12 +12934,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/difs_ellipsoid.ui" line="2170"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_ellipsoid.ui" line="2196"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_ellipsoid.ui" line="2223"/>
@@ -12462,7 +12991,7 @@ offset:</translation>
         <location filename="../formula/ui/difs_greek_ifs.ui" line="859"/>
         <location filename="../formula/ui/difs_greek_ifs.ui" line="1560"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_greek_ifs.ui" line="90"/>
@@ -12471,7 +13000,7 @@ offset:</translation>
         <location filename="../formula/ui/difs_greek_ifs.ui" line="885"/>
         <location filename="../formula/ui/difs_greek_ifs.ui" line="1586"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_greek_ifs.ui" line="250"/>
@@ -12623,13 +13152,13 @@ offset:</translation>
         <location filename="../formula/ui/difs_hextgrid2.ui" line="90"/>
         <location filename="../formula/ui/difs_hextgrid2.ui" line="540"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_hextgrid2.ui" line="97"/>
         <location filename="../formula/ui/difs_hextgrid2.ui" line="533"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_hextgrid2.ui" line="307"/>
@@ -12733,12 +13262,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/difs_hextgrid2.ui" line="1448"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_hextgrid2.ui" line="1474"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_hextgrid2.ui" line="1529"/>
@@ -12912,12 +13441,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/difs_menger.ui" line="1908"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_menger.ui" line="1934"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_menger.ui" line="1989"/>
@@ -13218,12 +13747,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/difs_multi_v1.ui" line="2589"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_multi_v1.ui" line="2615"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_multi_v1.ui" line="2642"/>
@@ -13430,12 +13959,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/difs_prism.ui" line="2091"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_prism.ui" line="2117"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_prism.ui" line="2172"/>
@@ -13616,12 +14145,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/difs_sphere.ui" line="1856"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_sphere.ui" line="1882"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_sphere.ui" line="1968"/>
@@ -13831,12 +14360,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/difs_torus.ui" line="2170"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_torus.ui" line="2196"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/difs_torus.ui" line="2285"/>
@@ -13931,143 +14460,112 @@ raggio fisso:</translation>
 <context>
     <name>eiffie_car</name>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="38"/>
-        <location filename="../formula/ui/eiffie_car.ui" line="1014"/>
         <source>chasis</source>
-        <translation>telaio</translation>
+        <translation type="vanished">telaio</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="88"/>
-        <location filename="../formula/ui/eiffie_car.ui" line="403"/>
         <source>width</source>
-        <translation>larghezza</translation>
+        <translation type="vanished">larghezza</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="126"/>
         <source>vertical factor</source>
-        <translation>Fattore verticale</translation>
+        <translation type="vanished">Fattore verticale</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="164"/>
         <source>front length</source>
-        <translation>lunghezza anteriore</translation>
+        <translation type="vanished">lunghezza anteriore</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="202"/>
         <source>chasis round</source>
-        <translation>telaio arrotondato</translation>
+        <translation type="vanished">telaio arrotondato</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="240"/>
         <source>distort xz</source>
-        <translation>Distorci xz</translation>
+        <translation type="vanished">Distorci xz</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="278"/>
         <source>boot</source>
-        <translation>boot</translation>
+        <translation type="vanished">boot</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="302"/>
         <source>smooth minimum factor chasis and guards</source>
-        <translation>Fattore minimo morbido per telaio e protezioni</translation>
+        <translation type="vanished">Fattore minimo morbido per telaio e protezioni</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="349"/>
         <source>base</source>
-        <translation>base</translation>
+        <translation type="vanished">base</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="371"/>
         <source>length</source>
-        <translation>lunghezza</translation>
+        <translation type="vanished">lunghezza</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="413"/>
         <source>depth</source>
-        <translation>profondità</translation>
+        <translation type="vanished">profondità</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="501"/>
         <source>round</source>
-        <translation>arrotondamento</translation>
+        <translation type="vanished">arrotondamento</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="520"/>
         <source>guards and tyres</source>
-        <translation>protezioni e gomme</translation>
+        <translation type="vanished">protezioni e gomme</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="532"/>
         <source>apart y</source>
-        <translation>Separa y</translation>
+        <translation type="vanished">Separa y</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="539"/>
         <source>apart x</source>
-        <translation>Separa x</translation>
+        <translation type="vanished">Separa x</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="546"/>
         <source>locate x</source>
-        <translation>Posiziona x</translation>
+        <translation type="vanished">Posiziona x</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="553"/>
         <source>locate z</source>
-        <translation>Posiziona z</translation>
+        <translation type="vanished">Posiziona z</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="693"/>
         <source>guards</source>
-        <translation>protezioni</translation>
+        <translation type="vanished">protezioni</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="705"/>
-        <location filename="../formula/ui/eiffie_car.ui" line="871"/>
         <source>width:</source>
-        <translation>larghezza:</translation>
+        <translation type="vanished">larghezza:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="712"/>
-        <location filename="../formula/ui/eiffie_car.ui" line="916"/>
         <source>depth:</source>
-        <translation>profondità:</translation>
+        <translation type="vanished">profondità:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="790"/>
         <source>tyres</source>
-        <translation>gomme</translation>
+        <translation type="vanished">gomme</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="878"/>
         <source>radius:</source>
-        <translation>raggio:</translation>
+        <translation type="vanished">raggio:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="925"/>
         <source>aux color c&amp;omponents</source>
-        <translation>Componenti colore aux</translation>
+        <translation type="vanished">Componenti colore aux</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="1007"/>
         <source>tyres:</source>
-        <translation>gomme:</translation>
+        <translation type="vanished">gomme:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="1049"/>
         <source>base:</source>
-        <translation>base:</translation>
+        <translation type="vanished">base:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="1056"/>
         <source>abs x * y</source>
-        <translation>abs x * y</translation>
+        <translation type="vanished">abs x * y</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="1068"/>
         <source>Informa&amp;tion</source>
-        <translation>Informazio&amp;ne</translation>
+        <translation type="vanished">Informazio&amp;ne</translation>
     </message>
 </context>
 <context>
@@ -14198,7 +14696,7 @@ raggio fisso:</translation>
         <location filename="../formula/ui/fold_box_mod1.ui" line="911"/>
         <location filename="../formula/ui/fold_box_mod1.ui" line="1075"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/fold_box_mod1.ui" line="94"/>
@@ -14207,7 +14705,7 @@ raggio fisso:</translation>
         <location filename="../formula/ui/fold_box_mod1.ui" line="937"/>
         <location filename="../formula/ui/fold_box_mod1.ui" line="1101"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/fold_box_mod1.ui" line="482"/>
@@ -14574,12 +15072,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/hypercomplex_v2.ui" line="451"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/hypercomplex_v2.ui" line="458"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/hypercomplex_v2.ui" line="730"/>
@@ -14751,7 +15249,7 @@ sottrazione:</translation>
         <location filename="../formula/ui/ifs_gen.ui" line="792"/>
         <location filename="../formula/ui/ifs_gen.ui" line="959"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/ifs_gen.ui" line="328"/>
@@ -14759,7 +15257,7 @@ sottrazione:</translation>
         <location filename="../formula/ui/ifs_gen.ui" line="818"/>
         <location filename="../formula/ui/ifs_gen.ui" line="979"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/ifs_gen.ui" line="386"/>
@@ -14962,12 +15460,12 @@ sottrazione:</translation>
     <message>
         <location filename="../formula/ui/ifs_xy.ui" line="1722"/>
         <source>Start Rotation at iteration:</source>
-        <translation>Avvia rotazione all'iterazione:</translation>
+        <translation>Avvia rotazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/ifs_xy.ui" line="1742"/>
         <source>Stop Rotation at iteration:</source>
-        <translation>Ferma rotazione all'iterazione:</translation>
+        <translation>Ferma rotazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/ifs_xy.ui" line="1875"/>
@@ -15040,7 +15538,7 @@ sottrazione:</translation>
     <message>
         <location filename="../formula/ui/jos_kleinian.ui" line="48"/>
         <source>Note 2): The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Nota 2): la condizione di terminazione si raggiunge quando l'iterazione raggiunge Maxiter.</translation>
+        <translation>Nota 2): la condizione di terminazione si raggiunge quando l&apos;iterazione raggiunge Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian.ui" line="72"/>
@@ -15074,14 +15572,14 @@ offset:</translation>
         <location filename="../formula/ui/jos_kleinian.ui" line="967"/>
         <location filename="../formula/ui/jos_kleinian.ui" line="1150"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian.ui" line="519"/>
         <location filename="../formula/ui/jos_kleinian.ui" line="993"/>
         <location filename="../formula/ui/jos_kleinian.ui" line="1176"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian.ui" line="552"/>
@@ -15221,7 +15719,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/jos_kleinian_v2.ui" line="45"/>
         <source>Note 2): The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Nota 2): la condizione di terminazione si raggiunge quando l'iterazione raggiunge Maxiter.</translation>
+        <translation>Nota 2): la condizione di terminazione si raggiunge quando l&apos;iterazione raggiunge Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v2.ui" line="62"/>
@@ -15235,7 +15733,7 @@ offset:</translation>
         <location filename="../formula/ui/jos_kleinian_v2.ui" line="942"/>
         <location filename="../formula/ui/jos_kleinian_v2.ui" line="1443"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v2.ui" line="124"/>
@@ -15244,7 +15742,7 @@ offset:</translation>
         <location filename="../formula/ui/jos_kleinian_v2.ui" line="949"/>
         <location filename="../formula/ui/jos_kleinian_v2.ui" line="1450"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v2.ui" line="334"/>
@@ -15412,7 +15910,7 @@ coseno</translation>
     <message>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="45"/>
         <source>Note 2): The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Nota 2): la condizione di terminazione si raggiunge quando l'iterazione raggiunge Maxiter.</translation>
+        <translation>Nota 2): la condizione di terminazione si raggiunge quando l&apos;iterazione raggiunge Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="55"/>
@@ -15429,7 +15927,7 @@ coseno</translation>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="1868"/>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="1959"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="124"/>
@@ -15441,7 +15939,7 @@ coseno</translation>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="1901"/>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="1979"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="159"/>
@@ -15599,7 +16097,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="1687"/>
         <source>DE at iteration:</source>
-        <translation>DE all'iterazione:</translation>
+        <translation>DE all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v3.ui" line="1712"/>
@@ -15672,7 +16170,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="45"/>
         <source>Note 2): The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Nota 2): la condizione di terminazione si raggiunge quando l'iterazione raggiunge Maxiter.</translation>
+        <translation>Nota 2): la condizione di terminazione si raggiunge quando l&apos;iterazione raggiunge Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="55"/>
@@ -15691,7 +16189,7 @@ offset:</translation>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="2141"/>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="2232"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="124"/>
@@ -15705,7 +16203,7 @@ offset:</translation>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="2174"/>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="2252"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="159"/>
@@ -15874,7 +16372,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="1960"/>
         <source>DE at iteration:</source>
-        <translation>DE all'iterazione:</translation>
+        <translation>DE all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/jos_kleinian_v4.ui" line="1985"/>
@@ -16406,13 +16904,13 @@ offset:</translation>
         <location filename="../formula/ui/koch.ui" line="267"/>
         <location filename="../formula/ui/koch.ui" line="468"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch.ui" line="293"/>
         <location filename="../formula/ui/koch.ui" line="494"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch.ui" line="442"/>
@@ -16441,7 +16939,7 @@ offset:</translation>
         <location filename="../formula/ui/koch_ifs.ui" line="970"/>
         <location filename="../formula/ui/koch_ifs.ui" line="1318"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch_ifs.ui" line="167"/>
@@ -16452,7 +16950,7 @@ offset:</translation>
         <location filename="../formula/ui/koch_ifs.ui" line="1003"/>
         <location filename="../formula/ui/koch_ifs.ui" line="1292"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch_ifs.ui" line="260"/>
@@ -16870,12 +17368,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/koch_v4.ui" line="1152"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch_v4.ui" line="1178"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch_v4.ui" line="1205"/>
@@ -16925,7 +17423,7 @@ offset:</translation>
         <location filename="../formula/ui/koch_v5.ui" line="1318"/>
         <location filename="../formula/ui/koch_v5.ui" line="2585"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch_v5.ui" line="167"/>
@@ -16937,7 +17435,7 @@ offset:</translation>
         <location filename="../formula/ui/koch_v5.ui" line="1292"/>
         <location filename="../formula/ui/koch_v5.ui" line="2559"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/koch_v5.ui" line="260"/>
@@ -17317,7 +17815,7 @@ inverso:</translation>
         <location filename="../formula/ui/mandalay_box_v2.ui" line="844"/>
         <location filename="../formula/ui/mandalay_box_v2.ui" line="1007"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandalay_box_v2.ui" line="100"/>
@@ -17326,7 +17824,7 @@ inverso:</translation>
         <location filename="../formula/ui/mandalay_box_v2.ui" line="873"/>
         <location filename="../formula/ui/mandalay_box_v2.ui" line="1033"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandalay_box_v2.ui" line="236"/>
@@ -17419,7 +17917,7 @@ inverso:</translation>
         <location filename="../formula/ui/mandalay_kifs.ui" line="726"/>
         <location filename="../formula/ui/mandalay_kifs.ui" line="863"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandalay_kifs.ui" line="103"/>
@@ -17428,7 +17926,7 @@ inverso:</translation>
         <location filename="../formula/ui/mandalay_kifs.ui" line="697"/>
         <location filename="../formula/ui/mandalay_kifs.ui" line="896"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandalay_kifs.ui" line="211"/>
@@ -17638,7 +18136,7 @@ inverso:</translation>
         <location filename="../formula/ui/mandelbar_v3.ui" line="882"/>
         <location filename="../formula/ui/mandelbar_v3.ui" line="1076"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbar_v3.ui" line="268"/>
@@ -17649,7 +18147,7 @@ inverso:</translation>
         <location filename="../formula/ui/mandelbar_v3.ui" line="908"/>
         <location filename="../formula/ui/mandelbar_v3.ui" line="1102"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbar_v3.ui" line="275"/>
@@ -18033,7 +18531,7 @@ Sferico:</translation>
         <location filename="../formula/ui/mandelbox_menger.ui" line="755"/>
         <location filename="../formula/ui/mandelbox_menger.ui" line="1982"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_menger.ui" line="84"/>
@@ -18042,7 +18540,7 @@ Sferico:</translation>
         <location filename="../formula/ui/mandelbox_menger.ui" line="781"/>
         <location filename="../formula/ui/mandelbox_menger.ui" line="2014"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_menger.ui" line="146"/>
@@ -18402,7 +18900,7 @@ raggio minimo:</translation>
         <source>start at
 iter:</source>
         <translation>Inizia
-all'iter:</translation>
+all&apos;iter:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_variable.ui" line="332"/>
@@ -18470,7 +18968,7 @@ offset:</translation>
         <location filename="../formula/ui/mandelbox_variable.ui" line="2371"/>
         <location filename="../formula/ui/mandelbox_variable.ui" line="2601"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_variable.ui" line="1224"/>
@@ -18478,7 +18976,7 @@ offset:</translation>
         <location filename="../formula/ui/mandelbox_variable.ui" line="2397"/>
         <location filename="../formula/ui/mandelbox_variable.ui" line="2627"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_variable.ui" line="1356"/>
@@ -18577,7 +19075,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/mandelbox_variable.ui" line="2575"/>
         <source>&amp;rotate C constant before addition</source>
-        <translation>&amp;Ruota costante C prima dell'addizione</translation>
+        <translation>&amp;Ruota costante C prima dell&apos;addizione</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_variable.ui" line="2767"/>
@@ -18700,12 +19198,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/mandelbox_vary_scale4d.ui" line="426"/>
         <source>Stop Rotation at iteration:</source>
-        <translation>Ferma rotazione all'iterazione:</translation>
+        <translation>Ferma rotazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_vary_scale4d.ui" line="433"/>
         <source>Start Rotation at iteration:</source>
-        <translation>Avvia rotazione all'iterazione:</translation>
+        <translation>Avvia rotazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbox_vary_scale4d.ui" line="697"/>
@@ -18830,7 +19328,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/mandelbulb.ui" line="131"/>
         <source>Alpha angle offset:</source>
-        <translation>Offset dell'angolo alfa:</translation>
+        <translation>Offset dell&apos;angolo alfa:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb.ui" line="138"/>
@@ -18883,7 +19381,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/mandelbulb4.ui" line="40"/>
         <source>Alpha angle offset:</source>
-        <translation>Offset dell'angolo alfa:</translation>
+        <translation>Offset dell&apos;angolo alfa:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb4.ui" line="103"/>
@@ -18917,13 +19415,13 @@ offset:</translation>
         <location filename="../formula/ui/mandelbulb_abs.ui" line="95"/>
         <location filename="../formula/ui/mandelbulb_abs.ui" line="330"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_abs.ui" line="128"/>
         <location filename="../formula/ui/mandelbulb_abs.ui" line="350"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_abs.ui" line="170"/>
@@ -18938,7 +19436,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_abs.ui" line="202"/>
         <source>Alpha angle offset:</source>
-        <translation>Offset dell'angolo alfa:</translation>
+        <translation>Offset dell&apos;angolo alfa:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_abs.ui" line="265"/>
@@ -18976,7 +19474,7 @@ offset:</translation>
         <location filename="../formula/ui/mandelbulb_abs_power2.ui" line="936"/>
         <location filename="../formula/ui/mandelbulb_abs_power2.ui" line="1191"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_abs_power2.ui" line="97"/>
@@ -18986,7 +19484,7 @@ offset:</translation>
         <location filename="../formula/ui/mandelbulb_abs_power2.ui" line="962"/>
         <location filename="../formula/ui/mandelbulb_abs_power2.ui" line="1224"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_abs_power2.ui" line="221"/>
@@ -19123,7 +19621,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_bermarte.ui" line="139"/>
         <source>Rotate about z axis:</source>
-        <translation>Ruota attorno all'asse z:</translation>
+        <translation>Ruota attorno all&apos;asse z:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_bermarte.ui" line="65"/>
@@ -19393,7 +19891,7 @@ based on code by Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_juliabulb.ui" line="399"/>
         <source>Alpha angle offset:</source>
-        <translation>Offset dell'angolo alfa:</translation>
+        <translation>Offset dell&apos;angolo alfa:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_juliabulb.ui" line="406"/>
@@ -19531,7 +20029,7 @@ based on code by Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_kali.ui" line="200"/>
         <source>rotate about z axis:</source>
-        <translation>Ruota attorno all'asse z:</translation>
+        <translation>Ruota attorno all&apos;asse z:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_kali.ui" line="235"/>
@@ -19606,7 +20104,7 @@ based on code by Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_kali_multi.ui" line="98"/>
         <source>rotate about z axis:</source>
-        <translation>Ruota attorno all'asse z:</translation>
+        <translation>Ruota attorno all&apos;asse z:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_kali_multi.ui" line="105"/>
@@ -19894,7 +20392,7 @@ based on code by Inigo Quilez</translation>
         <location filename="../formula/ui/mandelbulb_lambda.ui" line="572"/>
         <location filename="../formula/ui/mandelbulb_lambda.ui" line="579"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_lambda.ui" line="118"/>
@@ -19903,7 +20401,7 @@ based on code by Inigo Quilez</translation>
         <location filename="../formula/ui/mandelbulb_lambda.ui" line="552"/>
         <location filename="../formula/ui/mandelbulb_lambda.ui" line="612"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_lambda.ui" line="270"/>
@@ -19913,7 +20411,7 @@ based on code by Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_lambda.ui" line="305"/>
         <source>Alpha angle offset:</source>
-        <translation>Offset dell'angolo alfa:</translation>
+        <translation>Offset dell&apos;angolo alfa:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_lambda.ui" line="382"/>
@@ -19953,12 +20451,12 @@ based on code by Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_lambda.ui" line="718"/>
         <source>Start Rotation at iteration:</source>
-        <translation>Avvia rotazione all'iterazione:</translation>
+        <translation>Avvia rotazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_lambda.ui" line="738"/>
         <source>Stop Rotation at iteration:</source>
-        <translation>Ferma rotazione all'iterazione:</translation>
+        <translation>Ferma rotazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_lambda.ui" line="884"/>
@@ -20044,7 +20542,7 @@ based on code by Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_multi.ui" line="256"/>
         <source>Alpha angle offset:</source>
-        <translation>Offset dell'angolo alfa:</translation>
+        <translation>Offset dell&apos;angolo alfa:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_multi.ui" line="434"/>
@@ -20128,7 +20626,7 @@ based on code by Inigo Quilez</translation>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="612"/>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="619"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="118"/>
@@ -20137,7 +20635,7 @@ based on code by Inigo Quilez</translation>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="592"/>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="659"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="259"/>
@@ -20162,7 +20660,7 @@ based on code by Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="398"/>
         <source>Alpha angle offset:</source>
-        <translation>Offset dell'angolo alfa:</translation>
+        <translation>Offset dell&apos;angolo alfa:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="461"/>
@@ -20252,12 +20750,12 @@ based on code by Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="1090"/>
         <source>Start Rotation at iteration:</source>
-        <translation>Avvia rotazione all'iterazione:</translation>
+        <translation>Avvia rotazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="1097"/>
         <source>Stop Rotation at iteration:</source>
-        <translation>Ferma rotazione all'iterazione:</translation>
+        <translation>Ferma rotazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_multi2.ui" line="1243"/>
@@ -20280,7 +20778,7 @@ based on code by Inigo Quilez</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_plus_z.ui" line="158"/>
         <source>Alpha angle offset:</source>
-        <translation>Offset dell'angolo alfa:</translation>
+        <translation>Offset dell&apos;angolo alfa:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_plus_z.ui" line="165"/>
@@ -20312,12 +20810,12 @@ Cadd:</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_plus_z.ui" line="433"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_plus_z.ui" line="466"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_plus_z.ui" line="487"/>
@@ -20362,14 +20860,14 @@ Cadd:</translation>
         <location filename="../formula/ui/mandelbulb_pow2_v1.ui" line="173"/>
         <location filename="../formula/ui/mandelbulb_pow2_v1.ui" line="278"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pow2_v1.ui" line="97"/>
         <location filename="../formula/ui/mandelbulb_pow2_v1.ui" line="199"/>
         <location filename="../formula/ui/mandelbulb_pow2_v1.ui" line="304"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pow2_v1.ui" line="147"/>
@@ -20420,7 +20918,7 @@ Cadd:</translation>
         <location filename="../formula/ui/mandelbulb_pow2_v2.ui" line="1112"/>
         <location filename="../formula/ui/mandelbulb_pow2_v2.ui" line="1356"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pow2_v2.ui" line="97"/>
@@ -20433,7 +20931,7 @@ Cadd:</translation>
         <location filename="../formula/ui/mandelbulb_pow2_v2.ui" line="1086"/>
         <location filename="../formula/ui/mandelbulb_pow2_v2.ui" line="1323"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pow2_v2.ui" line="137"/>
@@ -20569,14 +21067,14 @@ Cadd:</translation>
         <location filename="../formula/ui/mandelbulb_pow2_v3.ui" line="238"/>
         <location filename="../formula/ui/mandelbulb_pow2_v3.ui" line="586"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pow2_v3.ui" line="84"/>
         <location filename="../formula/ui/mandelbulb_pow2_v3.ui" line="264"/>
         <location filename="../formula/ui/mandelbulb_pow2_v3.ui" line="612"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pow2_v3.ui" line="209"/>
@@ -20638,7 +21136,7 @@ Cadd:</translation>
         <location filename="../formula/ui/mandelbulb_pow2_v4.ui" line="1160"/>
         <location filename="../formula/ui/mandelbulb_pow2_v4.ui" line="1455"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pow2_v4.ui" line="80"/>
@@ -20652,7 +21150,7 @@ Cadd:</translation>
         <location filename="../formula/ui/mandelbulb_pow2_v4.ui" line="1186"/>
         <location filename="../formula/ui/mandelbulb_pow2_v4.ui" line="1481"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pow2_v4.ui" line="667"/>
@@ -20776,7 +21274,7 @@ Cpixel:</translation>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="617"/>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="624"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="125"/>
@@ -20785,7 +21283,7 @@ Cpixel:</translation>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="597"/>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="664"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="252"/>
@@ -20835,7 +21333,7 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="553"/>
         <source>Alpha angle offset:</source>
-        <translation>Offset dell'angolo alfa:</translation>
+        <translation>Offset dell&apos;angolo alfa:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="565"/>
@@ -20890,12 +21388,12 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="1095"/>
         <source>Start Rotation at iteration:</source>
-        <translation>Avvia rotazione all'iterazione:</translation>
+        <translation>Avvia rotazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="1102"/>
         <source>Stop Rotation at iteration:</source>
-        <translation>Ferma rotazione all'iterazione:</translation>
+        <translation>Ferma rotazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_power1234.ui" line="1248"/>
@@ -20962,7 +21460,7 @@ Cpixel:</translation>
         <location filename="../formula/ui/mandelbulb_pupuku.ui" line="966"/>
         <location filename="../formula/ui/mandelbulb_pupuku.ui" line="1190"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pupuku.ui" line="94"/>
@@ -20972,7 +21470,7 @@ Cpixel:</translation>
         <location filename="../formula/ui/mandelbulb_pupuku.ui" line="992"/>
         <location filename="../formula/ui/mandelbulb_pupuku.ui" line="1216"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_pupuku.ui" line="174"/>
@@ -21094,13 +21592,13 @@ offset:</translation>
         <location filename="../formula/ui/mandelbulb_quadrat.ui" line="157"/>
         <location filename="../formula/ui/mandelbulb_quadrat.ui" line="579"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_quadrat.ui" line="183"/>
         <location filename="../formula/ui/mandelbulb_quadrat.ui" line="605"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_quadrat.ui" line="238"/>
@@ -21273,7 +21771,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_quat.ui" line="1549"/>
         <source>Alpha angle offset:</source>
-        <translation>Offset dell'angolo alfa:</translation>
+        <translation>Offset dell&apos;angolo alfa:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_quat.ui" line="1584"/>
@@ -21388,12 +21886,12 @@ moltiplica:</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos.ui" line="600"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos.ui" line="626"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos.ui" line="651"/>
@@ -21454,7 +21952,7 @@ moltiplica:</translation>
         <location filename="../formula/ui/mandelbulb_sin_cos_v2.ui" line="516"/>
         <location filename="../formula/ui/mandelbulb_sin_cos_v2.ui" line="1019"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v2.ui" line="293"/>
@@ -21462,7 +21960,7 @@ moltiplica:</translation>
         <location filename="../formula/ui/mandelbulb_sin_cos_v2.ui" line="542"/>
         <location filename="../formula/ui/mandelbulb_sin_cos_v2.ui" line="1045"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v2.ui" line="317"/>
@@ -21545,7 +22043,7 @@ moltiplica:</translation>
         <location filename="../formula/ui/mandelbulb_sin_cos_v3.ui" line="1080"/>
         <location filename="../formula/ui/mandelbulb_sin_cos_v3.ui" line="1679"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v3.ui" line="87"/>
@@ -21554,7 +22052,7 @@ moltiplica:</translation>
         <location filename="../formula/ui/mandelbulb_sin_cos_v3.ui" line="1106"/>
         <location filename="../formula/ui/mandelbulb_sin_cos_v3.ui" line="1705"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v3.ui" line="237"/>
@@ -21723,7 +22221,7 @@ moltiplica:</translation>
         <location filename="../formula/ui/mandelbulb_sin_cos_v4.ui" line="1147"/>
         <location filename="../formula/ui/mandelbulb_sin_cos_v4.ui" line="1659"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v4.ui" line="87"/>
@@ -21733,7 +22231,7 @@ moltiplica:</translation>
         <location filename="../formula/ui/mandelbulb_sin_cos_v4.ui" line="1173"/>
         <location filename="../formula/ui/mandelbulb_sin_cos_v4.ui" line="1685"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_sin_cos_v4.ui" line="226"/>
@@ -21973,12 +22471,12 @@ coda</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_tails.ui" line="621"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_tails.ui" line="647"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_tails.ui" line="672"/>
@@ -22032,13 +22530,13 @@ coda</translation>
         <location filename="../formula/ui/mandelbulb_tails_v2.ui" line="366"/>
         <location filename="../formula/ui/mandelbulb_tails_v2.ui" line="720"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_tails_v2.ui" line="392"/>
         <location filename="../formula/ui/mandelbulb_tails_v2.ui" line="746"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_tails_v2.ui" line="416"/>
@@ -22120,12 +22618,12 @@ coda</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_vary_power_v1.ui" line="73"/>
         <source>Finish varying at iteration:</source>
-        <translation>Termina la variazione all'iterazione:</translation>
+        <translation>Termina la variazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_vary_power_v1.ui" line="83"/>
         <source>Alpha angle offset:</source>
-        <translation>Offset dell'angolo alfa:</translation>
+        <translation>Offset dell&apos;angolo alfa:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_vary_power_v1.ui" line="90"/>
@@ -22140,7 +22638,7 @@ coda</translation>
     <message>
         <location filename="../formula/ui/mandelbulb_vary_power_v1.ui" line="104"/>
         <source>Start varying at iteration:</source>
-        <translation>Avvia la variazione all'iterazione:</translation>
+        <translation>Avvia la variazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelbulb_vary_power_v1.ui" line="235"/>
@@ -22158,12 +22656,12 @@ coda</translation>
     <message>
         <location filename="../formula/ui/mandelcup.ui" line="166"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelcup.ui" line="173"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelcup.ui" line="190"/>
@@ -22299,12 +22797,12 @@ of c.x, c.y and c.z:</translation>
     <message>
         <location filename="../formula/ui/mandelnest.ui" line="270"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelnest.ui" line="277"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelnest.ui" line="312"/>
@@ -22353,13 +22851,13 @@ of c.x, c.y and c.z:</translation>
         <location filename="../formula/ui/mandelnest4d.ui" line="64"/>
         <location filename="../formula/ui/mandelnest4d.ui" line="1017"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelnest4d.ui" line="97"/>
         <location filename="../formula/ui/mandelnest4d.ui" line="1024"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelnest4d.ui" line="106"/>
@@ -22593,12 +23091,12 @@ moltiplica:</translation>
     <message>
         <location filename="../formula/ui/mandelnest_v2.ui" line="723"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelnest_v2.ui" line="730"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandelnest_v2.ui" line="839"/>
@@ -22651,12 +23149,12 @@ moltiplica:</translation>
     <message>
         <location filename="../formula/ui/mandeltorus.ui" line="67"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandeltorus.ui" line="106"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandeltorus.ui" line="156"/>
@@ -22729,12 +23227,12 @@ moltiplica:</translation>
     <message>
         <location filename="../formula/ui/mandeltorus_v2.ui" line="67"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandeltorus_v2.ui" line="106"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandeltorus_v2.ui" line="156"/>
@@ -22769,12 +23267,12 @@ moltiplica:</translation>
     <message>
         <location filename="../formula/ui/mandeltorus_v2.ui" line="376"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandeltorus_v2.ui" line="411"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mandeltorus_v2.ui" line="431"/>
@@ -22862,12 +23360,12 @@ moltiplica:</translation>
     <message>
         <location filename="../formula/ui/menger3.ui" line="579"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger3.ui" line="605"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger3.ui" line="742"/>
@@ -22945,7 +23443,7 @@ offset:</translation>
         <location filename="../formula/ui/menger4d.ui" line="811"/>
         <location filename="../formula/ui/menger4d.ui" line="1212"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger4d.ui" line="81"/>
@@ -22953,7 +23451,7 @@ offset:</translation>
         <location filename="../formula/ui/menger4d.ui" line="837"/>
         <location filename="../formula/ui/menger4d.ui" line="1238"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger4d.ui" line="256"/>
@@ -23107,7 +23605,7 @@ offset:</translation>
         <location filename="../formula/ui/menger4d_mod1.ui" line="1031"/>
         <location filename="../formula/ui/menger4d_mod1.ui" line="1460"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger4d_mod1.ui" line="227"/>
@@ -23116,7 +23614,7 @@ offset:</translation>
         <location filename="../formula/ui/menger4d_mod1.ui" line="1057"/>
         <location filename="../formula/ui/menger4d_mod1.ui" line="1486"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger4d_mod1.ui" line="402"/>
@@ -23252,7 +23750,7 @@ offset:</translation>
         <location filename="../formula/ui/menger4d_mod2.ui" line="1281"/>
         <location filename="../formula/ui/menger4d_mod2.ui" line="1536"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger4d_mod2.ui" line="87"/>
@@ -23261,7 +23759,7 @@ offset:</translation>
         <location filename="../formula/ui/menger4d_mod2.ui" line="1307"/>
         <location filename="../formula/ui/menger4d_mod2.ui" line="1562"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger4d_mod2.ui" line="109"/>
@@ -23462,13 +23960,13 @@ scala:</translation>
         <location filename="../formula/ui/menger_chebyshev.ui" line="87"/>
         <location filename="../formula/ui/menger_chebyshev.ui" line="211"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_chebyshev.ui" line="94"/>
         <location filename="../formula/ui/menger_chebyshev.ui" line="218"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_chebyshev.ui" line="143"/>
@@ -23540,12 +24038,12 @@ Offset:</translation>
     <message>
         <location filename="../formula/ui/menger_chebyshev.ui" line="867"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_chebyshev.ui" line="893"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_chebyshev.ui" line="1030"/>
@@ -23575,7 +24073,7 @@ Offset:</translation>
         <location filename="../formula/ui/menger_cross_kifs.ui" line="888"/>
         <location filename="../formula/ui/menger_cross_kifs.ui" line="1315"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_cross_kifs.ui" line="38"/>
@@ -23592,7 +24090,7 @@ Offset:</translation>
         <location filename="../formula/ui/menger_cross_kifs.ui" line="849"/>
         <location filename="../formula/ui/menger_cross_kifs.ui" line="1322"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_cross_kifs.ui" line="119"/>
@@ -23637,12 +24135,12 @@ Offset:</translation>
     <message>
         <location filename="../formula/ui/menger_cross_kifs.ui" line="1495"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_cross_kifs.ui" line="1521"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_cross_kifs.ui" line="1576"/>
@@ -23770,7 +24268,7 @@ Offset:</translation>
         <location filename="../formula/ui/menger_cross_mod1.ui" line="795"/>
         <location filename="../formula/ui/menger_cross_mod1.ui" line="981"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_cross_mod1.ui" line="84"/>
@@ -23778,7 +24276,7 @@ Offset:</translation>
         <location filename="../formula/ui/menger_cross_mod1.ui" line="821"/>
         <location filename="../formula/ui/menger_cross_mod1.ui" line="1007"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_cross_mod1.ui" line="106"/>
@@ -24054,7 +24552,7 @@ Offset:</translation>
         <location filename="../formula/ui/menger_middle_mod.ui" line="882"/>
         <location filename="../formula/ui/menger_middle_mod.ui" line="1091"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="35"/>
@@ -24066,7 +24564,7 @@ Offset:</translation>
         <location filename="../formula/ui/menger_middle_mod.ui" line="697"/>
         <location filename="../formula/ui/menger_middle_mod.ui" line="1111"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="307"/>
@@ -24109,7 +24607,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="889"/>
         <source>Stop at Iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="916"/>
@@ -24149,12 +24647,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="2236"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="2262"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="2373"/>
@@ -24193,12 +24691,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="1506"/>
         <source>Start scale at iteration:</source>
-        <translation>Avvia la scala all'iterazione:</translation>
+        <translation>Avvia la scala all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="1513"/>
         <source>Stop scale at iteration:</source>
-        <translation>Ferma la scala all'iterazione:</translation>
+        <translation>Ferma la scala all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="1581"/>
@@ -24213,12 +24711,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="1637"/>
         <source>Stop Scale at iteration:</source>
-        <translation>Ferma scala all'iterazione:</translation>
+        <translation>Ferma scala all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="1644"/>
         <source>Start Scale at iteration:</source>
-        <translation>Avvia scala all'iterazione:</translation>
+        <translation>Avvia scala all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_middle_mod.ui" line="1721"/>
@@ -24358,14 +24856,14 @@ offset:</translation>
         <location filename="../formula/ui/menger_mod1.ui" line="591"/>
         <location filename="../formula/ui/menger_mod1.ui" line="999"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_mod1.ui" line="324"/>
         <location filename="../formula/ui/menger_mod1.ui" line="611"/>
         <location filename="../formula/ui/menger_mod1.ui" line="1025"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_mod1.ui" line="752"/>
@@ -24426,7 +24924,7 @@ offset:</translation>
         <location filename="../formula/ui/menger_octo.ui" line="1215"/>
         <location filename="../formula/ui/menger_octo.ui" line="1418"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_octo.ui" line="46"/>
@@ -24435,7 +24933,7 @@ offset:</translation>
         <location filename="../formula/ui/menger_octo.ui" line="1235"/>
         <location filename="../formula/ui/menger_octo.ui" line="1398"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_octo.ui" line="121"/>
@@ -24660,12 +25158,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/menger_octo.ui" line="1960"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_octo.ui" line="1986"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <source>Normal use :  Constants A &amp; B are negative numbers, Constant Z remains at 1.0</source>
@@ -24687,12 +25185,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/menger_poly_fold.ui" line="80"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_poly_fold.ui" line="112"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_poly_fold.ui" line="123"/>
@@ -24787,12 +25285,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/menger_poly_fold.ui" line="1076"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_poly_fold.ui" line="1102"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_poly_fold.ui" line="1239"/>
@@ -24828,7 +25326,7 @@ offset:</translation>
         <location filename="../formula/ui/menger_prism_shape.ui" line="1890"/>
         <location filename="../formula/ui/menger_prism_shape.ui" line="2468"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_prism_shape.ui" line="81"/>
@@ -24839,7 +25337,7 @@ offset:</translation>
         <location filename="../formula/ui/menger_prism_shape.ui" line="1916"/>
         <location filename="../formula/ui/menger_prism_shape.ui" line="2494"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_prism_shape.ui" line="108"/>
@@ -25034,7 +25532,7 @@ offset:</translation>
         <location filename="../formula/ui/menger_prism_shape2.ui" line="2708"/>
         <location filename="../formula/ui/menger_prism_shape2.ui" line="3286"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_prism_shape2.ui" line="76"/>
@@ -25047,7 +25545,7 @@ offset:</translation>
         <location filename="../formula/ui/menger_prism_shape2.ui" line="2734"/>
         <location filename="../formula/ui/menger_prism_shape2.ui" line="3312"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_prism_shape2.ui" line="128"/>
@@ -25553,12 +26051,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/menger_pwr2_poly.ui" line="1418"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_pwr2_poly.ui" line="1438"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_pwr2_poly.ui" line="1623"/>
@@ -25595,7 +26093,7 @@ offset:</translation>
         <location filename="../formula/ui/menger_pyramid.ui" line="1272"/>
         <location filename="../formula/ui/menger_pyramid.ui" line="1496"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_pyramid.ui" line="87"/>
@@ -25604,7 +26102,7 @@ offset:</translation>
         <location filename="../formula/ui/menger_pyramid.ui" line="1298"/>
         <location filename="../formula/ui/menger_pyramid.ui" line="1522"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_pyramid.ui" line="133"/>
@@ -25768,13 +26266,13 @@ offset:</translation>
         <location filename="../formula/ui/menger_pyramid.ui" line="1722"/>
         <location filename="../formula/ui/menger_pyramid.ui" line="2330"/>
         <source>start at iteration k:</source>
-        <translation>Inizia all'iterazione k:</translation>
+        <translation>Inizia all&apos;iterazione k:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_pyramid.ui" line="1748"/>
         <location filename="../formula/ui/menger_pyramid.ui" line="2356"/>
         <source>stop at iteration k:</source>
-        <translation>Ferma all'iterazione k:</translation>
+        <translation>Ferma all&apos;iterazione k:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_pyramid.ui" line="2027"/>
@@ -25875,12 +26373,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/menger_smooth.ui" line="293"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_smooth.ui" line="300"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_smooth.ui" line="424"/>
@@ -25932,7 +26430,7 @@ offset:</translation>
         <location filename="../formula/ui/menger_smooth_chebyshev.ui" line="1086"/>
         <location filename="../formula/ui/menger_smooth_chebyshev.ui" line="1285"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_smooth_chebyshev.ui" line="70"/>
@@ -25942,7 +26440,7 @@ offset:</translation>
         <location filename="../formula/ui/menger_smooth_chebyshev.ui" line="1112"/>
         <location filename="../formula/ui/menger_smooth_chebyshev.ui" line="1311"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_smooth_chebyshev.ui" line="125"/>
@@ -26117,13 +26615,13 @@ moltiplicatore:</translation>
         <location filename="../formula/ui/menger_smooth_mod1.ui" line="545"/>
         <location filename="../formula/ui/menger_smooth_mod1.ui" line="767"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_smooth_mod1.ui" line="565"/>
         <location filename="../formula/ui/menger_smooth_mod1.ui" line="747"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_smooth_mod1.ui" line="898"/>
@@ -26179,12 +26677,12 @@ moltiplicatore:</translation>
     <message>
         <location filename="../formula/ui/menger_sponge.ui" line="103"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_sponge.ui" line="129"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_sponge.ui" line="266"/>
@@ -26249,7 +26747,7 @@ moltiplicatore:</translation>
     <message>
         <location filename="../formula/ui/menger_v2.ui" line="433"/>
         <source>offset DE will change shape</source>
-        <translation>L'offset DE cambierà la forma</translation>
+        <translation>L&apos;offset DE cambierà la forma</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v2.ui" line="587"/>
@@ -26337,7 +26835,7 @@ moltiplicatore:</translation>
     <message>
         <location filename="../formula/ui/menger_v3.ui" line="443"/>
         <source>offset DE will change shape</source>
-        <translation>L'offset DE cambierà la forma</translation>
+        <translation>L&apos;offset DE cambierà la forma</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v3.ui" line="590"/>
@@ -26437,7 +26935,7 @@ moltiplicatore:</translation>
         <location filename="../formula/ui/menger_v4.ui" line="1228"/>
         <location filename="../formula/ui/menger_v4.ui" line="1884"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v4.ui" line="84"/>
@@ -26448,7 +26946,7 @@ moltiplicatore:</translation>
         <location filename="../formula/ui/menger_v4.ui" line="1254"/>
         <location filename="../formula/ui/menger_v4.ui" line="1904"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v4.ui" line="244"/>
@@ -26570,7 +27068,7 @@ offset:</translation>
         <location filename="../formula/ui/menger_v5.ui" line="1228"/>
         <location filename="../formula/ui/menger_v5.ui" line="1874"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v5.ui" line="84"/>
@@ -26581,7 +27079,7 @@ offset:</translation>
         <location filename="../formula/ui/menger_v5.ui" line="1254"/>
         <location filename="../formula/ui/menger_v5.ui" line="1894"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v5.ui" line="244"/>
@@ -26707,12 +27205,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/menger_v6.ui" line="74"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v6.ui" line="100"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v6.ui" line="202"/>
@@ -26860,7 +27358,7 @@ Usare valori piccoli per il moltiplicatore del passo raggio</translation>
         <location filename="../formula/ui/menger_v7.ui" line="1739"/>
         <location filename="../formula/ui/menger_v7.ui" line="2346"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v7.ui" line="219"/>
@@ -26874,7 +27372,7 @@ Usare valori piccoli per il moltiplicatore del passo raggio</translation>
         <location filename="../formula/ui/menger_v7.ui" line="1765"/>
         <location filename="../formula/ui/menger_v7.ui" line="2353"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/menger_v7.ui" line="330"/>
@@ -27093,7 +27591,7 @@ Usare valori piccoli per il moltiplicatore del passo raggio</translation>
         <location filename="../formula/ui/mix_pinski4d.ui" line="413"/>
         <location filename="../formula/ui/mix_pinski4d.ui" line="690"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mix_pinski4d.ui" line="58"/>
@@ -27101,7 +27599,7 @@ Usare valori piccoli per il moltiplicatore del passo raggio</translation>
         <location filename="../formula/ui/mix_pinski4d.ui" line="406"/>
         <location filename="../formula/ui/mix_pinski4d.ui" line="723"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/mix_pinski4d.ui" line="105"/>
@@ -27158,7 +27656,7 @@ Usare valori piccoli per il moltiplicatore del passo raggio</translation>
     <message>
         <location filename="../formula/ui/modulus_mandelbulb.ui" line="131"/>
         <source>Alpha angle offset:</source>
-        <translation>Offset dell'angolo alfa:</translation>
+        <translation>Offset dell&apos;angolo alfa:</translation>
     </message>
     <message>
         <location filename="../formula/ui/modulus_mandelbulb.ui" line="138"/>
@@ -27310,7 +27808,7 @@ Usare valori piccoli per il moltiplicatore del passo raggio</translation>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod.ui" line="520"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod.ui" line="579"/>
@@ -27353,7 +27851,7 @@ Usare valori piccoli per il moltiplicatore del passo raggio</translation>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod.ui" line="533"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <source>Enable DE Vector mode</source>
@@ -27479,12 +27977,12 @@ Usare valori piccoli per il moltiplicatore del passo raggio</translation>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod3.ui" line="543"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod3.ui" line="550"/>
         <source>Stop at Iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod3.ui" line="572"/>
@@ -27549,12 +28047,12 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod4.ui" line="511"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod4.ui" line="518"/>
         <source>stop at Iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod4.ui" line="540"/>
@@ -27600,12 +28098,12 @@ Cpixel:</translation>
         <location filename="../formula/ui/msltoe_sym3_mod5.ui" line="689"/>
         <location filename="../formula/ui/msltoe_sym3_mod5.ui" line="910"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod5.ui" line="94"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod5.ui" line="204"/>
@@ -27643,7 +28141,7 @@ Cpixel:</translation>
         <location filename="../formula/ui/msltoe_sym3_mod5.ui" line="696"/>
         <location filename="../formula/ui/msltoe_sym3_mod5.ui" line="917"/>
         <source>stop at Iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod5.ui" line="527"/>
@@ -27734,7 +28232,7 @@ Cpixel:</translation>
         <location filename="../formula/ui/msltoe_sym3_mod6.ui" line="1077"/>
         <location filename="../formula/ui/msltoe_sym3_mod6.ui" line="1297"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod6.ui" line="90"/>
@@ -27744,7 +28242,7 @@ Cpixel:</translation>
         <location filename="../formula/ui/msltoe_sym3_mod6.ui" line="942"/>
         <location filename="../formula/ui/msltoe_sym3_mod6.ui" line="1084"/>
         <source>stop at Iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod6.ui" line="203"/>
@@ -27863,7 +28361,7 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod6.ui" line="1323"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym3_mod6.ui" line="1378"/>
@@ -27999,14 +28497,14 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/msltoe_sym4_mod1.ui" line="74"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym4_mod1.ui" line="94"/>
         <location filename="../formula/ui/msltoe_sym4_mod1.ui" line="742"/>
         <location filename="../formula/ui/msltoe_sym4_mod1.ui" line="938"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym4_mod1.ui" line="129"/>
@@ -28058,7 +28556,7 @@ Cpixel:</translation>
         <location filename="../formula/ui/msltoe_sym4_mod1.ui" line="749"/>
         <location filename="../formula/ui/msltoe_sym4_mod1.ui" line="945"/>
         <source>stop at Iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_sym4_mod1.ui" line="776"/>
@@ -28201,12 +28699,12 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/msltoe_toroidal.ui" line="67"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_toroidal.ui" line="106"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_toroidal.ui" line="369"/>
@@ -28269,12 +28767,12 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/msltoe_toroidal_multi.ui" line="67"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_toroidal_multi.ui" line="106"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_toroidal_multi.ui" line="219"/>
@@ -28312,7 +28810,7 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/msltoe_toroidal_multi.ui" line="422"/>
         <source>Alpha angle offset:</source>
-        <translation>Offset dell'angolo alfa:</translation>
+        <translation>Offset dell&apos;angolo alfa:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_toroidal_multi.ui" line="579"/>
@@ -28421,13 +28919,13 @@ Cpixel:</translation>
         <location filename="../formula/ui/msltoe_toroidal_v2.ui" line="64"/>
         <location filename="../formula/ui/msltoe_toroidal_v2.ui" line="419"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_toroidal_v2.ui" line="90"/>
         <location filename="../formula/ui/msltoe_toroidal_v2.ui" line="445"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_toroidal_v2.ui" line="182"/>
@@ -28511,7 +29009,7 @@ Cpixel:</translation>
         <location filename="../formula/ui/msltoe_toroidal_v3.ui" line="1189"/>
         <location filename="../formula/ui/msltoe_toroidal_v3.ui" line="1327"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_toroidal_v3.ui" line="93"/>
@@ -28521,7 +29019,7 @@ Cpixel:</translation>
         <location filename="../formula/ui/msltoe_toroidal_v3.ui" line="1218"/>
         <location filename="../formula/ui/msltoe_toroidal_v3.ui" line="1353"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/msltoe_toroidal_v3.ui" line="185"/>
@@ -28920,12 +29418,12 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/octahedron.ui" line="72"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/octahedron.ui" line="79"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/octahedron.ui" line="159"/>
@@ -29049,7 +29547,7 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian.ui" line="38"/>
         <source>Note 1): The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Nota 1): la condizione di terminazione si raggiunge quando l'iterazione raggiunge Maxiter.</translation>
+        <translation>Nota 1): la condizione di terminazione si raggiunge quando l&apos;iterazione raggiunge Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian.ui" line="48"/>
@@ -29071,7 +29569,7 @@ Cpixel:</translation>
         <location filename="../formula/ui/pseudo_kleinian.ui" line="1933"/>
         <location filename="../formula/ui/pseudo_kleinian.ui" line="2154"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian.ui" line="110"/>
@@ -29083,7 +29581,7 @@ Cpixel:</translation>
         <location filename="../formula/ui/pseudo_kleinian.ui" line="1959"/>
         <location filename="../formula/ui/pseudo_kleinian.ui" line="2180"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian.ui" line="338"/>
@@ -29524,7 +30022,7 @@ inverso</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian4d.ui" line="35"/>
         <source>Note 1): SET MAXITER. The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Nota 1): IMPOSTARE MAXITER. La condizione di terminazione si raggiunge quando l'iterazione raggiunge Maxiter.</translation>
+        <translation>Nota 1): IMPOSTARE MAXITER. La condizione di terminazione si raggiunge quando l&apos;iterazione raggiunge Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian4d.ui" line="45"/>
@@ -29539,12 +30037,12 @@ inverso</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian4d.ui" line="110"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian4d.ui" line="117"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian4d.ui" line="383"/>
@@ -29576,7 +30074,7 @@ offset:</translation>
         <location filename="../formula/ui/pseudo_kleinian4d.ui" line="2222"/>
         <location filename="../formula/ui/pseudo_kleinian4d.ui" line="2481"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian4d.ui" line="666"/>
@@ -29586,7 +30084,7 @@ offset:</translation>
         <location filename="../formula/ui/pseudo_kleinian4d.ui" line="2248"/>
         <location filename="../formula/ui/pseudo_kleinian4d.ui" line="2449"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian4d.ui" line="675"/>
@@ -29716,7 +30214,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod1.ui" line="35"/>
         <source>Note 1): SET MAXITER. The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Nota 1): IMPOSTARE MAXITER. La condizione di terminazione si raggiunge quando l'iterazione raggiunge Maxiter.</translation>
+        <translation>Nota 1): IMPOSTARE MAXITER. La condizione di terminazione si raggiunge quando l&apos;iterazione raggiunge Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod1.ui" line="45"/>
@@ -29726,7 +30224,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod1.ui" line="55"/>
         <source>Note 3): Disable Menger Sponge option for pseudo kleinian only</source>
-        <translation>Nota 3): disabilitare l'opzione Menger Sponge solo per pseudo kleinian</translation>
+        <translation>Nota 3): disabilitare l&apos;opzione Menger Sponge solo per pseudo kleinian</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod1.ui" line="68"/>
@@ -29744,7 +30242,7 @@ offset:</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod1.ui" line="2591"/>
         <location filename="../formula/ui/pseudo_kleinian_mod1.ui" line="3133"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod1.ui" line="120"/>
@@ -29757,7 +30255,7 @@ offset:</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod1.ui" line="2629"/>
         <location filename="../formula/ui/pseudo_kleinian_mod1.ui" line="3159"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod1.ui" line="320"/>
@@ -29899,7 +30397,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="35"/>
         <source>Note 1): SET MAXITER. The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Nota 1): IMPOSTARE MAXITER. La condizione di terminazione si raggiunge quando l'iterazione raggiunge Maxiter.</translation>
+        <translation>Nota 1): IMPOSTARE MAXITER. La condizione di terminazione si raggiunge quando l&apos;iterazione raggiunge Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="45"/>
@@ -29923,7 +30421,7 @@ offset:</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="2950"/>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="3353"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="110"/>
@@ -29937,7 +30435,7 @@ offset:</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="2976"/>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="3379"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod2.ui" line="193"/>
@@ -30222,7 +30720,7 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="35"/>
         <source>Note 1): SET MAXITER. The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Nota 1): IMPOSTARE MAXITER. La condizione di terminazione si raggiunge quando l'iterazione raggiunge Maxiter.</translation>
+        <translation>Nota 1): IMPOSTARE MAXITER. La condizione di terminazione si raggiunge quando l&apos;iterazione raggiunge Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="45"/>
@@ -30237,12 +30735,12 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="110"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="117"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="327"/>
@@ -30290,7 +30788,7 @@ offset:</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="2094"/>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="2337"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="802"/>
@@ -30299,7 +30797,7 @@ offset:</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="2068"/>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="2311"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod3.ui" line="822"/>
@@ -30410,7 +30908,7 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod4.ui" line="35"/>
         <source>Note 1): SET MAXITER. The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Nota 1): IMPOSTARE MAXITER. La condizione di terminazione si raggiunge quando l'iterazione raggiunge Maxiter.</translation>
+        <translation>Nota 1): IMPOSTARE MAXITER. La condizione di terminazione si raggiunge quando l&apos;iterazione raggiunge Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod4.ui" line="45"/>
@@ -30429,7 +30927,7 @@ Cpixel:</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod4.ui" line="1527"/>
         <location filename="../formula/ui/pseudo_kleinian_mod4.ui" line="1765"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod4.ui" line="107"/>
@@ -30438,7 +30936,7 @@ Cpixel:</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod4.ui" line="1553"/>
         <location filename="../formula/ui/pseudo_kleinian_mod4.ui" line="1791"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod4.ui" line="147"/>
@@ -30629,7 +31127,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod5.ui" line="35"/>
         <source>Note 1): SET MAXITER. The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Nota 1): IMPOSTARE MAXITER. La condizione di terminazione si raggiunge quando l'iterazione raggiunge Maxiter.</translation>
+        <translation>Nota 1): IMPOSTARE MAXITER. La condizione di terminazione si raggiunge quando l&apos;iterazione raggiunge Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod5.ui" line="45"/>
@@ -30980,7 +31478,7 @@ offset:</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod6.ui" line="1729"/>
         <location filename="../formula/ui/pseudo_kleinian_mod6.ui" line="3116"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod6.ui" line="777"/>
@@ -30989,7 +31487,7 @@ offset:</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod6.ui" line="1755"/>
         <location filename="../formula/ui/pseudo_kleinian_mod6.ui" line="3142"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod6.ui" line="873"/>
@@ -31163,7 +31661,7 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod7.ui" line="35"/>
         <source>Note 1): SET MAXITER. The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Nota 1): IMPOSTARE MAXITER. La condizione di terminazione si raggiunge quando l'iterazione raggiunge Maxiter.</translation>
+        <translation>Nota 1): IMPOSTARE MAXITER. La condizione di terminazione si raggiunge quando l&apos;iterazione raggiunge Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod7.ui" line="45"/>
@@ -31180,7 +31678,7 @@ Cpixel:</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod7.ui" line="1358"/>
         <location filename="../formula/ui/pseudo_kleinian_mod7.ui" line="1454"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod7.ui" line="83"/>
@@ -31192,7 +31690,7 @@ Cpixel:</translation>
         <location filename="../formula/ui/pseudo_kleinian_mod7.ui" line="1396"/>
         <location filename="../formula/ui/pseudo_kleinian_mod7.ui" line="1480"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_mod7.ui" line="110"/>
@@ -31338,7 +31836,7 @@ controlla a quali iterazioni il colore viene aggiunto</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_std_de.ui" line="45"/>
         <source>Note 2): The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Nota 2): la condizione di terminazione si raggiunge quando l'iterazione raggiunge Maxiter.</translation>
+        <translation>Nota 2): la condizione di terminazione si raggiunge quando l&apos;iterazione raggiunge Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_std_de.ui" line="55"/>
@@ -31361,7 +31859,7 @@ controlla a quali iterazioni il colore viene aggiunto</translation>
         <location filename="../formula/ui/pseudo_kleinian_std_de.ui" line="2495"/>
         <location filename="../formula/ui/pseudo_kleinian_std_de.ui" line="3004"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_std_de.ui" line="120"/>
@@ -31374,7 +31872,7 @@ controlla a quali iterazioni il colore viene aggiunto</translation>
         <location filename="../formula/ui/pseudo_kleinian_std_de.ui" line="2533"/>
         <location filename="../formula/ui/pseudo_kleinian_std_de.ui" line="3030"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_std_de.ui" line="257"/>
@@ -31524,7 +32022,7 @@ controlla a quali iterazioni il colore viene aggiunto</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig.ui" line="42"/>
         <source>Note 1): SET MAXITER. The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Nota 1): IMPOSTARE MAXITER. La condizione di terminazione si raggiunge quando l'iterazione raggiunge Maxiter.</translation>
+        <translation>Nota 1): IMPOSTARE MAXITER. La condizione di terminazione si raggiunge quando l&apos;iterazione raggiunge Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig.ui" line="52"/>
@@ -31544,7 +32042,7 @@ controlla a quali iterazioni il colore viene aggiunto</translation>
         <location filename="../formula/ui/pseudo_kleinian_trig.ui" line="1285"/>
         <location filename="../formula/ui/pseudo_kleinian_trig.ui" line="1408"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig.ui" line="124"/>
@@ -31554,7 +32052,7 @@ controlla a quali iterazioni il colore viene aggiunto</translation>
         <location filename="../formula/ui/pseudo_kleinian_trig.ui" line="1311"/>
         <location filename="../formula/ui/pseudo_kleinian_trig.ui" line="1434"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig.ui" line="214"/>
@@ -31721,7 +32219,7 @@ controlla a quali iterazioni il colore viene aggiunto</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig_v2.ui" line="35"/>
         <source>Note 1): SET MAXITER. The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Nota 1): IMPOSTARE MAXITER. La condizione di terminazione si raggiunge quando l'iterazione raggiunge Maxiter.</translation>
+        <translation>Nota 1): IMPOSTARE MAXITER. La condizione di terminazione si raggiunge quando l&apos;iterazione raggiunge Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig_v2.ui" line="45"/>
@@ -31741,7 +32239,7 @@ controlla a quali iterazioni il colore viene aggiunto</translation>
         <location filename="../formula/ui/pseudo_kleinian_trig_v2.ui" line="1269"/>
         <location filename="../formula/ui/pseudo_kleinian_trig_v2.ui" line="1518"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig_v2.ui" line="117"/>
@@ -31751,7 +32249,7 @@ controlla a quali iterazioni il colore viene aggiunto</translation>
         <location filename="../formula/ui/pseudo_kleinian_trig_v2.ui" line="1295"/>
         <location filename="../formula/ui/pseudo_kleinian_trig_v2.ui" line="1544"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig_v2.ui" line="258"/>
@@ -31911,7 +32409,7 @@ controlla a quali iterazioni il colore viene aggiunto</translation>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig_v3.ui" line="42"/>
         <source>Note 1): SET MAXITER. The termination condition is reached when iteration reaches Maxiter.</source>
-        <translation>Nota 1): IMPOSTARE MAXITER. La condizione di terminazione si raggiunge quando l'iterazione raggiunge Maxiter.</translation>
+        <translation>Nota 1): IMPOSTARE MAXITER. La condizione di terminazione si raggiunge quando l&apos;iterazione raggiunge Maxiter.</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig_v3.ui" line="52"/>
@@ -31932,7 +32430,7 @@ controlla a quali iterazioni il colore viene aggiunto</translation>
         <location filename="../formula/ui/pseudo_kleinian_trig_v3.ui" line="1412"/>
         <location filename="../formula/ui/pseudo_kleinian_trig_v3.ui" line="1563"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig_v3.ui" line="124"/>
@@ -31943,7 +32441,7 @@ controlla a quali iterazioni il colore viene aggiunto</translation>
         <location filename="../formula/ui/pseudo_kleinian_trig_v3.ui" line="1438"/>
         <location filename="../formula/ui/pseudo_kleinian_trig_v3.ui" line="1589"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/pseudo_kleinian_trig_v3.ui" line="148"/>
@@ -32184,12 +32682,12 @@ controlla a quali iterazioni il colore viene aggiunto</translation>
     <message>
         <location filename="../formula/ui/quaternion4d.ui" line="395"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/quaternion4d.ui" line="402"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <source>Stop Rotation at iteration:</source>
@@ -32252,12 +32750,12 @@ controlla a quali iterazioni il colore viene aggiunto</translation>
     <message>
         <location filename="../formula/ui/quaternion_cubic4d.ui" line="638"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/quaternion_cubic4d.ui" line="645"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/quaternion_cubic4d.ui" line="925"/>
@@ -32388,7 +32886,7 @@ controlla a quali iterazioni il colore viene aggiunto</translation>
     <message>
         <location filename="../formula/ui/riemann_bulb_msltoe_mod2.ui" line="285"/>
         <source>Scale (not smooth inside):</source>
-        <translation>Scala (non liscia all'interno):</translation>
+        <translation>Scala (non liscia all&apos;interno):</translation>
     </message>
     <message>
         <location filename="../formula/ui/riemann_bulb_msltoe_mod2.ui" line="159"/>
@@ -32476,7 +32974,7 @@ controlla a quali iterazioni il colore viene aggiunto</translation>
     <message>
         <location filename="../formula/ui/riemann_sphere_hobold_multi.ui" line="68"/>
         <source>Normal range of scale is 0.7 to 1.0 for DeltaDE</source>
-        <translation>L'intervallo normale della scala è da 0.7 a 1.0 per DeltaDE</translation>
+        <translation>L&apos;intervallo normale della scala è da 0.7 a 1.0 per DeltaDE</translation>
     </message>
     <message>
         <location filename="../formula/ui/riemann_sphere_hobold_multi.ui" line="93"/>
@@ -32554,7 +33052,7 @@ controlla a quali iterazioni il colore viene aggiunto</translation>
     <message>
         <location filename="../formula/ui/riemann_sphere_hobold_pow4.ui" line="68"/>
         <source>Normal range of scale is 0.7 to 1.0 for DeltaDE</source>
-        <translation>L'intervallo normale della scala è da 0.7 a 1.0 per DeltaDE</translation>
+        <translation>L&apos;intervallo normale della scala è da 0.7 a 1.0 per DeltaDE</translation>
     </message>
     <message>
         <location filename="../formula/ui/riemann_sphere_hobold_pow4.ui" line="87"/>
@@ -32627,7 +33125,7 @@ controlla a quali iterazioni il colore viene aggiunto</translation>
     <message>
         <location filename="../formula/ui/riemann_sphere_hobold_pow8.ui" line="68"/>
         <source>Normal range of scale is 0.7 to 1.0 for DeltaDE</source>
-        <translation>L'intervallo normale della scala è da 0.7 a 1.0 per DeltaDE</translation>
+        <translation>L&apos;intervallo normale della scala è da 0.7 a 1.0 per DeltaDE</translation>
     </message>
     <message>
         <location filename="../formula/ui/riemann_sphere_hobold_pow8.ui" line="87"/>
@@ -32700,7 +33198,7 @@ controlla a quali iterazioni il colore viene aggiunto</translation>
     <message>
         <location filename="../formula/ui/riemann_sphere_msltoe.ui" line="200"/>
         <source>Normal range of scale is 0.7 to 1.0</source>
-        <translation>L'intervallo normale della scala è da 0.7 a 1.0</translation>
+        <translation>L&apos;intervallo normale della scala è da 0.7 a 1.0</translation>
     </message>
     <message>
         <location filename="../formula/ui/riemann_sphere_msltoe.ui" line="240"/>
@@ -32762,7 +33260,7 @@ controlla a quali iterazioni il colore viene aggiunto</translation>
     <message>
         <location filename="../formula/ui/riemann_sphere_msltoe_m3d.ui" line="173"/>
         <source>Normal range of scale is 0.7 to 1.0</source>
-        <translation>L'intervallo normale della scala è da 0.7 a 1.0</translation>
+        <translation>L&apos;intervallo normale della scala è da 0.7 a 1.0</translation>
     </message>
     <message>
         <location filename="../formula/ui/riemann_sphere_msltoe_m3d.ui" line="213"/>
@@ -32977,12 +33475,12 @@ controlla a quali iterazioni il colore viene aggiunto</translation>
     <message>
         <location filename="../formula/ui/scator_power2.ui" line="276"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/scator_power2.ui" line="302"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/scator_power2.ui" line="316"/>
@@ -33042,7 +33540,7 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/scator_power2_imaginary.ui" line="35"/>
         <source>Enable &quot;Stop at maximum iteration&quot; for Shape control on Rendering engine tab</source>
-        <translation>Abilita &quot;Ferma all'iterazione massima&quot; per il controllo forma nella scheda Motore di rendering</translation>
+        <translation>Abilita &quot;Ferma all&apos;iterazione massima&quot; per il controllo forma nella scheda Motore di rendering</translation>
     </message>
     <message>
         <location filename="../formula/ui/scator_power2_imaginary.ui" line="42"/>
@@ -33060,7 +33558,7 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/scator_power2_real.ui" line="35"/>
         <source>Enable &quot;Stop at maximum iteration&quot; for Shape control on Rendering engine tab</source>
-        <translation>Abilita &quot;Ferma all'iterazione massima&quot; per il controllo forma nella scheda Motore di rendering</translation>
+        <translation>Abilita &quot;Ferma all&apos;iterazione massima&quot; per il controllo forma nella scheda Motore di rendering</translation>
     </message>
     <message>
         <location filename="../formula/ui/scator_power2_real.ui" line="42"/>
@@ -33127,7 +33625,7 @@ r = length(z);</translation>
     <message>
         <location filename="../formula/ui/scator_test.ui" line="35"/>
         <source>Enable &quot;Stop at maximum iteration&quot; for Shape control on Rendering engine tab</source>
-        <translation>Abilita &quot;Ferma all'iterazione massima&quot; per il controllo forma nella scheda Motore di rendering</translation>
+        <translation>Abilita &quot;Ferma all&apos;iterazione massima&quot; per il controllo forma nella scheda Motore di rendering</translation>
     </message>
     <message>
         <location filename="../formula/ui/scator_test.ui" line="75"/>
@@ -33164,12 +33662,12 @@ r = length(z);</translation>
     <message>
         <location filename="../formula/ui/scator_test.ui" line="274"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/scator_test.ui" line="300"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/scator_test.ui" line="367"/>
@@ -33202,12 +33700,12 @@ r = length(z);</translation>
     <message>
         <location filename="../formula/ui/sierpinski3d.ui" line="127"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d.ui" line="134"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d.ui" line="274"/>
@@ -33217,7 +33715,7 @@ r = length(z);</translation>
     <message>
         <location filename="../formula/ui/sierpinski3d.ui" line="310"/>
         <source>Stop Rotation at iteration:</source>
-        <translation>Ferma rotazione all'iterazione:</translation>
+        <translation>Ferma rotazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d.ui" line="469"/>
@@ -33237,7 +33735,7 @@ r = length(z);</translation>
     <message>
         <location filename="../formula/ui/sierpinski3d.ui" line="303"/>
         <source>Start Rotation at iteration:</source>
-        <translation>Avvia rotazione all'iterazione:</translation>
+        <translation>Avvia rotazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d.ui" line="573"/>
@@ -33256,13 +33754,13 @@ r = length(z);</translation>
         <location filename="../formula/ui/sierpinski3d_v2.ui" line="64"/>
         <location filename="../formula/ui/sierpinski3d_v2.ui" line="1073"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d_v2.ui" line="97"/>
         <location filename="../formula/ui/sierpinski3d_v2.ui" line="1066"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d_v2.ui" line="344"/>
@@ -33297,12 +33795,12 @@ r = length(z);</translation>
     <message>
         <location filename="../formula/ui/sierpinski3d_v2.ui" line="928"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d_v2.ui" line="935"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d_v2.ui" line="987"/>
@@ -33352,14 +33850,14 @@ r = length(z);</translation>
         <location filename="../formula/ui/sierpinski3d_v3.ui" line="540"/>
         <location filename="../formula/ui/sierpinski3d_v3.ui" line="755"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d_v3.ui" line="97"/>
         <location filename="../formula/ui/sierpinski3d_v3.ui" line="573"/>
         <location filename="../formula/ui/sierpinski3d_v3.ui" line="748"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d_v3.ui" line="492"/>
@@ -33408,13 +33906,13 @@ r = length(z);</translation>
         <location filename="../formula/ui/sierpinski3d_v4.ui" line="90"/>
         <location filename="../formula/ui/sierpinski3d_v4.ui" line="738"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d_v4.ui" line="97"/>
         <location filename="../formula/ui/sierpinski3d_v4.ui" line="745"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d_v4.ui" line="307"/>
@@ -33476,12 +33974,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/sierpinski3d_v4.ui" line="914"/>
         <source>Start Rotation at iteration:</source>
-        <translation>Avvia rotazione all'iterazione:</translation>
+        <translation>Avvia rotazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d_v4.ui" line="921"/>
         <source>Stop Rotation at iteration:</source>
-        <translation>Ferma rotazione all'iterazione:</translation>
+        <translation>Ferma rotazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski3d_v4.ui" line="1080"/>
@@ -33520,13 +34018,13 @@ offset:</translation>
         <location filename="../formula/ui/sierpinski4d.ui" line="88"/>
         <location filename="../formula/ui/sierpinski4d.ui" line="312"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski4d.ui" line="121"/>
         <location filename="../formula/ui/sierpinski4d.ui" line="332"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/sierpinski4d.ui" line="283"/>
@@ -33823,12 +34321,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/sphere_cluster.ui" line="862"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster.ui" line="869"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster.ui" line="1041"/>
@@ -33906,13 +34404,13 @@ Usare valori piccoli per il moltiplicatore del passo raggio</translation>
         <location filename="../formula/ui/sphere_cluster_v2.ui" line="438"/>
         <location filename="../formula/ui/sphere_cluster_v2.ui" line="1312"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster_v2.ui" line="464"/>
         <location filename="../formula/ui/sphere_cluster_v2.ui" line="1319"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster_v2.ui" line="561"/>
@@ -34126,13 +34624,13 @@ Usare valori piccoli per il moltiplicatore del passo raggio</translation>
         <location filename="../formula/ui/sphere_cluster_v3.ui" line="438"/>
         <location filename="../formula/ui/sphere_cluster_v3.ui" line="1470"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster_v3.ui" line="464"/>
         <location filename="../formula/ui/sphere_cluster_v3.ui" line="1477"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/sphere_cluster_v3.ui" line="561"/>
@@ -34420,12 +34918,12 @@ di iterazioni a 1 nella scheda Motore di rendering</translation>
     <message>
         <location filename="../formula/ui/spheretree_v2.ui" line="92"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v2.ui" line="99"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v2.ui" line="289"/>
@@ -34728,12 +35226,12 @@ Usare valori piccoli per il moltiplicatore del passo raggio</translation>
     <message>
         <location filename="../formula/ui/spheretree_v4.ui" line="972"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v4.ui" line="979"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v4.ui" line="1001"/>
@@ -34982,12 +35480,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/spheretree_v5.ui" line="1484"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v5.ui" line="1491"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/spheretree_v5.ui" line="1663"/>
@@ -35228,7 +35726,7 @@ Cpixel:</translation>
         <location filename="../formula/ui/testing4d.ui" line="1234"/>
         <location filename="../formula/ui/testing4d.ui" line="1751"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing4d.ui" line="383"/>
@@ -35237,7 +35735,7 @@ Cpixel:</translation>
         <location filename="../formula/ui/testing4d.ui" line="1227"/>
         <location filename="../formula/ui/testing4d.ui" line="1731"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing4d.ui" line="460"/>
@@ -35400,7 +35898,7 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/testing_log.ui" line="131"/>
         <source>Alpha angle offset:</source>
-        <translation>Offset dell'angolo alfa:</translation>
+        <translation>Offset dell&apos;angolo alfa:</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing_log.ui" line="138"/>
@@ -35485,7 +35983,7 @@ Cpixel:</translation>
         <location filename="../formula/ui/testing_transform.ui" line="1229"/>
         <location filename="../formula/ui/testing_transform.ui" line="1307"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing_transform.ui" line="84"/>
@@ -35495,7 +35993,7 @@ Cpixel:</translation>
         <location filename="../formula/ui/testing_transform.ui" line="1236"/>
         <location filename="../formula/ui/testing_transform.ui" line="1300"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing_transform.ui" line="130"/>
@@ -35611,13 +36109,13 @@ Cpixel:</translation>
         <location filename="../formula/ui/testing_transform2.ui" line="65"/>
         <location filename="../formula/ui/testing_transform2.ui" line="509"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing_transform2.ui" line="85"/>
         <location filename="../formula/ui/testing_transform2.ui" line="529"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/testing_transform2.ui" line="150"/>
@@ -35926,12 +36424,12 @@ inverso:</translation>
     <message>
         <location filename="../formula/ui/transf_abs_add_constant.ui" line="297"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_add_constant.ui" line="323"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_add_constant.ui" line="348"/>
@@ -35987,12 +36485,12 @@ inverso:</translation>
     <message>
         <location filename="../formula/ui/transf_abs_add_constant_v2.ui" line="409"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_add_constant_v2.ui" line="435"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_add_constant_v2.ui" line="460"/>
@@ -36092,12 +36590,12 @@ z = abs( z + constant) - abs( z - constant) - z;</translation>
     <message>
         <location filename="../formula/ui/transf_abs_add_tglad_fold.ui" line="182"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_add_tglad_fold.ui" line="215"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_add_tglad_fold.ui" line="304"/>
@@ -36160,12 +36658,12 @@ z = abs( z + constant) - abs( z - constant) - z;</translation>
     <message>
         <location filename="../formula/ui/transf_abs_add_tglad_fold4d.ui" line="276"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_add_tglad_fold4d.ui" line="283"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_add_tglad_fold4d.ui" line="344"/>
@@ -36277,7 +36775,7 @@ z = abs( z + constant) - abs( z - constant) - z;</translation>
         <location filename="../formula/ui/transf_abs_sym3.ui" line="1309"/>
         <location filename="../formula/ui/transf_abs_sym3.ui" line="1503"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_sym3.ui" line="87"/>
@@ -36288,7 +36786,7 @@ z = abs( z + constant) - abs( z - constant) - z;</translation>
         <location filename="../formula/ui/transf_abs_sym3.ui" line="1335"/>
         <location filename="../formula/ui/transf_abs_sym3.ui" line="1529"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_sym3.ui" line="139"/>
@@ -36536,12 +37034,12 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/transf_add_constant_mod1.ui" line="224"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_mod1.ui" line="231"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_mod1.ui" line="240"/>
@@ -36604,14 +37102,14 @@ Cpixel:</translation>
         <location filename="../formula/ui/transf_add_constant_mod2.ui" line="339"/>
         <location filename="../formula/ui/transf_add_constant_mod2.ui" line="465"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_mod2.ui" line="252"/>
         <location filename="../formula/ui/transf_add_constant_mod2.ui" line="378"/>
         <location filename="../formula/ui/transf_add_constant_mod2.ui" line="504"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_mod2.ui" line="313"/>
@@ -36664,12 +37162,12 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/transf_add_constant_mod3.ui" line="437"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_mod3.ui" line="444"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_mod3.ui" line="484"/>
@@ -36692,12 +37190,12 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/transf_add_constant_rot_v1.ui" line="345"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_rot_v1.ui" line="365"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_rot_v1.ui" line="430"/>
@@ -36740,12 +37238,12 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/transf_add_constant_vary_v1.ui" line="285"/>
         <source>Finish varying at iteration:</source>
-        <translation>Termina la variazione all'iterazione:</translation>
+        <translation>Termina la variazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_vary_v1.ui" line="295"/>
         <source>Start varying at iteration:</source>
-        <translation>Avvia la variazione all'iterazione:</translation>
+        <translation>Avvia la variazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_constant_vary_v1.ui" line="307"/>
@@ -36809,7 +37307,7 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/transf_add_cpixel4d.ui" line="112"/>
         <source>Default is original point coordinates plus w-axis value from Global Parameters</source>
-        <translation>Valore predefinito: coordinate originali del punto più il valore dell'asse w dai Parametri globali</translation>
+        <translation>Valore predefinito: coordinate originali del punto più il valore dell&apos;asse w dai Parametri globali</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_cpixel4d.ui" line="122"/>
@@ -36988,17 +37486,17 @@ dominio</translation>
     <message>
         <location filename="../formula/ui/transf_add_cpixel_rotated.ui" line="210"/>
         <source>Rotate Cpixel before addition</source>
-        <translation>Ruota Cpixel prima dell'addizione</translation>
+        <translation>Ruota Cpixel prima dell&apos;addizione</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_cpixel_rotated.ui" line="222"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_cpixel_rotated.ui" line="229"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_cpixel_rotated.ui" line="378"/>
@@ -37238,76 +37736,62 @@ Cpixel:</translation>
 <context>
     <name>transf_add_cpixel_tile</name>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="37"/>
         <source>pre-transform tile iteration:</source>
-        <translation>Iterazione tassellatura pre-trasformazione:</translation>
+        <translation type="vanished">Iterazione tassellatura pre-trasformazione:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="70"/>
         <source>size:</source>
-        <translation>dimensione:</translation>
+        <translation type="vanished">dimensione:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="242"/>
         <source>Cpixel
 multiplier:</source>
-        <translation>Moltiplicatore
+        <translation type="vanished">Moltiplicatore
 Cpixel:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="371"/>
         <source>offset:</source>
-        <translation>offset:</translation>
+        <translation type="vanished">offset:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="475"/>
         <source>sign c</source>
-        <translation>Segno c</translation>
+        <translation type="vanished">Segno c</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="506"/>
         <source>start add constant at iteration:</source>
-        <translation>Avvia costante di addizione all'iterazione:</translation>
+        <translation type="vanished">Avvia costante di addizione all&apos;iterazione:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="515"/>
         <source>sign z</source>
-        <translation>Segno z</translation>
+        <translation type="vanished">Segno z</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="522"/>
         <source>Analytic D&amp;E extra controls</source>
-        <translation>Controlli extra D&amp;E analitico</translation>
+        <translation type="vanished">Controlli extra D&amp;E analitico</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="551"/>
         <source>offset0:</source>
-        <translation>offset0:</translation>
+        <translation type="vanished">offset0:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="614"/>
         <source>scale1:</source>
-        <translation>scale1:</translation>
+        <translation type="vanished">scale1:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="626"/>
         <source>aux color c&amp;omponents</source>
-        <translation>Componenti colore aux</translation>
+        <translation type="vanished">Componenti colore aux</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="652"/>
         <source>abs(xy):</source>
-        <translation>abs(xy):</translation>
+        <translation type="vanished">abs(xy):</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="687"/>
         <source>dot(xy):</source>
-        <translation>dot(xy):</translation>
+        <translation type="vanished">dot(xy):</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="727"/>
         <source>Info&amp;rmation</source>
-        <translation>Info&amp;rmazione</translation>
+        <translation type="vanished">Info&amp;rmazione</translation>
     </message>
 </context>
 <context>
@@ -37320,12 +37804,12 @@ Cpixel:</translation>
     <message>
         <location filename="../formula/ui/transf_add_cpixel_vary_v1.ui" line="259"/>
         <source>Finish varying at iteration:</source>
-        <translation>Termina la variazione all'iterazione:</translation>
+        <translation>Termina la variazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_cpixel_vary_v1.ui" line="282"/>
         <source>Start varying at iteration:</source>
-        <translation>Avvia la variazione all'iterazione:</translation>
+        <translation>Avvia la variazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_add_cpixel_vary_v1.ui" line="152"/>
@@ -37990,7 +38474,7 @@ often use as pre-transform, slot#1 for 1 iteration</translation>
     <message>
         <location filename="../formula/ui/transf_blockify.ui" line="210"/>
         <source>normalized before rounding</source>
-        <translation>normalizzato prima dell'arrotondamento</translation>
+        <translation>normalizzato prima dell&apos;arrotondamento</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_blockify.ui" line="245"/>
@@ -38065,7 +38549,7 @@ often use as pre-transform, slot#1 for 1 iteration</translation>
     <message>
         <location filename="../formula/ui/transf_blockify_v2.ui" line="94"/>
         <source>normalized before rounding</source>
-        <translation>normalizzato prima dell'arrotondamento</translation>
+        <translation>normalizzato prima dell&apos;arrotondamento</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_blockify_v2.ui" line="159"/>
@@ -38313,7 +38797,7 @@ piegatura:</translation>
         <source>start at
 iter:</source>
         <translation>Inizia
-all'iter:</translation>
+all&apos;iter:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_box_fold4d_tglad.ui" line="499"/>
@@ -38444,12 +38928,12 @@ scala:</translation>
     <message>
         <location filename="../formula/ui/transf_box_fold_vary_v1.ui" line="278"/>
         <source>Finish varying at iteration:</source>
-        <translation>Termina la variazione all'iterazione:</translation>
+        <translation>Termina la variazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_box_fold_vary_v1.ui" line="268"/>
         <source>Start varying at iteration:</source>
-        <translation>Avvia la variazione all'iterazione:</translation>
+        <translation>Avvia la variazione all&apos;iterazione:</translation>
     </message>
     <message>
         <source>Info&amp;rmation</source>
@@ -38798,13 +39282,13 @@ scatola:</translation>
         <location filename="../formula/ui/transf_cayley2_v1.ui" line="74"/>
         <location filename="../formula/ui/transf_cayley2_v1.ui" line="354"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_cayley2_v1.ui" line="113"/>
         <location filename="../formula/ui/transf_cayley2_v1.ui" line="328"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_cayley2_v1.ui" line="128"/>
@@ -39079,7 +39563,7 @@ scatola:</translation>
         <source>Reduce maximum Iterations Rendering Engine tab
 such that this transform is the last iteration.</source>
         <translation>Ridurre le iterazioni massime nella scheda Motore di rendering
-in modo che questa trasformazione sia l'ultima iterazione.</translation>
+in modo che questa trasformazione sia l&apos;ultima iterazione.</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_de_linear_cube.ui" line="50"/>
@@ -39152,12 +39636,12 @@ in modo che questa trasformazione sia l'ultima iterazione.</translation>
     <message>
         <location filename="../formula/ui/transf_diagonal_fold.ui" line="201"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_diagonal_fold.ui" line="208"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_diagonal_fold.ui" line="241"/>
@@ -39245,12 +39729,12 @@ in modo che questa trasformazione sia l'ultima iterazione.</translation>
     <message>
         <location filename="../formula/ui/transf_difs_amazing_ifs.ui" line="807"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_amazing_ifs.ui" line="833"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_amazing_ifs.ui" line="916"/>
@@ -39308,12 +39792,12 @@ in modo che questa trasformazione sia l'ultima iterazione.</translation>
     <message>
         <location filename="../formula/ui/transf_difs_box.ui" line="212"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_box.ui" line="238"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_box.ui" line="265"/>
@@ -39407,7 +39891,7 @@ in modo che questa trasformazione sia l'ultima iterazione.</translation>
         <location filename="../formula/ui/transf_difs_box_frame.ui" line="1581"/>
         <location filename="../formula/ui/transf_difs_box_frame.ui" line="1665"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_box_frame.ui" line="302"/>
@@ -39418,7 +39902,7 @@ in modo che questa trasformazione sia l'ultima iterazione.</translation>
         <location filename="../formula/ui/transf_difs_box_frame.ui" line="1588"/>
         <location filename="../formula/ui/transf_difs_box_frame.ui" line="1639"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_box_frame.ui" line="329"/>
@@ -39574,12 +40058,12 @@ in modo che questa trasformazione sia l'ultima iterazione.</translation>
     <message>
         <location filename="../formula/ui/transf_difs_box_v2.ui" line="536"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_box_v2.ui" line="562"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_box_v2.ui" line="589"/>
@@ -39707,12 +40191,12 @@ in modo che questa trasformazione sia l'ultima iterazione.</translation>
     <message>
         <location filename="../formula/ui/transf_difs_box_v3.ui" line="971"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_box_v3.ui" line="997"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_box_v3.ui" line="1024"/>
@@ -39773,7 +40257,7 @@ in modo che questa trasformazione sia l'ultima iterazione.</translation>
         <location filename="../formula/ui/transf_difs_cayley2.ui" line="1601"/>
         <location filename="../formula/ui/transf_difs_cayley2.ui" line="1744"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_cayley2.ui" line="97"/>
@@ -39781,7 +40265,7 @@ in modo che questa trasformazione sia l'ultima iterazione.</translation>
         <location filename="../formula/ui/transf_difs_cayley2.ui" line="1627"/>
         <location filename="../formula/ui/transf_difs_cayley2.ui" line="1770"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_cayley2.ui" line="125"/>
@@ -39957,12 +40441,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/transf_difs_chessboard.ui" line="204"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_chessboard.ui" line="230"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_chessboard.ui" line="255"/>
@@ -40270,12 +40754,12 @@ inversa:</translation>
     <message>
         <location filename="../formula/ui/transf_difs_cylinder.ui" line="267"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_cylinder.ui" line="293"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_cylinder.ui" line="320"/>
@@ -40335,14 +40819,14 @@ inversa:</translation>
         <location filename="../formula/ui/transf_difs_cylinder_v2.ui" line="909"/>
         <location filename="../formula/ui/transf_difs_cylinder_v2.ui" line="983"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_cylinder_v2.ui" line="261"/>
         <location filename="../formula/ui/transf_difs_cylinder_v2.ui" line="935"/>
         <location filename="../formula/ui/transf_difs_cylinder_v2.ui" line="1009"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_cylinder_v2.ui" line="407"/>
@@ -40480,12 +40964,12 @@ inversa:</translation>
     <message>
         <location filename="../formula/ui/transf_difs_diamond.ui" line="64"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_diamond.ui" line="90"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_diamond.ui" line="114"/>
@@ -40585,12 +41069,12 @@ inversa:</translation>
     <message>
         <location filename="../formula/ui/transf_difs_diamond.ui" line="846"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_diamond.ui" line="872"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_diamond.ui" line="934"/>
@@ -40638,12 +41122,12 @@ inversa:</translation>
     <message>
         <location filename="../formula/ui/transf_difs_ellipsoid.ui" line="177"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_ellipsoid.ui" line="203"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_ellipsoid.ui" line="293"/>
@@ -40671,12 +41155,12 @@ inversa:</translation>
     <message>
         <location filename="../formula/ui/transf_difs_gear_v1.ui" line="90"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_gear_v1.ui" line="97"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_gear_v1.ui" line="230"/>
@@ -40792,12 +41276,12 @@ inversa:</translation>
     <message>
         <location filename="../formula/ui/transf_difs_gear_v1.ui" line="1261"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_gear_v1.ui" line="1287"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_gear_v1.ui" line="1314"/>
@@ -40860,12 +41344,12 @@ inversa:</translation>
     <message>
         <location filename="../formula/ui/transf_difs_grid.ui" line="319"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_grid.ui" line="345"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_grid.ui" line="372"/>
@@ -40975,12 +41459,12 @@ inversa:</translation>
     <message>
         <location filename="../formula/ui/transf_difs_grid_v2.ui" line="679"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_grid_v2.ui" line="705"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_grid_v2.ui" line="795"/>
@@ -41141,12 +41625,12 @@ inversa:</translation>
     <message>
         <location filename="../formula/ui/transf_difs_grid_v3.ui" line="1643"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_grid_v3.ui" line="1669"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_grid_v3.ui" line="1759"/>
@@ -41271,12 +41755,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/transf_difs_heart.ui" line="1010"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_heart.ui" line="1036"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_heart.ui" line="1091"/>
@@ -41327,7 +41811,7 @@ offset:</translation>
         <location filename="../formula/ui/transf_difs_helix.ui" line="1445"/>
         <location filename="../formula/ui/transf_difs_helix.ui" line="1525"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_helix.ui" line="213"/>
@@ -41335,12 +41819,12 @@ offset:</translation>
         <location filename="../formula/ui/transf_difs_helix.ui" line="1471"/>
         <location filename="../formula/ui/transf_difs_helix.ui" line="1551"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_helix.ui" line="359"/>
         <source>Helix twist</source>
-        <translation>Torsione dell'elica</translation>
+        <translation>Torsione dell&apos;elica</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_helix.ui" line="692"/>
@@ -41561,14 +42045,14 @@ offset:</translation>
         <location filename="../formula/ui/transf_difs_helix_menger.ui" line="1681"/>
         <location filename="../formula/ui/transf_difs_helix_menger.ui" line="1754"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_helix_menger.ui" line="1086"/>
         <location filename="../formula/ui/transf_difs_helix_menger.ui" line="1674"/>
         <location filename="../formula/ui/transf_difs_helix_menger.ui" line="1761"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_helix_menger.ui" line="1191"/>
@@ -41694,181 +42178,144 @@ offset:</translation>
 <context>
     <name>transf_difs_helix_v2</name>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="162"/>
         <source>&amp;helix</source>
-        <translation>&amp;Elica</translation>
+        <translation type="vanished">&amp;Elica</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="257"/>
         <source>&amp;stretch</source>
-        <translation>&amp;Allungamento</translation>
+        <translation type="vanished">&amp;Allungamento</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="281"/>
         <source>stretch</source>
-        <translation>allungamento</translation>
+        <translation type="vanished">allungamento</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="425"/>
         <source>&amp;twist</source>
-        <translation>&amp;Torsione</translation>
+        <translation type="vanished">&amp;Torsione</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="481"/>
         <source>xz mode</source>
-        <translation>Modalità xz</translation>
+        <translation type="vanished">Modalità xz</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="488"/>
         <source>zc.x = zc.z</source>
-        <translation>zc.x = zc.z</translation>
+        <translation type="vanished">zc.x = zc.z</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="495"/>
         <source>swap z</source>
-        <translation>Scambia z</translation>
+        <translation type="vanished">Scambia z</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="507"/>
         <source>swap xz</source>
-        <translation>Scambia xz</translation>
+        <translation type="vanished">Scambia xz</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="517"/>
         <source>&amp;abs offset</source>
-        <translation>&amp;Offset abs</translation>
+        <translation type="vanished">&amp;Offset abs</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="665"/>
         <source>Custom DE</source>
-        <translation>DE personalizzato</translation>
+        <translation type="vanished">DE personalizzato</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="807"/>
         <source>standard modes radius =&gt; max()</source>
-        <translation>standard modes radius =&gt; max()</translation>
+        <translation type="vanished">standard modes radius =&gt; max()</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="817"/>
         <source>&amp;other modes</source>
-        <translation>&amp;Altre modalità</translation>
+        <translation type="vanished">&amp;Altre modalità</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="846"/>
         <source>max abs(zc.z)</source>
-        <translation>max abs(zc.z)</translation>
+        <translation type="vanished">max abs(zc.z)</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="853"/>
         <source>max zc .z^2</source>
-        <translation>max zc .z^2</translation>
+        <translation type="vanished">max zc .z^2</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="867"/>
         <source>sqrt d.z</source>
-        <translation>sqrt d.z</translation>
+        <translation type="vanished">sqrt d.z</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="905"/>
         <source>sqrt d.z d.z</source>
-        <translation>sqrt d.z d.z</translation>
+        <translation type="vanished">sqrt d.z d.z</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="912"/>
         <source>radius.d.xy</source>
-        <translation>radius.d.xy</translation>
+        <translation type="vanished">radius.d.xy</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="929"/>
         <source>round:</source>
-        <translation>arrotondamento:</translation>
+        <translation type="vanished">arrotondamento:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="936"/>
         <source>DE offset:</source>
-        <translation>Offset DE:</translation>
+        <translation type="vanished">Offset DE:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1007"/>
         <source>vertical clip&amp;</source>
-        <translation>Ritaglio verticale&amp;</translation>
+        <translation type="vanished">Ritaglio verticale&amp;</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1067"/>
         <source>size:</source>
-        <translation>dimensione:</translation>
+        <translation type="vanished">dimensione:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1105"/>
         <source>center offset:</source>
-        <translation>Offset centro:</translation>
+        <translation type="vanished">Offset centro:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1129"/>
         <source>disable min aux.dist</source>
-        <translation>Disabilita min aux.dist</translation>
+        <translation type="vanished">Disabilita min aux.dist</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1154"/>
         <source>z = zc&amp;</source>
-        <translation>z = zc&amp;</translation>
+        <translation type="vanished">z = zc&amp;</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1196"/>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1283"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation type="vanished">Ferma all&apos;iterazione:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1203"/>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1276"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation type="vanished">Inizia all&apos;iterazione:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1234"/>
         <source>aux.color&amp;</source>
-        <translation>aux.color&amp;</translation>
+        <translation type="vanished">aux.color&amp;</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1310"/>
         <source>palette offset:</source>
-        <translation>Deviazione tavolozza:</translation>
+        <translation type="vanished">Deviazione tavolozza:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1317"/>
         <source>iter add scale:</source>
-        <translation>Addizione scala iter:</translation>
+        <translation type="vanished">Addizione scala iter:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1380"/>
         <source>zc.z:</source>
-        <translation>zc.z:</translation>
+        <translation type="vanished">zc.z:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1446"/>
         <source>width:</source>
-        <translation>larghezza:</translation>
+        <translation type="vanished">larghezza:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1484"/>
         <source>zc.y:</source>
-        <translation>zc.y:</translation>
+        <translation type="vanished">zc.y:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1491"/>
         <source>gradient</source>
-        <translation>gradiente</translation>
+        <translation type="vanished">gradiente</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1507"/>
         <source>cumulative</source>
-        <translation>cumulativo</translation>
+        <translation type="vanished">cumulativo</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1519"/>
         <source>Informa&amp;tion</source>
-        <translation>Informazio&amp;ne</translation>
+        <translation type="vanished">Informazio&amp;ne</translation>
     </message>
 </context>
 <context>
@@ -41921,12 +42368,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/transf_difs_hexprism.ui" line="267"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_hexprism.ui" line="293"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_hexprism.ui" line="320"/>
@@ -41987,7 +42434,7 @@ offset:</translation>
         <location filename="../formula/ui/transf_difs_hexprism_v2.ui" line="1090"/>
         <location filename="../formula/ui/transf_difs_hexprism_v2.ui" line="1164"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_hexprism_v2.ui" line="264"/>
@@ -41995,7 +42442,7 @@ offset:</translation>
         <location filename="../formula/ui/transf_difs_hexprism_v2.ui" line="1116"/>
         <location filename="../formula/ui/transf_difs_hexprism_v2.ui" line="1190"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_hexprism_v2.ui" line="288"/>
@@ -42186,12 +42633,12 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/transf_difs_hextgrid2.ui" line="580"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_hextgrid2.ui" line="606"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_hextgrid2.ui" line="696"/>
@@ -42339,13 +42786,13 @@ fornisce il controllo completo</translation>
         <location filename="../formula/ui/transf_difs_octahedron.ui" line="349"/>
         <location filename="../formula/ui/transf_difs_octahedron.ui" line="646"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_octahedron.ui" line="375"/>
         <location filename="../formula/ui/transf_difs_octahedron.ui" line="672"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_octahedron.ui" line="519"/>
@@ -42430,13 +42877,13 @@ fornisce il controllo completo</translation>
         <location filename="../formula/ui/transf_difs_octahedron_v2.ui" line="349"/>
         <location filename="../formula/ui/transf_difs_octahedron_v2.ui" line="1215"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_octahedron_v2.ui" line="375"/>
         <location filename="../formula/ui/transf_difs_octahedron_v2.ui" line="1241"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_octahedron_v2.ui" line="512"/>
@@ -42537,7 +42984,7 @@ fornisce il controllo completo</translation>
         <location filename="../formula/ui/transf_difs_piriform.ui" line="1293"/>
         <location filename="../formula/ui/transf_difs_piriform.ui" line="1367"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_piriform.ui" line="87"/>
@@ -42547,7 +42994,7 @@ fornisce il controllo completo</translation>
         <location filename="../formula/ui/transf_difs_piriform.ui" line="1319"/>
         <location filename="../formula/ui/transf_difs_piriform.ui" line="1393"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_piriform.ui" line="133"/>
@@ -42721,12 +43168,12 @@ fornisce il controllo completo</translation>
     <message>
         <location filename="../formula/ui/transf_difs_polyhedra.ui" line="360"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_polyhedra.ui" line="386"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_polyhedra.ui" line="413"/>
@@ -42839,12 +43286,12 @@ fornisce il controllo completo</translation>
     <message>
         <location filename="../formula/ui/transf_difs_polyhedra_v2.ui" line="430"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_polyhedra_v2.ui" line="456"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_polyhedra_v2.ui" line="483"/>
@@ -42917,12 +43364,12 @@ fornisce il controllo completo</translation>
     <message>
         <location filename="../formula/ui/transf_difs_prism.ui" line="215"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_prism.ui" line="241"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_prism.ui" line="296"/>
@@ -43027,12 +43474,12 @@ fornisce il controllo completo</translation>
     <message>
         <location filename="../formula/ui/transf_difs_prism_v2.ui" line="527"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_prism_v2.ui" line="553"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_prism_v2.ui" line="608"/>
@@ -43095,12 +43542,12 @@ fornisce il controllo completo</translation>
     <message>
         <location filename="../formula/ui/transf_difs_sphere.ui" line="142"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_sphere.ui" line="168"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_sphere.ui" line="258"/>
@@ -43204,13 +43651,13 @@ fornisce il controllo completo</translation>
         <location filename="../formula/ui/transf_difs_sphere_grid.ui" line="1091"/>
         <location filename="../formula/ui/transf_difs_sphere_grid.ui" line="1169"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_sphere_grid.ui" line="1098"/>
         <location filename="../formula/ui/transf_difs_sphere_grid.ui" line="1162"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_sphere_grid.ui" line="1123"/>
@@ -43324,13 +43771,13 @@ fornisce il controllo completo</translation>
         <location filename="../formula/ui/transf_difs_sphere_grid_v2.ui" line="902"/>
         <location filename="../formula/ui/transf_difs_sphere_grid_v2.ui" line="986"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_sphere_grid_v2.ui" line="909"/>
         <location filename="../formula/ui/transf_difs_sphere_grid_v2.ui" line="993"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_sphere_grid_v2.ui" line="934"/>
@@ -43485,13 +43932,13 @@ fornisce il controllo completo</translation>
         <location filename="../formula/ui/transf_difs_sphere_grid_v3.ui" line="1126"/>
         <location filename="../formula/ui/transf_difs_sphere_grid_v3.ui" line="1204"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_sphere_grid_v3.ui" line="1133"/>
         <location filename="../formula/ui/transf_difs_sphere_grid_v3.ui" line="1197"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_sphere_grid_v3.ui" line="1158"/>
@@ -43594,12 +44041,12 @@ fornisce il controllo completo</translation>
     <message>
         <location filename="../formula/ui/transf_difs_spring.ui" line="512"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_spring.ui" line="538"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_spring.ui" line="565"/>
@@ -43636,7 +44083,7 @@ fornisce il controllo completo</translation>
         <location filename="../formula/ui/transf_difs_supershape.ui" line="1188"/>
         <location filename="../formula/ui/transf_difs_supershape.ui" line="1559"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_supershape.ui" line="77"/>
@@ -43645,7 +44092,7 @@ fornisce il controllo completo</translation>
         <location filename="../formula/ui/transf_difs_supershape.ui" line="1181"/>
         <location filename="../formula/ui/transf_difs_supershape.ui" line="1552"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_supershape.ui" line="214"/>
@@ -43824,13 +44271,13 @@ fornisce il controllo completo</translation>
         <location filename="../formula/ui/transf_difs_supershape_v2.ui" line="67"/>
         <location filename="../formula/ui/transf_difs_supershape_v2.ui" line="986"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_supershape_v2.ui" line="93"/>
         <location filename="../formula/ui/transf_difs_supershape_v2.ui" line="1012"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_supershape_v2.ui" line="250"/>
@@ -44013,12 +44460,12 @@ fornisce il controllo completo</translation>
     <message>
         <location filename="../formula/ui/transf_difs_torus.ui" line="240"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus.ui" line="266"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus.ui" line="328"/>
@@ -44086,12 +44533,12 @@ fornisce il controllo completo</translation>
     <message>
         <location filename="../formula/ui/transf_difs_torus_grid.ui" line="451"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_grid.ui" line="458"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_grid.ui" line="541"/>
@@ -44181,14 +44628,14 @@ fornisce il controllo completo</translation>
         <location filename="../formula/ui/transf_difs_torus_menger.ui" line="1617"/>
         <location filename="../formula/ui/transf_difs_torus_menger.ui" line="1674"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_menger.ui" line="1135"/>
         <location filename="../formula/ui/transf_difs_torus_menger.ui" line="1610"/>
         <location filename="../formula/ui/transf_difs_torus_menger.ui" line="1700"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_menger.ui" line="1240"/>
@@ -44308,14 +44755,14 @@ fornisce il controllo completo</translation>
         <location filename="../formula/ui/transf_difs_torus_twist.ui" line="1139"/>
         <location filename="../formula/ui/transf_difs_torus_twist.ui" line="1203"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_twist.ui" line="90"/>
         <location filename="../formula/ui/transf_difs_torus_twist.ui" line="1132"/>
         <location filename="../formula/ui/transf_difs_torus_twist.ui" line="1210"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_twist.ui" line="161"/>
@@ -44464,13 +44911,13 @@ fornisce il controllo completo</translation>
         <location filename="../formula/ui/transf_difs_torus_v2.ui" line="205"/>
         <location filename="../formula/ui/transf_difs_torus_v2.ui" line="596"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_v2.ui" line="231"/>
         <location filename="../formula/ui/transf_difs_torus_v2.ui" line="622"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_v2.ui" line="377"/>
@@ -44544,13 +44991,13 @@ fornisce il controllo completo</translation>
         <location filename="../formula/ui/transf_difs_torus_v3.ui" line="211"/>
         <location filename="../formula/ui/transf_difs_torus_v3.ui" line="752"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_v3.ui" line="237"/>
         <location filename="../formula/ui/transf_difs_torus_v3.ui" line="778"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_v3.ui" line="383"/>
@@ -44646,7 +45093,7 @@ fornisce il controllo completo</translation>
         <location filename="../formula/ui/transf_difs_torus_v4.ui" line="452"/>
         <location filename="../formula/ui/transf_difs_torus_v4.ui" line="834"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_v4.ui" line="87"/>
@@ -44654,7 +45101,7 @@ fornisce il controllo completo</translation>
         <location filename="../formula/ui/transf_difs_torus_v4.ui" line="478"/>
         <location filename="../formula/ui/transf_difs_torus_v4.ui" line="860"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_torus_v4.ui" line="111"/>
@@ -44765,14 +45212,14 @@ fornisce il controllo completo</translation>
         <location filename="../formula/ui/transf_difs_tri_grid.ui" line="342"/>
         <location filename="../formula/ui/transf_difs_tri_grid.ui" line="1061"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_tri_grid.ui" line="274"/>
         <location filename="../formula/ui/transf_difs_tri_grid.ui" line="368"/>
         <location filename="../formula/ui/transf_difs_tri_grid.ui" line="1054"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_tri_grid.ui" line="285"/>
@@ -44880,7 +45327,7 @@ fornisce il controllo completo</translation>
         <location filename="../formula/ui/transf_difs_tube.ui" line="608"/>
         <location filename="../formula/ui/transf_difs_tube.ui" line="1237"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_tube.ui" line="87"/>
@@ -44890,7 +45337,7 @@ fornisce il controllo completo</translation>
         <location filename="../formula/ui/transf_difs_tube.ui" line="634"/>
         <location filename="../formula/ui/transf_difs_tube.ui" line="1263"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_difs_tube.ui" line="111"/>
@@ -45378,7 +45825,7 @@ Generalmente usate per 1 iterazione</translation>
     <message>
         <location filename="../formula/ui/transf_hybrid_color2.ui" line="41"/>
         <source>COLORING . For minimum value during iteration</source>
-        <translation>COLORAZIONE . Per il valore minimo durante l'iterazione</translation>
+        <translation>COLORAZIONE . Per il valore minimo durante l&apos;iterazione</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_hybrid_color2.ui" line="54"/>
@@ -45808,7 +46255,7 @@ dominio</translation>
         <location filename="../formula/ui/transf_juliabox.ui" line="926"/>
         <location filename="../formula/ui/transf_juliabox.ui" line="1091"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_juliabox.ui" line="73"/>
@@ -45819,7 +46266,7 @@ dominio</translation>
         <location filename="../formula/ui/transf_juliabox.ui" line="952"/>
         <location filename="../formula/ui/transf_juliabox.ui" line="1117"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_juliabox.ui" line="100"/>
@@ -45937,7 +46384,7 @@ dominio</translation>
         <location filename="../formula/ui/transf_juliabox_v2.ui" line="1634"/>
         <location filename="../formula/ui/transf_juliabox_v2.ui" line="1806"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_juliabox_v2.ui" line="73"/>
@@ -45952,7 +46399,7 @@ dominio</translation>
         <location filename="../formula/ui/transf_juliabox_v2.ui" line="1660"/>
         <location filename="../formula/ui/transf_juliabox_v2.ui" line="1832"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_juliabox_v2.ui" line="100"/>
@@ -46291,12 +46738,12 @@ Può essere usata ad esempio come pre-trasformazione per bulbi o scatole.</trans
     <message>
         <location filename="../formula/ui/transf_mandalay_fold_v2.ui" line="90"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_mandalay_fold_v2.ui" line="97"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_mandalay_fold_v2.ui" line="289"/>
@@ -46388,12 +46835,12 @@ Può essere usata ad esempio come pre-trasformazione per bulbi o scatole.</trans
     <message>
         <location filename="../formula/ui/transf_menger_fold.ui" line="523"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_menger_fold.ui" line="549"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_menger_fold.ui" line="686"/>
@@ -46433,13 +46880,13 @@ offset:</translation>
         <location filename="../formula/ui/transf_menger_fold_v2.ui" line="184"/>
         <location filename="../formula/ui/transf_menger_fold_v2.ui" line="722"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_menger_fold_v2.ui" line="204"/>
         <location filename="../formula/ui/transf_menger_fold_v2.ui" line="748"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_menger_fold_v2.ui" line="346"/>
@@ -46521,7 +46968,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/transf_multiple_angle.ui" line="68"/>
         <source>Angle multiplication:</source>
-        <translation>Moltiplicazione dell'angolo:</translation>
+        <translation>Moltiplicazione dell&apos;angolo:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_multiple_angle.ui" line="77"/>
@@ -46605,7 +47052,7 @@ offset:</translation>
     <message>
         <location filename="../formula/ui/transf_offset_s_curve4d.ui" line="35"/>
         <source>Offset increases away from the origin, negative offsets commonly used</source>
-        <translation>L'offset aumenta allontanandosi dall'origine, si usano comunemente offset negativi</translation>
+        <translation>L&apos;offset aumenta allontanandosi dall&apos;origine, si usano comunemente offset negativi</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_offset_s_curve4d.ui" line="122"/>
@@ -47207,13 +47654,13 @@ offset:</translation>
         <location filename="../formula/ui/transf_poly_xy_fold_v1.ui" line="47"/>
         <location filename="../formula/ui/transf_poly_xy_fold_v1.ui" line="476"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_poly_xy_fold_v1.ui" line="54"/>
         <location filename="../formula/ui/transf_poly_xy_fold_v1.ui" line="456"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_poly_xy_fold_v1.ui" line="178"/>
@@ -47734,12 +48181,12 @@ but will work with analytic linear types with power &lt; 1.0,
     <message>
         <location filename="../formula/ui/transf_rotation_chebyshev.ui" line="160"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_rotation_chebyshev.ui" line="167"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_rotation_chebyshev.ui" line="174"/>
@@ -47918,12 +48365,12 @@ but will work with analytic linear types with power &lt; 1.0,
     <message>
         <location filename="../formula/ui/transf_rotation_iter_controls.ui" line="202"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_rotation_iter_controls.ui" line="235"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_rotation_iter_controls.ui" line="271"/>
@@ -47964,12 +48411,12 @@ but will work with analytic linear types with power &lt; 1.0,
     <message>
         <location filename="../formula/ui/transf_rotation_vary_v1.ui" line="175"/>
         <source>Finish varying at iteration:</source>
-        <translation>Termina la variazione all'iterazione:</translation>
+        <translation>Termina la variazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_rotation_vary_v1.ui" line="211"/>
         <source>Start varying at iteration:</source>
-        <translation>Avvia la variazione all'iterazione:</translation>
+        <translation>Avvia la variazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_rotation_vary_v1.ui" line="338"/>
@@ -48356,7 +48803,7 @@ finale:</translation>
     <message>
         <location filename="../formula/ui/transf_scale_vary_v1.ui" line="99"/>
         <source>Stop varying at iteration:</source>
-        <translation>Ferma la variazione all'iterazione:</translation>
+        <translation>Ferma la variazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_scale_vary_v1.ui" line="129"/>
@@ -48371,7 +48818,7 @@ finale:</translation>
     <message>
         <location filename="../formula/ui/transf_scale_vary_v1.ui" line="76"/>
         <source>Start varying at iteration:</source>
-        <translation>Avvia la variazione all'iterazione:</translation>
+        <translation>Avvia la variazione all&apos;iterazione:</translation>
     </message>
     <message>
         <source>Info&amp;rmation</source>
@@ -48413,12 +48860,12 @@ finale:</translation>
     <message>
         <location filename="../formula/ui/transf_scale_vary_v212.ui" line="192"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_scale_vary_v212.ui" line="218"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_scale_vary_v212.ui" line="240"/>
@@ -49089,12 +49536,12 @@ coseno</translation>
     <message>
         <location filename="../formula/ui/transf_sincos.ui" line="90"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_sincos.ui" line="97"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_sincos.ui" line="333"/>
@@ -49136,7 +49583,7 @@ coseno</translation>
         <location filename="../formula/ui/transf_sincos_helix.ui" line="1433"/>
         <location filename="../formula/ui/transf_sincos_helix.ui" line="1657"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_sincos_helix.ui" line="94"/>
@@ -49145,7 +49592,7 @@ coseno</translation>
         <location filename="../formula/ui/transf_sincos_helix.ui" line="1459"/>
         <location filename="../formula/ui/transf_sincos_helix.ui" line="1683"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_sincos_helix.ui" line="284"/>
@@ -49350,13 +49797,13 @@ coseno</translation>
         <location filename="../formula/ui/transf_sincos_v2.ui" line="74"/>
         <location filename="../formula/ui/transf_sincos_v2.ui" line="179"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_sincos_v2.ui" line="100"/>
         <location filename="../formula/ui/transf_sincos_v2.ui" line="205"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_sincos_v2.ui" line="150"/>
@@ -49548,7 +49995,7 @@ Sferico:</translation>
         <source>Suggestion:
 Use as pre-transform for one iteration</source>
         <translation>Suggerimento:
-Usare come pre-trasformazione per un'iterazione</translation>
+Usare come pre-trasformazione per un&apos;iterazione</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_coord_invs.ui" line="200"/>
@@ -49844,12 +50291,12 @@ offset inverso:</translation>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_cuboid.ui" line="109"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_cuboid.ui" line="116"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_cuboid.ui" line="185"/>
@@ -49892,7 +50339,7 @@ offset inverso:</translation>
         <location filename="../formula/ui/transf_spherical_fold_parab.ui" line="749"/>
         <location filename="../formula/ui/transf_spherical_fold_parab.ui" line="1005"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_parab.ui" line="97"/>
@@ -49900,7 +50347,7 @@ offset inverso:</translation>
         <location filename="../formula/ui/transf_spherical_fold_parab.ui" line="775"/>
         <location filename="../formula/ui/transf_spherical_fold_parab.ui" line="1031"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_parab.ui" line="208"/>
@@ -50118,13 +50565,13 @@ inverso:</translation>
         <location filename="../formula/ui/transf_spherical_fold_smooth.ui" line="162"/>
         <location filename="../formula/ui/transf_spherical_fold_smooth.ui" line="869"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_smooth.ui" line="188"/>
         <location filename="../formula/ui/transf_spherical_fold_smooth.ui" line="876"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_smooth.ui" line="216"/>
@@ -50312,7 +50759,7 @@ Offset:</translation>
         <location filename="../formula/ui/transf_spherical_fold_v3.ui" line="54"/>
         <location filename="../formula/ui/transf_spherical_fold_v3.ui" line="293"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_v3.ui" line="61"/>
@@ -50324,7 +50771,7 @@ Offset:</translation>
         <location filename="../formula/ui/transf_spherical_fold_v3.ui" line="68"/>
         <location filename="../formula/ui/transf_spherical_fold_v3.ui" line="286"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_v3.ui" line="231"/>
@@ -50457,13 +50904,13 @@ Sferico:</translation>
         <location filename="../formula/ui/transf_spherical_fold_vary_v1.ui" line="117"/>
         <location filename="../formula/ui/transf_spherical_fold_vary_v1.ui" line="272"/>
         <source>Start varying at iteration:</source>
-        <translation>Avvia la variazione all'iterazione:</translation>
+        <translation>Avvia la variazione all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_vary_v1.ui" line="107"/>
         <location filename="../formula/ui/transf_spherical_fold_vary_v1.ui" line="295"/>
         <source>Finish varying at iteration:</source>
-        <translation>Termina la variazione all'iterazione:</translation>
+        <translation>Termina la variazione all&apos;iterazione:</translation>
     </message>
     <message>
         <source>Minimum Radius:</source>
@@ -50646,13 +51093,13 @@ offset inverso:</translation>
         <location filename="../formula/ui/transf_spherical_fold_xyz_bias.ui" line="279"/>
         <location filename="../formula/ui/transf_spherical_fold_xyz_bias.ui" line="487"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_xyz_bias.ui" line="305"/>
         <location filename="../formula/ui/transf_spherical_fold_xyz_bias.ui" line="513"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_fold_xyz_bias.ui" line="464"/>
@@ -50807,12 +51254,12 @@ if ( z &gt; minRR) z *= 1/  rrMode</translation>
     <message>
         <location filename="../formula/ui/transf_spherical_inv.ui" line="770"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_inv.ui" line="796"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_inv.ui" line="879"/>
@@ -50929,12 +51376,12 @@ Cut off at Z=0 to see the inside.</translation>
     <message>
         <location filename="../formula/ui/transf_spherical_inv_pnorm.ui" line="299"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_inv_pnorm.ui" line="325"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_inv_pnorm.ui" line="349"/>
@@ -50986,14 +51433,14 @@ Cut off at Z=0 to see the inside.</translation>
         <location filename="../formula/ui/transf_spherical_inv_v2.ui" line="550"/>
         <location filename="../formula/ui/transf_spherical_inv_v2.ui" line="899"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_inv_v2.ui" line="107"/>
         <location filename="../formula/ui/transf_spherical_inv_v2.ui" line="543"/>
         <location filename="../formula/ui/transf_spherical_inv_v2.ui" line="892"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_inv_v2.ui" line="114"/>
@@ -51274,14 +51721,14 @@ inverso:</translation>
         <location filename="../formula/ui/transf_spherical_inv_v4.ui" line="355"/>
         <location filename="../formula/ui/transf_spherical_inv_v4.ui" line="849"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_inv_v4.ui" line="294"/>
         <location filename="../formula/ui/transf_spherical_inv_v4.ui" line="381"/>
         <location filename="../formula/ui/transf_spherical_inv_v4.ui" line="875"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_inv_v4.ui" line="329"/>
@@ -51459,7 +51906,7 @@ inverso:</translation>
     <message>
         <location filename="../formula/ui/transf_spherical_offset_vcl.ui" line="99"/>
         <source>Parameters for tweaking value of radial offset in respect to iteration count</source>
-        <translation>Parametri per regolare il valore dell'offset radiale in funzione del numero di iterazioni</translation>
+        <translation>Parametri per regolare il valore dell&apos;offset radiale in funzione del numero di iterazioni</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_spherical_offset_vcl.ui" line="205"/>
@@ -51699,12 +52146,12 @@ blocco</translation>
     <message>
         <location filename="../formula/ui/transf_supershape.ui" line="69"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_supershape.ui" line="95"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_supershape.ui" line="232"/>
@@ -51917,12 +52364,12 @@ blocco</translation>
     <message>
         <location filename="../formula/ui/transf_surf_box_fold.ui" line="884"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_surf_box_fold.ui" line="910"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_surf_box_fold.ui" line="965"/>
@@ -52196,12 +52643,12 @@ Limite:</translation>
     <message>
         <location filename="../formula/ui/transf_surf_fold_multi.ui" line="394"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_surf_fold_multi.ui" line="420"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_surf_fold_multi.ui" line="442"/>
@@ -52261,17 +52708,17 @@ Limite:</translation>
     <message>
         <location filename="../formula/ui/transf_zvector_axis_swap.ui" line="150"/>
         <source>for every iteration from start to stop</source>
-        <translation>per ogni iterazione dall'inizio alla fine</translation>
+        <translation>per ogni iterazione dall&apos;inizio alla fine</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_zvector_axis_swap.ui" line="159"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_zvector_axis_swap.ui" line="166"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_zvector_axis_swap.ui" line="210"/>
@@ -52292,7 +52739,7 @@ Limite:</translation>
         <location filename="../formula/ui/vicsek.ui" line="462"/>
         <location filename="../formula/ui/vicsek.ui" line="779"/>
         <source>Start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/vicsek.ui" line="71"/>
@@ -52300,7 +52747,7 @@ Limite:</translation>
         <location filename="../formula/ui/vicsek.ui" line="482"/>
         <location filename="../formula/ui/vicsek.ui" line="772"/>
         <source>Stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/vicsek.ui" line="139"/>
@@ -52361,7 +52808,7 @@ Limite:</translation>
     <message>
         <location filename="../formula/ui/vicsek.ui" line="763"/>
         <source>for every iteration from start to stop</source>
-        <translation>per ogni iterazione dall'inizio alla fine</translation>
+        <translation>per ogni iterazione dall&apos;inizio alla fine</translation>
     </message>
     <message>
         <location filename="../formula/ui/vicsek.ui" line="823"/>
@@ -52469,7 +52916,7 @@ Limite:</translation>
     <message>
         <location filename="../formula/ui/xenodreambuie.ui" line="40"/>
         <source>Alpha angle offset:</source>
-        <translation>Offset dell'angolo alfa:</translation>
+        <translation>Offset dell&apos;angolo alfa:</translation>
     </message>
     <message>
         <location filename="../formula/ui/xenodreambuie.ui" line="138"/>
@@ -52507,13 +52954,13 @@ Alcune impostazioni richiedono un numero pari di iterazioni massime</translation
         <location filename="../formula/ui/xenodreambuie_v2.ui" line="70"/>
         <location filename="../formula/ui/xenodreambuie_v2.ui" line="512"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/xenodreambuie_v2.ui" line="96"/>
         <location filename="../formula/ui/xenodreambuie_v2.ui" line="538"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/xenodreambuie_v2.ui" line="176"/>
@@ -52609,14 +53056,14 @@ Alcune impostazioni richiedono un numero pari di iterazioni massime</translation
         <location filename="../formula/ui/xenodreambuie_v3.ui" line="564"/>
         <location filename="../formula/ui/xenodreambuie_v3.ui" line="641"/>
         <source>start at iteration:</source>
-        <translation>Inizia all'iterazione:</translation>
+        <translation>Inizia all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/xenodreambuie_v3.ui" line="96"/>
         <location filename="../formula/ui/xenodreambuie_v3.ui" line="590"/>
         <location filename="../formula/ui/xenodreambuie_v3.ui" line="670"/>
         <source>stop at iteration:</source>
-        <translation>Ferma all'iterazione:</translation>
+        <translation>Ferma all&apos;iterazione:</translation>
     </message>
     <message>
         <location filename="../formula/ui/xenodreambuie_v3.ui" line="176"/>

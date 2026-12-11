@@ -323,14 +323,17 @@ enum enumFractalFormula
 	msltoeToroidalV3 = 280,
 
 	// 2.35
-	mandelbulbPow2V4 = 281,
+	mandelbulbPow2V4 = 281, // todo
 	mandelbarV3 = 282,
 	pseudoKleinianTrig = 283,
-	pseudoKleinianTrigV2 = 284,
-	pseudoKleinianTrigV3 = 285,
-	aboxMb3d1 = 286,
+	pseudoKleinianTrigV2 = 284, // todo
+	pseudoKleinianTrigV3 = 285, // todo
+	aboxMod1V2 = 286,
 	dualPowerMandelbox = 287,
 	chebyshevBulb = 288,
+	eiffieCarV2 = 289,
+
+
 
 	// mandelbulber dIFS
 	dIFSBoxDiagonalV1 = 600,
