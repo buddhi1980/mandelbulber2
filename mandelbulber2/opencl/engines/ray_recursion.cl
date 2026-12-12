@@ -84,6 +84,7 @@ typedef struct
 	float3 specular;
 	float3 outShadow;
 	float3 outGlobalIllumination;
+	float3 outAmbientOcclusion;
 	float fogOpacity;
 	bool found;
 } sRayRecursionOut;
@@ -693,6 +694,7 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 			recursionOut = rayStack[rayIndex].out;
 			recursionOut.specular = 0.0f;
 			recursionOut.outShadow = 0.0f;
+			recursionOut.outAmbientOcclusion = 0.0f;
 
 			sRayMarchingOut rayMarchingOut = recursionOut.rayMarchingOut;
 
@@ -864,7 +866,8 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 				float3 outLuminosityEmissive = 0.0f;
 				objectShader =
 					ObjectShader(consts, renderData, &shaderInputData, &calcParam, &objectColour, &specular,
-						&iridescence, &recursionOut.outShadow, &outLuminosityEmissive, &alpha, &gradients);
+						&iridescence, &recursionOut.outShadow, &recursionOut.outAmbientOcclusion,
+						&outLuminosityEmissive, &alpha, &gradients);
 				recursionOut.specular = specular;
 
 #ifdef MONTE_CARLO_DOF_GLOBAL_ILLUMINATION
@@ -1062,6 +1065,7 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 				// same as the CPU engine: the background normal points back to the camera
 				shaderInputData.normal = Matrix33MulFloat3(renderData->mRot, (float3){0.0f, -1.0f, 0.0f});
 				recursionOut.outShadow = 1.0f;
+				recursionOut.outAmbientOcclusion = 1.0f;
 				recursionOut.outGlobalIllumination = 0.0f;
 			}
 
