@@ -211,7 +211,7 @@ void cFormulaComboBox::populateItemsFromFractalList(QList<cAbstractFractal *> fr
 
 void cFormulaComboBox::InsertFavourites()
 {
-	// favourite formulas are listed once more under their own header at the top of the list
+	// favourite formulas are listed once more under their own header near the top of the list
 	QList<int> favouriteIndexes;
 	for (const QString &name : GetFavourites())
 	{
@@ -226,20 +226,33 @@ void cFormulaComboBox::InsertFavourites()
 	}
 	if (favouriteIndexes.isEmpty()) return;
 
+	// the favourites go after "None" and "Custom OpenCL formula", which lead the list
+	int position = 0;
+	while (position < count() && itemData(position).isValid())
+	{
+		int fIndex = itemData(position).toInt();
+		if (fIndex < 0 || fIndex >= fractalList.size()) break;
+		auto id = fractalList.at(fIndex)->getInternalId();
+		if (id != fractal::none && id != fractal::custom) break;
+		position++;
+	}
+
 	QFont fontHeading;
 	fontHeading.setBold(true);
-	insertItem(0, tr("*** Favourites ***"));
-	setItemData(0, fontHeading, Qt::FontRole);
-	setItemData(0, Qt::AlignCenter, Qt::TextAlignmentRole);
-	qobject_cast<QStandardItemModel *>(model())->item(0)->setEnabled(false);
+	insertSeparator(position);
+	int headerIndex = position + 1;
+	insertItem(headerIndex, tr("*** Favourites ***"));
+	setItemData(headerIndex, fontHeading, Qt::FontRole);
+	setItemData(headerIndex, Qt::AlignCenter, Qt::TextAlignmentRole);
+	qobject_cast<QStandardItemModel *>(model())->item(headerIndex)->setEnabled(false);
 
 	for (int i = 0; i < favouriteIndexes.size(); i++)
 	{
 		int fIndex = favouriteIndexes.at(i);
-		insertItem(i + 1, GetIconFromCache(QString::fromStdString(fractalList[fIndex]->getIconName())),
+		insertItem(headerIndex + 1 + i,
+			GetIconFromCache(QString::fromStdString(fractalList[fIndex]->getIconName())),
 			QString::fromStdString(fractalList[fIndex]->getNameInComboBox()), fIndex);
 	}
-	insertSeparator(favouriteIndexes.size() + 1);
 }
 
 void cFormulaComboBox::RefreshItems()
