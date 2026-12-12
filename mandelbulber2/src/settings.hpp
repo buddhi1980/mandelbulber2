@@ -100,8 +100,8 @@ private:
 	bool DecodeOneLine(std::shared_ptr<cParameterContainer> par, QString line);
 	static bool CheckSection(QString text, QString &section);
 	void Compatibility(QString &name, QString &value) const;
-	void Compatibility2(
-		std::shared_ptr<cParameterContainer> par, std::shared_ptr<cFractalContainer> fract);
+	void Compatibility2(std::shared_ptr<cParameterContainer> par,
+		std::shared_ptr<cFractalContainer> fract, bool migrateObjectsTree = true);
 	void Compatibility3(const std::shared_ptr<cKeyframes> &keyframes,
 		const std::shared_ptr<cParameterContainer> &par,
 		const std::shared_ptr<cFractalContainer> &fractPar);
@@ -143,6 +143,7 @@ private:
 
 	QList<QString> linesWithSoundParameters;
 	bool foundAnimSoundParameters;
+	bool legacyObjectsTreeMigrated; // migration runs once per settings load
 };
 
 #endif /* MANDELBULBER2_SRC_SETTINGS_HPP_ */
