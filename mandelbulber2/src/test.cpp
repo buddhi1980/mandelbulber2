@@ -645,6 +645,48 @@ void Test::settingsAuthorText() const
 	QCOMPARE(cSettings::AddAuthorTextToDescription(cc, "[CC BY 4.0]", second), cc);
 }
 
+void Test::settingsFramesColumns() const
+{
+	// a keyframes row is read with as many columns as the type of each animated parameter has,
+	// and the header of the section does not have to agree with that: a row shorter than the
+	// parameters registered from the header has to be rejected instead of read past its end
+	auto decodedKeyframes = [](const QString &csv)
+	{
+		std::shared_ptr<cParameterContainer> testPar(new cParameterContainer);
+		std::shared_ptr<cFractalContainer> testParFractal(new cFractalContainer);
+		std::shared_ptr<cKeyframes> testKeyframes(new cKeyframes());
+
+		testPar->SetContainerName("main");
+		InitParams(testPar);
+		InitNodeParams(1, testPar);
+		InitMaterialParams(1, testPar);
+		for (int i = 0; i < testParFractal->size(); i++)
+		{
+			testParFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+			InitFractalParams(testParFractal->at(i));
+		}
+
+		const QString settings = QString("# Mandelbulber settings file\n# version %1\n"
+																	 "# all parameters\n[keyframes]\n%2")
+															 .arg(QString(MANDELBULBER_VERSION_STRING), csv);
+
+		cSettings parSettings(cSettings::formatFullText);
+		parSettings.BeQuiet(true);
+		parSettings.LoadFromString(settings);
+		parSettings.Decode(testPar, testParFractal, nullptr, testKeyframes);
+		return testKeyframes->GetNumberOfFrames();
+	};
+
+	// main_camera is a CVector3: the row below has one column for it instead of the three it
+	// is read with, so the keyframe is not accepted
+	QCOMPARE(decodedKeyframes("frame;framesPerKeyframe;main_camera\n0;1;3\n"), 0);
+
+	// the same parameter in the three columns the writer emits for it
+	const QString wellFormed =
+		"frame;framesPerKeyframe;main_camera_x;main_camera_y;main_camera_z\n0;1;3;-6;2\n";
+	QCOMPARE(decodedKeyframes(wellFormed), 1);
+}
+
 void Test::renderSimpleWrapper() const
 {
 	if (IsBenchmarking())
