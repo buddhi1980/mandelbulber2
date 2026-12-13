@@ -72,6 +72,13 @@ Runs after the main parameters are decoded (once per animation frame row too):
   `FlattenBooleanAddGroups()` post-processes nested groups, and the temporary legacy parameters are
   deleted again (`DeleteTemporaryLegacy*Params`). `ConvertLegacyAnimationParamName()` mirrors the
   same renames for keyframe columns (`main_formula_weight_N` → `fractalN_formula_weight`, …).
+  The per-slot enable flag resolves through `GetFractalEnableFlag()`: the **top-level**
+  `fractal_enable_N` (in `[main_parameters]`) wins over `fractal_enable` inside `[fractal_N]`;
+  absent both the slot is enabled. A disabled slot in hybrid/boolean mode becomes a node with
+  `node_NNNN_enabled false`. For files < 2.29 the missing `boolean_operators` flag is inferred
+  from any primitive with a non-OR `primitive_*_boolean_operator`. `tools/find_disabled_formula_slots.py`
+  re-implements these rules read-only to audit the example collection for formulas stranded in
+  non-rendered slots (issue #957).
 
 ## Compatibility3()
 
