@@ -226,6 +226,30 @@ application settings, not .fract settings) and calls `SaveImage()`.
 parameter `save_settings_with_image` adds a .fract). CLI headless uses the same
 savers (`--format` values like `png16`, `png16alpha`).
 
+### Periodic intermediate-image autosave (PR #1152)
+
+Separate from all the "autosave" mechanisms above, a still render can periodically write the
+image completed so far, driven by the app parameter `render_autosave_interval_minutes`
+(0-10000, default 0 = off; Preferences > General, see
+[09-interface/05-preferences.md](../09-interface/05-preferences.md)). The interval is passed to
+the renderer through `cRenderingConfiguration::SetAutosave(fileName, fileType, intervalMs)`
+(`GetAutosave*`/`UseAutosave` accessors); in headless mode `cHeadless::RenderStillImage` sets it
+to `<output_name>_autosave.<ext>` next to the `-o` target, in the GUI `cInterface::StartRender`
+to `<default_image_path>/<settings_name>_autosave.png` (`render_autosave.png` when no settings
+file is loaded). Each save overwrites the file and it is kept after the render finishes.
+- **CPU** (`render_image.cpp`, `cRenderer::AutosaveImage`): a `QElapsedTimer` check in the
+  scheduler wait-loop; with refresh-rendered-lines on the image is already compiled, otherwise
+  lines finished since the last save are compiled via `NullPostEffect` + `CompileImage`. Only
+  fully finished lines are ever written (same rule as preview refresh), so an autosave is
+  pixel-identical to the final image in its finished region and black elsewhere.
+- **OpenCL** (`opencl_engine_render_fractal.cpp`, `RenderMulti`): the same check after
+  `blockingMap`; tiles are merged into the image only in that thread, so every tile in an
+  autosave is atomic (fully rendered or absent).
+- **Not covered**: animations, the render queue, NetRender clients, nebula mode and post-effect
+  stages. With `--format png16` the autosave extension is mapped to `.png` but the data is still
+  written 16-bit (depth comes from the image/quality settings, not the file name). The
+  "Intermediate image saved" log line goes to the log file, not to stdout in `-n` mode.
+
 ## Special modes
 
 - **Preview / fast render** - `cRenderJob` constructor takes `resolutionReduceFactor`

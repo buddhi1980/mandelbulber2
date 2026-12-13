@@ -31,7 +31,9 @@ when built without `USE_OPENCL`) and **Shortcuts**.
 - *Randomizer*: `comboBox_randomizer_preview_size/quality` — preview settings used by the
   randomizer dialog.
 - *Advanced*: `spinboxInt_limit_CPU_cores` (rendering thread cap, default = detected logical CPU
-  count), `spinboxInt_maximum_texture_cache_size` (GB, feeds
+  count), `spinboxInt_render_autosave_interval_minutes` ("Save intermediate image every
+  (minutes)", 0-10000, 0 shown as "off"; periodic still-render autosave, see
+  [05-rendering/01-pipeline.md](../05-rendering/01-pipeline.md)), `spinboxInt_maximum_texture_cache_size` (GB, feeds
   `gTextureCache->setMaxSize()`), `comboBox_threads_priority` (rendering thread scheduling,
   parameter `threads_priority`), `spinbox_auto_refresh_period` (seconds, live-preview re-render
   cadence), `spinboxInt_logging_verbosity` (0–3, see logging section),

@@ -117,7 +117,7 @@ it into the map; duplicate insertion only logs a warning. Major commented blocks
 | nebula | `nebula_*` incl. 4 gradient strings marked `SetAsGradient` |
 | files | `file_destination`, `file_background`, `file_envmap`, `file_lightmap`, `description` |
 | objects tree | `objects_tree_enable` (definition comment documents the `node_XXXX` scheme) |
-| application (paramApp) | NetRender ports, camera movement steps, image channel quality/postfix, `auto_save_images` |
+| application (paramApp) | NetRender ports, camera movement steps, image channel quality/postfix, `auto_save_images`, `render_autosave_interval_minutes` |
 | preferences (paramApp) | `language`, `ui_style_type`, OpenCL settings (`opencl_mode`, `opencl_device_*`), navigator/randomizer quality, keyboard bindings `key_*` |
 
 Other registration functions (all in the same file) create parameter sets **lazily, per object**:
