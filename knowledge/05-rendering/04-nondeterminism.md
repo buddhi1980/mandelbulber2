@@ -122,7 +122,10 @@ double-render-baseline approach and are wired into the CLI:
   not drift when examples are added) plus one scene per fractal formula
   (`formula__<name>`, skipping `none`, `custom` and the slow `spheretreeV4/V5`). The
   smaller `CoreScenes()` list of 13 feature-covering examples is used by the lighter Qt
-  unit-test path (`--test`). The "before" build renders every scene **twice** (`NAME.png`
+  unit-test path (`--test`), whose `renderExamples()` pass iterates over the curated
+  `examples/test_examples.lst` (100 diverse scenes: all file versions 2.03-2.35, single/hybrid/
+  boolean objects, MC and classic DoF, AA, stereo, clouds/nebula/fog, custom formulas) instead of
+  the whole examples folder. The "before" build renders every scene **twice** (`NAME.png`
   and `NAME.repeat.png`) - the difference between those two renders **is that scene's
   noise baseline**. `--regression-once` renders each scene once instead, for the side whose
   noise is taken from the other build's double render.

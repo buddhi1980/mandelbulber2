@@ -79,7 +79,7 @@ Value encodings per type (from `cMultiVal::Get/Store` and `CreateOneLine`/`Decod
 | --- | --- | --- |
 | bool | `true` / `false` | parsed as `value == "true" ? "1" : "0"` |
 | int | `250` | |
-| double | `1,62382498965355` | 15 significant digits, `%L1` locale formatting — in comma locales the decimal separator in files is a comma; `everyLocaleDouble()` normalizes `.`/`,` on load |
+| double | `1,62382498965355` | 15 significant digits, `%L1` locale formatting — in comma locales the decimal separator in files is a comma; `everyLocaleDouble()` normalizes `.`/`,` on load; the reading and the writing locale are kept identical and unambiguous at startup (`UnambiguousNumberLocale()`, PR #1156) |
 | CVector3/4 | `0 0 0` | space-separated components |
 | sRGB color | `8100 7200 3e00` | three 4-digit hex numbers (16-bit components, `typeRgb` parses them with `toInt(nullptr,16)`) |
 | enumeration | `equirectangular` | stored as index through `enumLookup` |

@@ -190,7 +190,11 @@ establish the layout:
 - **Per-scene autosave** — `.autosave.fract`, recent list `files.recent`, queue
   `queue.fractlist`, resolution presets — all inside the hidden data directory.
 - **Log file** — `~/.mandelbulber_log.txt` on Unix (`mandelbulber_log.txt` on Windows),
-  overridable with `--logfilepath`; verbosity comes from the `logging_verbosity` parameter.
+  overridable with `--logfilepath`; verbosity comes from the `logging_verbosity` parameter
+  (default 1), except during startup: `InitSystem()` sets it to 3 right after (re)creating the
+  log file so its own level 1-2 messages (version, CPU count, data directories, the chosen
+  decimal point and the ambiguous-locale fallback warning) are recorded before the parameter
+  is applied.
 - **OpenCL kernel debugging** — the merged kernel source is written to
   `~/.mandelbulber/openclKernelCombined.cl` for line-accurate compiler errors.
 

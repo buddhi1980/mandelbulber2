@@ -183,7 +183,9 @@ displayed read-only in the dialog and pre-populated into the Info dock via
 
 `src/test.cpp` / `test.hpp` implement a `Test` `QObject` for the **command line** (`--test`,
 `--benchmark [difficulty] [output]`, handled in `cCommandLineInterface`), executed through
-`QTest::qExec`; it renders examples, flight/keyframe animations, image-save round-trips, netrender
+`QTest::qExec`; it renders the curated examples listed in `examples/test_examples.lst` (100 files
+selected for version/effect/object-type diversity - not the whole folder, which would exceed the
+QtTest function timeout), flight/keyframe animations, image-save round-trips, netrender
 and morph-spline checks in a scratch folder `~/.mandelbulber/.temporaryTestFolder`, with a
 `regressionScenes()` pass driven by `cRegressionTest`. These modes do not appear in the GUI
 preferences. Developer-oriented GUI options include `clang_format_path` and

@@ -36,6 +36,8 @@
 
 #include <memory>
 
+#include <QTextStream>
+
 #include "animation_flight.hpp"
 #include "animation_frames.hpp"
 #include "animation_keyframes.hpp"
@@ -97,12 +99,34 @@ void Test::renderExamplesWrapper() const
 
 void Test::renderExamples() const
 {
-	// this renders all example files in a resolution of 5x5 px
-	// and benchmarks the runtime
+	// this renders the curated examples listed in examples/test_examples.lst in a resolution of
+	// 5x5 px and benchmarks the runtime; it replaces iterating over the whole examples folder
+	// (~790 files x 3 engine passes) which exceeded the QtTest function timeout on slower machines
+	// while adding no coverage beyond the diverse selection (see the header of the list file)
 	const QString examplePath =
 		QDir::toNativeSeparators(systemDirectories.sharedDir + QDir::separator() + "examples");
-	QDirIterator it(
-		examplePath, QStringList() << "*.fract", QDir::Files, QDirIterator::Subdirectories);
+	const QString listFileName = examplePath + QDir::separator() + "test_examples.lst";
+	QStringList exampleFiles;
+	{
+		QFile listFile(listFileName);
+		QVERIFY2(listFile.open(QIODevice::ReadOnly | QIODevice::Text),
+			qPrintable(QString("cannot open test example list: %1").arg(listFileName)));
+		QTextStream in(&listFile);
+		while (!in.atEnd())
+		{
+			const QString line = in.readLine().trimmed();
+			if (line.isEmpty() || line.startsWith('#')) continue;
+			// the list stores paths relative to the examples folder, '/' separators, comments allowed
+			exampleFiles << QDir::toNativeSeparators(examplePath + QDir::separator() + line);
+		}
+	}
+	QVERIFY2(exampleFiles.size() >= 100,
+		qPrintable(QString("test example list too short: %1 entries").arg(exampleFiles.size())));
+	for (const QString &file : exampleFiles)
+	{
+		QVERIFY2(
+			QFile::exists(file), qPrintable(QString("listed test example is missing: %1").arg(file)));
+	}
 
 	std::shared_ptr<cParameterContainer> testPar(new cParameterContainer());
 	std::shared_ptr<cFractalContainer> testParFractal(new cFractalContainer());
@@ -180,10 +204,8 @@ void Test::renderExamples() const
 	}
 #endif
 
-	while (it.hasNext())
+	for (const QString &filename : exampleFiles)
 	{
-		const QString filename = it.next();
-
 		for (int repeat = 0; repeat < loopRepeats; repeat++)
 		{
 			QString cpuGpuString;

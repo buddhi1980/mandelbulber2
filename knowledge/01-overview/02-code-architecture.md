@@ -199,7 +199,8 @@ texture, perlin noise, calculate normals, object SDF. `dof.cpp` implements Monte
 `main()` (`src/main.cpp`) performs, in order:
 
 1. `QCoreApplication` + `InitSystem()` (version banner, CPU count, log file, data/shared
-   directories, language list) → `UpdateLanguage()` → **cCommandLineInterface** is always
+   directories, language list, unambiguous number locale via `UnambiguousNumberLocale()`)
+   → `UpdateLanguage()` → **cCommandLineInterface** is always
    constructed to parse `--help/--version/--nogui` early (a single settings-file argument
    just preloads the scene; multiple files, a `.fractlist` or a folder turn the run into a
    headless queue render, as do `-t`, `-b` and the `--regression-*` options).

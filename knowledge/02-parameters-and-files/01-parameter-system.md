@@ -84,10 +84,18 @@ double dVal[4]; int iVal[4]; QString sVal; enumVarType type; bool typeDefined;
 * Every `Store()` overload fills all relevant representations (int+double for scalars, 4 components
   for vectors/RGB), and the **type is fixed by the first store** (`typeDefined` guard).
 * `Store(const QString&)` is the file-loading path: it splits on spaces and parses up to 4 numeric
-  components; for `typeRgb` the components are parsed as hexadecimal.
+  components; for `typeRgb` the components are parsed as hexadecimal. Doubles are parsed with the
+  **default `QLocale`** — the same object that writes them — never with `QLocale::system()` (PR #1156,
+  fixes #976: a read/write locale mismatch zeroed values when Windows user overrides made the
+  decimal point equal to the group separator).
 * `Get(QString&)` is the file-writing path: doubles as `"%L1"` with `'g',15` (15 significant digits,
   locale decimal separator!), vectors as `"x y z"`, colors as three 4-digit hex numbers, bools as
   `"0"/"1"` (the writer converts them to `true`/`false`, see `cSettings::CreateOneLine`).
+* The number locale itself is chosen once in `InitSystem()` (`src/system.cpp`):
+  `systemData.locale = UnambiguousNumberLocale(QLocale::system(), ...)` keeps the system locale
+  unless its decimal point equals its group separator, in which case it falls back to the standard
+  CLDR format of the same language/territory, or to the C locale; it also feeds `QLocale::setDefault()`
+  (what `%L1` uses) and `systemData.decimalPoint` (what `everyLocaleDouble()` normalizes to).
 * Keyframes use `GetMultiVal()/SetMultiVal()` to copy a whole value slot between the frame's private
   container and the live one; `cParameterContainer::ResetAllToDefault()` restores
   `valueDefault`→`valueActual` per slot.

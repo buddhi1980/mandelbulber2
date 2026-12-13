@@ -220,6 +220,11 @@ bool InitSystem()
 		fclose(logfile);
 	}
 
+	// set the startup verbosity before the first WriteLog calls, otherwise they are all
+	// suppressed (loggingVerbosity starts at zero); it is overwritten in main() from the
+	// "logging_verbosity" parameter once the settings containers are initialized
+	systemData.loggingVerbosity = 3;
+
 	out << "Mandelbulber " << MANDELBULBER_VERSION_STRING << "\n";
 	out << "Log file name: " << systemData.logfileName << "\n";
 	;
@@ -297,7 +302,8 @@ bool InitSystem()
 
 	// get number of columns of console
 	systemData.terminalWidth = 80;
-	systemData.loggingVerbosity = 3;
+	// loggingVerbosity is initialized earlier, right after the log file is created,
+	// so that the startup messages in InitSystem are actually written to it
 	systemData.settingsLoadedFromCLI = false;
 	systemData.globalStopRequest = false;
 	systemData.isOutputTty = IsOutputTty();
