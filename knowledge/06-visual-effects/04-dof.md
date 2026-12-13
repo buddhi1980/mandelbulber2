@@ -171,6 +171,17 @@ where `hdr_blur_intensity` (default 0.1) controls how peaked/soft the glow is an
 L516-518) and first in the OpenCL post-filter loop. Runs on the pre-tonemap float channel,
 so it glows from overbright pixels only in the visible result sense.
 
+**"Without DOF" optional image channel (PR #1146).** The image from before the DoF blur can be
+saved next to the main file as the `without_dof_channel` optional image channel (app parameters
+`without_dof_channel_enabled/_quality/_postfix`, default postfix `_nodof`). The flag
+`sImageOptional::optionalWithoutDof` is set in `cRenderJob::Init()` only when the channel is
+enabled, DoF is on, it is not Monte-Carlo DoF (that path has no pre-blur image) and it is not
+two-pass red-cyan stereo (mixed from two renders). Both engines copy `postImageFloat`/alpha
+before blurring (`StoreImageWithoutDof` in `RenderDOF`/`RenderDOFWithOpenCl`), and post filters
+running after DoF (HDR blur, chromatic aberration) are applied to the copy too, so it matches a
+render with DoF off. Verified: on OpenCL the copy is bit-identical to a DoF-off render; on CPU
+within the AA-noise floor.
+
 **Absent.** Motion blur (no `motionBlur`/`motion_blur` anywhere), vignette (no vignetting
 code), lens distortion, god rays, iris shapes/blade diffraction - not implemented.
 

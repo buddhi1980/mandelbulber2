@@ -94,7 +94,7 @@ Options in the panel (each widget is an automated widget bound to a parameter):
 
 | Group | Widgets |
 | --- | --- |
-| Optional channels | enable checkboxes + quality combos + filename postfixes for: color, alpha, zbuffer, normal, normalWorld, specular, diffuse, world, shadow, GI, not-denoised (`ImageFileSave::ImageChannelNames()`); "save channels in separate folders"; quality = 8/16/32 bit (`enumImageChannelQualityType`) |
+| Optional channels | enable checkboxes + quality combos + filename postfixes for: color, alpha, zbuffer, normal, normalWorld, specular, diffuse, world, shadow, GI, not-denoised, without-DOF (`ImageFileSave::ImageChannelNames()`); "save channels in separate folders"; quality = 8/16/32 bit (`enumImageChannelQualityType`) |
 | Z-buffer | invert, logarithmic, constant-range with min/max depth |
 | Extra | append alpha PNG/JXL, linear color space, alpha enabled |
 | JPEG | quality (`jpeg_quality`) |

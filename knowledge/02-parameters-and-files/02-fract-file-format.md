@@ -220,7 +220,11 @@ image also writes a condensed `.fract` sidecar next to it.
 * Command line: `mandelbulber2 file.fract` loads through the same `cSettings` path
   (`src/command_line_interface.cpp`, which also supports passing the whole settings text on stdin,
   `--touch` to rewrite/re-save a file, and `-O "KEY=VALUE#KEY=VALUE"` overrides applied after
-  decoding).
+  decoding). CLI gotchas (verified 2.35): only the **last** `-O` option occurrence is read
+  (`parser.value()`, so chain several overrides inside one `-O` separated by `#`); bool parameters
+  must be given as `1`/`0` - `-O "flag=true"` was verified to act as *false* (only `#`-separated
+  `1` enables); for `-K`/flight animation `-o` is concatenated verbatim with the frame name, so
+  the folder path **must end with `/`**.
 
 ## See also
 

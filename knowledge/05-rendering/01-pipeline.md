@@ -205,9 +205,13 @@ over per-format savers (`ImageFileSavePNG/JPG/TIFF/JXL/HDR/EXR`). Supported
 `enumImageFileType`: **PNG=0, JPG=1, EXR=2, TIFF=3, JXL=4, HDR=5** (no WEBP in this tree).
 `SaveImage()` (`src/files.cpp`) iterates the **content channels** -
 `color, alpha, zbuffer, normal, specular, diffuse, world, normalWorld, shadow_channel,
-gi_channel, not_denoised_channel` - each with a quality of
+gi_channel, not_denoised_channel, without_dof_channel` - each with a quality of
 **8/16/32 bit/channel** (`enumImageChannelQualityType`) and a filename postfix, driven by
-app parameters like `color_enabled`, `zbuffer_quality`, `normal_postfix`. Format-specific
+app parameters like `color_enabled`, `zbuffer_quality`, `normal_postfix`. Unlike the float-map
+channels, `without_dof_channel` is an RGB(+alpha) colour image: the savers reuse the colour
+channel code on a temporary image compiled from `cImage` pre-DoF buffers
+(`CreateImageWithoutDof()`); EXR writes it as a `nodof.R/G/B` layer, HDR as its own file
+(PR #1146). Format-specific
 notes: PNG via custom libpng writer (`png_calls.c`, 8/16-bit, optional alpha,
 `png_compression_level`, `append_alpha_png`, `linear_colorspace`), JPG via Qt
 (`jpeg_quality`), EXR via OpenEXR (float), TIFF via libtiff, JXL via libjxl with
