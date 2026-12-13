@@ -75,7 +75,7 @@ against `iteration_fog_color_1_maxiter` / `..._2_maxiter` across the three
 pushed with `iteration_fog_brightness_boost`. `iteration_fog_shadows` (default true) routes
 its illumination through shadow rays; iteration fog also feeds AO and shadow-ray opacity
 (soft volumetric self-shadowing - `shader_ambient_occlusion.cpp` L85-89,
-`shader_aux_shadow.cpp` L156). Main keys at `src/initparameters.cpp` L266-277.
+`shader_aux_shadow.cpp` ~L164). Main keys at `src/initparameters.cpp` L266-277.
 
 ## Basic fog and glow
 
@@ -111,7 +111,7 @@ the volumetric march steps near cloud edges (`clouds_DE_multiplier`, `clouds_DE_
 mixes unshadowed ambient, color from `clouds_color`); when `clouds_cast_shadows` is off,
 a cheap finite-difference of `CloudOpacity` builds a normal-like `deltaCloud` for
 wrap shading (L283-320). Shadow rays integrate clouds when the flag is on
-(`shader_aux_shadow.cpp` L213). Key defaults: L279-302 of `src/initparameters.cpp`.
+(`shader_aux_shadow.cpp` ~L221). Key defaults: L279-302 of `src/initparameters.cpp`.
 `clouds_primitive` restricts clouds to one primitive **on the OpenCL path only** (passed
 via `opencl_dynamic_data.cpp` L593-596; the CPU equivalents are commented-out FIXMEs).
 

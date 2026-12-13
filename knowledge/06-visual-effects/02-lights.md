@@ -193,6 +193,15 @@ accumulating opacity `totalOpacity += (1-totalOpacity)*opacity` per step:
   pass through the first object and uses transparency/inside-coloring opacity instead.
 - Volumetric media along the shadow ray (iteration fog, distance fog, clouds, plain fog with
   `fog_cast_shadows`) also attenuate it; that is why soft-shadow mode is skipped in those cases.
+- Detail size passed to `CalculateDistance` (PR #1154, issue #966): ordinary shadows keep the
+  caller's `input.distThresh` (threshold taken at the surface hit point), but in the per-point
+  volumetric branch (iteration fog, `light->volumetric`, `distanceFogShadows`, clouds,
+  `goThrough`) the per-sample `CalcDistThresh(point2)` is used as the detail size too - mirroring
+  the primary ray marching and the OpenCL `AuxShadow`. This matters because a boolean SUB cut
+  clamps the DE inside the cut-out to `1.5 * detailSize`
+  ([Object tree](../04-objects/01-object-tree.md)): with a stale start-point threshold, samples
+  far from the camera read the clamped "empty" distance as a hit, and the invisible cutter cast
+  false volumetric shadows on the CPU.
 
 ## Fake lights (procedural orbit-trap lights)
 

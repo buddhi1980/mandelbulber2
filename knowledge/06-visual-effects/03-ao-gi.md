@@ -165,7 +165,7 @@ and emissive luminosity feeding the GI bounces. See [Materials](../04-objects/03
   (`src/marchingcubes.cpp`), unrelated to shading.
 - **Subsurface scattering shader** - the material flag `subsurface_scattering`
   (`src/material.h` L184) only lets shadow rays pass through the object
-  (`shader_aux_shadow.cpp` L127 `goThrough`), i.e. "translucent shadows".
+  (`shader_aux_shadow.cpp` ~L135 `goThrough`), i.e. "translucent shadows".
   `iridescence_subsurface_thickness` belongs to the thin-film iridescence model, not SSS.
 - **Caustics** - no caustics path exists. The word appears only as the default projection
   texture file name `water_caustics.jpg` for lights (`src/initparameters.cpp` L1975-1977);
