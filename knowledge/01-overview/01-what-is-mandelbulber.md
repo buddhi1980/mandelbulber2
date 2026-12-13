@@ -14,9 +14,15 @@ fully shaded raster image plus optional auxiliary channels (normals, positions, 
 global illumination), which makes it possible to produce still pictures, animations, stereo
 pairs and even exported geometry from purely mathematical definitions.
 
-The current version is **2.35**, defined in `src/system.hpp`
-(`MANDELBULBER_VERSION` / `MANDELBULBER_VERSION_STRING`) and mirrored in
-`qmake/common.pri` (`VERSION = 2.35`).
+The current version is **2.36-dev**, defined in `src/system.hpp`
+(`MANDELBULBER_VERSION 2.36` / `MANDELBULBER_VERSION_STRING "2.36-dev"`) and mirrored in
+`qmake/common.pri` (`VERSION = 2.36`) and `msvc/mandelbulber2.rc`. The `-dev` suffix is dropped
+only at release time (see the `release: bump version to 2.35` commit); release also bumps the
+OpenCL engine defines (`opencl/engines/*.cl`, forcing kernel recompilation), `Setup.iss`, the
+win64 `.pro`, the metainfo AppRelease entry and NEWS. The numeric `MANDELBULBER_VERSION` is what
+settings files get as their `# version` header and what the file-version compatibility checks
+compare against, so `.fract` files written during a development cycle already stamp the plain
+release number (e.g. `2.36`).
 
 ## What the program produces
 
