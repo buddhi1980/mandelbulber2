@@ -86,6 +86,16 @@ generates temporary `lightPoint` sources: each is placed by rejection sampling a
 `random_lights_distribution_center`/`..._distribution_radius`, retrying until the scene distance
 function reports a free point within `random_lights_max_distance_from_fractal` (radius grows 1%
 every 100 trials). Intensity is pre-multiplied by the squared distance so decay cancels.
+
+The shape of the sampling volume is set by `random_lights_distribution_shape`
+(`cLights::enumRandomLightsDistributionShape`, PR #1148): 0 `cube` (the historical
+behaviour, a `[-1, 1]^3` box scaled by the distribution radius), 1 `sphere` (radius 1),
+2 `cylinder` (radius 1 around the Z axis, z in [-1, 1]) or 3 `torus` (ring radius 1 in the XY
+plane around Z, tube radius = `random_lights_distribution_minor_radius`, a ratio 0.001-1, default
+0.25). `cLights::RandomPointInDistributionVolume()` draws a uniform point from the enclosing box
+and rejects it until it lies inside the shape, which keeps the density uniform over the volume;
+the cube path consumes exactly three random values per trial, so old scenes reproduce identical
+light positions. The torus rejection loop is capped at 100000 trials.
 Coloring follows `random_lights_coloring_type` (`cLights::enumRandomLightsColoringType`):
 
 | Value | Name | Behavior |
