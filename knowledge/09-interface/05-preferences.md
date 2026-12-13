@@ -97,7 +97,9 @@ What actually happens, in order (see `src/main.cpp`):
 3. Application settings are loaded from the INI file
    `~/.mandelbulber/mandelbulber_<versionInt>.ini` (version 2.35 → `mandelbulber_235.ini`;
    `sSystem::GetIniFile()` falls back to copying the newest older INI ≥ 2.12). Only `paramApp`
-   parameters persist there (`InitParams` marks language, skins, paths, OpenCL, keys, etc.).
+   parameters persist there (`InitParams` marks language, skins, paths, OpenCL, keys, etc. —
+   including `favourite_formulas`, which has no dialog widget and is toggled from the formula
+   combo box context menu, see [Formula library](../03-fractal-core/02-formula-library.md)).
 4. `CreateDefaultFolders` → CLI parsing → `cInterface::ShowUi()` → containers synchronized from
    `gPar`. Then **auto-recovery**: `cInterface::AutoRecovery()` checks
    `~/.mandelbulber/.autosave.fract`; if it exists (previous run crashed — normal quit deletes the

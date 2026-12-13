@@ -86,7 +86,9 @@ what keeps the orbit moving.
 Transforms", "R Power Transforms", "Rotation Transforms", "Scale Transforms", "Trig
 Transforms", "Spherical Transforms", "Surf Transforms"; the combo box shows the same headings,
 inserted by `cFractalObject::Init()` via `insertHeader`, rendered by
-`cFormulaComboBox::populateItemsFromFractalList`):
+`cFormulaComboBox::populateItemsFromFractalList` — with a pinned `*** Favourites ***` block
+placed after "None"/"Custom OpenCL formula" when the user marked favourites
+(see [Formula library](02-formula-library.md))):
 
 | Category | Representative enum values (`nameInComboBox`) | What they do |
 | --- | --- | --- |

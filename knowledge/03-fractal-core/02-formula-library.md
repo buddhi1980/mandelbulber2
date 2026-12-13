@@ -126,7 +126,10 @@ shows "Fractal ui file can't be loaded". The "formula" selector itself is
 per-formula icons from `formula/img` and autocompletion; `populateItemsFromFractalList()`
 adds bold non-selectable section headers + separators (from the `insertHeader` list in
 `qt/fractal_object.cpp::Init()`) and, with `ui_colorize`, tints each section with colors
-derived from `ui_colorize_random_seed`.
+derived from `ui_colorize_random_seed`. It also caches its arguments (`fractalList`,
+`headerList`, `colorSeed`) so the list can be rebuilt when favourites change, and calls
+`InsertFavourites()` to place the pinned `*** Favourites ***` block near the top of the list
+(see "Selecting a formula in the UI" below).
 
 ## How formula parameters flow
 
@@ -233,6 +236,18 @@ subject of [Fusions and sequences](03-fusions-and-sequences.md); user-written GP
 3. The combo remembers the container default (reset via `pushButton_reset_formula` /
    `resetToDefault()`), and the "Don't add global C constant" checkbox label is switched
    according to the formula's `cpixelAddition` flag.
+4. **Favourite formulas:** right-clicking any `cFormulaComboBox` offers *Add to favourites* /
+   *Remove from favourites* next to the *Reset to default* entry (no such action for "None").
+   Favourites are stored as comma-separated internal formula names in the app-scoped parameter
+   `favourite_formulas` (`src/initparameters.cpp`) — persisted in the INI program settings,
+   with no control in the preferences dialog. `InsertFavourites()` lists them as duplicate
+   entries (same item data, so selecting one sets the same formula) under a bold, disabled
+   `*** Favourites ***` header placed right after "None" and "Custom OpenCL formula", behind
+   a separator; unknown names are silently skipped. Toggling a favourite rebuilds every live
+   combo box (`cFormulaComboBox::instances` / `RefreshItems()`), keeping each selection
+   without emitting a change signal, and `resetToDefault()` maps the default formula id to a
+   row via `findData()` so it is index-proof against the inserted section. With no favourites
+   the list is identical to the plain layout.
 
 ## See also
 

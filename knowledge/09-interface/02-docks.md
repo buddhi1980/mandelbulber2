@@ -45,7 +45,8 @@ editor for the selected node is built dynamically (`buildFractalEditor`, `buildP
 `qt/objects_tree_widget.cpp`):
 
 - fractal nodes embed **`cFractalObject`** (`qt/fractal_object.ui`): formula combo
-  (`cFormulaComboBox comboBox_formula`), `formula_iterations` ("Iterations"),
+  (`cFormulaComboBox comboBox_formula`, editable/searchable, with a right-click menu to pin
+  favourite formulas at the top of the list), `formula_iterations` ("Iterations"),
   `formula_start_iteration`, stop iteration, formula weight, reset-formula button, and the
   formula-specific parameter frame loaded per formula; for standalone fractals also
   `cGeneralObjectParameters` (material, transform, smooth DE combine) and
