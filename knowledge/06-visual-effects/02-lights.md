@@ -88,7 +88,7 @@ function reports a free point within `random_lights_max_distance_from_fractal` (
 every 100 trials). Intensity is pre-multiplied by the squared distance so decay cancels.
 
 The shape of the sampling volume is set by `random_lights_distribution_shape`
-(`cLights::enumRandomLightsDistributionShape`, PR #1148): 0 `cube` (the historical
+(`cLights::enumRandomLightsDistributionShape`, new in 2.36, PR #1148): 0 `cube` (the historical
 behaviour, a `[-1, 1]^3` box scaled by the distribution radius), 1 `sphere` (radius 1),
 2 `cylinder` (radius 1 around the Z axis, z in [-1, 1]) or 3 `torus` (ring radius 1 in the XY
 plane around Z, tube radius = `random_lights_distribution_minor_radius`, a ratio 0.001-1, default

@@ -13,7 +13,9 @@ chapters for interactive features (camera, animation, UI).
 
 Conventions used throughout:
 
-- Statements describe the code as of Mandelbulber **2.35** (master branch, December 2026).
+- Statements describe the code as of Mandelbulber **2.36** development (master branch after the
+  2.35 release, December 2026; the version string in `src/system.hpp` still reads "2.35" until the
+  release-time bump, but features merged to master are slated for 2.36).
 - Real class, parameter and enum names are used (`cRenderJob`, `params::enumAOMode`, ...).
   Where a plausible-sounding name does **not** exist in the sources (a common source of
   folklore about this program), the documents call that out explicitly — e.g. there is no
