@@ -83,7 +83,7 @@ void RenderWindow::slotImportOldSettings()
 		gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::write);
 		gMainInterface->ComboMouseClickUpdate();
 		systemData.lastSettingsFile = filename;
-		setWindowTitle(QString("Mandelbulber (") + filename + ")");
+		setWindowTitle(QString(MANDELBULBER_TITLE) + " (" + filename + ")");
 	}
 }
 
@@ -110,7 +110,7 @@ void RenderWindow::slotImportMandelbulb3dSettings()
 	//		gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::write);
 	//		gMainInterface->ComboMouseClickUpdate();
 	//		systemData.lastSettingsFile = filename;
-	//		setWindowTitle(QString("Mandelbulber (") + filename + ")");
+	//		setWindowTitle(QString(MANDELBULBER_TITLE) + " (" + filename + ")");
 	//	}
 }
 
@@ -498,7 +498,7 @@ void RenderWindow::slotMenuLoadSettingsFromFile(QString fileName)
 	gMainInterface->ComboMouseClickUpdate();
 	systemData.lastSettingsFile = fileName;
 	SaveSettingsToRecent(fileName);
-	setWindowTitle(QString("Mandelbulber (") + fileName + ")");
+	setWindowTitle(QString(MANDELBULBER_TITLE) + " (" + fileName + ")");
 	gFlightAnimation->RefreshTable();
 	gKeyframeAnimation->RefreshTable();
 	showDescriptionPopup();
@@ -526,7 +526,7 @@ void RenderWindow::slotMenuLoadSettingsFromClipboard()
 
 		gMainInterface->ComboMouseClickUpdate();
 		systemData.lastSettingsFile = "from clipboard";
-		setWindowTitle(QString("Mandelbulber (") + "from clipboard" + ")");
+		setWindowTitle(QString(MANDELBULBER_TITLE) + " (from clipboard)");
 		gFlightAnimation->RefreshTable();
 		gKeyframeAnimation->RefreshTable();
 		gMainInterface->ReEnablePeriodicRefresh();
@@ -849,7 +849,7 @@ void RenderWindow::slotMenuSaveSettings()
 		parSettings.SaveToFile(filename);
 		systemData.lastSettingsFile = filename;
 		SaveSettingsToRecent(filename);
-		setWindowTitle(QString("Mandelbulber (") + filename + ")");
+		setWindowTitle(QString(MANDELBULBER_TITLE) + " (" + filename + ")");
 
 		// QString hash = parSettings.GetHashCode();
 		// cThumbnail thumbnail(gPar, gParFractal, 200, 200);

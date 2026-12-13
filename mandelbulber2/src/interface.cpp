@@ -72,6 +72,7 @@
 #include "rendering_configuration.hpp"
 #include "scripts.h"
 #include "settings.hpp"
+#include "system.hpp"
 #include "synchronize_interface.hpp"
 #include "system_data.hpp"
 #include "trace_behind.h"
@@ -239,7 +240,8 @@ void cInterface::ShowUi()
 	progressBarFrameInternal->setLayout(progressBarLayout);
 	mainWindow->ui->statusbar->addPermanentWidget(progressBarFrameInternal);
 
-	mainWindow->setWindowTitle(QString("Mandelbulber (") + systemData.lastSettingsFile + ")");
+	mainWindow->setWindowTitle(
+		QString(MANDELBULBER_TITLE) + " (" + systemData.lastSettingsFile + ")");
 
 #ifndef USE_EXR
 	{
