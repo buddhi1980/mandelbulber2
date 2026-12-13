@@ -15,6 +15,14 @@ There is no separate "welcome dialog" in the current tree — a grep for `welcom
 ([05-preferences.md](05-preferences.md)): default folders are created, the language defaults to the
 system locale, and default/example settings are loaded (auto-recovery aside).
 
+The title bar shows the program name with the version (`MANDELBULBER_TITLE`, i.e.
+`"Mandelbulber " + MANDELBULBER_VERSION_STRING`) followed by the current settings file in
+parentheses - e.g. `Mandelbulber 2.36-dev (scene.fract)` or `(from clipboard)`. All six
+`setWindowTitle()` call sites (`interface.cpp` at startup, `render_window_menu.cpp` on
+load/save/import/clipboard, `render_window_slots.cpp` on preset load) build it from that macro, so
+dropping the `-dev` suffix at a release bump changes the title automatically. The initial
+`windowTitle` in `render_window.ui` is overridden before the window is shown.
+
 ## Window anatomy
 
 `render_window.ui` defines a `QMainWindow` with:
