@@ -98,6 +98,8 @@ class SlotData:
 		self.formula = None  # None means not set in the file
 		self.enable = None  # None means not set in the file (default true)
 		self.enable_source = ''
+		# enable source precedence: 0 unset, 1 [fractal_N] section, 2 top level
+		self.enable_priority = 0
 		self.params = set()  # formula parameters set for this slot (names without _N)
 
 	def formula_id(self, slot):
@@ -166,24 +168,29 @@ def parse_file(path):
 			base, _, index = name.rpartition('_')
 			if base in LEGACY_PER_FRACTAL_PARAMS and index.isdigit() \
 					and 1 <= int(index) <= MAX_LEGACY_FRACTALS:
-				assign_slot_param(fract.slot(int(index)), base, value, name)
+				assign_slot_param(fract.slot(int(index)), base, value, name, True)
 		elif section is not None:
 			match = FRACTAL_SECTION_RE.match(section)
 			if match:
 				assign_slot_param(fract.slot(int(match.group(1))), name, value,
-					'[{}] {}'.format(section, name))
+					'[{}] {}'.format(section, name), False)
 		# [description], [keyframes], [frames] and other sections are not relevant
 	if fract.version is None:
 		raise ValueError('no "# version" line')
 	return fract
 
 
-def assign_slot_param(slot, name, value, source):
+def assign_slot_param(slot, name, value, source, from_main):
 	if name == 'formula':
 		slot.formula = parse_int(value)
 	elif name == 'fractal_enable':
-		slot.enable = parse_bool(value)
-		slot.enable_source = source
+		# mirrors cObjectsTreeMigrator::GetFractalEnableFlag(): a top level
+		# fractal_enable_N wins over a fractal_enable inside [fractal_N]
+		priority = 2 if from_main else 1
+		if priority >= slot.enable_priority:
+			slot.enable = parse_bool(value)
+			slot.enable_source = source
+			slot.enable_priority = priority
 	if name not in NON_FORMULA_PARAMS:
 		slot.params.add(name)
 
