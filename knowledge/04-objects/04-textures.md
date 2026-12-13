@@ -78,6 +78,16 @@ off, 1 = full; the "inverse" weight `1-intensity` blends with the flat material 
 `transparency*_intensity_vol` variants exist for the volumetric pass. Default file paths point into
 the shared `textures/` folder (`InitMaterialParams`, `src/initparameters.cpp`).
 
+The luminosity slot additionally supports a masking mode (`matN_luminosity_texture_multiply`,
+bool, default off; PR #1147): instead of the default additive blend
+(`base + tex * intensity`), the texture is multiplied with the luminosity colour or gradient —
+`base * (tex * intensity + (1 - intensity))` — so dark texture areas extinguish the emission
+(same scheme as the colour channel). The flag is applied in `ObjectShader`
+(`src/shader_object.cpp` and `opencl/engines/shader_object.cl`) only when a luminosity texture
+is loaded, and reaches the GPU kernel through `sMaterialCl::luminosityTextureMultiply`
+(`opencl/material_cl.h`, a hand-maintained header); the checkbox lives in the material editor
+texture group (`qt/material_editor.ui`).
+
 ## Mapping modes
 
 `texture::enumTextureMapping` (`src/texture_enums.hpp`) — exactly four modes, per material
