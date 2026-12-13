@@ -31,9 +31,11 @@ constructor) tries in order:
 
 File resolution before loading: NetRender client receives the file from the server
 (`gNetRender->GetFileFromNetRender`); otherwise `AnimatedFileName()` expands frame numbers,
-`FilePathHelperTextures()` resolves relative names against the shared/user textures folders, and
-http(s) URLs are fetched/cached by `cResourceHttpProvider`. `FromQByteArray()` builds a texture
-from network data.
+`FilePathHelperTextures()` resolves relative names against the shared/user textures folders -
+except `http://`/`https://` values, which it returns unchanged (PR #1155; converting them to
+native separators broke them on Windows, and the alternate-path search could silently substitute
+a local file that happens to have the same name) - and such URLs are then fetched/cached by
+`cResourceHttpProvider`. `FromQByteArray()` builds a texture from network data.
 
 Sampling quality: `Pixel(x, y, pixelSize)` wraps coordinates (`WrapInt` — repeating addressing),
 selects a **mipmap level** (`CreateMipMaps()`, halving pyramid; pixelSize ~ texel footprint, used

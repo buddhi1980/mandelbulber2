@@ -17,6 +17,11 @@ Two root locations are resolved at startup (`InitSystem`, `src/system.cpp` ~L80-
   startup log prints "Program data files directory ..." (also used by the PR-testing workflow).
   On this development machine `/usr/share/mandelbulber2/*` are symlinks into the git tree
   (`formula`, `opencl`, `language`, `doc`, `data`, `examples`, ...), so repo edits are live.
+  The symlinks resolve to the MAIN tree for every binary on the machine, including ones built
+  from a git worktree - which is why PR testing must always stage a self-contained install
+  (`make install INSTALL_ROOT=/tmp/pr-<N>-install`) instead of running the worktree build
+  directly; otherwise the branch's C++ is paired with main-tree `.cl`/formula data and GPU
+  renders can be corrupted by struct mismatches (observed while testing PR #1155).
 - **User data** - `~/mandelbulber` (public: settings/images/materials/animation/gradients/history
   folders) and hidden `~/.mandelbulber` (queue, toolbar copies, httpCache, thumbnails, undo,
   autosave `.autosave.fract`, recent files, netrender, openclTemp/customFormulas/openclCache,
@@ -45,7 +50,13 @@ Two root locations are resolved at startup (`InitSystem`, `src/system.cpp` ~L80-
   a texture, sound/audio track or file-select path is actually a URL, it downloads it once into
   the hidden `httpCache` folder (filename = hash of the URL) and substitutes the local path
   (`cacheAndGetFilename`; callers: `src/texture.cpp` L78, `src/audio_track_collection.cpp` L207,
-  `qt/file_select_widget.cpp` L151).
+  `qt/file_select_widget.cpp` L151). The download loop listens on `QNetworkReply::errorOccurred`
+  (Qt >= 5.15; the old Qt 5 `error()` signal does not exist in Qt 6 and printed a connect warning
+  on every download - fixed in PR #1155). `FilePathHelperTextures()` passes `http(s)://` values
+  through untouched, so a URL is never replaced by a same-named local file (also PR #1155). On
+  Windows the build must ship a TLS plugin (`qschannelbackend.dll`, Schannel-based, added to the
+  MSVC output and the installer in PR #1155), otherwise https downloads fail with "No functional
+  TLS backend was found".
 - **`cFileDownloader`** (`src/file_downloader.*`) can fetch a remote file *list* into a folder
   (it was used for the "load missing thumbnails from `cdn.mandelbulber.org`" button), but its
   only reference today is commented out in `qt/preferences_dialog.cpp` (~L289) - effectively

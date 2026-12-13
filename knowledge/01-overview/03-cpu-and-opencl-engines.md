@@ -290,6 +290,12 @@ but no code path currently acts on it.
   symlinked into the working tree, editing a `.cl` or a `formula/opencl/*.cl` file changes the
   next render immediately. Only C++ changes need `make`. Custom formula code changes are detected
   via the appended MD4 hash comment.
+- **Code and data must come from the same tree**: the `.cl` structs (`material_cl.h`,
+  `shader_input_data_cl.h`, ...) are filled by matching C++ structs, so a binary must see the
+  `.cl`/formula data of its own branch. The `/usr/share/mandelbulber2` symlinks always point at
+  the main tree, so binaries built elsewhere (e.g. a PR worktree) silently pair old/new halves
+  and produce corrupted GPU renders. For PR testing this is why `make install
+  INSTALL_ROOT=/tmp/pr-<N>-install` staging is mandatory - see AGENTS.md.
 - **OpenCL is optional**: without `USE_OPENCL` (or with `opencl_enabled=false` / `opencl_mode=0`)
   the whole GPU branch compiles away or is skipped at runtime, the GPU preferences tab is removed,
   the navigation combo is disabled; thumbnails (`thumbnails_with_opencl`), quick previews
