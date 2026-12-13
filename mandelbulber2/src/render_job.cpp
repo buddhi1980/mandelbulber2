@@ -172,6 +172,15 @@ bool cRenderJob::Init(enumMode _mode, const cRenderingConfiguration &config)
 		imageOptional.optionalGlobalIlluination = paramsContainer->Get<bool>("gi_channel_enabled");
 		imageOptional.optionalNotDenoised = paramsContainer->Get<bool>("not_denoised_channel_enabled");
 
+		// the image from before the DOF effect exists only for the DOF post effect
+		// (a red-cyan stereo image is mixed from two renders, so it has no single image without DOF)
+		bool twoPassStereo = false;
+		GetNumberOfRepeatsOfStereoLoop(&twoPassStereo);
+		imageOptional.optionalWithoutDof = paramsContainer->Get<bool>("without_dof_channel_enabled")
+																			 && paramsContainer->Get<bool>("DOF_enabled")
+																			 && !paramsContainer->Get<bool>("DOF_monte_carlo")
+																			 && !twoPassStereo;
+
 		// FIXME: option for optionalNormal (denoiser)
 		imageOptional.optionalNormalWorld = true;
 	}
@@ -1089,6 +1098,13 @@ void cRenderJob::RenderPostFiltersWithOpenCl(std::shared_ptr<sParamRender> param
 					{
 						gOpenCl->openclEngineRenderPostFilter->PreAllocateBuffers(paramsContainer);
 						gOpenCl->openclEngineRenderPostFilter->CreateCommandQueue();
+						if (image->GetImageOptional()->optionalWithoutDof)
+						{
+							// the image without DOF gets the filter first, so the main image is shown at the end
+							image->SwapImageWithoutDof();
+							gOpenCl->openclEngineRenderPostFilter->Render(image, renderData->stopRequest);
+							image->SwapImageWithoutDof();
+						}
 						*result = gOpenCl->openclEngineRenderPostFilter->Render(image, renderData->stopRequest);
 					}
 					else
@@ -1113,6 +1129,8 @@ void cRenderJob::RenderDOFWithOpenCl(std::shared_ptr<sParamRender> params, bool 
 	{
 		if (params->DOFEnabled && !params->DOFMonteCarlo)
 		{
+			if (image->GetImageOptional()->optionalWithoutDof) image->StoreImageWithoutDof();
+
 			connect(gOpenCl->openclEngineRenderDOF, SIGNAL(updateImage()), this, SIGNAL(updateImage()));
 			connect(gOpenCl->openclEngineRenderDOF,
 				SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)), this,
@@ -1337,6 +1355,9 @@ void cRenderJob::RefreshPostEffects()
 			}
 		}
 
+		// also when DOF was switched off, so that no image from an older refresh is saved
+		if (image->GetImageOptional()->optionalWithoutDof) image->StoreImageWithoutDof();
+
 		if (paramsContainer->Get<bool>("DOF_enabled"))
 		{
 			if (paramsContainer->Get<bool>("opencl_enabled")
@@ -1412,6 +1433,13 @@ void cRenderJob::RefreshPostEffects()
 					{
 						gOpenCl->openclEngineRenderPostFilter->PreAllocateBuffers(paramsContainer);
 						gOpenCl->openclEngineRenderPostFilter->CreateCommandQueue();
+						if (image->GetImageOptional()->optionalWithoutDof)
+						{
+							// the image without DOF gets the filter first, so the main image is shown at the end
+							image->SwapImageWithoutDof();
+							gOpenCl->openclEngineRenderPostFilter->Render(image, stopRequest);
+							image->SwapImageWithoutDof();
+						}
 						gOpenCl->openclEngineRenderPostFilter->Render(image, stopRequest);
 					}
 					else
@@ -1437,6 +1465,13 @@ void cRenderJob::RefreshPostEffects()
 				QObject::connect(hdrBlur.get(),
 					SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)), this,
 					SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)));
+				if (image->GetImageOptional()->optionalWithoutDof)
+				{
+					// the image without DOF gets the same effect
+					image->SwapImageWithoutDof();
+					hdrBlur->Render(stopRequest);
+					image->SwapImageWithoutDof();
+				}
 				hdrBlur->Render(stopRequest);
 			}
 		}

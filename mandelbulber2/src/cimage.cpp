@@ -101,6 +101,8 @@ cImage::cImage(cImage &source)
 	shadows = source.shadows;
 	globalIllumination = source.globalIllumination;
 	notDenoised = source.notDenoised;
+	postImageFloatWithoutDof = source.postImageFloatWithoutDof;
+	alphaBuffer16WithoutDof = source.alphaBuffer16WithoutDof;
 
 	previewAllocated = false;
 	imageWidget = nullptr;
@@ -156,6 +158,11 @@ bool cImage::AllocMem()
 				if (opt.optionalShadows) shadows.resize(width * height);
 				if (opt.optionalGlobalIlluination) globalIllumination.resize(width * height);
 				if (opt.optionalNotDenoised) notDenoised.resize(width * height);
+				if (opt.optionalWithoutDof)
+				{
+					postImageFloatWithoutDof.resize(width * height);
+					alphaBuffer16WithoutDof.resize(width * height);
+				}
 
 				ClearImage();
 			}
@@ -266,6 +273,11 @@ void cImage::ClearImage()
 	if (opt.optionalGlobalIlluination)
 		std::fill(globalIllumination.begin(), globalIllumination.end(), sRGBFloat());
 	if (opt.optionalNotDenoised) std::fill(notDenoised.begin(), notDenoised.end(), sRGBFloat());
+	if (opt.optionalWithoutDof)
+	{
+		std::fill(postImageFloatWithoutDof.begin(), postImageFloatWithoutDof.end(), sRGBFloat());
+		std::fill(alphaBuffer16WithoutDof.begin(), alphaBuffer16WithoutDof.end(), 0);
+	}
 
 	for (quint64 i = 0; i < quint64(width) * quint64(height); ++i)
 		zBuffer[i] = float(1e20);
@@ -301,6 +313,8 @@ void cImage::FreeImage()
 	shadows.clear();
 	globalIllumination.clear();
 	notDenoised.clear();
+	postImageFloatWithoutDof.clear();
+	alphaBuffer16WithoutDof.clear();
 
 	gammaTable.clear();
 	gammaTablePrepared = false;
@@ -497,6 +511,8 @@ int cImage::GetUsedMB() const
 
 	optionalSize +=
 		optionalChannels * width * height * (sizeof(sRGBFloat) + sizeof(sRGB16) + sizeof(sRGB8));
+	if (opt.optionalWithoutDof)
+		optionalSize += width * height * (sizeof(sRGBFloat) + sizeof(quint16));
 
 	mb = (zBufferSize + alphaSize16 + alphaSize8 + image16Size + image8Size + imageFloatSize * 2
 				 + colorSize + opacitySize + optionalSize)
@@ -1266,6 +1282,13 @@ void cImage::GetStereoLeftRightImages(std::shared_ptr<cImage> left, std::shared_
 					left->notDenoised[ptrNew] = notDenoised[ptrLeft];
 					right->notDenoised[ptrNew] = notDenoised[ptrRight];
 				}
+				if (opt.optionalWithoutDof)
+				{
+					left->postImageFloatWithoutDof[ptrNew] = postImageFloatWithoutDof[ptrLeft];
+					right->postImageFloatWithoutDof[ptrNew] = postImageFloatWithoutDof[ptrRight];
+					left->alphaBuffer16WithoutDof[ptrNew] = alphaBuffer16WithoutDof[ptrLeft];
+					right->alphaBuffer16WithoutDof[ptrNew] = alphaBuffer16WithoutDof[ptrRight];
+				}
 			}
 		}
 	}
@@ -1362,4 +1385,40 @@ double cImage::GetAverageBrightness() const
 		totalBrightness += (pixel.R + pixel.G + pixel.B);
 	}
 	return totalBrightness / 3.0 / pixelCount;
+}
+
+void cImage::StoreImageWithoutDof()
+{
+	// the DOF effect changes only the post image and the alpha channel
+	postImageFloatWithoutDof = postImageFloat;
+	alphaBuffer16WithoutDof = alphaBuffer16;
+}
+
+void cImage::SwapImageWithoutDof()
+{
+	// used to apply the post filters which follow the DOF effect also to the image without DOF
+	postImageFloat.swap(postImageFloatWithoutDof);
+	alphaBuffer16.swap(alphaBuffer16WithoutDof);
+}
+
+std::shared_ptr<cImage> cImage::CreateImageWithoutDof()
+{
+	// separate image with the main buffers taken from the image without DOF, so that the
+	// colour channel code of the image savers can compile and save it
+	std::shared_ptr<cImage> imageWithoutDof(new cImage(int(width), int(height), true));
+	imageWithoutDof->allocLater = false;
+	imageWithoutDof->imageFloat = postImageFloatWithoutDof;
+	imageWithoutDof->postImageFloat = postImageFloatWithoutDof;
+	imageWithoutDof->alphaBuffer16 = alphaBuffer16WithoutDof;
+	imageWithoutDof->image16.resize(width * height);
+	imageWithoutDof->image8.resize(width * height);
+	imageWithoutDof->alphaBuffer8.resize(width * height);
+	imageWithoutDof->SetImageParameters(adj);
+	imageWithoutDof->meta = meta;
+	imageWithoutDof->isAllocated = true;
+
+	imageWithoutDof->CompileImage();
+	imageWithoutDof->ConvertTo8bitChar();
+	imageWithoutDof->ConvertAlphaTo8bit();
+	return imageWithoutDof;
 }

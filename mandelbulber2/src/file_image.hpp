@@ -113,7 +113,10 @@ public:
 
 		IMAGE_CONTENT_GLOBAL_ILLUMINATION = 9,
 
-		IMAGE_CONTENT_NOT_DENOISED = 10
+		IMAGE_CONTENT_NOT_DENOISED = 10,
+
+		// colour image from before the DOF effect
+		IMAGE_CONTENT_WITHOUT_DOF = 11
 	};
 
 	enum enumImageChannelQualityType
@@ -165,6 +168,9 @@ protected:
 	int totalChannel;
 
 	ImageFileSave(QString filename, std::shared_ptr<cImage> image, ImageConfig imageConfig);
+
+	// the image without DOF is saved by the colour channel code from its own compiled image
+	static structSaveImageChannel WithoutDofAsColorChannel(const structSaveImageChannel &channel);
 
 	void updateProgressAndStatusChannel(double progress);
 	void updateProgressAndStatusStarted();
@@ -271,11 +277,12 @@ private:
 	 * Packs one image channel into a buffer matching the requested bit depth and
 	 * encodes it as a single JPEG XL frame.
 	 * @param fullFilename target path including .jxl extension
+	 * @param sourceImage image to save (the main image or the image without DOF)
 	 * @param imageChannel channel configuration (content type + quality)
 	 * @param alphaPresent append the 16 bit alpha as interleaved 4th component (color only)
 	 */
-	bool SaveJxlChannel(
-		const QString &fullFilename, structSaveImageChannel imageChannel, bool alphaPresent);
+	bool SaveJxlChannel(const QString &fullFilename, std::shared_ptr<cImage> sourceImage,
+		structSaveImageChannel imageChannel, bool alphaPresent);
 	/**
 	 * Low level libjxl encoder call for one already packed frame.
 	 * @param mainChannels number of main channels: 1 (gray) or 3 (rgb)

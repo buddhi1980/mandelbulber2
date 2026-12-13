@@ -586,6 +586,7 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam("shadow_channel_enabled", false, morphNone, paramApp);
 	par->addParam("gi_channel_enabled", false, morphNone, paramApp);
 	par->addParam("not_denoised_channel_enabled", false, morphNone, paramApp);
+	par->addParam("without_dof_channel_enabled", false, morphNone, paramApp);
 
 	par->addParam("color_quality", int(ImageFileSave::IMAGE_CHANNEL_QUALITY_8), morphNone, paramApp);
 	par->addParam("alpha_quality", int(ImageFileSave::IMAGE_CHANNEL_QUALITY_8), morphNone, paramApp);
@@ -606,6 +607,8 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 		"gi_channel_quality", int(ImageFileSave::IMAGE_CHANNEL_QUALITY_32), morphNone, paramApp);
 	par->addParam("not_denoised_channel_quality", int(ImageFileSave::IMAGE_CHANNEL_QUALITY_32),
 		morphNone, paramApp);
+	par->addParam("without_dof_channel_quality", int(ImageFileSave::IMAGE_CHANNEL_QUALITY_8),
+		morphNone, paramApp);
 
 	par->addParam("color_postfix", QString(""), morphNone, paramApp);
 	par->addParam("alpha_postfix", QString("_alpha"), morphNone, paramApp);
@@ -618,6 +621,7 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam("shadow_channel_postfix", QString("_shadow"), morphNone, paramApp);
 	par->addParam("gi_channel_postfix", QString("_gi"), morphNone, paramApp);
 	par->addParam("not_denoised_channel_postfix", QString("_not_denoised"), morphNone, paramApp);
+	par->addParam("without_dof_channel_postfix", QString("_nodof"), morphNone, paramApp);
 
 	par->addParam("save_settings_with_image", true, morphNone, paramApp);
 	par->addParam("append_alpha_png", true, morphNone, paramApp);

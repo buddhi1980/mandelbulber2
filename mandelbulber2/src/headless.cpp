@@ -110,6 +110,13 @@ void cHeadless::RenderStillImage(QString filename, QString imageFileFormat)
 			ImageFileSave::IMAGE_CONTENT_COLOR, ImageFileSave::IMAGE_CHANNEL_QUALITY_16, "");
 		ImageFileSave::ImageConfig imageConfig;
 		imageConfig.insert(ImageFileSave::IMAGE_CONTENT_COLOR, saveImageChannel);
+		if (gPar->Get<bool>("without_dof_channel_enabled"))
+		{
+			imageConfig.insert(ImageFileSave::IMAGE_CONTENT_WITHOUT_DOF,
+				ImageFileSave::structSaveImageChannel(ImageFileSave::IMAGE_CONTENT_WITHOUT_DOF,
+					ImageFileSave::IMAGE_CHANNEL_QUALITY_16,
+					gPar->Get<QString>("without_dof_channel_postfix")));
+		}
 		bool appendAlpha = (imageFileFormat == "png16alpha");
 		ImageFileSavePNG imageSaver(filenameWithoutExtension, image, imageConfig);
 		imageSaver.SetAppendAlphaCustom(appendAlpha);

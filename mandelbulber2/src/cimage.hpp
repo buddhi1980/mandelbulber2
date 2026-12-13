@@ -59,7 +59,8 @@ struct sImageOptional
 					 && (other.optionalNormalWorld == optionalNormalWorld)
 					 && (other.optionalShadows == optionalShadows)
 					 && (other.optionalGlobalIlluination == optionalGlobalIlluination)
-					 && (other.optionalNotDenoised == optionalNotDenoised);
+					 && (other.optionalNotDenoised == optionalNotDenoised)
+					 && (other.optionalWithoutDof == optionalWithoutDof);
 	}
 
 	bool optionalNormal{false};
@@ -70,6 +71,7 @@ struct sImageOptional
 	bool optionalShadows{false};
 	bool optionalGlobalIlluination{false};
 	bool optionalNotDenoised{false};
+	bool optionalWithoutDof{false};
 };
 
 struct sAllImageData
@@ -263,6 +265,10 @@ public:
 	{
 		return GetPixelGeneric(notDenoised, opt.optionalNotDenoised, x, y);
 	}
+	inline sRGBFloat GetPixelWithoutDof(quint64 x, quint64 y)
+	{
+		return GetPixelGeneric(postImageFloatWithoutDof, opt.optionalWithoutDof, x, y);
+	}
 
 	inline sRGBFloat GetPixelGeneric(
 		const std::vector<sRGBFloat> &from, bool available, quint64 x, quint64 y)
@@ -309,6 +315,7 @@ public:
 
 	std::vector<sRGBFloat> &GetImageFloat() { return imageFloat; }
 	std::vector<sRGBFloat> &GetPostImageFloat() { return postImageFloat; }
+	std::vector<sRGBFloat> &GetPostImageFloatWithoutDof() { return postImageFloatWithoutDof; }
 	std::vector<sRGB16> &GetImage16() { return image16; }
 	std::vector<sRGB8> &GetImage8() { return image8; }
 	std::vector<quint16> &GetAlphaBuf() { return alphaBuffer16; }
@@ -390,6 +397,11 @@ public:
 	double VisualCompare(std::shared_ptr<cImage> refImage, bool checkIfBlank);
 	double GetAverageBrightness() const;
 
+	// image from before the DOF effect (optional channel)
+	void StoreImageWithoutDof();
+	void SwapImageWithoutDof();
+	std::shared_ptr<cImage> CreateImageWithoutDof();
+
 private:
 	sRGB8 Interpolation(float x, float y) const;
 	bool AllocMem();
@@ -420,6 +432,8 @@ private:
 	std::vector<sRGBFloat> shadows;
 	std::vector<sRGBFloat> globalIllumination;
 	std::vector<sRGBFloat> notDenoised;
+	std::vector<sRGBFloat> postImageFloatWithoutDof;
+	std::vector<quint16> alphaBuffer16WithoutDof;
 
 	std::vector<sRGB8> preview;
 	std::vector<sRGB8> preview2;
