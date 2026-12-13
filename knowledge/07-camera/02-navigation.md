@@ -67,6 +67,31 @@ picking: "Set fog visibility" (`basic_fog_visibility`), "Set DOF focus" (`DOF_fo
 `slotMouseWheelRotatedWithKeyOnImage` (L320) route Qt events into `cManipulations` depending on
 the selected click function.
 
+### Dragging objects, primitives and lights with the mouse
+
+Yes - scene objects can be repositioned directly in the viewport. When the click-mode combo is
+set to one of the "Place" entries, `MouseDragStart` does not only arm a single-click placement;
+it also flags a continuous drag in `sMouseDragInitData` (`src/manipulations.h` L85-L89):
+
+| Click mode | Drag flag | Drag handler (`MouseDragDelta`, left button) | Wheel |
+| --- | --- | --- | --- |
+| "Place light #N" (`clickPlaceLight`) | `lightDrag` | `LightDragLeftButton()` - moves `light<N>_position` | `MoveLightByWheel()` |
+| "Place <primitive>" (`clickPlacePrimitive`) | `primitiveDrag` | `PrimitiveDragLeftButton()` - moves legacy `primitive_<type>_<id>_position` | `MovePrimitiveByWheel()` |
+| "Place <object>" (`clickPlaceObject`, objects-tree node) | `objectDrag` | `ObjectDragLeftButton()` - moves `node_NNNN_position` | `MoveObjectByWheel()` |
+
+Drag math (verified in `src/manipulations.cpp` ~L967-L1340): the object's current position is
+projected to screen space (`InvProjection3D`), the pixel delta (dx, dy, scaled by `preciseRotation`
+0.1 when the precise toolbar toggle is on) is added there, and the point is reconstructed along the
+new `CalculateViewVector` - so the object moves parallel to the screen plane keeping the depth of
+the clicked surface point. For `clickPlaceObject` the node parameter lives in the **parent's**
+coordinate system, so the start snapshot caches the parent world matrix and its inverse
+(`cObjectsTree::GetParentWorldMatrix`) and converts world→local before writing
+(`node_%1_position`). The wheel handlers scale the camera→object vector exponentially
+(`deltaLog = exp(delta*0.0001)`), i.e. zoom the object toward/away from the camera. After every
+step the affected widgets are re-synchronized (`SynchronizeInterface ... qInterface::write`) and
+`renderedImageWidget->update()` triggers the usual throttled auto-refresh render, so dragging is
+live but preview-paced.
+
 ## Keyboard navigation
 
 Key handling is in `RenderWindow::slotKeyPressOnImage/slotKeyReleaseOnImage` → `slotKeyHandle()`

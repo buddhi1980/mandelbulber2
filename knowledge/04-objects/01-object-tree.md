@@ -221,7 +221,9 @@ Highlights (verified in code):
 - **Viewport preview**: the rendered image widget overlays primitive wireframes (`wireFrameShape`,
   24 segments per circle) and object origin crosses for the selected node; a single-shot
   `autoRefreshTimer` (period `auto_refresh_period`) re-renders the preview when object parameters
-  change; the mouse-click function combo lists tree objects (built from `GetListOfNodes`).
+  change; the mouse-click function combo lists tree objects (built from `GetListOfNodes`), and
+  the chosen node can be dragged directly in the viewport (`clickPlaceObject` →
+  [Navigation: dragging objects](../07-camera/02-navigation.md#dragging-objects-primitives-and-lights-with-the-mouse)).
 
 ## See also
 

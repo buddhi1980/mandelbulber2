@@ -160,6 +160,10 @@ Two UI paths exist:
    wireframe-visibility toggle.
 
 Both paths ultimately just manage `primitive_*` parameters plus the tree node linking them.
+Once added, a primitive can be positioned by widgets, by the one-click "Place" action, or by
+**dragging it in the viewport** with the left mouse button while a "Place" click mode is active
+(`primitiveDrag`/`objectDrag` in `src/manipulations.cpp`) - see
+[Navigation: dragging objects](../07-camera/02-navigation.md#dragging-objects-primitives-and-lights-with-the-mouse).
 
 ## Primitives and other subsystems
 
