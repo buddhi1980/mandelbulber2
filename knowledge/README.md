@@ -21,7 +21,7 @@ Conventions used throughout:
   replaced them), no keyframe `eKeyframeTrackType` (it is `enumMorphType`).
 - Each file ends with a "See also" list of relative links to related topics.
 
-Total: 37 topic documents in 9 numbered areas.
+Total: 38 topic documents in 9 numbered areas.
 
 ## 01 — Overview
 
@@ -56,6 +56,7 @@ Total: 37 topic documents in 9 numbered areas.
 - [Render pipeline](05-rendering/01-pipeline.md) — from settings to pixels: jobs, tiles, rays, shading passes.
 - [Calculation modes and optimizations](05-rendering/02-calculation-modes.md) — engines, antialiasing, threading, denoising.
 - [Netrender](05-rendering/03-netrender.md) — distributed rendering over the network.
+- [Non-determinism and comparing renders](05-rendering/04-nondeterminism.md) — sources of render noise, the regression harness, statistical and vision-LLM comparison methods.
 
 ## 06 — Visual effects
 

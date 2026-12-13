@@ -219,8 +219,8 @@ builds render a scene identically within noise margins (`regressionThresholds` i
 `mandelbulber2 --regression-render <folder>` (renders each scene twice for the noise baseline),
 `--regression-compare <before> <after> [--output ...]`, `--regression-list`, plus
 `--regression-shard/once/scenes`; the Qt unit test (`--test`, `Test::regressionScenes`) validates
-core scenes with it. See [../05-rendering/02-calculation-modes.md](../05-rendering/02-calculation-modes.md)
-notes on non-determinism.
+core scenes with it. See [../05-rendering/04-nondeterminism.md](../05-rendering/04-nondeterminism.md)
+for the sources of render noise and why the comparison must be statistical.
 
 ## Measurement tools
 

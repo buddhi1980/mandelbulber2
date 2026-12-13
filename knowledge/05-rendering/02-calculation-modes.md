@@ -178,7 +178,8 @@ runs twice (red-cyan with screen-space post effects); `SetupStereoEyes` sets
   [Formula library](../03-fractal-core/02-formula-library.md),
   [Custom formulas](../03-fractal-core/05-custom-formulas.md)
 - [Object tree](../04-objects/01-object-tree.md), [Export](../04-objects/05-export.md)
-- [Rendering pipeline](01-pipeline.md), [NetRender](03-netrender.md)
+- [Rendering pipeline](01-pipeline.md), [NetRender](03-netrender.md),
+  [Non-determinism and comparing renders](04-nondeterminism.md)
 - [Lights](../06-visual-effects/02-lights.md), [AO & GI](../06-visual-effects/03-ao-gi.md),
   [DoF](../06-visual-effects/04-dof.md), [Postprocessing](../06-visual-effects/06-postprocessing.md)
 - [Camera](../07-camera/01-camera.md), [Stereo](../07-camera/03-stereo.md)

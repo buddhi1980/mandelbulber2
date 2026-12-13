@@ -191,6 +191,7 @@ code), lens distortion, god rays, iris shapes/blade diffraction - not implemente
 - [Fract file format](../02-parameters-and-files/02-fract-file-format.md)
 - [Rendering pipeline](../05-rendering/01-pipeline.md)
 - [Netrender](../05-rendering/03-netrender.md)
+- [Non-determinism and comparing renders](../05-rendering/04-nondeterminism.md)
 - [AO and GI](03-ao-gi.md)
 - [Volumetrics](05-volumetrics.md)
 - [Post-processing](06-postprocessing.md)
