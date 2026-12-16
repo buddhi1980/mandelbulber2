@@ -229,6 +229,7 @@ int cScheduler::FindBiggestGap() const
 
 void cScheduler::InitFirstLine(int threadId, int firstLine)
 {
+	if (!IsLineInRange(firstLine)) return;
 	linePendingThreadId[firstLine] = threadId;
 }
 
@@ -294,6 +295,7 @@ void cScheduler::MarkReceivedLines(const QList<int> &lineNumbers)
 {
 	for (int line : lineNumbers)
 	{
+		if (!IsLineInRange(line)) continue;
 		lineDone[line] = true;
 		lastLinesDone[line] = true;
 		linePendingThreadId[line] = LINE_DONE_BY_SERVER;
@@ -319,11 +321,19 @@ void cScheduler::UpdateDoneLines(const QList<int> &done)
 	mutex.lock();
 	for (int line : done)
 	{
+		if (!IsLineInRange(line)) continue;
 		lastLinesDone[line] = false;
 		lineDone[line] = true;
 		linePendingThreadId[line] = LINE_DONE_BY_SERVER;
 	}
 	mutex.unlock();
+}
+
+bool cScheduler::IsLineInRange(int line) const
+{
+	if (line >= startLine && line < endLine) return true;
+	qCritical() << "cScheduler::IsLineInRange(int line): line number out of range:" << line;
+	return false;
 }
 
 bool cScheduler::IsLineDoneByServer(int line) const
