@@ -538,6 +538,10 @@ QString FilePathHelper(const QString &path, const QStringList &pathList)
 
 QString FilePathHelperTextures(const QString &path)
 {
+	// a URL is downloaded later by cResourceHttpProvider; converting it to native
+	// separators would turn "https://" into "https:\\" on Windows
+	if (path.startsWith("http://") || path.startsWith("https://")) return path;
+
 	QString nativePath = path;
 	nativePath = nativePath.replace(QChar('\\'), QChar('/'));
 	nativePath = QDir::toNativeSeparators(nativePath);
@@ -734,6 +738,27 @@ QString AnimatedFileName(
 	}
 
 	return outFilename;
+}
+
+sAnimatedTextureFrames AnimatedTextureFrames(int frameNo, double speed, bool blend)
+{
+	// position in the image sequence: speed 1.0 uses the next image for each animation frame, 0.5
+	// moves by half an image per frame (issue #704). The small epsilon keeps products such as
+	// 0.29 * 100 on 29 instead of 28.999...
+	const double position = frameNo * speed;
+	sAnimatedTextureFrames frames;
+	frames.first = int(floor(position + 1e-9));
+	frames.second = frames.first;
+	frames.weight = 0.0;
+
+	// with blending, a position between two images mixes them linearly
+	const double fraction = position - frames.first;
+	if (blend && fraction > 1e-9)
+	{
+		frames.second = frames.first + 1;
+		frames.weight = fraction;
+	}
+	return frames;
 }
 
 bool fileTouch(const QString &filePath)

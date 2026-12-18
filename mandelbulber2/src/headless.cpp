@@ -96,11 +96,20 @@ void cHeadless::RenderStillImage(QString filename, QString imageFileFormat)
 		gPar->Set("objects_tree_enable", true);
 	}
 
+	QString filenameWithoutExtension = ImageFileSave::ImageNameWithoutExtension(filename);
+
+	// periodic saving of the image rendered so far to <output name>_autosave.<ext>
+	int autosaveMinutes = gPar->Get<int>("render_autosave_interval_minutes");
+	if (autosaveMinutes > 0)
+	{
+		QString autosaveFormat = imageFileFormat.startsWith("png") ? QString("png") : imageFileFormat;
+		config.SetAutosave(filenameWithoutExtension + "_autosave." + autosaveFormat,
+			int(ImageFileSave::ImageFileType(autosaveFormat)), qint64(autosaveMinutes) * 60000);
+	}
+
 	WriteLog(QString("Starting rendering of %1").arg(renderJob->settingsFile), 1);
 	renderJob->Init(cRenderJob::still, config);
 	renderJob->Execute();
-
-	QString filenameWithoutExtension = ImageFileSave::ImageNameWithoutExtension(filename);
 
 	QString ext;
 	if (imageFileFormat == "png16" || imageFileFormat == "png16alpha")
@@ -110,6 +119,13 @@ void cHeadless::RenderStillImage(QString filename, QString imageFileFormat)
 			ImageFileSave::IMAGE_CONTENT_COLOR, ImageFileSave::IMAGE_CHANNEL_QUALITY_16, "");
 		ImageFileSave::ImageConfig imageConfig;
 		imageConfig.insert(ImageFileSave::IMAGE_CONTENT_COLOR, saveImageChannel);
+		if (gPar->Get<bool>("without_dof_channel_enabled"))
+		{
+			imageConfig.insert(ImageFileSave::IMAGE_CONTENT_WITHOUT_DOF,
+				ImageFileSave::structSaveImageChannel(ImageFileSave::IMAGE_CONTENT_WITHOUT_DOF,
+					ImageFileSave::IMAGE_CHANNEL_QUALITY_16,
+					gPar->Get<QString>("without_dof_channel_postfix")));
+		}
 		bool appendAlpha = (imageFileFormat == "png16alpha");
 		ImageFileSavePNG imageSaver(filenameWithoutExtension, image, imageConfig);
 		imageSaver.SetAppendAlphaCustom(appendAlpha);

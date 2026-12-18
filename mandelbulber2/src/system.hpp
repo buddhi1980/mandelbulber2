@@ -35,8 +35,12 @@
 #ifndef MANDELBULBER2_SRC_SYSTEM_HPP_
 #define MANDELBULBER2_SRC_SYSTEM_HPP_
 
-#define MANDELBULBER_VERSION 2.35
-#define MANDELBULBER_VERSION_STRING "2.35"
+#define MANDELBULBER_VERSION 2.36
+#define MANDELBULBER_VERSION_STRING "2.36-dev"
+
+// text for the main window title bar: program name with version,
+// e.g. "Mandelbulber 2.36-dev"; the loaded file name is appended by the callers
+#define MANDELBULBER_TITLE "Mandelbulber " MANDELBULBER_VERSION_STRING
 
 #define DO_QUOTE(X) #X
 #define QUOTE(X) DO_QUOTE(X)
@@ -79,6 +83,7 @@
 #include <QApplication>
 #include <QElapsedTimer>
 #include <QFileInfo>
+#include <QLocale>
 #include <QRegularExpression>
 #include <QThread>
 
@@ -89,6 +94,8 @@
 
 using namespace std;
 
+QLocale UnambiguousNumberLocale(
+	const QLocale &locale, const QString &decimalPoint, const QString &groupSeparator);
 bool InitSystem();
 void handle_winch(int sig);
 int get_cpu_count();

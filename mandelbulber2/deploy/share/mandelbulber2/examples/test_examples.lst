@@ -1,0 +1,217 @@
+# Mandelbulber test example list
+# Used by the QtTest case Test::renderExamples (option --test): one relative path per line,
+# resolved against this folder; '#' starts a comment, empty lines are skipped.
+#
+# 100 scenes curated from the ~790 shipped examples to be diverse while staying fast:
+#   - every program version that appears in the examples (2.03 ... 2.35), exercising the
+#     migration paths of cSettings::DecodeHeader/settings_compatibility;
+#   - single fractals, legacy boolean operators, objects-tree hybrid groups (type 10),
+#     tree boolean groups (types 11-13) and primitive leaves;
+#   - Monte-Carlo DoF (6) and classic DoF as the post pass cPostRenderingDOF (4);
+#   - antialiasing on (4, including non-default antialiasing_size/ocl_depth);
+#   - stereo, keyframe and flight animations, clouds, nebulae, volumetric/basic fog,
+#     fake lights, texture mapping, water nodes, custom formulas (formula_code),
+#     environmental mapping, AO multi-ray (ambient_occlusion_mode 1);
+#   - all author collections are represented.
+# The list deliberately avoids extreme outliers like menger-fatbackstrokin.fract, which
+# needs ~60 s per 5x5 render and alone would eat 10% of the QtTest function timeout.
+# 2.03  [ver-2.03]
+octahedron with box foldig_2.fract
+# 2.05  [env-hdri]
+Krzysztof Marczak collection - license Creative Commons (CC-BY 4.0)/hybrid14.fract
+# 2.05  [keyframes]
+keyframe_anim_mandelbox_boxes.fract
+# 2.05  [keyframes]
+mandelbox_menger_morph.fract
+# 2.07  [ver-2.07]
+aboxvsicen1_001.fract
+# 2.08  [keyframes]
+Robert Pancoast collection - license Creative Commons (CC-BY 4.0)/menger-coastn.fract
+# 2.08  [keyframes]
+Robert Pancoast collection - license Creative Commons (CC-BY 4.0)/msltoeDonut-coastn.fract
+# 2.09  [keyframes]
+keyframe_anim_mandelbulb.fract
+# 2.10  [ver-2.10]
+menger smooth 001.fract
+# 2.11  [ver-2.11]
+Sebastian Jennen collection - license Creative Commons  (CC-BY 4.0)/inverse-reciprocal-iqbulb mechanical-ribs.fract
+# 2.12  [flight-frames]
+Robert Pancoast collection - license Creative Commons (CC-BY 4.0)/box-deuce-deuce.fract
+# 2.13  [AO-multiray]
+Robert Pancoast collection - license Creative Commons (CC-BY 4.0)/coastalbrot_smilin.fract
+# 2.13  [keyframes]
+Robert Pancoast collection - license Creative Commons (CC-BY 4.0)/continuum.fract
+# 2.13  [flight-frames]
+Robert Pancoast collection - license Creative Commons (CC-BY 4.0)/icoastahedron.fract
+# 2.13  [flight-frames]
+Robert Pancoast collection - license Creative Commons (CC-BY 4.0)/mandelbox22_anim.fract
+# 2.13  [flight-frames]
+Robert Pancoast collection - license Creative Commons (CC-BY 4.0)/toastn_stonemen_anim.fract
+# 2.13  [keyframes]
+Sebastian Jennen collection - license Creative Commons  (CC-BY 4.0)/hybrid 02 - rectangle hieroglyphs animation.fract
+# 2.14  [ver-2.14]
+Sebastian Jennen collection - license Creative Commons  (CC-BY 4.0)/hybrid 03 - christmas ornaments.fract
+# 2.15  [texture-mapping]
+Graeme McLaren  collection - license Creative Commons  (CC-BY 4.0)/pseudoKleinian_std_DE_flat_surfaces.fract
+# 2.16  [ver-2.16]
+Graeme McLaren  collection - license Creative Commons  (CC-BY 4.0)/MbulbAbsPow2_002.fract
+# 2.17  [ver-2.17]
+benchmark-GPU.fract
+# 2.18  [ver-2.18]
+Graeme McLaren  collection - license Creative Commons  (CC-BY 4.0)/fakeLights_JuliaBulb.fract
+# 2.19  [ver-2.19]
+Graeme McLaren  collection - license Creative Commons  (CC-BY 4.0)/transfDiagonalFold - pseudoKleinian.fract
+# 2.20  [ver-2.20]
+Graeme McLaren  collection - license Creative Commons  (CC-BY 4.0)/DIFS Box DiagV3 asurf.fract
+# 2.21  [dof-classic-post]
+amoxmodkali_001.fract
+# 2.21  [dof-classic-post]
+benesi 001.fract
+# 2.21  [bool-legacy]
+boolean001.fract
+# 2.21  [bool-legacy]
+boolean002.fract
+# 2.21  [dof-classic-post]
+box_fold_bulb_pow2_001.fract
+# 2.21  [texture-mapping]
+gradients - specular highlights.fract
+# 2.21  [basic-fog]
+menger-mod1_001.fract
+# 2.21  [stereo]
+stereoscopic 004.fract
+# 2.22  [bool-legacy]
+Graeme McLaren  collection - license Creative Commons  (CC-BY 4.0)/boolean_boxFoldBulb_quat.fract
+# 2.22  [texture-mapping]
+Graeme McLaren  collection - license Creative Commons  (CC-BY 4.0)/mandelbox_menger_inv 001.fract
+# 2.23  [ver-2.23]
+clouds 002.fract
+# 2.24  [AO-multiray]
+Graeme McLaren  collection - license Creative Commons  (CC-BY 4.0)/abox_klein.fract
+# 2.25  [keyframes]
+Krzysztof Marczak collection - license Creative Commons (CC-BY 4.0)/clouds 007.fract
+# 2.25  [clouds]
+Krzysztof Marczak collection - license Creative Commons (CC-BY 4.0)/planet.fract
+# 2.25  [clouds]
+clouds 003.fract
+# 2.25  [bool-legacy]
+light - projection.fract
+# 2.26  [texture-mapping]
+Graeme McLaren  collection - license Creative Commons  (CC-BY 4.0)/T_DIFS Tri_Grid asurf.fract
+# 2.26  [dof-MC]
+hex grid 001.fract
+# 2.26  [dof-MC]
+monte carlo DOF 001.fract
+# 2.27  [AO-multiray]
+Graeme McLaren  collection - license Creative Commons  (CC-BY 4.0)/MengerV5.fract
+# 2.28  [ver-2.28]
+gannjondal - newton- license Creative Commons (CC-BY 4.0)/newtonPow3-PolyFoldSym-delta-gnj-017b.fract
+# 2.29  [fake-lights]
+Graeme McLaren  collection - license Creative Commons  (CC-BY 4.0)/T_DIFS Chessboard hybrid color.fract
+# 2.30  [ver-2.30]
+Graeme McLaren  collection - license Creative Commons  (CC-BY 4.0)/jos_kleinian_v4 sa1.fract
+# 2.31  [ver-2.31]
+texture transparency alpha.fract
+# 2.32  [ver-2.32]
+Graeme McLaren  collection - license Creative Commons  (CC-BY 4.0)/transfSinOrCos- pseudoKleinianV1.fract
+# 2.33  [dof-MC]
+Krzysztof Marczak collection - license Creative Commons (CC-BY 4.0)/Bristorbrot.fract
+# 2.33  [basic-fog]
+Krzysztof Marczak collection - license Creative Commons (CC-BY 4.0)/IFS 19 - maxiter.fract
+# 2.33  [keyframes]
+Krzysztof Marczak collection - license Creative Commons (CC-BY 4.0)/clouds 2_v3.fract
+# 2.33  [antialiasing]
+Krzysztof Marczak collection - license Creative Commons (CC-BY 4.0)/colored orbit trap menger sponge.fract
+# 2.33  [basic-fog]
+Krzysztof Marczak collection - license Creative Commons (CC-BY 4.0)/constant factor 2.0  - mandelbox scale 2.0.fract
+# 2.33  [bool-legacy]
+Krzysztof Marczak collection - license Creative Commons (CC-BY 4.0)/dune.fract
+# 2.33  [antialiasing]
+Krzysztof Marczak collection - license Creative Commons (CC-BY 4.0)/hypercomplex 02.fract
+# 2.33  [pure-vol-fog]
+Krzysztof Marczak collection - license Creative Commons (CC-BY 4.0)/hypercomplex 03.fract
+# 2.33  [antialiasing]
+Krzysztof Marczak collection - license Creative Commons (CC-BY 4.0)/mandelbox 22.fract
+# 2.33  [dof-MC]
+Krzysztof Marczak collection - license Creative Commons (CC-BY 4.0)/mandelbox30.fract
+# 2.33  [dof-MC]
+Krzysztof Marczak collection - license Creative Commons (CC-BY 4.0)/mandelbox8 - maxiter.fract
+# 2.33  [antialiasing]
+Krzysztof Marczak collection - license Creative Commons (CC-BY 4.0)/orbitTraps 007.fract
+# 2.33  [clouds]
+Krzysztof Marczak collection - license Creative Commons (CC-BY 4.0)/winter (sss).fract
+# 2.33  [keyframes]
+Robert Pancoast collection - license Creative Commons (CC-BY 4.0)/neuron.fract
+# 2.33  [dof-classic-post]
+benesi_pine_tree_001.fract
+# 2.33  [flight-frames]
+flight_anim_menger sponge_3.fract
+# 2.33  [pure-vol-fog]
+mandelbulb3_001.fract
+# 2.33  [fake-lights]
+menger sponge_with_orbit_trap_lights.fract
+# 2.33  [fake-lights]
+orbittrap002.fract
+# 2.33  [fake-lights]
+orbittrap005.fract
+# 2.33  [dof-MC]
+riemann_sphere_msltoe_001.fract
+# 2.33  [stereo]
+stereoscopic 003.fract
+# 2.34  [nebula]
+Graeme McLaren  collection - license Creative Commons  (CC-BY 4.0)/Koch_Ifs aaa1.fract
+# 2.34  [custom-formula]
+Graeme McLaren  collection - license Creative Commons  (CC-BY 4.0)/mandelbarV3 ABa1.fract
+# 2.34  [custom-formula]
+Graeme McLaren  collection - license Creative Commons  (CC-BY 4.0)/mandelbarV3 DBA1.fract
+# 2.34  [custom-formula]
+nebula 001.fract
+# 2.34  [nebula]
+nebula 002.fract
+# 2.34  [nebula]
+nebula 003.fract
+# 2.35  [nebula]
+Graeme McLaren  collection - license Creative Commons  (CC-BY 4.0)/eiffie_car.fract
+# 2.35  [hybrid-tree]
+Graeme McLaren  collection - license Creative Commons  (CC-BY 4.0)/transf_abs_add_multi.fract
+# 2.35  [hybrid-tree]
+Graeme McLaren  collection - license Creative Commons  (CC-BY 4.0)/transf_addCpixelTile_bulb2.fract
+# 2.35  [hybrid-tree]
+Jorge Abalo - license Creative Commons (CC-BY-NC-SA 4.0)/Energy Fields-batjorge.fract
+# 2.35  [bool-tree]
+Jorge Abalo - license Creative Commons (CC-BY-NC-SA 4.0)/Fields-batjorge.fract
+# 2.35  [keyframes]
+Jorge Abalo - license Creative Commons (CC-BY-NC-SA 4.0)/Galaxyfactory-batjorge.fract
+# 2.35  [hybrid-tree]
+Jorge Abalo - license Creative Commons (CC-BY-NC-SA 4.0)/Goingtothemagicparty-batjorge.fract
+# 2.35  [bool-tree]
+Jorge Abalo - license Creative Commons (CC-BY-NC-SA 4.0)/Ifs  Gensamples-batjorge.fract
+# 2.35  [keyframes]
+Jorge Abalo - license Creative Commons (CC-BY-NC-SA 4.0)/Magnetic Fields-batjorge.fract
+# 2.35  [water-node]
+Jorge Abalo - license Creative Commons (CC-BY-NC-SA 4.0)/Out of Eden-batjorge.fract
+# 2.35  [primitives-tree]
+Jorge Abalo - license Creative Commons (CC-BY-NC-SA 4.0)/Pollen-batjorge.fract
+# 2.35  [bool-tree]
+Jorge Abalo - license Creative Commons (CC-BY-NC-SA 4.0)/Station34-batjorge.fract
+# 2.35  [bool-tree]
+Jorge Abalo - license Creative Commons (CC-BY-NC-SA 4.0)/The fall-fractal-batjorge.fract
+# 2.35  [primitives-tree]
+Jorge Abalo - license Creative Commons (CC-BY-NC-SA 4.0)/TheGame-batjorge.fract
+# 2.35  [primitives-tree]
+Jorge Abalo - license Creative Commons (CC-BY-NC-SA 4.0)/Una de setas a la-batjorge.fract
+# 2.35  [primitives-tree]
+Jorge Abalo - license Creative Commons (CC-BY-NC-SA 4.0)/amrand-batjorge.fract
+# 2.35  [hybrid-tree]
+Jorge Abalo - license Creative Commons (CC-BY-NC-SA 4.0)/bajopuente-batjorge.fract
+# 2.35  [water-node]
+Jorge Abalo - license Creative Commons (CC-BY-NC-SA 4.0)/hidroponia-batjorge.fract
+# 2.35  [hybrid-tree]
+Jorge Abalo - license Creative Commons (CC-BY-NC-SA 4.0)/industrial thing-batjorge.fract
+# 2.35  [hybrid-tree]
+Jorge Abalo - license Creative Commons (CC-BY-NC-SA 4.0)/mandelboxkoch-batjorge.fract
+# 2.35  [primitives-tree]
+Jorge Abalo - license Creative Commons (CC-BY-NC-SA 4.0)/outofreach-batjorge.fract
+# 2.35  [bool-tree]
+Jorge Abalo - license Creative Commons (CC-BY-NC-SA 4.0)/perlinggrass-batjorge.fract
+# 2.35  [hybrid-tree]
+hybrid002.fract

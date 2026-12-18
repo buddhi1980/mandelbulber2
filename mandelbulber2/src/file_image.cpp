@@ -80,6 +80,7 @@
 #ifdef USE_JXL
 #include <jxl/codestream_header.h>
 #include <jxl/color_encoding.h>
+#include <jxl/decode.h>
 #include <jxl/encode.h>
 #include <jxl/thread_parallel_runner.h>
 #include <jxl/types.h>
@@ -91,6 +92,14 @@
 #if defined(JPEGXL_NUMERIC_VERSION) \
 	&& JPEGXL_NUMERIC_VERSION >= JPEGXL_COMPUTE_NUMERIC_VERSION(0, 8, 0)
 #define JXL_HAS_EXTRA_CHANNEL_DISTANCE
+#endif
+// libjxl 0.9 removed the unused pixel format argument of
+// JxlDecoderGetColorAsEncodedProfile; 0.7 and 0.8 still need it
+#if defined(JPEGXL_NUMERIC_VERSION) \
+	&& JPEGXL_NUMERIC_VERSION >= JPEGXL_COMPUTE_NUMERIC_VERSION(0, 9, 0)
+#define JXL_COLOR_PROFILE_ARGS(target, encoding) target, encoding
+#else
+#define JXL_COLOR_PROFILE_ARGS(target, encoding) nullptr, target, encoding
 #endif
 #include <cmath>
 #include <cstring>
@@ -110,6 +119,16 @@ ImageFileSave::ImageFileSave(
 	currentChannel = 0;
 	totalChannel = 0;
 	currentChannelKey = IMAGE_CONTENT_COLOR;
+
+	// the image without DOF exists only if it was kept during rendering
+	if (image && !image->GetImageOptional()->optionalWithoutDof)
+		this->imageConfig.remove(IMAGE_CONTENT_WITHOUT_DOF);
+}
+
+ImageFileSave::structSaveImageChannel ImageFileSave::WithoutDofAsColorChannel(
+	const structSaveImageChannel &channel)
+{
+	return structSaveImageChannel(IMAGE_CONTENT_COLOR, channel.channelQuality, channel.postfix);
 }
 
 std::shared_ptr<ImageFileSave> ImageFileSave::create(QString filename, enumImageFileType fileType,
@@ -171,6 +190,7 @@ QString ImageFileSave::ImageChannelName(enumImageContentType imageContentType)
 		case IMAGE_CONTENT_GLOBAL_ILLUMINATION: return "gi_channel";
 		case IMAGE_CONTENT_AMBIENT_OCCLUSION: return "ao_channel";
 		case IMAGE_CONTENT_NOT_DENOISED: return "not_denoised_channel";
+		case IMAGE_CONTENT_WITHOUT_DOF: return "without_dof_channel";
 	}
 	return "";
 }
@@ -178,7 +198,8 @@ QString ImageFileSave::ImageChannelName(enumImageContentType imageContentType)
 QStringList ImageFileSave::ImageChannelNames()
 {
 	return QStringList({"color", "alpha", "zbuffer", "normal", "specular", "diffuse", "world",
-		"normalWorld", "shadow_channel", "gi_channel", "ao_channel", "not_denoised_channel"});
+		"normalWorld", "shadow_channel", "gi_channel", "not_denoised_channel", "without_dof_channel",
+		"ao_channel"});
 }
 
 ImageFileSave::enumImageFileType ImageFileSave::ImageFileType(QString imageFileExtension)
@@ -316,6 +337,13 @@ QStringList ImageFileSavePNG::SaveImage()
 				}
 				break;
 			}
+			case IMAGE_CONTENT_WITHOUT_DOF:
+			{
+				SavePNG(fullFilename, image->CreateImageWithoutDof(),
+					WithoutDofAsColorChannel(channel.value()), appendAlpha);
+				listOfSavedFiles.append(fullFilename);
+				break;
+			}
 			case IMAGE_CONTENT_ZBUFFER:
 			case IMAGE_CONTENT_NORMAL:
 			case IMAGE_CONTENT_NORMAL_WORLD:
@@ -369,6 +397,11 @@ QStringList ImageFileSaveJPG::SaveImage()
 				break;
 			case IMAGE_CONTENT_ALPHA:
 				SaveJPEGQtGreyscale(fullFilename, image->ConvertAlphaTo8bit().data(),
+					int(image->GetWidth()), int(image->GetHeight()), gPar->Get<int>("jpeg_quality"),
+					image->getMeta());
+				break;
+			case IMAGE_CONTENT_WITHOUT_DOF:
+				SaveJPEGQt(fullFilename, image->CreateImageWithoutDof()->ConvertTo8bitChar(),
 					int(image->GetWidth()), int(image->GetHeight()), gPar->Get<int>("jpeg_quality"),
 					image->getMeta());
 				break;
@@ -482,6 +515,10 @@ QStringList ImageFileSaveTIFF::SaveImage()
 			case IMAGE_CONTENT_ALPHA:
 				if (!appendAlpha) SaveTIFF(fullFilename, image, channel.value());
 				break;
+			case IMAGE_CONTENT_WITHOUT_DOF:
+				SaveTIFF(fullFilename, image->CreateImageWithoutDof(),
+					WithoutDofAsColorChannel(channel.value()), appendAlpha);
+				break;
 			case IMAGE_CONTENT_ZBUFFER:
 			case IMAGE_CONTENT_NORMAL:
 			case IMAGE_CONTENT_NORMAL_WORLD:
@@ -521,6 +558,45 @@ float JxlPqOetf(float relative, float sdrWhiteNits)
 	float v = powf((c1 + c2 * n) / (1.0f + c3 * n), m2);
 	return clamp(v, 0.0f, 1.0f);
 }
+
+// sRGB EOTF (decode): converts a display referred sRGB code value to relative
+// linear light where 1.0 is the SDR white. Values above 1.0 (HDR headroom from
+// the float buffer) follow the power part of the curve.
+float JxlSrgbEotf(float code)
+{
+	if (code <= 0.0f) return 0.0f;
+	if (code <= 0.04045f) return code / 12.92f;
+	return powf((code + 0.055f) / 1.055f, 2.4f);
+}
+
+// sRGB OETF (encode) for a relative linear value in [0, 1]
+float JxlSrgbOetf(float linear)
+{
+	if (linear <= 0.0031308f) return 12.92f * linear;
+	return 1.055f * powf(linear, 1.0f / 2.4f) - 0.055f;
+}
+
+// Inverse of the ST 2084 EOTF plus a light extended Reinhard curve, so that PQ
+// coded frames get a sane SDR preview: the SDR white stays at full range and
+// highlights up to the file intensity target are rolled off instead of clipped
+float JxlPqPreviewToneMap(float code, float sdrWhiteNits, float peakNits)
+{
+	const float m1 = 2610.0f / 16384.0f;
+	const float m2 = 2523.0f / 4096.0f * 128.0f;
+	const float c1 = 3424.0f / 4096.0f;
+	const float c2 = 2413.0f / 4096.0f * 32.0f;
+	const float c3 = 2392.0f / 4096.0f * 32.0f;
+	if (code <= 0.0f) return 0.0f;
+	float n = powf(code, 1.0f / m2);
+	float denom = c2 - c3 * n;
+	if (denom <= 0.0f) return 1.0f;
+	float nits = powf(qMax(0.0f, n - c1) / denom, 1.0f / m1) * 10000.0f;
+	float L = nits / qMax(1.0f, sdrWhiteNits);
+	float M = qMax(2.0f, peakNits / qMax(1.0f, sdrWhiteNits));
+	// extended Reinhard normalized so that the SDR white (L = 1) maps to 1.0
+	float out = L * (1.0f + L / (M * M)) / (1.0f + L) * 2.0f / (1.0f + 1.0f / (M * M));
+	return clamp(JxlSrgbOetf(clamp(out, 0.0f, 1.0f)), 0.0f, 1.0f);
+}
 } // namespace
 
 QStringList ImageFileSaveJXL::SaveImage()
@@ -550,9 +626,15 @@ QStringList ImageFileSaveJXL::SaveImage()
 
 		switch (currentChannelKey)
 		{
-			case IMAGE_CONTENT_COLOR: SaveJxlChannel(fullFilename, channel.value(), appendAlpha); break;
+			case IMAGE_CONTENT_COLOR:
+				SaveJxlChannel(fullFilename, image, channel.value(), appendAlpha);
+				break;
 			case IMAGE_CONTENT_ALPHA:
-				if (!appendAlpha) SaveJxlChannel(fullFilename, channel.value(), false);
+				if (!appendAlpha) SaveJxlChannel(fullFilename, image, channel.value(), false);
+				break;
+			case IMAGE_CONTENT_WITHOUT_DOF:
+				SaveJxlChannel(fullFilename, image->CreateImageWithoutDof(),
+					WithoutDofAsColorChannel(channel.value()), appendAlpha);
 				break;
 			case IMAGE_CONTENT_ZBUFFER:
 			case IMAGE_CONTENT_NORMAL:
@@ -564,7 +646,7 @@ QStringList ImageFileSaveJXL::SaveImage()
 			case IMAGE_CONTENT_GLOBAL_ILLUMINATION:
 			case IMAGE_CONTENT_AMBIENT_OCCLUSION:
 			case IMAGE_CONTENT_NOT_DENOISED:
-			default: SaveJxlChannel(fullFilename, channel.value(), false); break;
+			default: SaveJxlChannel(fullFilename, image, channel.value(), false); break;
 		}
 		currentChannel++;
 	}
@@ -573,11 +655,11 @@ QStringList ImageFileSaveJXL::SaveImage()
 	return listOfSavedFiles;
 }
 
-bool ImageFileSaveJXL::SaveJxlChannel(
-	const QString &fullFilename, structSaveImageChannel imageChannel, bool alphaPresent)
+bool ImageFileSaveJXL::SaveJxlChannel(const QString &fullFilename,
+	std::shared_ptr<cImage> sourceImage, structSaveImageChannel imageChannel, bool alphaPresent)
 {
-	uint64_t width = image->GetWidth();
-	uint64_t height = image->GetHeight();
+	uint64_t width = sourceImage->GetWidth();
+	uint64_t height = sourceImage->GetHeight();
 	if (!width || !height) return false;
 
 	int hdrMode = gPar->Get<int>("jxl_hdr_mode");
@@ -615,7 +697,7 @@ bool ImageFileSaveJXL::SaveJxlChannel(
 			if (dataType == JXL_TYPE_FLOAT)
 			{
 				// float buffer cannot be taken directly from cImage, pack RGBA/RGB here;
-				// hdrMode decides between gamma code values, scene linear and PQ
+				// hdrMode decides between gamma code values, screen matched float and PQ
 				packed.resize(bufferSize);
 				float *f = reinterpret_cast<float *>(packed.data());
 				for (uint64_t y = 0; y < height; y++)
@@ -626,23 +708,26 @@ bool ImageFileSaveJXL::SaveJxlChannel(
 						if (hdrMode == 0)
 						{
 							// gamma corrected values, declared with the sRGB transfer
-							p = toRGBFloat(image->GetPixelImage16(x, y));
+							p = toRGBFloat(sourceImage->GetPixelImage16(x, y));
 						}
 						else
 						{
-							// unclamped scene linear values from the float buffer
-							p = image->GetPixelImage(x, y);
+							// post effect image with brightness/contrast/saturation/hdr/gamma
+							// adjustments applied, unclamped like the screen but with headroom
+							p = sourceImage->GetPixelImageAdjusted(x, y);
 							if (hdrMode == 2)
 							{
-								p = sRGBFloat(
-									JxlPqOetf(p.R, sdrWhite), JxlPqOetf(p.G, sdrWhite), JxlPqOetf(p.B, sdrWhite));
+								// the float values are display referred code values, decode
+								// them to relative light before applying the PQ curve
+								p = sRGBFloat(JxlPqOetf(JxlSrgbEotf(p.R), sdrWhite),
+									JxlPqOetf(JxlSrgbEotf(p.G), sdrWhite), JxlPqOetf(JxlSrgbEotf(p.B), sdrWhite));
 							}
 						}
 						uint64_t i = (x + y * width) * channels;
 						f[i] = p.R;
 						f[i + 1] = p.G;
 						f[i + 2] = p.B;
-						if (alphaPresent) f[i + 3] = image->GetPixelAlpha(x, y) / 65535.0f;
+						if (alphaPresent) f[i + 3] = sourceImage->GetPixelAlpha(x, y) / 65535.0f;
 					}
 				}
 				src = packed.data();
@@ -653,10 +738,10 @@ bool ImageFileSaveJXL::SaveJxlChannel(
 				packed.resize(bufferSize);
 				if (dataType == JXL_TYPE_UINT8)
 				{
-					image->ConvertTo8bitChar();
-					image->ConvertAlphaTo8bit();
-					const std::vector<sRGB8> &rgb = image->GetImage8();
-					const std::vector<quint8> &alpha = image->GetAlphaBuf8();
+					sourceImage->ConvertTo8bitChar();
+					sourceImage->ConvertAlphaTo8bit();
+					const std::vector<sRGB8> &rgb = sourceImage->GetImage8();
+					const std::vector<quint8> &alpha = sourceImage->GetAlphaBuf8();
 					sRGBA8 *rgba = reinterpret_cast<sRGBA8 *>(packed.data());
 					for (uint64_t i = 0; i < width * height; i++)
 					{
@@ -666,8 +751,8 @@ bool ImageFileSaveJXL::SaveJxlChannel(
 				}
 				else
 				{
-					const std::vector<sRGB16> &rgb = image->GetImage16();
-					const std::vector<quint16> &alpha = image->GetAlphaBuf();
+					const std::vector<sRGB16> &rgb = sourceImage->GetImage16();
+					const std::vector<quint16> &alpha = sourceImage->GetAlphaBuf();
 					sRGBA16 *rgba = reinterpret_cast<sRGBA16 *>(packed.data());
 					for (uint64_t i = 0; i < width * height; i++)
 					{
@@ -681,26 +766,26 @@ bool ImageFileSaveJXL::SaveJxlChannel(
 			{
 				// direct access to the existing buffers, no copy needed
 				if (dataType == JXL_TYPE_UINT8)
-					src = static_cast<const void *>(image->ConvertTo8bitChar());
+					src = static_cast<const void *>(sourceImage->ConvertTo8bitChar());
 				else
-					src = static_cast<const void *>(image->GetImage16().data());
+					src = static_cast<const void *>(sourceImage->GetImage16().data());
 			}
 			break;
 
 		case IMAGE_CONTENT_ALPHA:
 			if (dataType == JXL_TYPE_UINT8)
 			{
-				src = static_cast<const void *>(image->ConvertAlphaTo8bit().data());
+				src = static_cast<const void *>(sourceImage->ConvertAlphaTo8bit().data());
 			}
 			else if (dataType == JXL_TYPE_UINT16)
 			{
-				src = static_cast<const void *>(image->GetAlphaBuf().data());
+				src = static_cast<const void *>(sourceImage->GetAlphaBuf().data());
 			}
 			else
 			{
 				packed.resize(bufferSize);
 				float *f = reinterpret_cast<float *>(packed.data());
-				const std::vector<quint16> &alpha = image->GetAlphaBuf();
+				const std::vector<quint16> &alpha = sourceImage->GetAlphaBuf();
 				for (uint64_t i = 0; i < width * height; i++)
 					f[i] = alpha[i] / 65535.0f;
 				src = packed.data();
@@ -710,7 +795,7 @@ bool ImageFileSaveJXL::SaveJxlChannel(
 		case IMAGE_CONTENT_ZBUFFER:
 		{
 			// same normalization rules as the PNG / JPG channels, full range data map
-			std::vector<float> &zbuffer = image->GetZBuffer();
+			std::vector<float> &zbuffer = sourceImage->GetZBuffer();
 			uint64_t size = width * height;
 			float minZ = std::numeric_limits<float>::max();
 			float maxZ = 0.0;
@@ -790,17 +875,19 @@ bool ImageFileSaveJXL::SaveJxlChannel(
 					sRGBFloat p;
 					switch (imageChannel.contentType)
 					{
-						case IMAGE_CONTENT_NORMAL: p = image->GetPixelNormal(x, y); break;
-						case IMAGE_CONTENT_NORMAL_WORLD: p = image->GetPixelNormalWorld(x, y); break;
-						case IMAGE_CONTENT_SPECULAR: p = image->GetPixelSpecular(x, y); break;
-						case IMAGE_CONTENT_DIFFUSE: p = image->GetPixelDiffuse(x, y); break;
-						case IMAGE_CONTENT_WORLD_POSITION: p = image->GetPixelWorld(x, y); break;
-						case IMAGE_CONTENT_SHADOWS: p = image->GetPixelShadows(x, y); break;
+						case IMAGE_CONTENT_NORMAL: p = sourceImage->GetPixelNormal(x, y); break;
+						case IMAGE_CONTENT_NORMAL_WORLD: p = sourceImage->GetPixelNormalWorld(x, y); break;
+						case IMAGE_CONTENT_SPECULAR: p = sourceImage->GetPixelSpecular(x, y); break;
+						case IMAGE_CONTENT_DIFFUSE: p = sourceImage->GetPixelDiffuse(x, y); break;
+						case IMAGE_CONTENT_WORLD_POSITION: p = sourceImage->GetPixelWorld(x, y); break;
+						case IMAGE_CONTENT_SHADOWS: p = sourceImage->GetPixelShadows(x, y); break;
 						case IMAGE_CONTENT_GLOBAL_ILLUMINATION:
-							p = image->GetPixelGlobalIllumination(x, y);
+							p = sourceImage->GetPixelGlobalIllumination(x, y);
 							break;
-						case IMAGE_CONTENT_AMBIENT_OCCLUSION: p = image->GetPixelAmbientOcclusion(x, y); break;
-						default: p = image->GetPixelNotDenoised(x, y); break;
+						case IMAGE_CONTENT_AMBIENT_OCCLUSION:
+							p = sourceImage->GetPixelAmbientOcclusion(x, y);
+							break;
+						default: p = sourceImage->GetPixelNotDenoised(x, y); break;
 					}
 					if (signedInput)
 					{
@@ -909,9 +996,9 @@ bool ImageFileSaveJXL::EncodeJxl(const QString &fullFilename, uint64_t width, ui
 		colorEncoding.primaries = pqHdr ? JXL_PRIMARIES_2100 : JXL_PRIMARIES_SRGB;
 		if (pqHdr)
 			colorEncoding.transfer_function = JXL_TRANSFER_FUNCTION_PQ;
-		else if (isColor && !isFloat)
-			colorEncoding.transfer_function = JXL_TRANSFER_FUNCTION_SRGB;
-		else if (isColor && hdrMode == 0)
+		else if (isColor)
+			// both the 8/16 bit SDR path and the float HDR modes store screen
+			// matched code values (gamma applied), so declare sRGB, not linear
 			colorEncoding.transfer_function = JXL_TRANSFER_FUNCTION_SRGB;
 		else
 			colorEncoding.transfer_function = JXL_TRANSFER_FUNCTION_LINEAR;
@@ -1039,6 +1126,181 @@ bool ImageFileSaveJXL::EncodeJxl(const QString &fullFilename, uint64_t width, ui
 	}
 	return ok;
 }
+
+bool ImageFileLoadJXL(const QString &filename, QImage &image)
+{
+	image = QImage();
+
+	QFile file(filename);
+	if (!file.open(QIODevice::ReadOnly)) return false;
+	const QByteArray data = file.readAll();
+	file.close();
+
+	bool ok = true;
+	uint32_t xsize = 0;
+	uint32_t ysize = 0;
+	bool hasAlpha = false;
+	// PQ coded frames need a tone mapping step for the SDR preview, everything
+	// else can be sampled directly as 8 bit code values
+	bool isPq = false;
+	float intensityTarget = 1000.0f;
+	std::vector<uint8_t> pixels;
+
+	// single preview frames do not benefit from the parallel runner, so the
+	// decoder runs on this thread with default settings
+	JxlDecoder *dec = JxlDecoderCreate(nullptr);
+	if (!dec)
+	{
+		qWarning() << "ImageFileLoadJXL: JxlDecoderCreate failed";
+		return false;
+	}
+
+	if (JxlDecoderSubscribeEvents(
+				dec, static_cast<JxlDecoderStatus>(
+							 JXL_DEC_BASIC_INFO | JXL_DEC_COLOR_ENCODING | JXL_DEC_FULL_IMAGE))
+			!= JXL_DEC_SUCCESS)
+	{
+		qWarning() << "ImageFileLoadJXL: JxlDecoderSubscribeEvents failed";
+		JxlDecoderDestroy(dec);
+		return false;
+	}
+
+	const uint8_t *next = reinterpret_cast<const uint8_t *>(data.constData());
+	size_t avail = static_cast<size_t>(data.size());
+	JxlDecoderSetInput(dec, next, avail);
+	JxlDecoderCloseInput(dec);
+
+	// read only the first frame; for animations the loop would simply continue
+	// with the next JXL_DEC_FRAME, but the player gets one image per file
+	bool frameDone = false;
+	while (ok && !frameDone)
+	{
+		JxlDecoderStatus st = JxlDecoderProcessInput(dec);
+		switch (st)
+		{
+			case JXL_DEC_ERROR:
+				qWarning() << "ImageFileLoadJXL: decode error in" << filename;
+				ok = false;
+				break;
+			case JXL_DEC_NEED_MORE_INPUT:
+				qWarning() << "ImageFileLoadJXL: truncated JPEG XL file" << filename;
+				ok = false;
+				break;
+			case JXL_DEC_BASIC_INFO:
+			{
+				JxlBasicInfo info;
+				if (JxlDecoderGetBasicInfo(dec, &info) != JXL_DEC_SUCCESS)
+				{
+					qWarning() << "ImageFileLoadJXL: JxlDecoderGetBasicInfo failed";
+					ok = false;
+					break;
+				}
+				xsize = info.xsize;
+				ysize = info.ysize;
+				hasAlpha = info.alpha_bits > 0;
+				if (info.intensity_target > 0.0f) intensityTarget = info.intensity_target;
+				break;
+			}
+			case JXL_DEC_COLOR_ENCODING:
+			{
+				// the transfer function tells whether this is a PQ (HDR) coded frame
+				JxlColorEncoding ce;
+				if (JxlDecoderGetColorAsEncodedProfile(
+							dec, JXL_COLOR_PROFILE_ARGS(JXL_COLOR_PROFILE_TARGET_DATA, &ce))
+						== JXL_DEC_SUCCESS)
+				{
+					isPq = ce.transfer_function == JXL_TRANSFER_FUNCTION_PQ;
+				}
+				break;
+			}
+			case JXL_DEC_NEED_IMAGE_OUT_BUFFER:
+			{
+				// 8-bit output matches the QImage formats used by the player and
+				// lets libjxl clamp any HDR values above the display white; PQ
+				// frames are sampled as float first so they can be tone mapped
+				JxlPixelFormat format;
+				format.num_channels = hasAlpha ? 4 : 3;
+				format.data_type = isPq ? JXL_TYPE_FLOAT : JXL_TYPE_UINT8;
+				format.endianness = JXL_NATIVE_ENDIAN;
+				format.align = 0;
+				size_t bufferSize = 0;
+				if (JxlDecoderImageOutBufferSize(dec, &format, &bufferSize) != JXL_DEC_SUCCESS)
+				{
+					qWarning() << "ImageFileLoadJXL: JxlDecoderImageOutBufferSize failed";
+					ok = false;
+					break;
+				}
+				pixels.resize(bufferSize);
+				if (JxlDecoderSetImageOutBuffer(dec, &format, pixels.data(), bufferSize) != JXL_DEC_SUCCESS)
+				{
+					qWarning() << "ImageFileLoadJXL: JxlDecoderSetImageOutBuffer failed";
+					ok = false;
+					break;
+				}
+				break;
+			}
+			case JXL_DEC_FULL_IMAGE: frameDone = true; break;
+			case JXL_DEC_SUCCESS:
+				// end of stream without a full image means nothing was decoded
+				if (pixels.empty())
+				{
+					qWarning() << "ImageFileLoadJXL: no image in" << filename;
+					ok = false;
+				}
+				frameDone = true;
+				break;
+			default:
+				// other events (e.g. JXL_DEC_FRAME, JXL_DEC_COLOR_ENCODING) are
+				// not subscribed to and should never be returned
+				break;
+		}
+	}
+
+	JxlDecoderDestroy(dec);
+
+	if (!ok || pixels.empty()) return false;
+
+	// fold PQ code values back to 8 bit display values for the SDR preview
+	if (isPq)
+	{
+		double whiteParam = gPar ? gPar->Get<double>("jxl_sdr_white_nits") : 203.0;
+		float sdrWhite = float(whiteParam > 0.0 ? whiteParam : 203.0);
+		const size_t channels = hasAlpha ? 4 : 3;
+		// the decode buffer holds 32-bit samples, so the element count is a
+		// quarter of the byte size; indexing f[] with the byte count would
+		// read past the end of the buffer
+		const size_t count = pixels.size() / sizeof(float);
+		const float *f = reinterpret_cast<const float *>(pixels.data());
+		std::vector<uint8_t> mapped(count);
+		for (size_t i = 0; i < count; i++)
+		{
+			float v;
+			if (hasAlpha && (i % channels) == channels - 1)
+				// alpha is a mask, it is not affected by the display transfer
+				v = clamp(f[i], 0.0f, 1.0f);
+			else
+				v = JxlPqPreviewToneMap(f[i], sdrWhite, intensityTarget);
+			mapped[i] = uint8_t(clamp(v, 0.0f, 1.0f) * 255.0f + 0.5f);
+		}
+		pixels.swap(mapped);
+	}
+
+	if (hasAlpha)
+	{
+		image = QImage(pixels.data(), xsize, ysize, xsize * 4, QImage::Format_RGBA8888).copy();
+	}
+	else
+	{
+		// QImage scanlines are 32-bit aligned while the decoded buffer is
+		// tightly packed, so copy row by row
+		QImage img(static_cast<int>(xsize), static_cast<int>(ysize), QImage::Format_RGB888);
+		const size_t rowBytes = static_cast<size_t>(xsize) * 3;
+		for (uint32_t y = 0; y < ysize; ++y)
+			memcpy(img.scanLine(y), pixels.data() + static_cast<size_t>(y) * rowBytes, rowBytes);
+		image = img;
+	}
+	return !image.isNull();
+}
 #endif /* USE_JXL */
 
 QStringList ImageFileSaveHDR::SaveImage()
@@ -1083,9 +1345,30 @@ bool ImageFileSaveHDR::SaveHdrChannel(
 	switch (imageChannel.contentType)
 	{
 		case IMAGE_CONTENT_COLOR:
-			// the scene linear float buffer is stored directly, values above 1.0 are kept
-			src = &image->GetImageFloat();
+		{
+			// same rule as in the EXR path: post effects plus brightness/contrast/
+			// saturation/hdr, unclamped; the user gamma is skipped for linear files
+			bool applyGamma = !gPar->Get<bool>("linear_colorspace");
+			buffer.resize(width * height);
+			for (uint64_t y = 0; y < height; y++)
+				for (uint64_t x = 0; x < width; x++)
+					buffer[x + y * width] = image->GetPixelImageAdjusted(x, y, applyGamma);
+			src = &buffer;
 			break;
+		}
+
+		case IMAGE_CONTENT_WITHOUT_DOF:
+		{
+			// the image from before the DOF effect, with the same adjustments as the colour image
+			bool applyGamma = !gPar->Get<bool>("linear_colorspace");
+			std::shared_ptr<cImage> imageWithoutDof = image->CreateImageWithoutDof();
+			buffer.resize(width * height);
+			for (uint64_t y = 0; y < height; y++)
+				for (uint64_t x = 0; x < width; x++)
+					buffer[x + y * width] = imageWithoutDof->GetPixelImageAdjusted(x, y, applyGamma);
+			src = &buffer;
+			break;
+		}
 
 		case IMAGE_CONTENT_ALPHA:
 		{
@@ -1282,8 +1565,8 @@ void ImageFileSavePNG::SavePNG(QString filenameInput, std::shared_ptr<cImage> so
 		}
 
 		/* write header */
-		if (!PngWriteHeader(png_ptr, info_ptr, png_uint_32(width), png_uint_32(height), qualitySize,
-					colorType))
+		if (!PngWriteHeader(
+					png_ptr, info_ptr, png_uint_32(width), png_uint_32(height), qualitySize, colorType))
 			throw QString("[write_png_file] Error during writing header");
 
 		/* write bytes */
@@ -1305,6 +1588,7 @@ void ImageFileSavePNG::SavePNG(QString filenameInput, std::shared_ptr<cImage> so
 			case IMAGE_CONTENT_GLOBAL_ILLUMINATION: pixelSize *= 3; break;
 			case IMAGE_CONTENT_AMBIENT_OCCLUSION: pixelSize *= 3; break;
 			case IMAGE_CONTENT_NOT_DENOISED: pixelSize *= 3; break;
+			case IMAGE_CONTENT_WITHOUT_DOF: break; // saved as the colour of the image without DOF
 		}
 
 		bool directOnBuffer = false;
@@ -1352,6 +1636,7 @@ void ImageFileSavePNG::SavePNG(QString filenameInput, std::shared_ptr<cImage> so
 				case IMAGE_CONTENT_GLOBAL_ILLUMINATION:
 				case IMAGE_CONTENT_AMBIENT_OCCLUSION:
 				case IMAGE_CONTENT_NOT_DENOISED:
+				case IMAGE_CONTENT_WITHOUT_DOF:
 					// zbuffer and normals are float, so direct buffer write is not applicable
 					break;
 			}
@@ -1480,22 +1765,28 @@ void ImageFileSavePNG::SavePNG(QString filenameInput, std::shared_ptr<cImage> so
 						}
 						break;
 						case IMAGE_CONTENT_NORMAL:
-							SavePngRgbPixel(imageChannel, &colorPtr[ptr], sourceImage->GetPixelNormal(x, y), false);
+							SavePngRgbPixel(
+								imageChannel, &colorPtr[ptr], sourceImage->GetPixelNormal(x, y), false);
 							break;
 						case IMAGE_CONTENT_NORMAL_WORLD:
-							SavePngRgbPixel(imageChannel, &colorPtr[ptr], sourceImage->GetPixelNormalWorld(x, y), true);
+							SavePngRgbPixel(
+								imageChannel, &colorPtr[ptr], sourceImage->GetPixelNormalWorld(x, y), true);
 							break;
 						case IMAGE_CONTENT_SPECULAR:
-							SavePngRgbPixel(imageChannel, &colorPtr[ptr], sourceImage->GetPixelSpecular(x, y), false);
+							SavePngRgbPixel(
+								imageChannel, &colorPtr[ptr], sourceImage->GetPixelSpecular(x, y), false);
 							break;
 						case IMAGE_CONTENT_DIFFUSE:
-							SavePngRgbPixel(imageChannel, &colorPtr[ptr], sourceImage->GetPixelDiffuse(x, y), false);
+							SavePngRgbPixel(
+								imageChannel, &colorPtr[ptr], sourceImage->GetPixelDiffuse(x, y), false);
 							break;
 						case IMAGE_CONTENT_WORLD_POSITION:
-							SavePngRgbPixel(imageChannel, &colorPtr[ptr], sourceImage->GetPixelWorld(x, y), false);
+							SavePngRgbPixel(
+								imageChannel, &colorPtr[ptr], sourceImage->GetPixelWorld(x, y), false);
 							break;
 						case IMAGE_CONTENT_SHADOWS:
-							SavePngRgbPixel(imageChannel, &colorPtr[ptr], sourceImage->GetPixelShadows(x, y), false);
+							SavePngRgbPixel(
+								imageChannel, &colorPtr[ptr], sourceImage->GetPixelShadows(x, y), false);
 							break;
 						case IMAGE_CONTENT_GLOBAL_ILLUMINATION:
 							SavePngRgbPixel(
@@ -1508,6 +1799,9 @@ void ImageFileSavePNG::SavePNG(QString filenameInput, std::shared_ptr<cImage> so
 						case IMAGE_CONTENT_NOT_DENOISED:
 							SavePngRgbPixel(
 								imageChannel, &colorPtr[ptr], sourceImage->GetPixelNotDenoised(x, y), false);
+							break;
+						case IMAGE_CONTENT_WITHOUT_DOF:
+							// saved as the colour of the image without DOF
 							break;
 					}
 				}
@@ -2003,6 +2297,7 @@ void ImageFileSaveEXR::SaveEXR(QString filename, std::shared_ptr<cImage> image,
 	std::vector<char> bufferGI;
 	std::vector<char> bufferAO;
 	std::vector<char> bufferNotDenoised;
+	std::vector<char> bufferWithoutDof;
 
 	// compress each scan line on its own. This gives a good compression / read performance tradeoff
 	header.compression() = Imf::ZIPS_COMPRESSION;
@@ -2031,16 +2326,18 @@ void ImageFileSaveEXR::SaveEXR(QString filename, std::shared_ptr<cImage> image,
 			for (uint64_t x = 0; x < width; x++)
 			{
 				uint64_t ptr = x + y * width;
+				// apply the image adjustments (brightness, contrast, saturation, hdr)
+				// and the post effects; the user gamma is skipped when the file is
+				// tagged as linear so EXR keeps its scene referred convention
+				sRGBFloat pixel = image->GetPixelImageAdjusted(x, y, !linear);
 				if (imfQuality == Imf::FLOAT)
 				{
-					sRGBFloat pixel = image->GetPixelImage(x, y);
 					floatPointer[ptr].R = pixel.R;
 					floatPointer[ptr].G = pixel.G;
 					floatPointer[ptr].B = pixel.B;
 				}
 				else
 				{
-					sRGBFloat pixel = image->GetPixelImage(x, y);
 					halfPointer[ptr].R = pixel.R;
 					halfPointer[ptr].G = pixel.G;
 					halfPointer[ptr].B = pixel.B;
@@ -2190,6 +2487,13 @@ void ImageFileSaveEXR::SaveEXR(QString filename, std::shared_ptr<cImage> image,
 			&header, &frameBuffer, width, height, &bufferNotDenoised);
 	}
 
+	if (imageConfig.contains(IMAGE_CONTENT_WITHOUT_DOF))
+	{
+		SaveExrRgbChannel(QStringList{"nodof.R", "nodof.G", "nodof.B"},
+			imageConfig[IMAGE_CONTENT_WITHOUT_DOF], &header, &frameBuffer, width, height,
+			&bufferWithoutDof);
+	}
+
 	// insert meta data
 	QMapIterator<QString, QString> i(image->getMeta());
 	while (i.hasNext())
@@ -2232,6 +2536,11 @@ void ImageFileSaveEXR::SaveExrRgbChannel(QStringList names, structSaveImageChann
 	tsRGB<half> *halfPointer = reinterpret_cast<tsRGB<half> *>(imageBuffer->data());
 	tsRGB<float> *floatPointer = reinterpret_cast<tsRGB<float> *>(imageBuffer->data());
 
+	// the image without DOF gets the same adjustments as the colour image
+	std::shared_ptr<cImage> imageWithoutDof;
+	if (imageChannel.contentType == IMAGE_CONTENT_WITHOUT_DOF)
+		imageWithoutDof = image->CreateImageWithoutDof();
+
 	for (uint64_t y = 0; y < height; y++)
 	{
 		for (uint64_t x = 0; x < width; x++)
@@ -2251,6 +2560,9 @@ void ImageFileSaveEXR::SaveExrRgbChannel(QStringList names, structSaveImageChann
 					break;
 				case IMAGE_CONTENT_AMBIENT_OCCLUSION: pixel = image->GetPixelAmbientOcclusion(x, y); break;
 				case IMAGE_CONTENT_NOT_DENOISED: pixel = image->GetPixelNotDenoised(x, y); break;
+				case IMAGE_CONTENT_WITHOUT_DOF:
+					pixel = imageWithoutDof->GetPixelImageAdjusted(x, y, !linear);
+					break;
 
 				default: pixel = sRGBFloat(); break;
 			}
@@ -2347,6 +2659,7 @@ bool ImageFileSaveTIFF::SaveTIFF(QString filenameInput, std::shared_ptr<cImage> 
 		case IMAGE_CONTENT_GLOBAL_ILLUMINATION: samplesPerPixel = 3; break;
 		case IMAGE_CONTENT_AMBIENT_OCCLUSION: samplesPerPixel = 3; break;
 		case IMAGE_CONTENT_NOT_DENOISED: samplesPerPixel = 3; break;
+		case IMAGE_CONTENT_WITHOUT_DOF: break; // saved as the colour of the image without DOF
 	}
 
 	TIFFSetField(tiff, TIFFTAG_IMAGEWIDTH, width);
@@ -2559,7 +2872,8 @@ bool ImageFileSaveTIFF::SaveTIFF(QString filenameInput, std::shared_ptr<cImage> 
 					SaveTiffRgbPixel(imageChannel, &colorPtr[ptr], sourceImage->GetPixelShadows(x, y));
 					break;
 				case IMAGE_CONTENT_GLOBAL_ILLUMINATION:
-					SaveTiffRgbPixel(imageChannel, &colorPtr[ptr], sourceImage->GetPixelGlobalIllumination(x, y));
+					SaveTiffRgbPixel(
+						imageChannel, &colorPtr[ptr], sourceImage->GetPixelGlobalIllumination(x, y));
 					break;
 				case IMAGE_CONTENT_AMBIENT_OCCLUSION:
 					SaveTiffRgbPixel(
@@ -2567,6 +2881,9 @@ bool ImageFileSaveTIFF::SaveTIFF(QString filenameInput, std::shared_ptr<cImage> 
 					break;
 				case IMAGE_CONTENT_NOT_DENOISED:
 					SaveTiffRgbPixel(imageChannel, &colorPtr[ptr], sourceImage->GetPixelNotDenoised(x, y));
+					break;
+				case IMAGE_CONTENT_WITHOUT_DOF:
+					// saved as the colour of the image without DOF
 					break;
 			}
 		}

@@ -1,0 +1,244 @@
+# Keyframe animation of parameters
+
+Keyframe animation stores a sparse set of **keyframes** (snapshots of chosen parameters at
+discrete positions) and interpolates every rendered frame between them. It is the general-purpose
+way to animate any registered parameter over time — camera moves, formula values, colors, light
+positions, material properties, and so on.
+
+The feature is implemented in three layers:
+
+- **Data + interpolation** — [`cAnimationFrames`](../../mandelbulber2/src/animation_frames.hpp) (base)
+  and [`cKeyframes`](../../mandelbulber2/src/keyframes.hpp) (subclass), plus
+  [`cMorph`](../../mandelbulber2/src/morph.hpp) which does the math.
+- **Editing + render driver** — [`cKeyframeAnimation`](../../mandelbulber2/src/animation_keyframes.hpp),
+  a `QObject` that owns the UI table and drives the frame-by-frame render.
+- **UI** — the keyframe tab of the animation dock ([`qt/dock_animation.*`](../../mandelbulber2/qt/dock_animation.cpp)),
+  the keyframe table (`qt/my_table_widget_keyframes.*`) and the value chart
+  (`qt/animation_value_chart_widget.*`).
+
+The global instance is `gKeyframes` (`std::shared_ptr<cKeyframes>`), and the editor is
+`gKeyframeAnimation`.
+
+## Data model
+
+`cAnimationFrames` keeps two parallel lists (declared in
+[`animation_frames.hpp`](../../mandelbulber2/src/animation_frames.hpp)):
+
+- `QList<sAnimationFrame> frames` — one entry per **keyframe** (a column in the table).
+- `QList<sParameterDescription> listOfParameters` — one entry per **track** (a parameter that is
+  being animated; a row group in the table).
+
+A track is identified by the pair `(parameterName, containerName)` — there is **no numeric track
+id**. `IndexOnList(parameterName, containerName)` finds it, and the composite key used everywhere
+is `fullParameterName = containerName + "_" + parameterName`. The container is `main` for the
+global parameter container or `fractal0`..`fractal9` for a formula/fractal container
+(see `ContainerSelector` in
+[`animation_frames.cpp`](../../mandelbulber2/src/animation_frames.cpp)).
+
+```cpp
+struct sAnimationFrame {
+    cParameterContainer parameters; // snapshot of this keyframe's values
+    QImage thumbnail;               // optional preview rendered for this key
+    int numberOfSubFrames = 0;      // how many rendered frames until the next key
+};
+struct sParameterDescription {
+    QString parameterName;
+    QString containerName;
+    parameterContainer::enumVarType varType;
+    parameterContainer::enumMorphType morphType; // interpolation for this track
+};
+```
+
+`numberOfSubFrames` on a keyframe defines the distance to the **next** keyframe (the "frames per
+keyframe" row in the table). The last keyframe's subframes are treated as `1` for non-looped
+animations in `UpdateFramesIndexesTable()`
+([`keyframes.cpp`](../../mandelbulber2/src/keyframes.cpp)).
+
+## Frame indexing
+
+`cKeyframes` expands the keyframe list into a flat frame index table:
+
+- `keyframesIndexesTable` — maps a global frame index → owning keyframe index.
+- `framesIndexesTable` — maps a keyframe index → first global frame index.
+
+Key helpers (`keyframes.cpp`):
+
+| Function | Meaning |
+| --- | --- |
+| `GetTotalNumberOfFrames()` | total rendered frames (size of the expanded table) |
+| `GetKeyframeIndex(frameIndex)` | keyframe that a global frame belongs to |
+| `GetFrameIndexForKeyframe(k)` | first global frame of keyframe `k` |
+| `GetSubIndex(frameIndex)` | position within the segment (`subIndex`) |
+| `GetFramesPerKeyframe(k)` | `numberOfSubFrames` of key `k` |
+| `SetLooped(bool)` | loop mode (`keyframe_animation_loop`) |
+
+## Interpolation math (`enumMorphType` and `cMorph`)
+
+The interpolation kind is stored per track as `parameterContainer::enumMorphType`, defined in
+[`one_parameter.hpp`](../../mandelbulber2/src/one_parameter.hpp). (The task brief guessed an
+`eKeyframeTrackType` enum — the real name is `enumMorphType`.) The values:
+
+| Value | Behaviour in [`cMorph`](../../mandelbulber2/src/morph.cpp) |
+| --- | --- |
+| `morphNone` | hold the keyframe value (`None()`); also forced for `bool` values |
+| `morphLinear` / `morphLinearAngle` | `LinearInterpolate` = `v1 + (v2-v1)*factor` |
+| `morphCatMullRom` / `...Angle` | `CatmullRomInterpolate` (4-point centripetal cubic) |
+| `morphAkima` / `...Angle` | GSL `gsl_interp_akima` spline |
+| `morphCubic` / `...Angle` | GSL `gsl_interp_cspline` spline |
+| `morphSteffen` / `...Angle` | GSL `gsl_interp_steffen` spline |
+
+Notes taken from the code:
+
+- The `...Angle` variants unwrap angles first via `NearestNeighbourAngle()` and wrap the result
+  with `LimitAngle()`, so a rotation of 350°→10° goes the short way around instead of through 180°.
+- `Interpolate()` switches on the morph type (see `morph.cpp`). The window is 4 points for
+  Catmull-Rom and 6 points for the splines (`listSize = 6`). For splines the x-domain is built from
+  the real `numberOfSubFrames` of the neighbouring keys, so uneven spacing is respected.
+- Catmull-Rom has an automatic **logarithmic mode**: if the 4 samples are all the same sign and the
+  relative deviation exceeds `0.1`, values are interpolated in log space (`log`/`exp`), which keeps
+  exponentially-varying parameters (e.g. camera distance) smooth. Results are clamped to ±1e20 and
+  values below 1e-20 snap to `0.0`.
+- Colour gradients (`typeString` marked as a gradient) are interpolated component-wise
+  (`cColorGradient`) rather than as plain text.
+- If `extrapolateEnds` is on (from `keyframe_spline_ends_extrapolate`), `cMorph` builds linearly
+  extrapolated "phantom" points so splines don't flatten to zero slope at the first/last key.
+- Booleans and `typeNull` are never interpolated — they always use `morphNone` behaviour.
+- Default morph types (from [`initparameters.cpp`](../../mandelbulber2/src/initparameters.cpp)):
+  camera and target are `morphAkima`, `camera_rotation` is `morphAkimaAngle` (angle-aware).
+
+## Per-parameter enable, empty cells, and value ranges
+
+`cOneParameter` ([`one_parameter.hpp`](../../mandelbulber2/src/one_parameter.hpp)) does **not**
+have a single "animated" bit. Animation is expressed structurally:
+
+- A parameter becomes a **track** when it is present in `listOfParameters` (added via
+  `AddAnimatedParameter`). A keyframe cell that was never set is `IsEmpty()`
+  (`cOneParameter::IsEmpty()` / `SetEmpty()`); `InterpolateSingleParameter` only feeds non-empty
+  cells into the morph cache, so an unset key means "no constraint here — keep interpolating".
+  This is how you animate a parameter across only some keys without touching the others.
+- The four value slots `defaultVal` / `actualVal` / `minVal` / `maxVal` are selected through
+  `enumValueSelection` (`valueDefault`/`valueActual`/`valueMin`/`valueMax`). `min`/`max` are the
+  "changing value" bounds: they clamp results in `LimitValue()`, define the range the **randomizer**
+  perturbs within, and bound the **audio-reactive** mapping.
+- The audio-reactive enable flag lives in the parameter container, not in `cOneParameter`: the
+  per-track parameter `animsound_enable_<fullParameterName>` (and its `_x`/`_y`/`_z`/`_w`/`_R`/`_G`/`_B`
+  component variants). See `ApplyAudioAnimationOneComponent()` in
+  [`animation_frames.cpp`](../../mandelbulber2/src/animation_frames.cpp) and the audio article.
+
+## Editing in the UI
+
+Parameters are added to the animation by **right-clicking any parameter widget** and choosing
+"Add to keyframe animation" / "Remove from keyframe animation" — handled in
+[`qt/common_my_widget_wrapper.cpp`](../../mandelbulber2/qt/common_my_widget_wrapper.cpp) via
+`gKeyframeAnimation->AddAnimatedParameter(...)`. In practice **every registered `paramStandard`
+parameter can be animated** (the main container and the fractal containers). The keyframe tab itself
+exposes shortcuts (`key_add_keyframe` = `K`, `key_modify_keyframe` = `M`) and buttons in
+`dock_animation.*`.
+
+The table is `MyTableWidgetKeyframes`
+([`qt/my_table_widget_keyframes.cpp`](../../mandelbulber2/qt/my_table_widget_keyframes.cpp)). Its
+geometry (constants in [`animation_keyframes.hpp`](../../mandelbulber2/src/animation_keyframes.hpp)):
+
+- `reservedColumns = 1` — the leftmost column (`animSoundColumn = 0`) holds a
+  `cPushButtonAnimSound` per row (opens the audio selector for that track).
+- `reservedRows = 3` header rows (from `animation_keyframes.cpp` / `NewKeyframe`):
+  - row 0 — per-keyframe thumbnail (`table->setCellWidget(0, newColumn, thumbWidget)`);
+  - `framesPerKeyframeRow = 1` — the editable "Frames/keyframe" row (writes `numberOfSubFrames`);
+  - `cameraSpeedRow = 2` — read-only camera speed per key (`Qt::NoItemFlags`).
+  Real parameter rows start at row 3 (`reservedRows`); scalar params take one row, while vector/RGB
+  parameters occupy several rows (see `UpdateAnimationPathSingleParameter`, which maps
+  `tableRow - parameterRows[...]` to a component index).
+
+Context-menu operations on cells/columns (`my_table_widget_keyframes.cpp`):
+**Render this keyframe**, **Interpolate next keyframes** (`InterpolateForward`), **Copy value to all
+keyframes** (`CopyToAllKeyframes`), and **Multiply/Increase values** for a multi-cell selection
+(`ModifyValueInCells`, `modifyModeMultiply`/`modifyModeIncrease`). Keyframe lifecycle: `slotAddKeyframe`
+(appends), `slotInsertKeyframe` / `InsertKeyframeInBetween`, `slotDeleteKeyframe` /
+`DeleteKeyframes` (sorted high→low so indices stay valid), `DeleteFramesFrom` / `DeleteFramesTo`.
+Adding a key captures the current settings into a new `sAnimationFrame` (`NewKeyframe` →
+`AddFrame(..., params->Get<int>("frames_per_keyframe"))`).
+
+### Value chart preview
+
+`cAnimationValueChartWidget`
+([`qt/animation_value_chart_widget.cpp`](../../mandelbulber2/qt/animation_value_chart_widget.cpp),
+promoted widget `widgetValueChart`) plots the **interpolated** value of the selected parameter row
+across all frames. The path is produced by `UpdateAnimationPathSingleParameter()`, which calls
+`InterpolateSingleParameter` per frame. Keyframes are drawn as draggable circles; moving one emits
+`signalUpdateKey` (handled by `slotUpdateKeyByChart`), right-click can `signalClearKey`
+(`slotClearKeyframe`). Zoom in/out and a current-frame cursor come from the horizontal slider
+(`horizontalSlider_actualFrame`). The chart is hidden unless a parameter row (`row > cameraSpeedRow`)
+is selected.
+
+## Evaluation and rendering per frame
+
+`cKeyframeAnimation::RenderKeyframes()`
+([`animation_keyframes.cpp`](../../mandelbulber2/src/animation_keyframes.cpp)) runs the main loop:
+
+1. `keyframes->UpdateFramesIndexesTable()` builds the frame tables.
+2. `InitFrameRanges()` reads `keyframe_first_to_render` / `keyframe_last_to_render`;
+   `CheckWhichFramesAreAlreadyRendered()` marks existing files so a re-run **resumes** (skips done
+   frames).
+3. For each global `frameIndex`:
+   - `params->Set("frame_no", frameIndex)` (this feeds procedural per-frame effects — see the
+     flights article);
+   - `keyframes->GetInterpolatedFrameAndConsolidate(frameIndex, params, fractalParams)` evaluates and
+     writes every animated parameter back into its real container. Internally this calls
+     `GetInterpolatedFrame` → `InterpolateSingleParameter` → `cMorph::Interpolate` +
+     `ApplyAudioAnimation`;
+   - `cScripts::EvaluateAll()` is applied, the camera/target is recomputed for display, the frame is
+     rendered by `cRenderJob`, and the image is saved (asynchronously in GUI mode, synchronously in
+     headless mode).
+
+Frame names come from `GetKeyframeFilename(index, subIndex, netRenderCache)`:
+
+```
+<anim_keyframe_dir>frame_0000123.<ext>     // 7-digit zero-padded, or netrender cache dir
+```
+
+`cAnimationRenderTimes` (guarded by `anim_save_render_times`) times every frame and writes a
+`render_times.csv` + a min/mean/max/total summary. Looping (`keyframe_animation_loop`) makes the
+morph cache wrap around; `keyframe_constant_target_distance` keeps the camera→target distance fixed.
+
+## Storage in the .fract file
+
+Keyframes are serialised by `cSettings::CreateAnimationString()` into a dedicated
+**`[keyframes]` section** as CSV (full/condensed formats only), and read back by
+`DecodeFramesHeader` / `DecodeFramesLine`
+([`settings.cpp`](../../mandelbulber2/src/settings.cpp)):
+
+- A header row: `frame;framesPerKeyframe;<parameter columns...>`. Vector/RGB parameters are expanded
+  to `_x;_y;_z` / `_R;_G;_B` columns; each column is prefixed by its container
+  (`main_camera`, `fractal0_...`).
+- One row per keyframe; the 2nd column is `numberOfSubFrames`. Empty cells (`;;`) mark unset values.
+- A trailing row starting with `interpolation;` records the morph type name per column
+  (`morphNone`, `morphLinear`, `morphCatMullRom`, `morphAkima`, `morphCubic`, `morphSteffen`, plus
+  `...Angle`).
+
+Because the file is **section-based**, animation parameters must be edited within the `[keyframes]`
+section (see the `.fract` article). When a file has a `[keyframes]` section but no animated
+parameters, the loader adds `camera`, `target`, and `camera_top` by default.
+
+## Tips derived from the code
+
+- Leave a keyframe cell **empty** to let a parameter interpolate straight through it rather than
+  holding a value; only non-empty cells enter the morph cache.
+- Use the `...Angle` morph variants for any parameter measured in degrees (rotation, alpha/beta) to
+  avoid the 360° wrap-around jerk.
+- Enable `keyframe_spline_ends_extrapolate` when the first/last segment flattens; it stops the spline
+  from pinning a zero slope at the ends.
+- Keep `frames_per_keyframe` consistent for even timing; uneven per-key values are honoured by the
+  spline x-domain but change the pacing (watch the `Camera speed` row).
+- For camera animations run **auto-validate** (`keyframe_auto_validate`) with a small
+  `keyframe_collision_thresh` (default `1e-6`) — `CheckForCollisions` warns about frames where the
+  camera intersects the fractal.
+
+## See also
+
+- [02-flights.md](02-flights.md) — camera flights and recorded flight paths
+- [03-audio.md](03-audio.md) — the `animsound_*` modulation of keyframed values
+- [04-automation.md](04-automation.md) — rendering keyframes from CLI/queue
+- [02-parameters-and-files/01-parameter-system.md](../02-parameters-and-files/01-parameter-system.md)
+- [02-parameters-and-files/02-fract-file-format.md](../02-parameters-and-files/02-fract-file-format.md)
+- [07-camera/01-camera.md](../07-camera/01-camera.md)
+- [09-interface/03-dialogs.md](../09-interface/03-dialogs.md)

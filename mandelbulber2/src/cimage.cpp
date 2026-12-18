@@ -102,6 +102,8 @@ cImage::cImage(cImage &source)
 	globalIllumination = source.globalIllumination;
 	ambientOcclusion = source.ambientOcclusion;
 	notDenoised = source.notDenoised;
+	postImageFloatWithoutDof = source.postImageFloatWithoutDof;
+	alphaBuffer16WithoutDof = source.alphaBuffer16WithoutDof;
 
 	previewAllocated = false;
 	imageWidget = nullptr;
@@ -158,6 +160,11 @@ bool cImage::AllocMem()
 				if (opt.optionalGlobalIlluination) globalIllumination.resize(width * height);
 				if (opt.optionalAmbientOcclusion) ambientOcclusion.resize(width * height);
 				if (opt.optionalNotDenoised) notDenoised.resize(width * height);
+				if (opt.optionalWithoutDof)
+				{
+					postImageFloatWithoutDof.resize(width * height);
+					alphaBuffer16WithoutDof.resize(width * height);
+				}
 
 				ClearImage();
 			}
@@ -270,6 +277,11 @@ void cImage::ClearImage()
 	if (opt.optionalAmbientOcclusion)
 		std::fill(ambientOcclusion.begin(), ambientOcclusion.end(), sRGBFloat());
 	if (opt.optionalNotDenoised) std::fill(notDenoised.begin(), notDenoised.end(), sRGBFloat());
+	if (opt.optionalWithoutDof)
+	{
+		std::fill(postImageFloatWithoutDof.begin(), postImageFloatWithoutDof.end(), sRGBFloat());
+		std::fill(alphaBuffer16WithoutDof.begin(), alphaBuffer16WithoutDof.end(), 0);
+	}
 
 	for (quint64 i = 0; i < quint64(width) * quint64(height); ++i)
 		zBuffer[i] = float(1e20);
@@ -306,6 +318,8 @@ void cImage::FreeImage()
 	globalIllumination.clear();
 	ambientOcclusion.clear();
 	notDenoised.clear();
+	postImageFloatWithoutDof.clear();
+	alphaBuffer16WithoutDof.clear();
 
 	gammaTable.clear();
 	gammaTablePrepared = false;
@@ -380,6 +394,61 @@ void cImage::CalculateGammaTable()
 	}
 }
 
+sRGBFloat cImage::CalculatePixelFloat(const sRGBFloat &pixel, bool applyUserGamma) const
+{
+	// keep the same operation order and constants as CalculatePixel so the float
+	// savers produce the same look as the screen, but with HDR headroom
+	float R = pixel.R * adj.brightness;
+	float G = pixel.G * adj.brightness;
+	float B = pixel.B * adj.brightness;
+
+	R = (R - 0.5f) * adj.contrast + 0.5f;
+	G = (G - 0.5f) * adj.contrast + 0.5f;
+	B = (B - 0.5f) * adj.contrast + 0.5f;
+
+	if (R < 0.0f) R = 0.0f;
+	if (G < 0.0f) G = 0.0f;
+	if (B < 0.0f) B = 0.0f;
+
+	if (adj.hdrEnabled)
+	{
+		R = tanhf(R);
+		G = tanhf(G);
+		B = tanhf(B);
+	}
+
+	// saturation
+	float const rFactor = 0.299f;
+	float const gFactor = .587f;
+	float const bFactor = .114f;
+	float V = sqrtf(R * R * rFactor + G * G * gFactor + B * B * bFactor);
+	R = V + (R - V) * adj.saturation;
+	G = V + (G - V) * adj.saturation;
+	B = V + (B - V) * adj.saturation;
+
+	// NOTE: deliberately no clamp(R, 0, 1) here - float files must keep the
+	// values above the screen white point
+
+	// the user gamma, applied directly in float instead of the 16 bit LUT
+	if (applyUserGamma && adj.imageGamma != 1.0f)
+	{
+		R = powf(R, 1.0f / adj.imageGamma);
+		G = powf(G, 1.0f / adj.imageGamma);
+		B = powf(B, 1.0f / adj.imageGamma);
+	}
+
+	return sRGBFloat(R, G, B);
+}
+
+sRGBFloat cImage::GetPixelImageAdjusted(quint64 x, quint64 y, bool applyUserGamma) const
+{
+	// postImageFloat is the source used by CompileImage for the screen; fall back
+	// to the raw buffer in case no post effect stage ran
+	if (!postImageFloat.empty())
+		return CalculatePixelFloat(postImageFloat[getImageIndex(x, y)], applyUserGamma);
+	return CalculatePixelFloat(imageFloat[getImageIndex(x, y)], applyUserGamma);
+}
+
 void cImage::CompileImage(QList<int> *list)
 {
 	int listIndex = 0;
@@ -448,6 +517,8 @@ int cImage::GetUsedMB() const
 
 	optionalSize +=
 		optionalChannels * width * height * (sizeof(sRGBFloat) + sizeof(sRGB16) + sizeof(sRGB8));
+	if (opt.optionalWithoutDof)
+		optionalSize += width * height * (sizeof(sRGBFloat) + sizeof(quint16));
 
 	mb = (zBufferSize + alphaSize16 + alphaSize8 + image16Size + image8Size + imageFloatSize * 2
 				 + colorSize + opacitySize + optionalSize)
@@ -1222,6 +1293,13 @@ void cImage::GetStereoLeftRightImages(std::shared_ptr<cImage> left, std::shared_
 					left->notDenoised[ptrNew] = notDenoised[ptrLeft];
 					right->notDenoised[ptrNew] = notDenoised[ptrRight];
 				}
+				if (opt.optionalWithoutDof)
+				{
+					left->postImageFloatWithoutDof[ptrNew] = postImageFloatWithoutDof[ptrLeft];
+					right->postImageFloatWithoutDof[ptrNew] = postImageFloatWithoutDof[ptrRight];
+					left->alphaBuffer16WithoutDof[ptrNew] = alphaBuffer16WithoutDof[ptrLeft];
+					right->alphaBuffer16WithoutDof[ptrNew] = alphaBuffer16WithoutDof[ptrRight];
+				}
 			}
 		}
 	}
@@ -1318,4 +1396,40 @@ double cImage::GetAverageBrightness() const
 		totalBrightness += (pixel.R + pixel.G + pixel.B);
 	}
 	return totalBrightness / 3.0 / pixelCount;
+}
+
+void cImage::StoreImageWithoutDof()
+{
+	// the DOF effect changes only the post image and the alpha channel
+	postImageFloatWithoutDof = postImageFloat;
+	alphaBuffer16WithoutDof = alphaBuffer16;
+}
+
+void cImage::SwapImageWithoutDof()
+{
+	// used to apply the post filters which follow the DOF effect also to the image without DOF
+	postImageFloat.swap(postImageFloatWithoutDof);
+	alphaBuffer16.swap(alphaBuffer16WithoutDof);
+}
+
+std::shared_ptr<cImage> cImage::CreateImageWithoutDof()
+{
+	// separate image with the main buffers taken from the image without DOF, so that the
+	// colour channel code of the image savers can compile and save it
+	std::shared_ptr<cImage> imageWithoutDof(new cImage(int(width), int(height), true));
+	imageWithoutDof->allocLater = false;
+	imageWithoutDof->imageFloat = postImageFloatWithoutDof;
+	imageWithoutDof->postImageFloat = postImageFloatWithoutDof;
+	imageWithoutDof->alphaBuffer16 = alphaBuffer16WithoutDof;
+	imageWithoutDof->image16.resize(width * height);
+	imageWithoutDof->image8.resize(width * height);
+	imageWithoutDof->alphaBuffer8.resize(width * height);
+	imageWithoutDof->SetImageParameters(adj);
+	imageWithoutDof->meta = meta;
+	imageWithoutDof->isAllocated = true;
+
+	imageWithoutDof->CompileImage();
+	imageWithoutDof->ConvertTo8bitChar();
+	imageWithoutDof->ConvertAlphaTo8bit();
+	return imageWithoutDof;
 }

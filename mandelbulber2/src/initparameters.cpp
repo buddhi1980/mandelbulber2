@@ -104,10 +104,15 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam("keyframe_auto_validate", true, morphNone, paramApp);
 	par->addParam("keyframe_constant_target_distance", 0.1, 1e-10, 1.0e2, morphNone, paramStandard);
 	par->addParam("keyframe_animation_loop", false, morphNone, paramStandard);
+	par->addParam("keyframe_spline_ends_extrapolate", false, morphNone, paramStandard);
 	par->addParam("show_camera_path", true, morphNone, paramApp);
 	par->addParam("show_target_path", true, morphNone, paramApp);
 	for (int i = 1; i <= 4; i++)
 		par->addParam("show_light_path", i, true, morphNone, paramApp);
+
+	// statistics of frame render times (keyframe and flight animation)
+	par->addParam("anim_save_render_times", false, morphNone, paramApp);
+	par->addParam("anim_render_time_threshold", 0.0, 0.0, 1.0e6, morphNone, paramApp);
 
 	// camera
 	par->addParam("camera", CVector3(3.0, -6.0, 2.0), morphAkima, paramStandard);
@@ -355,6 +360,10 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam(
 		"random_lights_max_distance_from_fractal", 0.1, 1e-15, 1e15, morphLinear, paramStandard);
 	par->addParam("random_lights_distribution_radius", 3.0, 1e-15, 1e15, morphLinear, paramStandard);
+	par->addParam("random_lights_distribution_shape", 0, morphNone, paramStandard,
+		QStringList({"cube", "sphere", "cylinder", "torus"}));
+	par->addParam(
+		"random_lights_distribution_minor_radius", 0.25, 1e-3, 1.0, morphLinear, paramStandard);
 	par->addParam(
 		"random_lights_distribution_center", CVector3(0.0, 0.0, 0.0), morphAkima, paramStandard);
 	par->addParam("random_lights_group", false, morphLinear, paramStandard);
@@ -390,6 +399,8 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam(
 		"fake_lights_orbit_rotation", CVector3(0.0, 0.0, 0.0), morphAkimaAngle, paramStandard);
 	par->addParam("fake_lights_orbit_trap_size", 1.0, 0.0, 1e15, morphAkimaAngle, paramStandard);
+	par->addParam(
+		"fake_lights_orbit_trap_line_length", 0.0, 0.0, 1e15, morphAkimaAngle, paramStandard);
 
 	par->addParam("rayleigh_scattering_blue", 0.0, 0.0, 1e15, morphAkimaAngle, paramStandard);
 	par->addParam("rayleigh_scattering_red", 0.0, 0.0, 1e15, morphAkimaAngle, paramStandard);
@@ -486,6 +497,7 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 
 	par->addParam("auto_save_images", false, morphNone, paramApp);
 	par->addParam("save_image_format", 0, morphNone, paramApp);
+	par->addParam("render_autosave_interval_minutes", 0, 0, 10000, morphNone, paramApp);
 	par->addParam("image_preview_scale", 3, 0, 6, morphNone, paramApp);
 	par->addParam("netrender_mode", int(cNetRender::netRenderModeServer), morphNone, paramApp);
 	par->addParam("netrender_client_remote_address", QString("localhost"), morphNone, paramApp);
@@ -507,6 +519,8 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam("quit_do_not_ask_again", false, morphNone, paramApp);
 	par->addParam("upgrade_do_not_ask_again", false, morphNone, paramApp);
 	par->addParam("description_popup_do_not_show_again", false, morphNone, paramApp);
+	par->addParam("settings_author_text_enabled", false, morphNone, paramApp);
+	par->addParam("settings_author_text", QString(""), morphNone, paramApp);
 	par->addParam("system_tray_notify", false, morphNone, paramApp);
 
 	par->addParam("auto_refresh", false, morphNone, paramApp);
@@ -553,6 +567,8 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 		"toolbar_icon_size", systemData.GetPreferredThumbnailSize() / 2, 20, 400, morphNone, paramApp);
 	par->addParam("ui_colorize", true, morphNone, paramApp);
 	par->addParam("ui_colorize_random_seed", 12345, morphNone, paramApp);
+	// comma separated internal names of formulas shown at the top of the formula lists
+	par->addParam("favourite_formulas", QString(""), morphNone, paramApp);
 	par->addParam("display_tooltips", true, morphNone, paramApp);
 
 	par->addParam("limit_CPU_cores", get_cpu_count(), 1, get_cpu_count(), morphNone, paramApp);
@@ -576,6 +592,7 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam("gi_channel_enabled", false, morphNone, paramApp);
 	par->addParam("ao_channel_enabled", false, morphNone, paramApp);
 	par->addParam("not_denoised_channel_enabled", false, morphNone, paramApp);
+	par->addParam("without_dof_channel_enabled", false, morphNone, paramApp);
 
 	par->addParam("color_quality", int(ImageFileSave::IMAGE_CHANNEL_QUALITY_8), morphNone, paramApp);
 	par->addParam("alpha_quality", int(ImageFileSave::IMAGE_CHANNEL_QUALITY_8), morphNone, paramApp);
@@ -598,6 +615,8 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 		"ao_channel_quality", int(ImageFileSave::IMAGE_CHANNEL_QUALITY_32), morphNone, paramApp);
 	par->addParam("not_denoised_channel_quality", int(ImageFileSave::IMAGE_CHANNEL_QUALITY_32),
 		morphNone, paramApp);
+	par->addParam("without_dof_channel_quality", int(ImageFileSave::IMAGE_CHANNEL_QUALITY_8),
+		morphNone, paramApp);
 
 	par->addParam("color_postfix", QString(""), morphNone, paramApp);
 	par->addParam("alpha_postfix", QString("_alpha"), morphNone, paramApp);
@@ -611,6 +630,7 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam("gi_channel_postfix", QString("_gi"), morphNone, paramApp);
 	par->addParam("ao_channel_postfix", QString("_ao"), morphNone, paramApp);
 	par->addParam("not_denoised_channel_postfix", QString("_not_denoised"), morphNone, paramApp);
+	par->addParam("without_dof_channel_postfix", QString("_nodof"), morphNone, paramApp);
 
 	par->addParam("save_settings_with_image", true, morphNone, paramApp);
 	par->addParam("append_alpha_png", true, morphNone, paramApp);
@@ -622,7 +642,8 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam("jxl_effort", 7, 1, 9, morphNone, paramApp);
 	par->addParam("jxl_distance", 1.0, 0.0, 20.0, morphNone, paramApp);
 	par->addParam("jxl_lossless", false, morphNone, paramApp);
-	// 0 - SDR (8/16 bit, gamma corrected), 1 - float linear (scene HDR), 2 - PQ BT.2100 HDR
+	// 0 - SDR (8/16 bit, adjusted + gamma corrected), 1 - float HDR (screen matched,
+	// unclamped), 2 - PQ BT.2100 HDR (screen matched values encoded with ST 2084)
 	par->addParam("jxl_hdr_mode", 0, 0, 2, morphNone, paramApp);
 	par->addParam("jxl_sdr_white_nits", 203.0, 1.0, 10000.0, morphNone, paramApp);
 	par->addParam("stereoscopic_in_separate_files", false, morphNone, paramApp);
@@ -1656,6 +1677,8 @@ void InitMaterialParams(int materialId, std::shared_ptr<cParameterContainer> par
 	par->addParam(cMaterial::Name("luminosity_texture_intensity", materialId), 1.0, 0.0, 1e10,
 		morphAkima, paramStandard);
 	par->addParam(
+		cMaterial::Name("luminosity_texture_multiply", materialId), false, morphLinear, paramStandard);
+	par->addParam(
 		cMaterial::Name("luminosity", materialId), 0.0, 0.0, 1e15, morphAkima, paramStandard);
 	par->addParam(
 		cMaterial::Name("luminosity_emissive", materialId), 1.0, 0.0, 1e15, morphAkima, paramStandard);
@@ -1758,6 +1781,10 @@ void InitMaterialParams(int materialId, std::shared_ptr<cParameterContainer> par
 		paramStandard);
 	par->addParam(
 		cMaterial::Name("surface_roughness", materialId), 0.01, 0.0, 1.0, morphAkima, paramStandard);
+	par->addParam(
+		cMaterial::Name("texture_animation_blend", materialId), false, morphNone, paramStandard);
+	par->addParam(cMaterial::Name("texture_animation_speed", materialId), 1.0, 0.0, 1000.0, morphNone,
+		paramStandard);
 	par->addParam(cMaterial::Name("texture_center", materialId), CVector3(0.0, 0.0, 0.0), morphAkima,
 		paramStandard);
 	par->addParam(cMaterial::Name("texture_fractalize_cube_size", materialId), 2.0, 1e-15, 1e5,

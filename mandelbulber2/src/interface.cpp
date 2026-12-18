@@ -72,6 +72,7 @@
 #include "rendering_configuration.hpp"
 #include "scripts.h"
 #include "settings.hpp"
+#include "system.hpp"
 #include "synchronize_interface.hpp"
 #include "system_data.hpp"
 #include "trace_behind.h"
@@ -239,7 +240,8 @@ void cInterface::ShowUi()
 	progressBarFrameInternal->setLayout(progressBarLayout);
 	mainWindow->ui->statusbar->addPermanentWidget(progressBarFrameInternal);
 
-	mainWindow->setWindowTitle(QString("Mandelbulber (") + systemData.lastSettingsFile + ")");
+	mainWindow->setWindowTitle(
+		QString(MANDELBULBER_TITLE) + " (" + systemData.lastSettingsFile + ")");
 
 #ifndef USE_EXR
 	{
@@ -670,7 +672,7 @@ void cInterface::StartRender(bool noUndo)
 
 	DisableJuliaPointMode();
 
-	int temporaryScale = int(pow(int(2), gPar->Get<int>("temporary_scale")));
+	int temporaryScale = cRenderJob::GetTemporaryScaleFactor(gPar);
 	timerForAbortWarnings.start();
 
 	cRenderJob *renderJob = new cRenderJob(gPar, gParFractal, mainImage, temporaryScale, &stopRequest,
@@ -692,6 +694,17 @@ void cInterface::StartRender(bool noUndo)
 	cRenderingConfiguration config;
 	config.EnableNetRender();
 	if (gPar->Get<bool>("nebula_mode")) config.SetNebulaMode();
+
+	// periodic saving of the image rendered so far to <settings name>_autosave.png
+	int autosaveMinutes = gPar->Get<int>("render_autosave_interval_minutes");
+	if (autosaveMinutes > 0)
+	{
+		QString baseName = QFileInfo(systemData.lastSettingsFile).completeBaseName();
+		if (baseName.isEmpty()) baseName = "render";
+		config.SetAutosave(
+			gPar->Get<QString>("default_image_path") + QDir::separator() + baseName + "_autosave.png",
+			int(ImageFileSave::IMAGE_FILE_TYPE_PNG), qint64(autosaveMinutes) * 60000);
+	}
 
 	WriteLog(QString("Starting rendering of %1").arg(renderJob->settingsFile), 1);
 	if (!renderJob->Init(cRenderJob::still, config))
@@ -1040,14 +1053,16 @@ void cInterface::ResetView(QWidget *navigationWidget,
 	cHybridFractalSequences fractals;
 	fractals.CreateSequences(parTemp, parFractalContainer, nodes);
 
-	// Always pass renderData when nodes exist (primitives can have nodes without fractal sequences)
-	sRenderData renderData;
-	renderData.nodesDataForRendering = nodes;
-	renderData.hybridFractalSequences = fractals;
+	// Always pass renderData when nodes exist (primitives can have nodes without fractal sequences).
+	// It is a shared_ptr because the OpenCL path (SetParameters) needs it to upload the node
+	// data and to derive the boolean/hybrid defines.
+	std::shared_ptr<sRenderData> renderData(new sRenderData());
+	renderData->nodesDataForRendering = nodes;
+	renderData->hybridFractalSequences = fractals;
 
 	// Traversal stack buffer, allocated once for the whole size-measurement loop
 	std::vector<ObjectTreeStackFrame> objectStack(
-		GetObjectTreeRequiredStackDepth(renderData.nodesDataForRendering));
+		GetObjectTreeRequiredStackDepth(renderData->nodesDataForRendering));
 
 	bool openClEnabled = false;
 #ifdef USE_OPENCL
@@ -1066,7 +1081,7 @@ void cInterface::ResetView(QWidget *navigationWidget,
 		gOpenCl->openClEngineRenderFractal->Lock();
 		gOpenCl->openClEngineRenderFractal->SetDistanceMode();
 		gOpenCl->openClEngineRenderFractal->SetParameters(
-			parTemp, gParFractal, params, hybridFractals, nullptr, false);
+			parTemp, gParFractal, params, hybridFractals, renderData, false);
 		if (gOpenCl->openClEngineRenderFractal->LoadSourcesAndCompile(parTemp))
 		{
 			gOpenCl->openClEngineRenderFractal->CreateKernel4Program(parTemp);
@@ -1107,7 +1122,7 @@ void cInterface::ResetView(QWidget *navigationWidget,
 			}
 			else
 			{
-				dist = CalculateDistance(*params, fractals, in, &out, &renderData, &objectStack);
+				dist = CalculateDistance(*params, fractals, in, &out, renderData.get(), &objectStack);
 			}
 			if (dist < 0.1)
 			{

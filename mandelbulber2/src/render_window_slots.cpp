@@ -52,6 +52,7 @@
 #include "render_window.hpp"
 #include "settings.hpp"
 #include "shortcuts.h"
+#include "system.hpp"
 #include "system_data.hpp"
 #include "system_directories.hpp"
 #include "write_log.hpp"
@@ -543,7 +544,7 @@ void RenderWindow::slotMenuLoadPreset(QString filename)
 	gFlightAnimation->RefreshTable();
 	gKeyframeAnimation->RefreshTable();
 	showDescriptionPopup();
-	setWindowTitle(QString("Mandelbulber (") + systemData.lastSettingsFile + ")");
+	setWindowTitle(QString(MANDELBULBER_TITLE) + " (" + systemData.lastSettingsFile + ")");
 }
 
 void RenderWindow::slotMenuRemovePreset(QString filename)

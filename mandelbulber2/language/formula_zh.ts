@@ -420,12 +420,15 @@ offset:</source>
         <translation type="vanished">缩放</translation>
     </message>
     <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="503"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="515"/>
         <source>Scale:</source>
-        <translation type="vanished">缩放:</translation>
+        <translation>缩放:</translation>
     </message>
     <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="522"/>
         <source>Scale Vary:</source>
-        <translation type="vanished">缩放变化:</translation>
+        <translation>缩放变化:</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cpixel is CVector3 c = ( c.x, c.y, c.z). It is each original point (pixel) in 3D space where the iteration starts from, ( c = original z for each point .) It is commonly found in formula structures z = f(z) + c.&lt;/p&gt;&lt;p&gt;The Cpixel multiplier effectively scales this point &amp;quot;c&amp;quot;.&lt;/p&gt;&lt;p&gt;This transform allows the swapping of the order of the &amp;quot;CVector3 c&amp;quot; components before being multiplied by &amp;quot;CVector3 z&amp;quot; components.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -448,8 +451,9 @@ offset:</source>
         <translation type="obsolete">c.x、c.y、c.z 的函数顺序:</translation>
     </message>
     <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="2030"/>
         <source>&amp;Information</source>
-        <translation type="obsolete">信息 (&amp;I)</translation>
+        <translation>信息 (&amp;I)</translation>
     </message>
     <message>
         <source>c add</source>
@@ -528,8 +532,9 @@ offset:</source>
         <translation type="obsolete">重置</translation>
     </message>
     <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="35"/>
         <source>Main parameters</source>
-        <translation type="obsolete">主要参数</translation>
+        <translation>主要参数</translation>
     </message>
     <message>
         <source>vector offset:</source>
@@ -862,8 +867,42 @@ min radius:</source>
         <translation type="obsolete">乘数:</translation>
     </message>
     <message>
+        <location filename="../formula/ui/eiffie_car.ui" line="43"/>
+        <source>length morph</source>
+        <translation>长度形变</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car.ui" line="90"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="925"/>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="629"/>
+        <source>aux color c&amp;omponents</source>
+        <translation>辅助颜色分量 (&amp;O)</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car.ui" line="144"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="1049"/>
+        <source>base:</source>
+        <translation>底板:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car.ui" line="179"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="1007"/>
+        <source>tyres:</source>
+        <translation>轮胎:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car.ui" line="186"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="38"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="1014"/>
+        <source>chasis</source>
+        <translation>底盘</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car.ui" line="226"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="1068"/>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1519"/>
         <source>Informa&amp;tion</source>
-        <translation type="obsolete">信息 (&amp;T)</translation>
+        <translation>信息 (&amp;T)</translation>
     </message>
     <message>
         <source>Solid:</source>
@@ -922,16 +961,183 @@ min radius:</source>
         <translation type="obsolete">主旋转 (&amp;M)</translation>
     </message>
     <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1891"/>
         <source>Y plane component:</source>
-        <translation type="obsolete">Y 平面分量:</translation>
+        <translation>Y 平面分量:</translation>
     </message>
     <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1856"/>
         <source>X plane component:</source>
-        <translation type="obsolete">X 平面分量:</translation>
+        <translation>X 平面分量:</translation>
     </message>
     <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="56"/>
+        <source>Box fold mod</source>
+        <translation>盒折叠 mod</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="79"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="381"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="605"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="788"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="968"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1151"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1470"/>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1183"/>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1263"/>
+        <source>start at iteration:</source>
+        <translation>从指定迭代开始:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="99"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="401"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="631"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="808"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="988"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1171"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1496"/>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1203"/>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1283"/>
+        <source>stop at iteration:</source>
+        <translation>到指定迭代终止:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="126"/>
+        <source>Folding Value X:</source>
+        <translation>折叠值 X:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="182"/>
+        <source>Folding Value Y:</source>
+        <translation>折叠值 Y:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="189"/>
+        <source>Folding Value Z:</source>
+        <translation>折叠值 Z:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="252"/>
+        <source>disable for asurf mode</source>
+        <translation>asurf 模式下禁用</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="358"/>
+        <source>Sphere fold</source>
+        <translation>球体折叠</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="428"/>
+        <source>Spherical minRR:</source>
+        <translation>球面 minRR:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="435"/>
+        <source>Spherical maxRR:</source>
+        <translation>球面 maxRR:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="596"/>
+        <source>rotation1</source>
+        <translation>rotation1</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="765"/>
+        <source>add Constant (with a  c.x c.y swap)</source>
+        <translation>添加常量（交换  c.x c.y）</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="835"/>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1015"/>
+        <source>X</source>
+        <translation>X</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="945"/>
+        <source>offset</source>
+        <translation>偏移</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1125"/>
+        <source>&amp;tglad box fold</source>
+        <translation>tglad 盒折叠 (&amp;T)</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1308"/>
+        <source>&amp;Rotation2</source>
+        <translation>&amp;Rotation2</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1447"/>
+        <source>aux color components&amp;</source>
+        <translation>辅助颜色分量</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1523"/>
+        <source>DE stretch:</source>
+        <translation>距离估算拉伸:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1530"/>
+        <source>length(oldZ - z):</source>
+        <translation>length(oldZ - z):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1537"/>
+        <source>abs(z.x * z.y):</source>
+        <translation>abs(z.x * z.y):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1659"/>
+        <source>abs(oldZ.z - z.z):</source>
+        <translation>abs(oldZ.z - z.z):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1697"/>
+        <source>abs(z.z):</source>
+        <translation>abs(z.z):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1706"/>
+        <source>output color modulus option</source>
+        <translation>输出颜色模选项</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1718"/>
+        <source>modulus:</source>
+        <translation>模:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1747"/>
+        <source>iter. offset:</source>
+        <translation>迭代偏移:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1782"/>
+        <source>output color modulus option.
+controls on which iters the color is added</source>
+        <translation>输出颜色模选项。
+控制在哪些迭代中添加颜色</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1795"/>
+        <source>aux.color coloring parameters</source>
+        <translation>aux.color 着色参数</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1926"/>
         <source>Z plane component:</source>
-        <translation type="vanished">Z 平面分量:</translation>
+        <translation>Z 平面分量:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1961"/>
+        <source>minRR:</source>
+        <translation>minRR:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1993"/>
+        <source>maxRR:</source>
+        <translation>maxRR:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_rec_foldXY.ui" line="40"/>
@@ -975,16 +1181,19 @@ min radius:</source>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_rec_foldXY.ui" line="248"/>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="617"/>
         <source>offset0:</source>
         <translation>偏移 0:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_rec_foldXY.ui" line="255"/>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="582"/>
         <source>scale1:</source>
         <translation>scale1:</translation>
     </message>
     <message>
         <location filename="../formula/ui/transf_abs_rec_foldXY.ui" line="295"/>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="730"/>
         <source>Info&amp;rmation</source>
         <translation>信息 (&amp;R)</translation>
     </message>
@@ -1017,8 +1226,9 @@ min radius:</source>
         <translation type="obsolete">固定半径分量:</translation>
     </message>
     <message>
+        <location filename="../formula/ui/abox_mod1_v2.ui" line="1821"/>
         <source>Absolute value of z:</source>
-        <translation type="vanished">z的绝对值:</translation>
+        <translation>z的绝对值:</translation>
     </message>
     <message>
         <source>Power Variable:</source>
@@ -1932,6 +2142,340 @@ min radius:</source>
         <location filename="../formula/ui/primitive_prism.ui" line="91"/>
         <source>Triangle height:</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="88"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="403"/>
+        <source>width</source>
+        <translation>宽度</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="126"/>
+        <source>vertical factor</source>
+        <translation>垂直系数</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="164"/>
+        <source>front length</source>
+        <translation>前部长度</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="202"/>
+        <source>chasis round</source>
+        <translation>底盘圆角</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="240"/>
+        <source>distort xz</source>
+        <translation>xz 扭曲</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="278"/>
+        <source>boot</source>
+        <translation>后备箱</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="302"/>
+        <source>smooth minimum factor chasis and guards</source>
+        <translation>底盘与挡泥板平滑最小系数</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="349"/>
+        <source>base</source>
+        <translation>底板</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="371"/>
+        <source>length</source>
+        <translation>长度</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="413"/>
+        <source>depth</source>
+        <translation>深度</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="501"/>
+        <source>round</source>
+        <translation>圆整</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="520"/>
+        <source>guards and tyres</source>
+        <translation>挡泥板与轮胎</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="532"/>
+        <source>apart y</source>
+        <translation>Y 向分离</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="539"/>
+        <source>apart x</source>
+        <translation>X 向分离</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="546"/>
+        <source>locate x</source>
+        <translation>x 定位</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="553"/>
+        <source>locate z</source>
+        <translation>z 定位</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="693"/>
+        <source>guards</source>
+        <translation>挡泥板</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="705"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="871"/>
+        <source>width:</source>
+        <translation>宽度:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="712"/>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="916"/>
+        <source>depth:</source>
+        <translation>深度:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="790"/>
+        <source>tyres</source>
+        <translation>轮胎</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="878"/>
+        <source>radius:</source>
+        <translation>半径:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/eiffie_car_v2.ui" line="1056"/>
+        <source>abs x * y</source>
+        <translation>x * y 绝对值</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="37"/>
+        <source>create  tiled space on iteration :</source>
+        <translation>在指定迭代处创建平铺空间 :</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="70"/>
+        <source>tile
+size:</source>
+        <translation>平铺
+尺寸:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="320"/>
+        <source>constant
+offset:</source>
+        <translation>常量
+偏移:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="391"/>
+        <source>constant
+multiplier:</source>
+        <translation>常量
+乘数:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="450"/>
+        <source>const = const * sign of original point</source>
+        <translation>const = const * 原始点的符号</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="464"/>
+        <source>Add constant (z = z + const.). </source>
+        <translation>添加常量 (z = z + const.). </translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="487"/>
+        <source>const = const * sign of current z.xyz</source>
+        <translation>const = const * 当前 z.xyz 的符号</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="513"/>
+        <source>start add constant at iteration:</source>
+        <translation>从指定迭代开始添加常量:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="525"/>
+        <source>Analytic D&amp;E extra controls</source>
+        <translation>解析距离估算附加控制</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="711"/>
+        <source>abs(xy):</source>
+        <translation>abs(xy):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="718"/>
+        <source>dot(xy):</source>
+        <translation>dot(xy):</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="162"/>
+        <source>&amp;helix</source>
+        <translation>螺旋线 (&amp;H)</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="257"/>
+        <source>&amp;stretch</source>
+        <translation>拉伸 (&amp;S)</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="281"/>
+        <source>stretch</source>
+        <translation>拉伸</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="425"/>
+        <source>&amp;twist</source>
+        <translation>扭曲 (&amp;T)</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="484"/>
+        <source>xz mode</source>
+        <translation>xz 模式</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="491"/>
+        <source>swap z</source>
+        <translation>z 交换</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="498"/>
+        <source>zc.x = zc.z</source>
+        <translation>zc.x = zc.z</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="507"/>
+        <source>swap xz</source>
+        <translation>xz 交换</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="517"/>
+        <source>&amp;abs offset</source>
+        <translation>绝对值偏移 (&amp;A)</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="665"/>
+        <source>Custom DE</source>
+        <translation>自定义 DE</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="807"/>
+        <source>standard modes radius =&gt; max()</source>
+        <translation>标准模式 半径 =&gt; max()</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="817"/>
+        <source>&amp;other modes</source>
+        <translation>其他模式 (&amp;O)</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="846"/>
+        <source>max abs(zc.z)</source>
+        <translation>max abs(zc.z)</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="853"/>
+        <source>max zc .z^2</source>
+        <translation>max zc .z^2</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="867"/>
+        <source>sqrt d.z</source>
+        <translation>sqrt d.z</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="905"/>
+        <source>sqrt d.z d.z</source>
+        <translation>sqrt d.z d.z</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="912"/>
+        <source>radius.d.xy</source>
+        <translation>radius.d.xy</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="929"/>
+        <source>round:</source>
+        <translation>圆整:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="936"/>
+        <source>DE offset:</source>
+        <translation>DE offset:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1007"/>
+        <source>vertical clip&amp;</source>
+        <translation>垂直裁剪</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1067"/>
+        <source>size:</source>
+        <translation>尺寸:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1105"/>
+        <source>center offset:</source>
+        <translation>中心偏移:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1129"/>
+        <source>disable min aux.dist</source>
+        <translation>禁用最小 aux.dist</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1154"/>
+        <source>z = zc&amp;</source>
+        <translation>z = zc&amp;</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1234"/>
+        <source>aux.color&amp;</source>
+        <translation>aux.color&amp;</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1310"/>
+        <source>palette offset:</source>
+        <translation>调色板偏移:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1317"/>
+        <source>iter add scale:</source>
+        <translation>迭代增量缩放:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1380"/>
+        <source>zc.z:</source>
+        <translation>zc.z:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1446"/>
+        <source>width (align):</source>
+        <translation>宽度（对齐）:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1484"/>
+        <source>zc.y:</source>
+        <translation>zc.y:</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1491"/>
+        <source>gradient</source>
+        <translation>梯度</translation>
+    </message>
+    <message>
+        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1507"/>
+        <source>cumulative</source>
+        <translation>累积</translation>
     </message>
 </context>
 <context>
@@ -3094,99 +3638,80 @@ offset:</source>
 <context>
     <name>abox_mb3d1</name>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="35"/>
         <source>Main parameters</source>
-        <translation>主要参数</translation>
+        <translation type="vanished">主要参数</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="61"/>
         <source>Scale:</source>
-        <translation>缩放:</translation>
+        <translation type="vanished">缩放:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="96"/>
         <source>Scale Vary:</source>
-        <translation>缩放变化:</translation>
+        <translation type="vanished">缩放变化:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="131"/>
         <source>Folding Value:</source>
-        <translation>折叠数值:</translation>
+        <translation type="vanished">折叠数值:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="166"/>
         <source>Spherical min radius:</source>
-        <translation>球面最小半径:</translation>
+        <translation type="vanished">球面最小半径:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="201"/>
         <source>Spherical fixed radius:</source>
-        <translation>球面固定半径:</translation>
+        <translation type="vanished">球面固定半径:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="236"/>
         <source>Function enabled (z):</source>
-        <translation>启用函数 (z):</translation>
+        <translation type="vanished">启用函数 (z):</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="258"/>
         <source>Fold X/Y/Z Mod</source>
-        <translation>X/Y/Z 折叠修改器</translation>
+        <translation type="vanished">X/Y/Z 折叠修改器</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="394"/>
         <source>Constant multiplier</source>
-        <translation>常量乘数</translation>
+        <translation type="vanished">常量乘数</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="420"/>
         <source>Multiplier:</source>
-        <translation>乘数:</translation>
+        <translation type="vanished">乘数:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="530"/>
         <source>&amp;Rotation</source>
-        <translation>旋转 (&amp;R)</translation>
+        <translation type="vanished">旋转 (&amp;R)</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="669"/>
         <source>aux.color coloring parameters</source>
-        <translation>aux.color 着色参数</translation>
+        <translation type="vanished">aux.color 着色参数</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="695"/>
         <source>Absolute value of z:</source>
-        <translation>z的绝对值:</translation>
+        <translation type="vanished">z的绝对值:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="730"/>
         <source>X plane component:</source>
-        <translation>X 平面分量:</translation>
+        <translation type="vanished">X 平面分量:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="765"/>
         <source>Y plane component:</source>
-        <translation>Y 平面分量:</translation>
+        <translation type="vanished">Y 平面分量:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="800"/>
         <source>Z plane component:</source>
-        <translation>Z 平面分量:</translation>
+        <translation type="vanished">Z 平面分量:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="835"/>
         <source>Min. radius squared:</source>
-        <translation>最小半径平方:</translation>
+        <translation type="vanished">最小半径平方:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="867"/>
         <source>Max. radius squared:</source>
-        <translation>最大半径平方:</translation>
+        <translation type="vanished">最大半径平方:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/abox_mb3d1.ui" line="904"/>
         <source>&amp;Information</source>
-        <translation>信息 (&amp;I)</translation>
+        <translation type="vanished">信息 (&amp;I)</translation>
     </message>
 </context>
 <context>
@@ -13929,143 +14454,112 @@ fixed radius:</source>
 <context>
     <name>eiffie_car</name>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="38"/>
-        <location filename="../formula/ui/eiffie_car.ui" line="1014"/>
         <source>chasis</source>
-        <translation>底盘</translation>
+        <translation type="vanished">底盘</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="88"/>
-        <location filename="../formula/ui/eiffie_car.ui" line="403"/>
         <source>width</source>
-        <translation>宽度</translation>
+        <translation type="vanished">宽度</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="126"/>
         <source>vertical factor</source>
-        <translation>垂直系数</translation>
+        <translation type="vanished">垂直系数</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="164"/>
         <source>front length</source>
-        <translation>前部长度</translation>
+        <translation type="vanished">前部长度</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="202"/>
         <source>chasis round</source>
-        <translation>底盘圆角</translation>
+        <translation type="vanished">底盘圆角</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="240"/>
         <source>distort xz</source>
-        <translation>xz 扭曲</translation>
+        <translation type="vanished">xz 扭曲</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="278"/>
         <source>boot</source>
-        <translation>后备箱</translation>
+        <translation type="vanished">后备箱</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="302"/>
         <source>smooth minimum factor chasis and guards</source>
-        <translation>底盘与挡泥板平滑最小系数</translation>
+        <translation type="vanished">底盘与挡泥板平滑最小系数</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="349"/>
         <source>base</source>
-        <translation>底板</translation>
+        <translation type="vanished">底板</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="371"/>
         <source>length</source>
-        <translation>长度</translation>
+        <translation type="vanished">长度</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="413"/>
         <source>depth</source>
-        <translation>深度</translation>
+        <translation type="vanished">深度</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="501"/>
         <source>round</source>
-        <translation>圆整</translation>
+        <translation type="vanished">圆整</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="520"/>
         <source>guards and tyres</source>
-        <translation>挡泥板与轮胎</translation>
+        <translation type="vanished">挡泥板与轮胎</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="532"/>
         <source>apart y</source>
-        <translation>Y 向分离</translation>
+        <translation type="vanished">Y 向分离</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="539"/>
         <source>apart x</source>
-        <translation>X 向分离</translation>
+        <translation type="vanished">X 向分离</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="546"/>
         <source>locate x</source>
-        <translation>x 定位</translation>
+        <translation type="vanished">x 定位</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="553"/>
         <source>locate z</source>
-        <translation>z 定位</translation>
+        <translation type="vanished">z 定位</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="693"/>
         <source>guards</source>
-        <translation>挡泥板</translation>
+        <translation type="vanished">挡泥板</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="705"/>
-        <location filename="../formula/ui/eiffie_car.ui" line="871"/>
         <source>width:</source>
-        <translation>宽度:</translation>
+        <translation type="vanished">宽度:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="712"/>
-        <location filename="../formula/ui/eiffie_car.ui" line="916"/>
         <source>depth:</source>
-        <translation>深度:</translation>
+        <translation type="vanished">深度:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="790"/>
         <source>tyres</source>
-        <translation>轮胎</translation>
+        <translation type="vanished">轮胎</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="878"/>
         <source>radius:</source>
-        <translation>半径:</translation>
+        <translation type="vanished">半径:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="925"/>
         <source>aux color c&amp;omponents</source>
-        <translation>辅助颜色分量 (&amp;O)</translation>
+        <translation type="vanished">辅助颜色分量 (&amp;O)</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="1007"/>
         <source>tyres:</source>
-        <translation>轮胎:</translation>
+        <translation type="vanished">轮胎:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="1049"/>
         <source>base:</source>
-        <translation>底板:</translation>
+        <translation type="vanished">底板:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="1056"/>
         <source>abs x * y</source>
-        <translation>x * y 绝对值</translation>
+        <translation type="vanished">x * y 绝对值</translation>
     </message>
     <message>
-        <location filename="../formula/ui/eiffie_car.ui" line="1068"/>
         <source>Informa&amp;tion</source>
-        <translation>信息 (&amp;T)</translation>
+        <translation type="vanished">信息 (&amp;T)</translation>
     </message>
 </context>
 <context>
@@ -38727,76 +39221,62 @@ multiplier:</source>
 <context>
     <name>transf_add_cpixel_tile</name>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="37"/>
         <source>pre-transform tile iteration:</source>
-        <translation>预变换平铺迭代:</translation>
+        <translation type="vanished">预变换平铺迭代:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="70"/>
         <source>size:</source>
-        <translation>尺寸:</translation>
+        <translation type="vanished">尺寸:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="242"/>
         <source>Cpixel
 multiplier:</source>
-        <translation>C 像素
+        <translation type="vanished">C 像素
 乘数:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="371"/>
         <source>offset:</source>
-        <translation>偏移:</translation>
+        <translation type="vanished">偏移:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="475"/>
         <source>sign c</source>
-        <translation>c 符号</translation>
+        <translation type="vanished">c 符号</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="506"/>
         <source>start add constant at iteration:</source>
-        <translation>从指定迭代开始添加常量:</translation>
+        <translation type="vanished">从指定迭代开始添加常量:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="515"/>
         <source>sign z</source>
-        <translation>z 符号</translation>
+        <translation type="vanished">z 符号</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="522"/>
         <source>Analytic D&amp;E extra controls</source>
-        <translation>解析距离估算附加控制</translation>
+        <translation type="vanished">解析距离估算附加控制</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="551"/>
         <source>offset0:</source>
-        <translation>偏移 0:</translation>
+        <translation type="vanished">偏移 0:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="614"/>
         <source>scale1:</source>
-        <translation>scale1:</translation>
+        <translation type="vanished">scale1:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="626"/>
         <source>aux color c&amp;omponents</source>
-        <translation>辅助颜色分量 (&amp;O)</translation>
+        <translation type="vanished">辅助颜色分量 (&amp;O)</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="652"/>
         <source>abs(xy):</source>
-        <translation>abs(xy):</translation>
+        <translation type="vanished">abs(xy):</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="687"/>
         <source>dot(xy):</source>
-        <translation>dot(xy):</translation>
+        <translation type="vanished">dot(xy):</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_add_cpixel_tile.ui" line="727"/>
         <source>Info&amp;rmation</source>
-        <translation>信息 (&amp;R)</translation>
+        <translation type="vanished">信息 (&amp;R)</translation>
     </message>
 </context>
 <context>
@@ -43407,181 +43887,144 @@ offset:</source>
 <context>
     <name>transf_difs_helix_v2</name>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="162"/>
         <source>&amp;helix</source>
-        <translation>螺旋线 (&amp;H)</translation>
+        <translation type="vanished">螺旋线 (&amp;H)</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="257"/>
         <source>&amp;stretch</source>
-        <translation>拉伸 (&amp;S)</translation>
+        <translation type="vanished">拉伸 (&amp;S)</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="281"/>
         <source>stretch</source>
-        <translation>拉伸</translation>
+        <translation type="vanished">拉伸</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="425"/>
         <source>&amp;twist</source>
-        <translation>扭曲 (&amp;T)</translation>
+        <translation type="vanished">扭曲 (&amp;T)</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="481"/>
         <source>xz mode</source>
-        <translation>xz 模式</translation>
+        <translation type="vanished">xz 模式</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="488"/>
         <source>zc.x = zc.z</source>
-        <translation>zc.x = zc.z</translation>
+        <translation type="vanished">zc.x = zc.z</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="495"/>
         <source>swap z</source>
-        <translation>z 交换</translation>
+        <translation type="vanished">z 交换</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="507"/>
         <source>swap xz</source>
-        <translation>xz 交换</translation>
+        <translation type="vanished">xz 交换</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="517"/>
         <source>&amp;abs offset</source>
-        <translation>绝对值偏移 (&amp;A)</translation>
+        <translation type="vanished">绝对值偏移 (&amp;A)</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="665"/>
         <source>Custom DE</source>
-        <translation>自定义 DE</translation>
+        <translation type="vanished">自定义 DE</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="807"/>
         <source>standard modes radius =&gt; max()</source>
-        <translation>标准模式 半径 =&gt; max()</translation>
+        <translation type="vanished">标准模式 半径 =&gt; max()</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="817"/>
         <source>&amp;other modes</source>
-        <translation>其他模式 (&amp;O)</translation>
+        <translation type="vanished">其他模式 (&amp;O)</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="846"/>
         <source>max abs(zc.z)</source>
-        <translation>max abs(zc.z)</translation>
+        <translation type="vanished">max abs(zc.z)</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="853"/>
         <source>max zc .z^2</source>
-        <translation>max zc .z^2</translation>
+        <translation type="vanished">max zc .z^2</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="867"/>
         <source>sqrt d.z</source>
-        <translation>sqrt d.z</translation>
+        <translation type="vanished">sqrt d.z</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="905"/>
         <source>sqrt d.z d.z</source>
-        <translation>sqrt d.z d.z</translation>
+        <translation type="vanished">sqrt d.z d.z</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="912"/>
         <source>radius.d.xy</source>
-        <translation>radius.d.xy</translation>
+        <translation type="vanished">radius.d.xy</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="929"/>
         <source>round:</source>
-        <translation>圆整:</translation>
+        <translation type="vanished">圆整:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="936"/>
         <source>DE offset:</source>
-        <translation>DE offset:</translation>
+        <translation type="vanished">DE offset:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1007"/>
         <source>vertical clip&amp;</source>
-        <translation>垂直裁剪</translation>
+        <translation type="vanished">垂直裁剪</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1067"/>
         <source>size:</source>
-        <translation>尺寸:</translation>
+        <translation type="vanished">尺寸:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1105"/>
         <source>center offset:</source>
-        <translation>中心偏移:</translation>
+        <translation type="vanished">中心偏移:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1129"/>
         <source>disable min aux.dist</source>
-        <translation>禁用最小 aux.dist</translation>
+        <translation type="vanished">禁用最小 aux.dist</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1154"/>
         <source>z = zc&amp;</source>
-        <translation>z = zc&amp;</translation>
+        <translation type="vanished">z = zc&amp;</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1196"/>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1283"/>
         <source>stop at iteration:</source>
-        <translation>到指定迭代终止:</translation>
+        <translation type="vanished">到指定迭代终止:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1203"/>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1276"/>
         <source>start at iteration:</source>
-        <translation>从指定迭代开始:</translation>
+        <translation type="vanished">从指定迭代开始:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1234"/>
         <source>aux.color&amp;</source>
-        <translation>aux.color&amp;</translation>
+        <translation type="vanished">aux.color&amp;</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1310"/>
         <source>palette offset:</source>
-        <translation>调色板偏移:</translation>
+        <translation type="vanished">调色板偏移:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1317"/>
         <source>iter add scale:</source>
-        <translation>迭代增量缩放:</translation>
+        <translation type="vanished">迭代增量缩放:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1380"/>
         <source>zc.z:</source>
-        <translation>zc.z:</translation>
+        <translation type="vanished">zc.z:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1446"/>
         <source>width:</source>
-        <translation>宽度:</translation>
+        <translation type="vanished">宽度:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1484"/>
         <source>zc.y:</source>
-        <translation>zc.y:</translation>
+        <translation type="vanished">zc.y:</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1491"/>
         <source>gradient</source>
-        <translation>梯度</translation>
+        <translation type="vanished">梯度</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1507"/>
         <source>cumulative</source>
-        <translation>累积</translation>
+        <translation type="vanished">累积</translation>
     </message>
     <message>
-        <location filename="../formula/ui/transf_difs_helix_v2.ui" line="1519"/>
         <source>Informa&amp;tion</source>
-        <translation>信息 (&amp;T)</translation>
+        <translation type="vanished">信息 (&amp;T)</translation>
     </message>
 </context>
 <context>

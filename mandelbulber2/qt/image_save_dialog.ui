@@ -638,6 +638,42 @@ and will only be present after enabling and re-render.</string>
               </property>
              </widget>
             </item>
+            <item row="11" column="0">
+             <widget class="MyCheckBox" name="checkBox_without_dof_channel_enabled">
+              <property name="toolTip">
+               <string>&lt;p&gt;Saves the image as it was before the DOF effect was applied. The post effects applied after DOF (HDR blur, chromatic aberration) are applied to this image too.&lt;/p&gt;&lt;p&gt;The image exists only when DOF is enabled during rendering. It is not available for the Monte Carlo DOF and for red-cyan stereoscopic images. Needs additional memory for a copy of the image.&lt;/p&gt;</string>
+              </property>
+              <property name="text">
+               <string>Without DOF</string>
+              </property>
+             </widget>
+            </item>
+            <item row="11" column="1">
+             <widget class="MyComboBox" name="comboBox_without_dof_channel_quality">
+              <item>
+               <property name="text">
+                <string>8 bit</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>16 bit</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>32 bit</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+            <item row="11" column="2">
+             <widget class="MyLineEdit" name="text_without_dof_channel_postfix">
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
+            </item>
            </layout>
           </widget>
          </item>
@@ -775,7 +811,7 @@ and will only be present after enabling and re-render.</string>
             <item row="8" column="1">
              <widget class="MyComboBox" name="comboBox_jxl_hdr_mode">
               <property name="toolTip">
-               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR: image stored with 8 or 16 bit precision and sRGB transfer function.&lt;/p&gt;&lt;p&gt;Float linear: full 32 bit scene linear values (may exceed 1.0), like an EXR file. Viewers tone-map them to the display.&lt;/p&gt;&lt;p&gt;PQ BT.2100: values converted with the SMPTE ST 2084 curve for HDR displays, using the SDR white point below.&lt;/p&gt;&lt;p&gt;Only affects the color channel with 32 bit quality; data channels (zbuffer, normals, ...) are always stored linear.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR: image stored with 8 or 16 bit precision and sRGB transfer function.&lt;/p&gt;&lt;p&gt;Float HDR: full 32 bit values matching the screen (brightness, contrast, saturation, hdr and gamma adjustments applied), highlights above 1.0 are kept, like an EXR file. Viewers tone-map them to the display.&lt;/p&gt;&lt;p&gt;PQ BT.2100: screen matched values converted with the SMPTE ST 2084 curve for HDR displays, using the SDR white point below.&lt;/p&gt;&lt;p&gt;Only affects the color channel with 32 bit quality; data channels (zbuffer, normals, ...) are always stored linear.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
               </property>
               <item>
                <property name="text">
@@ -784,7 +820,7 @@ and will only be present after enabling and re-render.</string>
               </item>
               <item>
                <property name="text">
-                <string>Float linear (32 bit, scene HDR)</string>
+                <string>Float HDR (32 bit, screen matched)</string>
                </property>
               </item>
               <item>

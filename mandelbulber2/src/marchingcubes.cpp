@@ -481,13 +481,16 @@ double MarchingCubes::getDistance(double x, double y, double z, double *colorInd
 	double dist = CalculateDistance(*params.get(), *fractals.get(), distanceIn, &distanceOut,
 		renderData.get(), &objectStacks[threadNum]);
 
-	// objectData snapshot kept for debugging; not used in the material lookup below
-	[[maybe_unused]] cObjectData objectData = renderData->objectData[distanceOut.objectId];
+	// The object id is only valid inside the objectData range (the distance code reports 0
+	// for a point where no object was resolved), so the snapshot and the material lookup
+	// share the same bounds check.
+	[[maybe_unused]] cObjectData objectData;
 	cMaterial *material = nullptr;
 	if (distanceOut.objectId >= 0
 			&& distanceOut.objectId < static_cast<int>(renderData->objectData.size()))
 	{
-		const int matId = renderData->objectData[distanceOut.objectId].materialId;
+		objectData = renderData->objectData[distanceOut.objectId];
+		const int matId = objectData.materialId;
 		if (matId >= 0 && matId < static_cast<int>(renderData->materials.size()))
 			material = &renderData->materials[matId];
 	}
@@ -496,8 +499,15 @@ double MarchingCubes::getDistance(double x, double y, double z, double *colorInd
 	sFractalIn fractIn(point, params->minN, -1, 1, 0, &params->common, -1, false, material);
 	sFractalOut fractOut;
 
-	Compute<fractal::calcModeColouring>(
-		renderData->hybridFractalSequences.GetSequence(distanceOut.seqIndex), fractIn, &fractOut);
+	// The distance query may have resolved no fractal sequence (primitive hit or a point
+	// without any object); keep colorIndex at 0 instead of passing a null sequence to
+	// Compute().
+	const cHybridFractalSequences::sSequence *seq =
+		renderData->hybridFractalSequences.GetSequence(distanceOut.seqIndex);
+	if (seq != nullptr)
+	{
+		Compute<fractal::calcModeColouring>(seq, fractIn, &fractOut);
+	}
 
 	*colorIndex = fractOut.colorIndex;
 

@@ -38,6 +38,9 @@
 
 #include "ui_render_window.h"
 
+#include <QDateTime>
+#include <QPlainTextEdit>
+
 #include "animation_flight.hpp"
 #include "animation_keyframes.hpp"
 #include "file_image.hpp"
@@ -80,7 +83,7 @@ void RenderWindow::slotImportOldSettings()
 		gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::write);
 		gMainInterface->ComboMouseClickUpdate();
 		systemData.lastSettingsFile = filename;
-		setWindowTitle(QString("Mandelbulber (") + filename + ")");
+		setWindowTitle(QString(MANDELBULBER_TITLE) + " (" + filename + ")");
 	}
 }
 
@@ -107,7 +110,7 @@ void RenderWindow::slotImportMandelbulb3dSettings()
 	//		gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::write);
 	//		gMainInterface->ComboMouseClickUpdate();
 	//		systemData.lastSettingsFile = filename;
-	//		setWindowTitle(QString("Mandelbulber (") + filename + ")");
+	//		setWindowTitle(QString(MANDELBULBER_TITLE) + " (" + filename + ")");
 	//	}
 }
 
@@ -495,7 +498,7 @@ void RenderWindow::slotMenuLoadSettingsFromFile(QString fileName)
 	gMainInterface->ComboMouseClickUpdate();
 	systemData.lastSettingsFile = fileName;
 	SaveSettingsToRecent(fileName);
-	setWindowTitle(QString("Mandelbulber (") + fileName + ")");
+	setWindowTitle(QString(MANDELBULBER_TITLE) + " (" + fileName + ")");
 	gFlightAnimation->RefreshTable();
 	gKeyframeAnimation->RefreshTable();
 	showDescriptionPopup();
@@ -523,7 +526,7 @@ void RenderWindow::slotMenuLoadSettingsFromClipboard()
 
 		gMainInterface->ComboMouseClickUpdate();
 		systemData.lastSettingsFile = "from clipboard";
-		setWindowTitle(QString("Mandelbulber (") + "from clipboard" + ")");
+		setWindowTitle(QString(MANDELBULBER_TITLE) + " (from clipboard)");
 		gFlightAnimation->RefreshTable();
 		gKeyframeAnimation->RefreshTable();
 		gMainInterface->ReEnablePeriodicRefresh();
@@ -742,6 +745,13 @@ void RenderWindow::slotMenuSaveImagePNG16()
 			ImageFileSave::IMAGE_CONTENT_COLOR, ImageFileSave::IMAGE_CHANNEL_QUALITY_16, "");
 		ImageFileSave::ImageConfig imageConfig;
 		imageConfig.insert(ImageFileSave::IMAGE_CONTENT_COLOR, saveImageChannel);
+		if (gPar->Get<bool>("without_dof_channel_enabled"))
+		{
+			imageConfig.insert(ImageFileSave::IMAGE_CONTENT_WITHOUT_DOF,
+				ImageFileSave::structSaveImageChannel(ImageFileSave::IMAGE_CONTENT_WITHOUT_DOF,
+					ImageFileSave::IMAGE_CHANNEL_QUALITY_16,
+					gPar->Get<QString>("without_dof_channel_postfix")));
+		}
 		ImageFileSavePNG imageSaver(
 			ImageFileSave::ImageNameWithoutExtension(filename), gMainInterface->mainImage, imageConfig);
 		imageSaver.SetAppendAlphaCustom(false);
@@ -775,6 +785,13 @@ void RenderWindow::slotMenuSaveImagePNG16Alpha()
 			ImageFileSave::IMAGE_CONTENT_COLOR, ImageFileSave::IMAGE_CHANNEL_QUALITY_16, "");
 		ImageFileSave::ImageConfig imageConfig;
 		imageConfig.insert(ImageFileSave::IMAGE_CONTENT_COLOR, saveImageChannel);
+		if (gPar->Get<bool>("without_dof_channel_enabled"))
+		{
+			imageConfig.insert(ImageFileSave::IMAGE_CONTENT_WITHOUT_DOF,
+				ImageFileSave::structSaveImageChannel(ImageFileSave::IMAGE_CONTENT_WITHOUT_DOF,
+					ImageFileSave::IMAGE_CHANNEL_QUALITY_16,
+					gPar->Get<QString>("without_dof_channel_postfix")));
+		}
 		ImageFileSavePNG imageSaver(
 			ImageFileSave::ImageNameWithoutExtension(filename), gMainInterface->mainImage, imageConfig);
 		imageSaver.SetAppendAlphaCustom(true);
@@ -784,6 +801,25 @@ void RenderWindow::slotMenuSaveImagePNG16Alpha()
 		gApplication->processEvents();
 		systemData.lastImageFile = filename;
 	}
+}
+
+// When enabled in the preferences, adds the author text to the description of the scene, also in
+// the Description tab where it can be edited (issue #299). Only the settings saved by the user
+// from the menu get it, not the autosave, queue, NetRender or command line files.
+// Returns true if the description was changed.
+static bool AddAuthorTextToDescription()
+{
+	if (!gPar->Get<bool>("settings_author_text_enabled")) return false;
+	QString description = gPar->Get<QString>("description");
+	QString newDescription = cSettings::AddAuthorTextToDescription(
+		description, gPar->Get<QString>("settings_author_text"), QDateTime::currentDateTime());
+	if (newDescription == description) return false;
+
+	gPar->Set("description", newDescription);
+	QPlainTextEdit *descriptionEdit =
+		gMainInterface->mainWindow->findChild<QPlainTextEdit *>("text_description");
+	if (descriptionEdit) descriptionEdit->setPlainText(newDescription);
+	return true;
 }
 
 void RenderWindow::slotMenuSaveSettings()
@@ -808,10 +844,12 @@ void RenderWindow::slotMenuSaveSettings()
 	{
 		filenames = dialog.selectedFiles();
 		QString filename = QDir::toNativeSeparators(filenames.first());
+		if (AddAuthorTextToDescription())
+			parSettings.CreateText(gPar, gParFractal, gAnimFrames, gKeyframes);
 		parSettings.SaveToFile(filename);
 		systemData.lastSettingsFile = filename;
 		SaveSettingsToRecent(filename);
-		setWindowTitle(QString("Mandelbulber (") + filename + ")");
+		setWindowTitle(QString(MANDELBULBER_TITLE) + " (" + filename + ")");
 
 		// QString hash = parSettings.GetHashCode();
 		// cThumbnail thumbnail(gPar, gParFractal, 200, 200);
@@ -824,6 +862,7 @@ void RenderWindow::slotMenuSaveSettingsToClipboard()
 {
 	cSettings parSettings(cSettings::formatCondensedText);
 	gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::read);
+	AddAuthorTextToDescription();
 	parSettings.CreateText(gPar, gParFractal, gAnimFrames, gKeyframes);
 	parSettings.SaveToClipboard();
 	cErrorMessage::showMessage(

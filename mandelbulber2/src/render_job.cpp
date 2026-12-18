@@ -75,6 +75,10 @@ cRenderJob::cRenderJob(const std::shared_ptr<cParameterContainer> _params,
 	WriteLog("cRenderJob::cRenderJob", 2);
 	image = _image;
 
+	// guard against invalid factors; 1 means no reduction
+	// (this-> is needed: the constructor parameter hides the member)
+	this->resolutionReduceFactor = resolutionReduceFactor > 1 ? resolutionReduceFactor : 1;
+
 	// create new copy of parameter container
 	paramsContainer.reset(new cParameterContainer());
 	*paramsContainer = *_params;
@@ -82,12 +86,7 @@ cRenderJob::cRenderJob(const std::shared_ptr<cParameterContainer> _params,
 	*fractalContainer = *_fractal;
 	canUseNetRender = false;
 
-	paramsContainer->Set(
-		"image_width", paramsContainer->Get<int>("image_width") / resolutionReduceFactor);
-	paramsContainer->Set(
-		"image_height", paramsContainer->Get<int>("image_height") / resolutionReduceFactor);
-	paramsContainer->Set(
-		"detail_level", paramsContainer->Get<double>("detail_level") * resolutionReduceFactor);
+	ApplyResolutionReduction();
 
 	width = 0;
 	height = 0;
@@ -174,6 +173,15 @@ bool cRenderJob::Init(enumMode _mode, const cRenderingConfiguration &config)
 		imageOptional.optionalAmbientOcclusion = paramsContainer->Get<bool>("ao_channel_enabled");
 		imageOptional.optionalNotDenoised = paramsContainer->Get<bool>("not_denoised_channel_enabled");
 
+		// the image from before the DOF effect exists only for the DOF post effect
+		// (a red-cyan stereo image is mixed from two renders, so it has no single image without DOF)
+		bool twoPassStereo = false;
+		GetNumberOfRepeatsOfStereoLoop(&twoPassStereo);
+		imageOptional.optionalWithoutDof = paramsContainer->Get<bool>("without_dof_channel_enabled")
+																			 && paramsContainer->Get<bool>("DOF_enabled")
+																			 && !paramsContainer->Get<bool>("DOF_monte_carlo")
+																			 && !twoPassStereo;
+
 		// FIXME: option for optionalNormal (denoiser)
 		imageOptional.optionalNormalWorld = true;
 	}
@@ -223,6 +231,33 @@ bool cRenderJob::Init(enumMode _mode, const cRenderingConfiguration &config)
 	ready = true;
 
 	return true;
+}
+
+/**
+ * Converts the "temporary_scale" parameter (power of two exponent, set by the
+ * navigation dock combo box) into a resolution reduction factor.
+ * par: parameter container which must have the parameter registered (InitParams)
+ */
+int cRenderJob::GetTemporaryScaleFactor(const std::shared_ptr<cParameterContainer> &par)
+{
+	return int(pow(int(2), par->Get<int>("temporary_scale")));
+}
+
+/**
+ * Applies resolutionReduceFactor to the internal parameter container copy:
+ * smaller image and proportionally coarser detail. Called after every copy of
+ * the source container, because UpdateParameters() overwrites the previous values.
+ */
+void cRenderJob::ApplyResolutionReduction() const
+{
+	if (resolutionReduceFactor <= 1) return;
+
+	paramsContainer->Set(
+		"image_width", paramsContainer->Get<int>("image_width") / resolutionReduceFactor);
+	paramsContainer->Set(
+		"image_height", paramsContainer->Get<int>("image_height") / resolutionReduceFactor);
+	paramsContainer->Set(
+		"detail_level", paramsContainer->Get<double>("detail_level") * resolutionReduceFactor);
 }
 
 bool cRenderJob::InitImage(int w, int h, const sImageOptional &optional)
@@ -1064,6 +1099,13 @@ void cRenderJob::RenderPostFiltersWithOpenCl(std::shared_ptr<sParamRender> param
 					{
 						gOpenCl->openclEngineRenderPostFilter->PreAllocateBuffers(paramsContainer);
 						gOpenCl->openclEngineRenderPostFilter->CreateCommandQueue();
+						if (image->GetImageOptional()->optionalWithoutDof)
+						{
+							// the image without DOF gets the filter first, so the main image is shown at the end
+							image->SwapImageWithoutDof();
+							gOpenCl->openclEngineRenderPostFilter->Render(image, renderData->stopRequest);
+							image->SwapImageWithoutDof();
+						}
 						*result = gOpenCl->openclEngineRenderPostFilter->Render(image, renderData->stopRequest);
 					}
 					else
@@ -1088,6 +1130,8 @@ void cRenderJob::RenderDOFWithOpenCl(std::shared_ptr<sParamRender> params, bool 
 	{
 		if (params->DOFEnabled && !params->DOFMonteCarlo)
 		{
+			if (image->GetImageOptional()->optionalWithoutDof) image->StoreImageWithoutDof();
+
 			connect(gOpenCl->openclEngineRenderDOF, SIGNAL(updateImage()), this, SIGNAL(updateImage()));
 			connect(gOpenCl->openclEngineRenderDOF,
 				SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)), this,
@@ -1169,6 +1213,10 @@ void cRenderJob::UpdateParameters(const std::shared_ptr<cParameterContainer> _pa
 {
 	*paramsContainer = *_params;
 	*fractalContainer = *_fractal;
+
+	// the copy restored full resolution, so reduce it again (needed for animations
+	// which update parameters before rendering each frame)
+	ApplyResolutionReduction();
 
 	if (renderData->stereo.isEnabled())
 	{
@@ -1308,6 +1356,9 @@ void cRenderJob::RefreshPostEffects()
 			}
 		}
 
+		// also when DOF was switched off, so that no image from an older refresh is saved
+		if (image->GetImageOptional()->optionalWithoutDof) image->StoreImageWithoutDof();
+
 		if (paramsContainer->Get<bool>("DOF_enabled"))
 		{
 			if (paramsContainer->Get<bool>("opencl_enabled")
@@ -1383,6 +1434,13 @@ void cRenderJob::RefreshPostEffects()
 					{
 						gOpenCl->openclEngineRenderPostFilter->PreAllocateBuffers(paramsContainer);
 						gOpenCl->openclEngineRenderPostFilter->CreateCommandQueue();
+						if (image->GetImageOptional()->optionalWithoutDof)
+						{
+							// the image without DOF gets the filter first, so the main image is shown at the end
+							image->SwapImageWithoutDof();
+							gOpenCl->openclEngineRenderPostFilter->Render(image, stopRequest);
+							image->SwapImageWithoutDof();
+						}
 						gOpenCl->openclEngineRenderPostFilter->Render(image, stopRequest);
 					}
 					else
@@ -1408,6 +1466,13 @@ void cRenderJob::RefreshPostEffects()
 				QObject::connect(hdrBlur.get(),
 					SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)), this,
 					SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)));
+				if (image->GetImageOptional()->optionalWithoutDof)
+				{
+					// the image without DOF gets the same effect
+					image->SwapImageWithoutDof();
+					hdrBlur->Render(stopRequest);
+					image->SwapImageWithoutDof();
+				}
 				hdrBlur->Render(stopRequest);
 			}
 		}

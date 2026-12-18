@@ -37,10 +37,12 @@
 
 #include <memory>
 
+#include <QPointer>
 #include <QWidget>
 
 // forward declarations
 class cAudioTrack;
+class QScrollBar;
 
 class cFFTView : public QWidget
 {
@@ -51,26 +53,45 @@ public:
 	~cFFTView() override;
 
 	void AssignAudioTrack(const std::shared_ptr<cAudioTrack> audiotrack);
+	// scroll bar for scrolling the spectrum vertically. It is a child of a narrow column widget next
+	// to the view and is kept at the height of the view.
+	void SetScrollBar(QScrollBar *_scrollBar);
 
 public slots:
 	void slotFreqChanged(double midFreq, double bandwidth);
+
+private slots:
+	void slotScrollBarValueChanged(int value);
 
 private:
 	void paintEvent(QPaintEvent *event) override;
 	void mousePressEvent(QMouseEvent *event) override;
 	void mouseReleaseEvent(QMouseEvent *event) override;
 	void mouseMoveEvent(QMouseEvent *event) override;
+	void resizeEvent(QResizeEvent *event) override;
+	void moveEvent(QMoveEvent *event) override;
+	void wheelEvent(QWheelEvent *event) override;
+	bool eventFilter(QObject *watched, QEvent *event) override;
 
 	void emitNewFrequencyBand(double freq1, double freq2);
+	int MaxScrollOffset() const;
+	void SetScrollOffset(int offset);
+	void UpdateScrollBar();
+	double FrequencyPerRow() const;
+	int FrequencyToY(double frequency) const;
+	double YToFrequency(int y) const;
 
 	QImage fftImage;
-	QImage scaledFftImage;
 	int numberOfFrames;
 	double framesPerSecond;
 	int sampleRate;
 
-	int lowFreqY;
-	int highFreqY;
+	// number of spectrum rows hidden below the bottom edge of the view (0: 0 Hz at the bottom)
+	int scrollOffset;
+	QPointer<QScrollBar> scrollBar;
+
+	double lowFreq;
+	double highFreq;
 
 	double firstClickedFreqValue;
 signals:

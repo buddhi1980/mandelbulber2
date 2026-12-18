@@ -546,6 +546,19 @@ double CalculateDistanceFromObjectsTree(const sParamRender &params,
 		out->seqIndex = stack[0].closestObjectSequence;
 		out->transformedPoint = stack[0].transformedPoint;
 		out->hasTransformedPoint = stack[0].hasTransformedPoint;
+
+		// When no leaf was resolved at this point (all nodes disabled, a hybrid without a
+		// sequence, or the point lies outside of every object), objectId is only clamped to
+		// 0 so the callers can index objectData safely. The rest of the identification must
+		// describe the same "no object" state: without this the shaders would receive an
+		// objectId of a real fractal together with a sequence index that does not belong to
+		// it, which is what made fractal coloring look up a non-existing sequence.
+		if (stack[0].closestObjectId < 0)
+		{
+			out->seqIndex = -1;
+			out->hasTransformedPoint = false;
+			out->transformedPoint = in.point;
+		}
 		out->iters = totalIters;
 		out->detailLevelMultiplier = 1.0;
 		if (stack[0].closestObjectId >= 0
@@ -578,6 +591,18 @@ double CalculateDistanceSimple(const sParamRender &params, const sDistanceIn &in
 	const cHybridFractalSequences::sSequence *sequence)
 {
 	double distance = 0;
+
+	// No sequence means there is nothing to evaluate here (primitive, empty hybrid or an
+	// out-of-range sequence index). Report a very large distance so the caller keeps the
+	// point as empty space instead of dereferencing a null pointer.
+	if (sequence == nullptr || sequence->fractData.empty())
+	{
+		out->distance = 1e20;
+		out->maxiter = false;
+		out->iters = 0;
+		out->colorIndex = 0.0;
+		return 1e20;
+	}
 
 	// When calculating normal vectors, we need extra iterations for accuracy.
 	// iterThreshMode amplifies this further to ensure proper bailout thresholds.

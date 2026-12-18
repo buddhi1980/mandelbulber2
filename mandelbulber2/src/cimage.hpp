@@ -59,8 +59,9 @@ struct sImageOptional
 					 && (other.optionalNormalWorld == optionalNormalWorld)
 					 && (other.optionalShadows == optionalShadows)
 					 && (other.optionalGlobalIlluination == optionalGlobalIlluination)
-					 && (other.optionalAmbientOcclusion == optionalAmbientOcclusion)
-					 && (other.optionalNotDenoised == optionalNotDenoised);
+					 && (other.optionalNotDenoised == optionalNotDenoised)
+					 && (other.optionalWithoutDof == optionalWithoutDof)
+					 && (other.optionalAmbientOcclusion == optionalAmbientOcclusion);
 	}
 
 	bool optionalNormal{false};
@@ -72,6 +73,7 @@ struct sImageOptional
 	bool optionalGlobalIlluination{false};
 	bool optionalAmbientOcclusion{false};
 	bool optionalNotDenoised{false};
+	bool optionalWithoutDof{false};
 };
 
 struct sAllImageData
@@ -274,6 +276,10 @@ public:
 	{
 		return GetPixelGeneric(notDenoised, opt.optionalNotDenoised, x, y);
 	}
+	inline sRGBFloat GetPixelWithoutDof(quint64 x, quint64 y)
+	{
+		return GetPixelGeneric(postImageFloatWithoutDof, opt.optionalWithoutDof, x, y);
+	}
 
 	inline sRGBFloat GetPixelGeneric(
 		const std::vector<sRGBFloat> &from, bool available, quint64 x, quint64 y)
@@ -320,6 +326,7 @@ public:
 
 	std::vector<sRGBFloat> &GetImageFloat() { return imageFloat; }
 	std::vector<sRGBFloat> &GetPostImageFloat() { return postImageFloat; }
+	std::vector<sRGBFloat> &GetPostImageFloatWithoutDof() { return postImageFloatWithoutDof; }
 	std::vector<sRGB16> &GetImage16() { return image16; }
 	std::vector<sRGB8> &GetImage8() { return image8; }
 	std::vector<quint16> &GetAlphaBuf() { return alphaBuffer16; }
@@ -367,6 +374,20 @@ public:
 	void Squares(quint64 y, int progressiveFactor);
 	void CalculateGammaTable();
 	sRGB16 CalculatePixel(sRGBFloat pixel);
+	/**
+	 * Same brightness/contrast/hdr/saturation/gamma chain as CalculatePixel (the one
+	 * used for the on screen image), but evaluated in full float precision and
+	 * without the [0,1] clamp, so float savers keep the highlights above the white
+	 * point while still matching what the user sees on screen.
+	 * @param applyUserGamma when false the 'gamma' adjustment is skipped and the
+	 *        values stay in the pre gamma (scene referred) domain
+	 */
+	sRGBFloat CalculatePixelFloat(const sRGBFloat &pixel, bool applyUserGamma = true) const;
+	/**
+	 * Post effect color pixel (the source of the screen image) with all image
+	 * adjustments applied in float precision, unclamped above 1.0.
+	 */
+	sRGBFloat GetPixelImageAdjusted(quint64 x, quint64 y, bool applyUserGamma = true) const;
 
 	void PutPixelAlfa(quint64 x, quint64 y, float z, sRGB8 color, sRGBFloat opacity, int layer);
 	void AntiAliasedPoint(float x, float y, float z, sRGB8 color, sRGBFloat opacity, int layer);
@@ -386,6 +407,11 @@ public:
 	int progressiveFactor;
 	double VisualCompare(std::shared_ptr<cImage> refImage, bool checkIfBlank);
 	double GetAverageBrightness() const;
+
+	// image from before the DOF effect (optional channel)
+	void StoreImageWithoutDof();
+	void SwapImageWithoutDof();
+	std::shared_ptr<cImage> CreateImageWithoutDof();
 
 private:
 	sRGB8 Interpolation(float x, float y) const;
@@ -418,6 +444,8 @@ private:
 	std::vector<sRGBFloat> globalIllumination;
 	std::vector<sRGBFloat> ambientOcclusion;
 	std::vector<sRGBFloat> notDenoised;
+	std::vector<sRGBFloat> postImageFloatWithoutDof;
+	std::vector<quint16> alphaBuffer16WithoutDof;
 
 	std::vector<sRGB8> preview;
 	std::vector<sRGB8> preview2;

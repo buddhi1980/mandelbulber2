@@ -35,6 +35,9 @@
 #include "fractparams.hpp"
 #include "render_data.hpp"
 #include "render_worker.hpp"
+#include "write_log.hpp"
+
+#include <atomic>
 
 sRGBAFloat cRenderWorker::SurfaceColour(
 	CVector3 point, const sShaderInputData &input, sGradientsCollection *gradients) const
@@ -42,6 +45,16 @@ sRGBAFloat cRenderWorker::SurfaceColour(
 	// all branches below work on input.GetFractalPoint()/input.point through the helpers
 	Q_UNUSED(point);
 	sRGBAFloat out;
+
+	// The object id comes from the ray marcher. When a ray did not resolve any object, the
+	// distance code clamps it to 0 just to keep the value usable, but the identification is
+	// not trustworthy in that case. Guard the index (and the material pointer) so a broken
+	// hit cannot run outside of the object data array.
+	if (input.material == nullptr || input.objectId < 0
+			|| input.objectId >= static_cast<int>(data->objectData.size()))
+	{
+		return out;
+	}
 
 	switch (data->objectData[input.objectId].objectType)
 	{
@@ -53,8 +66,32 @@ sRGBAFloat cRenderWorker::SurfaceColour(
 				sFractalIn fractIn(
 					input.GetFractalPoint(), 0, -1, 4, 0, &params->common, -1, false, input.material);
 				sFractalOut fractOut;
-				Compute<fractal::calcModeColouring>(
-					data->hybridFractalSequences.GetSequence(input.seqIndex), fractIn, &fractOut);
+
+				// Fractal coloring needs a real fractal sequence. A hit on a primitive, on
+				// an object that got no sequence (empty hybrid) or on a point that resolved
+				// to no object at all has seqIndex -1. Skip the iteration in that case:
+				// colorIndex stays 0 and the surface is shaded with the first palette entry
+				// instead of dereferencing a null sequence.
+				const cHybridFractalSequences::sSequence *seq =
+					data->hybridFractalSequences.GetSequence(input.seqIndex);
+				if (seq != nullptr)
+				{
+					Compute<fractal::calcModeColouring>(seq, fractIn, &fractOut);
+				}
+				else
+				{
+					// Reported only once per run: this is a scene/identification problem, not
+					// something to flood the log with for every pixel.
+					static std::atomic<bool> warnedNoSequence(false);
+					if (!warnedNoSequence.exchange(true))
+					{
+						WriteLog(QString("SurfaceColour(): hit object %1 has no fractal sequence "
+														 "(seqIndex %2); palette coloring skipped for such points")
+											 .arg(input.objectId)
+											 .arg(input.seqIndex),
+							1);
+					}
+				}
 				double nrCol = fmod(fabs(fractOut.colorIndex), 248.0 * 256.0); // kept for compatibility
 
 				double colorPosition = fmod(
@@ -142,6 +179,16 @@ sRGBAFloat cRenderWorker::SurfaceColour(
 		case fractal::objNone:
 		{
 			out = sRGBAFloat();
+			break;
+		}
+		default:
+		{
+			// object type outside of the known enum: fall back to the plain material color
+			// instead of returning an uninitialized (transparent black) color
+			out.R = input.material->color.R;
+			out.G = input.material->color.G;
+			out.B = input.material->color.B;
+			out.A = 1.0f;
 			break;
 		}
 	};

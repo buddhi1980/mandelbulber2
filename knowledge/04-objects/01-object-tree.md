@@ -1,0 +1,239 @@
+# Object Tree (Scene Graph)
+
+Since settings-format v2.35 the whole scene is described by a single **objects tree**: every fractal,
+every primitive and every grouping/boolean operation is a *node* with its own local transform,
+material and flags. The old flat fields (`formula_N`, `primitive_type_N_*`, `boolean_operator_N`,
+`formulaPosition/formulaRotation/formulaRepeat/formulaScale`) were removed; legacy files are rebuilt
+into the tree at load time by `cObjectsTreeMigrator`.
+
+Core files:
+
+| Area | Files |
+| --- | --- |
+| Scene graph model | `src/objects_tree.h`, `src/objects_tree.cpp` |
+| Node type enum | `src/object_node_type.h` |
+| Distance traversal (CPU) | `src/calculate_distance.cpp`, `src/calculate_distance.hpp` |
+| Distance traversal (OpenCL) | `opencl/engines/calculate_distance.cl`, `opencl/node_data_cl.h` |
+| Parameter defaults / serialization | `src/initparameters.cpp` (`InitNodeParams`, `DeleteAllNodeParams`) |
+| Legacy migration | `src/objects_tree_migrator.hpp/.cpp` (driven by `cSettings`) |
+| UI | `qt/objects_tree_widget.h/.cpp/.ui` |
+
+## Node types
+
+`enumNodeType` (`src/object_node_type.h`) is small — there are **no dedicated transformation or
+generic-group node types**; transformations are attributes carried by every node, and grouping is
+done with hybrid/boolean group nodes:
+
+| Value | Name | Role |
+| --- | --- | --- |
+| 1 | `fractal` | Leaf: one formula (or the tail of a hybrid sequence), evaluated with the full fractal iteration pipeline |
+| 2 | `primitive` | Leaf: one geometric primitive (see [primitives](02-primitives.md)) |
+| 10 | `hybrid` | Group whose fractal children are iterated as one combined DE sequence (see fusions/sequences doc) |
+| 11 | `booleanAdd` | Group: union (min of distances) |
+| 12 | `booleanMul` | Group: intersection (max of distances) |
+| 13 | `booleanSub` | Group: subtraction (smooth cut-out of later children from the first) |
+
+There is also an implicit root: the UI shows a "World" sentinel item (nodeId 0) and any node with
+`parentId == 0` attaches to it. Nodes store no sibling pointers — the hierarchy is purely
+`id`/`parentId` references kept in a `QHash<int, sNodeData>`.
+
+## Node structure
+
+Three structs live in `cObjectsTree` (`src/objects_tree.h`):
+
+- **`sNodeData`** — parsed from parameters: `name`, `id`, `type`, `parentId`, `objectId` (the
+  associated fractal/primitive/group object id), `level`, `displayOrder`, local transform
+  (`position`, `rotation`, `repeat`, `scale`), `material`, `enabled`,
+  `detailLevelMultiplier`, plus per-node "common fractal" parameters shared by all node types:
+  `juliaMode`, `juliaConstant`, `fractalConstantMultiplier`, `initialWAxis`,
+  `smoothDECombineEnable/Distance`, `formulaMaxiter`.
+- **`sNodeDataForRendering`** — the same node after hierarchy resolution: adds
+  `userObjectId`/`internalObjectId`/`primitiveIdx` (internal index into `sRenderData` arrays,
+  filled later via `WriteInternalNodeID`), `hybridSequenceIndex`, accumulated world-space
+  `position`/`rotation`/`scale`, `rotationMatrix`, precomputed `worldToLocalMatrix`, `absScale`,
+  and the effective (inherited) `material`.
+- **`sNodeListItem`** — lightweight row for UI listings (built by `GetListOfNodes` from
+  `node_XXXX_definition` only, without reading other parameters).
+
+## Hierarchical transform pipeline
+
+`CreateNodeDataFromParameters()` parses every `node_XXXX_*` parameter set; `GetSortedNodeDataList()`
+orders nodes breadth-first with a topological sort (roots sorted by `displayOrder`, children pushed
+on a FILO stack) and assigns `level`. `GetNodeDataListForRendering()` then, per node
+(`src/objects_tree.cpp` ~L305-537):
+
+1. Computes the **effective enabled** state; disabled nodes are dropped and their whole subtree
+   stops producing rendering data (enable propagates from ancestors).
+2. Builds the node's own local-to-parent matrix
+   `p_parent = R * (s * p_local) + t` (rotation in degrees via `CRotationMatrix::SetRotation2`),
+   and **accumulates**: `worldMatrix = parentWorldMatrix * localMatrix`.
+3. Extracts world-space `position` (translation column), `scale` (norm of a rotation*scale row) and
+   `rotation` (3x3 block divided by scale).
+4. Resolves material: an ancestor group with `material != -1` overrides all descendants (the
+   accumulated parent material wins over the node's own value).
+5. Stores the node's **own** `repeat` — repeat is not inherited from parents.
+6. Precomputes the affine inverse `worldToLocalMatrix = worldMatrix.InverseAffine()` and the
+   absolute accumulated scale `absScale = fabs(worldScale)`.
+7. Assigns a tentative `hybridSequenceIndex` (one sequence per hybrid group and per standalone
+   fractal node); `cHybridFractalSequences::CreateSequences()` is the authority and rewrites the
+   list afterwards.
+
+The static helpers `NodeLocalToWorldMatrix()` and `GetParentWorldMatrix()` exist so the UI can
+convert a world-space point (e.g. a viewport click) into the node's parent space when placing
+objects.
+
+### Order of inverse transform and repeat (rendering)
+
+`CalculateDistanceFromObjectsTree()` (`src/calculate_distance.cpp`, pipeline comment ~L222-241)
+evaluates the tree in preorder over the flat node list. For every **leaf**:
+
+```text
+pointLocal        = node.worldToLocalMatrix.TransformPoint(worldPoint)   // world -> local FIRST
+pointTransformed  = pointLocal.repeatMod(node.repeat / node.absScale)    // repeat in LOCAL space SECOND
+distance          = leafDE(pointTransformed) * node.absScale             // scale back to world units
+```
+
+Dividing `repeat` by `absScale` keeps the tiling period in world-space units, so a scaled object's
+repetition moves with its scale. The same order is mirrored in OpenCL
+(`opencl/engines/calculate_distance.cl`: `pointTransformed` per leaf, merged through boolean
+frames; see [CPU and OpenCL engines](../01-overview/03-cpu-and-opencl-engines.md)). The leaf also
+records `transformedPoint`/`hasTransformedPoint` which propagate to the shaders as
+`GetFractalPoint()` — the *local* hit point used for palette/fractal coloring, while texture
+mapping uses the world point (double-transform bug guard, see
+[coloring](../06-visual-effects/01-coloring.md)).
+
+`node.detailLevelMultiplier` scales the effective `detailSize` (`nodeIn.detailSize =
+in.detailSize / absScale / detailMult`), giving per-object LOD control. `sParamRender`-level limit
+box (`params.limitsEnabled`) early-outs outside the bounding box, mirroring the OpenCL
+`LIMITS_ENABLED` path.
+
+## Boolean composition via stack frames
+
+The tree is flattened for evaluation with a stack of `ObjectTreeStackFrame`
+(`src/calculate_distance.hpp` ~L62): `{level, closestObjectId, closestObjectSequence,
+cumulativeDistance, detailSize, nodeType, transformedPoint, hasTransformedPoint,
+smoothCombineEnable, smoothCombineDistance}`.
+
+- Boolean group nodes **push** a frame initialised to the operation identity: `+1e20` for
+  add/sub, `-1e20` for mul (`stack[...]` sized by `GetObjectTreeRequiredStackDepth()` = max node
+  level + 2, preallocated per render thread — no allocation in the hot loop).
+- Leaf results are wrapped as a frame and **merged** into the current top frame
+  (`mergeChildIntoParent()`):
+  - `booleanMul` (intersection): keep the **max** distance.
+  - `booleanAdd` (union): keep the **min**; when `smooth_de_combine_enable` is set, blend with
+    `opSmoothUnion(a, b, smooth_de_combine_distance)` (iq/iquilezles smooth-min family).
+  - `booleanSub`: the first child initializes the result; later children cut it out with a smooth
+    transition inside `1.5 * detailSize` (`max(limitDist - childDist, parentDist)`), clamped to
+    `limitDist` during ray-marching and sloped during normal computation (so the DE gradient stays
+    correct near cut surfaces).
+- When a node's `level` drops below the stack depth, frames pop and merge upward until the
+  root frame at level 0 holds the final scene distance.
+- A `hybrid` node evaluates the whole combined sequence at once and marks its fractal children to
+  be skipped (`numberOfFractalsToSkip`).
+- `closestObjectId`/`closestObjectSequence` (and the transformed point) bubble up with the winner,
+  so shading, displacement and normals know which object was hit. If no leaf resolved, output is
+  `objectId=0, seqIndex=-1, hasTransformedPoint=false`.
+
+## Per-node material and blending
+
+Each node has a `node_XXXX_material` parameter (see `InitNodeParams`); `material == -1` means "no
+material" (object renders black — guard in `render_worker.cpp`), and group nodes may carry a
+material that overrides all descendants. The hit object's material is resolved through
+`objectData[objectId].materialId` at shading time (see [materials](03-materials.md)). Geometry
+blending between objects of a union group is the per-node `smooth_de_combine_enable` /
+`smooth_de_combine_distance` pair; there is no spatial *material* blending — the closest leaf's
+material is used for the whole surface patch.
+
+## Serialization in .fract files
+
+There is no separate tree section and no `oT_` prefix in the current codebase: the tree is a flat
+set of ordinary parameters named `node_XXXX_*`, where `XXXX` is the zero-padded node id:
+
+| Parameter | Content |
+| --- | --- |
+| `node_XXXX_definition` | `"name,id,type,parentId,objectId,displayOrder"` (comma-separated string) |
+| `node_XXXX_position` / `_rotation` / `_scale` / `_repeat` | local transform (double/vec3) |
+| `node_XXXX_material` | material id (int, -1 = none) |
+| `node_XXXX_enabled` | visibility flag (bool) |
+| `node_XXXX_detail_level_multiplier` | per-node LOD |
+| `node_XXXX_julia_mode` / `_julia_c` / `_fractal_constant_factor` / `_initial_waxis` / `_formula_maxiter` | fractal params owned by the node |
+| `node_XXXX_smooth_de_combine_enable` / `_distance` | blending of this node's result into its parent group |
+| `node_XXXX_formula_stop_iteration` | iteration-range restriction (used by hybrid sequences / migrated `repeat_from`) |
+
+All are registered by `InitNodeParams(nodeId, par)` (`src/initparameters.cpp` ~L2126); the UI's
+`StoreTreeToParams()` rewrites definitions (embedding DFS `displayOrder` as 6th field), syncs
+`_enabled`, and deletes `node_*` parameters of removed nodes. Fractal leaves keep their formula and
+formula-specific values in the per-fractal containers (see
+[fract file format](../02-parameters-and-files/02-fract-file-format.md)); primitives keep theirs in
+`primitive_<type>_<NNN>_*` parameters referenced by the node's `objectId`.
+
+## Migration from legacy settings
+
+`cObjectsTreeMigrator` (`src/objects_tree_migrator.*`) rebuilds the tree from files up to v2.34.
+Highlights (verified in code):
+
+- While decoding, temporary legacy parameter names (`boolean_operator_N`, `julia_mode_N`,
+  `formula_position_N`, `primitive_*_N_position`, `repeat_from`, ...) are injected/recognised
+  (`InjectTemporaryLegacy*Params`, `IsTemporaryLegacyParamName`,
+  `TryResolveLegacyFractalParam` redirects e.g. `formula_2` to the base name in fractal container
+  #2). The raw file text is scanned to distinguish explicit values from injected defaults.
+- `MigrateToObjectsTree()` creates node trees: single fractal -> one node; boolean mode with m
+  fractals -> a left-associative chain of boolean nodes (legacy op ints: 0->Mul, 2->Sub, else Add)
+  with fractal leaves; hybrid mode -> a `hybrid` root carrying the legacy `formula_material_id` and
+  global `fractal_position/rotation/repeat`, plus fractal children. Legacy `repeat_from` wrap-around
+  is emulated by per-formula `formula_stop_iteration` ranges (`MigrateRepeatFromToIterationRanges`).
+- Primitives are sorted by `calculation_order` (stable sort preserving legacy tie-breaking), get
+  auto-assigned object ids, and are chained onto the fractal root through boolean nodes mapping
+  legacy `AND/OR/SUB/RevSUB`; RevSUB operand order is reproduced with `displayOrder` swaps. Vector
+  primitive scale is reduced to its first component (nodes store a uniform double scale).
+- `FlattenBooleanAddGroups()` merges nested union groups into one (reparenting leaves, creating a
+  new `booleanAdd` root named "fractals"/"primitives" that receives the global
+  `fractal_*`/`all_primitives_*` transforms when the group is homogeneous), deletes empty groups,
+  and temporary legacy parameters are finally removed.
+
+## Objects tree UI
+
+`cObjectsTreeWidget` (dock content of [interface/docks](../09-interface/02-docks.md)):
+
+- `QTreeWidget` with columns `Icon | Name | Type | Material | Enable | ID | Object ID`
+  (`treeCol`/`treeData` indices in the header). Nodes are editable by name; the Type column shows
+  a label per node type.
+- Toolbar/slots: **Add group** (dialog: Hybrid fractal / Boolean ADD / Boolean MUL / Boolean SUB,
+  each with a purpose tooltip), **Add fractal**, **Add primitive** (icon+description selector, see
+  [primitives](02-primitives.md)), **Delete object**, **Duplicate object** (deep subtree copy via
+  `CollectSubtreeFromParams()`/`DuplicateNodesInParams()` which reallocates node ids, object ids
+  and per-fractal containers).
+- **Drag & drop** re-parenting (`cDragDropTreeWidget`: drop above/on/below an item), context menu
+  with *Rename* and *Change boolean operator* (converts ADD/MUL/SUB in place and rewrites
+  `node_XXXX_definition`).
+- **Enable checkbox** per node (writes `node_XXXX_enabled`; disabled nodes are skipped entirely by
+  the renderer, together with their subtree).
+- **Material thumbnail** per node (mini `cMaterialWidget`; hidden for children of hybrid groups and
+  for `material == -1`); left-click opens the modal material manager which writes
+  `node_XXXX_material`.
+- **Node editor** below the tree (rebuilt on selection, values read back on change): fractal nodes
+  embed the standard formula editor (`cFractalObject`, bound to the per-fractal container) plus
+  general object parameters and fractal calculation parameters renamed to the `node_XXXX_` prefix;
+  primitive nodes load `formula/ui/primitive_<type>.ui`; group nodes show the general parameters
+  (repeat fields hidden for boolean groups), calculation parameters, and for hybrids a **sequence
+  preview** table (iteration number -> formula icon, generated with the real
+  `cHybridFractalSequences` logic).
+- **Viewport preview**: the rendered image widget overlays primitive wireframes (`wireFrameShape`,
+  24 segments per circle) and object origin crosses for the selected node; a single-shot
+  `autoRefreshTimer` (period `auto_refresh_period`) re-renders the preview when object parameters
+  change; the mouse-click function combo lists tree objects (built from `GetListOfNodes`), and
+  the chosen node can be dragged directly in the viewport (`clickPlaceObject` →
+  [Navigation: dragging objects](../07-camera/02-navigation.md#dragging-objects-primitives-and-lights-with-the-mouse)).
+
+## See also
+
+- [Primitives](02-primitives.md) — the `primitive` leaf nodes
+- [Materials](03-materials.md) — per-node material assignment and resolution
+- [Hybrid fusions and sequences](../03-fractal-core/03-fusions-and-sequences.md)
+- [Distance estimator](../03-fractal-core/01-distance-estimator.md) and
+  [transformations](../03-fractal-core/04-transformations.md)
+- [Fract file format](../02-parameters-and-files/02-fract-file-format.md) and
+  [compatibility/import](../02-parameters-and-files/03-compatibility-and-import.md)
+- [CPU and OpenCL engines](../01-overview/03-cpu-and-opencl-engines.md)
+- [Rendering pipeline](../05-rendering/01-pipeline.md)
+- [Code architecture](../01-overview/02-code-architecture.md)

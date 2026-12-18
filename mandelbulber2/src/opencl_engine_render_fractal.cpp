@@ -547,25 +547,31 @@ void cOpenClEngineRenderFractal::SetParametersForDistanceEstimationMethod(
 	}
 	if (useAnalyticDEType) definesCollector += " -DANALYTIC_DE";
 
-	// Check if any boolean nodes exist in the node tree (after BuildNodesData)
-	for (const auto &node : renderData->nodesDataForRendering)
+	// Check if any boolean nodes exist in the node tree (after BuildNodesData).
+	// Some UI paths (view reset, trace behind) call SetParameters with a null
+	// renderData, so the node scan must be guarded; without scene nodes there
+	// is nothing to detect and the flags simply stay false.
+	if (renderData)
 	{
-		if (node.type == enumNodeType::booleanAdd || node.type == enumNodeType::booleanMul
-				|| node.type == enumNodeType::booleanSub)
+		for (const auto &node : renderData->nodesDataForRendering)
 		{
-			hasBooleanNodes = true;
-		}
-		if (node.type == enumNodeType::booleanSub)
-		{
-			hasBooleanSub = true;
-		}
-		if (node.type == enumNodeType::booleanMul)
-		{
-			hasBooleanMul = true;
-		}
-		if (node.type == enumNodeType::hybrid)
-		{
-			hasHybridNodes = true;
+			if (node.type == enumNodeType::booleanAdd || node.type == enumNodeType::booleanMul
+					|| node.type == enumNodeType::booleanSub)
+			{
+				hasBooleanNodes = true;
+			}
+			if (node.type == enumNodeType::booleanSub)
+			{
+				hasBooleanSub = true;
+			}
+			if (node.type == enumNodeType::booleanMul)
+			{
+				hasBooleanMul = true;
+			}
+			if (node.type == enumNodeType::hybrid)
+			{
+				hasHybridNodes = true;
+			}
 		}
 	}
 
@@ -2370,6 +2376,10 @@ bool cOpenClEngineRenderFractal::RenderMulti(
 		QElapsedTimer pureRenderingTime;
 		pureRenderingTime.start();
 
+		// periodic saving of the image rendered so far
+		QElapsedTimer timerAutosave;
+		timerAutosave.start();
+
 		// main image inOut collection loop
 		WriteLog(QString("Starting main rendering loop"), 2);
 		do
@@ -2463,6 +2473,22 @@ bool cOpenClEngineRenderFractal::RenderMulti(
 					lastRefreshTime = 0;
 					autoRefreshBlurResetDone = true;
 				}
+			}
+
+			// periodic saving of the image rendered so far. Tiles are written to the image only by
+			// blockingMap() above in this thread, so the image is not modified while it is saved
+			if (renderData->configuration.UseAutosave() && !*stopRequest
+					&& timerAutosave.elapsed() > renderData->configuration.GetAutosaveInterval())
+			{
+				// compile tiles rendered since the last refresh (they stay in the list for the refresh)
+				image->NullPostEffect(&tileSharedData.lastRenderedRects);
+				image->CompileImage(&tileSharedData.lastRenderedRects);
+				QString fileName = renderData->configuration.GetAutosaveFileName();
+				SaveImage(fileName,
+					ImageFileSave::enumImageFileType(renderData->configuration.GetAutosaveFileType()), image,
+					nullptr);
+				WriteLog(QString("Intermediate image saved to ") + fileName, 1);
+				timerAutosave.restart();
 			}
 
 			// processing application events

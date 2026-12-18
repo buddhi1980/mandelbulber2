@@ -78,13 +78,20 @@ private slots:
 	void netrender();
 	void netRenderFileDestination() const;
 	void testFlightWrapper() const;
+	void testMorphSplineEnds() const;
 	void testKeyframeWrapper() const;
+	void settingsAuthorText() const;
 	void renderSimpleWrapper() const;
+	void randomLightsDistributionShape() const;
 	void testImageSaveWrapper() const;
+	void audioBufferToMono() const;
 	void regressionScenesWrapper() const;
 	void netRenderCacheCleanup() const;
 	void animatedFileName() const;
+	void numberLocale() const;
 	void ensureFileExtension() const;
+	void animatedTextureFrames() const;
+	void textureBlend() const;
 };
 
 #endif /* MANDELBULBER2_SRC_TEST_HPP_ */
