@@ -87,7 +87,10 @@ double dVal[4]; int iVal[4]; QString sVal; enumVarType type; bool typeDefined;
   components; for `typeRgb` the components are parsed as hexadecimal. Doubles are parsed with the
   **default `QLocale`** — the same object that writes them — never with `QLocale::system()` (PR #1156,
   fixes #976: a read/write locale mismatch zeroed values when Windows user overrides made the
-  decimal point equal to the group separator).
+  decimal point equal to the group separator). When a `typeVector3`/`typeVector4` value is read from
+  text with **fewer components than the vector needs** (a param once stored as a single number in an
+  old `.fract`), the missing trailing components are **zeroed** rather than left at their previous
+  in-memory value (PR #1160); so an old scalar `ao_light_map_rotation 30` loads cleanly as `(30, 0, 0)`.
 * `Get(QString&)` is the file-writing path: doubles as `"%L1"` with `'g',15` (15 significant digits,
   locale decimal separator!), vectors as `"x y z"`, colors as three 4-digit hex numbers, bools as
   `"0"/"1"` (the writer converts them to `true`/`false`, see `cSettings::CreateOneLine`).
