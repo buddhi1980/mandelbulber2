@@ -73,6 +73,9 @@ public:
 private:
 	void Reset();
 	int FindBiggestGap() const;
+	// line numbers of the work lists exchanged with netrender peers do not have to be inside
+	// the region this scheduler allocated its line arrays for
+	bool IsLineInRange(int line) const;
 
 	std::vector<int> linePendingThreadId;
 	std::vector<bool> lineDone;

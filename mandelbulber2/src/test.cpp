@@ -59,6 +59,7 @@
 #include "regression_test.hpp"
 #include "render_job.hpp"
 #include "rendering_configuration.hpp"
+#include "scheduler.hpp"
 #include "settings.hpp"
 #include "system.hpp"
 #include "system_directories.hpp"
@@ -1259,4 +1260,31 @@ void Test::textureBlend() const
 	same.Blend(first, 0.5f, cTexture::useMipmaps);
 	QCOMPARE(same.GetFileName(), firstName);
 	QCOMPARE(same.FastPixel(1, 1).R, first.FastPixel(1, 1).R);
+}
+
+void Test::schedulerLineNumberBounds() const
+{
+	// netrender peers exchange raw line numbers (RENDER, DATA and SETUP messages) which end up
+	// as indexes of the line arrays of the local scheduler
+	cScheduler scheduler(cRegion<int>(0, 0, 320, 240), 1);
+	const QList<int> lines = {0, 240, -1, 1000000, 239};
+
+	scheduler.UpdateDoneLines(lines);
+	scheduler.MarkReceivedLines(lines);
+
+	QVERIFY(scheduler.IsLineDoneByServer(0));
+	QVERIFY(scheduler.IsLineDoneByServer(239));
+	QVERIFY(!scheduler.IsLineDoneByServer(1));
+	QVERIFY(!scheduler.AllLinesDone());
+	QCOMPARE(scheduler.PercentDone(), 2.0 / 240.0);
+
+	// the line a client starts at is the one the server sent it
+	scheduler.InitFirstLine(1, 238);
+	QVERIFY(!scheduler.ShouldIBreak(1, 238));
+	QVERIFY(scheduler.ShouldIBreak(2, 238));
+
+	scheduler.InitFirstLine(1, 240);
+	scheduler.InitFirstLine(1, 1000000);
+	QVERIFY(!scheduler.ShouldIBreak(1, 238));
+	QCOMPARE(scheduler.PercentDone(), 2.0 / 240.0);
 }
