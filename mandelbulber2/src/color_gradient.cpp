@@ -308,17 +308,7 @@ void cColorGradient::SetColorsFromString(const QString &string)
 	colors.clear();
 	sorted = false;
 
-	if (split.size() < 2)
-	{
-		sColor positionedColor = {sRGB(255, 255, 255), 0.0};
-		colors.append(positionedColor);
-
-		sColor positionedColor2 = {sRGB(255, 255, 255), 1.0};
-		colors.append(positionedColor2);
-
-		qCritical() << "Error! In gradient string shoud be at least one color";
-	}
-	else
+	if (split.size() >= 2)
 	{
 		float position = 0.0f;
 		sRGB color;
@@ -352,6 +342,23 @@ void cColorGradient::SetColorsFromString(const QString &string)
 			}
 		}
 	}
+
+	// a color is appended only for a non empty field at an odd index, so a string like "0 " or
+	// "0  ffffff" leaves fewer than the two colors that Interpolate(), InterpolateFloat() and
+	// GetColorByIndex() read, which puts their index outside the list
+	if (colors.size() < 2)
+	{
+		colors.clear();
+
+		sColor positionedColor = {sRGB(255, 255, 255), 0.0};
+		colors.append(positionedColor);
+
+		sColor positionedColor2 = {sRGB(255, 255, 255), 1.0};
+		colors.append(positionedColor2);
+
+		qCritical() << "Error! In gradient string shoud be at least one color";
+	}
+
 	SortGradient();
 }
 
