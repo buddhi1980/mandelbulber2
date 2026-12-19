@@ -1303,7 +1303,7 @@ bool cSettings::DecodeFramesHeader(QString line, std::shared_ptr<cParameterConta
 			int firstParameterColumn = 1;
 			if (fileVersion >= 2.26)
 			{
-				if (lineSplit[1] != "framesPerKeyframe")
+				if (lineSplit.size() < 2 || lineSplit[1] != "framesPerKeyframe")
 				{
 					throw QObject::tr("Missing column 'framesPerKeyframe' in the list of animation frames");
 				}
@@ -1503,6 +1503,23 @@ bool cSettings::DecodeFramesLine(QString line, std::shared_ptr<cParameterContain
 				{
 					using namespace parameterContainer;
 					enumVarType type = parameterDescription.varType;
+
+					// The header does not say how many columns a parameter occupies: the steps below
+					// come from its type in the container, so a header that registers a vector or rgb
+					// parameter in fewer columns than its type has leads past the end of the row.
+					int columnsOfParameter = 1;
+					switch (type)
+					{
+						case typeVector3: columnsOfParameter = 3; break;
+						case typeVector4: columnsOfParameter = 4; break;
+						case typeRgb: columnsOfParameter = 3; break;
+						default: break;
+					}
+					if (column + columnsOfParameter > lineSplit.size())
+					{
+						throw QObject::tr("Wrong number of columns");
+					}
+
 					QString containerName = parameterDescription.containerName;
 					QString parameterName = parameterDescription.parameterName;
 					std::shared_ptr<cParameterContainer> container =
