@@ -55,7 +55,7 @@ From `src/initparameters.cpp` L217-225 (keys used verbatim in `.fract` files):
 | `ambient_occlusion_fast_tune` | 1.0 | 1e-5..1e5 | Darkening scale in fast mode (`params->ambientOcclusionFastTune`) |
 | `ambient_occlusion_color` | white | sRGB | Tint of the AO contribution (all modes) |
 | `SSAO_random_mode` | false | - | Stochastic angles/radii for SSAO |
-| `ao_light_map_rotation` (x/y/z) | 0.0 | -180..180 | Rotation of the light-map coordinate system |
+| `ao_light_map_rotation` | 0.0 | -180..180 | Rotation of the light-map coordinate system. Registered as a **scalar** (`addParam<double>`, `src/initparameters.cpp`) while the UI offers three spin boxes (`spinboxd3_ao_light_map_rotation_x/y/z`, `qt/dock_effects.ui`) and `src/fractparams.cpp` reads it as `CVector3` - so only X survives a save/load cycle. The 3-axis fix is open PR #1160 (issue #763), not in master |
 | `file_lightmap` | `textures/lightmap.jpg` | - | AO light map used by multiple-rays mode |
 
 There is **no** explicit AO "distance" or "self-shadowing" parameter: the march range is

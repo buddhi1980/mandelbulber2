@@ -211,7 +211,13 @@ app parameters like `color_enabled`, `zbuffer_quality`, `normal_postfix`. Unlike
 channels, `without_dof_channel` is an RGB(+alpha) colour image: the savers reuse the colour
 channel code on a temporary image compiled from `cImage` pre-DoF buffers
 (`CreateImageWithoutDof()`); EXR writes it as a `nodof.R/G/B` layer, HDR as its own file
-(PR #1146). Format-specific
+(PR #1146). **With Monte-Carlo DoF the optional channels are averaged over the MC passes, exactly
+like the main colour image** - they are not written from a single sample any more, which was the
+noise reported in issue #956 (`b733ac46e`, "Corrected rendering/saving of optional image channels in
+MC mode"). Channels that are still *not* offered, despite being requested in the same thread:
+dedicated volumetric, orbit-trap and reflection maps (`ImageFileSave::ImageChannelNames()` stops at
+`without_dof_channel`; an AO image channel is only *proposed* by the still-open PR #1162, and the
+`gi_channel` pass is the closest thing currently in master). Format-specific
 notes: PNG via custom libpng writer (`png_calls.c`, 8/16-bit, optional alpha,
 `png_compression_level`, `append_alpha_png`, `linear_colorspace`), JPG via Qt
 (`jpeg_quality`), EXR via OpenEXR (float), TIFF via libtiff, JXL via libjxl with

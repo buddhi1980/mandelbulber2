@@ -229,6 +229,27 @@ of `1/total` along the local axes, then N·L shading with the *rotated into loca
 normal. Contributions of all fractal sequences are summed; specular for fake lights is computed
 but disabled in the source (commented out).
 
+**Which space**: the trap point is the *object-local* point (`input.GetFractalPoint()` /
+`GetFractalPoint(input)`), i.e. the space in which the distance function iterates the orbit -
+NOT the world-space hit point. Since `304e257ed` (2026-11-11, "fix: apply object tree transform
+to orbit trap fake lights", issues #969 and #1095) both engines do this identically
+(`src/shader_fake_lights.cpp`, `opencl/engines/shader_fake_lights.cl`): the fake light therefore
+follows the node position/rotation/scale from the objects tree and tiles together with the node
+`repeat` (the repeat division by `absScale` happens upstream, see
+[Object tree](../04-objects/01-object-tree.md)); the finite-difference step for the fake normal is
+divided by the accumulated absolute scale and the normal is rotated by the node rotation matrix,
+transposed - the same convention texture mapping uses.
+
+Before that change the trap was evaluated on the world-space point, which produced two classic
+symptoms still worth recognising in old `.fract` files and bug reports: the light ignored the
+object tree transform (it did not shift or rotate with the object, #969) and it did not repeat
+with node repeat, so a tiled object lit only one copy (#1095 - the maintainer's diagnosis in that
+thread, "the problem is related to the repeat function ... it is not calculated for orbit trap
+light", was the accurate one; the "migration" framing in the title was a red herring, because
+fake lights are still global `[main_parameters]` settings and nothing about them is migrated into
+nodes). This is also the reason `GetFractalPoint()` must never be used for texture mapping
+(double transformation) - see [pipeline](../05-rendering/01-pipeline.md).
+
 ## Fresnel and reflectance
 
 `src/common_math.cpp: Reflectance(normal, incident, n1, n2)` and
