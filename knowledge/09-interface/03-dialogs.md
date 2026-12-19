@@ -40,12 +40,22 @@ Algorithm (verified in `qt/settings_cleaner.cpp`):
 1. renders a reference preview twice with the same settings - the difference defines the render's
    own noise (`cImage::VisualCompare`) and is the accept/reject threshold (1.5× noise);
 2. collects all `paramStandard` parameters whose value differs from default, minus a hardcoded
-   exception list (image size, antialiasing, `N`, `detail_level`, camera derived values, flight /
-   keyframe / voxel prefixes, `mat*_is_defined`, texture animations, ...);
+   exception list in the shared helper `isParameterExcluded()` (applied to the main container and
+   to the fractal/node containers both - this is what protects per-slot `formula_maxiter`); it
+   covers: image size, antialiasing, `N`, `detail_level`, DE-quality settings (`DE_factor`,
+   `DE_thresh`, `constant_DE_threshold`), the whole advanced-quality group (`advanced_quality`,
+   `*_marching_step`, `detail_size_*`, `deltade_relative_delta`, `max_raymarching_steps`), MC
+   denoiser (`MC_denoiser_*`), `saturation`, DoF (`DOF_enabled`, `DOF_samples/_min_samples/_max_noise/
+   _monte_carlo/_radius/_focus`), `background_3_colors_enable`, camera derived values, flight /
+   keyframe / voxel prefixes, `mat*_is_defined`, texture animations, ...;
 3. for each candidate: set it back to default, re-render the small preview, and additionally
    check the camera-to-surface distance (`GetDistanceForPoint` must not move >10%) - if the image
    or the distance changed, the value is restored, otherwise the parameter stays defaulted and is
    listed in the dialog's `listWidget` as `container_parameterName: old -> default`;
+   since #1157 this runs in **repeated passes** (at most 4): the parameters kept in one pass are
+   re-tested in the next, so resetting an enable flag in an earlier pass lets a now-irrelevant
+   sub-parameter be defaulted in a later pass, and one run reaches the final result. The progress
+   bar shows "Pass N"; Stop ends the loop;
 4. OK copies the cleaned containers into the global ones; double-clicking a list entry puts that
    single parameter back.
 
