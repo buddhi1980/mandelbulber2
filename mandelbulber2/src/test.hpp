@@ -77,6 +77,7 @@ private slots:
 	void renderExamplesWrapper() const;
 	void netrender();
 	void netRenderFileDestination() const;
+	void netRenderFileNameTraversal() const;
 	void testFlightWrapper() const;
 	void testMorphSplineEnds() const;
 	void testKeyframeWrapper() const;
