@@ -242,6 +242,37 @@ parameters, the loader adds `camera`, `target`, and `camera_top` by default.
   `keyframe_collision_thresh` (default `1e-6`) — `CheckForCollisions` warns about frames where the
   camera intersects the fractal.
 
+## Exporting the camera path (PR #1159)
+
+In the keyframe animation dock, under the **Export to Flight** button, there is a new
+**Export camera path...** button (`pushButton_export_camera_path`). It writes the interpolated
+camera of every animation frame to a Nuke `.chan` file or a `.csv` file. The export is
+implemented in [`camera_path_export.hpp` / `camera_path_export.cpp`](../../mandelbulber2/src/camera_path_export.hpp):
+
+- `CalculateCameraPath()` walks every frame through the same steps as rendering:
+  `GetInterpolatedFrameAndConsolidate` + `cScripts::EvaluateAll()`, then computes the camera
+  orientation via `cCameraTarget` (same as `cRenderWorker::PrepareMainVectors`).
+- `ExportCameraPath()` writes the result in one of two formats:
+  - `.chan` (Nuke camera channels): `frame x y z yaw pitch roll vfov`, one row per frame, no
+    header, pure numbers with dot decimal separator (even for comma-locale scenes).
+  - `.csv`: same 8 columns with `#` comment lines describing the conventions.
+- Coordinate system: Mandelbulber's native right-handed system (Z up, zero rotation looks along
+  +Y, +X is right). Angles in degrees. Frame 0 = first image.
+- Rotation convention: `R = Rz(yaw) * Rx(pitch) * Ry(roll)`. The `cCameraTarget` model uses
+  `forward = target - camera`, `yaw = atan2(forward.y, forward.x) - π/2`,
+  `pitch = asin(forward.z)`, `roll = _roll` (from `camera_rotation` or `camera_top`).
+- Vertical FOV (`vfov`): for three-point and fish-eye perspectives it equals the `fov` parameter;
+  for equirectangular it is `fov / 2`.
+- **Nuke import**: Nuke uses Y-up with look axis −Z and default `rot_order ZXY`. The required
+  conversion is exact and simple:
+  - translate `(x, y, z) → (x, z, -y)`
+  - `rx = -pitch`, `ry = yaw`, `rz = -roll`
+  - horizontal FOV = `2·atan(tan(vfov/2)·aspect)` (aspect = image_width / image_height).
+- The export does not include stereo or sweet-spot parameters.
+- The slot (`slotExportCameraPath`) uses a private copy of the parameter containers so the
+  original scene is not modified; it also calls `UpdateFramesIndexesTable()` and
+  `ClearMorphCache()` so morphes are applied correctly.
+
 ## See also
 
 - [02-flights.md](02-flights.md) — camera flights and recorded flight paths
