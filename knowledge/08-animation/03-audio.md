@@ -90,7 +90,10 @@ skipped. `soundDelay` lets you offset audio vs. video frames.
 ```
 
 The prefix is `animsound` for the keyframe system (`cKeyframes::setAudioParameterPrefix()`) and
-`flightanimsound` for flights (`cAnimationFrames::setAudioParameterPrefix()`). Settings:
+`flightanimsound` for flights (`cAnimationFrames::setAudioParameterPrefix()`). When a pre-2.35 file
+is imported, the `<fullParameterName>` part of buffered `animsound_*` lines is rewritten to the
+post-migration track names (`cSettings::rewriteAnimSoundLine()`, fan-out duplicates the line; keys
+of dropped tracks are discarded with a log entry). Settings:
 
 | Setting suffix | Type | Default | Meaning |
 | --- | --- | --- | --- |

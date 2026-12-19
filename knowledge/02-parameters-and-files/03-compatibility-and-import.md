@@ -16,11 +16,23 @@ When a `.fract` is decoded (`cSettings::Decode`, `src/settings.cpp`), compatibil
    transforms, `formula_position/rotation/repeat/scale` in fractal containers) so the decoder can
    accept lines of the old flat format.
 3. **Per line** — `Compatibility(name, value)` renames/converts individual parameters (called from
-   `DecodeOneLine`, also for keyframe column names).
-4. **After decode** — `Compatibility2(par, fractPar)` performs container-level migrations (and is
-   re-run after every animation frame line), `Compatibility3(keyframes, …)` fixes animated light
-   rotations; audio files are then loaded and the objects-tree migration consumes/deletes the
-   temporary parameters.
+   `DecodeOneLine`; since the C2 fix it is also consulted per animation COLUMN NAME, but the
+   keyframe sections themselves are no longer decoded here — see point 6).
+4. **After decode** — `Compatibility2(par, fractPar)` performs container-level migrations; then
+   `Compatibility3(keyframes, …)` fixes animated light rotations (kept as a defensive post-pass);
+   audio files are then loaded and the objects-tree migration consumes/deletes the temporary
+   parameters.
+5. **Migration journal** — during the `<2.35` objects-tree migration,
+   `cObjectsTreeMigrator` records every structural re-targeting as `sParamMove`
+   (legacy container+name → list of `sAnimTarget` destinations with an optional
+   `eAnimValueConv` converter id); `Compatibility2()` stores it in
+   `cSettings::migrationJournal` and appends value-conversion self-mappings (fov,
+   light rescales, palette offset/speed, water amplitude…) for parameters whose name
+   did not change.
+6. **Deferred animation decode** — `[frames]`/`[keyframes]` lines are buffered during the
+   `Decode()` loop and processed by `cSettings::DecodeAnimationSection()` after point 4, so every
+   column maps through the journal directly onto a live 2.35 parameter (see
+   [keyframes.md](../08-animation/01-keyframes.md) and the "Legacy animation import" section below).
 
 ## Compatibility() — line-level renames (src/settings_compatibility.cpp)
 
@@ -42,7 +54,8 @@ without counting an error.
 
 ## Compatibility2() — container-level migrations
 
-Runs after the main parameters are decoded (once per animation frame row too):
+Runs after the main parameters are decoded (once per file — the pre-C2 code also re-ran it per
+animation frame row, which was defect D2 and is gone):
 
 * **≤ 2.06** – non-linear DE functions normalized to `logarithmicDEFunction`; `IFS_rotation_enabled`
   forced true in slots 0..3.
@@ -70,15 +83,55 @@ Runs after the main parameters are decoded (once per animation frame row too):
   tuples from the flat `formula_N`, `primitive_*` transforms and `boolean_operator_N` lists, maps
   legacy boolean operators onto node types (`enumNodeType`: hybrid=10, booleanAdd/Mul/Sub=11–13),
   `FlattenBooleanAddGroups()` post-processes nested groups, and the temporary legacy parameters are
-  deleted again (`DeleteTemporaryLegacy*Params`). `ConvertLegacyAnimationParamName()` mirrors the
-  same renames for keyframe columns (`main_formula_weight_N` → `fractalN_formula_weight`, …).
-  The per-slot enable flag resolves through `GetFractalEnableFlag()`: the **top-level**
-  `fractal_enable_N` (in `[main_parameters]`) wins over `fractal_enable` inside `[fractal_N]`;
-  absent both the slot is enabled. A disabled slot in hybrid/boolean mode becomes a node with
-  `node_NNNN_enabled false`. For files < 2.29 the missing `boolean_operators` flag is inferred
-  from any primitive with a non-OR `primitive_*_boolean_operator`. `tools/find_disabled_formula_slots.py`
-  re-implements these rules read-only to audit the example collection for formulas stranded in
-  non-rendered slots (issue #957).
+  deleted again (`DeleteTemporaryLegacy*Params`). The migrator additionally records the structural
+  keyframe remappings in its `sParamMove` journal (see "Legacy animation import" below); the old
+  `ConvertLegacyAnimationParamName()` mirror table was removed with the C2 fix.
+
+### Legacy animation import (files < 2.35) — the C2 mechanism
+
+Historically the keyframe-section compatibility path was NOT equivalent to the main-parameter one
+(defects D1–D8: whole-file aborts on unmappable columns, empty cells for tree-migrated tracks,
+tracks pointing at parameters the renderer ignores, missing value conversions; full diagnosis and
+the chosen fix live in `mandelbulber2/gpt/anim_conversion_plan.md` and its working checklist
+`mandelbulber2/gpt/anim_conversion_checklist.md`). Since the 2.36-dev fix (2026-12, variant **C2**),
+importing `[keyframes]`/`[frames]` from old files works as follows:
+
+* The sections are decoded DEFERRED: `Decode()` buffers their raw lines and
+  `cSettings::DecodeAnimationSection()` runs them after `Compatibility2()`, i.e. on the already
+  migrated containers. The per-row `Compatibility2()` replay and the old
+  `ConvertLegacyAnimationParamName()` static table (and with it the whole `parTemp` mechanism) were
+  removed — the single source of truth for name mapping is the **migration journal**:
+  `cObjectsTreeMigrator` records `sParamMove` entries while building the tree (formula/primitive
+  transforms → `node_NNNN_*` in `main`, `dont_add_c_constant_N`/`formula_start/stop_iteration_N`/
+  `formula_weight_N` → `fractal{N-1}_*`, global `fractal_position/rotation/repeat` fan-outs, the
+  mode-gated `main_N` fan-out onto `node_NNNN_formula_maxiter` of the hybrid root AND leaves — the
+  2.34 engine only honoured N outside boolean mode, cf. `cNineFractals::GetFormulaMaxiter` — and
+  explicit no-target records for `boolean_operator_N`, `formula_N`, `*_calculation_order`…), and
+  `Compatibility2()` appends value-conversion records (`eAnimValueConv`: fov rad→deg, light
+  intensity/size/volumetric renormalization, fog-boost division, palette→gradient + offset/speed
+  rescale, DE-function swap, scalar→triplet constant factor, water relative amplitude). Column
+  groups are merged from RAW suffix columns first, then resolved transitively through the journal
+  (`resolveLegacyAnimTargets()`), then registered under their final names; `animsound_*` keys are
+  rewritten with the same map; `main_light1_alpha`+`_beta` columns FAN IN onto one
+  `main_light1_rotation` vector track (<2.25, replacing what `Compatibility3()` did post-hoc).
+* Unmappable pre-2.35 columns are dropped with a SUMMARY warning (log + GUI dialog), never an
+  abort; files ≥ 2.35 keep the strict format validation.
+* Known deliberate limitations: animated non-uniform `primitive_*_scale` collapses to the scalar
+  `.x` (the node model has no vector scale, same reduction as the main import); boolean-operator /
+  calculation-order / object-id tracks have no animatable successor by design; per-frame DE-function
+  animation in ≤2.06 files is dropped because the main import forces the logarithmic function anyway.
+* The fix is validated against a reference install of git tag 2.34 (`gpt/anim_test/`, harness
+  `run_import_tests.py`, golden sections in `gpt/anim_ref/`): imported animations reproduce the
+  2.34 renders (frame-level correlation ~1.0 on the test corpus) and ~22 golden columns match
+  cell-for-cell; a 500-keyframe file imports ~17x faster than the old per-row replay path.
+
+Unchanged related knowledge: the per-slot enable flag resolves through `GetFractalEnableFlag()`:
+the **top-level** `fractal_enable_N` (in `[main_parameters]`) wins over `fractal_enable` inside
+`[fractal_N]`; absent both the slot is enabled. A disabled slot in hybrid/boolean mode becomes a
+node with `node_NNNN_enabled false`. For files < 2.29 the missing `boolean_operators` flag is
+inferred from any primitive with a non-OR `primitive_*_boolean_operator`.
+`tools/find_disabled_formula_slots.py` re-implements these rules read-only to audit the example
+collection for formulas stranded in non-rendered slots (issue #957).
 
 ## Compatibility3()
 
@@ -186,7 +239,9 @@ Other export/round-trip paths found in the sources:
   (`mandelbulber_235.ini`; older ini files from ≥ 212 are migrated by copy, see
   `sSystem::GetIniFile`).
 * **CLI** — `-L/--list` prints every registered parameter as `KEY=VALUE`, `-O KEY=VALUE#…` overrides
-  after decode, `--touch` re-saves a file through the current writer (format upgrade).
+  after decode, `--touch` re-saves a file through the current writer (format upgrade); since the
+  C2 fix a `--touch` whose `Decode()` failed exits with an error WITHOUT rewriting the file
+  (previously a rejected file was overwritten with its animation sections destroyed).
 * **No C/C++ source export** — searches for settings-to-code exporters found none; the only code
   output paths are OpenCL custom-formula compilation and the `formula/mb3dTemporaryFormulas`
   conversion artifacts mentioned above.

@@ -213,8 +213,10 @@ morph cache wrap around; `keyframe_constant_target_distance` keeps the camera→
 
 Keyframes are serialised by `cSettings::CreateAnimationString()` into a dedicated
 **`[keyframes]` section** as CSV (full/condensed formats only), and read back by
-`DecodeFramesHeader` / `DecodeFramesLine`
-([`settings.cpp`](../../mandelbulber2/src/settings.cpp)):
+`cSettings::DecodeAnimationSection()`
+([`settings.cpp`](../../mandelbulber2/src/settings.cpp)) — the section lines are buffered during
+the `Decode()` line loop and decoded only **after** `Compatibility2()` has migrated the
+containers (see [Compatibility and import](../02-parameters-and-files/03-compatibility-and-import.md)):
 
 - A header row: `frame;framesPerKeyframe;<parameter columns...>`. Vector/RGB parameters are expanded
   to `_x;_y;_z` / `_R;_G;_B` columns; each column is prefixed by its container
@@ -227,6 +229,23 @@ Keyframes are serialised by `cSettings::CreateAnimationString()` into a dedicate
 Because the file is **section-based**, animation parameters must be edited within the `[keyframes]`
 section (see the `.fract` article). When a file has a `[keyframes]` section but no animated
 parameters, the loader adds `camera`, `target`, and `camera_top` by default.
+
+### Import from pre-2.35 (legacy flat) files
+
+Files older than 2.35 animated the FLAT parameter names (`main_formula_position_N`,
+`main_julia_mode_N`, `main_primitive_box_1_position_*`, `main_N`, …) which no longer exist after the
+objects-tree migration. The deferred decoder maps every header column group through the
+migration journal onto its live destination — typically `main_node_NNNN_<param>` in the main
+container or `fractal{N-1}_<param>` — converting cell values with the same converters the plain
+parameter import uses (fov degrees, light rescales, palette offset/speed; `main_light1_alpha` +
+`_beta` fan into one `main_light1_rotation` track; merged `primitive_*_scale_x/y/z` groups collapse
+onto the scalar node `scale` via their .x). Fan-out columns (`main_N` in non-boolean files) register
+several tracks from one keyframe column, concrete columns winning over the fan-out. Columns with no
+successor (`main_boolean_operator_N`, `main_formula_N`, `*_calculation_order/_object_id`, the
+≤2.06 DE-function tracks) are dropped with a summary warning and the file still loads; a track whose
+old name is unknown is rejected per-column, never aborting the file. Audio-modulation keys
+(`animsound_*_<container>_<param>`) are rewritten with the same rename map. After re-saving, the
+file carries only new-format column names (round-trip stable).
 
 ## Tips derived from the code
 

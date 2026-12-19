@@ -75,7 +75,6 @@ cSettings::cSettings(enumFormat _format)
 	appVersion = MANDELBULBER_VERSION;
 	fileVersion = 0;
 	quiet = false;
-	csvNoOfColumns = 0;
 	foundAnimSoundParameters = false;
 	forcedFractalFormulaIndex = -1;
 }
@@ -686,7 +685,13 @@ bool cSettings::Decode(std::shared_ptr<cParameterContainer> par,
 	}
 
 	int errorCount = 0;
-	int csvLine = 0;
+
+	// reset the deferred animation decode state for this file
+	pendingFramesLines.clear();
+	pendingKeyframeLines.clear();
+	legacyTrackRenames.clear();
+	rejectedAnimColumns.clear();
+	migrationJournal.clear();
 
 	QString section;
 	if (textPrepared)
@@ -746,10 +751,6 @@ bool cSettings::Decode(std::shared_ptr<cParameterContainer> par,
 			}
 		}
 
-		// Temporary containers used during frame/keyframe decoding
-		std::shared_ptr<cParameterContainer> parTemp(new cParameterContainer());
-		std::shared_ptr<cFractalContainer> fractTemp(new cFractalContainer());
-
 		// Parse each line, dispatching to the appropriate handler based on section
 		for (int l = 3; l < separatedText.size(); l++)
 		{
@@ -758,7 +759,6 @@ bool cSettings::Decode(std::shared_ptr<cParameterContainer> par,
 
 			if (isNewSection)
 			{
-				csvLine = 0;
 				continue;
 			}
 			else if (section == QString("description"))
@@ -843,49 +843,27 @@ bool cSettings::Decode(std::shared_ptr<cParameterContainer> par,
 				}
 				else if (section == QString("frames"))
 				{
+					// Variant C2: buffer the raw section lines; decoding happens after
+					// Compatibility2() so columns can be mapped onto migrated parameters.
 					if (listOfParametersToProcess.isEmpty() && frames)
 					{
-						if (csvLine == 0)
-						{
-							CheckIfMaterialsAreDefined(par);
-							*parTemp = *par;
-							if (fractPar) *fractTemp = *fractPar;
-							result = DecodeFramesHeader(line, par, fractPar, frames);
-							csvLine++;
-						}
-						else
-						{
-							result = DecodeFramesLine(line, parTemp, fractTemp, frames);
-							csvLine++;
-						}
+						sPendingAnimLine pl;
+						pl.fileLine = l;
+						pl.text = line;
+						pendingFramesLines.append(pl);
 					}
-					else
-					{
-						result = true;
-					}
+					result = true;
 				}
 				else if (section == QString("keyframes"))
 				{
 					if (listOfParametersToProcess.isEmpty() && keyframes)
 					{
-						if (csvLine == 0)
-						{
-							CheckIfMaterialsAreDefined(par);
-							*parTemp = *par;
-							if (fractPar) *fractTemp = *fractPar;
-							result = DecodeFramesHeader(line, par, fractPar, keyframes);
-							csvLine++;
-						}
-						else
-						{
-							result = DecodeFramesLine(line, parTemp, fractTemp, keyframes);
-							csvLine++;
-						}
+						sPendingAnimLine pl;
+						pl.fileLine = l;
+						pl.text = line;
+						pendingKeyframeLines.append(pl);
 					}
-					else
-					{
-						result = true;
-					}
+					result = true;
 				}
 
 				if (!result)
@@ -910,6 +888,59 @@ bool cSettings::Decode(std::shared_ptr<cParameterContainer> par,
 			}
 		}
 
+		// Ensure at least one material is defined
+		if (format != formatAppSettings)
+		{
+			CheckIfMaterialsAreDefined(par);
+		}
+
+		// Apply version-specific compatibility migrations FIRST (variant C2): after this the
+		// containers hold the live 2.35 parameters and the migration journal is available.
+		if (format != formatAppSettings)
+		{
+			Compatibility2(par, fractPar);
+		}
+
+		// Decode the buffered animation sections now that the tree exists: legacy columns
+		// are mapped onto their migrated destinations (journal), values are converted and
+		// tracks are registered under their final names.
+		if (listOfParametersToProcess.isEmpty())
+		{
+			if (!pendingFramesLines.isEmpty() && frames)
+			{
+				if (!DecodeAnimationSection(pendingFramesLines, par, fractPar, frames))
+				{
+					if (!quiet)
+					{
+						cErrorMessage::showMessage(
+							QObject::tr("Too many errors in settings file"), cErrorMessage::errorMessage);
+					}
+					return false;
+				}
+			}
+			if (!pendingKeyframeLines.isEmpty() && keyframes)
+			{
+				if (!DecodeAnimationSection(pendingKeyframeLines, par, fractPar, keyframes))
+				{
+					if (!quiet)
+					{
+						cErrorMessage::showMessage(
+							QObject::tr("Too many errors in settings file"), cErrorMessage::errorMessage);
+					}
+					return false;
+				}
+			}
+		}
+
+		// Defensive post-pass for pre-2.25 light rotation tracks. With the C2 mapping the
+		// alpha/beta columns are already fanned into main_light1_rotation during the section
+		// decode (decision for F4.9), so this normally finds nothing to do; it still covers
+		// containers filled by other paths (netrender, queue re-loads).
+		if (format != formatAppSettings)
+		{
+			Compatibility3(keyframes, par, fractPar);
+		}
+
 		// Add default camera animation parameters if keyframes exist but are empty
 		if (keyframes && listOfParametersToProcess.isEmpty())
 		{
@@ -921,13 +952,9 @@ bool cSettings::Decode(std::shared_ptr<cParameterContainer> par,
 			}
 		}
 
-		// Ensure at least one material is defined
-		if (format != formatAppSettings)
-		{
-			CheckIfMaterialsAreDefined(par);
-		}
-
-		// Process audio-linked parameters after animation data is loaded
+		// Process audio-linked parameters after animation data is loaded. Their keys embed
+		// the full track names, so pre-migration names are rewritten with the track map
+		// collected by the section decode (fan-out duplicates the entry per destination).
 		if (listOfParametersToProcess.isEmpty())
 		{
 			if (keyframes && linesWithSoundParameters.length() > 0)
@@ -935,35 +962,43 @@ bool cSettings::Decode(std::shared_ptr<cParameterContainer> par,
 				foundAnimSoundParameters = true;
 				for (const auto &linesWithSoundParameter : linesWithSoundParameters)
 				{
-					bool result = DecodeOneLine(par, linesWithSoundParameter);
-					if (!result)
+					QStringList rewritten = rewriteAnimSoundLine(linesWithSoundParameter);
+					for (const QString &oneRewritten : rewritten)
 					{
-						if (!quiet)
+						if (fileVersion < 2.35)
 						{
-							QString errorMessage =
-								QObject::tr("Error in settings file. Line: ") + linesWithSoundParameter;
-							cErrorMessage::showMessage(errorMessage, cErrorMessage::errorMessage);
+							// skip keys of dropped/unmapped tracks (their parameters were
+							// never registered, so decoding them would only raise errors)
+							const QString keyName = oneRewritten.trimmed().section(' ', 0, 0);
+							if (!par->IfExists(keyName))
+							{
+								WriteLog(
+									QObject::tr("Animation import: dropped audio-modulation key ") + keyName, 2);
+								continue;
+							}
 						}
-						errorCount++;
-						if (errorCount > 3)
+						bool result = DecodeOneLine(par, oneRewritten);
+						if (!result)
 						{
 							if (!quiet)
 							{
-								cErrorMessage::showMessage(
-									QObject::tr("Too many errors in settings file"), cErrorMessage::errorMessage);
+								QString errorMessage = QObject::tr("Error in settings file. Line: ") + oneRewritten;
+								cErrorMessage::showMessage(errorMessage, cErrorMessage::errorMessage);
 							}
-							return false;
+							errorCount++;
+							if (errorCount > 3)
+							{
+								if (!quiet)
+								{
+									cErrorMessage::showMessage(
+										QObject::tr("Too many errors in settings file"), cErrorMessage::errorMessage);
+								}
+								return false;
+							}
 						}
 					}
 				}
 			}
-		}
-
-		// Apply version-specific compatibility migrations
-		if (format != formatAppSettings)
-		{
-			Compatibility2(par, fractPar);
-			Compatibility3(keyframes, par, fractPar);
 		}
 
 		// Load audio files referenced by animation/keyframe data
@@ -1283,313 +1318,803 @@ bool cSettings::CheckSection(QString text, QString &section)
 }
 
 /**
- * Parse the animation frames/keyframes header row (column names).
- * Detects parameter types (vector3, vector4, RGB, scalar) from column suffixes (_x/_y/_z,
- * _R/_G/_B). Registers each parameter with the frames object for later decoding.
+ * Resolves the destinations of one legacy animation column by composing the migration
+ * journal moves transitively: a journal target can itself be a journal source (for
+ * example main_fractal_position fans out onto fractalK_formula_position, which the
+ * objects-tree pass then moves onto the node parameters). The visited set and the work
+ * guard terminate on cycles; an explicit "no target" record marks the name as known and
+ * dropped (the caller then reports it in the summary warning).
  */
-bool cSettings::DecodeFramesHeader(QString line, std::shared_ptr<cParameterContainer> par,
-	std::shared_ptr<cFractalContainer> fractPar, std::shared_ptr<cAnimationFrames> frames)
+QList<sAnimTarget> cSettings::resolveLegacyAnimTargets(
+	const QString &container, const QString &param, bool &known) const
 {
-	QStringList lineSplit = line.split(';');
-	try
+	QList<sAnimTarget> out;
+	known = false;
+
+	QList<QPair<QString, QString>> queue;
+	queue.append(qMakePair(container, param));
+	QSet<QString> visited;
+	int guard = 0;
+
+	while (!queue.isEmpty() && guard++ < 128)
 	{
-		if (lineSplit.size() > 0)
+		const QPair<QString, QString> cur = queue.takeFirst();
+		const QString key = cur.first + "|" + cur.second;
+		if (visited.contains(key))
 		{
-			if (lineSplit[0] != "frame")
-			{
-				throw QObject::tr("Missing column 'frame' in the list of animation frames");
-			}
+			continue;
+		}
+		visited.insert(key);
 
-			int firstParameterColumn = 1;
-			if (fileVersion >= 2.26)
+		for (const sParamMove &move : migrationJournal)
+		{
+			if (move.oldContainerName == cur.first && move.oldParameterName == cur.second)
 			{
-				if (lineSplit[1] != "framesPerKeyframe")
+				known = true;
+				if (move.targets.isEmpty())
 				{
-					throw QObject::tr("Missing column 'framesPerKeyframe' in the list of animation frames");
+					// explicitly dropped by the migration
+					return QList<sAnimTarget>();
 				}
-				firstParameterColumn = 2;
-			}
-
-			for (int i = firstParameterColumn; i < lineSplit.size(); ++i)
-			{
-				QString fullParameterName = lineSplit[i];
-				if (fullParameterName.length() > 2)
+				for (const sAnimTarget &t : move.targets)
 				{
-					QString lastTwo = fullParameterName.right(2);
-
-					// Convert old parameter names to new format (fileVersion < 2.35)
-					// Mirrors MigrateLegacyParamsToFractal() in Compatibility2()
-					if (fileVersion < 2.35)
+					// a self-mapping record (fov->fov with a converter) is terminal: its target
+					// equals the record key and must not be treated as an intermediate hop
+					bool intermediate = !(t.containerName == cur.first && t.parameterName == cur.second);
+					if (intermediate)
 					{
-						QString converted = ConvertLegacyAnimationParamName(fullParameterName);
-						if (converted != fullParameterName)
+						for (const sParamMove &m2 : migrationJournal)
 						{
-							lineSplit[i] = converted;
-							fullParameterName = converted;
+							if (m2.oldContainerName == t.containerName && m2.oldParameterName == t.parameterName)
+							{
+								intermediate = true;
+								break;
+							}
+							intermediate = false;
 						}
 					}
-
-					// Detect vector4 type (_x suffix with _y, _z, _w following)
-					if (lastTwo == "_x")
+					if (intermediate)
 					{
-						int firstUnderscore = fullParameterName.indexOf('_');
-						QString containerName = fullParameterName.left(firstUnderscore);
-						QString parameterName = fullParameterName.mid(firstUnderscore + 1);
-						std::shared_ptr<cParameterContainer> selectedContainer =
-							cAnimationFrames::ContainerSelector(containerName, par, fractPar);
-
-						if (!selectedContainer->IfExists(parameterName))
-						{
-							bool isCVector4 = false;
-							if (i + 3 < lineSplit.size())
-							{
-								QString lastTwoY = lineSplit[i + 1].right(2);
-								QString lastTwoZ = lineSplit[i + 2].right(2);
-								QString lastTwoW = lineSplit[i + 3].right(2);
-								if (lastTwoY == "_y" && lastTwoZ == "_z" && lastTwoW == "_w")
-								{
-									fullParameterName = fullParameterName.left(fullParameterName.length() - 2);
-									i += 3;
-									isCVector4 = true;
-								}
-							}
-
-							// Detect vector3 type (_x suffix with _y, _z following)
-							if (!isCVector4 && i + 2 < lineSplit.size())
-							{
-								QString lastTwoY = lineSplit[i + 1].right(2);
-								QString lastTwoZ = lineSplit[i + 2].right(2);
-								if (lastTwoY == "_y" && lastTwoZ == "_z")
-								{
-									fullParameterName = fullParameterName.left(fullParameterName.length() - 2);
-									i += 2;
-								}
-							}
-						}
-					}
-					// Detect RGB type (_R suffix with _G, _B following)
-					else if (lastTwo == "_R")
-					{
-						int firstUnderscore = fullParameterName.indexOf('_');
-						QString containerName = fullParameterName.left(firstUnderscore);
-						QString parameterName = fullParameterName.mid(firstUnderscore + 1);
-						std::shared_ptr<cParameterContainer> selectedContainer =
-							cAnimationFrames::ContainerSelector(containerName, par, fractPar);
-
-						if (!selectedContainer->IfExists(parameterName))
-						{
-							if (i + 2 < lineSplit.size())
-							{
-								QString lastTwoG = lineSplit[i + 1].right(2);
-								QString lastTwoB = lineSplit[i + 2].right(2);
-								if (lastTwoG == "_G" && lastTwoB == "_B")
-								{
-									fullParameterName = fullParameterName.left(fullParameterName.length() - 2);
-									i += 2;
-								}
-							}
-						}
-					}
-				}
-
-				// Apply compatibility transformations to parameter names
-				int firstUnderscore = fullParameterName.indexOf('_');
-				QString containerName = fullParameterName.left(firstUnderscore);
-				QString parameterName = fullParameterName.mid(firstUnderscore + 1);
-				QString value = "";
-				Compatibility(parameterName, value);
-				fullParameterName = containerName + "_" + parameterName;
-
-				bool result = frames->AddAnimatedParameter(fullParameterName, par, fractPar);
-				if (!result)
-				{
-					throw QObject::tr("Unknown parameter in animation frames: ") + fullParameterName;
-				}
-			}
-		}
-		else
-		{
-			throw QObject::tr("No valid list of parameters for animation frames");
-		}
-	}
-	catch (QString &error)
-	{
-		cErrorMessage::showMessage(error, cErrorMessage::errorMessage);
-		return false;
-	}
-
-	csvNoOfColumns = lineSplit.size();
-	return true;
-}
-
-/**
- * Parse a single animation frames/keyframes data row.
- * Handles interpolation type row for keyframes, or frame data with vector/RGB/scalar values.
- * Returns true on success, false on error.
- */
-bool cSettings::DecodeFramesLine(QString line, std::shared_ptr<cParameterContainer> par,
-	std::shared_ptr<cFractalContainer> fractPar, std::shared_ptr<cAnimationFrames> frames)
-{
-	QStringList lineSplit = line.split(';');
-	QList<cAnimationFrames::sParameterDescription> parameterList = frames->GetListOfUsedParameters();
-	int column = 0;
-	int numberOfSubFrames = 0;
-
-	try
-	{
-		// Handle interpolation types row (appended after all keyframe data)
-		if (lineSplit.size() > 0 && lineSplit[0] == QString("interpolation"))
-		{
-			if (lineSplit.size() - 1 == parameterList.size())
-			{
-				// the interpolation row is created only for keyframes, so frames must be a cKeyframes
-				std::shared_ptr<cKeyframes> keyframes = std::dynamic_pointer_cast<cKeyframes>(frames);
-				if (!keyframes)
-				{
-					throw QObject::tr("Interpolation row is allowed only in the keyframes section");
-				}
-
-				for (int i = 0; i < parameterList.size(); i++)
-				{
-					column++;
-					enumMorphType morphType = morphNone;
-					if (lineSplit[column] == "morphLinear")
-						morphType = morphLinear;
-					else if (lineSplit[column] == "morphLinearAngle")
-						morphType = morphLinearAngle;
-					else if (lineSplit[column] == "morphCatMullRom")
-						morphType = morphCatMullRom;
-					else if (lineSplit[column] == "morphCatMullRomAngle")
-						morphType = morphCatMullRomAngle;
-					else if (lineSplit[column] == "morphAkima")
-						morphType = morphAkima;
-					else if (lineSplit[column] == "morphAkimaAngle")
-						morphType = morphAkimaAngle;
-					else if (lineSplit[column] == "morphCubic")
-						morphType = morphCubic;
-					else if (lineSplit[column] == "morphCubicAngle")
-						morphType = morphCubicAngle;
-					else if (lineSplit[column] == "morphSteffen")
-						morphType = morphSteffen;
-					else if (lineSplit[column] == "morphSteffenAngle")
-						morphType = morphSteffenAngle;
-					keyframes->ChangeMorphType(i, morphType);
-				}
-				return true;
-			}
-			else
-			{
-				throw QObject::tr("Wrong number of interpolation columns");
-			}
-		}
-		else if (lineSplit.size() == csvNoOfColumns)
-		{
-			int frameCount = lineSplit[0].toInt();
-
-			if (fileVersion >= 2.26)
-			{
-				numberOfSubFrames = lineSplit[1].toInt();
-				column++;
-			}
-			else
-			{
-				numberOfSubFrames = par->Get<int>("frames_per_keyframe");
-			}
-
-			if (frameCount == frames->GetNumberOfFrames())
-			{
-				column++;
-				for (auto &parameterDescription : parameterList)
-				{
-					using namespace parameterContainer;
-					enumVarType type = parameterDescription.varType;
-					QString containerName = parameterDescription.containerName;
-					QString parameterName = parameterDescription.parameterName;
-					std::shared_ptr<cParameterContainer> container =
-						frames->ContainerSelector(containerName, par, fractPar);
-
-					if (lineSplit[column].isEmpty())
-					{
-						container->SetEmpty(parameterName);
-						switch (type)
-						{
-							case typeVector3: column += 2; break;
-							case typeVector4: column += 3; break;
-							case typeRgb: column += 2; break;
-							default: break;
-						}
+						queue.append(qMakePair(t.containerName, t.parameterName));
 					}
 					else
 					{
-						if (type == typeVector3)
-						{
-							CVector3 vect;
-							vect.x = systemData.locale.toDouble(everyLocaleDouble(lineSplit[column]));
-							vect.y = systemData.locale.toDouble(everyLocaleDouble(lineSplit[column + 1]));
-							vect.z = systemData.locale.toDouble(everyLocaleDouble(lineSplit[column + 2]));
-							column += 2;
-							container->Set(parameterName, vect);
-						}
-						else if (type == typeVector4)
-						{
-							CVector4 vect;
-							vect.x = systemData.locale.toDouble(everyLocaleDouble(lineSplit[column]));
-							vect.y = systemData.locale.toDouble(everyLocaleDouble(lineSplit[column + 1]));
-							vect.z = systemData.locale.toDouble(everyLocaleDouble(lineSplit[column + 2]));
-							vect.w = systemData.locale.toDouble(everyLocaleDouble(lineSplit[column + 3]));
-							column += 3;
-							container->Set(parameterName, vect);
-						}
-						else if (type == typeRgb)
-						{
-							sRGB vect;
-							vect.R = lineSplit[column].toInt();
-							vect.G = lineSplit[column + 1].toInt();
-							vect.B = lineSplit[column + 2].toInt();
-							column += 2;
-							container->Set(parameterName, vect);
-						}
-						else
-						{
-							QString val;
-							if (type == typeDouble)
-							{
-								val = everyLocaleDouble(lineSplit[column]);
-							}
-							else
-							{
-								val = lineSplit[column];
-							}
-							container->Set(parameterName, val);
-						}
+						out.append(t);
 					}
-					column++;
 				}
+				break;
+			}
+		}
+	}
+
+	// deduplicate while preserving order
+	QList<sAnimTarget> result;
+	for (const sAnimTarget &t : out)
+	{
+		bool dup = false;
+		for (const sAnimTarget &u : result)
+		{
+			if (u.containerName == t.containerName && u.parameterName == t.parameterName
+					&& u.valueConv == t.valueConv)
+			{
+				dup = true;
+				break;
+			}
+		}
+		if (!dup)
+		{
+			result.append(t);
+		}
+	}
+	return result;
+}
+
+/**
+ * Decodes one buffered animation section ([frames] or [keyframes]) AFTER the containers
+ * were migrated (variant C2, checklist F4). The header columns are mapped through the
+ * migration journal (with the name-level Compatibility() renames as fallback), the
+ * destination tracks are registered under their final live names, and every data cell is
+ * converted with the shared legacy value converters before being stored. Returns false
+ * only for structural format errors; unresolvable pre-2.35 columns are collected into
+ * rejectedAnimColumns for the summary warning (decision D-006).
+ */
+bool cSettings::DecodeAnimationSection(const QList<sPendingAnimLine> &lines,
+	std::shared_ptr<cParameterContainer> par, std::shared_ptr<cFractalContainer> fractPar,
+	std::shared_ptr<cAnimationFrames> frames)
+{
+	if (lines.isEmpty() || !frames)
+	{
+		return true;
+	}
+
+	const QStringList header = lines.first().text.split(';');
+	if (header.isEmpty() || header[0].trimmed() != QString("frame"))
+	{
+		if (!quiet)
+		{
+			cErrorMessage::showMessage(
+				QObject::tr("Missing column 'frame' in the list of animation frames"),
+				cErrorMessage::errorMessage);
+		}
+		return false;
+	}
+	int firstParamCol = 1;
+	if (fileVersion >= 2.26)
+	{
+		if (header.size() < 2 || header[1].trimmed() != QString("framesPerKeyframe"))
+		{
+			if (!quiet)
+			{
+				cErrorMessage::showMessage(
+					QObject::tr("Missing column 'framesPerKeyframe' in the list of animation frames"),
+					cErrorMessage::errorMessage);
+			}
+			return false;
+		}
+		firstParamCol = 2;
+	}
+
+	// ------------------------------------------------------------------
+	// 1. parse the header into column groups (merge _x/_y/_z[_w], _R/_G/_B)
+	// ------------------------------------------------------------------
+	QList<sAnimColGroup> groups;
+	for (int i = firstParamCol; i < header.size(); ++i)
+	{
+		sAnimColGroup g;
+		g.firstCol = i;
+		const QString col = header[i].trimmed();
+		bool merged = false;
+
+		if (col.length() > 2)
+		{
+			const QString suff = col.right(2);
+			if (suff == QString("_x") && i + 2 < header.size()
+					&& header[i + 1].trimmed().right(2) == QString("_y")
+					&& header[i + 2].trimmed().right(2) == QString("_z"))
+			{
+				g.srcType = parameterContainer::typeVector3;
+				g.colCount = 3;
+				if (i + 3 < header.size() && header[i + 3].trimmed().right(2) == QString("_w"))
+				{
+					g.srcType = parameterContainer::typeVector4;
+					g.colCount = 4;
+				}
+				g.oldFull = col.left(col.size() - 2);
+				merged = true;
+			}
+			else if (suff == QString("_R") && i + 2 < header.size()
+							 && header[i + 1].trimmed().right(2) == QString("_G")
+							 && header[i + 2].trimmed().right(2) == QString("_B"))
+			{
+				g.srcType = parameterContainer::typeRgb;
+				g.colCount = 3;
+				g.oldFull = col.left(col.size() - 2);
+				merged = true;
+			}
+
+			if (merged)
+			{
+				// keep the old guard: when a literal "name_x" parameter exists in the
+				// container, the columns are independent scalars and must NOT be merged
+				const int fu = g.oldFull.indexOf('_');
+				if (fu > 0)
+				{
+					const QString cn = g.oldFull.left(fu);
+					std::shared_ptr<cParameterContainer> cont =
+						cAnimationFrames::ContainerSelector(cn, par, fractPar);
+					if (cont && cont->IfExists(col))
+					{
+						g.srcType = parameterContainer::typeNull;
+						g.colCount = 1;
+						g.oldFull = col;
+						merged = false;
+					}
+				}
+			}
+		}
+		if (g.oldFull.isEmpty())
+		{
+			g.oldFull = col;
+			g.srcType = parameterContainer::typeNull;
+			g.colCount = 1;
+			merged = false;
+		}
+		i += g.colCount - 1;
+		groups.append(g);
+	}
+
+	// ------------------------------------------------------------------
+	// 2. resolve destinations per group: journal, then Compatibility rename
+	// ------------------------------------------------------------------
+	for (sAnimColGroup &g : groups)
+	{
+		const int fu = g.oldFull.indexOf('_');
+		QString container = fu > 0 ? g.oldFull.left(fu) : QString("main");
+		QString param = fu > 0 ? g.oldFull.mid(fu + 1) : g.oldFull;
+
+		bool known = false;
+		QList<sAnimTarget> targets;
+		if (fileVersion < 2.35)
+		{
+			targets = resolveLegacyAnimTargets(container, param, known);
+		}
+
+		if (targets.isEmpty() && !known)
+		{
+			// name-level rename pass (also the identity path for files >= 2.35)
+			QString newName = param;
+			QString dummy;
+			Compatibility(newName, dummy);
+			if (newName == QString("skip"))
+			{
+				// intentionally dropped by Compatibility (e.g. pre-2.19 palette extras)
+				known = true;
 			}
 			else
 			{
-				throw QObject::tr("Missing frame no ") + QString::number(frames->GetNumberOfFrames());
+				targets.append(sAnimTarget(container, newName));
 			}
+		}
+
+		for (const sAnimTarget &t : targets)
+		{
+			sAnimDst dst;
+			dst.target = t;
+			g.dsts.append(dst);
+		}
+	}
+
+	// ------------------------------------------------------------------
+	// 3. light alpha/beta fan-in onto main_light1_rotation (F4.9 option b)
+	// ------------------------------------------------------------------
+	if (fileVersion < 2.25)
+	{
+		int alphaGi = -1;
+		int betaGi = -1;
+		for (int gi = 0; gi < groups.size(); ++gi)
+		{
+			for (const sAnimDst &dst : groups[gi].dsts)
+			{
+				if (dst.target.containerName != QString("main")
+						|| groups[gi].srcType != parameterContainer::typeNull)
+				{
+					continue;
+				}
+				if (dst.target.parameterName == QString("light1_alpha") && alphaGi < 0)
+				{
+					alphaGi = gi;
+				}
+				else if (dst.target.parameterName == QString("light1_beta") && betaGi < 0)
+				{
+					betaGi = gi;
+				}
+			}
+		}
+		if (alphaGi >= 0 && betaGi >= 0)
+		{
+			sAnimDst dst;
+			dst.target = sAnimTarget("main", "light1_rotation");
+			groups[alphaGi].dsts.clear();
+			groups[alphaGi].dsts.append(dst);
+			groups[alphaGi].fanInRole = 1;
+			groups[alphaGi].fanInPartner = betaGi;
+			groups[betaGi].dsts.clear();
+			groups[betaGi].fanInRole = 2; // its cells are consumed by the alpha group
+		}
+	}
+
+	// ------------------------------------------------------------------
+	// 4. destination-claim conflicts: concrete (single-target) columns win
+	//    over fan-out columns; ties are resolved last-column-wins (F4.7)
+	// ------------------------------------------------------------------
+	{
+		QHash<QString, QList<QPair<int, int>>> claims; // destination full -> [(group,dst)]
+		for (int gi = 0; gi < groups.size(); ++gi)
+		{
+			for (int di = 0; di < groups[gi].dsts.size(); ++di)
+			{
+				const sAnimTarget &t = groups[gi].dsts[di].target;
+				claims[t.containerName + "_" + t.parameterName].append(qMakePair(gi, di));
+			}
+		}
+		QSet<QString> toRemove;
+		for (auto it = claims.constBegin(); it != claims.constEnd(); ++it)
+		{
+			const QList<QPair<int, int>> &cs = it.value();
+			if (cs.size() < 2)
+			{
+				continue;
+			}
+			int winGi = cs.first().first;
+			for (int j = 1; j < cs.size(); ++j)
+			{
+				const int gi2 = cs[j].first;
+				const int size2 = groups[gi2].dsts.size();
+				const int sizeWin = groups[winGi].dsts.size();
+				if (size2 < sizeWin || (size2 == sizeWin && gi2 > winGi))
+				{
+					winGi = gi2;
+				}
+			}
+			for (const QPair<int, int> &c : cs)
+			{
+				if (c.first != winGi)
+				{
+					toRemove.insert(QString("%1:%2").arg(c.first).arg(c.second));
+				}
+			}
+			if (winGi != cs.first().first || cs.size() > 1)
+			{
+				WriteLog(QObject::tr("Animation import: column conflicts for destination ") + it.key(), 2);
+			}
+		}
+		for (int gi = 0; gi < groups.size(); ++gi)
+		{
+			sAnimColGroup &g = groups[gi];
+			for (int di = g.dsts.size() - 1; di >= 0; --di)
+			{
+				if (toRemove.contains(QString("%1:%2").arg(gi).arg(di)))
+				{
+					g.dsts.removeAt(di);
+				}
+			}
+		}
+	}
+
+	// ------------------------------------------------------------------
+	// 5. register the destination tracks under their final names
+	// ------------------------------------------------------------------
+	for (int gi = 0; gi < groups.size(); ++gi)
+	{
+		sAnimColGroup &g = groups[gi];
+		int di = 0;
+		while (di < g.dsts.size())
+		{
+			const sAnimTarget &t = g.dsts[di].target;
+			const QString full = t.containerName + "_" + t.parameterName;
+			// check the destination directly: AddAnimatedParameter() logs its own warnings
+			// for unknown parameters, which would flood the log with rejected legacy columns
+			std::shared_ptr<cParameterContainer> destCont =
+				cAnimationFrames::ContainerSelector(t.containerName, par, fractPar);
+			bool registrable = destCont && destCont->IfExists(t.parameterName)
+												 && !destCont->GetAsOneParameter(t.parameterName).IsEmpty();
+			if (!registrable || !frames->AddAnimatedParameter(full, par, fractPar))
+			{
+				rejectedAnimColumns.append(g.oldFull + QString(" -> ") + full);
+				if (fileVersion >= 2.35)
+				{
+					// native files must stay internally consistent: hard error (F4.12)
+					if (!quiet)
+					{
+						cErrorMessage::showMessage(
+							QObject::tr("Unknown parameter in animation frames: ") + full,
+							cErrorMessage::errorMessage);
+					}
+					return false;
+				}
+				g.dsts.removeAt(di);
+				continue;
+			}
+			const int idx = frames->IndexOnList(t.parameterName, t.containerName);
+			if (idx >= 0)
+			{
+				g.dsts[di].trackIndex = idx;
+				g.dsts[di].varType = frames->GetListOfParameters().at(idx).varType;
+			}
+			legacyTrackRenames.insert(g.oldFull, full);
+			++di;
+		}
+		if (g.dsts.isEmpty() && g.fanInRole == 0)
+		{
+			if (!g.rejected)
+			{
+				g.rejected = true;
+				if (!rejectedAnimColumns.contains(g.oldFull))
+				{
+					rejectedAnimColumns.append(g.oldFull);
+				}
+			}
+		}
+	}
+
+	// ------------------------------------------------------------------
+	// 6. data rows: convert cells, write the live containers, snapshot frames
+	// ------------------------------------------------------------------
+	std::shared_ptr<cParameterContainer> parSaved(new cParameterContainer());
+	*parSaved = *par;
+	std::shared_ptr<cFractalContainer> fractSaved(new cFractalContainer());
+	*fractSaved = *fractPar;
+
+	const int expectedCols = header.size();
+	QString interpolationLine;
+	bool rowError = false;
+
+	for (int li = 1; li < lines.size() && !rowError; ++li)
+	{
+		const QString rawLine = lines[li].text;
+		if (rawLine.trimmed().isEmpty())
+		{
+			continue;
+		}
+		const QStringList cells = rawLine.split(';');
+		if (cells[0] == QString("interpolation"))
+		{
+			interpolationLine = rawLine;
+			continue;
+		}
+		if (cells.size() != expectedCols)
+		{
+			if (!quiet)
+			{
+				cErrorMessage::showMessage(
+					QObject::tr("Wrong number of columns"), cErrorMessage::errorMessage);
+			}
+			rowError = true;
+			break;
+		}
+
+		const int frameCount = cells[0].toInt();
+		int numberOfSubFrames = 0;
+		if (fileVersion >= 2.26)
+		{
+			numberOfSubFrames = cells[1].toInt();
 		}
 		else
 		{
-			throw QObject::tr("Wrong number of columns");
+			numberOfSubFrames = parSaved->Get<int>("frames_per_keyframe");
+		}
+		if (frameCount != frames->GetNumberOfFrames())
+		{
+			if (!quiet)
+			{
+				cErrorMessage::showMessage(
+					QObject::tr("Missing frame no ") + QString::number(frames->GetNumberOfFrames()),
+					cErrorMessage::errorMessage);
+			}
+			rowError = true;
+			break;
+		}
+
+		// numeric cell value helper (mirrors the old DecodeFramesLine parsing)
+		auto cellDouble = [&](int col) -> double
+		{
+			// guard against malformed short rows: never read past the vector
+			if (col >= cells.size()) return 0.0;
+			return systemData.locale.toDouble(everyLocaleDouble(cells[col]));
+		};
+
+		QHash<QString, double> rowValues;
+
+		// two passes: pass 0 writes the independent converters, pass 1 the ones whose
+		// context depends on other cells of the same row (D-011)
+		for (int pass = 0; pass < 2; ++pass)
+		{
+			for (int gi = 0; gi < groups.size(); ++gi)
+			{
+				const sAnimColGroup &g = groups[gi];
+				if (g.fanInRole == 2)
+				{
+					continue; // consumed by the alpha partner group
+				}
+				for (const sAnimDst &dst : g.dsts)
+				{
+					const bool dependent = dst.target.valueConv == eAnimValueConv::volumetricVisibilityRenorm
+																 || dst.target.valueConv == eAnimValueConv::waterRelativeAmplitude;
+					if ((pass == 1) != dependent)
+					{
+						continue;
+					}
+
+					const sAnimTarget &t = dst.target;
+					std::shared_ptr<cParameterContainer> cont =
+						cAnimationFrames::ContainerSelector(t.containerName, par, fractPar);
+					if (!cont)
+					{
+						continue;
+					}
+					const QString pname = t.parameterName;
+					const QString full = t.containerName + "_" + pname;
+
+					if (g.fanInRole == 1)
+					{
+						// light rotation from the alpha/beta scalar columns (empty -> 0,
+						// same semantics as the old Compatibility3)
+						const sAnimColGroup &bg = groups[g.fanInPartner];
+						const double a = cells[g.firstCol].isEmpty() ? 0.0 : cellDouble(g.firstCol);
+						const double b = cells[bg.firstCol].isEmpty() ? 0.0 : cellDouble(bg.firstCol);
+						cont->Set(pname, CVector3(a, b, 0.0));
+						continue;
+					}
+
+					if (cells[g.firstCol].isEmpty())
+					{
+						cont->SetEmpty(pname);
+						continue;
+					}
+
+					if (t.valueConv == eAnimValueConv::vector3ToScalarX)
+					{
+						// merged _x/_y/_z group collapses onto the scalar .x (decision D-008)
+						const double v = cellDouble(g.firstCol);
+						cont->Set(pname, v);
+						rowValues.insert(full, v);
+						continue;
+					}
+
+					switch (dst.varType)
+					{
+						case parameterContainer::typeVector3:
+						{
+							if (g.srcType == parameterContainer::typeNull)
+							{
+								// scalar source -> vector destination: the converter produced
+								// a space-separated tuple (constantFactorScalarToTriplet);
+								// reading component cells past the group would be out of range
+								const QString conv =
+									ApplyLegacyAnimValue(t.valueConv, cells[g.firstCol], t, *parSaved, rowValues);
+								const QStringList parts = conv.split(' ', Qt::SkipEmptyParts);
+								auto pd = [&](int k, double fallback) -> double
+								{
+									return k < parts.size()
+													 ? systemData.locale.toDouble(everyLocaleDouble(parts.at(k)))
+													 : fallback;
+								};
+								CVector3 v;
+								v.x = pd(0, 0.0);
+								v.y = pd(1, v.x);
+								v.z = pd(2, v.x);
+								cont->Set(pname, v);
+								rowValues.insert(full, v.x);
+								break;
+							}
+							CVector3 v(
+								cellDouble(g.firstCol), cellDouble(g.firstCol + 1), cellDouble(g.firstCol + 2));
+							cont->Set(pname, v);
+							rowValues.insert(full, v.x);
+							break;
+						}
+						case parameterContainer::typeVector4:
+						{
+							if (g.srcType == parameterContainer::typeNull)
+							{
+								const QString conv =
+									ApplyLegacyAnimValue(t.valueConv, cells[g.firstCol], t, *parSaved, rowValues);
+								const QStringList parts = conv.split(' ', Qt::SkipEmptyParts);
+								auto pd4 = [&](int k, double fallback) -> double
+								{
+									return k < parts.size()
+													 ? systemData.locale.toDouble(everyLocaleDouble(parts.at(k)))
+													 : fallback;
+								};
+								CVector4 v;
+								v.x = pd4(0, 0.0);
+								v.y = pd4(1, v.x);
+								v.z = pd4(2, v.x);
+								v.w = pd4(3, v.x);
+								cont->Set(pname, v);
+								rowValues.insert(full, v.x);
+								break;
+							}
+							CVector4 v(cellDouble(g.firstCol), cellDouble(g.firstCol + 1),
+								cellDouble(g.firstCol + 2), cellDouble(g.firstCol + 3));
+							cont->Set(pname, v);
+							rowValues.insert(full, v.x);
+							break;
+						}
+						case parameterContainer::typeRgb:
+						{
+							if (g.srcType != parameterContainer::typeRgb)
+							{
+								// only merged _R/_G/_B groups may feed an RGB track; a scalar
+								// colour column has no faithful interpretation - leave empty
+								cont->SetEmpty(pname);
+								break;
+							}
+							sRGB v;
+							v.R = cells[g.firstCol].toInt();
+							v.G = cells[g.firstCol + 1].toInt();
+							v.B = cells[g.firstCol + 2].toInt();
+							cont->Set(pname, v);
+							break;
+						}
+						case parameterContainer::typeDouble:
+						{
+							const QString conv =
+								ApplyLegacyAnimValue(t.valueConv, cells[g.firstCol], t, *parSaved, rowValues);
+							const double v = systemData.locale.toDouble(everyLocaleDouble(conv));
+							cont->Set(pname, v);
+							rowValues.insert(full, v);
+							break;
+						}
+						default:
+						{
+							// int / string / bool cells: converted text written raw (Set parses)
+							const QString conv =
+								ApplyLegacyAnimValue(t.valueConv, cells[g.firstCol], t, *parSaved, rowValues);
+							cont->Set(pname, conv);
+							if (dst.varType == parameterContainer::typeInt)
+							{
+								rowValues.insert(full, conv.toDouble());
+							}
+							break;
+						}
+					}
+				}
+			}
+		}
+
+		frames->AddFrame(par, fractPar, numberOfSubFrames);
+	}
+
+	// ------------------------------------------------------------------
+	// 7. interpolation row: mapped positionally over the SOURCE groups,
+	//    fan-out inherits the morph, rejected groups still consume (F4.6)
+	// ------------------------------------------------------------------
+	if (!interpolationLine.isEmpty())
+	{
+		std::shared_ptr<cKeyframes> keyframes = std::dynamic_pointer_cast<cKeyframes>(frames);
+		if (!keyframes)
+		{
+			if (!quiet)
+			{
+				cErrorMessage::showMessage(
+					QObject::tr("Interpolation row is allowed only in the keyframes section"),
+					cErrorMessage::errorMessage);
+			}
+			rowError = true;
+		}
+		else
+		{
+			const QStringList parts = interpolationLine.split(';');
+			if (parts.size() - 1 != groups.size())
+			{
+				if (fileVersion >= 2.35)
+				{
+					if (!quiet)
+					{
+						cErrorMessage::showMessage(
+							QObject::tr("Wrong number of interpolation columns"), cErrorMessage::errorMessage);
+					}
+					rowError = true;
+				}
+				else
+				{
+					WriteLog(QObject::tr("Animation import: interpolation row size does not "
+															 "match the column count, morph types left at defaults"),
+						2);
+				}
+			}
+			if (!rowError)
+			{
+				for (int gi = 0; gi < groups.size() && gi + 1 < parts.size(); ++gi)
+				{
+					parameterContainer::enumMorphType morphType = parameterContainer::morphNone;
+					if (parts[gi + 1] == "morphLinear")
+						morphType = parameterContainer::morphLinear;
+					else if (parts[gi + 1] == "morphLinearAngle")
+						morphType = parameterContainer::morphLinearAngle;
+					else if (parts[gi + 1] == "morphCatMullRom")
+						morphType = parameterContainer::morphCatMullRom;
+					else if (parts[gi + 1] == "morphCatMullRomAngle")
+						morphType = parameterContainer::morphCatMullRomAngle;
+					else if (parts[gi + 1] == "morphAkima")
+						morphType = parameterContainer::morphAkima;
+					else if (parts[gi + 1] == "morphAkimaAngle")
+						morphType = parameterContainer::morphAkimaAngle;
+					else if (parts[gi + 1] == "morphCubic")
+						morphType = parameterContainer::morphCubic;
+					else if (parts[gi + 1] == "morphCubicAngle")
+						morphType = parameterContainer::morphCubicAngle;
+					else if (parts[gi + 1] == "morphSteffen")
+						morphType = parameterContainer::morphSteffen;
+					else if (parts[gi + 1] == "morphSteffenAngle")
+						morphType = parameterContainer::morphSteffenAngle;
+					for (const sAnimDst &dst : groups[gi].dsts)
+					{
+						if (dst.trackIndex >= 0)
+						{
+							keyframes->ChangeMorphType(dst.trackIndex, morphType);
+						}
+					}
+				}
+			}
 		}
 	}
-	catch (QString &error)
+
+	// restore the baseline containers (the rows were written into them temporarily)
+	*par = *parSaved;
+	*fractPar = *fractSaved;
+
+	// ------------------------------------------------------------------
+	// 8. summary report of the discarded columns (decision D-006 / F5.5)
+	// ------------------------------------------------------------------
+	if (!rejectedAnimColumns.isEmpty())
 	{
-		cErrorMessage::showMessage(error, cErrorMessage::errorMessage);
-		return false;
+		WriteLog(QObject::tr("Animation import: dropped legacy animation tracks: ")
+							 + rejectedAnimColumns.join(", "),
+			2);
+		if (!quiet)
+		{
+			cErrorMessage::showMessage(
+				QObject::tr("Some animated parameters of this old settings file have no counterpart in the "
+										"objects tree and were dropped from the animation:\n")
+					+ rejectedAnimColumns.join("\n"),
+				cErrorMessage::warningMessage);
+		}
+		rejectedAnimColumns.clear(); // per-section report
 	}
 
-	Compatibility2(par, fractPar);
-	frames->AddFrame(par, fractPar, numberOfSubFrames);
+	return !rowError;
+}
 
-	return true;
+/**
+ * Rewrites the parameter key of a buffered animsound_* line using the track map collected
+ * by DecodeAnimationSection. Fan-out destinations duplicate the line; component suffixes
+ * (_x/_y/_z/_w/_R/_G/_B) are preserved. Keys not present in the map are returned
+ * unchanged (native >= 2.35 files, or tracks from other load paths).
+ */
+QStringList cSettings::rewriteAnimSoundLine(const QString &line) const
+{
+	QStringList outLines;
+	const QString trimmed = line.trimmed();
+	if (!trimmed.startsWith("animsound_"))
+	{
+		outLines.append(line);
+		return outLines;
+	}
+
+	const int sp = trimmed.indexOf(' ');
+	if (sp < 0)
+	{
+		outLines.append(line);
+		return outLines;
+	}
+	const QString name = trimmed.left(sp);
+	const QString rest = trimmed.mid(sp); // " value;"
+
+	static const QStringList comps = {"_x", "_y", "_z", "_w", "_R", "_G", "_B"};
+	QString bestOld;
+	QString bestComp;
+	for (auto it = legacyTrackRenames.constBegin(); it != legacyTrackRenames.constEnd(); ++it)
+	{
+		const QString &oldFull = it.key();
+		if (name.endsWith("_" + oldFull) && oldFull.size() > bestOld.size())
+		{
+			bestOld = oldFull;
+			bestComp.clear();
+		}
+		else
+		{
+			for (const QString &c : comps)
+			{
+				if (name.endsWith("_" + oldFull + c)
+						&& (oldFull.size() + c.size()) > (bestOld.size() + bestComp.size()))
+				{
+					bestOld = oldFull;
+					bestComp = c;
+				}
+			}
+		}
+	}
+
+	if (bestOld.isEmpty())
+	{
+		outLines.append(line);
+		return outLines;
+	}
+
+	const QString fieldPart =
+		name.left(name.size() - bestOld.size() - bestComp.size()); // "animsound_<field>_"
+	for (const QString &newFull : legacyTrackRenames.values(bestOld))
+	{
+		outLines.append(fieldPart + newFull + bestComp + rest);
+	}
+	return outLines;
 }
 
 QString cSettings::GetSettingsText() const
 {
+
 	// Returns the prepared settings text, or empty string if not yet prepared.
 	if (textPrepared)
 	{

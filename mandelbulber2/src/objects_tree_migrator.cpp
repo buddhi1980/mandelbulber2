@@ -60,6 +60,107 @@ cObjectsTreeMigrator::cObjectsTreeMigrator(const sLegacyMigrationContext &_conte
 }
 
 /**
+ * Journal: register one destination for a legacy animation column. The key is the
+ * container + parameter name exactly as written in a pre-2.35 file. With appendFanOut
+ * the destinations accumulate (intentional one-to-many mappings such as main_N onto all
+ * nodes); otherwise the destination list is replaced, so a later authoritative pass of
+ * the migration overrides an earlier provisional registration for the same key.
+ */
+void cObjectsTreeMigrator::addMoveTarget(
+	const QString &oldContainer, const QString &oldName, const sAnimTarget &target, bool appendFanOut)
+{
+	for (sParamMove &move : paramMoves)
+	{
+		if (move.oldContainerName == oldContainer && move.oldParameterName == oldName)
+		{
+			if (!appendFanOut)
+			{
+				move.targets.clear();
+			}
+			// avoid duplicating an identical destination (same container+name+conv)
+			for (const sAnimTarget &existing : move.targets)
+			{
+				if (existing.containerName == target.containerName
+						&& existing.parameterName == target.parameterName
+						&& existing.valueConv == target.valueConv)
+				{
+					return;
+				}
+			}
+			move.targets.append(target);
+			return;
+		}
+	}
+	sParamMove move;
+	move.oldContainerName = oldContainer;
+	move.oldParameterName = oldName;
+	move.targets.append(target);
+	paramMoves.append(move);
+}
+
+/**
+ * Journal: mark a legacy parameter as dropped by the migration (its animation track has
+ * no successor and must be discarded with a warning by the animation import pass).
+ */
+void cObjectsTreeMigrator::addNoTargetMove(const QString &oldContainer, const QString &oldName)
+{
+	for (const sParamMove &move : paramMoves)
+	{
+		if (move.oldContainerName == oldContainer && move.oldParameterName == oldName)
+		{
+			// a previously registered real destination wins over the no-target marker
+			return;
+		}
+	}
+	sParamMove move;
+	move.oldContainerName = oldContainer;
+	move.oldParameterName = oldName;
+	paramMoves.append(move);
+}
+
+/**
+ * Journal helper: node_XXXX_* parameters all live in the "main" container.
+ */
+sAnimTarget cObjectsTreeMigrator::nodeTarget(
+	int nodeId, const QString &parameterName, eAnimValueConv valueConv)
+{
+	return sAnimTarget("main", NodePrefix(nodeId) + parameterName, valueConv);
+}
+
+/**
+ * Journal helper: destination inside a per-fractal container (0-based slot index,
+ * matching the "fractalK" names used by cAnimationFrames and the saved track columns).
+ */
+sAnimTarget cObjectsTreeMigrator::fractalTarget(
+	int fractalIndex, const QString &parameterName, eAnimValueConv valueConv)
+{
+	return sAnimTarget(QString("fractal") + QString::number(fractalIndex), parameterName, valueConv);
+}
+
+/**
+ * Diagnostic dump of the recorded journal; one log line per legacy parameter.
+ */
+void cObjectsTreeMigrator::DumpParamMoves() const
+{
+	for (const sParamMove &move : paramMoves)
+	{
+		QStringList targetTexts;
+		for (const sAnimTarget &target : move.targets)
+		{
+			targetTexts.append(QString("%1_%2(conv:%3)")
+					.arg(target.containerName)
+					.arg(target.parameterName)
+					.arg(int(target.valueConv)));
+		}
+		WriteLog(QString("MigrationJournal: %1_%2 -> [%3]")
+							 .arg(move.oldContainerName)
+							 .arg(move.oldParameterName)
+							 .arg(targetTexts.join(" , ")),
+			2);
+	}
+}
+
+/**
  * Check if a parameter name is one of the temporary legacy names created by the
  * InjectTemporaryLegacy*Params() helpers (per-fractal indexed variants used by the migration
  * of settings files older than v2.35). Such names carry no meaning on their own: they are only
@@ -343,6 +444,8 @@ void cObjectsTreeMigrator::MigrateLegacyParamsToFractal(
 	for (int i = 1; i <= std::min(fract->size(), maxLegacyFractals); i++)
 	{
 		QString oldParamName = QString("dont_add_c_constant_%1").arg(i);
+		// journal: mapping is structural, recorded regardless of the value gates below
+		addMoveTarget("main", oldParamName, fractalTarget(i - 1, "dont_add_c_constant"), false);
 		if (par->IfExists(oldParamName))
 		{
 			if (par->Get<bool>(oldParamName))
@@ -354,6 +457,7 @@ void cObjectsTreeMigrator::MigrateLegacyParamsToFractal(
 		}
 
 		oldParamName = QString("formula_start_iteration_%1").arg(i);
+		addMoveTarget("main", oldParamName, fractalTarget(i - 1, "formula_start_iteration"), false);
 		if (par->IfExists(oldParamName))
 		{
 			fract->at(i - 1)->Set("formula_start_iteration", par->Get<int>(oldParamName));
@@ -362,6 +466,7 @@ void cObjectsTreeMigrator::MigrateLegacyParamsToFractal(
 		}
 
 		oldParamName = QString("formula_stop_iteration_%1").arg(i);
+		addMoveTarget("main", oldParamName, fractalTarget(i - 1, "formula_stop_iteration"), false);
 		if (par->IfExists(oldParamName))
 		{
 			fract->at(i - 1)->Set("formula_stop_iteration", par->Get<int>(oldParamName));
@@ -376,6 +481,15 @@ void cObjectsTreeMigrator::MigrateLegacyParamsToFractal(
 
 	// Migrate global formula_material_id to each fractal container
 	// (for files before node-based system where it was a top-level param)
+	// Journal: the global name fans out onto every visited slot, independent of the
+	// isDefaultValue() gate which only controls the value copy.
+	for (int i = 0; i < std::min((int)fract->size(), maxLegacyFractals); i++)
+	{
+		addMoveTarget("main", "formula_material_id", fractalTarget(i, "formula_material_id"), true);
+		addMoveTarget("main", "fractal_rotation", fractalTarget(i, "formula_rotation"), true);
+		addMoveTarget("main", "fractal_position", fractalTarget(i, "formula_position"), true);
+		addMoveTarget("main", "repeat", fractalTarget(i, "formula_repeat"), true);
+	}
 	if (par->IfExists("formula_material_id") && !par->isDefaultValue("formula_material_id"))
 	{
 		int matId = par->Get<int>("formula_material_id");
@@ -486,19 +600,44 @@ void cObjectsTreeMigrator::SetNodeParent(
 }
 
 void cObjectsTreeMigrator::CopyFormulaTransform(std::shared_ptr<cParameterContainer> par,
-	const QString &prefix, std::shared_ptr<cParameterContainer> fracPar)
+	const QString &prefix, std::shared_ptr<cParameterContainer> fracPar, int legacySlot, int nodeId)
 {
 	par->Set(prefix + "position", fracPar->Get<CVector3>("formula_position"));
 	par->Set(prefix + "rotation", fracPar->Get<CVector3>("formula_rotation"));
 	par->Set(prefix + "scale", fracPar->Get<double>("formula_scale"));
 	par->Set(prefix + "repeat", fracPar->Get<CVector3>("formula_repeat"));
 	par->Set(prefix + "material", fracPar->Get<int>("formula_material_id"));
+
+	// Journal: the legacy flat names (main "formula_xxx_N") and the per-fractal container
+	// names both end up in this node. The container name of a 1-based file slot is 0-based.
+	const QString fracContainer = QString("fractal") + QString::number(legacySlot - 1);
+	struct
+	{
+		const char *legacyBase; // in fractal container
+		const char *nodeParam;	// destination parameter on the node
+	} entries[] = {
+		{"formula_position", "position"},
+		{"formula_rotation", "rotation"},
+		{"formula_scale", "scale"},
+		{"formula_repeat", "repeat"},
+		{"formula_material_id", "material"},
+	};
+	for (const auto &entry : entries)
+	{
+		addMoveTarget(fracContainer, entry.legacyBase, nodeTarget(nodeId, entry.nodeParam), false);
+		// alias for the flat main-container spelling with the 1-based slot suffix
+		addMoveTarget("main", QString(entry.legacyBase) + "_" + QString::number(legacySlot),
+			nodeTarget(nodeId, entry.nodeParam), false);
+	}
 }
 
 // Copy common fractal params (julia_mode, julia_c, etc.) from per-fractal container to node params.
 // Used during migration to populate node-level params from legacy per-fractal params.
+// Journal: registers the legacy flat (main "julia_mode_N") and per-container
+// ("fractalK_julia_mode") column spellings as pointing at this node; both forms can occur in
+// pre-2.35 files.
 void cObjectsTreeMigrator::CopyOneFractalParams(
-	std::shared_ptr<cParameterContainer> par, const QString &prefix, int formulaIndex)
+	std::shared_ptr<cParameterContainer> par, const QString &prefix, int formulaIndex, int nodeId)
 {
 	par->Set(prefix + "julia_mode", par->Get<bool>("julia_mode", formulaIndex));
 	par->Set(prefix + "julia_c", par->Get<CVector3>("julia_c", formulaIndex));
@@ -506,20 +645,71 @@ void cObjectsTreeMigrator::CopyOneFractalParams(
 		par->Get<CVector3>("fractal_constant_factor", formulaIndex));
 	par->Set(prefix + "initial_waxis", par->Get<double>("initial_waxis", formulaIndex));
 	par->Set(prefix + "formula_maxiter", par->Get<int>("formula_maxiter", formulaIndex));
+
+	const QString fracContainer = QString("fractal") + QString::number(formulaIndex - 1);
+	struct
+	{
+		const char *legacyBase; // name in main (indexed) and in the fractal container
+		const char *nodeParam;	// destination parameter on the node
+	} entries[] = {
+		{"julia_mode", "julia_mode"},
+		{"julia_c", "julia_c"},
+		{"fractal_constant_factor", "fractal_constant_factor"},
+		{"initial_waxis", "initial_waxis"},
+		{"formula_maxiter", "formula_maxiter"},
+	};
+	for (const auto &entry : entries)
+	{
+		addMoveTarget("main", QString(entry.legacyBase) + "_" + QString::number(formulaIndex),
+			nodeTarget(nodeId, entry.nodeParam), false);
+		addMoveTarget(fracContainer, entry.legacyBase, nodeTarget(nodeId, entry.nodeParam), false);
+	}
+
+	// the per-slot enable flag lands on the node's "enabled" parameter
+	addMoveTarget(
+		"main", QString("fractal_enable_%1").arg(formulaIndex), nodeTarget(nodeId, "enabled"), false);
+	addMoveTarget(fracContainer, "fractal_enable", nodeTarget(nodeId, "enabled"), false);
+
+	// (main_N fan-out is decided centrally at the end of MigrateToObjectsTree: the 2.34
+	// engine used N for all slots only in NON-boolean mode - nine_fractals.cpp
+	// GetFormulaMaxiter fallback - so the destination list depends on the tree mode)
 }
 
 void cObjectsTreeMigrator::CopyFractalParams(
-	std::shared_ptr<cParameterContainer> par, const QString &prefix)
+	std::shared_ptr<cParameterContainer> par, const QString &prefix, int nodeId)
 {
 	par->Set(prefix + "julia_mode", par->Get<bool>("julia_mode"));
 	par->Set(prefix + "julia_c", par->Get<CVector3>("julia_c"));
 	par->Set(prefix + "fractal_constant_factor", par->Get<CVector3>("fractal_constant_factor"));
 	par->Set(prefix + "initial_waxis", par->Get<double>("initial_waxis"));
 	par->Set(prefix + "formula_maxiter", par->Get<int>("N"));
+
+	// Journal: this branch reads the un-indexed global names of the main container (old
+	// single-fractal files). The indexed slot-1 spellings and the fractal0 container names
+	// are equivalent for this tree shape, so they map to the same node parameters.
+	const char *bases[] = {
+		"julia_mode", "julia_c", "fractal_constant_factor", "initial_waxis", "formula_maxiter"};
+	for (const char *base : bases)
+	{
+		// formula_maxiter has no un-indexed global source here; N is the legacy driver
+		if (QString(base) == "formula_maxiter")
+		{
+			addMoveTarget("main", "N", nodeTarget(nodeId, "formula_maxiter"), true);
+			addMoveTarget("main", "formula_maxiter_1", nodeTarget(nodeId, "formula_maxiter"), false);
+			addMoveTarget("fractal0", "formula_maxiter", nodeTarget(nodeId, "formula_maxiter"), false);
+			continue;
+		}
+		addMoveTarget("main", base, nodeTarget(nodeId, base), false);
+		addMoveTarget("main", QString(base) + "_1", nodeTarget(nodeId, base), false);
+		addMoveTarget("fractal0", base, nodeTarget(nodeId, base), false);
+	}
+	addMoveTarget("main", "fractal_enable", nodeTarget(nodeId, "enabled"), false);
+	addMoveTarget("main", "fractal_enable_1", nodeTarget(nodeId, "enabled"), false);
+	addMoveTarget("fractal0", "fractal_enable", nodeTarget(nodeId, "enabled"), false);
 }
 
-void cObjectsTreeMigrator::CopyPrimitiveTransform(
-	std::shared_ptr<cParameterContainer> par, const QString &primitiveFullName, const QString &prefix)
+void cObjectsTreeMigrator::CopyPrimitiveTransform(std::shared_ptr<cParameterContainer> par,
+	const QString &primitiveFullName, const QString &prefix, int nodeId)
 {
 	if (par->IfExists(primitiveFullName + "_position"))
 		par->Set(prefix + "position", par->Get<CVector3>(primitiveFullName + "_position"));
@@ -537,13 +727,22 @@ void cObjectsTreeMigrator::CopyPrimitiveTransform(
 	}
 	if (par->IfExists(primitiveFullName + "_repeat"))
 		par->Set(prefix + "repeat", par->Get<CVector3>(primitiveFullName + "_repeat"));
+
+	// Journal: same value semantics as the copy above; the animated scale keeps the
+	// vector->scalar reduction (decision D-008: take .x, warn on non-uniform).
+	addMoveTarget("main", primitiveFullName + "_position", nodeTarget(nodeId, "position"), false);
+	addMoveTarget("main", primitiveFullName + "_rotation", nodeTarget(nodeId, "rotation"), false);
+	addMoveTarget("main", primitiveFullName + "_scale",
+		nodeTarget(nodeId, "scale", eAnimValueConv::vector3ToScalarX), false);
+	addMoveTarget("main", primitiveFullName + "_repeat", nodeTarget(nodeId, "repeat"), false);
 }
 
 // Migrates the legacy per-primitive smooth distance-estimate combine params
 // (smooth_de_combine_enable / smooth_de_combine_distance) onto the node prefix so
 // the objects tree can apply smooth blending on the primitive leaf node.
-void cObjectsTreeMigrator::CopyPrimitiveSmoothDECombine(
-	std::shared_ptr<cParameterContainer> par, const QString &primitiveFullName, const QString &prefix)
+// Journal: both names migrate to the primitive's node.
+void cObjectsTreeMigrator::CopyPrimitiveSmoothDECombine(std::shared_ptr<cParameterContainer> par,
+	const QString &primitiveFullName, const QString &prefix, int nodeId)
 {
 	if (par->IfExists(primitiveFullName + "_smooth_de_combine_enable"))
 	{
@@ -555,6 +754,28 @@ void cObjectsTreeMigrator::CopyPrimitiveSmoothDECombine(
 		par->Set(prefix + "smooth_de_combine_distance",
 			par->Get<double>(primitiveFullName + "_smooth_de_combine_distance"));
 	}
+
+	addMoveTarget("main", primitiveFullName + "_smooth_de_combine_enable",
+		nodeTarget(nodeId, "smooth_de_combine_enable"), false);
+	addMoveTarget("main", primitiveFullName + "_smooth_de_combine_distance",
+		nodeTarget(nodeId, "smooth_de_combine_distance"), false);
+}
+
+// Journal-only registration for the remaining per-primitive parameters which the attach
+// loop migrates to the node: _enabled (value copied only when disabled), _material_id
+// (copied when >0). The boolean operator and the calculation order have no animatable
+// counterpart in the node model (they are encoded in the node_XXXX_definition tuple), so
+// they are registered as dropped.
+void cObjectsTreeMigrator::CopyPrimitiveNodeParams(std::shared_ptr<cParameterContainer> par,
+	const QString &primitiveFullName, const QString &prefix, int nodeId)
+{
+	Q_UNUSED(par)
+	Q_UNUSED(prefix)
+	addMoveTarget("main", primitiveFullName + "_enabled", nodeTarget(nodeId, "enabled"), false);
+	addMoveTarget("main", primitiveFullName + "_material_id", nodeTarget(nodeId, "material"), false);
+	addNoTargetMove("main", primitiveFullName + "_boolean_operator");
+	addNoTargetMove("main", primitiveFullName + "_calculation_order");
+	addNoTargetMove("main", primitiveFullName + "_object_id");
 }
 
 QList<int> cObjectsTreeMigrator::GetEnabledFractals(std::shared_ptr<cFractalContainer> fract)
@@ -569,6 +790,25 @@ QList<int> cObjectsTreeMigrator::GetEnabledFractals(std::shared_ptr<cFractalCont
 		}
 	}
 	return enabledFractals;
+}
+
+// Journal-only: the boolean+hybrid and pure-hybrid branches also copy the un-indexed
+// global main parameters onto the hybrid root node (each behind an isDefaultValue gate).
+// An animation column using a global name must fan out onto the root in addition to the
+// per-leaf destinations registered by MigrateLegacyParamsToFractal/CopyFormulaTransform.
+void cObjectsTreeMigrator::RegisterLegacyGlobalFractalMoves(
+	std::shared_ptr<cParameterContainer> par, int nodeId)
+{
+	Q_UNUSED(par)
+	addMoveTarget("main", "fractal_rotation", nodeTarget(nodeId, "rotation"), true);
+	addMoveTarget("main", "fractal_position", nodeTarget(nodeId, "position"), true);
+	addMoveTarget("main", "repeat", nodeTarget(nodeId, "repeat"), true);
+	addMoveTarget(
+		"main", "fractal_constant_factor", nodeTarget(nodeId, "fractal_constant_factor"), true);
+	addMoveTarget("main", "initial_waxis", nodeTarget(nodeId, "initial_waxis"), true);
+	addMoveTarget("main", "julia_mode", nodeTarget(nodeId, "julia_mode"), true);
+	addMoveTarget("main", "julia_c", nodeTarget(nodeId, "julia_c"), true);
+	// (main_N destination is decided centrally; see CopyOneFractalParams note)
 }
 
 bool cObjectsTreeMigrator::GetFractalEnableFlag(std::shared_ptr<cParameterContainer> par,
@@ -703,6 +943,33 @@ void cObjectsTreeMigrator::MigrateToObjectsTree(std::shared_ptr<cParameterContai
 	// it did when it was still a member of cSettings
 	const QString &settingsText = context.rawSettingsText;
 	const double fileVersion = context.fileVersion;
+
+	// Journal: legacy parameters which the node model cannot express as animatable values.
+	// The boolean operator of a slot becomes the node type inside the node_XXXX_definition
+	// tuple (not a separate parameter), so its animation track has to be dropped with a
+	// warning. Recorded unconditionally: the mapping must not depend on file content.
+	for (int i = 1; i < 9; i++)
+	{
+		addNoTargetMove("main", QString("boolean_operator_%1").arg(i));
+	}
+	for (int i = 1; i <= 9; i++)
+	{
+		addNoTargetMove("main", QString("formula_%1").arg(i));
+	}
+	// Generic indexed mappings for per-fractal parameters which stay live inside the
+	// fractal containers (no node copy exists for them); must run BEFORE the per-slot
+	// registrations below so those can replace the entry with a node destination when
+	// the slot becomes a tree leaf.
+	for (int i = 1; i <= 9; i++)
+	{
+		const QString fracC = QString("fractal") + QString::number(i - 1);
+		addMoveTarget(
+			"main", QString("formula_weight_%1").arg(i), sAnimTarget(fracC, "formula_weight"), false);
+		addMoveTarget("main", QString("formula_iterations_%1").arg(i),
+			sAnimTarget(fracC, "formula_iterations"), false);
+		addMoveTarget("main", QString("check_for_bailout_%1").arg(i),
+			sAnimTarget(fracC, "check_for_bailout"), false);
+	}
 
 	// Scan raw settings text to find which primitives had any parameter in the original file.
 	// This is needed because InitPrimitiveParams adds default values during decode,
@@ -890,6 +1157,7 @@ void cObjectsTreeMigrator::MigrateToObjectsTree(std::shared_ptr<cParameterContai
 			if (par->IfExists("julia_c") && !par->isDefaultValue("julia_c"))
 				par->Set("node_0001_julia_c", par->Get<CVector3>("julia_c"));
 			if (par->IfExists("N")) par->Set("node_0001_formula_maxiter", par->Get<int>("N"));
+			RegisterLegacyGlobalFractalMoves(par, 1);
 
 			// Create fractal child nodes under the hybrid root
 			int childNodeId = 2;
@@ -903,8 +1171,8 @@ void cObjectsTreeMigrator::MigrateToObjectsTree(std::shared_ptr<cParameterContai
 					QString prefix = NodePrefix(childNodeId);
 					par->Set(prefix + "definition",
 						MakeNodeDefinition(formulaName, childNodeId, enumNodeType::fractal, 1, objectId));
-					CopyFormulaTransform(par, prefix, fract->at(objectId - 1));
-					CopyOneFractalParams(par, prefix, objectId);
+					CopyFormulaTransform(par, prefix, fract->at(objectId - 1), objectId, childNodeId);
+					CopyOneFractalParams(par, prefix, objectId, childNodeId);
 					if (fileVersion < 2.29 && par->IfExists("N"))
 						par->Set(prefix + "formula_maxiter", par->Get<int>("N"));
 
@@ -964,8 +1232,8 @@ void cObjectsTreeMigrator::MigrateToObjectsTree(std::shared_ptr<cParameterContai
 				int parentId = (i <= 1) ? 1 : i;
 				par->Set(QString("node_%1_definition").arg(nodeId, 4, 10, QChar('0')),
 					MakeNodeDefinition(formulaName, nodeId, enumNodeType::fractal, parentId, objectId));
-				CopyFormulaTransform(par, NodePrefix(nodeId), fract->at(objectId - 1));
-				CopyOneFractalParams(par, NodePrefix(nodeId), objectId);
+				CopyFormulaTransform(par, NodePrefix(nodeId), fract->at(objectId - 1), objectId, nodeId);
+				CopyOneFractalParams(par, NodePrefix(nodeId), objectId, nodeId);
 				if (fileVersion < 2.29 && par->IfExists("N"))
 					par->Set(NodePrefix(nodeId) + "formula_maxiter", par->Get<int>("N"));
 
@@ -981,8 +1249,8 @@ void cObjectsTreeMigrator::MigrateToObjectsTree(std::shared_ptr<cParameterContai
 			QString formulaName = GetFormulaName(fract->at(objectId - 1)->Get<int>("formula"));
 			par->Set("node_0001_definition",
 				MakeNodeDefinition(formulaName, 1, enumNodeType::fractal, 0, objectId));
-			CopyFormulaTransform(par, "node_0001_", fract->at(objectId - 1));
-			CopyOneFractalParams(par, "node_0001_", objectId);
+			CopyFormulaTransform(par, "node_0001_", fract->at(objectId - 1), objectId, 1);
+			CopyOneFractalParams(par, "node_0001_", objectId, 1);
 			if (fileVersion < 2.29 && par->IfExists("N"))
 				par->Set("node_0001_formula_maxiter", par->Get<int>("N"));
 			if (!GetFractalEnableFlag(par, fract, objectId)) par->Set("node_0001_enabled", false);
@@ -998,8 +1266,8 @@ void cObjectsTreeMigrator::MigrateToObjectsTree(std::shared_ptr<cParameterContai
 		QString formulaName = GetFormulaName(fract->at(0)->Get<int>("formula"));
 		par->Set("node_0001_definition",
 			MakeNodeDefinition(formulaName, nodeId, enumNodeType::fractal, 0, objectId));
-		CopyFormulaTransform(par, "node_0001_", fract->at(0));
-		CopyFractalParams(par, "node_0001_");
+		CopyFormulaTransform(par, "node_0001_", fract->at(0), 1, 1);
+		CopyFractalParams(par, "node_0001_", 1);
 		if (fract->at(0)->IfExists("fractal_enable") && !fract->at(0)->Get<bool>("fractal_enable"))
 		{
 			par->Set("node_0001_enabled", false);
@@ -1056,6 +1324,7 @@ void cObjectsTreeMigrator::MigrateToObjectsTree(std::shared_ptr<cParameterContai
 			{
 				par->Set("node_0001_formula_maxiter", par->Get<int>("N"));
 			}
+			RegisterLegacyGlobalFractalMoves(par, 1);
 
 			// Create fractal child nodes under the hybrid root
 			// Iterate over ALL fractals (not just enabled ones) to preserve all fractal slots
@@ -1071,8 +1340,8 @@ void cObjectsTreeMigrator::MigrateToObjectsTree(std::shared_ptr<cParameterContai
 					QString prefix = NodePrefix(childNodeId);
 					par->Set(prefix + "definition",
 						MakeNodeDefinition(formulaName, childNodeId, enumNodeType::fractal, 1, objectId));
-					CopyFormulaTransform(par, prefix, fract->at(objectId - 1));
-					CopyOneFractalParams(par, prefix, objectId);
+					CopyFormulaTransform(par, prefix, fract->at(objectId - 1), objectId, childNodeId);
+					CopyOneFractalParams(par, prefix, objectId, childNodeId);
 					// For old files (< v2.29), fall back to global N for formula_maxiter
 					if (fileVersion < 2.29 && par->IfExists("N"))
 					{
@@ -1251,8 +1520,11 @@ void cObjectsTreeMigrator::MigrateToObjectsTree(std::shared_ptr<cParameterContai
 					par->Set(NodePrefix(primitiveNodeId) + "material", matId);
 				}
 			}
-			CopyPrimitiveTransform(par, primitive.fullName, NodePrefix(primitiveNodeId));
-			CopyPrimitiveSmoothDECombine(par, primitive.fullName, NodePrefix(primitiveNodeId));
+			CopyPrimitiveTransform(par, primitive.fullName, NodePrefix(primitiveNodeId), primitiveNodeId);
+			CopyPrimitiveSmoothDECombine(
+				par, primitive.fullName, NodePrefix(primitiveNodeId), primitiveNodeId);
+			CopyPrimitiveNodeParams(
+				par, primitive.fullName, NodePrefix(primitiveNodeId), primitiveNodeId);
 			if (!isPrimitiveEnabled)
 			{
 				par->Set(NodePrefix(primitiveNodeId) + "enabled", false);
@@ -1295,8 +1567,10 @@ void cObjectsTreeMigrator::MigrateToObjectsTree(std::shared_ptr<cParameterContai
 				par->Set(NodePrefix(primitiveNodeId) + "material", matId);
 			}
 		}
-		CopyPrimitiveTransform(par, primitive.fullName, NodePrefix(primitiveNodeId));
-		CopyPrimitiveSmoothDECombine(par, primitive.fullName, NodePrefix(primitiveNodeId));
+		CopyPrimitiveTransform(par, primitive.fullName, NodePrefix(primitiveNodeId), primitiveNodeId);
+		CopyPrimitiveSmoothDECombine(
+			par, primitive.fullName, NodePrefix(primitiveNodeId), primitiveNodeId);
+		CopyPrimitiveNodeParams(par, primitive.fullName, NodePrefix(primitiveNodeId), primitiveNodeId);
 		if (!isPrimitiveEnabled)
 		{
 			par->Set(NodePrefix(primitiveNodeId) + "enabled", false);
@@ -1332,6 +1606,38 @@ void cObjectsTreeMigrator::MigrateToObjectsTree(std::shared_ptr<cParameterContai
 		}
 
 		rootNodeId = boolNodeId;
+	}
+
+	// Journal: main_N (the legacy global iteration count) mirrors the old engine exactly -
+	// the 2.34 cNineFractals used N for every slot only in NON-boolean mode; in boolean
+	// mode N was never read by the renderer, so its animation track has no successor.
+	if (!booleanMode)
+	{
+		QList<sAnimTarget> maxiterTargets;
+		for (const sParamMove &m : paramMoves)
+		{
+			for (const sAnimTarget &t : m.targets)
+			{
+				if (t.containerName == QString("main") && t.parameterName.startsWith("node_")
+						&& t.parameterName.endsWith("_formula_maxiter"))
+				{
+					maxiterTargets.append(t);
+				}
+			}
+		}
+		// the hybrid loop limit in 2.35+ is read from the hybrid ROOT node
+		// (cHybridFractalSequences: seq.formulaMaxiter = hybridNode->formulaMaxiter), while
+		// the per-leaf values drive the iteration-range table - the 2.34 global N drove both,
+		// so the fan-out covers the root node (id 1) as well as all leaves
+		maxiterTargets.append(nodeTarget(1, "formula_maxiter"));
+		for (const sAnimTarget &t : maxiterTargets)
+		{
+			addMoveTarget("main", "N", t, true);
+		}
+	}
+	else
+	{
+		addNoTargetMove("main", "N");
 	}
 
 	// Clean up all temporary legacy params after migration
