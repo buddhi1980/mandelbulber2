@@ -651,13 +651,32 @@ void cRenderer::CreateLineData(int y, QByteArray *lineData) const
 
 void cRenderer::NewLinesArrived(QList<int> lineNumbers, QList<QByteArray> lines) const
 {
+	const int width = image->GetWidth();
+	// both lists and the length of every line are declared by a NetRender peer, while the loop
+	// below reads one whole image line out of each byte array, so the sizes are checked here,
+	// where the size of an image line is known
+	const qsizetype lineSizeInBytes = qsizetype(width) * qsizetype(sizeof(sAllImageData));
+	if (lines.size() != lineNumbers.size())
+	{
+		qCritical() << "cRenderer::NewLinesArrived(QList<int> lineNumbers, QList<QByteArray> lines): "
+									 "number of lines does not match the number of line numbers:"
+								<< lines.size() << "vs" << lineNumbers.size();
+		return;
+	}
 	for (int i = 0; i < lineNumbers.size(); i++)
 	{
 		int y = lineNumbers.at(i);
 		if (y >= 0 && y < int(image->GetHeight()))
 		{
+			if (lines.at(i).size() < lineSizeInBytes)
+			{
+				qCritical() << "cRenderer::NewLinesArrived(QList<int> lineNumbers, QList<QByteArray> "
+											 "lines): line data of line"
+										<< y << "is" << lines.at(i).size() << "bytes long, but an image line is"
+										<< lineSizeInBytes << "bytes";
+				return;
+			}
 			sAllImageData *lineOfImage = (sAllImageData *)lines.at(i).data();
-			int width = image->GetWidth();
 			for (int x = 0; x < width; x++)
 			{
 				image->PutPixelImage(x, y, lineOfImage[x].imageFloat);

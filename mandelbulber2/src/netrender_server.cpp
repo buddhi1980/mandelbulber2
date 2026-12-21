@@ -501,6 +501,15 @@ void cNetRenderServer::ProcessRequestData(sMessage *inMsg, int index, QTcpSocket
 		{
 			stream >> line;
 			stream >> lineLength;
+			// the client declares the length itself; a line longer than the rest of the message
+			// would leave the end of lineData uninitialized
+			if (lineLength <= 0 || lineLength > stream.device()->bytesAvailable())
+			{
+				WriteLog(QString("NetRender - ProcessData(), command DATA, wrong line data length %1")
+									 .arg(lineLength),
+					1);
+				break;
+			}
 			lineData.resize(lineLength);
 			stream.readRawData(lineData.data(), lineData.size());
 			receivedLineNumbers.append(line);
