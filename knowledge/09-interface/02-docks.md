@@ -51,7 +51,10 @@ editor for the selected node is built dynamically (`buildFractalEditor`, `buildP
   formula-specific parameter frame loaded per formula; for standalone fractals also
   `cGeneralObjectParameters` (material, transform, smooth DE combine) and
   `cFractalCalculationParameters` (max iterations, Julia mode, C constant — renamed with a
-  `node_NNNN_` prefix to bind to that tree node).
+  `node_NNNN_` prefix to bind to that tree node; plus a "Get Julia constant by mouse pointer"
+  button since 2.36 that switches the mouse function combo to `clickGetJuliaConstant` — the next
+  click on the image writes the point to this node's `node_NNNN_julia_c` and enables its Julia
+  mode, see [07-camera/02-navigation.md](../07-camera/02-navigation.md)).
 - primitive nodes embed the matching `.ui` from `qt/primitives/` similarly renamed per object.
 
 This implements the objects tree described in

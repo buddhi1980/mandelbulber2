@@ -153,7 +153,9 @@ through `slotMouseWheelRotatedWithKeyOnImage` (see mouse functions below).
 ## Mouse interaction
 
 `comboBox_mouse_click_function` selects a `RenderedImage::enumClickMode` (`rendered_image_widget.hpp`):
-No action, Move the camera, Set fog visibility, Set DOF focus, Get Julia constant, Place light #n,
+No action, Move the camera, Set fog visibility, Set DOF focus, Get Julia constant (writes the
+picked point to the selected objects-tree node's `node_NNNN_julia_c`, per-object since 2.35),
+Place light #n,
 Place primitive, Place object, Place random light center, Get coordinates, Wrap limits around object,
 Flight speed control. `cInterface::ComboMouseClickUpdate()` builds the list dynamically (one entry
 per defined light, primitive entry reflects the selected primitive type, etc.). All click/drag/wheel

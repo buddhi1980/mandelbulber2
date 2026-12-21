@@ -1800,6 +1800,10 @@ QWidget *cObjectsTreeWidget::buildFractalEditor(int objectId, QTreeWidgetItem *i
 		// prefix instead of per-fractal container.
 		cFractalCalculationParameters *calcParams = new cFractalCalculationParameters();
 
+		// The "Get Julia constant by mouse pointer" button needs access to the mouse
+		// click function combo box of the owning window (main window or navigator)
+		calcParams->AssignSpecialWidgets(renderedImageWidget, mouseFunctionComboWidget);
+
 		// Rename widget names to use node prefix so they bind to the correct gPar keys
 		QString nodePrefix =
 			QString("node_%1").arg(item->data(treeData::nodeId, Qt::UserRole).toInt(), 4, 10, QChar('0'));
@@ -2150,6 +2154,9 @@ void cObjectsTreeWidget::slotItemSelectionChanged()
 				|| type == enumNodeType::booleanMul || type == enumNodeType::booleanSub)
 		{
 			cFractalCalculationParameters *calcParams = new cFractalCalculationParameters();
+			// The "Get Julia constant by mouse pointer" button needs access to the mouse
+			// click function combo box of the owning window (main window or navigator)
+			calcParams->AssignSpecialWidgets(renderedImageWidget, mouseFunctionComboWidget);
 			// Rename widget names to use node prefix so they bind to the correct gPar keys
 			QString nodePrefix = QString("node_%1").arg(
 				item->data(treeData::nodeId, Qt::UserRole).toInt(), 4, 10, QChar('0'));

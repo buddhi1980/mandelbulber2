@@ -87,7 +87,7 @@
 <context>
     <name>ImageFileSaveEXR</name>
     <message>
-        <location filename="../src/file_image.hpp" line="340"/>
+        <location filename="../src/file_image.hpp" line="347"/>
         <source>Saving %1</source>
         <translation>Enregistrement de %1</translation>
     </message>
@@ -95,7 +95,7 @@
 <context>
     <name>ImageFileSaveHDR</name>
     <message>
-        <location filename="../src/file_image.hpp" line="319"/>
+        <location filename="../src/file_image.hpp" line="326"/>
         <source>Saving %1</source>
         <translation>Enregistrement de %1</translation>
     </message>
@@ -103,7 +103,7 @@
 <context>
     <name>ImageFileSaveJPG</name>
     <message>
-        <location filename="../src/file_image.hpp" line="219"/>
+        <location filename="../src/file_image.hpp" line="225"/>
         <source>Saving %1</source>
         <translation>Enregistrement de %1</translation>
     </message>
@@ -111,7 +111,7 @@
 <context>
     <name>ImageFileSaveJXL</name>
     <message>
-        <location filename="../src/file_image.hpp" line="267"/>
+        <location filename="../src/file_image.hpp" line="273"/>
         <source>Saving %1</source>
         <translation>Enregistrement de %1</translation>
     </message>
@@ -119,7 +119,7 @@
 <context>
     <name>ImageFileSavePNG</name>
     <message>
-        <location filename="../src/file_image.hpp" line="193"/>
+        <location filename="../src/file_image.hpp" line="199"/>
         <source>Saving %1</source>
         <translation>Enregistrement de %1</translation>
     </message>
@@ -127,7 +127,7 @@
 <context>
     <name>ImageFileSaveTIFF</name>
     <message>
-        <location filename="../src/file_image.hpp" line="238"/>
+        <location filename="../src/file_image.hpp" line="244"/>
         <source>Saving %1</source>
         <translation>Enregistrement de %1</translation>
     </message>
@@ -379,13 +379,13 @@
     <name>QObject</name>
     <message>
         <location filename="../src/animation_flight.cpp" line="234"/>
-        <location filename="../src/animation_keyframes.cpp" line="431"/>
+        <location filename="../src/animation_keyframes.cpp" line="433"/>
         <source>No frames to render</source>
         <translation>Aucune image à rendre</translation>
     </message>
     <message>
         <location filename="../src/animation_flight.cpp" line="240"/>
-        <location filename="../src/animation_keyframes.cpp" line="436"/>
+        <location filename="../src/animation_keyframes.cpp" line="438"/>
         <source>The folder %1 does not exist. Please specify a valid location.</source>
         <translation>Le dossier %1 n&apos;existe pas. Veuillez indiquer un emplacement valide.</translation>
     </message>
@@ -396,10 +396,10 @@
     </message>
     <message>
         <location filename="../src/animation_flight.cpp" line="269"/>
-        <location filename="../src/animation_flight.cpp" line="853"/>
-        <location filename="../src/animation_flight.cpp" line="1462"/>
-        <location filename="../src/animation_keyframes.cpp" line="866"/>
-        <location filename="../src/animation_keyframes.cpp" line="1558"/>
+        <location filename="../src/animation_flight.cpp" line="855"/>
+        <location filename="../src/animation_flight.cpp" line="1464"/>
+        <location filename="../src/animation_keyframes.cpp" line="868"/>
+        <location filename="../src/animation_keyframes.cpp" line="1560"/>
         <source>This will delete all images in the image folder.
 Proceed?</source>
         <translation>Cela supprimera toutes les images du dossier d&apos;images.
@@ -412,8 +412,8 @@ Continuer&#xa0;?</translation>
     </message>
     <message>
         <location filename="../src/animation_flight.cpp" line="295"/>
-        <location filename="../src/animation_flight.cpp" line="1012"/>
-        <location filename="../src/interface.cpp" line="1586"/>
+        <location filename="../src/animation_flight.cpp" line="1014"/>
+        <location filename="../src/interface.cpp" line="1601"/>
         <source>Rendering engine is busy. Stop unfinished rendering before starting new one</source>
         <translation>Le moteur de rendu est occupé. Arrêtez le rendu en cours avant d&apos;en démarrer un nouveau</translation>
     </message>
@@ -423,28 +423,28 @@ Continuer&#xa0;?</translation>
         <translation>Enregistrement du parcours de vol</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="408"/>
-        <location filename="../src/animation_flight.cpp" line="416"/>
+        <location filename="../src/animation_flight.cpp" line="409"/>
+        <location filename="../src/animation_flight.cpp" line="417"/>
         <source>Recording flight animation</source>
         <translation>Enregistrement de l&apos;animation en vol</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="800"/>
-        <location filename="../src/animation_keyframes.cpp" line="782"/>
+        <location filename="../src/animation_flight.cpp" line="802"/>
+        <location filename="../src/animation_keyframes.cpp" line="784"/>
         <source>There is no frame to render: first frame to render and last frame to render are equals.</source>
         <translation>Aucune image à rendre&#xa0;: la première et la dernière image à rendre sont identiques.</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="847"/>
-        <location filename="../src/animation_flight.cpp" line="1461"/>
-        <location filename="../src/animation_keyframes.cpp" line="861"/>
-        <location filename="../src/animation_keyframes.cpp" line="1557"/>
+        <location filename="../src/animation_flight.cpp" line="849"/>
+        <location filename="../src/animation_flight.cpp" line="1463"/>
+        <location filename="../src/animation_keyframes.cpp" line="863"/>
+        <location filename="../src/animation_keyframes.cpp" line="1559"/>
         <source>Truncate Image Folder</source>
         <translation>Vider le dossier d&apos;images</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="849"/>
-        <location filename="../src/animation_keyframes.cpp" line="863"/>
+        <location filename="../src/animation_flight.cpp" line="851"/>
+        <location filename="../src/animation_keyframes.cpp" line="865"/>
         <source>The animation has already been rendered completely.
  Do you want to purge the output folder?
 </source>
@@ -453,147 +453,183 @@ Continuer&#xa0;?</translation>
 </translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="966"/>
+        <location filename="../src/animation_flight.cpp" line="968"/>
         <source>Animation start</source>
         <translation>Démarrage de l&apos;animation</translation>
     </message>
     <message>
         <location filename="../qt/player_widget.cpp" line="232"/>
-        <location filename="../src/animation_flight.cpp" line="967"/>
+        <location filename="../src/animation_flight.cpp" line="969"/>
         <source>Frame %1 of %2</source>
         <translation>Image %1 sur %2</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="1168"/>
-        <location filename="../src/animation_flight.cpp" line="1171"/>
-        <location filename="../src/animation_keyframes.cpp" line="1234"/>
-        <location filename="../src/animation_keyframes.cpp" line="1238"/>
+        <location filename="../src/animation_flight.cpp" line="1170"/>
+        <location filename="../src/animation_flight.cpp" line="1173"/>
+        <location filename="../src/animation_keyframes.cpp" line="1236"/>
+        <location filename="../src/animation_keyframes.cpp" line="1240"/>
         <source>Animation finished</source>
         <translation>Animation terminée</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="1190"/>
-        <location filename="../src/animation_keyframes.cpp" line="1256"/>
+        <location filename="../src/animation_flight.cpp" line="1192"/>
+        <location filename="../src/animation_keyframes.cpp" line="1258"/>
         <source>Rendering terminated</source>
         <translation>Rendu terminé</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="1191"/>
-        <location filename="../src/animation_keyframes.cpp" line="1257"/>
+        <location filename="../src/animation_flight.cpp" line="1193"/>
+        <location filename="../src/animation_keyframes.cpp" line="1259"/>
         <source>Error occured, see log output</source>
         <translation>Erreur survenue, consultez la sortie du journal</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="1261"/>
-        <location filename="../src/animation_keyframes.cpp" line="1340"/>
+        <location filename="../src/animation_flight.cpp" line="1263"/>
+        <location filename="../src/animation_keyframes.cpp" line="1342"/>
         <source>Refreshing animation</source>
         <translation>Actualisation de l&apos;animation</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="1363"/>
-        <location filename="../src/animation_keyframes.cpp" line="1425"/>
+        <location filename="../src/animation_flight.cpp" line="1365"/>
+        <location filename="../src/animation_keyframes.cpp" line="1427"/>
         <source>Animation Image Folder</source>
         <translation>Dossier d&apos;images de l&apos;animation</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="1366"/>
-        <location filename="../src/animation_keyframes.cpp" line="1428"/>
+        <location filename="../src/animation_flight.cpp" line="1368"/>
+        <location filename="../src/animation_keyframes.cpp" line="1430"/>
         <source>Choose Animation Image Folder</source>
         <translation>Choisir le dossier d&apos;images de l&apos;animation</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="1625"/>
+        <location filename="../src/animation_flight.cpp" line="1627"/>
         <source>Export flight to keyframes</source>
         <translation>Exporter le vol vers les images clés</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="1626"/>
+        <location filename="../src/animation_flight.cpp" line="1628"/>
         <source>There are already captured keyframes present.
 Discard current keyframes?</source>
         <translation>Des images clés ont déjà été capturées.
 Rejeter les images clés actuelles&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="320"/>
-        <location filename="../src/animation_keyframes.cpp" line="357"/>
+        <location filename="../src/animation_keyframes.cpp" line="322"/>
+        <location filename="../src/animation_keyframes.cpp" line="359"/>
         <source>No keyframe selected</source>
         <translation>Aucune image clé sélectionnée</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="820"/>
-        <location filename="../src/animation_keyframes.cpp" line="1882"/>
+        <location filename="../src/animation_keyframes.cpp" line="822"/>
+        <location filename="../src/animation_keyframes.cpp" line="1929"/>
         <source>Camera collides with fractal at following frames:
 </source>
         <translation>La caméra entre en collision avec la fractale aux images suivantes&#xa0;:
 </translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1006"/>
+        <location filename="../src/animation_keyframes.cpp" line="1008"/>
         <source>Rendering animation</source>
         <translation>Rendu de l&apos;animation</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1007"/>
+        <location filename="../src/animation_keyframes.cpp" line="1009"/>
         <source>Frame %1 of %2 (key %3)</source>
         <translation>Image %1 sur %2 (clé %3)</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1019"/>
+        <location filename="../src/animation_keyframes.cpp" line="1021"/>
         <source>Rendering engine is busy. Stop unfinished rendering before starting rendering animation</source>
         <translation>Le moteur de rendu est occupé. Arrêtez le rendu en cours avant de lancer le rendu de l&apos;animation</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1756"/>
+        <location filename="../src/animation_keyframes.cpp" line="1758"/>
         <source>Export keyframes to flight</source>
         <translation>Exporter les images clés vers le vol</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1757"/>
+        <location filename="../src/animation_keyframes.cpp" line="1759"/>
         <source>There are already captured flight frames present.
 Discard current flight frames ?</source>
         <translation>Des images de vol ont déjà été capturées.
 Rejeter les images de vol actuelles&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1778"/>
+        <location filename="../src/animation_keyframes.cpp" line="1780"/>
         <source>Exporting</source>
         <translation>Export en cours</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1851"/>
-        <location filename="../src/animation_keyframes.cpp" line="1858"/>
+        <location filename="../src/animation_keyframes.cpp" line="1796"/>
+        <source>There are no keyframes to export</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/animation_keyframes.cpp" line="1804"/>
+        <source>Nuke camera channels (*.chan)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/animation_keyframes.cpp" line="1804"/>
+        <source>CSV files (*.csv)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/animation_keyframes.cpp" line="1808"/>
+        <source>Export camera path</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/animation_keyframes.cpp" line="1825"/>
+        <source>Can&apos;t write the camera path to %1
+%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/animation_keyframes.cpp" line="1830"/>
+        <source>Camera path exported</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/animation_keyframes.cpp" line="1831"/>
+        <source>%1 frames written to %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/animation_keyframes.cpp" line="1898"/>
+        <location filename="../src/animation_keyframes.cpp" line="1905"/>
         <source>Checking for collisions</source>
         <translation>Vérification des collisions</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1852"/>
+        <location filename="../src/animation_keyframes.cpp" line="1899"/>
         <source>Checking for collisions on keyframe # %1</source>
         <translation>Vérification des collisions sur l&apos;image clé n° %1</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1859"/>
+        <location filename="../src/animation_keyframes.cpp" line="1906"/>
         <source>Checking for collisions finished</source>
         <translation>Vérification des collisions terminée</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1887"/>
+        <location filename="../src/animation_keyframes.cpp" line="1934"/>
         <source>No collisions detected
 </source>
         <translation>Aucune collision détectée
 </translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1965"/>
+        <location filename="../src/animation_keyframes.cpp" line="2012"/>
         <source>Cannot change target distance. Missing camera parameters in keyframes</source>
         <translation>Impossible de modifier la distance de la cible. Paramètres de caméra manquants dans les images clés</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="2284"/>
+        <location filename="../src/animation_keyframes.cpp" line="2331"/>
         <source>Deleting rendered frames</source>
         <translation>Suppression des images rendues</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="2285"/>
+        <location filename="../src/animation_keyframes.cpp" line="2332"/>
         <source>This will delete rendered frames from %1 to %2
 in the image folder.
 %3
@@ -798,77 +834,77 @@ Liste des paramètres de la fractale&#xa0;:
     </message>
     <message>
         <location filename="../src/command_line_interface.cpp" line="964"/>
-        <location filename="../src/command_line_interface.cpp" line="1030"/>
+        <location filename="../src/command_line_interface.cpp" line="1039"/>
         <location filename="../src/main.cpp" line="217"/>
         <source>Cannot init queue: </source>
         <translation>Impossible d&apos;initialiser la file d&apos;attente&#xa0;: </translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="1011"/>
+        <location filename="../src/command_line_interface.cpp" line="1020"/>
         <source>Cannot load file!
 </source>
         <translation>Impossible de charger le fichier&#xa0;!
 </translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="1104"/>
+        <location filename="../src/command_line_interface.cpp" line="1113"/>
         <source>Specified resolution not valid
 both dimensions need to be &gt; 0</source>
         <translation>Résolution spécifiée invalide
 les deux dimensions doivent être &gt; 0</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="1114"/>
+        <location filename="../src/command_line_interface.cpp" line="1123"/>
         <source>Specified resolution not valid
 resolution has to be in the form WIDTHxHEIGHT</source>
         <translation>Résolution spécifiée invalide
 la résolution doit être au format LARGEURxHAUTEUR</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="1127"/>
+        <location filename="../src/command_line_interface.cpp" line="1136"/>
         <source>Specified frames per key not valid
 need to be &gt; 0</source>
         <translation>Nombre d&apos;images par clé spécifié invalide
 doit être &gt; 0</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="1141"/>
+        <location filename="../src/command_line_interface.cpp" line="1150"/>
         <source>Specified imageFileFormat is not valid
 allowed formats are: </source>
         <translation>Le format d&apos;image spécifié est invalide
 les formats autorisés sont&#xa0;: </translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="1167"/>
+        <location filename="../src/command_line_interface.cpp" line="1176"/>
         <source>There are no flight animation frames in specified settings file</source>
         <translation>Aucune image d&apos;animation en vol dans le fichier de paramètres spécifié</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="1178"/>
+        <location filename="../src/command_line_interface.cpp" line="1187"/>
         <source>You cannot render keyframe animation at the same time as flight animation</source>
         <translation>Vous ne pouvez pas rendre une animation par images clés et une animation en vol en même temps</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="1191"/>
+        <location filename="../src/command_line_interface.cpp" line="1200"/>
         <source>There are no keyframes in specified settings file</source>
         <translation>Aucune image clé dans le fichier de paramètres spécifié</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="1211"/>
-        <location filename="../src/command_line_interface.cpp" line="1229"/>
-        <location filename="../src/command_line_interface.cpp" line="1260"/>
-        <location filename="../src/command_line_interface.cpp" line="1289"/>
+        <location filename="../src/command_line_interface.cpp" line="1220"/>
+        <location filename="../src/command_line_interface.cpp" line="1238"/>
+        <location filename="../src/command_line_interface.cpp" line="1269"/>
+        <location filename="../src/command_line_interface.cpp" line="1298"/>
         <source>Animation has only %1 frames</source>
         <translation>L&apos;animation ne contient que %1 images</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="1251"/>
-        <location filename="../src/command_line_interface.cpp" line="1281"/>
+        <location filename="../src/command_line_interface.cpp" line="1260"/>
+        <location filename="../src/command_line_interface.cpp" line="1290"/>
         <source>End frame has to be greater than start frame which is %1</source>
         <translation>L&apos;image de fin doit être supérieure à l&apos;image de début, qui est %1</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="1303"/>
+        <location filename="../src/command_line_interface.cpp" line="1312"/>
         <source>Specified voxel format is not valid
 allowed formats are: </source>
         <translation>Format voxel spécifié invalide
@@ -876,25 +912,25 @@ les formats autorisés sont&#xa0;: </translation>
     </message>
     <message>
         <location filename="../qt/voxel_export_dialog.cpp" line="117"/>
-        <location filename="../src/command_line_interface.cpp" line="1315"/>
+        <location filename="../src/command_line_interface.cpp" line="1324"/>
         <source>Cannot start voxel export. Specified folder (%1) does not exist.</source>
         <translation>Impossible de démarrer l&apos;export voxel. Le dossier spécifié (%1) n&apos;existe pas.</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="1340"/>
-        <location filename="../src/command_line_interface.cpp" line="1378"/>
+        <location filename="../src/command_line_interface.cpp" line="1349"/>
+        <location filename="../src/command_line_interface.cpp" line="1387"/>
         <source>No opencl platforms found</source>
         <translation>Aucune plateforme opencl trouvée</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="1349"/>
-        <location filename="../src/command_line_interface.cpp" line="1387"/>
+        <location filename="../src/command_line_interface.cpp" line="1358"/>
+        <location filename="../src/command_line_interface.cpp" line="1396"/>
         <source>No opencl devices found</source>
         <translation>Aucun périphérique opencl trouvé</translation>
     </message>
     <message>
-        <location filename="../src/command_line_interface.cpp" line="1358"/>
-        <location filename="../src/command_line_interface.cpp" line="1402"/>
+        <location filename="../src/command_line_interface.cpp" line="1367"/>
+        <location filename="../src/command_line_interface.cpp" line="1411"/>
         <source>Not compiled for opencl</source>
         <translation>Non compilé pour opencl</translation>
     </message>
@@ -970,102 +1006,102 @@ Note: </source>
 Note&#xa0;: </translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="226"/>
-        <location filename="../src/file_image.cpp" line="307"/>
-        <location filename="../src/file_image.cpp" line="368"/>
-        <location filename="../src/file_image.cpp" line="482"/>
-        <location filename="../src/file_image.cpp" line="592"/>
-        <location filename="../src/file_image.cpp" line="1281"/>
+        <location filename="../src/file_image.cpp" line="237"/>
+        <location filename="../src/file_image.cpp" line="318"/>
+        <location filename="../src/file_image.cpp" line="386"/>
+        <location filename="../src/file_image.cpp" line="505"/>
+        <location filename="../src/file_image.cpp" line="619"/>
+        <location filename="../src/file_image.cpp" line="1314"/>
         <source>Saving channel: %1</source>
         <translation>Enregistrement du canal&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="231"/>
+        <location filename="../src/file_image.cpp" line="242"/>
         <source>Started</source>
         <translation>Démarré</translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="235"/>
+        <location filename="../src/file_image.cpp" line="246"/>
         <source>Finished</source>
         <translation>Terminé</translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="267"/>
+        <location filename="../src/file_image.cpp" line="278"/>
         <source>Cannot create directory for image!
 </source>
         <translation>Impossible de créer le dossier pour l&apos;image&#xa0;!
 </translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="275"/>
+        <location filename="../src/file_image.cpp" line="286"/>
         <source>Directory for new image is not accessible!
 </source>
         <translation>Le dossier de la nouvelle image n&apos;est pas accessible&#xa0;!
 </translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="898"/>
+        <location filename="../src/file_image.cpp" line="931"/>
         <source>JxlEncoderCreate failed</source>
         <translation>Échec de JxlEncoderCreate</translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="940"/>
+        <location filename="../src/file_image.cpp" line="973"/>
         <source>JxlEncoderSetBasicInfo failed</source>
         <translation>Échec de JxlEncoderSetBasicInfo</translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="965"/>
+        <location filename="../src/file_image.cpp" line="998"/>
         <source>JxlEncoderSetColorEncoding failed</source>
         <translation>Échec de JxlEncoderSetColorEncoding</translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="993"/>
+        <location filename="../src/file_image.cpp" line="1026"/>
         <source>JxlEncoderAddBox failed</source>
         <translation>Échec de JxlEncoderAddBox</translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="1000"/>
+        <location filename="../src/file_image.cpp" line="1033"/>
         <source>JxlEncoderUseBoxes failed</source>
         <translation>Échec de JxlEncoderUseBoxes</translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="1033"/>
+        <location filename="../src/file_image.cpp" line="1066"/>
         <source>JxlEncoderAddImageFrame failed</source>
         <translation>Échec de JxlEncoderAddImageFrame</translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="1069"/>
+        <location filename="../src/file_image.cpp" line="1102"/>
         <source>JxlEncoderProcessOutput failed</source>
         <translation>Échec de JxlEncoderProcessOutput</translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="1081"/>
+        <location filename="../src/file_image.cpp" line="1114"/>
         <source>Can&apos;t save image to JPEG XL file!
 </source>
         <translation>Impossible d&apos;enregistrer l&apos;image dans un fichier JPEG XL&#xa0;!
 </translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="1425"/>
+        <location filename="../src/file_image.cpp" line="1471"/>
         <source>Can&apos;t save image to HDR file!
 </source>
         <translation>Impossible d&apos;enregistrer l&apos;image dans un fichier HDR&#xa0;!
 </translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="1774"/>
-        <location filename="../src/file_image.cpp" line="1840"/>
+        <location filename="../src/file_image.cpp" line="1825"/>
+        <location filename="../src/file_image.cpp" line="1891"/>
         <source>Can&apos;t save image to PNG file!
 </source>
         <translation>Impossible d&apos;enregistrer l&apos;image dans un fichier PNG&#xa0;!
 </translation>
     </message>
     <message>
-        <location filename="../src/file_image.cpp" line="2032"/>
-        <location filename="../src/file_image.cpp" line="2096"/>
-        <location filename="../src/file_image.cpp" line="2142"/>
-        <location filename="../src/file_image.cpp" line="2173"/>
-        <location filename="../src/file_image.cpp" line="2200"/>
+        <location filename="../src/file_image.cpp" line="2083"/>
+        <location filename="../src/file_image.cpp" line="2147"/>
+        <location filename="../src/file_image.cpp" line="2193"/>
+        <location filename="../src/file_image.cpp" line="2224"/>
+        <location filename="../src/file_image.cpp" line="2251"/>
         <source>Can&apos;t save image to JPEG file!
 </source>
         <translation>Impossible d&apos;enregistrer l&apos;image dans un fichier JPEG&#xa0;!
@@ -1073,157 +1109,157 @@ Note&#xa0;: </translation>
     </message>
     <message>
         <location filename="../qt/navigator_window.cpp" line="479"/>
-        <location filename="../src/interface.cpp" line="701"/>
+        <location filename="../src/interface.cpp" line="714"/>
         <source>Cannot init renderJob, see log output for more information.</source>
         <translation>Impossible d&apos;initialiser renderJob, consultez la sortie du journal pour plus d&apos;informations.</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="737"/>
+        <location filename="../src/interface.cpp" line="750"/>
         <source>Are you sure to stop this long render?</source>
         <translation>Confirmez-vous l&apos;arrêt de ce rendu long&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="739"/>
+        <location filename="../src/interface.cpp" line="752"/>
         <source>Abort?</source>
         <translation>Abandonner&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1087"/>
-        <location filename="../src/interface.cpp" line="1123"/>
+        <location filename="../src/interface.cpp" line="1102"/>
+        <location filename="../src/interface.cpp" line="1138"/>
         <source>Resetting view</source>
         <translation>Réinitialisation de la vue</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1088"/>
+        <location filename="../src/interface.cpp" line="1103"/>
         <source>Fractal size calculation</source>
         <translation>Calcul de la taille de la fractale</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1123"/>
-        <location filename="../src/interface.cpp" line="1299"/>
+        <location filename="../src/interface.cpp" line="1138"/>
+        <location filename="../src/interface.cpp" line="1314"/>
         <source>Done</source>
         <translation>Terminé</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1231"/>
-        <location filename="../src/interface.cpp" line="1241"/>
-        <location filename="../src/interface.cpp" line="1251"/>
-        <location filename="../src/interface.cpp" line="1261"/>
-        <location filename="../src/interface.cpp" line="1271"/>
-        <location filename="../src/interface.cpp" line="1281"/>
-        <location filename="../src/interface.cpp" line="1299"/>
+        <location filename="../src/interface.cpp" line="1246"/>
+        <location filename="../src/interface.cpp" line="1256"/>
+        <location filename="../src/interface.cpp" line="1266"/>
+        <location filename="../src/interface.cpp" line="1276"/>
+        <location filename="../src/interface.cpp" line="1286"/>
+        <location filename="../src/interface.cpp" line="1296"/>
+        <location filename="../src/interface.cpp" line="1314"/>
         <source>bounding box as limit</source>
         <translation>boîte englobante comme limite</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1231"/>
+        <location filename="../src/interface.cpp" line="1246"/>
         <source>Negative X Limit</source>
         <translation>Limite X négative</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1241"/>
+        <location filename="../src/interface.cpp" line="1256"/>
         <source>Negative Y Limit</source>
         <translation>Limite Y négative</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1251"/>
+        <location filename="../src/interface.cpp" line="1266"/>
         <source>Negative Z Limit</source>
         <translation>Limite Z négative</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1261"/>
+        <location filename="../src/interface.cpp" line="1276"/>
         <source>Positive X Limit</source>
         <translation>Limite X positive</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1271"/>
+        <location filename="../src/interface.cpp" line="1286"/>
         <source>Positive Y Limit</source>
         <translation>Limite Y positive</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1281"/>
+        <location filename="../src/interface.cpp" line="1296"/>
         <source>Positive Z Limit</source>
         <translation>Limite Z positive</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1320"/>
+        <location filename="../src/interface.cpp" line="1335"/>
         <source>No action</source>
         <translation>Aucune action</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1324"/>
+        <location filename="../src/interface.cpp" line="1339"/>
         <source>Move the camera</source>
         <translation>Déplacer la caméra</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1328"/>
+        <location filename="../src/interface.cpp" line="1343"/>
         <source>Set fog visibility</source>
         <translation>Définir la visibilité du brouillard</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1332"/>
+        <location filename="../src/interface.cpp" line="1347"/>
         <source>Set DOF focus</source>
         <translation>Définir la mise au point DOF</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1336"/>
+        <location filename="../src/interface.cpp" line="1351"/>
         <source>Get Julia constant</source>
         <translation>Obtenir la constante de Julia</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1345"/>
+        <location filename="../src/interface.cpp" line="1360"/>
         <source>Place light #%1</source>
         <translation>Placer la lumière n°%1</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1350"/>
+        <location filename="../src/interface.cpp" line="1365"/>
         <source>Place random light center</source>
         <translation>Placer le centre d&apos;une lumière aléatoire</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1354"/>
+        <location filename="../src/interface.cpp" line="1369"/>
         <source>Get point coordinates</source>
         <translation>Obtenir les coordonnées du point</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1358"/>
+        <location filename="../src/interface.cpp" line="1373"/>
         <source>Wrap Limits around object</source>
         <translation>Envelopper les limites autour de l&apos;objet</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1375"/>
+        <location filename="../src/interface.cpp" line="1390"/>
         <source>Place </source>
         <translation>Placer </translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1402"/>
+        <location filename="../src/interface.cpp" line="1417"/>
         <source>Are you sure to close the application?</source>
         <translation>Confirmez-vous la fermeture de l&apos;application&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1404"/>
+        <location filename="../src/interface.cpp" line="1419"/>
         <source>Quit?</source>
         <translation>Quitter&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1409"/>
+        <location filename="../src/interface.cpp" line="1424"/>
         <source>Yes, don&apos;t ask again</source>
         <translation>Oui, ne plus demander</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1466"/>
+        <location filename="../src/interface.cpp" line="1481"/>
         <source>Auto recovery</source>
         <translation>Récupération automatique</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1467"/>
+        <location filename="../src/interface.cpp" line="1482"/>
         <source>Application has not been closed properly
 Do you want to recover your latest work?</source>
         <translation>L&apos;application n&apos;a pas été fermée correctement
 Voulez-vous récupérer vos derniers travaux&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1503"/>
+        <location filename="../src/interface.cpp" line="1518"/>
         <source>In Mandelbulber 2.10 the default data structure changed for linux and MacOS:
 Instead of keeping all working folders/files in ~/.mandelbulber these are now split into&lt;ul&gt;&lt;li&gt;&lt;b&gt;.mandelbulber&lt;/b&gt; for program internal folders/files:&lt;br&gt;undo, toolbar, queue, thumbnails, mandelbulber.ini, miscellaneous meta files&lt;/li&gt;&lt;li&gt;&lt;b&gt;mandelbulber&lt;/b&gt; for user defined folders/files:&lt;br&gt;settings, images, materials, slices, animation, textures&lt;/li&gt;&lt;/ul&gt;
 Do you want to upgrade now to this new structure? Program will restart after upgrade.</source>
@@ -1232,45 +1268,45 @@ Au lieu de conserver tous les dossiers/fichiers de travail dans ~/.mandelbulber,
 Voulez-vous mettre à niveau vers cette nouvelle structure maintenant ? Le programme redémarrera après la mise à niveau.</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1513"/>
+        <location filename="../src/interface.cpp" line="1528"/>
         <source>Data folder upgrade</source>
         <translation>Mise à niveau du dossier de données</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1518"/>
+        <location filename="../src/interface.cpp" line="1533"/>
         <source>No, don&apos;t ask again</source>
         <translation>Non, ne plus demander</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1622"/>
-        <location filename="../src/interface.cpp" line="1667"/>
+        <location filename="../src/interface.cpp" line="1637"/>
+        <location filename="../src/interface.cpp" line="1682"/>
         <source>Looking for optimal DE factor</source>
         <translation>Recherche du facteur DE optimal</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1668"/>
+        <location filename="../src/interface.cpp" line="1683"/>
         <source>Percentage of wrong distance estimations: %1</source>
         <translation>Pourcentage d&apos;estimations de distance erronées&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1677"/>
-        <location filename="../src/render_image.cpp" line="541"/>
+        <location filename="../src/interface.cpp" line="1692"/>
+        <location filename="../src/render_image.cpp" line="585"/>
         <location filename="../src/render_ssao.cpp" line="208"/>
         <source>Idle</source>
         <translation>Inactif</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="1678"/>
+        <location filename="../src/interface.cpp" line="1693"/>
         <source>Optimal DE factor is: %1 which gives %2% of bad distance estimations</source>
         <translation>Le facteur DE optimal est&#xa0;: %1, ce qui donne %2 % d&apos;estimations de distance erronées</translation>
     </message>
     <message>
-        <location filename="../src/lights.cpp" line="229"/>
+        <location filename="../src/lights.cpp" line="231"/>
         <source>Positioning random lights</source>
         <translation>Positionnement des lumières aléatoires</translation>
     </message>
     <message>
-        <location filename="../src/lights.cpp" line="230"/>
+        <location filename="../src/lights.cpp" line="232"/>
         <source>Positioned light %1 of %2</source>
         <translation>Lumière %1 sur %2 positionnée</translation>
     </message>
@@ -1332,14 +1368,14 @@ Une instance de serveur mandelbulber tourne-t-elle déjà sur ce port&#xa0;?</tr
         <location filename="../src/opencl_engine.cpp" line="518"/>
         <location filename="../src/opencl_engine.cpp" line="535"/>
         <location filename="../src/opencl_engine.cpp" line="551"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="1321"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="1338"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="1354"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="1372"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="1390"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="348"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="362"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="376"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="1327"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="1344"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="1360"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="1378"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="1396"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="354"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="368"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="382"/>
         <location filename="../src/opencl_hardware.cpp" line="258"/>
         <source>OpenCL %1 cannot be created!</source>
         <translation>Impossible de créer %1 OpenCL&#xa0;!</translation>
@@ -1366,19 +1402,19 @@ Une instance de serveur mandelbulber tourne-t-elle déjà sur ce port&#xa0;?</tr
     </message>
     <message>
         <location filename="../src/opencl_engine.cpp" line="561"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="1400"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="1406"/>
         <source>OpenCL context is not ready</source>
         <translation>Le contexte OpenCL n&apos;est pas prêt</translation>
     </message>
     <message>
         <location filename="../src/opencl_engine.cpp" line="611"/>
         <location filename="../src/opencl_engine.cpp" line="635"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2693"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2716"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2738"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2760"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2782"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="395"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2719"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2742"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2764"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2786"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2808"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="401"/>
         <source>Cannot enqueue writing OpenCL %1</source>
         <translation>Impossible de mettre en file d&apos;attente l&apos;écriture OpenCL %1</translation>
     </message>
@@ -1413,17 +1449,17 @@ Le calcul a probablement duré trop longtemps et a déclenché une erreur de dé
         <location filename="../src/opencl_engine.cpp" line="736"/>
         <location filename="../src/opencl_engine_render_dof_phase1.cpp" line="162"/>
         <location filename="../src/opencl_engine_render_dof_phase2.cpp" line="165"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2578"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2591"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2603"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2604"/>
         <location filename="../src/opencl_engine_render_fractal.cpp" line="2617"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2632"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2646"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2629"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2643"/>
         <location filename="../src/opencl_engine_render_fractal.cpp" line="2658"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2669"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="414"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="424"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="444"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2672"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2684"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2695"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="420"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="430"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="450"/>
         <location filename="../src/opencl_engine_render_post_filter.cpp" line="204"/>
         <location filename="../src/opencl_engine_render_ssao.cpp" line="166"/>
         <source>Cannot set OpenCL argument for %1</source>
@@ -1468,7 +1504,7 @@ Le calcul a probablement duré trop longtemps et a déclenché une erreur de dé
     <message>
         <location filename="../src/opencl_engine_render_dof_phase1.cpp" line="184"/>
         <location filename="../src/opencl_engine_render_dof_phase2.cpp" line="199"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2817"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2843"/>
         <location filename="../src/opencl_engine_render_post_filter.cpp" line="238"/>
         <location filename="../src/opencl_engine_render_ssao.cpp" line="199"/>
         <location filename="../src/opencl_worker_thread.cpp" line="256"/>
@@ -1481,135 +1517,135 @@ Le calcul a probablement duré trop longtemps et a déclenché une erreur de dé
         <translation>Impossible de terminer le rendu DOF</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="635"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="97"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="641"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="98"/>
         <source>Custom formula %1 has missing function name CustomIteration()!</source>
         <translation>La formule personnalisée %1 omet le nom de fonction CustomIteration()&#xa0;!</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="1321"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="1338"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="348"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="1327"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="1344"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="354"/>
         <source>buffer for constants</source>
         <translation>tampon pour les constantes</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="1354"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="362"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="1360"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="368"/>
         <source>buffer for variable data</source>
         <translation>tampon pour les données variables</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="1372"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="1378"/>
         <source>buffer for texture data</source>
         <translation>tampon pour les données de texture</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="1391"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="1397"/>
         <source>buffer for perlin noise seeds</source>
         <translation>tampon pour les graines de bruit de Perlin</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2578"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="424"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2604"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="430"/>
         <source>input inOut</source>
         <translation>input inOut</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2591"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2617"/>
         <source>input texture data</source>
         <translation>données de texture d&apos;entrée</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2603"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="414"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2629"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="420"/>
         <source>constant inOut</source>
         <translation>constant inOut</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2617"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2643"/>
         <source>constant mesh inOut</source>
         <translation>constant mesh inOut</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2632"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2658"/>
         <source>background image</source>
         <translation>image de fond</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2646"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2738"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2747"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2672"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2764"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2773"/>
         <source>perlin noise seeds</source>
         <translation>graines de bruit de Perlin</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2658"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="444"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2684"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="450"/>
         <source>random seed</source>
         <translation>graine aléatoire</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2670"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2696"/>
         <source>pointToCalculateDistance</source>
         <translation>pointToCalculateDistance</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2693"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2702"/>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="395"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2719"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2728"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="401"/>
         <source>input buffers</source>
         <translation>tampons d&apos;entrée</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2702"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2725"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2747"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2769"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2791"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2728"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2751"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2773"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2795"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2817"/>
         <source>Cannot finish writing OpenCL %1</source>
         <translation>Impossible de terminer l&apos;écriture OpenCL %1</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2716"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2725"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2742"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2751"/>
         <source>input texture buffers</source>
         <translation>tampons de texture d&apos;entrée</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2760"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2769"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2786"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2795"/>
         <source>constant buffers</source>
         <translation>tampons de constantes</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2783"/>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2792"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2809"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2818"/>
         <source>constant mesh export buffers</source>
         <translation>tampons d&apos;export de maillage constant</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="376"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="382"/>
         <source>buffer for render data</source>
         <translation>tampon pour les données de rendu</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="434"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="440"/>
         <source>Cannot write OpenCL %1</source>
         <translation>Impossible d&apos;écrire OpenCL %1</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="434"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="440"/>
         <source>render data</source>
         <translation>données de rendu</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="460"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="466"/>
         <source>Cannot enqueue OpenCL rendering jobs. Error %1</source>
         <translation>Impossible de mettre en file d&apos;attente les tâches de rendu OpenCL. Erreur %1</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="469"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="475"/>
         <source>Cannot finish rendering nebula</source>
         <translation>Impossible de terminer le rendu de la nébuleuse</translation>
     </message>
@@ -1661,7 +1697,7 @@ Le calcul a probablement duré trop longtemps et a déclenché une erreur de dé
     <message>
         <location filename="../src/opencl_hardware.cpp" line="462"/>
         <source>No OpenCL device is selected.</source>
-        <translation>Aucun périphérique OpenCL n'est sélectionné.</translation>
+        <translation>Aucun périphérique OpenCL n&apos;est sélectionné.</translation>
     </message>
     <message>
         <location filename="../src/opencl_hardware.cpp" line="463"/>
@@ -1719,41 +1755,41 @@ Le calcul a probablement duré trop longtemps et a déclenché une erreur de dé
         <translation>Aucun élément de file d&apos;attente à rendre</translation>
     </message>
     <message>
-        <location filename="../src/render_image.cpp" line="161"/>
-        <location filename="../src/render_job.cpp" line="403"/>
+        <location filename="../src/render_image.cpp" line="162"/>
+        <location filename="../src/render_job.cpp" line="412"/>
         <source>Rendering image</source>
         <translation>Rendu de l&apos;image</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="180"/>
-        <location filename="../src/render_job.cpp" line="349"/>
+        <location filename="../src/render_job.cpp" line="189"/>
+        <location filename="../src/render_job.cpp" line="358"/>
         <source>Initialization</source>
         <translation>Initialisation</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="180"/>
+        <location filename="../src/render_job.cpp" line="189"/>
         <source>Setting up image buffers</source>
         <translation>Configuration des tampons d&apos;image</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="349"/>
+        <location filename="../src/render_job.cpp" line="358"/>
         <source>Loading textures</source>
         <translation>Chargement des textures</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="403"/>
+        <location filename="../src/render_job.cpp" line="412"/>
         <source>Starting rendering of image</source>
         <translation>Démarrage du rendu de l&apos;image</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="1311"/>
-        <location filename="../src/render_job.cpp" line="1420"/>
+        <location filename="../src/render_job.cpp" line="1329"/>
+        <location filename="../src/render_job.cpp" line="1448"/>
         <source>Not enough free memory in OpenCL device to render SSAO effect!</source>
         <translation>Mémoire libre insuffisante dans le périphérique OpenCL pour rendre l&apos;effet SSAO&#xa0;!</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="1453"/>
-        <location filename="../src/render_job.cpp" line="1480"/>
+        <location filename="../src/render_job.cpp" line="1488"/>
+        <location filename="../src/render_job.cpp" line="1515"/>
         <source>You cannot apply changes during rendering. You will do this after rendering.</source>
         <translation>Vous ne pouvez pas appliquer de modifications pendant le rendu. Faites-le après le rendu.</translation>
     </message>
@@ -1803,109 +1839,136 @@ Le calcul a probablement duré trop longtemps et a déclenché une erreur de dé
         <translation>Impossible de charger les paramètres depuis le presse-papiers&#xa0;!</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="855"/>
+        <location filename="../src/render_window_menu.cpp" line="869"/>
         <source>Settings saved to clipboard</source>
         <translation>Paramètres enregistrés dans le presse-papiers</translation>
     </message>
     <message>
-        <location filename="../src/render_window_slots.cpp" line="486"/>
+        <location filename="../src/render_window_slots.cpp" line="487"/>
         <source>Toolbar settings: </source>
         <translation>Paramètres de la barre d&apos;outils&#xa0;: </translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="593"/>
+        <location filename="../src/settings.cpp" line="592"/>
         <source>It&apos;s not valid Mandelbulber settings file. No header</source>
         <translation>Fichier de paramètres Mandelbulber invalide. En-tête absent</translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="598"/>
+        <location filename="../src/settings.cpp" line="597"/>
         <source>It&apos;s not valid Mandelbulber settings file. Wrong header</source>
         <translation>Fichier de paramètres Mandelbulber invalide. En-tête incorrect</translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="604"/>
+        <location filename="../src/settings.cpp" line="603"/>
         <source>It&apos;s not valid Mandelbulber settings file. No information about version of file</source>
         <translation>Fichier de paramètres Mandelbulber invalide. Aucune information sur la version du fichier</translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="613"/>
+        <location filename="../src/settings.cpp" line="612"/>
         <source>It&apos;s not valid Mandelbulber settings file. Wrong file version number</source>
         <translation>Fichier de paramètres Mandelbulber invalide. Numéro de version incorrect</translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="616"/>
+        <location filename="../src/settings.cpp" line="615"/>
         <source>File was saved in newer version of Mandelbulber
 File version: </source>
         <translation>Le fichier a été enregistré dans une version plus récente de Mandelbulber
 Version du fichier&#xa0;: </translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="635"/>
+        <location filename="../src/settings.cpp" line="634"/>
         <source>It&apos;s not valid Mandelbulber settings file. Format not specified in the header</source>
         <translation>Fichier de paramètres Mandelbulber invalide. Format non spécifié dans l&apos;en-tête</translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="895"/>
-        <location filename="../src/settings.cpp" line="944"/>
+        <location filename="../src/settings.cpp" line="873"/>
+        <location filename="../src/settings.cpp" line="985"/>
         <source>Error in settings file. Line: </source>
         <translation>Erreur dans le fichier de paramètres. Ligne&#xa0;: </translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="905"/>
-        <location filename="../src/settings.cpp" line="953"/>
+        <location filename="../src/settings.cpp" line="883"/>
+        <location filename="../src/settings.cpp" line="916"/>
+        <location filename="../src/settings.cpp" line="928"/>
+        <location filename="../src/settings.cpp" line="994"/>
         <source>Too many errors in settings file</source>
         <translation>Trop d&apos;erreurs dans le fichier de paramètres</translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="1119"/>
-        <location filename="../src/settings.cpp" line="1144"/>
-        <location filename="../src/settings.cpp" line="1177"/>
-        <location filename="../src/settings.cpp" line="1221"/>
+        <location filename="../src/settings.cpp" line="976"/>
+        <source>Animation import: dropped audio-modulation key </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/settings.cpp" line="1154"/>
+        <location filename="../src/settings.cpp" line="1179"/>
+        <location filename="../src/settings.cpp" line="1212"/>
+        <location filename="../src/settings.cpp" line="1256"/>
         <source>Unknown parameter: </source>
         <translation>Paramètre inconnu&#xa0;: </translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="1234"/>
+        <location filename="../src/settings.cpp" line="1269"/>
         <source>Missing value for parameter %1</source>
         <translation>Valeur manquante pour le paramètre %1</translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="1300"/>
+        <location filename="../src/settings.cpp" line="1436"/>
         <source>Missing column &apos;frame&apos; in the list of animation frames</source>
         <translation>Colonne «frame» manquante dans la liste des images d&apos;animation</translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="1308"/>
+        <location filename="../src/settings.cpp" line="1449"/>
         <source>Missing column &apos;framesPerKeyframe&apos; in the list of animation frames</source>
         <translation>Colonne «framesPerKeyframe» manquante dans la liste des images d&apos;animation</translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="1406"/>
+        <location filename="../src/settings.cpp" line="1648"/>
+        <source>Animation import: column conflicts for destination </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/settings.cpp" line="1690"/>
         <source>Unknown parameter in animation frames: </source>
         <translation>Paramètre inconnu dans les images d&apos;animation&#xa0;: </translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="1412"/>
-        <source>No valid list of parameters for animation frames</source>
-        <translation>Aucune liste valide de paramètres pour les images d&apos;animation</translation>
+        <location filename="../src/settings.cpp" line="1982"/>
+        <source>Animation import: interpolation row size does not match the column count, morph types left at defaults</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="1449"/>
+        <location filename="../src/settings.cpp" line="2033"/>
+        <source>Animation import: dropped legacy animation tracks: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/settings.cpp" line="2039"/>
+        <source>Some animated parameters of this old settings file have no counterpart in the objects tree and were dropped from the animation:
+</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No valid list of parameters for animation frames</source>
+        <translation type="vanished">Aucune liste valide de paramètres pour les images d&apos;animation</translation>
+    </message>
+    <message>
+        <location filename="../src/settings.cpp" line="1961"/>
         <source>Interpolation row is allowed only in the keyframes section</source>
         <translation>La ligne d&apos;interpolation n&apos;est autorisée que dans la section des images clés</translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="1482"/>
+        <location filename="../src/settings.cpp" line="1976"/>
         <source>Wrong number of interpolation columns</source>
         <translation>Nombre de colonnes d&apos;interpolation incorrect</translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="1571"/>
+        <location filename="../src/settings.cpp" line="1771"/>
         <source>Missing frame no </source>
         <translation>Image manquante n° </translation>
     </message>
     <message>
-        <location filename="../src/settings.cpp" line="1576"/>
+        <location filename="../src/settings.cpp" line="1750"/>
         <source>Wrong number of columns</source>
         <translation>Nombre de colonnes incorrect</translation>
     </message>
@@ -1939,8 +2002,8 @@ Version du fichier&#xa0;: </translation>
         <translation>Plus rien à rétablir</translation>
     </message>
     <message>
-        <location filename="../qt/audio_selector.cpp" line="401"/>
-        <location filename="../qt/audio_selector.cpp" line="432"/>
+        <location filename="../qt/audio_selector.cpp" line="402"/>
+        <location filename="../qt/audio_selector.cpp" line="433"/>
         <source>%1 / %2</source>
         <translation>%1 / %2</translation>
     </message>
@@ -2267,7 +2330,7 @@ Vider maintenant ?</translation>
         <location filename="../src/audio_track_collection.cpp" line="233"/>
         <source>Can&apos;t load audio file for animation by sound!
 </source>
-        <translation>Impossible de charger le fichier audio pour l'animation par le son !
+        <translation>Impossible de charger le fichier audio pour l&apos;animation par le son !
 </translation>
     </message>
 </context>
@@ -2689,7 +2752,7 @@ Vider maintenant ?</translation>
     <message>
         <location filename="../qt/render_window.ui" line="1377"/>
         <location filename="../qt/ui_render_window.h" line="1198"/>
-        <location filename="../src/interface.cpp" line="178"/>
+        <location filename="../src/interface.cpp" line="179"/>
         <source>About &amp;User Manual</source>
         <translation>À propos du manuel &amp;utilisateur</translation>
     </message>
@@ -2940,24 +3003,24 @@ Vider maintenant ?</translation>
         <translation>Navigateur de vignettes...</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="176"/>
+        <location filename="../src/interface.cpp" line="177"/>
         <source>Info &amp;Qt</source>
         <translation>Infos &amp;Qt</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="180"/>
+        <location filename="../src/interface.cpp" line="181"/>
         <source>&amp;Info Mandelbulber</source>
         <translation>&amp;Infos Mandelbulber</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="182"/>
+        <location filename="../src/interface.cpp" line="183"/>
         <source>Info &amp;Third Party</source>
         <translation>Infos des composants &amp;tiers</translation>
     </message>
     <message>
         <location filename="../src/render_window_menu.cpp" line="69"/>
         <location filename="../src/render_window_menu.cpp" line="470"/>
-        <location filename="../src/render_window_menu.cpp" line="820"/>
+        <location filename="../src/render_window_menu.cpp" line="834"/>
         <source>Fractals (*.txt *.fract)</source>
         <translation>Fractales (*.txt *.fract)</translation>
     </message>
@@ -3011,7 +3074,7 @@ Vider maintenant ?</translation>
     </message>
     <message>
         <location filename="../src/render_window_menu.cpp" line="225"/>
-        <location filename="../src/render_window_menu.cpp" line="826"/>
+        <location filename="../src/render_window_menu.cpp" line="840"/>
         <source>Save settings...</source>
         <translation>Enregistrer les paramètres...</translation>
     </message>
@@ -3332,7 +3395,7 @@ Vider maintenant ?</translation>
     <message>
         <location filename="../src/render_window_menu.cpp" line="662"/>
         <location filename="../src/render_window_menu.cpp" line="730"/>
-        <location filename="../src/render_window_menu.cpp" line="763"/>
+        <location filename="../src/render_window_menu.cpp" line="770"/>
         <source>PNG images (*.png)</source>
         <translation>Images PNG (*.png)</translation>
     </message>
@@ -3359,47 +3422,47 @@ Vider maintenant ?</translation>
     <message>
         <location filename="../src/render_window_menu.cpp" line="703"/>
         <location filename="../src/render_window_menu.cpp" line="734"/>
-        <location filename="../src/render_window_menu.cpp" line="767"/>
+        <location filename="../src/render_window_menu.cpp" line="774"/>
         <source>Save image to %1 file...</source>
         <translation>Enregistrer l&apos;image dans le fichier %1...</translation>
     </message>
     <message>
         <location filename="../src/render_window_menu.cpp" line="741"/>
-        <location filename="../src/render_window_menu.cpp" line="752"/>
-        <location filename="../src/render_window_menu.cpp" line="774"/>
-        <location filename="../src/render_window_menu.cpp" line="785"/>
+        <location filename="../src/render_window_menu.cpp" line="759"/>
+        <location filename="../src/render_window_menu.cpp" line="781"/>
+        <location filename="../src/render_window_menu.cpp" line="799"/>
         <source>Saving %1 image</source>
         <translation>Enregistrement de l&apos;image %1</translation>
     </message>
     <message>
         <location filename="../src/render_window_menu.cpp" line="742"/>
-        <location filename="../src/render_window_menu.cpp" line="775"/>
+        <location filename="../src/render_window_menu.cpp" line="782"/>
         <source>Saving image started</source>
         <translation>Enregistrement de l&apos;image commencé</translation>
     </message>
     <message>
-        <location filename="../src/render_window_menu.cpp" line="753"/>
-        <location filename="../src/render_window_menu.cpp" line="786"/>
+        <location filename="../src/render_window_menu.cpp" line="760"/>
+        <location filename="../src/render_window_menu.cpp" line="800"/>
         <source>Saving image finished</source>
         <translation>Enregistrement de l&apos;image terminé</translation>
     </message>
     <message>
-        <location filename="../src/render_window_slots.cpp" line="645"/>
+        <location filename="../src/render_window_slots.cpp" line="646"/>
         <source>Add window settings</source>
         <translation>Ajouter les paramètres de fenêtre</translation>
     </message>
     <message>
-        <location filename="../src/render_window_slots.cpp" line="646"/>
+        <location filename="../src/render_window_slots.cpp" line="647"/>
         <source>Enter a name for the new window settings</source>
         <translation>Saisissez un nom pour les nouveaux paramètres de fenêtre</translation>
     </message>
     <message>
-        <location filename="../src/render_window_slots.cpp" line="707"/>
+        <location filename="../src/render_window_slots.cpp" line="708"/>
         <source>Remove window settings</source>
         <translation>Supprimer les paramètres de fenêtre</translation>
     </message>
     <message>
-        <location filename="../src/render_window_slots.cpp" line="708"/>
+        <location filename="../src/render_window_slots.cpp" line="709"/>
         <source>Select window setting to remove</source>
         <translation>Sélectionnez le paramètre de fenêtre à supprimer</translation>
     </message>
@@ -3570,304 +3633,314 @@ autour de l&apos;objet</translation>
     <name>cAudioSelector</name>
     <message>
         <location filename="../qt/audio_selector.ui" line="14"/>
-        <location filename="../qt/ui_audio_selector.h" line="530"/>
+        <location filename="../qt/ui_audio_selector.h" line="547"/>
         <source>Form</source>
         <translation>Form</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="24"/>
-        <location filename="../qt/ui_audio_selector.h" line="532"/>
+        <location filename="../qt/ui_audio_selector.h" line="549"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Load audio from file.&lt;/p&gt;&lt;p&gt;Parameter values can be animated in response to the input from audio files.&lt;/p&gt;&lt;p&gt;The following formats are supported:&lt;/p&gt;&lt;p&gt;- *.wav (wave form audio format)&lt;/p&gt;&lt;p&gt;- *.ogg (Ogg Vorbis)&lt;/p&gt;&lt;p&gt;- *.flac (Free Lossless Audio Format)&lt;/p&gt;&lt;p&gt;- *.mp3 (MPEG II Audio Layer 3) - supported only under Linux&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Charger l&apos;audio depuis un fichier.&lt;/p&gt;&lt;p&gt;Les valeurs des paramètres peuvent être animées en réponse à l&apos;entrée des fichiers audio.&lt;/p&gt;&lt;p&gt;Les formats suivants sont pris en charge :&lt;/p&gt;&lt;p&gt;- *.wav (format audio wave form)&lt;/p&gt;&lt;p&gt;- *.ogg (Ogg Vorbis)&lt;/p&gt;&lt;p&gt;- *.flac (Free Lossless Audio Format)&lt;/p&gt;&lt;p&gt;- *.mp3 (MPEG II Audio Layer 3) - pris en charge uniquement sous Linux&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="27"/>
-        <location filename="../qt/ui_audio_selector.h" line="534"/>
+        <location filename="../qt/ui_audio_selector.h" line="551"/>
         <source>Select audio file</source>
         <translation>Sélectionner un fichier audio</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="38"/>
-        <location filename="../qt/ui_audio_selector.h" line="536"/>
+        <location filename="../qt/ui_audio_selector.h" line="553"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;path to audio file&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;chemin vers le fichier audio&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="50"/>
-        <location filename="../qt/ui_audio_selector.h" line="539"/>
+        <location filename="../qt/ui_audio_selector.h" line="556"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Play loaded audio track&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lire la piste audio chargée&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="53"/>
-        <location filename="../qt/ui_audio_selector.h" line="541"/>
+        <location filename="../qt/ui_audio_selector.h" line="558"/>
         <source>Play sound</source>
         <translation>Lire le son</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="64"/>
-        <location filename="../qt/ui_audio_selector.h" line="543"/>
+        <location filename="../qt/ui_audio_selector.h" line="560"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stop playing audio track&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Arrêter la lecture de la piste audio&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="67"/>
-        <location filename="../qt/ui_audio_selector.h" line="545"/>
+        <location filename="../qt/ui_audio_selector.h" line="562"/>
         <source>Stop</source>
         <translation>Arrêter</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="80"/>
-        <location filename="../qt/ui_audio_selector.h" line="547"/>
+        <location filename="../qt/ui_audio_selector.h" line="564"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Remove audio track from animation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Retirer la piste audio de l&apos;animation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="83"/>
-        <location filename="../qt/ui_audio_selector.h" line="549"/>
+        <location filename="../qt/ui_audio_selector.h" line="566"/>
         <source>Delete audio track</source>
         <translation>Supprimer la piste audio</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="94"/>
-        <location filename="../qt/ui_audio_selector.h" line="551"/>
+        <location filename="../qt/ui_audio_selector.h" line="568"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables Animation by Sound, which uses digital data from audio files to adjust parameter values obtained from the keyframe animation table.&lt;/p&gt;&lt;p&gt;The change in a parameter value can be in response to either the amplitude or the pitch of the sound sampled at each frame (independent from keyframes.)&lt;/p&gt;&lt;p&gt;There are two types of parameters in this program.&#xa0;&#xa0; The first type can have negative values entered, the second type&#xa0; cannot. &lt;span style=&quot; text-decoration: underline;&quot;&gt;It is important&lt;/span&gt; when animating a parameter of the second type, that the functions and settings used do not result in a negative number.&lt;/p&gt;&lt;p&gt;Animation by Sound can be used in combination with animation from the Keyframe table. &lt;/p&gt;&lt;p&gt;Example:&lt;/p&gt;&lt;p&gt;An object can be moving in a linear direction in respect to the keyframe animation table calculation, and at the same time have this movement responding to the audio.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active l&apos;animation par le son, qui utilise les données numériques des fichiers audio pour ajuster les valeurs des paramètres issus du tableau d&apos;animation par images clés.&lt;/p&gt;&lt;p&gt;Le changement d&apos;une valeur de paramètre peut répondre soit à l&apos;amplitude soit à la hauteur du son échantillonné à chaque image (indépendant des images clés.)&lt;/p&gt;&lt;p&gt;Il existe deux types de paramètres dans ce programme. Le premier type peut recevoir des valeurs négatives, le second type ne le peut pas. &lt;span style=&quot; text-decoration: underline;&quot;&gt;Il est important&lt;/span&gt;  lors de l&apos;animation d&apos;un paramètre du second type, que les fonctions et réglages utilisés ne produisent pas un nombre négatif.&lt;/p&gt;&lt;p&gt;L&apos;animation par le son peut être combinée avec l&apos;animation issue du tableau d&apos;images clés. &lt;/p&gt;&lt;p&gt;Example:&lt;/p&gt;&lt;p&gt;Un objet peut se déplacer dans une direction linéaire par rapport au calcul du tableau d&apos;animation par images clés, tout en ayant ce mouvement répondant à l&apos;audio.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="97"/>
-        <location filename="../qt/ui_audio_selector.h" line="553"/>
+        <location filename="../qt/ui_audio_selector.h" line="570"/>
         <source>Enable animation by so&amp;und</source>
         <translation>Activer l&apos;animation par le &amp;son</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="123"/>
-        <location filename="../qt/ui_audio_selector.h" line="554"/>
+        <location filename="../qt/ui_audio_selector.h" line="571"/>
         <source>Bandwidth:</source>
         <translation>Largeur de bande&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="130"/>
-        <location filename="../qt/ui_audio_selector.h" line="556"/>
+        <location filename="../qt/ui_audio_selector.h" line="573"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The value of animation of a parameter, is the sum of the &lt;span style=&quot; text-decoration: underline;&quot;&gt;sound value&lt;/span&gt; added to the &lt;span style=&quot; text-decoration: underline;&quot;&gt;parameter value&lt;/span&gt; (from the keyframe animation table): &lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;animation = parameter_value + sound * addition factor &lt;/span&gt;&lt;span style=&quot; font-weight:400; font-style:italic;&quot;&gt;+ parameter_value * &lt;/span&gt;&lt;span style=&quot; font-weight:400; font-style:italic;&quot;&gt;multiplication_factor * sound&lt;/span&gt;&lt;span style=&quot; font-weight:400; font-style:italic;&quot;&gt;;&lt;/span&gt;&lt;/p&gt;&lt;p&gt;where:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;sound&lt;/span&gt; - effect of average amplitude or pitch of the selected range of sound frequencies. It is calculated as a value from 0 to 1, ( 0 = silent , 1 = maximum.) &lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;parameter value &lt;/span&gt;- from keyframe animation calculations.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;animation&lt;/span&gt; - value of the parameter value after the sound has been applied.&lt;/p&gt;&lt;p&gt;To get subtraction of the sound value from parameter value, use &lt;span style=&quot; font-style:italic;&quot;&gt;Negative influence&lt;/span&gt; option.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La valeur d&apos;animation d&apos;un paramètre est la somme des &lt;span style=&quot; text-decoration: underline;&quot;&gt;valeur sonore&lt;/span&gt; ajouté au &lt;span style=&quot; text-decoration: underline;&quot;&gt;valeur du paramètre&lt;/span&gt; (depuis le tableau d&apos;animation par images clés) : &lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;animation = parameter_value + sound * addition factor &lt;/span&gt;&lt;span style=&quot; font-weight:400; font-style:italic;&quot;&gt;+ parameter_value * &lt;/span&gt;&lt;span style=&quot; font-weight:400; font-style:italic;&quot;&gt;multiplication_factor * sound&lt;/span&gt;&lt;span style=&quot; font-weight:400; font-style:italic;&quot;&gt;;&lt;/span&gt;&lt;/p&gt;&lt;p&gt;where:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;sound&lt;/span&gt; - effet de l&apos;amplitude ou hauteur moyenne de la plage sélectionnée de fréquences sonores. Calculée comme une valeur de 0 à 1, (0 = silencieux, 1 = maximum.) &lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;valeur du paramètre &lt;/span&gt;- issu des calculs d&apos;animation par images clés.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;animation&lt;/span&gt; - la valeur du paramètre après application du son.&lt;/p&gt;&lt;p&gt;Pour obtenir une soustraction de la valeur sonore à la valeur du paramètre, utilisez &lt;span style=&quot; font-style:italic;&quot;&gt;Influence négative&lt;/span&gt; option.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="143"/>
-        <location filename="../qt/ui_audio_selector.h" line="560"/>
+        <location filename="../qt/ui_audio_selector.h" line="577"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Changes the way the sound is calculated.&lt;/p&gt;&lt;p&gt;If the mode is disabled, then the sound is calculated from the average amplitude of the selected sound frequencies.&lt;/p&gt;&lt;p&gt;When it is enabled, then the sound  is calculated from the average pitch of the selected sound frequencies.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Change la façon dont le son est calculé.&lt;/p&gt;&lt;p&gt;Si le mode est désactivé, le son est calculé à partir de l&apos;amplitude moyenne des fréquences sonores sélectionnées.&lt;/p&gt;&lt;p&gt;Quand il est activé, le son est calculé à partir de la hauteur moyenne des fréquences sonores sélectionnées.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="146"/>
-        <location filename="../qt/ui_audio_selector.h" line="562"/>
+        <location filename="../qt/ui_audio_selector.h" line="579"/>
         <source>Sound pitch mode</source>
         <translation>Mode de hauteur du son</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="153"/>
-        <location filename="../qt/ui_audio_selector.h" line="563"/>
+        <location filename="../qt/ui_audio_selector.h" line="580"/>
         <source>Multiplication factor</source>
         <translation>Facteur multiplicatif</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="166"/>
-        <location filename="../qt/ui_audio_selector.h" line="565"/>
+        <location filename="../qt/ui_audio_selector.h" line="582"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frequency of sound which will be used to calculate animation.&lt;/p&gt;&lt;p&gt;This frequency is shown on the &amp;quot;Frequency spectrum&amp;quot; chart.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fréquence du son qui sera utilisée pour calculer l&apos;animation.&lt;/p&gt;&lt;p&gt;Cette fréquence est affichée sur le graphique « Spectre de fréquence ».&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="200"/>
-        <location filename="../qt/ui_audio_selector.h" line="570"/>
+        <location filename="../qt/ui_audio_selector.h" line="587"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Changes direction of influence of the sound value.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;animation = parameter_value / (1 + multiplication_factor * sound) - (addition_factor * sound);&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Note: multiplication_factor  scales the denominator in this function.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Change le sens de l&apos;influence de la valeur sonore.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;animation = parameter_value / (1 + multiplication_factor * sound) - (addition_factor * sound);&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Remarque : multiplication_factor met à l&apos;échelle le dénominateur de cette fonction.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="203"/>
-        <location filename="../qt/ui_audio_selector.h" line="572"/>
+        <location filename="../qt/ui_audio_selector.h" line="589"/>
         <source>Negative influence</source>
         <translation>Influence négative</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="216"/>
-        <location filename="../qt/ui_audio_selector.h" line="574"/>
+        <location filename="../qt/ui_audio_selector.h" line="591"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Width of the band of frequencies used to calculate the sound value effect on an animation.&lt;/p&gt;&lt;p&gt;Selected bandwidth is shown on the &amp;quot;Frequency spectrum&amp;quot; chart.&lt;/p&gt;&lt;p&gt;If the bandwidth is wide, then the sound value will be calculated from the average amplitude of the selected frequencies.&lt;/p&gt;&lt;p&gt;If the bandwidth is set to the maximum value, then the sound value will be calculated from the amplitude of the sound.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Largeur de la bande de fréquences utilisée pour calculer l&apos;effet de la valeur sonore sur une animation.&lt;/p&gt;&lt;p&gt;La largeur de bande sélectionnée est affichée sur le graphique « Spectre de fréquence ».&lt;/p&gt;&lt;p&gt;Si la largeur de bande est large, la valeur sonore sera calculée à partir de l&apos;amplitude moyenne des fréquences sélectionnées.&lt;/p&gt;&lt;p&gt;Si la largeur de bande est réglée au maximum, la valeur sonore sera calculée à partir de l&apos;amplitude du son.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="244"/>
-        <location filename="../qt/ui_audio_selector.h" line="578"/>
+        <location filename="../qt/ui_audio_selector.h" line="595"/>
         <source>Frequency of interest:</source>
         <translation>Fréquence d&apos;intérêt&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="251"/>
-        <location filename="../qt/ui_audio_selector.h" line="579"/>
+        <location filename="../qt/ui_audio_selector.h" line="596"/>
         <source>Addition factor</source>
         <translation>Facteur additif</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="258"/>
-        <location filename="../qt/ui_audio_selector.h" line="581"/>
+        <location filename="../qt/ui_audio_selector.h" line="598"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The value of animation of a parameter, is the sum of the &lt;span style=&quot; text-decoration: underline;&quot;&gt;sound value&lt;/span&gt; added to the &lt;span style=&quot; text-decoration: underline;&quot;&gt;parameter value&lt;/span&gt; (from the keyframe animation table): &lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;animation =&lt;/span&gt;&lt;span style=&quot; font-weight:600;&quot;&gt; parameter_value + parameter_value * multiplication_factor * sound&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; + &lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;sound * addition factor&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;;&lt;/span&gt;&lt;/p&gt;&lt;p&gt;where:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;sound&lt;/span&gt; - average amplitude or pitch of the selected range of sound frequencies. It is calculated as a value from 0 to 1, ( 0 = silent&#xa0;, 1 = maximum.) &lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;parameter value &lt;/span&gt;- from keyframe animation calculations.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;animation&lt;/span&gt; - value of the parameter value after the sound_value has been added.&lt;/p&gt;&lt;p&gt;Note: when only multiplication factor is used (i.e. addition_factor is close to zero), it is guaranteed that &lt;span style=&quot; font-style:italic;&quot;&gt;sound&lt;/span&gt; will not modify the sign of animated parameter value. &lt;/p&gt;&lt;p&gt;Note: multiplication_factor operates differently in Negative Influence mode function. There it is used as division instead of multiplication.      Negative Influence mode function:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;animation =&lt;/span&gt;&lt;span style=&quot; font-weight:600;&quot;&gt; parameter_value / (1.0 + multiplication_factor * sound)&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; + sound * addition factor;&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La valeur d&apos;animation d&apos;un paramètre est la somme des &lt;span style=&quot; text-decoration: underline;&quot;&gt;valeur sonore&lt;/span&gt; ajouté au &lt;span style=&quot; text-decoration: underline;&quot;&gt;valeur du paramètre&lt;/span&gt; (depuis le tableau d&apos;animation par images clés) : &lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;animation =&lt;/span&gt;&lt;span style=&quot; font-weight:600;&quot;&gt; parameter_value + parameter_value * multiplication_factor * sound&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; + &lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;sound * addition factor&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;;&lt;/span&gt;&lt;/p&gt;&lt;p&gt;where:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;sound&lt;/span&gt; - amplitude ou hauteur moyenne de la plage sélectionnée de fréquences sonores. Calculée comme une valeur de 0 à 1, (0 = silencieux, 1 = maximum.) &lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;valeur du paramètre &lt;/span&gt;- issu des calculs d&apos;animation par images clés.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;animation&lt;/span&gt; - la valeur du paramètre après addition de la valeur sonore.&lt;/p&gt;&lt;p&gt;Remarque : quand seul le multiplicateur est utilisé (c.-à-d. addition_factor proche de zéro), il est garanti que &lt;span style=&quot; font-style:italic;&quot;&gt;sound&lt;/span&gt; ne modifiera pas le signe de la valeur du paramètre animé. &lt;/p&gt;&lt;p&gt;Remarque : multiplication_factor fonctionne différemment dans la fonction du mode d&apos;influence négative. Il y est utilisé comme division au lieu de multiplication. Fonction du mode d&apos;influence négative :&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;animation =&lt;/span&gt;&lt;span style=&quot; font-weight:600;&quot;&gt; parameter_value / (1.0 + multiplication_factor * sound)&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; + sound * addition factor;&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="265"/>
-        <location filename="../qt/ui_audio_selector.h" line="584"/>
+        <location filename="../qt/ui_audio_selector.h" line="601"/>
         <source>Sound delay (frames)</source>
         <translation>Délai du son (images)</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="293"/>
-        <location filename="../qt/ui_audio_selector.h" line="586"/>
+        <location filename="../qt/ui_audio_selector.h" line="603"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This option enables the binary filter.&lt;/p&gt;&lt;p&gt;The addition of the sound value to the parameter value is triggered when the sound rises above the threshold and ceases when the sound drops below the threshold, (unless the minimum duration is extended past that frame point.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cette option active le filtre binaire.&lt;/p&gt;&lt;p&gt;L&apos;ajout de la valeur sonore à la valeur du paramètre est déclenché quand le son dépasse le seuil et cesse quand le son repasse sous le seuil (sauf si la durée minimale s&apos;étend au-delà de ce point d&apos;image.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="296"/>
-        <location filename="../qt/ui_audio_selector.h" line="588"/>
+        <location filename="../qt/ui_audio_selector.h" line="605"/>
         <source>&amp;Binary filter</source>
         <translation>Filtre &amp;binaire</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="328"/>
-        <location filename="../qt/ui_audio_selector.h" line="590"/>
+        <location filename="../qt/ui_audio_selector.h" line="607"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Minimum duration for which the sound value will be calculated and added to the parameter value, from the frame where the sound first exceeded the threshold, ( measured in frames.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Durée minimale pendant laquelle la valeur sonore est calculée et ajoutée à la valeur du paramètre, à partir de l&apos;image où le son a d&apos;abord dépassé le seuil (mesurée en images.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="362"/>
-        <location filename="../qt/ui_audio_selector.h" line="595"/>
+        <location filename="../qt/ui_audio_selector.h" line="612"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Threshold for binary filter. &lt;/p&gt;&lt;p&gt;When sound is above the threshold, the sound value is calculated and added to the parameter value.  Calculation continues until the sound falls below the threshold or the minimum duration is exceeded.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Seuil pour le filtre binaire. &lt;/p&gt;&lt;p&gt;Quand le son est au-dessus du seuil, la valeur sonore est calculée et ajoutée à la valeur du paramètre. Le calcul continue jusqu&apos;à ce que le son repasse sous le seuil ou que la durée minimale soit dépassée.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="390"/>
-        <location filename="../qt/ui_audio_selector.h" line="599"/>
+        <location filename="../qt/ui_audio_selector.h" line="616"/>
         <source>Minimum duration:</source>
         <translation>Durée minimale&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="397"/>
-        <location filename="../qt/ui_audio_selector.h" line="600"/>
+        <location filename="../qt/ui_audio_selector.h" line="617"/>
         <source>Threshold:</source>
         <translation>Seuil&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="409"/>
-        <location filename="../qt/ui_audio_selector.h" line="602"/>
+        <location filename="../qt/ui_audio_selector.h" line="619"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This option enables the decay filter.&lt;/p&gt;&lt;p&gt;The sound value will rise fast, but decay slowly.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cette option active le filtre d&apos;atténuation.&lt;/p&gt;&lt;p&gt;La valeur sonore montera vite, mais décroîtra lentement.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="412"/>
-        <location filename="../qt/ui_audio_selector.h" line="604"/>
+        <location filename="../qt/ui_audio_selector.h" line="621"/>
         <source>Decay fil&amp;ter</source>
         <translation>Filtre de &amp;décroissance</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="438"/>
         <location filename="../qt/audio_selector.ui" line="513"/>
-        <location filename="../qt/ui_audio_selector.h" line="605"/>
-        <location filename="../qt/ui_audio_selector.h" line="615"/>
+        <location filename="../qt/ui_audio_selector.h" line="622"/>
+        <location filename="../qt/ui_audio_selector.h" line="632"/>
         <source>Strength:</source>
         <translation>Intensité&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="451"/>
-        <location filename="../qt/ui_audio_selector.h" line="607"/>
+        <location filename="../qt/ui_audio_selector.h" line="624"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A higher value extends the decay of the sound value.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Une valeur plus élevée étend l&apos;atténuation de la valeur sonore.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="484"/>
-        <location filename="../qt/ui_audio_selector.h" line="612"/>
+        <location filename="../qt/ui_audio_selector.h" line="629"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This option enables the smooth filter.&lt;/p&gt;&lt;p&gt;The sound value will change in a smooth way.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cette option active le filtre de lissage.&lt;/p&gt;&lt;p&gt;La valeur sonore variera de façon douce.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="487"/>
-        <location filename="../qt/ui_audio_selector.h" line="614"/>
+        <location filename="../qt/ui_audio_selector.h" line="631"/>
         <source>Smooth fi&amp;lter</source>
         <translation>Filtre de &amp;lissage</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="526"/>
-        <location filename="../qt/ui_audio_selector.h" line="617"/>
+        <location filename="../qt/ui_audio_selector.h" line="634"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A higher value will result in a reduced audio influence on the animated parameter.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Une valeur plus élevée réduira l&apos;influence du son sur le paramètre animé.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="562"/>
-        <location filename="../qt/ui_audio_selector.h" line="621"/>
+        <location filename="../qt/ui_audio_selector.h" line="638"/>
         <source>Note: you can drag keyframes on the ruler to align them with audio</source>
         <translation>Remarque&#xa0;: vous pouvez glisser les images clés sur la règle pour les aligner sur l&apos;audio</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="625"/>
-        <location filename="../qt/ui_audio_selector.h" line="622"/>
+        <location filename="../qt/ui_audio_selector.h" line="639"/>
         <source>Waveform</source>
         <translation>Forme d&apos;onde</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="656"/>
-        <location filename="../qt/ui_audio_selector.h" line="624"/>
+        <location filename="../qt/ui_audio_selector.h" line="641"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Displays waveform of loaded audio file.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Affiche la forme d&apos;onde du fichier audio chargé.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="663"/>
-        <location filename="../qt/ui_audio_selector.h" line="626"/>
+        <location filename="../qt/ui_audio_selector.h" line="643"/>
         <source>Frequency spectrum</source>
         <translation>Spectre de fréquence</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="682"/>
-        <location filename="../qt/ui_audio_selector.h" line="628"/>
+        <location filename="../qt/ui_audio_selector.h" line="645"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Displays frequency spectrum of loaded audio file.&lt;/p&gt;&lt;p&gt;The chart displays low frequencies of the sound (bass) at the bottom,  and  high frequencies (high tones)  at the top.&lt;/p&gt;&lt;p&gt;Brighter pixels indicates louder tones.&lt;/p&gt;&lt;p&gt;When the window is not tall enough to show the whole spectrum, the view starts at the low frequencies. Use the mouse wheel or the scroll bar on the right to scroll up to the higher frequencies.&lt;/p&gt;&lt;p&gt;Click and drag to select a frequency band.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/audio_selector.ui" line="797"/>
+        <location filename="../qt/ui_audio_selector.h" line="653"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scrolls the frequency spectrum up to the higher frequencies. The mouse wheel over the spectrum scrolls it too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Displays frequency spectrum of loaded audio file.&lt;/p&gt;&lt;p&gt;The chart displays low frequencies of the sound (bass) at the bottom,  and  high frequencies (high tones)  at the top.&lt;/p&gt;&lt;p&gt;Brighter pixels indicates louder tones.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Affiche le spectre de fréquences du fichier audio chargé.&lt;/p&gt;&lt;p&gt;Le graphique affiche les basses fréquences du son (graves) en bas et les hautes fréquences (aigus) en haut.&lt;/p&gt;&lt;p&gt;Des pixels plus clairs indiquent des tons plus forts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Affiche le spectre de fréquences du fichier audio chargé.&lt;/p&gt;&lt;p&gt;Le graphique affiche les basses fréquences du son (graves) en bas et les hautes fréquences (aigus) en haut.&lt;/p&gt;&lt;p&gt;Des pixels plus clairs indiquent des tons plus forts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="689"/>
-        <location filename="../qt/ui_audio_selector.h" line="630"/>
+        <location filename="../qt/ui_audio_selector.h" line="647"/>
         <source>Sound Animation chart</source>
         <translation>Graphique de l&apos;animation sonore</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="720"/>
-        <location filename="../qt/ui_audio_selector.h" line="632"/>
+        <location filename="../qt/ui_audio_selector.h" line="649"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Animation chart shows &lt;span style=&quot; font-weight:600;&quot;&gt;sound&lt;/span&gt;  that is used in the calculation of sound value. It ranges from silent at the bottom up to maximum of 1.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Le graphique d&apos;animation montre &lt;span style=&quot; font-weight:600;&quot;&gt;sound&lt;/span&gt;  utilisée dans le calcul de la valeur sonore. Elle va de silencieux en bas jusqu&apos;à 1 au maximum.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/audio_selector.ui" line="761"/>
-        <location filename="../qt/ui_audio_selector.h" line="634"/>
+        <location filename="../qt/ui_audio_selector.h" line="651"/>
         <source>-- / --</source>
         <translation>-- / --</translation>
     </message>
     <message>
-        <location filename="../qt/audio_selector.cpp" line="86"/>
+        <location filename="../qt/audio_selector.cpp" line="87"/>
         <source>Audio files (*.wav *.mp3 *.flac *.ogg)</source>
         <translation>Fichiers audio (*.wav *.mp3 *.flac *.ogg)</translation>
     </message>
     <message>
-        <location filename="../qt/audio_selector.cpp" line="88"/>
+        <location filename="../qt/audio_selector.cpp" line="89"/>
         <source>Select audio file...</source>
         <translation>Sélectionner un fichier audio...</translation>
     </message>
     <message>
-        <location filename="../qt/audio_selector.cpp" line="130"/>
+        <location filename="../qt/audio_selector.cpp" line="131"/>
         <source>Set animation controlled by audio file for parameter %1</source>
         <translation>Définir une animation contrôlée par fichier audio pour le paramètre %1</translation>
     </message>
     <message>
-        <location filename="../qt/audio_selector.cpp" line="456"/>
+        <location filename="../qt/audio_selector.cpp" line="457"/>
         <source>Pause Audio</source>
         <translation>Mettre l&apos;audio en pause</translation>
     </message>
     <message>
-        <location filename="../qt/audio_selector.cpp" line="461"/>
+        <location filename="../qt/audio_selector.cpp" line="462"/>
         <source>Play Audio</source>
         <translation>Lire l&apos;audio</translation>
     </message>
@@ -3875,17 +3948,17 @@ autour de l&apos;objet</translation>
 <context>
     <name>cAudioTrack</name>
     <message>
-        <location filename="../src/audio_track.cpp" line="115"/>
+        <location filename="../src/audio_track.cpp" line="119"/>
         <source>Loading sound file</source>
         <translation>Chargement du fichier audio</translation>
     </message>
     <message>
-        <location filename="../src/audio_track.cpp" line="166"/>
+        <location filename="../src/audio_track.cpp" line="170"/>
         <source>Decompressing audio file</source>
         <translation>Décompression du fichier audio</translation>
     </message>
     <message>
-        <location filename="../src/audio_track.cpp" line="299"/>
+        <location filename="../src/audio_track.cpp" line="425"/>
         <source>Calculating FFT</source>
         <translation>Calcul de la FFT</translation>
     </message>
@@ -4101,231 +4174,231 @@ autour de l&apos;objet</translation>
     <name>cDockAnimation</name>
     <message>
         <location filename="../qt/dock_animation.ui" line="14"/>
-        <location filename="../qt/ui_dock_animation.h" line="1112"/>
+        <location filename="../qt/ui_dock_animation.h" line="1130"/>
         <source>Form</source>
         <translation>Form</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="64"/>
         <location filename="../qt/dock_animation.ui" line="139"/>
-        <location filename="../qt/dock_animation.ui" line="819"/>
-        <location filename="../qt/ui_dock_animation.h" line="1114"/>
-        <location filename="../qt/ui_dock_animation.h" line="1121"/>
-        <location filename="../qt/ui_dock_animation.h" line="1225"/>
+        <location filename="../qt/dock_animation.ui" line="835"/>
+        <location filename="../qt/ui_dock_animation.h" line="1132"/>
+        <location filename="../qt/ui_dock_animation.h" line="1139"/>
+        <location filename="../qt/ui_dock_animation.h" line="1247"/>
         <source>Opens the user manual with the description of this part of the interface.</source>
         <translation>Ouvre le manuel utilisateur avec la description de cette partie de l&apos;interface.</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="83"/>
-        <location filename="../qt/ui_dock_animation.h" line="1117"/>
+        <location filename="../qt/ui_dock_animation.h" line="1135"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;In record flight mode, the camera is operated like in a flight simulator game. Flight path is recorded. It recommended to use low image resolution for better recording performance. &lt;/p&gt;&lt;p&gt;Render animation button starts rendering of the recorded flight path. For final rendering you can select higher image resolution.&lt;/p&gt;&lt;p&gt;To add a parameter, right click on the selected parameter&apos;s edit field and select from context menu &lt;span style=&quot; font-style:italic;&quot;&gt;Add to flight animation&lt;/span&gt;&lt;/p&gt;&lt;p&gt;You can modify frame parameters directly in the animation table or by editing parameters in fractal or effects edit fields (double click keyframe preview or right click on a keyframe, and choose &lt;span style=&quot; font-style:italic;&quot;&gt;Render this keyframe&lt;/span&gt; , this updates parameters in window, then modify parameters and click &lt;span style=&quot; font-style:italic;&quot;&gt;Modify keyframe&lt;/span&gt; to get modified parameters into table)&lt;/p&gt;&lt;p&gt;You can click on &lt;span style=&quot; font-style:italic;&quot;&gt;Export to keyframes&lt;/span&gt; to continue editing animation in &lt;span style=&quot; font-style:italic;&quot;&gt;Keyframe animation&lt;/span&gt; editor&lt;/p&gt;&lt;p&gt;Animation is stored in a settings file in CSV format, therefore it is possible to edit animation with external tools (e.g spreadsheet editor or text editor).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;En mode d&apos;enregistrement de vol, la caméra est manipulée comme dans un simulateur de vol. Le parcours de vol est enregistré. Il est recommandé d&apos;utiliser une basse résolution d&apos;image pour de meilleures performances d&apos;enregistrement. &lt;/p&gt;&lt;p&gt;Le bouton Rendre l&apos;animation démarre le rendu du parcours de vol enregistré. Pour le rendu final, vous pouvez sélectionner une résolution d&apos;image plus élevée.&lt;/p&gt;&lt;p&gt;Pour ajouter un paramètre, faites un clic droit sur le champ d&apos;édition du paramètre sélectionné et choisissez dans le menu contextuel &lt;span style=&quot; font-style:italic;&quot;&gt;Ajouter à l&apos;animation en vol&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Vous pouvez modifier les paramètres d&apos;une image directement dans le tableau d&apos;animation ou en éditant les paramètres dans les champs d&apos;édition de la fractale ou des effets (double-cliquez l&apos;aperçu d&apos;une image clé ou faites un clic droit sur une image clé, et choisissez &lt;span style=&quot; font-style:italic;&quot;&gt;Rendre cette image clé&lt;/span&gt; , cela met à jour les paramètres dans la fenêtre, puis modifiez les paramètres et cliquez sur &lt;span style=&quot; font-style:italic;&quot;&gt;Modifier l&apos;image clé&lt;/span&gt; pour transférer les paramètres modifiés dans le tableau)&lt;/p&gt;&lt;p&gt;Vous pouvez cliquer sur &lt;span style=&quot; font-style:italic;&quot;&gt;Exporter vers les images clés&lt;/span&gt; pour continuer à éditer l&apos;animation dans &lt;span style=&quot; font-style:italic;&quot;&gt;Animation par images clés&lt;/span&gt; editor&lt;/p&gt;&lt;p&gt;L&apos;animation est stockée dans un fichier de paramètres au format CSV ; il est donc possible de modifier l&apos;animation avec des outils externes (p. ex. tableur ou éditeur de texte).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="86"/>
-        <location filename="../qt/ui_dock_animation.h" line="1219"/>
+        <location filename="../qt/ui_dock_animation.h" line="1241"/>
         <source>Flight animation (every frame)</source>
         <translation>Animation en vol (chaque image)</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="182"/>
-        <location filename="../qt/ui_dock_animation.h" line="1124"/>
+        <location filename="../qt/ui_dock_animation.h" line="1142"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Starts rendering of previously recorded flight path&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Démarre le rendu du parcours de vol précédemment enregistré&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="185"/>
-        <location filename="../qt/ui_dock_animation.h" line="1126"/>
+        <location filename="../qt/ui_dock_animation.h" line="1144"/>
         <source>Render flight animation</source>
         <translation>Rendre l&apos;animation en vol</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="202"/>
-        <location filename="../qt/ui_dock_animation.h" line="1128"/>
+        <location filename="../qt/ui_dock_animation.h" line="1146"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Starts recording flight path. &lt;/p&gt;&lt;p&gt;It is recommended to decrease image resolution for better rendering performance.&lt;/p&gt;&lt;p&gt;The mouse pointer is used as the controller. &lt;br/&gt;Move the mouse pointer to change flight direction.&lt;br/&gt;Left mouse button increases flight speed. Right mouse button decreases speed.&lt;br/&gt;Arrow keys moves camera up, down, left and right (move sidewards)&lt;br/&gt;Z and X keys rotate the camera (roll)&lt;br/&gt;Spacebar pauses flight path recording . &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Démarre l&apos;enregistrement du parcours de vol. &lt;/p&gt;&lt;p&gt;Il est recommandé de diminuer la résolution de l&apos;image pour de meilleures performances de rendu.&lt;/p&gt;&lt;p&gt;Le pointeur de la souris est utilisé comme contrôleur. &lt;br/&gt;Déplacez le pointeur de la souris pour changer la direction de vol.&lt;br/&gt;Le bouton gauche de la souris augmente la vitesse de vol. Le bouton droit diminue la vitesse.&lt;br/&gt;Les flèches déplacent la caméra vers le haut, le bas, la gauche et la droite (déplacement latéral)&lt;br/&gt;Les touches Z et X font pivoter la caméra (roulis)&lt;br/&gt;La barre d&apos;espace met en pause l&apos;enregistrement du parcours de vol. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="205"/>
-        <location filename="../qt/ui_dock_animation.h" line="1130"/>
+        <location filename="../qt/ui_dock_animation.h" line="1148"/>
         <source>Record flight path</source>
         <translation>Enregistrer le parcours de vol</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="222"/>
-        <location filename="../qt/ui_dock_animation.h" line="1132"/>
+        <location filename="../qt/ui_dock_animation.h" line="1150"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Deletes all already rendered image frames in selected folder (&lt;span style=&quot; font-style:italic;&quot;&gt;Path for images&lt;/span&gt;). &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Supprime toutes les images d&apos;animation déjà rendues dans le dossier sélectionné (&lt;span style=&quot; font-style:italic;&quot;&gt;Chemin des images&lt;/span&gt;). &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="225"/>
-        <location filename="../qt/dock_animation.ui" line="1001"/>
-        <location filename="../qt/ui_dock_animation.h" line="1134"/>
-        <location filename="../qt/ui_dock_animation.h" line="1258"/>
+        <location filename="../qt/dock_animation.ui" line="1033"/>
+        <location filename="../qt/ui_dock_animation.h" line="1152"/>
+        <location filename="../qt/ui_dock_animation.h" line="1284"/>
         <source>Delete all images</source>
         <translation>Supprimer toutes les images</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="242"/>
-        <location filename="../qt/ui_dock_animation.h" line="1136"/>
+        <location filename="../qt/ui_dock_animation.h" line="1154"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Plays rendered animation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lit l&apos;animation rendue.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="245"/>
-        <location filename="../qt/dock_animation.ui" line="925"/>
-        <location filename="../qt/ui_dock_animation.h" line="1138"/>
-        <location filename="../qt/ui_dock_animation.h" line="1242"/>
+        <location filename="../qt/dock_animation.ui" line="941"/>
+        <location filename="../qt/ui_dock_animation.h" line="1156"/>
+        <location filename="../qt/ui_dock_animation.h" line="1264"/>
         <source>Show Animation</source>
         <translation>Afficher l&apos;animation</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="262"/>
-        <location filename="../qt/ui_dock_animation.h" line="1140"/>
+        <location filename="../qt/ui_dock_animation.h" line="1158"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Continues recording previously stopped rendering. The flight will start from the last point from the table, and will be continued with the latest direction and speed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Continue l&apos;enregistrement du rendu précédemment arrêté. Le vol démarrera depuis le dernier point du tableau et se poursuivra avec la dernière direction et vitesse.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="265"/>
-        <location filename="../qt/ui_dock_animation.h" line="1142"/>
+        <location filename="../qt/ui_dock_animation.h" line="1160"/>
         <source>Continue recording</source>
         <translation>Continuer l&apos;enregistrement</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="282"/>
-        <location filename="../qt/dock_animation.ui" line="1018"/>
-        <location filename="../qt/ui_dock_animation.h" line="1144"/>
-        <location filename="../qt/ui_dock_animation.h" line="1260"/>
+        <location filename="../qt/dock_animation.ui" line="1050"/>
+        <location filename="../qt/ui_dock_animation.h" line="1162"/>
+        <location filename="../qt/ui_dock_animation.h" line="1286"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Refreshes animation table and keyframe previews.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Actualise le tableau d&apos;animation et les aperçus d&apos;images clés.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="285"/>
-        <location filename="../qt/dock_animation.ui" line="1021"/>
-        <location filename="../qt/ui_dock_animation.h" line="1146"/>
-        <location filename="../qt/ui_dock_animation.h" line="1262"/>
+        <location filename="../qt/dock_animation.ui" line="1053"/>
+        <location filename="../qt/ui_dock_animation.h" line="1164"/>
+        <location filename="../qt/ui_dock_animation.h" line="1288"/>
         <source>Refresh table</source>
         <translation>Actualiser le tableau</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="302"/>
-        <location filename="../qt/ui_dock_animation.h" line="1148"/>
+        <location filename="../qt/ui_dock_animation.h" line="1166"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Exports flight path to keyframe animation.  &lt;span style=&quot; font-style:italic;&quot;&gt;Keyframe animation/frames per keyframe&lt;/span&gt; parameter is used to determine how many frames will be exported as new keyframes. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Exporte le parcours de vol vers l&apos;animation par images clés.  &lt;span style=&quot; font-style:italic;&quot;&gt;Animation par images clés/images par image clé&lt;/span&gt; paramètre sert à déterminer combien d&apos;images seront exportées comme nouvelles images clés. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="305"/>
-        <location filename="../qt/ui_dock_animation.h" line="1150"/>
+        <location filename="../qt/ui_dock_animation.h" line="1168"/>
         <source>Export to Keyframes</source>
         <translation>Exporter vers les images clés</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="346"/>
-        <location filename="../qt/dock_animation.ui" line="1171"/>
-        <location filename="../qt/ui_dock_animation.h" line="1151"/>
-        <location filename="../qt/ui_dock_animation.h" line="1278"/>
+        <location filename="../qt/dock_animation.ui" line="1203"/>
+        <location filename="../qt/ui_dock_animation.h" line="1169"/>
+        <location filename="../qt/ui_dock_animation.h" line="1304"/>
         <source>path for images:</source>
         <translation>chemin des images&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="353"/>
-        <location filename="../qt/dock_animation.ui" line="1321"/>
-        <location filename="../qt/ui_dock_animation.h" line="1152"/>
-        <location filename="../qt/ui_dock_animation.h" line="1301"/>
+        <location filename="../qt/dock_animation.ui" line="1353"/>
+        <location filename="../qt/ui_dock_animation.h" line="1170"/>
+        <location filename="../qt/ui_dock_animation.h" line="1327"/>
         <source>image type:</source>
         <translation>type d&apos;image&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="360"/>
-        <location filename="../qt/ui_dock_animation.h" line="1153"/>
+        <location filename="../qt/ui_dock_animation.h" line="1171"/>
         <source>inertia:</source>
         <translation>inertie&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="367"/>
-        <location filename="../qt/ui_dock_animation.h" line="1154"/>
+        <location filename="../qt/ui_dock_animation.h" line="1172"/>
         <source>speed:</source>
         <translation>vitesse&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="380"/>
-        <location filename="../qt/dock_animation.ui" line="1366"/>
-        <location filename="../qt/ui_dock_animation.h" line="1156"/>
-        <location filename="../qt/ui_dock_animation.h" line="1307"/>
+        <location filename="../qt/dock_animation.ui" line="1398"/>
+        <location filename="../qt/ui_dock_animation.h" line="1174"/>
+        <location filename="../qt/ui_dock_animation.h" line="1333"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Path to stored rendered animation frames.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Chemin des images d&apos;animation rendues et stockées.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="393"/>
-        <location filename="../qt/ui_dock_animation.h" line="1162"/>
+        <location filename="../qt/ui_dock_animation.h" line="1180"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Determines how camera speed will be calculated.&lt;/p&gt;&lt;p&gt;In &lt;span style=&quot; font-style:italic;&quot;&gt;Relative to distance&lt;/span&gt; mode, camera speed will decrease when camera is nearer to the fractal surface. This mode will help you to not collide with the fractal. In this mode you can still control speed by &lt;span style=&quot; font-style:italic;&quot;&gt;speed&lt;/span&gt; parameter and by mouse buttons.&lt;/p&gt;&lt;p&gt;In Constant mode, the camera speed is only controlled by &lt;span style=&quot; font-style:italic;&quot;&gt;speed&lt;/span&gt; parameter and mouse buttons&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Détermine comment la vitesse de la caméra sera calculée.&lt;/p&gt;&lt;p&gt;In &lt;span style=&quot; font-style:italic;&quot;&gt;Relatif à la distance&lt;/span&gt; mode, la vitesse de la caméra diminuera quand la caméra est plus proche de la surface de la fractale. Ce mode vous aidera à ne pas entrer en collision avec la fractale. Dans ce mode, vous pouvez toujours contrôler la vitesse par &lt;span style=&quot; font-style:italic;&quot;&gt;speed&lt;/span&gt; paramètre et par les boutons de la souris.&lt;/p&gt;&lt;p&gt;En mode Constant, la vitesse de la caméra n&apos;est contrôlée que par &lt;span style=&quot; font-style:italic;&quot;&gt;speed&lt;/span&gt; paramètre et les boutons de la souris&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="397"/>
-        <location filename="../qt/ui_dock_animation.h" line="1158"/>
+        <location filename="../qt/ui_dock_animation.h" line="1176"/>
         <source>Relative to distance</source>
         <translation>Relatif à la distance</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="402"/>
-        <location filename="../qt/ui_dock_animation.h" line="1159"/>
+        <location filename="../qt/ui_dock_animation.h" line="1177"/>
         <source>Constant</source>
         <translation>Constante</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="410"/>
-        <location filename="../qt/ui_dock_animation.h" line="1164"/>
+        <location filename="../qt/ui_dock_animation.h" line="1182"/>
         <source>speed control:</source>
         <translation>contrôle de la vitesse&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="423"/>
-        <location filename="../qt/dock_animation.ui" line="1314"/>
-        <location filename="../qt/ui_dock_animation.h" line="1165"/>
-        <location filename="../qt/ui_dock_animation.h" line="1300"/>
+        <location filename="../qt/dock_animation.ui" line="1346"/>
+        <location filename="../qt/ui_dock_animation.h" line="1183"/>
+        <location filename="../qt/ui_dock_animation.h" line="1326"/>
         <source>Select folder</source>
         <translation>Sélectionner le dossier</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="430"/>
-        <location filename="../qt/ui_dock_animation.h" line="1166"/>
+        <location filename="../qt/ui_dock_animation.h" line="1184"/>
         <source>seconds per frame:</source>
         <translation>secondes par image&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="437"/>
-        <location filename="../qt/ui_dock_animation.h" line="1167"/>
+        <location filename="../qt/ui_dock_animation.h" line="1185"/>
         <source>roll speed:</source>
         <translation>vitesse de roulis&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="450"/>
-        <location filename="../qt/ui_dock_animation.h" line="1169"/>
+        <location filename="../qt/ui_dock_animation.h" line="1187"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables rendering of keyframe previews in animation table.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active le rendu des aperçus d&apos;images clés dans le tableau d&apos;animation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="453"/>
-        <location filename="../qt/ui_dock_animation.h" line="1171"/>
+        <location filename="../qt/ui_dock_animation.h" line="1189"/>
         <source>Show thumbnails</source>
         <translation>Afficher les vignettes</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="460"/>
-        <location filename="../qt/ui_dock_animation.h" line="1172"/>
+        <location filename="../qt/ui_dock_animation.h" line="1190"/>
         <source>rotation speed:</source>
         <translation>vitesse de rotation&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="473"/>
-        <location filename="../qt/ui_dock_animation.h" line="1174"/>
+        <location filename="../qt/ui_dock_animation.h" line="1192"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable this parameter  if you want to record a flight path in parts. It allows the program to continue recording the flight with the same speed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Activez ce paramètre si vous voulez enregistrer un parcours de vol par parties. Cela permet au programme de continuer l&apos;enregistrement du vol à la même vitesse.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="476"/>
-        <location filename="../qt/ui_dock_animation.h" line="1176"/>
+        <location filename="../qt/ui_dock_animation.h" line="1194"/>
         <source>Add flight and rotation speed to parameters
     (needed to continue recording animation)</source>
         <translation>Ajouter la vitesse de vol et de rotation aux paramètres
@@ -4333,353 +4406,377 @@ autour de l&apos;objet</translation>
     </message>
     <message>
         <location filename="../qt/dock_animation.ui" line="490"/>
-        <location filename="../qt/dock_animation.ui" line="1271"/>
-        <location filename="../qt/ui_dock_animation.h" line="1186"/>
-        <location filename="../qt/ui_dock_animation.h" line="1298"/>
+        <location filename="../qt/ui_dock_animation.h" line="1197"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Recording starts in the paused state. The camera doesn&apos;t move and no frames are recorded until you press the space bar over the image. Press the space bar again to pause.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_animation.ui" line="493"/>
+        <location filename="../qt/ui_dock_animation.h" line="1199"/>
+        <source>Start recording paused (press space to start)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_animation.ui" line="506"/>
+        <location filename="../qt/dock_animation.ui" line="1303"/>
+        <location filename="../qt/ui_dock_animation.h" line="1208"/>
+        <location filename="../qt/ui_dock_animation.h" line="1324"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Selection for image format for animation frames.&lt;/p&gt;&lt;p&gt;For more image format settings go to to &lt;span style=&quot; font-style:italic;&quot;&gt;File/Program Preferences&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sélection du format d&apos;image pour les images d&apos;animation.&lt;/p&gt;&lt;p&gt;Pour d&apos;autres paramètres de format d&apos;image, allez dans &lt;span style=&quot; font-style:italic;&quot;&gt;Fichier/Préférences du programme&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="494"/>
-        <location filename="../qt/dock_animation.ui" line="1275"/>
-        <location filename="../qt/ui_dock_animation.h" line="1178"/>
-        <location filename="../qt/ui_dock_animation.h" line="1290"/>
+        <location filename="../qt/dock_animation.ui" line="510"/>
+        <location filename="../qt/dock_animation.ui" line="1307"/>
+        <location filename="../qt/ui_dock_animation.h" line="1200"/>
+        <location filename="../qt/ui_dock_animation.h" line="1316"/>
         <source>PNG</source>
         <translation>PNG</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="499"/>
-        <location filename="../qt/dock_animation.ui" line="1280"/>
-        <location filename="../qt/ui_dock_animation.h" line="1179"/>
-        <location filename="../qt/ui_dock_animation.h" line="1291"/>
+        <location filename="../qt/dock_animation.ui" line="515"/>
+        <location filename="../qt/dock_animation.ui" line="1312"/>
+        <location filename="../qt/ui_dock_animation.h" line="1201"/>
+        <location filename="../qt/ui_dock_animation.h" line="1317"/>
         <source>JPG</source>
         <translation>JPG</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="504"/>
-        <location filename="../qt/dock_animation.ui" line="1285"/>
-        <location filename="../qt/ui_dock_animation.h" line="1180"/>
-        <location filename="../qt/ui_dock_animation.h" line="1292"/>
+        <location filename="../qt/dock_animation.ui" line="520"/>
+        <location filename="../qt/dock_animation.ui" line="1317"/>
+        <location filename="../qt/ui_dock_animation.h" line="1202"/>
+        <location filename="../qt/ui_dock_animation.h" line="1318"/>
         <source>EXR</source>
         <translation>EXR</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="509"/>
-        <location filename="../qt/dock_animation.ui" line="1290"/>
-        <location filename="../qt/ui_dock_animation.h" line="1181"/>
-        <location filename="../qt/ui_dock_animation.h" line="1293"/>
+        <location filename="../qt/dock_animation.ui" line="525"/>
+        <location filename="../qt/dock_animation.ui" line="1322"/>
+        <location filename="../qt/ui_dock_animation.h" line="1203"/>
+        <location filename="../qt/ui_dock_animation.h" line="1319"/>
         <source>TIFF</source>
         <translation>TIFF</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="514"/>
-        <location filename="../qt/dock_animation.ui" line="1295"/>
-        <location filename="../qt/ui_dock_animation.h" line="1182"/>
-        <location filename="../qt/ui_dock_animation.h" line="1294"/>
+        <location filename="../qt/dock_animation.ui" line="530"/>
+        <location filename="../qt/dock_animation.ui" line="1327"/>
+        <location filename="../qt/ui_dock_animation.h" line="1204"/>
+        <location filename="../qt/ui_dock_animation.h" line="1320"/>
         <source>JPEG XL</source>
         <translation>JPEG XL</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="519"/>
-        <location filename="../qt/dock_animation.ui" line="1300"/>
-        <location filename="../qt/ui_dock_animation.h" line="1183"/>
-        <location filename="../qt/ui_dock_animation.h" line="1295"/>
+        <location filename="../qt/dock_animation.ui" line="535"/>
+        <location filename="../qt/dock_animation.ui" line="1332"/>
+        <location filename="../qt/ui_dock_animation.h" line="1205"/>
+        <location filename="../qt/ui_dock_animation.h" line="1321"/>
         <source>HDR</source>
         <translation>HDR</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="527"/>
-        <location filename="../qt/dock_animation.ui" line="1353"/>
-        <location filename="../qt/ui_dock_animation.h" line="1188"/>
-        <location filename="../qt/ui_dock_animation.h" line="1305"/>
+        <location filename="../qt/dock_animation.ui" line="543"/>
+        <location filename="../qt/dock_animation.ui" line="1385"/>
+        <location filename="../qt/ui_dock_animation.h" line="1210"/>
+        <location filename="../qt/ui_dock_animation.h" line="1331"/>
         <source>first frame to render:</source>
         <translation>première image à rendre&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="534"/>
-        <location filename="../qt/dock_animation.ui" line="1222"/>
-        <location filename="../qt/ui_dock_animation.h" line="1189"/>
-        <location filename="../qt/ui_dock_animation.h" line="1284"/>
+        <location filename="../qt/dock_animation.ui" line="550"/>
+        <location filename="../qt/dock_animation.ui" line="1254"/>
+        <location filename="../qt/ui_dock_animation.h" line="1211"/>
+        <location filename="../qt/ui_dock_animation.h" line="1310"/>
         <source>last frame to render:</source>
         <translation>dernière image à rendre&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="547"/>
-        <location filename="../qt/ui_dock_animation.h" line="1191"/>
+        <location filename="../qt/dock_animation.ui" line="563"/>
+        <location filename="../qt/ui_dock_animation.h" line="1213"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls flight speed. &lt;/p&gt;&lt;p&gt;If you click left mouse button, speed will be increased&lt;/p&gt;&lt;p&gt;If you click right mouse button, speed will be decreased&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Contrôle la vitesse de vol. &lt;/p&gt;&lt;p&gt;Si vous cliquez sur le bouton gauche de la souris, la vitesse augmentera&lt;/p&gt;&lt;p&gt;Si vous cliquez sur le bouton droit de la souris, la vitesse diminuera&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="560"/>
-        <location filename="../qt/ui_dock_animation.h" line="1194"/>
+        <location filename="../qt/dock_animation.ui" line="576"/>
+        <location filename="../qt/ui_dock_animation.h" line="1216"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Inertia of camera. &lt;/p&gt;&lt;p&gt;Higher inertia makes flight more smooth but more difficult to change speed or direction.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Inertie de la caméra. &lt;/p&gt;&lt;p&gt;Une inertie plus élevée rend le vol plus fluide mais la vitesse ou la direction plus difficile à changer.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="588"/>
-        <location filename="../qt/ui_dock_animation.h" line="1199"/>
+        <location filename="../qt/dock_animation.ui" line="604"/>
+        <location filename="../qt/ui_dock_animation.h" line="1221"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rotation speed of camera&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vitesse de rotation de la caméra&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="616"/>
-        <location filename="../qt/ui_dock_animation.h" line="1204"/>
+        <location filename="../qt/dock_animation.ui" line="632"/>
+        <location filename="../qt/ui_dock_animation.h" line="1226"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Roll speed of camera&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vitesse de roulis de la caméra&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="644"/>
-        <location filename="../qt/dock_animation.ui" line="669"/>
-        <location filename="../qt/dock_animation.ui" line="1235"/>
-        <location filename="../qt/dock_animation.ui" line="1334"/>
-        <location filename="../qt/ui_dock_animation.h" line="1209"/>
-        <location filename="../qt/ui_dock_animation.h" line="1212"/>
-        <location filename="../qt/ui_dock_animation.h" line="1286"/>
-        <location filename="../qt/ui_dock_animation.h" line="1303"/>
+        <location filename="../qt/dock_animation.ui" line="660"/>
+        <location filename="../qt/dock_animation.ui" line="685"/>
+        <location filename="../qt/dock_animation.ui" line="1267"/>
+        <location filename="../qt/dock_animation.ui" line="1366"/>
+        <location filename="../qt/ui_dock_animation.h" line="1231"/>
+        <location filename="../qt/ui_dock_animation.h" line="1234"/>
+        <location filename="../qt/ui_dock_animation.h" line="1312"/>
+        <location filename="../qt/ui_dock_animation.h" line="1329"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Limits range of frames to render&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Limite la plage d&apos;images à rendre&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="694"/>
-        <location filename="../qt/ui_dock_animation.h" line="1215"/>
+        <location filename="../qt/dock_animation.ui" line="710"/>
+        <location filename="../qt/ui_dock_animation.h" line="1237"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This parameters controls frame rate during flight path recording. Higher values give slower rendering but are more detailed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ce paramètre contrôle la fréquence d&apos;images durant l&apos;enregistrement du parcours de vol. Des valeurs plus élevées donnent un rendu plus lent mais plus détaillé.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="763"/>
-        <location filename="../qt/ui_dock_animation.h" line="1221"/>
+        <location filename="../qt/dock_animation.ui" line="779"/>
+        <location filename="../qt/ui_dock_animation.h" line="1243"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This feature is for rendering animations by interpolating between keyframes.&lt;/p&gt;&lt;p&gt;You can create multiple keyframes, each with different parameters (i.e.camera, fractal and environment parameters values). Intermediate frames will be calculated during rendering of the animation. &lt;/p&gt;&lt;p&gt;To add a keyframe to the animation table, click &lt;span style=&quot; font-style:italic;&quot;&gt;Add keyframe&lt;/span&gt;. &lt;/p&gt;&lt;p&gt;To add a parameter, right click on the selected parameter&apos;s edit field and select from context menu &lt;span style=&quot; font-style:italic;&quot;&gt;Add to keyframe animation&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Build an animation by adding, inserting and deleting keyframes. Modify parameters directly in the animation table, or in fractal or effects edit fields (double click keyframe preview or right click on a keyframe, and choose &lt;span style=&quot; font-style:italic;&quot;&gt;Render this keyframe&lt;/span&gt; , this updates parameters in window, then modify parameters and click &lt;span style=&quot; font-style:italic;&quot;&gt;Modify keyframe&lt;/span&gt; to refresh animation table.)&lt;/p&gt;&lt;p&gt;Each parameter can have assigned different type of interpolation (right click on animation parameter name.)&lt;/p&gt;&lt;p&gt;Animation is stored in a settings file in CSV format, therefore it is possible to edit animation with external tools (e.g spreadsheet editor or text editor).&lt;/p&gt;&lt;p&gt;Animation can be exported to Flight Animation, where it is possible to edit each frame.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cette fonctionnalité sert à rendre des animations en interpolant entre les images clés.&lt;/p&gt;&lt;p&gt;Vous pouvez créer plusieurs images clés, chacune avec des paramètres différents (p. ex. valeurs des paramètres de caméra, de fractale et d&apos;environnement). Les images intermédiaires seront calculées durant le rendu de l&apos;animation. &lt;/p&gt;&lt;p&gt;Pour ajouter une image clé au tableau d&apos;animation, cliquez sur &lt;span style=&quot; font-style:italic;&quot;&gt;Ajouter une image clé&lt;/span&gt;. &lt;/p&gt;&lt;p&gt;Pour ajouter un paramètre, faites un clic droit sur le champ d&apos;édition du paramètre sélectionné et choisissez dans le menu contextuel &lt;span style=&quot; font-style:italic;&quot;&gt;Ajouter à l&apos;animation par images clés&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Construisez une animation en ajoutant, insérant et supprimant des images clés. Modifiez les paramètres directement dans le tableau d&apos;animation, ou dans les champs d&apos;édition de la fractale ou des effets (double-cliquez l&apos;aperçu d&apos;une image clé ou faites un clic droit sur une image clé, et choisissez &lt;span style=&quot; font-style:italic;&quot;&gt;Rendre cette image clé&lt;/span&gt; , cela met à jour les paramètres dans la fenêtre, puis modifiez les paramètres et cliquez sur &lt;span style=&quot; font-style:italic;&quot;&gt;Modifier l&apos;image clé&lt;/span&gt; pour actualiser le tableau d&apos;animation.)&lt;/p&gt;&lt;p&gt;Chaque paramètre peut se voir attribuer un type d&apos;interpolation différent (clic droit sur le nom du paramètre d&apos;animation.)&lt;/p&gt;&lt;p&gt;L&apos;animation est stockée dans un fichier de paramètres au format CSV ; il est donc possible de modifier l&apos;animation avec des outils externes (p. ex. tableur ou éditeur de texte).&lt;/p&gt;&lt;p&gt;L&apos;animation peut être exportée vers l&apos;animation en vol, où il est possible d&apos;éditer chaque image.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="766"/>
-        <location filename="../qt/ui_dock_animation.h" line="1353"/>
+        <location filename="../qt/dock_animation.ui" line="782"/>
+        <location filename="../qt/ui_dock_animation.h" line="1379"/>
         <source>Keyframe animation (only keyframes)</source>
         <translation>Animation par images clés (uniquement les images clés)</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="862"/>
-        <location filename="../qt/ui_dock_animation.h" line="1228"/>
+        <location filename="../qt/dock_animation.ui" line="878"/>
+        <location filename="../qt/ui_dock_animation.h" line="1250"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Insert keyframe before selected keyframe&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Insérer une image clé avant l&apos;image clé sélectionnée&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="865"/>
-        <location filename="../qt/ui_dock_animation.h" line="1230"/>
+        <location filename="../qt/dock_animation.ui" line="881"/>
+        <location filename="../qt/ui_dock_animation.h" line="1252"/>
         <source>Insert keyframe</source>
         <translation>Insérer une image clé</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="882"/>
-        <location filename="../qt/ui_dock_animation.h" line="1232"/>
+        <location filename="../qt/dock_animation.ui" line="898"/>
+        <location filename="../qt/ui_dock_animation.h" line="1254"/>
         <source>Delete selected keyframe</source>
         <translation>Supprimer l&apos;image clé sélectionnée</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="885"/>
-        <location filename="../qt/ui_dock_animation.h" line="1234"/>
+        <location filename="../qt/dock_animation.ui" line="901"/>
+        <location filename="../qt/ui_dock_animation.h" line="1256"/>
         <source>Delete keyframe</source>
         <translation>Supprimer l&apos;image clé</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="902"/>
-        <location filename="../qt/ui_dock_animation.h" line="1236"/>
+        <location filename="../qt/dock_animation.ui" line="918"/>
+        <location filename="../qt/ui_dock_animation.h" line="1258"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add keyframe at the end&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ajouter une image clé à la fin&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="905"/>
-        <location filename="../qt/ui_dock_animation.h" line="1238"/>
+        <location filename="../qt/dock_animation.ui" line="921"/>
+        <location filename="../qt/ui_dock_animation.h" line="1260"/>
         <source>Add keyframe</source>
         <translation>Ajouter une image clé</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="922"/>
-        <location filename="../qt/ui_dock_animation.h" line="1240"/>
+        <location filename="../qt/dock_animation.ui" line="938"/>
+        <location filename="../qt/ui_dock_animation.h" line="1262"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Play rendered animation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lire l&apos;animation rendue&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="942"/>
-        <location filename="../qt/ui_dock_animation.h" line="1244"/>
+        <location filename="../qt/dock_animation.ui" line="958"/>
+        <location filename="../qt/ui_dock_animation.h" line="1266"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Starts rendering of animation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Démarre le rendu de l&apos;animation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="945"/>
-        <location filename="../qt/ui_dock_animation.h" line="1246"/>
+        <location filename="../qt/dock_animation.ui" line="961"/>
+        <location filename="../qt/ui_dock_animation.h" line="1268"/>
         <source>Render animation</source>
         <translation>Rendre l&apos;animation</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="962"/>
-        <location filename="../qt/dock_animation.ui" line="1058"/>
-        <location filename="../qt/ui_dock_animation.h" line="1248"/>
-        <location filename="../qt/ui_dock_animation.h" line="1268"/>
+        <location filename="../qt/dock_animation.ui" line="978"/>
+        <location filename="../qt/dock_animation.ui" line="1090"/>
+        <location filename="../qt/ui_dock_animation.h" line="1270"/>
+        <location filename="../qt/ui_dock_animation.h" line="1294"/>
         <source>Modify selected keyframe</source>
         <translation>Modifier l&apos;image clé sélectionnée</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="965"/>
-        <location filename="../qt/ui_dock_animation.h" line="1250"/>
+        <location filename="../qt/dock_animation.ui" line="981"/>
+        <location filename="../qt/ui_dock_animation.h" line="1272"/>
         <source>Modify keyframe</source>
         <translation>Modifier l&apos;image clé</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="982"/>
-        <location filename="../qt/ui_dock_animation.h" line="1252"/>
+        <location filename="../qt/dock_animation.ui" line="998"/>
+        <location filename="../qt/ui_dock_animation.h" line="1274"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Export all keyframes to &lt;span style=&quot; font-style:italic;&quot;&gt;Flight animation&lt;/span&gt;. All keyframes will be interpolated. &lt;/p&gt;&lt;p&gt;This feature will allow editing of each animation frame separately in Flight animation editor (or external CSV editor) &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Exporter toutes les images clés vers &lt;span style=&quot; font-style:italic;&quot;&gt;Animation en vol&lt;/span&gt;. Toutes les images clés seront interpolées. &lt;/p&gt;&lt;p&gt;Cette fonctionnalité permettra d&apos;éditer chaque image d&apos;animation séparément dans l&apos;éditeur d&apos;animation en vol (ou un éditeur CSV externe) &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="985"/>
-        <location filename="../qt/ui_dock_animation.h" line="1254"/>
+        <location filename="../qt/dock_animation.ui" line="1001"/>
+        <location filename="../qt/ui_dock_animation.h" line="1276"/>
         <source>Export to Flight</source>
         <translation>Exporter vers le vol</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="998"/>
-        <location filename="../qt/ui_dock_animation.h" line="1256"/>
+        <location filename="../qt/dock_animation.ui" line="1014"/>
+        <location filename="../qt/ui_dock_animation.h" line="1278"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Export the interpolated camera of every animation frame (position, yaw/pitch/roll rotation and vertical field of view) to a Nuke .chan file or a CSV file, for matching the camera in compositing or 3D software.&lt;/p&gt;&lt;p&gt;The CSV file header describes the coordinate system and the rotation order.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_animation.ui" line="1017"/>
+        <location filename="../qt/ui_dock_animation.h" line="1280"/>
+        <source>Export camera path...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_animation.ui" line="1030"/>
+        <location filename="../qt/ui_dock_animation.h" line="1282"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Delete all rendered frames in animation folder ( selected by &lt;span style=&quot; font-style:italic;&quot;&gt;path for images)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Supprimer toutes les images rendues dans le dossier d&apos;animation (sélectionné par &lt;span style=&quot; font-style:italic;&quot;&gt;chemin des images)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1038"/>
-        <location filename="../qt/ui_dock_animation.h" line="1264"/>
+        <location filename="../qt/dock_animation.ui" line="1070"/>
+        <location filename="../qt/ui_dock_animation.h" line="1290"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Checks if there is no collision between camera and fractal at all interpolated frames.&lt;/p&gt;&lt;p&gt;Collision is defined as event where distance of camera to fractal object is lower than &lt;span style=&quot; font-style:italic;&quot;&gt;collision distance&lt;/span&gt; parameter&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vérifie s&apos;il n&apos;y a pas de collision entre la caméra et la fractale sur toutes les images interpolées.&lt;/p&gt;&lt;p&gt;Une collision est définie comme un événement où la distance de la caméra à l&apos;objet fractal est inférieure à &lt;span style=&quot; font-style:italic;&quot;&gt;distance de collision&lt;/span&gt; parameter&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1041"/>
-        <location filename="../qt/ui_dock_animation.h" line="1266"/>
+        <location filename="../qt/dock_animation.ui" line="1073"/>
+        <location filename="../qt/ui_dock_animation.h" line="1292"/>
         <source>Validate</source>
         <translation>Valider</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1061"/>
-        <location filename="../qt/ui_dock_animation.h" line="1270"/>
+        <location filename="../qt/dock_animation.ui" line="1093"/>
+        <location filename="../qt/ui_dock_animation.h" line="1296"/>
         <source>Randomize</source>
         <translation>Randomiser</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1078"/>
-        <location filename="../qt/ui_dock_animation.h" line="1272"/>
+        <location filename="../qt/dock_animation.ui" line="1110"/>
+        <location filename="../qt/ui_dock_animation.h" line="1298"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add all parameters with non-default value to the animation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ajouter tous les paramètres ayant une valeur non par défaut à l&apos;animation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1081"/>
-        <location filename="../qt/ui_dock_animation.h" line="1274"/>
+        <location filename="../qt/dock_animation.ui" line="1113"/>
+        <location filename="../qt/ui_dock_animation.h" line="1300"/>
         <source>Add all parameters</source>
         <translation>Ajouter tous les paramètres</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1117"/>
-        <location filename="../qt/ui_dock_animation.h" line="1275"/>
+        <location filename="../qt/dock_animation.ui" line="1149"/>
+        <location filename="../qt/ui_dock_animation.h" line="1301"/>
         <source>Information</source>
         <translation>Informations</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1135"/>
-        <location filename="../qt/ui_dock_animation.h" line="1276"/>
+        <location filename="../qt/dock_animation.ui" line="1167"/>
+        <location filename="../qt/ui_dock_animation.h" line="1302"/>
         <source>Camera distance from selected keyframe: </source>
         <translation>Distance de la caméra depuis l&apos;image clé sélectionnée&#xa0;: </translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1148"/>
-        <location filename="../qt/ui_dock_animation.h" line="1277"/>
+        <location filename="../qt/dock_animation.ui" line="1180"/>
+        <location filename="../qt/ui_dock_animation.h" line="1303"/>
         <source>Animation parameters</source>
         <translation>Paramètres d&apos;animation</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1184"/>
-        <location filename="../qt/ui_dock_animation.h" line="1280"/>
+        <location filename="../qt/dock_animation.ui" line="1216"/>
+        <location filename="../qt/ui_dock_animation.h" line="1306"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;It sets how many frames will be interpolated for each keyframe. &lt;/p&gt;&lt;p&gt;Total number of animation frames is &apos;number of keyframes&apos; multiplied by &apos;frames per keyframe&apos; &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Définit combien d&apos;images seront interpolées pour chaque image clé. &lt;/p&gt;&lt;p&gt;Le nombre total d&apos;images d&apos;animation est le « nombre d&apos;images clés » multiplié par les « images par image clé » &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1251"/>
-        <location filename="../qt/ui_dock_animation.h" line="1288"/>
+        <location filename="../qt/dock_animation.ui" line="1283"/>
+        <location filename="../qt/ui_dock_animation.h" line="1314"/>
         <source>frames per second:</source>
         <translation>images par seconde&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1258"/>
-        <location filename="../qt/ui_dock_animation.h" line="1289"/>
+        <location filename="../qt/dock_animation.ui" line="1290"/>
+        <location filename="../qt/ui_dock_animation.h" line="1315"/>
         <source>frames per keyframe:</source>
         <translation>images par image clé&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1373"/>
-        <location filename="../qt/ui_dock_animation.h" line="1309"/>
+        <location filename="../qt/dock_animation.ui" line="1405"/>
+        <location filename="../qt/ui_dock_animation.h" line="1335"/>
         <source>Set in all</source>
         <translation>Définir pour tous</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1386"/>
-        <location filename="../qt/ui_dock_animation.h" line="1311"/>
+        <location filename="../qt/dock_animation.ui" line="1418"/>
+        <location filename="../qt/ui_dock_animation.h" line="1337"/>
         <source>Interpolates first and last frames to make a loop</source>
         <translation>Interpole la première et la dernière image pour créer une boucle</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1389"/>
-        <location filename="../qt/ui_dock_animation.h" line="1313"/>
+        <location filename="../qt/dock_animation.ui" line="1421"/>
+        <location filename="../qt/ui_dock_animation.h" line="1339"/>
         <source>Loop</source>
         <translation>Boucle</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1402"/>
-        <location filename="../qt/ui_dock_animation.h" line="1315"/>
+        <location filename="../qt/dock_animation.ui" line="1434"/>
+        <location filename="../qt/ui_dock_animation.h" line="1341"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Catmull-Rom, Akima, cubic and Steffen interpolations continue the first and last segment in a straight line beyond the first and last keyframe, so values keep moving at the start and the end of the animation instead of starting and stopping with zero slope.&lt;/p&gt;&lt;p&gt;Not used for looped animations.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Les interpolations Catmull-Rom, Akima, cubique et Steffen prolongent en ligne droite le premier et le dernier segment au-delà de la première et de la dernière image clé ; les valeurs continuent donc de bouger au début et à la fin de l'animation au lieu de démarrer et de s'arrêter avec une pente nulle.&lt;/p&gt;&lt;p&gt;Non utilisé pour les animations en boucle.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Les interpolations Catmull-Rom, Akima, cubique et Steffen prolongent en ligne droite le premier et le dernier segment au-delà de la première et de la dernière image clé ; les valeurs continuent donc de bouger au début et à la fin de l&apos;animation au lieu de démarrer et de s&apos;arrêter avec une pente nulle.&lt;/p&gt;&lt;p&gt;Non utilisé pour les animations en boucle.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1405"/>
-        <location filename="../qt/ui_dock_animation.h" line="1317"/>
+        <location filename="../qt/dock_animation.ui" line="1437"/>
+        <location filename="../qt/ui_dock_animation.h" line="1343"/>
         <source>Non-zero slope at first and last keyframe</source>
         <translation>Pente non nulle à la première et la dernière image clé</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1417"/>
-        <location filename="../qt/ui_dock_animation.h" line="1318"/>
+        <location filename="../qt/dock_animation.ui" line="1449"/>
+        <location filename="../qt/ui_dock_animation.h" line="1344"/>
         <source>Validation and cleaning up</source>
         <translation>Validation et nettoyage</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1441"/>
-        <location filename="../qt/ui_dock_animation.h" line="1320"/>
+        <location filename="../qt/dock_animation.ui" line="1473"/>
+        <location filename="../qt/ui_dock_animation.h" line="1346"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable checking for collisions before starting rendering of animation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active la vérification des collisions avant de démarrer le rendu de l&apos;animation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1444"/>
-        <location filename="../qt/ui_dock_animation.h" line="1322"/>
+        <location filename="../qt/dock_animation.ui" line="1476"/>
+        <location filename="../qt/ui_dock_animation.h" line="1348"/>
         <source>Validate before render</source>
         <translation>Valider avant le rendu</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1459"/>
-        <location filename="../qt/ui_dock_animation.h" line="1324"/>
+        <location filename="../qt/dock_animation.ui" line="1491"/>
+        <location filename="../qt/ui_dock_animation.h" line="1350"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Minimum distance between camera and fractal which is allowed during &lt;span style=&quot; font-style:italic;&quot;&gt;Validate&lt;/span&gt; function (collision detection)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Distance minimale entre la caméra et la fractale qui est autorisée durant &lt;span style=&quot; font-style:italic;&quot;&gt;Validate&lt;/span&gt; fonction (détection de collision)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1466"/>
-        <location filename="../qt/ui_dock_animation.h" line="1326"/>
+        <location filename="../qt/dock_animation.ui" line="1498"/>
+        <location filename="../qt/ui_dock_animation.h" line="1352"/>
         <source>collision distance:</source>
         <translation>distance de collision&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1479"/>
-        <location filename="../qt/dock_animation.ui" line="1498"/>
-        <location filename="../qt/ui_dock_animation.h" line="1328"/>
-        <location filename="../qt/ui_dock_animation.h" line="1335"/>
+        <location filename="../qt/dock_animation.ui" line="1511"/>
+        <location filename="../qt/dock_animation.ui" line="1530"/>
+        <location filename="../qt/ui_dock_animation.h" line="1354"/>
+        <location filename="../qt/ui_dock_animation.h" line="1361"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sets the same distance between camera target and camera for all keyframes. It doesn&apos;t modify camera position and rotation, so it doesn&apos;t modify camera movement path. It makes camera rotation smooth through entire animation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Définit la même distance entre la cible caméra et la caméra pour toutes les images clés. Ne modifie pas la position ni la rotation de la caméra, donc ne modifie pas le chemin de déplacement de la caméra. Cela rend la rotation de la caméra fluide dans toute l&apos;animation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1482"/>
-        <location filename="../qt/ui_dock_animation.h" line="1330"/>
+        <location filename="../qt/dock_animation.ui" line="1514"/>
+        <location filename="../qt/ui_dock_animation.h" line="1356"/>
         <source>Set the same
     camera target
     distance for all
@@ -4690,82 +4787,82 @@ autour de l&apos;objet</translation>
     les images clés</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1510"/>
-        <location filename="../qt/ui_dock_animation.h" line="1337"/>
+        <location filename="../qt/dock_animation.ui" line="1542"/>
+        <location filename="../qt/ui_dock_animation.h" line="1363"/>
         <source>Display settings</source>
         <translation>Paramètres d&apos;affichage</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1534"/>
-        <location filename="../qt/ui_dock_animation.h" line="1339"/>
+        <location filename="../qt/dock_animation.ui" line="1566"/>
+        <location filename="../qt/ui_dock_animation.h" line="1365"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables rendering of keyframe previews in the animation table.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active le rendu des aperçus d&apos;images clés dans le tableau d&apos;animation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1537"/>
-        <location filename="../qt/ui_dock_animation.h" line="1341"/>
+        <location filename="../qt/dock_animation.ui" line="1569"/>
+        <location filename="../qt/ui_dock_animation.h" line="1367"/>
         <source>Show keyframe preview thumbnails</source>
         <translation>Afficher les vignettes d&apos;aperçu des images clés</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1550"/>
-        <location filename="../qt/ui_dock_animation.h" line="1342"/>
+        <location filename="../qt/dock_animation.ui" line="1582"/>
+        <location filename="../qt/ui_dock_animation.h" line="1368"/>
         <source>Show camera path</source>
         <translation>Afficher le chemin de la caméra</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1563"/>
-        <location filename="../qt/ui_dock_animation.h" line="1343"/>
+        <location filename="../qt/dock_animation.ui" line="1595"/>
+        <location filename="../qt/ui_dock_animation.h" line="1369"/>
         <source>Show target path</source>
         <translation>Afficher le chemin de la cible</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1576"/>
-        <location filename="../qt/ui_dock_animation.h" line="1344"/>
+        <location filename="../qt/dock_animation.ui" line="1608"/>
+        <location filename="../qt/ui_dock_animation.h" line="1370"/>
         <source>Show light #1 path</source>
         <translation>Afficher le chemin de la lumière n°1</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1589"/>
-        <location filename="../qt/ui_dock_animation.h" line="1345"/>
+        <location filename="../qt/dock_animation.ui" line="1621"/>
+        <location filename="../qt/ui_dock_animation.h" line="1371"/>
         <source>Show light #2 path</source>
         <translation>Afficher le chemin de la lumière n°2</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1602"/>
-        <location filename="../qt/ui_dock_animation.h" line="1346"/>
+        <location filename="../qt/dock_animation.ui" line="1634"/>
+        <location filename="../qt/ui_dock_animation.h" line="1372"/>
         <source>Show light #3 path</source>
         <translation>Afficher le chemin de la lumière n°3</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1615"/>
-        <location filename="../qt/ui_dock_animation.h" line="1347"/>
+        <location filename="../qt/dock_animation.ui" line="1647"/>
+        <location filename="../qt/ui_dock_animation.h" line="1373"/>
         <source>Show light #4 path</source>
         <translation>Afficher le chemin de la lumière n°4</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1666"/>
-        <location filename="../qt/dock_animation.ui" line="1677"/>
-        <location filename="../qt/ui_dock_animation.h" line="1348"/>
-        <location filename="../qt/ui_dock_animation.h" line="1349"/>
+        <location filename="../qt/dock_animation.ui" line="1698"/>
+        <location filename="../qt/dock_animation.ui" line="1709"/>
+        <location filename="../qt/ui_dock_animation.h" line="1374"/>
+        <location filename="../qt/ui_dock_animation.h" line="1375"/>
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1688"/>
-        <location filename="../qt/ui_dock_animation.h" line="1350"/>
+        <location filename="../qt/dock_animation.ui" line="1720"/>
+        <location filename="../qt/ui_dock_animation.h" line="1376"/>
         <source>0</source>
         <translation>0</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1720"/>
-        <location filename="../qt/ui_dock_animation.h" line="1351"/>
+        <location filename="../qt/dock_animation.ui" line="1752"/>
+        <location filename="../qt/ui_dock_animation.h" line="1377"/>
         <source>+</source>
         <translation>+</translation>
     </message>
     <message>
-        <location filename="../qt/dock_animation.ui" line="1730"/>
-        <location filename="../qt/ui_dock_animation.h" line="1352"/>
+        <location filename="../qt/dock_animation.ui" line="1762"/>
+        <location filename="../qt/ui_dock_animation.h" line="1378"/>
         <source>‒</source>
         <translation>‒</translation>
     </message>
@@ -4774,13 +4871,13 @@ autour de l&apos;objet</translation>
     <name>cDockEffects</name>
     <message>
         <location filename="../qt/dock_effects.ui" line="14"/>
-        <location filename="../qt/ui_dock_effects.h" line="3420"/>
+        <location filename="../qt/ui_dock_effects.h" line="3450"/>
         <source>Form</source>
         <translation>Form</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="34"/>
-        <location filename="../qt/ui_dock_effects.h" line="3422"/>
+        <location filename="../qt/ui_dock_effects.h" line="3452"/>
         <source>Loads settings from a selected fractal file into all parameters of the Effects window.</source>
         <translation>Charge les paramètres d&apos;un fichier de fractale sélectionné dans tous les paramètres de la fenêtre Effets.</translation>
     </message>
@@ -4790,19 +4887,19 @@ autour de l&apos;objet</translation>
         <location filename="../qt/dock_effects.ui" line="1659"/>
         <location filename="../qt/dock_effects.ui" line="3352"/>
         <location filename="../qt/dock_effects.ui" line="4103"/>
-        <location filename="../qt/dock_effects.ui" line="5416"/>
-        <location filename="../qt/ui_dock_effects.h" line="3424"/>
-        <location filename="../qt/ui_dock_effects.h" line="3450"/>
-        <location filename="../qt/ui_dock_effects.h" line="3702"/>
-        <location filename="../qt/ui_dock_effects.h" line="4037"/>
-        <location filename="../qt/ui_dock_effects.h" line="4146"/>
-        <location filename="../qt/ui_dock_effects.h" line="4398"/>
+        <location filename="../qt/dock_effects.ui" line="5464"/>
+        <location filename="../qt/ui_dock_effects.h" line="3454"/>
+        <location filename="../qt/ui_dock_effects.h" line="3480"/>
+        <location filename="../qt/ui_dock_effects.h" line="3732"/>
+        <location filename="../qt/ui_dock_effects.h" line="4067"/>
+        <location filename="../qt/ui_dock_effects.h" line="4176"/>
+        <location filename="../qt/ui_dock_effects.h" line="4441"/>
         <source>Load</source>
         <translation>Charger</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="44"/>
-        <location filename="../qt/ui_dock_effects.h" line="3426"/>
+        <location filename="../qt/ui_dock_effects.h" line="3456"/>
         <source>Saves all parameters of the Effects window to a selected file.</source>
         <translation>Enregistre tous les paramètres de la fenêtre Effets dans un fichier sélectionné.</translation>
     </message>
@@ -4812,19 +4909,19 @@ autour de l&apos;objet</translation>
         <location filename="../qt/dock_effects.ui" line="1669"/>
         <location filename="../qt/dock_effects.ui" line="3362"/>
         <location filename="../qt/dock_effects.ui" line="4113"/>
-        <location filename="../qt/dock_effects.ui" line="5426"/>
-        <location filename="../qt/ui_dock_effects.h" line="3428"/>
-        <location filename="../qt/ui_dock_effects.h" line="3454"/>
-        <location filename="../qt/ui_dock_effects.h" line="3706"/>
-        <location filename="../qt/ui_dock_effects.h" line="4041"/>
-        <location filename="../qt/ui_dock_effects.h" line="4150"/>
-        <location filename="../qt/ui_dock_effects.h" line="4402"/>
+        <location filename="../qt/dock_effects.ui" line="5474"/>
+        <location filename="../qt/ui_dock_effects.h" line="3458"/>
+        <location filename="../qt/ui_dock_effects.h" line="3484"/>
+        <location filename="../qt/ui_dock_effects.h" line="3736"/>
+        <location filename="../qt/ui_dock_effects.h" line="4071"/>
+        <location filename="../qt/ui_dock_effects.h" line="4180"/>
+        <location filename="../qt/ui_dock_effects.h" line="4445"/>
         <source>Save</source>
         <translation>Enregistrer</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="54"/>
-        <location filename="../qt/ui_dock_effects.h" line="3430"/>
+        <location filename="../qt/ui_dock_effects.h" line="3460"/>
         <source>Restores all parameters of the Effects window to their default values.</source>
         <translation>Restaure tous les paramètres de la fenêtre Effets à leurs valeurs par défaut.</translation>
     </message>
@@ -4834,19 +4931,19 @@ autour de l&apos;objet</translation>
         <location filename="../qt/dock_effects.ui" line="1679"/>
         <location filename="../qt/dock_effects.ui" line="3372"/>
         <location filename="../qt/dock_effects.ui" line="4123"/>
-        <location filename="../qt/dock_effects.ui" line="5436"/>
-        <location filename="../qt/ui_dock_effects.h" line="3432"/>
-        <location filename="../qt/ui_dock_effects.h" line="3458"/>
-        <location filename="../qt/ui_dock_effects.h" line="3710"/>
-        <location filename="../qt/ui_dock_effects.h" line="4045"/>
-        <location filename="../qt/ui_dock_effects.h" line="4154"/>
-        <location filename="../qt/ui_dock_effects.h" line="4406"/>
+        <location filename="../qt/dock_effects.ui" line="5484"/>
+        <location filename="../qt/ui_dock_effects.h" line="3462"/>
+        <location filename="../qt/ui_dock_effects.h" line="3488"/>
+        <location filename="../qt/ui_dock_effects.h" line="3740"/>
+        <location filename="../qt/ui_dock_effects.h" line="4075"/>
+        <location filename="../qt/ui_dock_effects.h" line="4184"/>
+        <location filename="../qt/ui_dock_effects.h" line="4449"/>
         <source>Reset</source>
         <translation>Réinitialiser</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="64"/>
-        <location filename="../qt/ui_dock_effects.h" line="3434"/>
+        <location filename="../qt/ui_dock_effects.h" line="3464"/>
         <source>Randomizes parameters of the Effects window to generate new, random settings.</source>
         <translation>Randomise les paramètres de la fenêtre Effets pour générer de nouveaux paramètres aléatoires.</translation>
     </message>
@@ -4857,214 +4954,214 @@ autour de l&apos;objet</translation>
         <location filename="../qt/dock_effects.ui" line="2710"/>
         <location filename="../qt/dock_effects.ui" line="3382"/>
         <location filename="../qt/dock_effects.ui" line="4133"/>
-        <location filename="../qt/dock_effects.ui" line="5446"/>
-        <location filename="../qt/ui_dock_effects.h" line="3436"/>
-        <location filename="../qt/ui_dock_effects.h" line="3462"/>
-        <location filename="../qt/ui_dock_effects.h" line="3714"/>
-        <location filename="../qt/ui_dock_effects.h" line="3928"/>
-        <location filename="../qt/ui_dock_effects.h" line="4049"/>
-        <location filename="../qt/ui_dock_effects.h" line="4158"/>
-        <location filename="../qt/ui_dock_effects.h" line="4410"/>
+        <location filename="../qt/dock_effects.ui" line="5494"/>
+        <location filename="../qt/ui_dock_effects.h" line="3466"/>
+        <location filename="../qt/ui_dock_effects.h" line="3492"/>
+        <location filename="../qt/ui_dock_effects.h" line="3744"/>
+        <location filename="../qt/ui_dock_effects.h" line="3958"/>
+        <location filename="../qt/ui_dock_effects.h" line="4079"/>
+        <location filename="../qt/ui_dock_effects.h" line="4188"/>
+        <location filename="../qt/ui_dock_effects.h" line="4453"/>
         <source>Randomize</source>
         <translation>Randomiser</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="74"/>
-        <location filename="../qt/ui_dock_effects.h" line="3438"/>
+        <location filename="../qt/ui_dock_effects.h" line="3468"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Opens navigator window which allows changes to the effects parameters with instant preview.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ouvre la fenêtre du navigateur qui permet de modifier les paramètres des effets avec un aperçu instantané.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="83"/>
-        <location filename="../qt/ui_dock_effects.h" line="3440"/>
+        <location filename="../qt/ui_dock_effects.h" line="3470"/>
         <source>Navi</source>
         <translation>Navi</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="90"/>
-        <location filename="../qt/ui_dock_effects.h" line="3442"/>
+        <location filename="../qt/ui_dock_effects.h" line="3472"/>
         <source>Opens the user manual with the description of this part of the interface.</source>
         <translation>Ouvre le manuel utilisateur avec la description de cette partie de l&apos;interface.</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="124"/>
-        <location filename="../qt/ui_dock_effects.h" line="3445"/>
+        <location filename="../qt/ui_dock_effects.h" line="3475"/>
         <source>&lt;p&gt;&lt;b&gt;Effects settings organized into tabs:&lt;/b&gt; Raytracing, Volumetric, Background, Lights and Post-effects.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Paramètres des effets organisés en onglets :&lt;/b&gt; Raytracing, Volumétrique, Arrière-plan, Lumières et Effets postérieurs.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="140"/>
-        <location filename="../qt/ui_dock_effects.h" line="3698"/>
+        <location filename="../qt/ui_dock_effects.h" line="3728"/>
         <source>Ray-tracing</source>
         <translation>Raytracing</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="163"/>
-        <location filename="../qt/ui_dock_effects.h" line="3448"/>
+        <location filename="../qt/ui_dock_effects.h" line="3478"/>
         <source>Loads settings from a selected fractal file into all parameters of the Raytracing tab.</source>
         <translation>Charge les paramètres d&apos;un fichier de fractale sélectionné dans tous les paramètres de l&apos;onglet Raytracing.</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="173"/>
-        <location filename="../qt/ui_dock_effects.h" line="3452"/>
+        <location filename="../qt/ui_dock_effects.h" line="3482"/>
         <source>Saves all parameters of the Raytracing tab to a selected file.</source>
         <translation>Enregistre tous les paramètres de l&apos;onglet Raytracing dans un fichier sélectionné.</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="183"/>
-        <location filename="../qt/ui_dock_effects.h" line="3456"/>
+        <location filename="../qt/ui_dock_effects.h" line="3486"/>
         <source>Restores all parameters of the Raytracing tab to their default values.</source>
         <translation>Restaure tous les paramètres de l&apos;onglet Raytracing à leurs valeurs par défaut.</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="193"/>
-        <location filename="../qt/ui_dock_effects.h" line="3460"/>
+        <location filename="../qt/ui_dock_effects.h" line="3490"/>
         <source>Randomizes parameters of the Raytracing tab to generate new, random settings.</source>
         <translation>Randomise les paramètres de l&apos;onglet Raytracing pour générer de nouveaux paramètres aléatoires.</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="203"/>
-        <location filename="../qt/ui_dock_effects.h" line="3464"/>
+        <location filename="../qt/ui_dock_effects.h" line="3494"/>
         <source>Opens the user manual section about ray-traced effects.</source>
         <translation>Ouvre la section du manuel sur les effets par raytracing.</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="261"/>
-        <location filename="../qt/ui_dock_effects.h" line="3467"/>
+        <location filename="../qt/ui_dock_effects.h" line="3497"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Activate calculation of ray-traced reflections and transparency. Reflectance can be set by &lt;span style=&quot; font-style:italic;&quot;&gt;Material/Reflection. &lt;/span&gt;Transparency settings are in the same tab as reflection.&lt;br/&gt;Also enable with Monte Carlo global illumination.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active le calcul des réflexions et de la transparence par raytracing. La réflectance peut être réglée par &lt;span style=&quot; font-style:italic;&quot;&gt;Material/Reflection. &lt;/span&gt;Les réglages de transparence sont dans le même onglet que la réflexion.&lt;br/&gt;À activer aussi avec l&apos;illumination globale Monte Carlo.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="264"/>
-        <location filename="../qt/ui_dock_effects.h" line="3469"/>
+        <location filename="../qt/ui_dock_effects.h" line="3499"/>
         <source>Ray-&amp;traced reflections and transparency</source>
         <translation>Réflexions et transparence par &amp;raytracing</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="299"/>
-        <location filename="../qt/ui_dock_effects.h" line="3471"/>
+        <location filename="../qt/ui_dock_effects.h" line="3501"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum number of ray bounces which are calculated for a given pixel.&lt;/p&gt;&lt;p&gt;This value affects reflections, refraction and MC Global Illumination &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nombre maximal de rebonds de rayon calculés pour un pixel donné.&lt;/p&gt;&lt;p&gt;Cette valeur affecte les réflexions, la réfraction et l&apos;illumination globale MC &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="309"/>
-        <location filename="../qt/ui_dock_effects.h" line="3473"/>
+        <location filename="../qt/ui_dock_effects.h" line="3503"/>
         <source>Reflections depth:</source>
         <translation>Profondeur des réflexions&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="321"/>
-        <location filename="../qt/ui_dock_effects.h" line="3475"/>
+        <location filename="../qt/ui_dock_effects.h" line="3505"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Depth of field is the effect in which objects within some range of distances in a scene appear in focus, and objects nearer or farther than this range appear out of focus.&lt;/p&gt;&lt;p&gt;note: using DOF prevents one-pass anaglyph rendering, unless Monte carlo algorithm mode is selected.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La profondeur de champ est l&apos;effet où les objets situés dans une certaine plage de distances d&apos;une scène paraissent nets, tandis que ceux plus proches ou plus éloignés paraissent flous.&lt;/p&gt;&lt;p&gt;note : l&apos;utilisation de DOF empêche le rendu anaglyphe en une passe, sauf si le mode algorithme Monte Carlo est sélectionné.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="324"/>
-        <location filename="../qt/ui_dock_effects.h" line="3477"/>
+        <location filename="../qt/ui_dock_effects.h" line="3507"/>
         <source>Depth of field</source>
         <translation>Profondeur de champ</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="353"/>
-        <location filename="../qt/ui_dock_effects.h" line="3478"/>
+        <location filename="../qt/ui_dock_effects.h" line="3508"/>
         <source>Focus distance:</source>
         <translation>Distance de mise au point&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="360"/>
-        <location filename="../qt/ui_dock_effects.h" line="3479"/>
+        <location filename="../qt/ui_dock_effects.h" line="3509"/>
         <source>Radius:</source>
         <translation>Rayon&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="367"/>
-        <location filename="../qt/ui_dock_effects.h" line="3481"/>
+        <location filename="../qt/ui_dock_effects.h" line="3511"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;It&apos;s the distance where objects appear in focus.&lt;/p&gt;&lt;p&gt;Distance can be set bu using button &lt;span style=&quot; font-style:italic;&quot;&gt;Set focus distance by mouse&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;low focus distance&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;high focus distance&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - DOF - focus close.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - DOF - focus far.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;C&apos;est la distance où les objets apparaissent nets.&lt;/p&gt;&lt;p&gt;La distance peut être réglée à l&apos;aide du bouton &lt;span style=&quot; font-style:italic;&quot;&gt;Définir la distance de mise au point à la souris&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;petite distance de mise au point&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;grande distance de mise au point&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - DOF - focus close.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - DOF - focus far.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="380"/>
-        <location filename="../qt/ui_dock_effects.h" line="3484"/>
+        <location filename="../qt/ui_dock_effects.h" line="3514"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensity of DOF effect (average radius of blur)&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;radius = 10&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;radius = 50&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - DOF - radius 10.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - DOF - radius 50.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensité de l&apos;effet DOF (rayon moyen de flou)&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;radius = 10&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;radius = 50&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - DOF - radius 10.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - DOF - radius 50.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="408"/>
-        <location filename="../qt/ui_dock_effects.h" line="3488"/>
+        <location filename="../qt/ui_dock_effects.h" line="3518"/>
         <source>Number of passes:</source>
         <translation>Nombre de passes&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="421"/>
-        <location filename="../qt/ui_dock_effects.h" line="3490"/>
+        <location filename="../qt/ui_dock_effects.h" line="3520"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of passes of rendering DOF effect. One pass is enough for most of cases. But for more realistic blur it can be increased (e.g to 4) and blur opacity should be accordingly decreased (e.g. to 1.0)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nombre de passes de rendu de l&apos;effet DOF. Une passe suffit dans la plupart des cas. Mais pour un flou plus réaliste, on peut l&apos;augmenter (p. ex. à 4) et l&apos;opacité du flou doit être diminuée d&apos;autant (p. ex. à 1,0).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="434"/>
-        <location filename="../qt/ui_dock_effects.h" line="3492"/>
+        <location filename="../qt/ui_dock_effects.h" line="3522"/>
         <source>Blur opacity:</source>
         <translation>Opacité du flou&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="447"/>
-        <location filename="../qt/ui_dock_effects.h" line="3494"/>
+        <location filename="../qt/ui_dock_effects.h" line="3524"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Opacity of blur effect used during second phase of rendering the DOF effect. 4.0 is correct for most of cases. But for more realistic blur the number of passes can be increased (e.g to 4) and blur opacity should be accordingly decreased (e.g. to 1.0)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Opacité de l&apos;effet de flou utilisé lors de la deuxième phase de rendu de l&apos;effet DOF. 4,0 est correct dans la plupart des cas. Mais pour un flou plus réaliste, le nombre de passes peut être augmenté (p. ex. à 4) et l&apos;opacité du flou doit être diminuée d&apos;autant (p. ex. à 1,0).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="475"/>
-        <location filename="../qt/ui_dock_effects.h" line="3498"/>
+        <location filename="../qt/ui_dock_effects.h" line="3528"/>
         <source>Maximum blur radius:</source>
         <translation>Rayon de flou maximal&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="488"/>
-        <location filename="../qt/ui_dock_effects.h" line="3500"/>
+        <location filename="../qt/ui_dock_effects.h" line="3530"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum radius of generated blur. Lower value can speed up rendering but effect will be less realistic.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rayon maximal du flou généré. Une valeur plus basse peut accélérer le rendu mais l&apos;effet sera moins réaliste.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="524"/>
-        <location filename="../qt/ui_dock_effects.h" line="3505"/>
+        <location filename="../qt/ui_dock_effects.h" line="3535"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Update image after changes of DOF settings. Can be updated even after image rendering.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mettre à jour l&apos;image après les modifications des réglages DOF. Peut être mise à jour même après le rendu de l&apos;image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="527"/>
-        <location filename="../qt/dock_effects.ui" line="5504"/>
-        <location filename="../qt/ui_dock_effects.h" line="3507"/>
-        <location filename="../qt/ui_dock_effects.h" line="4414"/>
+        <location filename="../qt/dock_effects.ui" line="5552"/>
+        <location filename="../qt/ui_dock_effects.h" line="3537"/>
+        <location filename="../qt/ui_dock_effects.h" line="4457"/>
         <source>Update image</source>
         <translation>Mettre à jour l&apos;image</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="540"/>
-        <location filename="../qt/ui_dock_effects.h" line="3509"/>
+        <location filename="../qt/ui_dock_effects.h" line="3539"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Setting of focus distance by mouse pointer. &lt;/p&gt;&lt;p&gt;Click on this button and then point the object on image which you want to appear in focus.&lt;/p&gt;&lt;p&gt;After using it don&apos;t forget to change &lt;span style=&quot; font-style:italic;&quot;&gt;Navigation&lt;/span&gt; / &lt;span style=&quot; font-style:italic;&quot;&gt;Mouse click function&lt;/span&gt; to continue work with the camera.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Réglage de la distance de mise au point par le pointeur de la souris. &lt;/p&gt;&lt;p&gt;Cliquez sur ce bouton puis désignez sur l&apos;image l&apos;objet qui doit apparaître net.&lt;/p&gt;&lt;p&gt;Après son utilisation, n&apos;oubliez pas de changer &lt;span style=&quot; font-style:italic;&quot;&gt;Navigation&lt;/span&gt; / &lt;span style=&quot; font-style:italic;&quot;&gt;Fonction du clic de souris&lt;/span&gt; pour continuer à travailler avec la caméra.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="543"/>
-        <location filename="../qt/ui_dock_effects.h" line="3511"/>
+        <location filename="../qt/ui_dock_effects.h" line="3541"/>
         <source>Set focus distance by mouse</source>
         <translation>Définir la distance de mise au point à la souris</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="553"/>
-        <location filename="../qt/ui_dock_effects.h" line="3513"/>
+        <location filename="../qt/ui_dock_effects.h" line="3543"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables Monte Carlo algorithms for rendering the depth of field (DOF), global illumination, ambient occlusion (with multiple rays) and soft shadows effects. This mode is extremely slow for rendering, but gives a very realistic appearance of effects.&lt;/p&gt;&lt;p&gt;In addition Monte Carlo algorithm provides high quality adaptive anti-aliasing.&lt;/p&gt;&lt;p&gt;Every pixel (or tile) of the image is rendered multiple times with randomly changed parameters. Every repeat reduces noise. Sampling of each pixel (or tile) is stopped when noise is reduced to defined level (defined by &amp;quot;Max noise level&amp;quot; parameter) or when maximum number of repeats is reached (defined by &amp;quot;Max number of samples&amp;quot;). &lt;/p&gt;&lt;p&gt;Remark: This effect cannot work properly when screen space ambient occlusion is enabled. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active les algorithmes Monte Carlo pour le rendu de la profondeur de champ (DOF), de l&apos;illumination globale, de l&apos;occlusion ambiante (avec rayons multiples) et des ombres douces. Ce mode est extrêmement lent au rendu mais donne une apparence très réaliste des effets.&lt;/p&gt;&lt;p&gt;De plus, l&apos;algorithme Monte Carlo fournit un anti-aliasing adaptatif de haute qualité.&lt;/p&gt;&lt;p&gt;Chaque pixel (ou carreau) de l&apos;image est rendu plusieurs fois avec des paramètres changés aléatoirement. Chaque répétition réduit le bruit. L&apos;échantillonnage de chaque pixel (ou carreau) s&apos;arrête quand le bruit est réduit au niveau défini (défini par le paramètre « Max noise level ») ou quand le nombre maximal de répétitions est atteint (défini par « Max number of samples »). &lt;/p&gt;&lt;p&gt;Remarque : cet effet ne peut pas fonctionner correctement lorsque l&apos;occlusion ambiante en espace écran est activée. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="556"/>
-        <location filename="../qt/ui_dock_effects.h" line="3515"/>
+        <location filename="../qt/ui_dock_effects.h" line="3545"/>
         <source>&amp;Monte Carlo algorithm</source>
         <translation>Algorithme de &amp;Monte Carlo</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="585"/>
-        <location filename="../qt/ui_dock_effects.h" line="3516"/>
+        <location filename="../qt/ui_dock_effects.h" line="3546"/>
         <source>Max number of samples
 per pixel:</source>
         <translation>Nombre maximal d&apos;échantillons
@@ -5072,7 +5169,7 @@ par pixel&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="593"/>
-        <location filename="../qt/ui_dock_effects.h" line="3518"/>
+        <location filename="../qt/ui_dock_effects.h" line="3548"/>
         <source>Min number of samples
 per pixel:</source>
         <translation>Nombre minimal d&apos;échantillons
@@ -5080,43 +5177,43 @@ par pixel&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="601"/>
-        <location filename="../qt/ui_dock_effects.h" line="3521"/>
+        <location filename="../qt/ui_dock_effects.h" line="3551"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Average number of MC samples that have been calculated  for each image pixel.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nombre moyen d&apos;échantillons MC calculés pour chaque pixel de l&apos;image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="604"/>
-        <location filename="../qt/ui_dock_effects.h" line="3523"/>
+        <location filename="../qt/ui_dock_effects.h" line="3553"/>
         <source>Average number of MC samples:</source>
         <translation>Nombre moyen d&apos;échantillons MC&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="611"/>
-        <location filename="../qt/ui_dock_effects.h" line="3525"/>
+        <location filename="../qt/ui_dock_effects.h" line="3555"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Limit of noise level for each image pixel. Every pixel is calculated multiple times until estimated noise reaches maximum noise level percentage.&lt;/p&gt;&lt;p&gt;A lower value reduces visible noise on the final image, but increases rendering time. Decreasing the maximum noise level by half, increases the rendering time by 4.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Limite du niveau de bruit pour chaque pixel de l&apos;image. Chaque pixel est calculé plusieurs fois jusqu&apos;à ce que le bruit estimé atteigne le pourcentage de niveau de bruit maximal.&lt;/p&gt;&lt;p&gt;Une valeur plus basse réduit le bruit visible sur l&apos;image finale, mais augmente le temps de rendu. Diminuer le niveau de bruit maximal de moitié multiplie le temps de rendu par 4.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="618"/>
-        <location filename="../qt/ui_dock_effects.h" line="3528"/>
+        <location filename="../qt/ui_dock_effects.h" line="3558"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Estimated average noise caused by Monte Carlo effects.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bruit moyen estimé causé par les effets Monte Carlo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="621"/>
-        <location filename="../qt/ui_dock_effects.h" line="3530"/>
+        <location filename="../qt/ui_dock_effects.h" line="3560"/>
         <source>Average noise:</source>
         <translation>Bruit moyen&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="634"/>
-        <location filename="../qt/ui_dock_effects.h" line="3532"/>
+        <location filename="../qt/ui_dock_effects.h" line="3562"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Minimum number of MC samples calculated for each image pixel. Increasing this parameter can reduce visible noise, ( by improving calculation of noise level estimation).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nombre minimal d&apos;échantillons MC calculés pour chaque pixel de l&apos;image. Augmenter ce paramètre peut réduire le bruit visible (en améliorant le calcul de l&apos;estimation du niveau de bruit).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="644"/>
-        <location filename="../qt/ui_dock_effects.h" line="3534"/>
+        <location filename="../qt/ui_dock_effects.h" line="3564"/>
         <source>Max noise level
 (percentage)</source>
         <translation>Niveau de bruit maximal
@@ -5124,265 +5221,265 @@ par pixel&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="658"/>
-        <location filename="../qt/ui_dock_effects.h" line="3537"/>
+        <location filename="../qt/ui_dock_effects.h" line="3567"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of MC samples calculated for each image pixel. Higher values reduce the noise on the image but increase the rendering time. &lt;/p&gt;&lt;p&gt;For instance if the number of samples is 100, then the rendering will take 100 times longer compared to the effect disabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nombre d&apos;échantillons MC calculés pour chaque pixel de l&apos;image. Des valeurs plus élevées réduisent le bruit sur l&apos;image mais augmentent le temps de rendu. &lt;/p&gt;&lt;p&gt;Par exemple, si le nombre d&apos;échantillons est 100, le rendu prendra 100 fois plus de temps comparé à l&apos;effet désactivé.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="668"/>
-        <location filename="../qt/ui_dock_effects.h" line="3540"/>
+        <location filename="../qt/ui_dock_effects.h" line="3570"/>
         <source>&lt;p&gt;Shows what percentage of image pixels are already finished (masked from further calculation) during the current Monte Carlo rendering.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Affiche le pourcentage de pixels de l&apos;image déjà terminés (masqués de tout calcul supplémentaire) pendant le rendu Monte Carlo en cours.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="671"/>
-        <location filename="../qt/ui_dock_effects.h" line="3542"/>
+        <location filename="../qt/ui_dock_effects.h" line="3572"/>
         <source>Masked pixels:</source>
         <translation>Pixels masqués&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="678"/>
-        <location filename="../qt/ui_dock_effects.h" line="3544"/>
+        <location filename="../qt/ui_dock_effects.h" line="3574"/>
         <source>Shows what percentage of image tiles are finished during the current rendering.</source>
         <translation>Indique le pourcentage de carreaux de l&apos;image terminés durant le rendu en cours.</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="681"/>
-        <location filename="../qt/ui_dock_effects.h" line="3546"/>
+        <location filename="../qt/ui_dock_effects.h" line="3576"/>
         <source>Tiles done:</source>
         <translation>Carreaux terminés&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="696"/>
-        <location filename="../qt/ui_dock_effects.h" line="3548"/>
+        <location filename="../qt/ui_dock_effects.h" line="3578"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables additonal optimization of MC rendering. The noise level is calculated separatelly for each pixel. If noise level is enough low, then the pixel is no longer calculated.&lt;/p&gt;&lt;p&gt;If the image is very noisy and there is low value of &lt;span style=&quot; font-style:italic;&quot;&gt;Min number of samples&lt;/span&gt;, then enabling this option can cause dark random pixels left on the image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active une optimisation supplémentaire du rendu MC. Le niveau de bruit est calculé séparément pour chaque pixel. Si le niveau de bruit est assez bas, le pixel n&apos;est plus calculé.&lt;/p&gt;&lt;p&gt;Si l&apos;image est très bruitée et que la valeur de &lt;span style=&quot; font-style:italic;&quot;&gt;Nombre minimal d&apos;échantillons&lt;/span&gt;, l&apos;activation de cette option peut laisser des pixels aléatoires sombres sur l&apos;image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="699"/>
-        <location filename="../qt/ui_dock_effects.h" line="3550"/>
+        <location filename="../qt/ui_dock_effects.h" line="3580"/>
         <source>Enable pixel level optimization</source>
         <translation>Activer l&apos;optimisation au niveau pixel</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="706"/>
-        <location filename="../qt/ui_dock_effects.h" line="3552"/>
+        <location filename="../qt/ui_dock_effects.h" line="3582"/>
         <source>&lt;p&gt;Shows the estimated noise level of every tile directly on the image during Monte Carlo rendering.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Affiche le niveau de bruit estimé de chaque carreau directement sur l&apos;image pendant le rendu Monte Carlo.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="712"/>
-        <location filename="../qt/ui_dock_effects.h" line="3554"/>
+        <location filename="../qt/ui_dock_effects.h" line="3584"/>
         <source>Show detailed noise levels durining rendering</source>
         <translation>Afficher les niveaux de bruit détaillés pendant le rendu</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="722"/>
-        <location filename="../qt/ui_dock_effects.h" line="3556"/>
+        <location filename="../qt/ui_dock_effects.h" line="3586"/>
         <source>&lt;p&gt;Enable the Monte Carlo denoiser to reduce noise in rendered images. This post-processing step smooths out grainy patterns caused by limited sampling, resulting in cleaner and more visually appealing results, especially at lower sample counts.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Active le débruiteur Monte Carlo pour réduire le bruit des images rendues. Cette étape de post-traitement lisse les motifs granuleux causés par un échantillonnage limité, donnant des résultats plus propres et plus agréables, surtout avec un faible nombre d&apos;échantillons.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="725"/>
-        <location filename="../qt/ui_dock_effects.h" line="3558"/>
+        <location filename="../qt/ui_dock_effects.h" line="3588"/>
         <source>Denoiser</source>
         <translation>Débruiteur</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="752"/>
-        <location filename="../qt/ui_dock_effects.h" line="3565"/>
+        <location filename="../qt/ui_dock_effects.h" line="3595"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sets the strength of the Monte Carlo denoiser for noise reduction in rendered images:&lt;/p&gt;&lt;p&gt;Light: Minimal denoising with the smallest blur radius. Preserves the most detail but leaves some noise.&lt;/p&gt;&lt;p&gt;Medium: Balanced setting with moderate blur. Reduces noise while retaining most image details.&lt;/p&gt;&lt;p&gt;Strong: Aggressive denoising with a larger blur radius. Produces smoother images but may blur fine details.&lt;/p&gt;&lt;p&gt;Extreme: Maximum denoising with the largest blur. Greatly reduces noise but can noticeably smooth out textures and edges.&lt;/p&gt;&lt;p&gt;Choose a strength based on your preference for image smoothness versus detail preservation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Définit la force du débruiteur Monte Carlo pour la réduction du bruit des images rendues :&lt;/p&gt;&lt;p&gt;Lumière : débruitage minimal avec le plus petit rayon de flou. Conserve le plus de détails mais laisse un peu de bruit.&lt;/p&gt;&lt;p&gt;Moyen : réglage équilibré avec un flou modéré. Réduit le bruit tout en conservant la plupart des détails de l&apos;image.&lt;/p&gt;&lt;p&gt;Fort : débruitage agressif avec un plus grand rayon de flou. Produit des images plus lisses mais peut flouter les détails fins.&lt;/p&gt;&lt;p&gt;Extrême : débruitage maximal avec le plus grand flou. Réduit fortement le bruit mais peut lisser de façon noticeable les textures et les bords.&lt;/p&gt;&lt;p&gt;Choisissez une intensité selon votre préférence entre lisser l&apos;image et préserver les détails.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="756"/>
-        <location filename="../qt/ui_dock_effects.h" line="3559"/>
+        <location filename="../qt/ui_dock_effects.h" line="3589"/>
         <source>Light</source>
         <translation>Faible</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="761"/>
-        <location filename="../qt/ui_dock_effects.h" line="3560"/>
+        <location filename="../qt/ui_dock_effects.h" line="3590"/>
         <source>Medium</source>
         <translation>Moyen</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="766"/>
-        <location filename="../qt/ui_dock_effects.h" line="3561"/>
+        <location filename="../qt/ui_dock_effects.h" line="3591"/>
         <source>Strong</source>
         <translation>Fort</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="771"/>
-        <location filename="../qt/ui_dock_effects.h" line="3562"/>
+        <location filename="../qt/ui_dock_effects.h" line="3592"/>
         <source>Extreme</source>
         <translation>Extrême</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="779"/>
-        <location filename="../qt/ui_dock_effects.h" line="3567"/>
+        <location filename="../qt/ui_dock_effects.h" line="3597"/>
         <source>Strength</source>
         <translation>Intensité</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="792"/>
-        <location filename="../qt/ui_dock_effects.h" line="3569"/>
+        <location filename="../qt/ui_dock_effects.h" line="3599"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Preserve geometry and edges during denoising. &lt;/p&gt;&lt;p&gt;When enabled, the denoiser uses depth and surface normal information to keep object boundaries and fine details sharp, reducing unwanted blurring of shapes. &lt;/p&gt;&lt;p&gt;Note: In scenes with strong depth of field (DOF), enabling this option may lead to unnatural appearance near blurred edges.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Préserve la géométrie et les bords pendant le débruitage. &lt;/p&gt;&lt;p&gt;Quand activé, le débruiteur utilise les informations de profondeur et de normale de surface pour garder les contours des objets et les détails fins nets, réduisant le flou indésirable des formes. &lt;/p&gt;&lt;p&gt;Remarque : dans les scènes avec une forte profondeur de champ (DOF), l&apos;activation de cette option peut donner un aspect artificiel près des bords flous.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="795"/>
-        <location filename="../qt/ui_dock_effects.h" line="3571"/>
+        <location filename="../qt/ui_dock_effects.h" line="3601"/>
         <source>Preserve geometry</source>
         <translation>Préserver la géométrie</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="811"/>
-        <location filename="../qt/ui_dock_effects.h" line="3573"/>
+        <location filename="../qt/ui_dock_effects.h" line="3603"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables calculation of realistic global illumination using Monte Carlo algorithm. &lt;/p&gt;&lt;p&gt;Number of light bounces is defined by the &amp;quot;reflections depth&amp;quot; parameter at the top of tab.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active le calcul d&apos;une illumination globale réaliste à l&apos;aide de l&apos;algorithme Monte Carlo. &lt;/p&gt;&lt;p&gt;Le nombre de rebonds de lumière est défini par le paramètre « profondeur des réflexions » en haut de l&apos;onglet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="814"/>
-        <location filename="../qt/ui_dock_effects.h" line="3575"/>
+        <location filename="../qt/ui_dock_effects.h" line="3605"/>
         <source>Calculate MC global illumination</source>
         <translation>Calculer l&apos;illumination globale MC</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="826"/>
-        <location filename="../qt/ui_dock_effects.h" line="3577"/>
+        <location filename="../qt/ui_dock_effects.h" line="3607"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Limit for intensity of bounced light. Lower value reduces noise caused by very bright spots on HDR background textures.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Limite de l&apos;intensité de la lumière rebondissante. Une valeur plus basse réduit le bruit causé par des points très brillants sur les textures d&apos;arrière-plan HDR.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="833"/>
-        <location filename="../qt/ui_dock_effects.h" line="3579"/>
+        <location filename="../qt/ui_dock_effects.h" line="3609"/>
         <source>Radiance limit for GI</source>
         <translation>Limite de rayonnement pour GI</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="842"/>
-        <location filename="../qt/ui_dock_effects.h" line="3581"/>
+        <location filename="../qt/ui_dock_effects.h" line="3611"/>
         <source>&lt;p&gt;Biases the Monte Carlo global illumination rays toward the mirror reflection direction with a probability given by the material&apos;s reflectance, so glossy surfaces can reflect indirect light. Works only in the OpenCL rendering mode.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Oriente les rayons d&apos;illumination globale Monte Carlo vers la direction de réflexion miroir avec une probabilité donnée par la réflectance du matériau, afin que les surfaces brillantes puissent réfléchir la lumière indirecte. Fonctionne uniquement en mode de rendu OpenCL.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="851"/>
-        <location filename="../qt/ui_dock_effects.h" line="3583"/>
+        <location filename="../qt/ui_dock_effects.h" line="3613"/>
         <source>Use reflectance for GI</source>
         <translation>Utiliser la réflectance pour GI</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="867"/>
-        <location filename="../qt/ui_dock_effects.h" line="3585"/>
+        <location filename="../qt/ui_dock_effects.h" line="3615"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable global illumination for volumetric effects such as fog and clouds. &lt;/p&gt;&lt;p&gt;When checked, indirect lighting will account for light scattering inside volumes, resulting in more realistic illumination for scenes with participating media. &lt;/p&gt;&lt;p&gt;This may increase rendering time.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active l&apos;illumination globale pour les effets volumétriques tels que le brouillard et les nuages. &lt;/p&gt;&lt;p&gt;Quand coché, l&apos;éclairage indirect tiendra compte de la diffusion de la lumière à l&apos;intérieur des volumes, donnant un éclairage plus réaliste pour les scènes à milieu participant. &lt;/p&gt;&lt;p&gt;Cela peut augmenter le temps de rendu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="870"/>
-        <location filename="../qt/ui_dock_effects.h" line="3587"/>
+        <location filename="../qt/ui_dock_effects.h" line="3617"/>
         <source>Global illumination by volumetric effects</source>
         <translation>Illumination globale par effets volumétriques</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="886"/>
-        <location filename="../qt/ui_dock_effects.h" line="3589"/>
+        <location filename="../qt/ui_dock_effects.h" line="3619"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable global illumination for volumetric fog. &lt;/p&gt;&lt;p&gt;When checked, indirect lighting (from global illumination) will contribute to the brightness and realism of fog and other volumetric effects, allowing light to scatter and bounce inside fog. &lt;/p&gt;&lt;p&gt;This results in more realistic lighting but may increase render time.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active l&apos;illumination globale pour le brouillard volumétrique. &lt;/p&gt;&lt;p&gt;Quand coché, l&apos;éclairage indirect (provenant de l&apos;illumination globale) contribuera à la luminosité et au réalisme du brouillard et des autres effets volumétriques, permettant à la lumière de diffuser et de rebondir dans le brouillard. &lt;/p&gt;&lt;p&gt;En résulte un éclairage plus réaliste mais qui peut augmenter le temps de rendu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="889"/>
-        <location filename="../qt/ui_dock_effects.h" line="3591"/>
+        <location filename="../qt/ui_dock_effects.h" line="3621"/>
         <source>Illumination of fog</source>
         <translation>Illumination du brouillard</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="902"/>
-        <location filename="../qt/ui_dock_effects.h" line="3593"/>
+        <location filename="../qt/ui_dock_effects.h" line="3623"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables calculation of realistic soft shadows using Monte Carlo algorithm.&lt;/p&gt;&lt;p&gt;Soft shadow cone for main light source is defined by &lt;span style=&quot; font-style:italic;&quot;&gt;Soft shadow cone angle&lt;/span&gt; (&lt;span style=&quot; font-style:italic;&quot;&gt;Lights&lt;/span&gt; tab)&lt;/p&gt;&lt;p&gt;Soft shadow cone for auxiliary lights is defined by &lt;span style=&quot; font-style:italic;&quot;&gt;Custom lights options&lt;/span&gt; / &lt;span style=&quot; font-style:italic;&quot;&gt;Size.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active le calcul d&apos;ombres douces réalistes à l&apos;aide de l&apos;algorithme Monte Carlo.&lt;/p&gt;&lt;p&gt;Le cône d&apos;ombre douce pour la source lumineuse principale est défini par &lt;span style=&quot; font-style:italic;&quot;&gt;Angle du cône d&apos;ombre douce&lt;/span&gt; (&lt;span style=&quot; font-style:italic;&quot;&gt;Lights&lt;/span&gt; tab)&lt;/p&gt;&lt;p&gt;Le cône d&apos;ombre douce pour les lumières auxiliaires est défini par &lt;span style=&quot; font-style:italic;&quot;&gt;Options des lumières personnalisées&lt;/span&gt; / &lt;span style=&quot; font-style:italic;&quot;&gt;Size.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="905"/>
-        <location filename="../qt/ui_dock_effects.h" line="3595"/>
+        <location filename="../qt/ui_dock_effects.h" line="3625"/>
         <source>Calculate MC soft shadows</source>
         <translation>Calculer les ombres douces MC</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="912"/>
-        <location filename="../qt/ui_dock_effects.h" line="3597"/>
+        <location filename="../qt/ui_dock_effects.h" line="3627"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables rendering of chromatic aberration. This effect simulates the way an actual lens refracts light slightly differently based on wavelength.&lt;/p&gt;&lt;p&gt;It will give a &quot;rainbow&quot; type effect that gets stronger closer to the edges of the image. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active le rendu de l&apos;aberration chromatique. Cet effet simule la façon dont une lentille réelle réfracte légèrement différemment la lumière selon la longueur d&apos;onde.&lt;/p&gt;&lt;p&gt;Cela donne un effet de type « arc-en-ciel » qui s&apos;intensifie en se rapprochant des bords de l&apos;image. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="915"/>
-        <location filename="../qt/ui_dock_effects.h" line="3599"/>
+        <location filename="../qt/ui_dock_effects.h" line="3629"/>
         <source>Calculate chromatic aberration</source>
         <translation>Calculer l&apos;aberration chromatique</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="944"/>
-        <location filename="../qt/ui_dock_effects.h" line="3601"/>
+        <location filename="../qt/ui_dock_effects.h" line="3631"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Higher value makes dispersion of refracted light more visible on transparent objects.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Une valeur plus élevée rend la dispersion de la lumière réfractée plus visible sur les objets transparents.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="951"/>
-        <location filename="../qt/ui_dock_effects.h" line="3603"/>
+        <location filename="../qt/ui_dock_effects.h" line="3633"/>
         <source>Dispersion gain of light refraction:</source>
         <translation>Gain de dispersion de la réfraction lumineuse&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="961"/>
-        <location filename="../qt/ui_dock_effects.h" line="3604"/>
+        <location filename="../qt/ui_dock_effects.h" line="3634"/>
         <source>Camera lenses dispersion:</source>
         <translation>Dispersion des lentilles de la caméra&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="971"/>
-        <location filename="../qt/ui_dock_effects.h" line="3606"/>
+        <location filename="../qt/ui_dock_effects.h" line="3636"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Higher value makes simulated dispersion of camera lenses more visible.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Une valeur plus élevée rend la dispersion simulée des lentilles de la caméra plus visible.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="986"/>
-        <location filename="../qt/ui_dock_effects.h" line="3609"/>
+        <location filename="../qt/ui_dock_effects.h" line="3639"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Settings for scattered light effect&lt;/p&gt;&lt;p&gt;Types of ambient occlusion effect:&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Screen Space Ambient Occlusion (SSAO)&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Multiple rays&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Fast&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - ambient occlusion 1.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - ambient occlusion high quality.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - ambient occlusion fast mode.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;SSAO&lt;/span&gt; - relatively fast post-effect based on z-Buffer&lt;br/&gt;note: using SSAO prevents one-pass anaglyph rendering&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Multiple rays&lt;/span&gt; - based on calculation of rays in different directions. It uses texture to create colored light map. This effect slows down rendering.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Fast&lt;/span&gt; - simple and fast method to calculate scattered light effect. This the least accurate effect.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Réglages de l&apos;effet de lumière diffusée&lt;/p&gt;&lt;p&gt;Types d&apos;effet d&apos;occlusion ambiante :&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Occlusion ambiante en espace écran (SSAO)&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Rayons multiples&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Fast&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - ambient occlusion 1.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - ambient occlusion high quality.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - ambient occlusion fast mode.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;SSAO&lt;/span&gt; - post-effet relativement rapide basé sur le tampon Z&lt;br/&gt;note : l&apos;utilisation de SSAO empêche le rendu anaglyphe en une passe&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Rayons multiples&lt;/span&gt; - basé sur le calcul de rayons dans différentes directions. Utilise une texture pour créer une carte de lumière colorée. Cet effet ralentit le rendu.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Fast&lt;/span&gt; - méthode simple et rapide pour calculer l&apos;effet de lumière diffusée. C&apos;est l&apos;effet le moins précis.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="989"/>
-        <location filename="../qt/ui_dock_effects.h" line="3612"/>
+        <location filename="../qt/ui_dock_effects.h" line="3642"/>
         <source>Ambient occl&amp;usion</source>
         <translation>Occlusion &amp;ambiante</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1018"/>
-        <location filename="../qt/ui_dock_effects.h" line="3613"/>
+        <location filename="../qt/ui_dock_effects.h" line="3643"/>
         <source>Quality:</source>
         <translation>Qualité&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1025"/>
-        <location filename="../qt/ui_dock_effects.h" line="3614"/>
+        <location filename="../qt/ui_dock_effects.h" line="3644"/>
         <source>Type:</source>
         <translation>Type&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1038"/>
-        <location filename="../qt/ui_dock_effects.h" line="3616"/>
+        <location filename="../qt/ui_dock_effects.h" line="3646"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Quality of ambient occlusion effect. Higher quality increases rendering time.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Qualité de l&apos;effet d&apos;occlusion ambiante. Une qualité supérieure augmente le temps de rendu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1054"/>
-        <location filename="../qt/ui_dock_effects.h" line="3619"/>
+        <location filename="../qt/ui_dock_effects.h" line="3649"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This parameter controls brightness of fast ambient occlusion effect.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ce paramètre contrôle la luminosité de l&apos;effet d&apos;occlusion ambiante rapide.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1079"/>
-        <location filename="../qt/ui_dock_effects.h" line="3623"/>
+        <location filename="../qt/ui_dock_effects.h" line="3653"/>
         <source>Fast AO tune:</source>
         <translation>Réglage AO rapide&#xa0;:</translation>
     </message>
@@ -5390,47 +5487,47 @@ par pixel&#xa0;:</translation>
         <location filename="../qt/dock_effects.ui" line="1086"/>
         <location filename="../qt/dock_effects.ui" line="1932"/>
         <location filename="../qt/dock_effects.ui" line="4478"/>
-        <location filename="../qt/dock_effects.ui" line="5584"/>
-        <location filename="../qt/ui_dock_effects.h" line="3624"/>
-        <location filename="../qt/ui_dock_effects.h" line="3756"/>
-        <location filename="../qt/ui_dock_effects.h" line="4215"/>
-        <location filename="../qt/ui_dock_effects.h" line="4425"/>
+        <location filename="../qt/dock_effects.ui" line="5632"/>
+        <location filename="../qt/ui_dock_effects.h" line="3654"/>
+        <location filename="../qt/ui_dock_effects.h" line="3786"/>
+        <location filename="../qt/ui_dock_effects.h" line="4245"/>
+        <location filename="../qt/ui_dock_effects.h" line="4468"/>
         <source>Intensity:</source>
         <translation>Intensité&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1099"/>
-        <location filename="../qt/ui_dock_effects.h" line="3626"/>
+        <location filename="../qt/ui_dock_effects.h" line="3656"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensity of scattered light&lt;/p&gt;&lt;p&gt;example of effect:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - ambient occlusion 1.0.jpg&quot;/&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensité de la lumière diffusée&lt;/p&gt;&lt;p&gt;exemple d&apos;effet :&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - ambient occlusion 1.0.jpg&quot;/&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1127"/>
-        <location filename="../qt/ui_dock_effects.h" line="3635"/>
+        <location filename="../qt/ui_dock_effects.h" line="3665"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Selection of method to calculate ambient occlusion effect.&lt;br/&gt;Do not use SSAO method with Monte Carlo option.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sélection de la méthode de calcul de l&apos;effet d&apos;occlusion ambiante.&lt;br/&gt;N&apos;utilisez pas la méthode SSAO avec l&apos;option Monte Carlo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1131"/>
-        <location filename="../qt/ui_dock_effects.h" line="3630"/>
+        <location filename="../qt/ui_dock_effects.h" line="3660"/>
         <source>Fast</source>
         <translation>Rapide</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1136"/>
-        <location filename="../qt/ui_dock_effects.h" line="3631"/>
+        <location filename="../qt/ui_dock_effects.h" line="3661"/>
         <source>Multiple rays with light map</source>
         <translation>Rayons multiples avec carte lumineuse</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1141"/>
-        <location filename="../qt/ui_dock_effects.h" line="3632"/>
+        <location filename="../qt/ui_dock_effects.h" line="3662"/>
         <source>Screen space</source>
         <translation>Espace écran</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1155"/>
-        <location filename="../qt/ui_dock_effects.h" line="3638"/>
+        <location filename="../qt/ui_dock_effects.h" line="3668"/>
         <source>&lt;p&gt;Color of the scattered (ambient) light which is modulated by the ambient occlusion effect.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Couleur de la lumière diffusée (ambiante) modulée par l&apos;effet d&apos;occlusion ambiante.&lt;/p&gt;</translation>
     </message>
@@ -5450,65 +5547,65 @@ par pixel&#xa0;:</translation>
         <location filename="../qt/dock_effects.ui" line="3508"/>
         <location filename="../qt/dock_effects.ui" line="3532"/>
         <location filename="../qt/dock_effects.ui" line="4240"/>
-        <location filename="../qt/dock_effects.ui" line="4767"/>
-        <location filename="../qt/dock_effects.ui" line="4777"/>
-        <location filename="../qt/dock_effects.ui" line="5028"/>
-        <location filename="../qt/dock_effects.ui" line="5241"/>
-        <location filename="../qt/dock_effects.ui" line="5285"/>
-        <location filename="../qt/ui_dock_effects.h" line="3640"/>
-        <location filename="../qt/ui_dock_effects.h" line="3738"/>
-        <location filename="../qt/ui_dock_effects.h" line="3760"/>
-        <location filename="../qt/ui_dock_effects.h" line="3764"/>
-        <location filename="../qt/ui_dock_effects.h" line="3785"/>
-        <location filename="../qt/ui_dock_effects.h" line="3811"/>
-        <location filename="../qt/ui_dock_effects.h" line="3825"/>
-        <location filename="../qt/ui_dock_effects.h" line="3858"/>
-        <location filename="../qt/ui_dock_effects.h" line="3866"/>
-        <location filename="../qt/ui_dock_effects.h" line="3877"/>
-        <location filename="../qt/ui_dock_effects.h" line="3924"/>
-        <location filename="../qt/ui_dock_effects.h" line="4054"/>
-        <location filename="../qt/ui_dock_effects.h" line="4063"/>
-        <location filename="../qt/ui_dock_effects.h" line="4069"/>
-        <location filename="../qt/ui_dock_effects.h" line="4169"/>
-        <location filename="../qt/ui_dock_effects.h" line="4281"/>
-        <location filename="../qt/ui_dock_effects.h" line="4285"/>
-        <location filename="../qt/ui_dock_effects.h" line="4337"/>
-        <location filename="../qt/ui_dock_effects.h" line="4368"/>
-        <location filename="../qt/ui_dock_effects.h" line="4377"/>
+        <location filename="../qt/dock_effects.ui" line="4815"/>
+        <location filename="../qt/dock_effects.ui" line="4825"/>
+        <location filename="../qt/dock_effects.ui" line="5076"/>
+        <location filename="../qt/dock_effects.ui" line="5289"/>
+        <location filename="../qt/dock_effects.ui" line="5333"/>
+        <location filename="../qt/ui_dock_effects.h" line="3670"/>
+        <location filename="../qt/ui_dock_effects.h" line="3768"/>
+        <location filename="../qt/ui_dock_effects.h" line="3790"/>
+        <location filename="../qt/ui_dock_effects.h" line="3794"/>
+        <location filename="../qt/ui_dock_effects.h" line="3815"/>
+        <location filename="../qt/ui_dock_effects.h" line="3841"/>
+        <location filename="../qt/ui_dock_effects.h" line="3855"/>
+        <location filename="../qt/ui_dock_effects.h" line="3888"/>
+        <location filename="../qt/ui_dock_effects.h" line="3896"/>
+        <location filename="../qt/ui_dock_effects.h" line="3907"/>
+        <location filename="../qt/ui_dock_effects.h" line="3954"/>
+        <location filename="../qt/ui_dock_effects.h" line="4084"/>
+        <location filename="../qt/ui_dock_effects.h" line="4093"/>
+        <location filename="../qt/ui_dock_effects.h" line="4099"/>
+        <location filename="../qt/ui_dock_effects.h" line="4199"/>
+        <location filename="../qt/ui_dock_effects.h" line="4324"/>
+        <location filename="../qt/ui_dock_effects.h" line="4328"/>
+        <location filename="../qt/ui_dock_effects.h" line="4380"/>
+        <location filename="../qt/ui_dock_effects.h" line="4411"/>
+        <location filename="../qt/ui_dock_effects.h" line="4420"/>
         <source>PushButton</source>
         <translation>PushButton</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1165"/>
         <location filename="../qt/dock_effects.ui" line="1824"/>
-        <location filename="../qt/dock_effects.ui" line="5166"/>
-        <location filename="../qt/ui_dock_effects.h" line="3641"/>
-        <location filename="../qt/ui_dock_effects.h" line="3733"/>
-        <location filename="../qt/ui_dock_effects.h" line="4354"/>
+        <location filename="../qt/dock_effects.ui" line="5214"/>
+        <location filename="../qt/ui_dock_effects.h" line="3671"/>
+        <location filename="../qt/ui_dock_effects.h" line="3763"/>
+        <location filename="../qt/ui_dock_effects.h" line="4397"/>
         <source>Color:</source>
         <translation>Couleur&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1180"/>
-        <location filename="../qt/ui_dock_effects.h" line="3643"/>
+        <location filename="../qt/ui_dock_effects.h" line="3673"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables random directions of ray vectors&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active des directions aléatoires des vecteurs de rayon&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1183"/>
-        <location filename="../qt/ui_dock_effects.h" line="3645"/>
+        <location filename="../qt/ui_dock_effects.h" line="3675"/>
         <source>SSAO random mode</source>
         <translation>Mode aléatoire SSAO</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1217"/>
-        <location filename="../qt/ui_dock_effects.h" line="3646"/>
+        <location filename="../qt/ui_dock_effects.h" line="3676"/>
         <source>Light map texture:</source>
         <translation>Texture de carte lumineuse&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1235"/>
-        <location filename="../qt/ui_dock_effects.h" line="3648"/>
+        <location filename="../qt/ui_dock_effects.h" line="3678"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;File-path to light map image. For ambient occlusion effect based on multiple rays&lt;/p&gt;&lt;p&gt;To use animated textures (image sequences), replace numbers by &apos;%&apos; symbol. Example: If sequence of images is as showed below: &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Then use following file name: texture%%%%.jpg&lt;br/&gt;This tells the program to treat this as not a single image but as a sequence of images with 4 digit index.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Chemin du fichier de l&apos;image de la carte lumineuse. Pour l&apos;effet d&apos;occlusion ambiante basé sur des rayons multiples&lt;/p&gt;&lt;p&gt;Pour utiliser des textures animées (séquences d&apos;images), remplacez les chiffres par le symbole &apos;%&apos;. Exemple : si la séquence d&apos;images est comme montré ci-dessous : &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Ensuite, utilisez le nom de fichier suivant : texture%%%%.jpg&lt;br/&gt;Cela indique au programme de traiter ceci non pas comme une seule image mais comme une séquence d&apos;images avec un index à 4 chiffres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -5516,9 +5613,9 @@ par pixel&#xa0;:</translation>
         <location filename="../qt/dock_effects.ui" line="1249"/>
         <location filename="../qt/dock_effects.ui" line="1522"/>
         <location filename="../qt/dock_effects.ui" line="3719"/>
-        <location filename="../qt/ui_dock_effects.h" line="3650"/>
-        <location filename="../qt/ui_dock_effects.h" line="3686"/>
-        <location filename="../qt/ui_dock_effects.h" line="4095"/>
+        <location filename="../qt/ui_dock_effects.h" line="3680"/>
+        <location filename="../qt/ui_dock_effects.h" line="3716"/>
+        <location filename="../qt/ui_dock_effects.h" line="4125"/>
         <source>Beta:</source>
         <translation>Bêta&#xa0;:</translation>
     </message>
@@ -5526,9 +5623,9 @@ par pixel&#xa0;:</translation>
         <location filename="../qt/dock_effects.ui" line="1259"/>
         <location filename="../qt/dock_effects.ui" line="1478"/>
         <location filename="../qt/dock_effects.ui" line="3773"/>
-        <location filename="../qt/ui_dock_effects.h" line="3651"/>
-        <location filename="../qt/ui_dock_effects.h" line="3680"/>
-        <location filename="../qt/ui_dock_effects.h" line="4104"/>
+        <location filename="../qt/ui_dock_effects.h" line="3681"/>
+        <location filename="../qt/ui_dock_effects.h" line="3710"/>
+        <location filename="../qt/ui_dock_effects.h" line="4134"/>
         <source>Alpha:</source>
         <translation>Alpha&#xa0;:</translation>
     </message>
@@ -5536,9 +5633,9 @@ par pixel&#xa0;:</translation>
         <location filename="../qt/dock_effects.ui" line="1275"/>
         <location filename="../qt/dock_effects.ui" line="1471"/>
         <location filename="../qt/dock_effects.ui" line="3843"/>
-        <location filename="../qt/ui_dock_effects.h" line="3652"/>
-        <location filename="../qt/ui_dock_effects.h" line="3679"/>
-        <location filename="../qt/ui_dock_effects.h" line="4112"/>
+        <location filename="../qt/ui_dock_effects.h" line="3682"/>
+        <location filename="../qt/ui_dock_effects.h" line="3709"/>
+        <location filename="../qt/ui_dock_effects.h" line="4142"/>
         <source>Rotation:</source>
         <translation>Rotation&#xa0;:</translation>
     </message>
@@ -5546,45 +5643,45 @@ par pixel&#xa0;:</translation>
         <location filename="../qt/dock_effects.ui" line="1282"/>
         <location filename="../qt/dock_effects.ui" line="1566"/>
         <location filename="../qt/dock_effects.ui" line="3783"/>
-        <location filename="../qt/ui_dock_effects.h" line="3653"/>
-        <location filename="../qt/ui_dock_effects.h" line="3692"/>
-        <location filename="../qt/ui_dock_effects.h" line="4105"/>
+        <location filename="../qt/ui_dock_effects.h" line="3683"/>
+        <location filename="../qt/ui_dock_effects.h" line="3722"/>
+        <location filename="../qt/ui_dock_effects.h" line="4135"/>
         <source>Gamma:</source>
         <translation>Gamma&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1292"/>
-        <location filename="../qt/ui_dock_effects.h" line="3655"/>
+        <location filename="../qt/ui_dock_effects.h" line="3685"/>
         <source>&lt;p&gt;Rotation of the ambient occlusion lightmap image around the X axis (degrees). Changes the direction from which the colored light of the lightmap arrives. Used only by the &apos;&lt;i&gt;Multiple rays&lt;/i&gt;&apos; ambient occlusion mode.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Rotation de l&apos;image de carte lumineuse d&apos;occlusion ambiante autour de l&apos;axe X (degrés). Change la direction d&apos;où provient la lumière colorée de la carte. Utilisé uniquement par le mode &apos;&lt;i&gt;Rayons multiples&lt;/i&gt; mode d&apos;occlusion ambiante.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1326"/>
-        <location filename="../qt/ui_dock_effects.h" line="3660"/>
+        <location filename="../qt/ui_dock_effects.h" line="3690"/>
         <source>&lt;p&gt;Rotation of the ambient occlusion lightmap image around the Y axis (degrees). Changes the direction from which the colored light of the lightmap arrives. Used only by the &apos;&lt;i&gt;Multiple rays&lt;/i&gt;&apos; ambient occlusion mode.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Rotation de l&apos;image de carte lumineuse d&apos;occlusion ambiante autour de l&apos;axe Y (degrés). Change la direction d&apos;où provient la lumière colorée de la carte. Utilisé uniquement par le mode &apos;&lt;i&gt;Rayons multiples&lt;/i&gt; mode d&apos;occlusion ambiante.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1360"/>
-        <location filename="../qt/ui_dock_effects.h" line="3665"/>
+        <location filename="../qt/ui_dock_effects.h" line="3695"/>
         <source>&lt;p&gt;Rotation of the ambient occlusion lightmap image around the Z axis (degrees). Changes the direction from which the colored light of the lightmap arrives. Used only by the &apos;&lt;i&gt;Multiple rays&lt;/i&gt;&apos; ambient occlusion mode.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Rotation de l&apos;image de carte lumineuse d&apos;occlusion ambiante autour de l&apos;axe Z (degrés). Change la direction d&apos;où provient la lumière colorée de la carte. Utilisé uniquement par le mode &apos;&lt;i&gt;Rayons multiples&lt;/i&gt; mode d&apos;occlusion ambiante.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1402"/>
-        <location filename="../qt/ui_dock_effects.h" line="3670"/>
+        <location filename="../qt/ui_dock_effects.h" line="3700"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Environment mapping is an image-based lighting technique for approximating the appearance of a reflective surface by means of a precomputed texture image. The texture is used to store the image of the distant environment surrounding the rendered object.&lt;/p&gt;&lt;p&gt;To adjust effect intensity use &lt;span style=&quot; font-style:italic;&quot;&gt;reflection&lt;/span&gt; slider&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Le mapping d&apos;environnement est une technique d&apos;éclairage basée sur image qui approxime l&apos;apparence d&apos;une surface réfléchissante grâce à une texture prédéfinie. La texture sert à stocker l&apos;image de l&apos;environnement distant entourant l&apos;objet rendu.&lt;/p&gt;&lt;p&gt;Pour ajuster l&apos;intensité de l&apos;effet, utilisez &lt;span style=&quot; font-style:italic;&quot;&gt;reflection&lt;/span&gt; slider&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1405"/>
-        <location filename="../qt/ui_dock_effects.h" line="3672"/>
+        <location filename="../qt/ui_dock_effects.h" line="3702"/>
         <source>Environment mappin&amp;g</source>
         <translation>Mapping d&apos;&amp;environnement</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1429"/>
-        <location filename="../qt/ui_dock_effects.h" line="3673"/>
+        <location filename="../qt/ui_dock_effects.h" line="3703"/>
         <source>Remark: It is simple reflections mapping.
 To do mapping of radiance use HDRI texture as a background texture.</source>
         <translation>Remarque&#xa0;: il s&apos;agit d&apos;un simple mapping de réflexions.
@@ -5593,74 +5690,74 @@ Pour un mapping du rayonnement, utilisez une texture HDRI comme texture d&apos;a
     <message>
         <location filename="../qt/dock_effects.ui" line="1445"/>
         <location filename="../qt/dock_effects.ui" line="3913"/>
-        <location filename="../qt/ui_dock_effects.h" line="3675"/>
-        <location filename="../qt/ui_dock_effects.h" line="4120"/>
+        <location filename="../qt/ui_dock_effects.h" line="3705"/>
+        <location filename="../qt/ui_dock_effects.h" line="4150"/>
         <source>Texture path:</source>
         <translation>Chemin de la texture&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1458"/>
-        <location filename="../qt/ui_dock_effects.h" line="3677"/>
+        <location filename="../qt/ui_dock_effects.h" line="3707"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;File-path to reflection map image .&lt;/p&gt;&lt;p&gt;To use animated textures (image sequences), replace numbers by &apos;%&apos; symbol. Example: If sequence of images is as showed below: &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Then use following file name: texture%%%%.jpg&lt;br/&gt;This tells the program to treat this as not a single image but as a sequence of images with 4 digit index.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Chemin du fichier de l&apos;image de la carte de réflexion .&lt;/p&gt;&lt;p&gt;Pour utiliser des textures animées (séquences d&apos;images), remplacez les chiffres par le symbole &apos;%&apos;. Exemple : si la séquence d&apos;images est comme montré ci-dessous : &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Ensuite, utilisez le nom de fichier suivant : texture%%%%.jpg&lt;br/&gt;Cela indique au programme de traiter ceci non pas comme une seule image mais comme une séquence d&apos;images avec un index à 4 chiffres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1488"/>
-        <location filename="../qt/ui_dock_effects.h" line="3682"/>
+        <location filename="../qt/ui_dock_effects.h" line="3712"/>
         <source>&lt;p&gt;Rotation of the environment (reflection) map around the X axis (degrees). Changes which part of the map image is reflected by the surfaces.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Rotation de la carte d'environnement (réflexion) autour de l'axe X (degrés). Modifie la partie de l'image de la carte réfléchie par les surfaces.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Rotation de la carte d&apos;environnement (réflexion) autour de l&apos;axe X (degrés). Modifie la partie de l&apos;image de la carte réfléchie par les surfaces.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1532"/>
-        <location filename="../qt/ui_dock_effects.h" line="3688"/>
+        <location filename="../qt/ui_dock_effects.h" line="3718"/>
         <source>&lt;p&gt;Rotation of the environment (reflection) map around the Y axis (degrees). Changes which part of the map image is reflected by the surfaces.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Rotation de la carte d'environnement (réflexion) autour de l'axe Y (degrés). Modifie la partie de l'image de la carte réfléchie par les surfaces.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Rotation de la carte d&apos;environnement (réflexion) autour de l&apos;axe Y (degrés). Modifie la partie de l&apos;image de la carte réfléchie par les surfaces.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1576"/>
-        <location filename="../qt/ui_dock_effects.h" line="3694"/>
+        <location filename="../qt/ui_dock_effects.h" line="3724"/>
         <source>&lt;p&gt;Rotation of the environment (reflection) map around the Z axis (degrees). Changes which part of the map image is reflected by the surfaces.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Rotation de la carte d'environnement (réflexion) autour de l'axe Z (degrés). Modifie la partie de l'image de la carte réfléchie par les surfaces.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Rotation de la carte d&apos;environnement (réflexion) autour de l&apos;axe Z (degrés). Modifie la partie de l&apos;image de la carte réfléchie par les surfaces.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1633"/>
-        <location filename="../qt/ui_dock_effects.h" line="4033"/>
+        <location filename="../qt/ui_dock_effects.h" line="4063"/>
         <source>Volumetric</source>
         <translation>Volumétrique</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1656"/>
-        <location filename="../qt/ui_dock_effects.h" line="3700"/>
+        <location filename="../qt/ui_dock_effects.h" line="3730"/>
         <source>Loads settings from a selected fractal file into all parameters of the Volumetric tab.</source>
         <translation>Charge les paramètres d&apos;un fichier de fractale sélectionné dans tous les paramètres de l&apos;onglet Volumétrique.</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1666"/>
-        <location filename="../qt/ui_dock_effects.h" line="3704"/>
+        <location filename="../qt/ui_dock_effects.h" line="3734"/>
         <source>Saves all parameters of the Volumetric tab to a selected file.</source>
         <translation>Enregistre tous les paramètres de l&apos;onglet Volumétrique dans un fichier sélectionné.</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1676"/>
-        <location filename="../qt/ui_dock_effects.h" line="3708"/>
+        <location filename="../qt/ui_dock_effects.h" line="3738"/>
         <source>Restores all parameters of the Volumetric tab to their default values.</source>
         <translation>Restaure tous les paramètres de l&apos;onglet Volumétrique à leurs valeurs par défaut.</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1686"/>
-        <location filename="../qt/ui_dock_effects.h" line="3712"/>
+        <location filename="../qt/ui_dock_effects.h" line="3742"/>
         <source>Randomizes parameters of the Volumetric tab to generate new, random settings.</source>
         <translation>Randomise les paramètres de l&apos;onglet Volumétrique pour générer de nouveaux paramètres aléatoires.</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1746"/>
-        <location filename="../qt/ui_dock_effects.h" line="3716"/>
+        <location filename="../qt/ui_dock_effects.h" line="3746"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This value controls the quality of the volumetric light effect.  The step for volumetric light is calculated in each iteration as: &lt;/p&gt;&lt;p&gt;step = DE * DE_FACTOR[global] * DE_FACTOR[volumetric].&lt;/p&gt;&lt;p&gt;A higher value gives a faster render but of poorer quality.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cette valeur contrôle la qualité de l&apos;effet de lumière volumétrique. Le pas pour la lumière volumétrique est calculé à chaque itération comme : &lt;/p&gt;&lt;p&gt;step = DE * DE_FACTOR[global] * DE_FACTOR[volumetric].&lt;/p&gt;&lt;p&gt;Une valeur plus élevée donne un rendu plus rapide mais de moindre qualité.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1753"/>
-        <location filename="../qt/ui_dock_effects.h" line="3718"/>
+        <location filename="../qt/ui_dock_effects.h" line="3748"/>
         <source>Custom DE Step multiplier
 for volumetric effects:</source>
         <translation>Multiplicateur de pas de DE personnalisé
@@ -5668,25 +5765,25 @@ pour les effets volumétriques&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1763"/>
-        <location filename="../qt/ui_dock_effects.h" line="3721"/>
+        <location filename="../qt/ui_dock_effects.h" line="3751"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables fog effect. Density of fog is constant over entire space.&lt;/p&gt;&lt;p&gt;Example:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - fog.jpeg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active l&apos;effet de brouillard. La densité du brouillard est constante dans tout l&apos;espace.&lt;/p&gt;&lt;p&gt;Example:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - fog.jpeg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1766"/>
-        <location filename="../qt/ui_dock_effects.h" line="3723"/>
+        <location filename="../qt/ui_dock_effects.h" line="3753"/>
         <source>Basic fog</source>
         <translation>Brouillard de base</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1795"/>
-        <location filename="../qt/ui_dock_effects.h" line="3725"/>
+        <location filename="../qt/ui_dock_effects.h" line="3755"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Visibility distance of fog. Visibility can be set by using &apos;&lt;span style=&quot; font-style:italic;&quot;&gt;Set visibility distance by mouse&apos;&lt;/span&gt; button&lt;/p&gt;&lt;p&gt;Lower values produce denser fog,&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Distance de visibilité du brouillard. La visibilité peut être réglée à l&apos;aide de «&lt;span style=&quot; font-style:italic;&quot;&gt;Définir la distance de visibilité à la souris&apos;&lt;/span&gt; button&lt;/p&gt;&lt;p&gt;Des valeurs plus basses produisent un brouillard plus dense,&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1805"/>
-        <location filename="../qt/ui_dock_effects.h" line="3730"/>
+        <location filename="../qt/ui_dock_effects.h" line="3760"/>
         <source>&lt;p&gt;Selects the geometric primitive used to define the spatial boundaries of basic fog. The chosen shape (such as box, sphere, or other available primitives) determines where in the scene the basic fog effect will be applied, allowing for precise control over the fog’s location and extent.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Sélectionne la primitive géométrique utilisée pour définir les limites spatiales du brouillard de base. La forme choisie (comme un cube, une sphère ou une autre primitive disponible) détermine où dans la scène l&apos;effet de brouillard de base sera appliqué, permettant un contrôle précis de la localisation et de l&apos;étendue du brouillard.&lt;/p&gt;</translation>
     </message>
@@ -5695,16 +5792,16 @@ pour les effets volumétriques&#xa0;:</translation>
         <location filename="../qt/dock_effects.ui" line="2180"/>
         <location filename="../qt/dock_effects.ui" line="2506"/>
         <location filename="../qt/dock_effects.ui" line="2915"/>
-        <location filename="../qt/ui_dock_effects.h" line="3727"/>
-        <location filename="../qt/ui_dock_effects.h" line="3817"/>
-        <location filename="../qt/ui_dock_effects.h" line="3885"/>
-        <location filename="../qt/ui_dock_effects.h" line="3963"/>
+        <location filename="../qt/ui_dock_effects.h" line="3757"/>
+        <location filename="../qt/ui_dock_effects.h" line="3847"/>
+        <location filename="../qt/ui_dock_effects.h" line="3915"/>
+        <location filename="../qt/ui_dock_effects.h" line="3993"/>
         <source>None</source>
         <translation>Aucun</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1817"/>
-        <location filename="../qt/ui_dock_effects.h" line="3732"/>
+        <location filename="../qt/ui_dock_effects.h" line="3762"/>
         <source>Visibility distance:</source>
         <translation>Distance de visibilité&#xa0;:</translation>
     </message>
@@ -5713,52 +5810,52 @@ pour les effets volumétriques&#xa0;:</translation>
         <location filename="../qt/dock_effects.ui" line="2039"/>
         <location filename="../qt/dock_effects.ui" line="2495"/>
         <location filename="../qt/dock_effects.ui" line="2904"/>
-        <location filename="../qt/ui_dock_effects.h" line="3734"/>
-        <location filename="../qt/ui_dock_effects.h" line="3781"/>
-        <location filename="../qt/ui_dock_effects.h" line="3884"/>
-        <location filename="../qt/ui_dock_effects.h" line="3962"/>
+        <location filename="../qt/ui_dock_effects.h" line="3764"/>
+        <location filename="../qt/ui_dock_effects.h" line="3811"/>
+        <location filename="../qt/ui_dock_effects.h" line="3914"/>
+        <location filename="../qt/ui_dock_effects.h" line="3992"/>
         <source>Shape from primitive:</source>
         <translation>Forme issue d&apos;une primitive&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1838"/>
-        <location filename="../qt/ui_dock_effects.h" line="3736"/>
+        <location filename="../qt/ui_dock_effects.h" line="3766"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of fog effect&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Couleur de l&apos;effet de brouillard&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1848"/>
-        <location filename="../qt/ui_dock_effects.h" line="3740"/>
+        <location filename="../qt/ui_dock_effects.h" line="3770"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables full shadow interaction for basic fog. &lt;/p&gt;&lt;p&gt;When activated, basic fog volumes will both cast shadows onto scene geometry and receive shadows from other objects and light sources. &lt;/p&gt;&lt;p&gt;This affects how light propagates through the fog, allowing occlusion effects and shadowed regions within and behind fog areas. &lt;/p&gt;&lt;p&gt;The result is a more physically accurate and visually integrated rendering of fog, though enabling this may increase computational complexity and rendering time due to additional light and shadow sampling.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active l&apos;interaction complète des ombres pour le brouillard de base. &lt;/p&gt;&lt;p&gt;Quand activé, les volumes de brouillard de base projeteront des ombres sur la géométrie de la scène et recevront les ombres des autres objets et sources lumineuses. &lt;/p&gt;&lt;p&gt;Cela affecte la façon dont la lumière se propage à travers le brouillard, permettant des effets d&apos;occlusion et des régions ombrées dans et derrière les zones de brouillard. &lt;/p&gt;&lt;p&gt;Le résultat est un rendu du brouillard plus physiquement précis et visuellement intégré ; bien que l&apos;activer puisse augmenter la complexité de calcul et le temps de rendu à cause de l&apos;échantillonnage lumineux et d&apos;ombres supplémentaire.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1851"/>
-        <location filename="../qt/ui_dock_effects.h" line="3742"/>
+        <location filename="../qt/ui_dock_effects.h" line="3772"/>
         <source>Cast / receive shadows</source>
         <translation>Projeter / recevoir les ombres</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1866"/>
-        <location filename="../qt/ui_dock_effects.h" line="3744"/>
+        <location filename="../qt/ui_dock_effects.h" line="3774"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sets visibility distance using mouse pointer. Point the object which should be the farthest visible.&lt;/p&gt;&lt;p&gt;After using it don&apos;t forget to change &lt;span style=&quot; font-style:italic;&quot;&gt;Navigation&lt;/span&gt; / &lt;span style=&quot; font-style:italic;&quot;&gt;Mouse click function&lt;/span&gt; to continue work with the camera.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Définit la distance de visibilité avec le pointeur de la souris. Désignez l&apos;objet qui doit être le plus loin visible.&lt;/p&gt;&lt;p&gt;Après son utilisation, n&apos;oubliez pas de changer &lt;span style=&quot; font-style:italic;&quot;&gt;Navigation&lt;/span&gt; / &lt;span style=&quot; font-style:italic;&quot;&gt;Fonction du clic de souris&lt;/span&gt; pour continuer à travailler avec la caméra.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1869"/>
-        <location filename="../qt/ui_dock_effects.h" line="3746"/>
+        <location filename="../qt/ui_dock_effects.h" line="3776"/>
         <source>Set visibility distance by mouse</source>
         <translation>Définir la distance de visibilité à la souris</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1879"/>
-        <location filename="../qt/ui_dock_effects.h" line="3748"/>
+        <location filename="../qt/ui_dock_effects.h" line="3778"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Glow effect based on ray-marching step count&lt;/p&gt;&lt;p&gt;Example:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - glow.jpeg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Effet de lueur basé sur le nombre de pas de ray-marching&lt;/p&gt;&lt;p&gt;Example:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - glow.jpeg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1882"/>
-        <location filename="../qt/ui_dock_effects.h" line="3750"/>
+        <location filename="../qt/ui_dock_effects.h" line="3780"/>
         <source>&amp;Glow</source>
         <translation>&amp;Lueur</translation>
     </message>
@@ -5767,10 +5864,10 @@ pour les effets volumétriques&#xa0;:</translation>
         <location filename="../qt/dock_effects.ui" line="2073"/>
         <location filename="../qt/dock_effects.ui" line="2488"/>
         <location filename="../qt/dock_effects.ui" line="3470"/>
-        <location filename="../qt/ui_dock_effects.h" line="3751"/>
-        <location filename="../qt/ui_dock_effects.h" line="3790"/>
-        <location filename="../qt/ui_dock_effects.h" line="3883"/>
-        <location filename="../qt/ui_dock_effects.h" line="4055"/>
+        <location filename="../qt/ui_dock_effects.h" line="3781"/>
+        <location filename="../qt/ui_dock_effects.h" line="3820"/>
+        <location filename="../qt/ui_dock_effects.h" line="3913"/>
+        <location filename="../qt/ui_dock_effects.h" line="4085"/>
         <source>Color #1:</source>
         <translation>Couleur n°1&#xa0;:</translation>
     </message>
@@ -5779,128 +5876,128 @@ pour les effets volumétriques&#xa0;:</translation>
         <location filename="../qt/dock_effects.ui" line="2094"/>
         <location filename="../qt/dock_effects.ui" line="2298"/>
         <location filename="../qt/dock_effects.ui" line="3515"/>
-        <location filename="../qt/ui_dock_effects.h" line="3752"/>
-        <location filename="../qt/ui_dock_effects.h" line="3795"/>
-        <location filename="../qt/ui_dock_effects.h" line="3841"/>
-        <location filename="../qt/ui_dock_effects.h" line="4064"/>
+        <location filename="../qt/ui_dock_effects.h" line="3782"/>
+        <location filename="../qt/ui_dock_effects.h" line="3825"/>
+        <location filename="../qt/ui_dock_effects.h" line="3871"/>
+        <location filename="../qt/ui_dock_effects.h" line="4094"/>
         <source>Color #2:</source>
         <translation>Couleur n°2&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1925"/>
-        <location filename="../qt/ui_dock_effects.h" line="3754"/>
+        <location filename="../qt/ui_dock_effects.h" line="3784"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensity of effect&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensité de l&apos;effet&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1939"/>
-        <location filename="../qt/ui_dock_effects.h" line="3758"/>
+        <location filename="../qt/ui_dock_effects.h" line="3788"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of dark areas&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Couleur des zones sombres&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1949"/>
-        <location filename="../qt/ui_dock_effects.h" line="3762"/>
+        <location filename="../qt/ui_dock_effects.h" line="3792"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of bright areas&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Couleur des zones claires&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1964"/>
-        <location filename="../qt/ui_dock_effects.h" line="3766"/>
+        <location filename="../qt/ui_dock_effects.h" line="3796"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fog where density depends on the distance from the fractal surface.&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Example of high values of distance&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Examples of low values of distance &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - distance glow.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - distance glow 2.jpeg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Brouillard dont la densité dépend de la distance à la surface de la fractale.&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Exemple de valeurs élevées de distance&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Exemples de valeurs basses de distance &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - distance glow.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - distance glow 2.jpeg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="1967"/>
-        <location filename="../qt/ui_dock_effects.h" line="3768"/>
+        <location filename="../qt/ui_dock_effects.h" line="3798"/>
         <source>Fog based on dis&amp;tance</source>
         <translation>Brouillard selon la &amp;distance</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2002"/>
-        <location filename="../qt/ui_dock_effects.h" line="3770"/>
+        <location filename="../qt/ui_dock_effects.h" line="3800"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Calculates optimal settings for fog effect.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Calcule les paramètres optimaux pour l&apos;effet de brouillard.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2005"/>
-        <location filename="../qt/ui_dock_effects.h" line="3772"/>
+        <location filename="../qt/ui_dock_effects.h" line="3802"/>
         <source>Optimal distances calculation</source>
         <translation>Calcul des distances optimales</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2012"/>
-        <location filename="../qt/ui_dock_effects.h" line="3774"/>
+        <location filename="../qt/ui_dock_effects.h" line="3804"/>
         <source>&lt;p&gt;Multiplies all fog distance parameters (color distances, distance factor and distance from surface) by 2.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Multiplie tous les paramètres de distance du brouillard (distances de couleur, facteur de distance et distance à la surface) par 2.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2015"/>
-        <location filename="../qt/ui_dock_effects.h" line="3776"/>
+        <location filename="../qt/ui_dock_effects.h" line="3806"/>
         <source>x2</source>
         <translation>x2</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2022"/>
-        <location filename="../qt/ui_dock_effects.h" line="3778"/>
+        <location filename="../qt/ui_dock_effects.h" line="3808"/>
         <source>&lt;p&gt;Divides all fog distance parameters (color distances, distance factor and distance from surface) by 2.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Divise tous les paramètres de distance du brouillard (distances de couleur, facteur de distance et distance à la surface) par 2.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2025"/>
-        <location filename="../qt/ui_dock_effects.h" line="3780"/>
+        <location filename="../qt/ui_dock_effects.h" line="3810"/>
         <source>÷2</source>
         <translation>÷2</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2046"/>
-        <location filename="../qt/ui_dock_effects.h" line="3783"/>
+        <location filename="../qt/ui_dock_effects.h" line="3813"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of fog which is used between distance #1  and distance #2&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Couleur du brouillard utilisée entre la distance n°1 et la distance n°2&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2056"/>
-        <location filename="../qt/ui_dock_effects.h" line="3786"/>
+        <location filename="../qt/ui_dock_effects.h" line="3816"/>
         <source>Distance from fractal surface:</source>
         <translation>Distance depuis la surface de la fractale&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2066"/>
-        <location filename="../qt/ui_dock_effects.h" line="3788"/>
+        <location filename="../qt/ui_dock_effects.h" line="3818"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Density of fog. Higher values produce denser fog. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Densité du brouillard. Des valeurs plus élevées produisent un brouillard plus dense. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2080"/>
         <location filename="../qt/dock_effects.ui" line="2629"/>
-        <location filename="../qt/ui_dock_effects.h" line="3791"/>
-        <location filename="../qt/ui_dock_effects.h" line="3908"/>
+        <location filename="../qt/ui_dock_effects.h" line="3821"/>
+        <location filename="../qt/ui_dock_effects.h" line="3938"/>
         <source>Density:</source>
         <translation>Densité&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2087"/>
-        <location filename="../qt/ui_dock_effects.h" line="3793"/>
+        <location filename="../qt/ui_dock_effects.h" line="3823"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum fog distance of color #2 from the fractal surface, and minimum fog distance for color #3.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Distance de brouillard maximale de la couleur n°2 à la surface de la fractale, et distance de brouillard minimale pour la couleur n°3.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2107"/>
-        <location filename="../qt/ui_dock_effects.h" line="3797"/>
+        <location filename="../qt/ui_dock_effects.h" line="3827"/>
         <source>&lt;p&gt;Enables full shadow interaction for the distance based fog. When activated, fog volumes cast shadows onto scene geometry and receive shadows from other objects and light sources. This gives more realistic occlusion inside and behind the fog, but increases rendering time due to additional light sampling.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Active l&apos;interaction complète des ombres pour le brouillard basé sur la distance. Quand activé, les volumes de brouillard projettent des ombres sur la géométrie de la scène et reçoivent des ombres des autres objets et sources lumineuses. Cela donne une occlusion plus réaliste dans et derrière le brouillard, mais augmente le temps de rendu à cause de l&apos;échantillonnage lumineux supplémentaire.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2110"/>
         <location filename="../qt/dock_effects.ui" line="2401"/>
-        <location filename="../qt/ui_dock_effects.h" line="3799"/>
-        <location filename="../qt/ui_dock_effects.h" line="3862"/>
+        <location filename="../qt/ui_dock_effects.h" line="3829"/>
+        <location filename="../qt/ui_dock_effects.h" line="3892"/>
         <source>Cast/receive shadows</source>
         <translation>Projeter/recevoir les ombres</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2117"/>
-        <location filename="../qt/ui_dock_effects.h" line="3801"/>
+        <location filename="../qt/ui_dock_effects.h" line="3831"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum fog distance of color #1 from the fractal surface, and minimum fog distance for color #2.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Distance de brouillard maximale de la couleur n°1 à la surface de la fractale, et distance de brouillard minimale pour la couleur n°2.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -5908,157 +6005,157 @@ pour les effets volumétriques&#xa0;:</translation>
         <location filename="../qt/dock_effects.ui" line="2124"/>
         <location filename="../qt/dock_effects.ui" line="2235"/>
         <location filename="../qt/dock_effects.ui" line="3522"/>
-        <location filename="../qt/ui_dock_effects.h" line="3803"/>
-        <location filename="../qt/ui_dock_effects.h" line="3830"/>
-        <location filename="../qt/ui_dock_effects.h" line="4065"/>
+        <location filename="../qt/ui_dock_effects.h" line="3833"/>
+        <location filename="../qt/ui_dock_effects.h" line="3860"/>
+        <location filename="../qt/ui_dock_effects.h" line="4095"/>
         <source>Color #3:</source>
         <translation>Couleur n°3&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2131"/>
-        <location filename="../qt/ui_dock_effects.h" line="3805"/>
+        <location filename="../qt/ui_dock_effects.h" line="3835"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls the width of the fog band around the chosen distance from the fractal surface. Higher values produce fog which reaches further from the surface.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Contrôle la largeur de la bande de brouillard autour de la distance choisie depuis la surface de la fractale. Des valeurs plus élevées produisent un brouillard s&apos;étendant plus loin de la surface.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2138"/>
-        <location filename="../qt/ui_dock_effects.h" line="3807"/>
+        <location filename="../qt/ui_dock_effects.h" line="3837"/>
         <source>Distance of color #1:</source>
         <translation>Distance de la couleur n°1&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2145"/>
-        <location filename="../qt/ui_dock_effects.h" line="3809"/>
+        <location filename="../qt/ui_dock_effects.h" line="3839"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of fog which is used from fractal surface to distance #1&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Couleur du brouillard utilisée depuis la surface de la fractale jusqu&apos;à la distance n°1&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2155"/>
-        <location filename="../qt/ui_dock_effects.h" line="3812"/>
+        <location filename="../qt/ui_dock_effects.h" line="3842"/>
         <source>Distance of color #2:</source>
         <translation>Distance de la couleur n°2&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2162"/>
-        <location filename="../qt/ui_dock_effects.h" line="3813"/>
+        <location filename="../qt/ui_dock_effects.h" line="3843"/>
         <source>Fog distance factor:</source>
         <translation>Facteur de distance du brouillard&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2169"/>
-        <location filename="../qt/ui_dock_effects.h" line="3815"/>
+        <location filename="../qt/ui_dock_effects.h" line="3845"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sets the distance from the fractal surface at which the fog is most dense. Increasing it moves the fog band away from the surface.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Définit la distance à la surface de la fractale où le brouillard est le plus dense. L&apos;augmenter éloigne la bande de brouillard de la surface.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2176"/>
-        <location filename="../qt/ui_dock_effects.h" line="3820"/>
+        <location filename="../qt/ui_dock_effects.h" line="3850"/>
         <source>&lt;p&gt;Selects the geometric primitive used to define the spatial boundaries of the distance fog. The chosen shape (such as box or sphere) determines where in the scene the fog is applied.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Sélectionne la primitive géométrique utilisée pour définir les limites spatiales du brouillard basé sur la distance. La forme choisie (comme un cube ou une sphère) détermine où dans la scène le brouillard est appliqué.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2188"/>
-        <location filename="../qt/ui_dock_effects.h" line="3823"/>
+        <location filename="../qt/ui_dock_effects.h" line="3853"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of fog which is used farther than distance #2&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Couleur du brouillard utilisée au-delà de la distance n°2&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2203"/>
-        <location filename="../qt/ui_dock_effects.h" line="3827"/>
+        <location filename="../qt/ui_dock_effects.h" line="3857"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fog effect, where the density of the fog is dependent on the iteration count of the fractal formula. Fog is denser in areas of higher iteration count.&lt;/p&gt;&lt;p&gt;Fog receives shadows, and casts shadows on fractal surface and on itself.&lt;/p&gt;&lt;p&gt;Example of fog with additional light sources:&lt;br/&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - lights.jpeg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Effet de brouillard dont la densité dépend du nombre d&apos;itérations de la formule de la fractale. Le brouillard est plus dense dans les zones à nombre d&apos;itérations élevé.&lt;/p&gt;&lt;p&gt;Le brouillard reçoit les ombres et en projette sur la surface de la fractale et sur lui-même.&lt;/p&gt;&lt;p&gt;Exemple de brouillard avec des sources lumineuses supplémentaires :&lt;br/&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - lights.jpeg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2206"/>
-        <location filename="../qt/ui_dock_effects.h" line="3829"/>
+        <location filename="../qt/ui_dock_effects.h" line="3859"/>
         <source>Fog based on iteration co&amp;unt</source>
         <translation>Brouillard selon le nombre d&apos;&amp;itérations</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2248"/>
         <location filename="../qt/dock_effects.ui" line="2318"/>
-        <location filename="../qt/ui_dock_effects.h" line="3832"/>
-        <location filename="../qt/ui_dock_effects.h" line="3844"/>
+        <location filename="../qt/ui_dock_effects.h" line="3862"/>
+        <location filename="../qt/ui_dock_effects.h" line="3874"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;There is no fog in volume where iteration count is lower than this value. When this parameter is high then fog is only just by fractal surface.&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;trim = 4&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;trim = 6&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;trim = 8&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - 4 - 16000.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - 6 - 30000.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - 8 - 40000.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Il n&apos;y a pas de brouillard dans le volume où le nombre d&apos;itérations est inférieur à cette valeur. Quand ce paramètre est élevé, le brouillard n&apos;est que juste près de la surface de la fractale.&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;trim = 4&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;trim = 6&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;trim = 8&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - 4 - 16000.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - 6 - 30000.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - 8 - 40000.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2276"/>
-        <location filename="../qt/ui_dock_effects.h" line="3837"/>
+        <location filename="../qt/ui_dock_effects.h" line="3867"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color #1 is used for iteration count lower than this value&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La couleur n°1 est utilisée pour un nombre d&apos;itérations inférieur à cette valeur&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2305"/>
         <location filename="../qt/dock_effects.ui" line="2717"/>
-        <location filename="../qt/ui_dock_effects.h" line="3842"/>
-        <location filename="../qt/ui_dock_effects.h" line="3929"/>
+        <location filename="../qt/ui_dock_effects.h" line="3872"/>
+        <location filename="../qt/ui_dock_effects.h" line="3959"/>
         <source>Opacity:</source>
         <translation>Opacité&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2340"/>
-        <location filename="../qt/ui_dock_effects.h" line="3848"/>
+        <location filename="../qt/ui_dock_effects.h" line="3878"/>
         <source>High iterations trim:</source>
         <translation>Élagage des itérations élevées&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2347"/>
-        <location filename="../qt/ui_dock_effects.h" line="3849"/>
+        <location filename="../qt/ui_dock_effects.h" line="3879"/>
         <source>Low iterations trim:</source>
         <translation>Élagage des itérations basses&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2360"/>
-        <location filename="../qt/ui_dock_effects.h" line="3851"/>
+        <location filename="../qt/ui_dock_effects.h" line="3881"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This parameter can be used to increase brightness of fog illuminated by auxiliary light sources.&lt;/p&gt;&lt;p&gt;In Mandelbulber version &amp;lt;= 2.12 this value was hardcoded and default value was 100. &lt;/p&gt;&lt;p&gt;When brightness boost is 1.0 then there is correct proportion of illuminating fractal surface and fog.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ce paramètre peut servir à augmenter la luminosité du brouillard éclairé par des sources lumineuses auxiliaires.&lt;/p&gt;&lt;p&gt;Dans la version Mandelbulber &lt;= 2.12, cette valeur était codée en dur et la valeur par défaut était 100. &lt;/p&gt;&lt;p&gt;Quand le renforcement de luminosité est à 1,0, il y a une proportion correcte entre l&apos;éclairage de la surface de la fractale et le brouillard.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2382"/>
-        <location filename="../qt/ui_dock_effects.h" line="3856"/>
+        <location filename="../qt/ui_dock_effects.h" line="3886"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color #1 of fog effect&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Couleur n°1 de l&apos;effet de brouillard&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2398"/>
-        <location filename="../qt/ui_dock_effects.h" line="3860"/>
+        <location filename="../qt/ui_dock_effects.h" line="3890"/>
         <source>&lt;p&gt;Enables full shadow interaction for the iteration count based fog. When activated, fog volumes cast shadows onto scene geometry and receive shadows from other objects and light sources. This gives more realistic occlusion inside and behind the fog, but increases rendering time due to additional light sampling.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Active l&apos;interaction complète des ombres pour le brouillard basé sur le nombre d&apos;itérations. Quand activé, les volumes de brouillard projettent des ombres sur la géométrie de la scène et reçoivent des ombres des autres objets et sources lumineuses. Cela donne une occlusion plus réaliste dans et derrière le brouillard, mais augmente le temps de rendu à cause de l&apos;échantillonnage lumineux supplémentaire.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2408"/>
-        <location filename="../qt/ui_dock_effects.h" line="3864"/>
+        <location filename="../qt/ui_dock_effects.h" line="3894"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color #2 of fog effect&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Couleur n°2 de l&apos;effet de brouillard&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2424"/>
-        <location filename="../qt/ui_dock_effects.h" line="3868"/>
+        <location filename="../qt/ui_dock_effects.h" line="3898"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color #2 is used for iteration count lower than this value. &lt;/p&gt;&lt;p&gt;Color #3 is used for iteration count greater than this value.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La couleur n°2 est utilisée pour un nombre d&apos;itérations inférieur à cette valeur. &lt;/p&gt;&lt;p&gt;La couleur n°3 est utilisée pour un nombre d&apos;itérations supérieur à cette valeur.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2446"/>
-        <location filename="../qt/ui_dock_effects.h" line="3872"/>
+        <location filename="../qt/ui_dock_effects.h" line="3902"/>
         <source>Max iter. for color#2:</source>
         <translation>Itér. max pour couleur n°2&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2453"/>
-        <location filename="../qt/ui_dock_effects.h" line="3873"/>
+        <location filename="../qt/ui_dock_effects.h" line="3903"/>
         <source>Max iter. for color#1:</source>
         <translation>Itér. max pour couleur n°1&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2460"/>
-        <location filename="../qt/ui_dock_effects.h" line="3875"/>
+        <location filename="../qt/ui_dock_effects.h" line="3905"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color #3 of fog effect&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Couleur n°3 de l&apos;effet de brouillard&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2470"/>
-        <location filename="../qt/ui_dock_effects.h" line="3878"/>
+        <location filename="../qt/ui_dock_effects.h" line="3908"/>
         <source>Brightness boost.
 Set 100 to keep compatibility with version &lt;=2.12</source>
         <translation>Renforcement de la luminosité.
@@ -6066,751 +6163,751 @@ Mettre 100 pour conserver la compatibilité avec les versions &lt;=2.12</transla
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2481"/>
-        <location filename="../qt/ui_dock_effects.h" line="3881"/>
+        <location filename="../qt/ui_dock_effects.h" line="3911"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Opacity of fog. Higher value gives denser fog.&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;opacity = 1000&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;opacity = 4000&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;opacity = 16000&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - 4 - 1000.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - 4 - 4000.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - 4 - 16000.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Opacité du brouillard. Une valeur plus élevée donne un brouillard plus dense.&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;opacity = 1000&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;opacity = 4000&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;opacity = 16000&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - 4 - 1000.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - 4 - 4000.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - iterfog - 4 - 16000.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2502"/>
-        <location filename="../qt/ui_dock_effects.h" line="3888"/>
+        <location filename="../qt/ui_dock_effects.h" line="3918"/>
         <source>&lt;p&gt;Selects the geometric primitive used to define the spatial boundaries of the iteration count based fog. The chosen shape (such as box or sphere) determines where in the scene the fog is applied.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Sélectionne la primitive géométrique utilisée pour définir les limites spatiales du brouillard basé sur le nombre d&apos;itérations. La forme choisie (comme un cube ou une sphère) détermine où dans la scène le brouillard est appliqué.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2519"/>
-        <location filename="../qt/ui_dock_effects.h" line="3891"/>
+        <location filename="../qt/ui_dock_effects.h" line="3921"/>
         <source>&lt;p&gt;Enable procedural volumetric clouds. When checked, the renderer integrates noise-based cloud volumes along view rays, with per-light illumination and optional shadow casting/receiving (if enabled in Clouds settings). Configure color, density, scale (period), noise iterations, height/plane shape, distance mode, and motion below. Increases render time due to volumetric sampling and shadow queries.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Active des nuages volumétriques procéduraux. Quand coché, le moteur intègre des volumes de nuages basés sur le bruit le long des rayons de vue, avec un éclairage par lumière et une projection/réception d&apos;ombres facultatives (si activés dans les réglages des nuages). Configurez ci-dessous la couleur, la densité, l&apos;échelle (période), les itérations de bruit, la forme du plan/hauteur, le mode de distance et le mouvement. Augmente le temps de rendu à cause de l&apos;échantillonnage volumétrique et des requêtes d&apos;ombres.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2522"/>
-        <location filename="../qt/ui_dock_effects.h" line="3893"/>
+        <location filename="../qt/ui_dock_effects.h" line="3923"/>
         <source>Clouds</source>
         <translation>Nuages</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2554"/>
-        <location filename="../qt/ui_dock_effects.h" line="3894"/>
+        <location filename="../qt/ui_dock_effects.h" line="3924"/>
         <source>Color</source>
         <translation>Couleur</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2567"/>
-        <location filename="../qt/ui_dock_effects.h" line="3896"/>
+        <location filename="../qt/ui_dock_effects.h" line="3926"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of noise octaves used to generate cloud density. &lt;/p&gt;&lt;p&gt;Higher values add finer, more turbulent detail and richer structure, but increase computation time due to additional noise sampling. Typical useful range: 5–12. Adjust together with Cloud Period and Detail Accuracy; higher iterations with a small period produce very high-frequency features. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nombre d&apos;octaves de bruit utilisés pour générer la densité des nuages. &lt;/p&gt;&lt;p&gt;Des valeurs plus élevées ajoutent un détail plus fin et turbulent et une structure plus riche, mais augmentent le temps de calcul à cause de l&apos;échantillonnage de bruit supplémentaire. Plage utile typique : 5–12. Ajustez avec la période des nuages et la précision des détails ; des itérations élevées avec une petite période produisent des caractères très haute fréquence. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2580"/>
-        <location filename="../qt/ui_dock_effects.h" line="3898"/>
+        <location filename="../qt/ui_dock_effects.h" line="3928"/>
         <source>Noise iterations:</source>
         <translation>Itérations du bruit&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2593"/>
-        <location filename="../qt/ui_dock_effects.h" line="3900"/>
+        <location filename="../qt/ui_dock_effects.h" line="3930"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Base density/coverage of the volumetric cloud field (0–1). Higher values produce thicker, more continuous clouds; lower values yield sparse, broken clouds. &lt;/p&gt;&lt;p&gt;Tune together with Cloud Opacity (overall strength), Period (scale), and Noise Iterations (detail). Typical range: 0.15–0.60; 0 = clear, 1 = near-solid overcast.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Densité/recouvrement de base du champ de nuages volumétriques (0–1). Des valeurs plus élevées produisent des nuages plus épais et continus ; des valeurs plus basses donnent des nuages épars et fragmentés. &lt;/p&gt;&lt;p&gt;Réglez avec l&apos;opacité des nuages (force globale), la période (échelle) et les itérations de bruit (détail). Plage typique : 0,15–0,60 ; 0 = dégagé, 1 = ciel couvert quasi opaque.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2615"/>
-        <location filename="../qt/ui_dock_effects.h" line="3904"/>
+        <location filename="../qt/ui_dock_effects.h" line="3934"/>
         <source>Period:</source>
         <translation>Période&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2622"/>
-        <location filename="../qt/ui_dock_effects.h" line="3906"/>
+        <location filename="../qt/ui_dock_effects.h" line="3936"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Spatial scale of the procedural cloud noise (period, in scene units). Larger values yield bigger, smoother cloud structures; smaller values create finer, more turbulent detail. &lt;/p&gt;&lt;p&gt;Interacts with Noise Iterations and Detail Accuracy; very small periods may increase render time and require higher Detail Accuracy to avoid aliasing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Échelle spatiale du bruit procédural des nuages (période, en unités de scène). Des valeurs plus grandes donnent des structures de nuages plus grandes et plus lisses ; des valeurs plus petites créent un détail plus fin et turbulent. &lt;/p&gt;&lt;p&gt;Interagit avec les itérations de bruit et la précision des détails ; des périodes très petites peuvent augmenter le temps de rendu et nécessiter une précision des détails plus élevée pour éviter l&apos;aliasing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2642"/>
-        <location filename="../qt/ui_dock_effects.h" line="3910"/>
+        <location filename="../qt/ui_dock_effects.h" line="3940"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Random seed for the procedural noise field driving clouds. Changing it generates a different (statistically equivalent) cloud layout/phase without altering density, scale (period), or octave structure. Keep constant for deterministic, reproducible renders and animations; vary to explore alternative compositions. Integer value, typically 0–1,000,000.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Graine aléatoire pour le champ de bruit procédural pilotant les nuages. La modifier génère une disposition/phase de nuages différente (statistiquement équivalente) sans altérer la densité, l&apos;échelle (période) ni la structure des octaves. Gardez-la constante pour des rendus et animations déterministes et reproductibles ; variez-la pour explorer des compositions alternatives. Valeur entière, typiquement 0–1 000 000.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2658"/>
-        <location filename="../qt/ui_dock_effects.h" line="3913"/>
+        <location filename="../qt/ui_dock_effects.h" line="3943"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ambient light contribution for clouds (0–1). &lt;/p&gt;&lt;p&gt;Blends uniform ambient illumination into cloud lighting: &lt;/p&gt;&lt;p&gt;0 = only direct lights with full shadow contrast; &lt;/p&gt;&lt;p&gt;1 = fully ambient, very soft/flat shadows. &lt;/p&gt;&lt;p&gt;Increase to brighten interiors and soften shadows; decrease for crisper shading. &lt;/p&gt;&lt;p&gt;Does not affect opacity. &lt;/p&gt;&lt;p&gt;Typical range: 0.05–0.30.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Contribution de lumière ambiante pour les nuages (0–1). &lt;/p&gt;&lt;p&gt;Fond l&apos;éclairage ambiant uniforme dans l&apos;éclairage des nuages : &lt;/p&gt;&lt;p&gt;0 = seules les lumières directes avec un contraste d&apos;ombres complet ; &lt;/p&gt;&lt;p&gt;1 = entièrement ambiant, ombres très douces/plates. &lt;/p&gt;&lt;p&gt;Augmentez pour éclaircir les intérieurs et adoucir les ombres ; diminuez pour un ombrage plus marqué. &lt;/p&gt;&lt;p&gt;N&apos;affecte pas l&apos;opacité. &lt;/p&gt;&lt;p&gt;Plage typique : 0,05–0,30.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2680"/>
-        <location filename="../qt/ui_dock_effects.h" line="3917"/>
+        <location filename="../qt/ui_dock_effects.h" line="3947"/>
         <source>Visible light and trap light boost:</source>
         <translation>Renforcement de la lumière visible et de la lumière de piège&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2690"/>
-        <location filename="../qt/ui_dock_effects.h" line="3919"/>
+        <location filename="../qt/ui_dock_effects.h" line="3949"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Boosts intensity of visible light beams and orbit‑trap “fake lights” inside clouds. Scales their contribution with cloud density/opacity: higher values make light shafts brighter and more pronounced, especially in dense regions. &lt;/p&gt;&lt;p&gt;Does not affect direct/ambient light or cloud opacity. &lt;/p&gt;&lt;p&gt;0 = no boost. Typical range 0–2; use higher for strong god‑ray effects (may increase noise).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Renforce l&apos;intensité des faisceaux de lumière visibles et des « fake lights » à piège orbital dans les nuages. Met à l&apos;échelle leur contribution avec la densité/opacité des nuages : des valeurs plus élevées rendent les rais lumineux plus brillants et marqués, surtout dans les zones denses. &lt;/p&gt;&lt;p&gt;N&apos;affecte pas la lumière directe/ambiante ni l&apos;opacité des nuages. &lt;/p&gt;&lt;p&gt;0 = aucun renforcement. Plage typique 0–2 ; utilisez une valeur plus élevée pour de forts effets de rayons lumineux (peut augmenter le bruit).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2697"/>
-        <location filename="../qt/ui_dock_effects.h" line="3922"/>
+        <location filename="../qt/ui_dock_effects.h" line="3952"/>
         <source>&lt;p&gt;Color of the clouds. The light scattered inside the cloud volume is multiplied by this color.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Couleur des nuages. La lumière diffusée dans le volume du nuage est multipliée par cette couleur.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2707"/>
-        <location filename="../qt/ui_dock_effects.h" line="3926"/>
+        <location filename="../qt/ui_dock_effects.h" line="3956"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Generates a new random seed for the procedural cloud noise, changing the cloud pattern without altering density, period, or noise iterations. &lt;/p&gt;&lt;p&gt;Click repeatedly to explore variations; keep the chosen seed fixed for reproducible renders and animations.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Génère une nouvelle graine aléatoire pour le bruit procédural des nuages, changeant le motif sans modifier la densité, la période ni les itérations de bruit. &lt;/p&gt;&lt;p&gt;Cliquez de manière répétée pour explorer des variantes ; gardez la graine choisie fixe pour des rendus et animations reproductibles.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2724"/>
-        <location filename="../qt/ui_dock_effects.h" line="3930"/>
+        <location filename="../qt/ui_dock_effects.h" line="3960"/>
         <source>Random seed:</source>
         <translation>Graine aléatoire&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2731"/>
-        <location filename="../qt/ui_dock_effects.h" line="3932"/>
+        <location filename="../qt/ui_dock_effects.h" line="3962"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Global multiplier for volumetric cloud opacity (thickness). Higher values make clouds denser and more opaque; lower values make them more transparent (0 = invisible). Works together with Cloud Density, Noise Iterations, and Sharp Edges. Accepts positive real values; typical range 10–1000 depending on scene. Has minimal impact on render time.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Multiplicateur global de l&apos;opacité des nuages volumétriques (épaisseur). Des valeurs plus élevées rendent les nuages plus denses et plus opaques ; des valeurs plus basses les rendent plus transparents (0 = invisible). Fonctionne avec la densité des nuages, les itérations de bruit et les bords nets. Accepte des valeurs réelles positives ; plage typique 10–1000 selon la scène. Impact minimal sur le temps de rendu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2738"/>
-        <location filename="../qt/ui_dock_effects.h" line="3934"/>
+        <location filename="../qt/ui_dock_effects.h" line="3964"/>
         <source>Ambient light:</source>
         <translation>Lumière ambiante&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2751"/>
-        <location filename="../qt/ui_dock_effects.h" line="3936"/>
+        <location filename="../qt/ui_dock_effects.h" line="3966"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable cloud shadowing. When checked, clouds receive and cast shadows from scene lights, giving more realistic occlusion and higher contrast; this is slower. When unchecked, faster shading without shadows. Tip: raise Clouds Ambient Light to soften shadows; use Lights Boost to emphasize light shafts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active l&apos;ombrage des nuages. Quand coché, les nuages reçoivent et projettent les ombres des lumières de la scène, offrant une occlusion plus réaliste et un contraste plus élevé ; c&apos;est plus lent. Quand décoché, ombrage plus rapide sans ombres. Conseil : augmentez la lumière ambiante des nuages pour adoucir les ombres ; utilisez le renforcement des lumières pour souligner les rais lumineux.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2754"/>
-        <location filename="../qt/ui_dock_effects.h" line="3938"/>
+        <location filename="../qt/ui_dock_effects.h" line="3968"/>
         <source>Receive shadows</source>
         <translation>Recevoir les ombres</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2763"/>
-        <location filename="../qt/ui_dock_effects.h" line="3940"/>
+        <location filename="../qt/ui_dock_effects.h" line="3970"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable hard‑edged clouds by sharpening the density threshold. When on, use Sharpness to control edge steepness: higher values produce crisper, thinner transitions; lower values keep edges softer. &lt;/p&gt;&lt;p&gt;Great for dramatic silhouettes and pronounced shadows. &lt;/p&gt;&lt;p&gt;May increase noise/aliasing—raise Clouds Noise Iterations or Detail Accuracy if needed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active des nuages à bords durs en affinant le seuil de densité. Quand activé, utilisez la netteté pour contrôler la pente du bord : des valeurs plus élevées produisent des transitions plus nettes et plus fines ; des valeurs plus basses gardent les bords plus doux. &lt;/p&gt;&lt;p&gt;Idéal pour des silhouettes dramatiques et des ombres marquées. &lt;/p&gt;&lt;p&gt;Peut augmenter le bruit/l&apos;aliasing — augmentez les itérations de bruit ou la précision des détails si nécessaire.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2766"/>
-        <location filename="../qt/ui_dock_effects.h" line="3942"/>
+        <location filename="../qt/ui_dock_effects.h" line="3972"/>
         <source>Sharp edges</source>
         <translation>Bords nets</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2793"/>
-        <location filename="../qt/ui_dock_effects.h" line="3943"/>
+        <location filename="../qt/ui_dock_effects.h" line="3973"/>
         <source>Sharpness:</source>
         <translation>Netteté&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2806"/>
-        <location filename="../qt/ui_dock_effects.h" line="3945"/>
+        <location filename="../qt/ui_dock_effects.h" line="3975"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Edge steepness for Sharp edges clouds. Higher values sharpen the density threshold (crisper, thinner cloud contours); lower values keep transitions soft. &lt;/p&gt;&lt;p&gt;Very high values may introduce aliasing/noise—consider increasing Clouds Noise Iterations or Clouds Detail Accuracy.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pente du bord pour les nuages à bords nets. Des valeurs plus élevées affinent le seuil de densité (contours de nuages plus nets et plus fins) ; des valeurs plus basses gardent des transitions douces. &lt;/p&gt;&lt;p&gt;Des valeurs très élevées peuvent introduire de l&apos;aliasing/du bruit — envisagez d&apos;augmenter les itérations de bruit ou la précision des détails.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2839"/>
-        <location filename="../qt/ui_dock_effects.h" line="3950"/>
+        <location filename="../qt/ui_dock_effects.h" line="3980"/>
         <source>&lt;p&gt;Y-axis drift speed of the clouds. Controls how fast the noise field moves along +Y over time (animation). Positive = toward +Y, negative = toward -Y; 0 = no motion. Combine with X/Z for wind direction.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Vitesse de dérive des nuages le long de l&apos;axe Y. Contrôle la rapidité de déplacement du champ de bruit le long de +Y au fil du temps (animation). Positif = vers +Y, négatif = vers -Y ; 0 = aucun mouvement. Combinez avec X/Z pour la direction du vent.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2846"/>
         <location filename="../qt/dock_effects.ui" line="3042"/>
-        <location filename="../qt/ui_dock_effects.h" line="3952"/>
-        <location filename="../qt/ui_dock_effects.h" line="3985"/>
+        <location filename="../qt/ui_dock_effects.h" line="3982"/>
+        <location filename="../qt/ui_dock_effects.h" line="4015"/>
         <source>y</source>
         <translation>y</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2856"/>
         <location filename="../qt/dock_effects.ui" line="3022"/>
-        <location filename="../qt/ui_dock_effects.h" line="3953"/>
         <location filename="../qt/ui_dock_effects.h" line="3983"/>
+        <location filename="../qt/ui_dock_effects.h" line="4013"/>
         <source>z</source>
         <translation>z</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2866"/>
-        <location filename="../qt/ui_dock_effects.h" line="3955"/>
+        <location filename="../qt/ui_dock_effects.h" line="3985"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;X-axis drift speed of the clouds. Controls how fast the noise field moves along +X over time (animation). &lt;/p&gt;&lt;p&gt;Positive = moves toward +X, negative = toward −X; 0 = no motion. &lt;/p&gt;&lt;p&gt;Effective speed scales with Clouds Period. &lt;/p&gt;&lt;p&gt;Use small values (e.g., ±0.001 to ±0.05). &lt;/p&gt;&lt;p&gt;Combine with Y/Z for wind direction.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vitesse de dérive des nuages le long de l&apos;axe X. Contrôle la rapidité de déplacement du champ de bruit le long de +X au fil du temps (animation). &lt;/p&gt;&lt;p&gt;Positif = déplacement vers +X, négatif = vers −X ; 0 = aucun mouvement. &lt;/p&gt;&lt;p&gt;La vitesse effective suit la période des nuages. &lt;/p&gt;&lt;p&gt;Utilisez de petites valeurs (p. ex. ±0,001 à ±0,05). &lt;/p&gt;&lt;p&gt;Combinez avec Y/Z pour la direction du vent.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2873"/>
         <location filename="../qt/dock_effects.ui" line="3144"/>
-        <location filename="../qt/ui_dock_effects.h" line="3957"/>
-        <location filename="../qt/ui_dock_effects.h" line="4001"/>
+        <location filename="../qt/ui_dock_effects.h" line="3987"/>
+        <location filename="../qt/ui_dock_effects.h" line="4031"/>
         <source>x</source>
         <translation>x</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2883"/>
-        <location filename="../qt/ui_dock_effects.h" line="3959"/>
+        <location filename="../qt/ui_dock_effects.h" line="3989"/>
         <source>&lt;p&gt;Z-axis drift speed of the clouds. Controls how fast the noise field moves along +Z over time (animation). Positive = toward +Z, negative = toward -Z; 0 = no motion. Combine with X/Y for wind direction.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Vitesse de dérive des nuages le long de l&apos;axe Z. Contrôle la rapidité de déplacement du champ de bruit le long de +Z au fil du temps (animation). Positif = vers +Z, négatif = vers -Z ; 0 = aucun mouvement. Combinez avec X/Y pour la direction du vent.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2890"/>
-        <location filename="../qt/ui_dock_effects.h" line="3961"/>
+        <location filename="../qt/ui_dock_effects.h" line="3991"/>
         <source>Clouds movement speed:</source>
         <translation>Vitesse de déplacement des nuages&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2911"/>
-        <location filename="../qt/ui_dock_effects.h" line="3966"/>
+        <location filename="../qt/ui_dock_effects.h" line="3996"/>
         <source>&lt;p&gt;Selects the geometric primitive used to define the spatial boundaries of the clouds. The chosen shape (such as box or sphere) determines where in the scene the clouds are generated.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Sélectionne la primitive géométrique utilisée pour définir les limites spatiales des nuages. La forme choisie (comme un cube ou une sphère) détermine où dans la scène les nuages sont générés.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2925"/>
-        <location filename="../qt/ui_dock_effects.h" line="3969"/>
+        <location filename="../qt/ui_dock_effects.h" line="3999"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable planar cloud layer. Constrains clouds to a band around a rotated plane with a soft vertical falloff. &lt;/p&gt;&lt;p&gt;Use Height to set layer thickness, and Center/Rotation to position and tilt the layer. &lt;/p&gt;&lt;p&gt;Useful for horizon-like cloud sheets and can speed up rendering by limiting the cloud volume.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active une couche de nuages plane. Contraint les nuages à une bande autour d&apos;un plan tourné avec un affaiblissement vertical doux. &lt;/p&gt;&lt;p&gt;Utilisez la hauteur pour définir l&apos;épaisseur de la couche, et le centre/la rotation pour positionner et incliner la couche. &lt;/p&gt;&lt;p&gt;Utile pour des nappes de nuages façon horizon et peut accélérer le rendu en limitant le volume des nuages.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2928"/>
-        <location filename="../qt/ui_dock_effects.h" line="3971"/>
+        <location filename="../qt/ui_dock_effects.h" line="4001"/>
         <source>Plane shape</source>
         <translation>Forme plane</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2957"/>
-        <location filename="../qt/ui_dock_effects.h" line="3972"/>
+        <location filename="../qt/ui_dock_effects.h" line="4002"/>
         <source>alpha</source>
         <translation>alpha</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="2967"/>
-        <location filename="../qt/ui_dock_effects.h" line="3974"/>
+        <location filename="../qt/ui_dock_effects.h" line="4004"/>
         <source>&lt;p&gt;Rotation of the cloud layer around the Z axis (degrees, around the Clouds center). Tilts the plane layer and rotates the cloud noise field together with it. Works only when &apos;&lt;i&gt;Plane shape&lt;/i&gt;&apos; is enabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Rotation de la couche de nuages autour de l&apos;axe Z (degrés, autour du centre des nuages). Incline le plan de la couche et fait tourner le champ de bruit des nuages avec lui. Fonctionne uniquement lorsque &apos;&lt;i&gt;Forme plane&lt;/i&gt; est activé.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3001"/>
-        <location filename="../qt/ui_dock_effects.h" line="3978"/>
+        <location filename="../qt/ui_dock_effects.h" line="4008"/>
         <source>Clouds center:</source>
         <translation>Centre des nuages&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3008"/>
-        <location filename="../qt/ui_dock_effects.h" line="3980"/>
+        <location filename="../qt/ui_dock_effects.h" line="4010"/>
         <source>&lt;p&gt;Position of the clouds volume center along the Z axis, relative to the fractal. Used as the origin of the &apos;&lt;i&gt;Plane shape&lt;/i&gt;&apos; layer; the layer is measured along the rotated Z axis.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Position du centre du volume des nuages le long de l&apos;axe Z, relative à la fractale. Utilisée comme origine du &apos;&lt;i&gt;Forme plane&lt;/i&gt; de la couche ; la couche est mesurée le long de l&apos;axe Z tourné.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3015"/>
-        <location filename="../qt/ui_dock_effects.h" line="3982"/>
+        <location filename="../qt/ui_dock_effects.h" line="4012"/>
         <source>Geometry rotation:</source>
         <translation>Rotation de la géométrie&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3032"/>
-        <location filename="../qt/ui_dock_effects.h" line="3984"/>
+        <location filename="../qt/ui_dock_effects.h" line="4014"/>
         <source>beta</source>
         <translation>beta</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3052"/>
-        <location filename="../qt/ui_dock_effects.h" line="3986"/>
+        <location filename="../qt/ui_dock_effects.h" line="4016"/>
         <source>Clouds layer height:</source>
         <translation>Hauteur de la couche de nuages&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3059"/>
-        <location filename="../qt/ui_dock_effects.h" line="3988"/>
+        <location filename="../qt/ui_dock_effects.h" line="4018"/>
         <source>&lt;p&gt;Position of the clouds volume center along the X axis, relative to the fractal. Used as the origin of the &apos;&lt;i&gt;Plane shape&lt;/i&gt;&apos; layer and of its rotation.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Position du centre du volume des nuages le long de l&apos;axe X, relative à la fractale. Utilisée comme origine du &apos;&lt;i&gt;Forme plane&lt;/i&gt; de la couche et de sa rotation.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3066"/>
-        <location filename="../qt/ui_dock_effects.h" line="3991"/>
+        <location filename="../qt/ui_dock_effects.h" line="4021"/>
         <source>&lt;p&gt;Rotation of the cloud layer around the Y axis (degrees, around the Clouds center). Tilts the plane layer and rotates the cloud noise field together with it. Works only when &apos;&lt;i&gt;Plane shape&lt;/i&gt;&apos; is enabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Rotation de la couche de nuages autour de l&apos;axe Y (degrés, autour du centre des nuages). Incline le plan de la couche et fait tourner le champ de bruit des nuages avec lui. Fonctionne uniquement lorsque &apos;&lt;i&gt;Forme plane&lt;/i&gt; est activé.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3100"/>
-        <location filename="../qt/ui_dock_effects.h" line="3995"/>
+        <location filename="../qt/ui_dock_effects.h" line="4025"/>
         <source>gamma</source>
         <translation>gamma</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3110"/>
-        <location filename="../qt/ui_dock_effects.h" line="3997"/>
+        <location filename="../qt/ui_dock_effects.h" line="4027"/>
         <source>&lt;p&gt;Rotation of the cloud layer around the X axis (degrees, around the Clouds center). Tilts the plane layer and rotates the cloud noise field together with it. Works only when &apos;&lt;i&gt;Plane shape&lt;/i&gt;&apos; is enabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Rotation de la couche de nuages autour de l&apos;axe X (degrés, autour du centre des nuages). Incline le plan de la couche et fait tourner le champ de bruit des nuages avec lui. Fonctionne uniquement lorsque &apos;&lt;i&gt;Forme plane&lt;/i&gt; est activé.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3154"/>
-        <location filename="../qt/ui_dock_effects.h" line="4003"/>
+        <location filename="../qt/ui_dock_effects.h" line="4033"/>
         <source>&lt;p&gt;Position of the clouds volume center along the Y axis, relative to the fractal. Used as the origin of the &apos;&lt;i&gt;Plane shape&lt;/i&gt;&apos; layer and of its rotation.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Position du centre du volume des nuages le long de l&apos;axe Y, relative à la fractale. Utilisée comme origine du &apos;&lt;i&gt;Forme plane&lt;/i&gt; de la couche et de sa rotation.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3161"/>
-        <location filename="../qt/ui_dock_effects.h" line="4006"/>
+        <location filename="../qt/ui_dock_effects.h" line="4036"/>
         <source>Height above the fractal base at which the main cloud layer appears.</source>
         <translation>Hauteur au-dessus de la base de la fractale à laquelle apparaît la principale couche de nuages.</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3173"/>
-        <location filename="../qt/ui_dock_effects.h" line="4009"/>
+        <location filename="../qt/ui_dock_effects.h" line="4039"/>
         <source>Generate clouds which are within specified distance from the fractal.</source>
         <translation>Génère des nuages situés à une distance spécifiée de la fractale.</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3176"/>
-        <location filename="../qt/ui_dock_effects.h" line="4011"/>
+        <location filename="../qt/ui_dock_effects.h" line="4041"/>
         <source>Clouds at distance from fractal</source>
         <translation>Nuages à distance de la fractale</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3202"/>
-        <location filename="../qt/ui_dock_effects.h" line="4012"/>
+        <location filename="../qt/ui_dock_effects.h" line="4042"/>
         <source>Distance from fractal</source>
         <translation>Distance depuis la fractale</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3209"/>
-        <location filename="../qt/ui_dock_effects.h" line="4014"/>
+        <location filename="../qt/ui_dock_effects.h" line="4044"/>
         <source>Distance from the fractal surface to the start of the clouds volume.</source>
         <translation>Distance depuis la surface de la fractale jusqu&apos;au début du volume des nuages.</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3216"/>
-        <location filename="../qt/ui_dock_effects.h" line="4016"/>
+        <location filename="../qt/ui_dock_effects.h" line="4046"/>
         <source>Clouds layer height</source>
         <translation>Hauteur de la couche de nuages</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3223"/>
-        <location filename="../qt/ui_dock_effects.h" line="4018"/>
+        <location filename="../qt/ui_dock_effects.h" line="4048"/>
         <source>&lt;p&gt;Vertical thickness of the clouds layer, controlling how deep clouds extend from their base.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Épaisseur verticale de la couche de nuages, contrôlant jusqu&apos;où les nuages s&apos;étendent en profondeur depuis leur base.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3235"/>
-        <location filename="../qt/ui_dock_effects.h" line="4020"/>
+        <location filename="../qt/ui_dock_effects.h" line="4050"/>
         <source>Accuracy control</source>
         <translation>Contrôle de la précision</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3258"/>
-        <location filename="../qt/ui_dock_effects.h" line="4022"/>
+        <location filename="../qt/ui_dock_effects.h" line="4052"/>
         <source>&lt;p&gt;Step size for distance estimation when approaching the clouds; lower values increase accuracy but reduce performance.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Taille de pas de l&apos;estimation de distance à l&apos;approche des nuages ; des valeurs plus basses augmentent la précision mais réduisent la performance.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3265"/>
-        <location filename="../qt/ui_dock_effects.h" line="4024"/>
+        <location filename="../qt/ui_dock_effects.h" line="4054"/>
         <source>Details accuracy</source>
         <translation>Précision des détails</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3272"/>
-        <location filename="../qt/ui_dock_effects.h" line="4026"/>
+        <location filename="../qt/ui_dock_effects.h" line="4056"/>
         <source>&lt;p&gt;Controls the rendering accuracy for fine details in the clouds; higher values improve detail but increase render time.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Contrôle la précision de rendu des détails fins dans les nuages ; des valeurs plus élevées améliorent le détail mais augmentent le temps de rendu.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3279"/>
-        <location filename="../qt/ui_dock_effects.h" line="4028"/>
+        <location filename="../qt/ui_dock_effects.h" line="4058"/>
         <source>Approaching DE multiplier</source>
         <translation>Multiplicateur de DE à l&apos;approche</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3286"/>
-        <location filename="../qt/ui_dock_effects.h" line="4029"/>
+        <location filename="../qt/ui_dock_effects.h" line="4059"/>
         <source>Clouds DE multiplier</source>
         <translation>Multiplicateur de DE des nuages</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3293"/>
-        <location filename="../qt/ui_dock_effects.h" line="4031"/>
+        <location filename="../qt/ui_dock_effects.h" line="4061"/>
         <source>&lt;p&gt;Multiplier for the distance estimation step size in clouds rendering. Increasing this value can speed up rendering but may reduce accuracy and detail in cloud boundaries. Lower values provide more precise results at the cost of performance.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Multiplicateur de la taille de pas de l&apos;estimation de distance dans le rendu des nuages. Augmenter cette valeur peut accélérer le rendu mais réduire la précision et les détails des limites des nuages. Des valeurs plus basses donnent des résultats plus précis au détriment des performances.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3326"/>
-        <location filename="../qt/ui_dock_effects.h" line="4142"/>
+        <location filename="../qt/ui_dock_effects.h" line="4172"/>
         <source>Background</source>
         <translation>Arrière-plan</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3349"/>
-        <location filename="../qt/ui_dock_effects.h" line="4035"/>
+        <location filename="../qt/ui_dock_effects.h" line="4065"/>
         <source>Loads settings from a selected fractal file into all parameters of the Background tab.</source>
         <translation>Charge les paramètres d&apos;un fichier de fractale sélectionné dans tous les paramètres de l&apos;onglet Arrière-plan.</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3359"/>
-        <location filename="../qt/ui_dock_effects.h" line="4039"/>
+        <location filename="../qt/ui_dock_effects.h" line="4069"/>
         <source>Saves all parameters of the Background tab to a selected file.</source>
         <translation>Enregistre tous les paramètres de l&apos;onglet Arrière-plan dans un fichier sélectionné.</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3369"/>
-        <location filename="../qt/ui_dock_effects.h" line="4043"/>
+        <location filename="../qt/ui_dock_effects.h" line="4073"/>
         <source>Restores all parameters of the Background tab to their default values.</source>
         <translation>Restaure tous les paramètres de l&apos;onglet Arrière-plan à leurs valeurs par défaut.</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3379"/>
-        <location filename="../qt/ui_dock_effects.h" line="4047"/>
+        <location filename="../qt/ui_dock_effects.h" line="4077"/>
         <source>Randomizes parameters of the Background tab to generate new, random settings.</source>
         <translation>Randomise les paramètres de l&apos;onglet Arrière-plan pour générer de nouveaux paramètres aléatoires.</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3434"/>
-        <location filename="../qt/ui_dock_effects.h" line="4050"/>
+        <location filename="../qt/ui_dock_effects.h" line="4080"/>
         <source>Colored background</source>
         <translation>Arrière-plan coloré</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3460"/>
-        <location filename="../qt/ui_dock_effects.h" line="4052"/>
+        <location filename="../qt/ui_dock_effects.h" line="4082"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of background at zenith&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Couleur de l&apos;arrière-plan au zénith&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3479"/>
-        <location filename="../qt/ui_dock_effects.h" line="4057"/>
+        <location filename="../qt/ui_dock_effects.h" line="4087"/>
         <source>Enables colored gradient on background. When disabled only color #1 is used.</source>
         <translation>Active un dégradé coloré sur l&apos;arrière-plan. Désactivé, seule la couleur n°1 est utilisée.</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3482"/>
-        <location filename="../qt/ui_dock_effects.h" line="4059"/>
+        <location filename="../qt/ui_dock_effects.h" line="4089"/>
         <source>&amp;3-color gradient</source>
         <translation>Dégradé à &amp;3 couleurs</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3505"/>
-        <location filename="../qt/ui_dock_effects.h" line="4061"/>
+        <location filename="../qt/ui_dock_effects.h" line="4091"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of background at nadir&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Couleur de l&apos;arrière-plan au nadir&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3529"/>
-        <location filename="../qt/ui_dock_effects.h" line="4067"/>
+        <location filename="../qt/ui_dock_effects.h" line="4097"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of background at horizon&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Couleur de l&apos;arrière-plan à l&apos;horizon&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3552"/>
-        <location filename="../qt/ui_dock_effects.h" line="4070"/>
+        <location filename="../qt/ui_dock_effects.h" line="4100"/>
         <source>Brightness:</source>
         <translation>Luminosité&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3565"/>
-        <location filename="../qt/ui_dock_effects.h" line="4072"/>
+        <location filename="../qt/ui_dock_effects.h" line="4102"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Brightness of background&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Luminosité de l&apos;arrière-plan&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3593"/>
-        <location filename="../qt/ui_dock_effects.h" line="4076"/>
+        <location filename="../qt/ui_dock_effects.h" line="4106"/>
         <source>Gamma</source>
         <translation>Gamma</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3606"/>
-        <location filename="../qt/ui_dock_effects.h" line="4078"/>
+        <location filename="../qt/ui_dock_effects.h" line="4108"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gamma correction for the background (colors or texture), applied after Background brightness. &lt;/p&gt;&lt;p&gt;1.0 = no change; &amp;gt;1 brightens midtones; &amp;lt;1 darkens. &lt;/p&gt;&lt;p&gt;Affects only the background, not scene lighting or objects. &lt;/p&gt;&lt;p&gt;Typical range: ~0.8–2.5.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Correction gamma pour l&apos;arrière-plan (couleurs ou texture), appliquée après la luminosité de l&apos;arrière-plan. &lt;/p&gt;&lt;p&gt;1,0 = aucun changement ; &gt;1 éclaircit les tons moyens ; &lt;1 assombrit. &lt;/p&gt;&lt;p&gt;Affecte uniquement l&apos;arrière-plan, pas l&apos;éclairage de la scène ni les objets. &lt;/p&gt;&lt;p&gt;Plage typique : ~0,8–2,5.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3633"/>
-        <location filename="../qt/ui_dock_effects.h" line="4083"/>
+        <location filename="../qt/ui_dock_effects.h" line="4113"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables covering of background sphere with selected image.&lt;/p&gt;&lt;p&gt;Example:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - backhround texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active le recouvrement de la sphère d&apos;arrière-plan avec l&apos;image sélectionnée.&lt;/p&gt;&lt;p&gt;Example:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - backhround texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3636"/>
-        <location filename="../qt/ui_dock_effects.h" line="4085"/>
+        <location filename="../qt/ui_dock_effects.h" line="4115"/>
         <source>Text&amp;ured background</source>
         <translation>Arrière-plan &amp;texturé</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3671"/>
-        <location filename="../qt/ui_dock_effects.h" line="4086"/>
+        <location filename="../qt/ui_dock_effects.h" line="4116"/>
         <source>Map type:</source>
         <translation>Type de carte&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3684"/>
-        <location filename="../qt/ui_dock_effects.h" line="4087"/>
+        <location filename="../qt/ui_dock_effects.h" line="4117"/>
         <source>Vertical scale:</source>
         <translation>Échelle verticale&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3697"/>
-        <location filename="../qt/ui_dock_effects.h" line="4093"/>
+        <location filename="../qt/ui_dock_effects.h" line="4123"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;It determines, how texture will be mapped on background sphere&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Equirectangular: &lt;br/&gt;&lt;/span&gt;&lt;span style=&quot; font-weight:400;&quot;&gt;Texture has to be created used equirectangular projection. It&apos;s the most popular format for textures dedicated for sphere mapping.&lt;br/&gt;Example:&lt;br/&gt;&lt;/span&gt;&lt;img src=&quot;:/tooltips/tooltips_images/equirectangular_bkg.jpg&quot;/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Double hemisphere:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Texture has to be created as a pair of images of hemispheres. Mapping has to be the same as &lt;span style=&quot; font-style:italic;&quot;&gt;Full dome projection&lt;/span&gt; (or &lt;span style=&quot; font-style:italic;&quot;&gt;Fish eye&lt;/span&gt;)&lt;br/&gt;Example texture with indicated axes and directions:&lt;br/&gt;&lt;img src=&quot;:/tooltips/tooltips_images/full_dome_bkg_axes.png&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Détermine comment la texture sera plaquée sur la sphère d&apos;arrière-plan&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Equirectangular: &lt;br/&gt;&lt;/span&gt;&lt;span style=&quot; font-weight:400;&quot;&gt;La texture doit être créée avec une projection équirectangulaire. C&apos;est le format le plus courant pour les textures dédiées au mapping sphérique.&lt;br/&gt;Example:&lt;br/&gt;&lt;/span&gt;&lt;img src=&quot;:/tooltips/tooltips_images/equirectangular_bkg.jpg&quot;/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Double hémisphère :&lt;/span&gt;&lt;/p&gt;&lt;p&gt;La texture doit être créée comme une paire d&apos;images d&apos;hémisphères. Le mapping doit être le même que &lt;span style=&quot; font-style:italic;&quot;&gt;Projection fulldome&lt;/span&gt; (or &lt;span style=&quot; font-style:italic;&quot;&gt;Œil de poisson&lt;/span&gt;)&lt;br/&gt;Texture d&apos;exemple avec les axes et directions indiqués :&lt;br/&gt;&lt;img src=&quot;:/tooltips/tooltips_images/full_dome_bkg_axes.png&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3701"/>
-        <location filename="../qt/ui_dock_effects.h" line="4088"/>
+        <location filename="../qt/ui_dock_effects.h" line="4118"/>
         <source>Equirectangular</source>
         <translation>Équirectangulaire</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3706"/>
-        <location filename="../qt/ui_dock_effects.h" line="4089"/>
+        <location filename="../qt/ui_dock_effects.h" line="4119"/>
         <source>Double hemisphere</source>
         <translation>Double hémisphère</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3711"/>
-        <location filename="../qt/ui_dock_effects.h" line="4090"/>
+        <location filename="../qt/ui_dock_effects.h" line="4120"/>
         <source>Flat</source>
         <translation>Plat</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3735"/>
-        <location filename="../qt/ui_dock_effects.h" line="4097"/>
+        <location filename="../qt/ui_dock_effects.h" line="4127"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Path to the background image. Acceptable formats are BMP, GIF, JPG, PNG&lt;/p&gt;&lt;p&gt;To use animated textures (image sequences), replace numbers by &apos;%&apos; symbol. Example: If sequence of images is as showed below: &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Then use following file name: texture%%%%.jpg&lt;br/&gt;This tells the program to treat this as not a single image but as a sequence of images with 4 digit index.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Chemin de l&apos;image de fond. Les formats acceptés sont BMP, GIF, JPG, PNG&lt;/p&gt;&lt;p&gt;Pour utiliser des textures animées (séquences d&apos;images), remplacez les chiffres par le symbole &apos;%&apos;. Exemple : si la séquence d&apos;images est comme montré ci-dessous : &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Ensuite, utilisez le nom de fichier suivant : texture%%%%.jpg&lt;br/&gt;Cela indique au programme de traiter ceci non pas comme une seule image mais comme une séquence d&apos;images avec un index à 4 chiffres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3742"/>
-        <location filename="../qt/ui_dock_effects.h" line="4100"/>
+        <location filename="../qt/ui_dock_effects.h" line="4130"/>
         <source>&lt;p&gt;Shifts the background texture horizontally, in units of the texture width (1.0 = one full image width).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Décale la texture d&apos;arrière-plan horizontalement, en unités de largeur de la texture (1,0 = une largeur d&apos;image complète).&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3799"/>
-        <location filename="../qt/ui_dock_effects.h" line="4106"/>
+        <location filename="../qt/ui_dock_effects.h" line="4136"/>
         <source>Texture offset:</source>
         <translation>Décalage de la texture&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3806"/>
-        <location filename="../qt/ui_dock_effects.h" line="4108"/>
+        <location filename="../qt/ui_dock_effects.h" line="4138"/>
         <source>&lt;p&gt;Shifts the background texture vertically, in units of the texture height (1.0 = one full image height).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Décale la texture d&apos;arrière-plan verticalement, en unités de hauteur de la texture (1,0 = une hauteur d&apos;image complète).&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3850"/>
-        <location filename="../qt/dock_effects.ui" line="4720"/>
-        <location filename="../qt/dock_effects.ui" line="4894"/>
-        <location filename="../qt/dock_effects.ui" line="5126"/>
-        <location filename="../qt/ui_dock_effects.h" line="4113"/>
-        <location filename="../qt/ui_dock_effects.h" line="4264"/>
-        <location filename="../qt/ui_dock_effects.h" line="4308"/>
-        <location filename="../qt/ui_dock_effects.h" line="4350"/>
+        <location filename="../qt/dock_effects.ui" line="4768"/>
+        <location filename="../qt/dock_effects.ui" line="4942"/>
+        <location filename="../qt/dock_effects.ui" line="5174"/>
+        <location filename="../qt/ui_dock_effects.h" line="4143"/>
+        <location filename="../qt/ui_dock_effects.h" line="4307"/>
+        <location filename="../qt/ui_dock_effects.h" line="4351"/>
+        <location filename="../qt/ui_dock_effects.h" line="4393"/>
         <source>x:</source>
         <translation>x&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3860"/>
-        <location filename="../qt/ui_dock_effects.h" line="4115"/>
+        <location filename="../qt/ui_dock_effects.h" line="4145"/>
         <source>&lt;p&gt;Rotation of the background sphere (color gradient or texture) around the X axis (degrees).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Rotation de la sphère d&apos;arrière-plan (dégradé de couleurs ou texture) autour de l&apos;axe X (degrés).&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3900"/>
-        <location filename="../qt/ui_dock_effects.h" line="4119"/>
+        <location filename="../qt/ui_dock_effects.h" line="4149"/>
         <source>Horizontal scale:</source>
         <translation>Échelle horizontale&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3920"/>
-        <location filename="../qt/ui_dock_effects.h" line="4122"/>
+        <location filename="../qt/ui_dock_effects.h" line="4152"/>
         <source>&lt;p&gt;Scales the background texture vertically. Values greater than 1 make the texture pattern smaller (more of the image is visible), values lower than 1 enlarge it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Mét à l&apos;échelle la texture d&apos;arrière-plan verticalement. Des valeurs supérieures à 1 rendent le motif plus petit (on voit plus de l&apos;image), des valeurs inférieures à 1 l&apos;agrandissent.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3948"/>
-        <location filename="../qt/ui_dock_effects.h" line="4127"/>
+        <location filename="../qt/ui_dock_effects.h" line="4157"/>
         <source>&lt;p&gt;Rotation of the background sphere (color gradient or texture) around the Z axis (degrees).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Rotation de la sphère d&apos;arrière-plan (dégradé de couleurs ou texture) autour de l&apos;axe Z (degrés).&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="3982"/>
-        <location filename="../qt/ui_dock_effects.h" line="4132"/>
+        <location filename="../qt/ui_dock_effects.h" line="4162"/>
         <source>&lt;p&gt;Scales the background texture horizontally. Values greater than 1 make the texture pattern smaller (more of the image is visible), values lower than 1 enlarge it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Mét à l&apos;échelle la texture d&apos;arrière-plan horizontalement. Des valeurs supérieures à 1 rendent le motif plus petit (on voit plus de l&apos;image), des valeurs inférieures à 1 l&apos;agrandissent.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4010"/>
-        <location filename="../qt/ui_dock_effects.h" line="4137"/>
+        <location filename="../qt/ui_dock_effects.h" line="4167"/>
         <source>&lt;p&gt;Rotation of the background sphere (color gradient or texture) around the Y axis (degrees).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Rotation de la sphère d&apos;arrière-plan (dégradé de couleurs ou texture) autour de l&apos;axe Y (degrés).&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4044"/>
         <location filename="../qt/dock_effects.ui" line="4606"/>
-        <location filename="../qt/dock_effects.ui" line="5041"/>
-        <location filename="../qt/dock_effects.ui" line="5149"/>
-        <location filename="../qt/ui_dock_effects.h" line="4141"/>
-        <location filename="../qt/ui_dock_effects.h" line="4240"/>
-        <location filename="../qt/ui_dock_effects.h" line="4338"/>
-        <location filename="../qt/ui_dock_effects.h" line="4352"/>
+        <location filename="../qt/dock_effects.ui" line="5089"/>
+        <location filename="../qt/dock_effects.ui" line="5197"/>
+        <location filename="../qt/ui_dock_effects.h" line="4171"/>
+        <location filename="../qt/ui_dock_effects.h" line="4270"/>
+        <location filename="../qt/ui_dock_effects.h" line="4381"/>
+        <location filename="../qt/ui_dock_effects.h" line="4395"/>
         <source>y:</source>
         <translation>y&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4077"/>
-        <location filename="../qt/ui_dock_effects.h" line="4394"/>
+        <location filename="../qt/ui_dock_effects.h" line="4437"/>
         <source>Lights</source>
         <translation>Lumières</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4100"/>
-        <location filename="../qt/ui_dock_effects.h" line="4144"/>
+        <location filename="../qt/ui_dock_effects.h" line="4174"/>
         <source>Loads settings from a selected fractal file into all parameters of the Lights tab.</source>
         <translation>Charge les paramètres d&apos;un fichier de fractale sélectionné dans tous les paramètres de l&apos;onglet Lumières.</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4110"/>
-        <location filename="../qt/ui_dock_effects.h" line="4148"/>
+        <location filename="../qt/ui_dock_effects.h" line="4178"/>
         <source>Saves all parameters of the Lights tab to a selected file.</source>
         <translation>Enregistre tous les paramètres de l&apos;onglet Lumières dans un fichier sélectionné.</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4120"/>
-        <location filename="../qt/ui_dock_effects.h" line="4152"/>
+        <location filename="../qt/ui_dock_effects.h" line="4182"/>
         <source>Restores all parameters of the Lights tab to their default values.</source>
         <translation>Restaure tous les paramètres de l&apos;onglet Lumières à leurs valeurs par défaut.</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4130"/>
-        <location filename="../qt/ui_dock_effects.h" line="4156"/>
+        <location filename="../qt/ui_dock_effects.h" line="4186"/>
         <source>Randomizes parameters of the Lights tab to generate new, random settings.</source>
         <translation>Randomise les paramètres de l&apos;onglet Lumières pour générer de nouveaux paramètres aléatoires.</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4185"/>
-        <location filename="../qt/ui_dock_effects.h" line="4159"/>
+        <location filename="../qt/ui_dock_effects.h" line="4189"/>
         <source>Common light options</source>
         <translation>Options communes des lumières</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4217"/>
-        <location filename="../qt/ui_dock_effects.h" line="4161"/>
+        <location filename="../qt/ui_dock_effects.h" line="4191"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Global intensity multiplier for all lights (Light #1…#N). Multiplies each light’s Intensity value: 1.0 = no change, 0 = lights off, &amp;gt;1 brightens, &amp;lt;1 dims. &lt;/p&gt;&lt;p&gt;Useful for balancing overall lighting without editing each light.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Multiplicateur global d&apos;intensité pour toutes les lumières (Lumière n°1…#N). Multiplie la valeur d&apos;intensité de chaque lumière : 1,0 = aucun changement, 0 = lumières éteintes, &gt;1 éclaircit, &lt;1 assombrit. &lt;/p&gt;&lt;p&gt;Utile pour équilibrer l&apos;éclairage général sans éditer chaque lumière.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4230"/>
-        <location filename="../qt/ui_dock_effects.h" line="4164"/>
+        <location filename="../qt/ui_dock_effects.h" line="4194"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Global size multiplier for all lights’ visible glow/halo. Multiplies each light’s Size value: 1.0 = no change; &amp;gt;1 enlarges halos, &amp;lt;1 shrinks them. &lt;/p&gt;&lt;p&gt;Also scales the apparent angular size for directional lights.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Multiplicateur global de taille de la lueur/halo visible de toutes les lumières. Multiplie la valeur de taille de chaque lumière : 1,0 = aucun changement ; &gt;1 agrandit les halos, &lt;1 les réduit. &lt;/p&gt;&lt;p&gt;Également met à l&apos;échelle la taille angulaire apparente pour les lumières directionnelles.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4237"/>
-        <location filename="../qt/dock_effects.ui" line="5025"/>
-        <location filename="../qt/dock_effects.ui" line="5238"/>
-        <location filename="../qt/dock_effects.ui" line="5282"/>
-        <location filename="../qt/ui_dock_effects.h" line="4167"/>
-        <location filename="../qt/ui_dock_effects.h" line="4335"/>
-        <location filename="../qt/ui_dock_effects.h" line="4366"/>
-        <location filename="../qt/ui_dock_effects.h" line="4375"/>
+        <location filename="../qt/dock_effects.ui" line="5073"/>
+        <location filename="../qt/dock_effects.ui" line="5286"/>
+        <location filename="../qt/dock_effects.ui" line="5330"/>
+        <location filename="../qt/ui_dock_effects.h" line="4197"/>
+        <location filename="../qt/ui_dock_effects.h" line="4378"/>
+        <location filename="../qt/ui_dock_effects.h" line="4409"/>
+        <location filename="../qt/ui_dock_effects.h" line="4418"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of light source&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Couleur de la source de lumière&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4247"/>
-        <location filename="../qt/ui_dock_effects.h" line="4170"/>
+        <location filename="../qt/ui_dock_effects.h" line="4200"/>
         <source>All lights intensity</source>
         <translation>Intensité de toutes les lumières</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4254"/>
-        <location filename="../qt/ui_dock_effects.h" line="4171"/>
+        <location filename="../qt/ui_dock_effects.h" line="4201"/>
         <source>All lights size</source>
         <translation>Taille de toutes les lumières</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4267"/>
-        <location filename="../qt/ui_dock_effects.h" line="4173"/>
+        <location filename="../qt/ui_dock_effects.h" line="4203"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Strength of blue Rayleigh scattering for volumetric effects (atmosphere). &lt;/p&gt;&lt;p&gt;Higher values add a blue, angle‑dependent tint around lights (∝ 1 + cos²θ). Set to 0 to disable. &lt;/p&gt;&lt;p&gt;Use with Rayleigh scattering red to balance the effect.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Force de la diffusion de Rayleigh bleue pour les effets volumétriques (atmosphère). &lt;/p&gt;&lt;p&gt;Des valeurs plus élevées ajoutent une teinte bleue dépendant de l&apos;angle autour des lumières (∝ 1 + cos²θ). Mettre à 0 pour désactiver. &lt;/p&gt;&lt;p&gt;À utiliser avec la diffusion de Rayleigh rouge pour équilibrer l&apos;effet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4280"/>
-        <location filename="../qt/ui_dock_effects.h" line="4176"/>
+        <location filename="../qt/ui_dock_effects.h" line="4206"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Global multiplier for all lights’ Visibility (the visible glow/illuminated fog around lights). &lt;/p&gt;&lt;p&gt;Multiplies each light’s Visibility value: 1.0 = no change, 0 = hide visible lights, &amp;gt;1 increases glow.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Multiplicateur global pour la visibilité de toutes les lumières (la lueur visible/brouillard éclairé autour des lumières). &lt;/p&gt;&lt;p&gt;Multiplie la valeur de visibilité de chaque lumière : 1,0 = aucun changement, 0 = masquer les lumières visibles, &gt;1 augmente la lueur.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4287"/>
-        <location filename="../qt/ui_dock_effects.h" line="4178"/>
+        <location filename="../qt/ui_dock_effects.h" line="4208"/>
         <source>All lights visibility</source>
         <translation>Visibilité de toutes les lumières</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4294"/>
-        <location filename="../qt/ui_dock_effects.h" line="4179"/>
+        <location filename="../qt/ui_dock_effects.h" line="4209"/>
         <source>Fill light color:</source>
         <translation>Couleur de la lumière d&apos;appoint&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4301"/>
-        <location filename="../qt/ui_dock_effects.h" line="4180"/>
+        <location filename="../qt/ui_dock_effects.h" line="4210"/>
         <source>Rayleigh scattering blue:</source>
         <translation>Diffusion de Rayleigh bleu&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4308"/>
-        <location filename="../qt/ui_dock_effects.h" line="4181"/>
+        <location filename="../qt/ui_dock_effects.h" line="4211"/>
         <source>Rayleigh scattering red:</source>
         <translation>Diffusion de Rayleigh rouge&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4321"/>
-        <location filename="../qt/ui_dock_effects.h" line="4183"/>
+        <location filename="../qt/ui_dock_effects.h" line="4213"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Strength of red Mie scattering for volumetric effects (atmosphere). Increases warm, forward‑scattering glow when looking toward the light direction (stronger near beams/god‑rays). &lt;/p&gt;&lt;p&gt;1.0 = noticeable effect; 0 = off. &lt;/p&gt;&lt;p&gt;Use together with Rayleigh scattering blue to balance overall color.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Force de la diffusion de Mie rouge pour les effets volumétriques (atmosphère). Augmente une lueur chaude vers l&apos;avant quand on regarde vers la direction de la lumière (plus forte près des faisceaux/rais lumineux). &lt;/p&gt;&lt;p&gt;1,0 = effet notable ; 0 = désactivé. &lt;/p&gt;&lt;p&gt;À utiliser avec la diffusion de Rayleigh bleue pour équilibrer la couleur générale.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4333"/>
-        <location filename="../qt/ui_dock_effects.h" line="4185"/>
+        <location filename="../qt/ui_dock_effects.h" line="4215"/>
         <source>Light placement options</source>
         <translation>Options de placement des lumières</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4359"/>
-        <location filename="../qt/ui_dock_effects.h" line="4187"/>
+        <location filename="../qt/ui_dock_effects.h" line="4217"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls distance from the fractal surface where the light will be placed with mouse pointer. When it&apos;s zero, the light will be set on fractal surface. A higher value moves the light towards the camera.&lt;/p&gt;&lt;p&gt;This parameter can be controlled with mouse wheel + alt key.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Contrôle la distance à la surface de la fractale où la lumière sera placée avec le pointeur de la souris. À zéro, la lumière est posée sur la surface de la fractale. Une valeur plus élevée rapproche la lumière de la caméra.&lt;/p&gt;&lt;p&gt;Ce paramètre peut être contrôlé avec la molette de la souris + la touche alt.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4372"/>
-        <location filename="../qt/ui_dock_effects.h" line="4190"/>
+        <location filename="../qt/ui_dock_effects.h" line="4220"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt;When placing a light with the mouse, position it &lt;b&gt;behind&lt;/b&gt; the clicked surface (traced through the fractal). When disabled, the light is placed &lt;b&gt;in front&lt;/b&gt; of the surface at the manual placement distance.&lt;/p&gt; &lt;p&gt;Use to hide the emitter behind geometry while keeping its illumination/visible glow. Applies to the “Place light” mouse action.&lt;/p&gt; &lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt;Lors du placement d&apos;une lumière à la souris, placez-la &lt;b&gt;behind&lt;/b&gt; la surface cliquée (traversée à travers la fractale). Quand désactivé, la lumière est placée &lt;b&gt;devant&lt;/b&gt; de la surface à la distance de placement manuelle.&lt;/p&gt; &lt;p&gt;Utilisez pour masquer l&apos;émetteur derrière la géométrie tout en gardant son éclairage/sa lueur visible. S&apos;applique à l&apos;action souris « Placer la lumière ».&lt;/p&gt; &lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4375"/>
-        <location filename="../qt/ui_dock_effects.h" line="4192"/>
+        <location filename="../qt/ui_dock_effects.h" line="4222"/>
         <source>Place light behind the object</source>
         <translation>Placer la lumière derrière l&apos;objet</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4388"/>
-        <location filename="../qt/ui_dock_effects.h" line="4194"/>
+        <location filename="../qt/ui_dock_effects.h" line="4224"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When enabled, placing a light with the mouse also sets its intensity automatically from the distance between the light and the fractal surface.&lt;/p&gt;&lt;p&gt;When disabled, only the position of the light is changed and its intensity is kept.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Si activé, placer une lumière à la souris définit aussi automatiquement son intensité d'après la distance entre la lumière et la surface de la fractale.&lt;/p&gt;&lt;p&gt;Si désactivé, seule la position de la lumière est modifiée et son intensité est conservée.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Si activé, placer une lumière à la souris définit aussi automatiquement son intensité d&apos;après la distance entre la lumière et la surface de la fractale.&lt;/p&gt;&lt;p&gt;Si désactivé, seule la position de la lumière est modifiée et son intensité est conservée.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4391"/>
-        <location filename="../qt/ui_dock_effects.h" line="4196"/>
+        <location filename="../qt/ui_dock_effects.h" line="4226"/>
         <source>Set light intensity automatically</source>
-        <translation>Définir automatiquement l'intensité de la lumière</translation>
+        <translation>Définir automatiquement l&apos;intensité de la lumière</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4398"/>
-        <location filename="../qt/ui_dock_effects.h" line="4197"/>
+        <location filename="../qt/ui_dock_effects.h" line="4227"/>
         <source>Placement distance
 (by mouse):</source>
         <translation>Distance de placement
@@ -6818,49 +6915,49 @@ Mettre 100 pour conserver la compatibilité avec les versions &lt;=2.12</transla
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4411"/>
-        <location filename="../qt/ui_dock_effects.h" line="4200"/>
+        <location filename="../qt/ui_dock_effects.h" line="4230"/>
         <source>&lt;p&gt;Manager of light sources. Each tab is one light, which can be added, removed, duplicated and enabled or disabled with the checkbox on its tab.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Gestionnaire des sources de lumière. Chaque onglet est une lumière, qui peut être ajoutée, retirée, dupliquée et activée ou désactivée via la case de son onglet.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4418"/>
-        <location filename="../qt/ui_dock_effects.h" line="4203"/>
+        <location filename="../qt/ui_dock_effects.h" line="4233"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/random lights placement.png&quot;/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Random seed: &lt;/span&gt;random seed for lights distribution &lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Maximum distance from the fractal: &lt;/span&gt;random lights are placed within this distance from the fractal surface &lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Centre of distribution X, Y, Z: &lt;/span&gt;the centre point for random light distribution. To set this point by mouse pointer, select &amp;quot;Set position of centre for random lights&amp;quot; in Mouse click function combo box in Mandelbulber Render Window &lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Distribution radius of lights: &lt;/span&gt;maximum distance from Centre of distribution where lights can be placed. The random lights appear in the region that matches the condition of being both within this radius and also within the maximum distance from fractal surface.&lt;/p&gt;&lt;p&gt;If this radius is too small to generate random lights, then the program will automatically increase this radius. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/random lights placement.png&quot;/&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Graine aléatoire : &lt;/span&gt;graine aléatoire pour la distribution des lumières &lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Distance maximale à la fractale : &lt;/span&gt;les lumières aléatoires sont placées à cette distance ou moins de la surface de la fractale &lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Centre de distribution X, Y, Z : &lt;/span&gt;le centre du tirage aléatoire des lumières. Pour définir ce point avec le pointeur de la souris, sélectionnez « Définir la position du centre pour les lumières aléatoires » dans la liste déroulante de fonction du clic de souris de la fenêtre de rendu Mandelbulber &lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Rayon de distribution des lumières : &lt;/span&gt;distance maximale au centre de distribution où les lumières peuvent être placées. Les lumières aléatoires apparaissent dans la région qui satisfait la condition d&apos;être à la fois dans ce rayon et dans la distance maximale à la surface de la fractale.&lt;/p&gt;&lt;p&gt;Si ce rayon est trop petit pour générer des lumières aléatoires, le programme augmentera automatiquement ce rayon. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4421"/>
-        <location filename="../qt/ui_dock_effects.h" line="4206"/>
+        <location filename="../qt/ui_dock_effects.h" line="4236"/>
         <source>Random li&amp;ghts options</source>
         <translation>Options des lumières &amp;aléatoires</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4450"/>
-        <location filename="../qt/ui_dock_effects.h" line="4207"/>
+        <location filename="../qt/ui_dock_effects.h" line="4237"/>
         <source>Visibility:</source>
         <translation>Visibilité&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4457"/>
-        <location filename="../qt/ui_dock_effects.h" line="4208"/>
+        <location filename="../qt/ui_dock_effects.h" line="4238"/>
         <source>Center of distribution:</source>
         <translation>Centre de distribution&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4464"/>
-        <location filename="../qt/ui_dock_effects.h" line="4210"/>
+        <location filename="../qt/ui_dock_effects.h" line="4240"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Per‑light brightness for auto‑generated random lights.&lt;/p&gt;&lt;p&gt;Does not depend on “Number of random lights” — adding more lights does not auto‑scale intensity. Increase for brighter illumination; very high values can cause overexposure. Adjust together with Visibility and Size for desired look.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Luminosité par lumière pour les lumières aléatoires auto-générées.&lt;/p&gt;&lt;p&gt;Ne dépend pas du « nombre de lumières aléatoires » — ajouter plus de lumières ne met pas automatiquement l&apos;intensité à l&apos;échelle. Augmentez pour une illumination plus brillante ; des valeurs très élevées peuvent provoquer une surexposition. Ajustez avec Visibilité et Taille pour obtenir le rendu souhaité.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4471"/>
-        <location filename="../qt/ui_dock_effects.h" line="4213"/>
+        <location filename="../qt/ui_dock_effects.h" line="4243"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Maximum distance from the fractal surface used when placing auto-generated random lights. Only positions within this distance from the surface are accepted.&lt;/p&gt;&lt;p&gt;Lower values keep lights close to the surface; higher values allow them to float farther out. Very small values may slow placement or yield few/no lights. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Distance maximale à la surface de la fractale utilisée lors du placement des lumières aléatoires auto-générées. Seules les positions à cette distance ou moins de la surface sont acceptées.&lt;/p&gt;&lt;p&gt;Des valeurs plus basses gardent les lumières près de la surface ; des valeurs plus élevées leur permettent de flotter plus loin. Des valeurs très petites peuvent ralentir le placement ou ne donner que peu/pas de lumières. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4485"/>
-        <location filename="../qt/ui_dock_effects.h" line="4216"/>
+        <location filename="../qt/ui_dock_effects.h" line="4246"/>
         <source>Maximum distance
 from fractal:</source>
         <translation>Distance maximale
@@ -6868,111 +6965,111 @@ from fractal:</source>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4493"/>
-        <location filename="../qt/ui_dock_effects.h" line="4218"/>
+        <location filename="../qt/ui_dock_effects.h" line="4248"/>
         <source>Coloring type:</source>
         <translation>Type de coloration&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4506"/>
-        <location filename="../qt/dock_effects.ui" line="4686"/>
-        <location filename="../qt/dock_effects.ui" line="4707"/>
-        <location filename="../qt/ui_dock_effects.h" line="4220"/>
-        <location filename="../qt/ui_dock_effects.h" line="4257"/>
-        <location filename="../qt/ui_dock_effects.h" line="4262"/>
+        <location filename="../qt/dock_effects.ui" line="4734"/>
+        <location filename="../qt/dock_effects.ui" line="4755"/>
+        <location filename="../qt/ui_dock_effects.h" line="4250"/>
+        <location filename="../qt/ui_dock_effects.h" line="4300"/>
+        <location filename="../qt/ui_dock_effects.h" line="4305"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Center point (X/Y/Z) for placing auto-generated random lights. Lights are distributed around this point within the Distribution radius.&lt;/p&gt;&lt;p&gt;Use “Place random light center” to pick it with the mouse. Works together with “Maximum distance from fractal” to keep lights near the surface.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Point central (X/Y/Z) pour placer les lumières aléatoires auto-générées. Les lumières sont distribuées autour de ce point dans le rayon de distribution.&lt;/p&gt;&lt;p&gt;Utilisez « Placer le centre d&apos;une lumière aléatoire » pour le choisir à la souris. Fonctionne avec « distance maximale à la fractale » pour garder les lumières près de la surface.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4513"/>
-        <location filename="../qt/ui_dock_effects.h" line="4222"/>
+        <location filename="../qt/ui_dock_effects.h" line="4252"/>
         <source>First color:</source>
         <translation>Première couleur&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4520"/>
-        <location filename="../qt/ui_dock_effects.h" line="4223"/>
+        <location filename="../qt/ui_dock_effects.h" line="4253"/>
         <source>Size:</source>
         <translation>Taille&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4527"/>
-        <location filename="../qt/ui_dock_effects.h" line="4224"/>
+        <location filename="../qt/ui_dock_effects.h" line="4254"/>
         <source>Soft shadow cone:</source>
         <translation>Cône d&apos;ombre douce&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4534"/>
-        <location filename="../qt/ui_dock_effects.h" line="4225"/>
+        <location filename="../qt/ui_dock_effects.h" line="4255"/>
         <source>Random Seed:</source>
         <translation>Graine aléatoire&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4541"/>
-        <location filename="../qt/ui_dock_effects.h" line="4232"/>
+        <location filename="../qt/ui_dock_effects.h" line="4262"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose how auto‑generated random lights are colored.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Random colors&lt;/span&gt; — each light gets a random color.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Single color&lt;/span&gt; — all lights use the First color.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Two colors&lt;/span&gt; — each light randomly uses the First or Second color.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Two colors based on distance&lt;/span&gt; — color blends between First and Second color based on the light’s distance to the fractal surface (closer → First, farther → Second).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choisissez comment sont colorées les lumières aléatoires auto-générées.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Couleurs aléatoires&lt;/span&gt; — chaque lumière reçoit une couleur aléatoire.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Couleur unique&lt;/span&gt; — toutes les lumières utilisent la première couleur.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Deux couleurs&lt;/span&gt; — chaque lumière utilise au hasard la première ou la deuxième couleur.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Deux couleurs selon la distance&lt;/span&gt; — la couleur se mélange entre la première et la deuxième couleur selon la distance de la lumière à la surface de la fractale (plus proche → première, plus loin → deuxième).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4545"/>
-        <location filename="../qt/ui_dock_effects.h" line="4226"/>
+        <location filename="../qt/ui_dock_effects.h" line="4256"/>
         <source>Random colors</source>
         <translation>Couleurs aléatoires</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4550"/>
-        <location filename="../qt/ui_dock_effects.h" line="4227"/>
+        <location filename="../qt/ui_dock_effects.h" line="4257"/>
         <source>Single color</source>
         <translation>Couleur unique</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4555"/>
-        <location filename="../qt/ui_dock_effects.h" line="4228"/>
+        <location filename="../qt/ui_dock_effects.h" line="4258"/>
         <source>Two colors</source>
         <translation>Deux couleurs</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4560"/>
-        <location filename="../qt/ui_dock_effects.h" line="4229"/>
+        <location filename="../qt/ui_dock_effects.h" line="4259"/>
         <source>Two colors based on distance</source>
         <translation>Deux couleurs selon la distance</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4574"/>
-        <location filename="../qt/ui_dock_effects.h" line="4235"/>
+        <location filename="../qt/ui_dock_effects.h" line="4265"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of auto-generated random lights. &lt;/p&gt;&lt;p&gt;Lights are placed around the Center of distribution within the Distribution radius, constrained by Maximum distance from fractal, and initialized using the Random seed. &lt;/p&gt;&lt;p&gt;Higher values may slow rendering and clutter the scene.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nombre de lumières aléatoires auto-générées. &lt;/p&gt;&lt;p&gt;Les lumières sont placées autour du centre de distribution dans le rayon de distribution, contraintes par la distance maximale à la fractale et initialisées avec la graine aléatoire. &lt;/p&gt;&lt;p&gt;Des valeurs plus élevées peuvent ralentir le rendu et encombrer la scène.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4590"/>
-        <location filename="../qt/ui_dock_effects.h" line="4238"/>
+        <location filename="../qt/ui_dock_effects.h" line="4268"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Random seed for generating auto-created lights. With the same seed and settings, the random lights’ positions/colors are reproducible; change it to get a different arrangement.&lt;/p&gt;&lt;p&gt;Integer 0–999999. Does not change the number of lights, only their randomized outcome.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Graine aléatoire pour générer les lumières auto-créées. Avec la même graine et les mêmes paramètres, les positions/couleurs des lumières aléatoires sont reproductibles ; changez-la pour obtenir un arrangement différent.&lt;/p&gt;&lt;p&gt;Entier 0–999999. Ne change pas le nombre de lumières, seulement leur tirage aléatoire.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4619"/>
-        <location filename="../qt/ui_dock_effects.h" line="4242"/>
+        <location filename="../qt/ui_dock_effects.h" line="4272"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable shadow casting for auto‑generated random lights.&lt;/p&gt;&lt;p&gt;When on, these lights occlude geometry and produce shadows. Turn off to use them as non‑shadowing fill lights and speed up rendering. For soft, blurry shadows, also enable “Calculate MC soft shadows” and adjust “Soft shadow cone”. Otherwise shadows are hard.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active la projection d&apos;ombres pour les lumières aléatoires auto-générées.&lt;/p&gt;&lt;p&gt;Quand activées, ces lumières occluent la géométrie et produisent des ombres. Désactivez pour les utiliser comme lumières d&apos;appoint sans ombre et accélérer le rendu. Pour des ombres douces et floues, activez aussi « Calculer les ombres douces MC » et ajustez le « cône d&apos;ombre douce ». Sinon les ombres sont dures.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4622"/>
-        <location filename="../qt/ui_dock_effects.h" line="4244"/>
+        <location filename="../qt/ui_dock_effects.h" line="4274"/>
         <source>Cast shadows</source>
         <translation>Projeter des ombres</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4635"/>
-        <location filename="../qt/dock_effects.ui" line="4992"/>
-        <location filename="../qt/dock_effects.ui" line="5015"/>
-        <location filename="../qt/ui_dock_effects.h" line="4245"/>
-        <location filename="../qt/ui_dock_effects.h" line="4329"/>
-        <location filename="../qt/ui_dock_effects.h" line="4333"/>
+        <location filename="../qt/dock_effects.ui" line="5040"/>
+        <location filename="../qt/dock_effects.ui" line="5063"/>
+        <location filename="../qt/ui_dock_effects.h" line="4275"/>
+        <location filename="../qt/ui_dock_effects.h" line="4372"/>
+        <location filename="../qt/ui_dock_effects.h" line="4376"/>
         <source>z:</source>
         <translation>z&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4642"/>
-        <location filename="../qt/ui_dock_effects.h" line="4246"/>
+        <location filename="../qt/ui_dock_effects.h" line="4276"/>
         <source>Number of random
 lights:</source>
         <translation>Nombre de lumières
@@ -6980,425 +7077,469 @@ aléatoires&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4656"/>
-        <location filename="../qt/ui_dock_effects.h" line="4249"/>
+        <location filename="../qt/ui_dock_effects.h" line="4279"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pick the center for auto-generated random lights by clicking in the image.&lt;/p&gt;&lt;p&gt;Sets the mouse mode to “Place random light center”. On click, it also auto-sets Distribution radius to 50% and Maximum distance from fractal to 10% of the distance from the chosen center to the camera.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choisissez le centre des lumières aléatoires auto-générées en cliquant dans l&apos;image.&lt;/p&gt;&lt;p&gt;Fixe le mode souris sur « Placer le centre d&apos;une lumière aléatoire ». Au clic, définit aussi automatiquement le rayon de distribution à 50 % et la distance maximale à la fractale à 10 % de la distance entre le centre choisi et la caméra.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4659"/>
-        <location filename="../qt/ui_dock_effects.h" line="4251"/>
+        <location filename="../qt/ui_dock_effects.h" line="4281"/>
         <source>Place random light center by mouse</source>
         <translation>Placer le centre d&apos;une lumière aléatoire à la souris</translation>
     </message>
     <message>
         <location filename="../qt/dock_effects.ui" line="4666"/>
-        <location filename="../qt/ui_dock_effects.h" line="4252"/>
+        <location filename="../qt/ui_dock_effects.h" line="4282"/>
         <source>Second color:</source>
         <translation>Deuxième couleur&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4673"/>
-        <location filename="../qt/ui_dock_effects.h" line="4254"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Radius of the area around the Center of distribution where auto-generated random lights are placed (±radius along X/Y/Z).&lt;/p&gt;&lt;p&gt;Increase to spread lights wider; decrease to cluster them near the center. Works with “Maximum distance from fractal” to keep lights near the surface. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rayon de la zone autour du centre de distribution où les lumières aléatoires auto-générées sont placées (±rayon le long de X/Y/Z).&lt;/p&gt;&lt;p&gt;Augmentez pour étales les lumières plus largement ; diminuez pour les grouper près du centre. Fonctionne avec « distance maximale à la fractale » pour garder les lumières près de la surface. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rayon de la zone autour du centre de distribution où les lumières aléatoires auto-générées sont placées (±rayon le long de X/Y/Z).&lt;/p&gt;&lt;p&gt;Augmentez pour étales les lumières plus largement ; diminuez pour les grouper près du centre. Fonctionne avec « distance maximale à la fractale » pour garder les lumières près de la surface. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4693"/>
-        <location filename="../qt/ui_dock_effects.h" line="4259"/>
+        <location filename="../qt/dock_effects.ui" line="4741"/>
+        <location filename="../qt/ui_dock_effects.h" line="4302"/>
         <source>Distribution radius
 of lights:</source>
         <translation>Rayon de distribution
 des lumières&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4727"/>
-        <location filename="../qt/ui_dock_effects.h" line="4266"/>
+        <location filename="../qt/dock_effects.ui" line="4775"/>
+        <location filename="../qt/ui_dock_effects.h" line="4309"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Soft shadow cone angle for auto‑generated random lights (degrees).&lt;/p&gt;&lt;p&gt;Sets the angular radius used by Monte Carlo soft‑shadow sampling. 0 = hard, crisp shadows; higher values produce softer, blurrier shadows.&lt;/p&gt;&lt;p&gt;Effective when “Cast shadows” is on, and “Calculate MC soft shadows” is enabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Angle du cône d&apos;ombre douce pour les lumières aléatoires auto-générées (degrés).&lt;/p&gt;&lt;p&gt;Définit le rayon angulaire utilisé par l&apos;échantillonnage d&apos;ombres douces Monte Carlo. 0 = ombres dures et nettes ; des valeurs plus élevées produisent des ombres plus douces et floues.&lt;/p&gt;&lt;p&gt;Efficace quand « Projeter des ombres » est activé et que « Calculer les ombres douces MC » est activé.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4740"/>
-        <location filename="../qt/ui_dock_effects.h" line="4269"/>
+        <location filename="../qt/dock_effects.ui" line="4788"/>
+        <location filename="../qt/ui_dock_effects.h" line="4312"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allow auto‑generated random lights to penetrate geometry.&lt;/p&gt;&lt;p&gt;When enabled, these lights are partally blocked by objects and can illuminate through walls or inside cavities—useful as fill lights. For realistic, blocked lighting and shadows, turn this off.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Permet aux lumières aléatoires auto-générées de traverser la géométrie.&lt;/p&gt;&lt;p&gt;Quand activé, ces lumières sont partiellement bloquées par les objets et peuvent éclairer à travers les murs ou dans les cavités — utile comme lumières d&apos;appoint. Pour un éclairage réaliste, bloqué, et des ombres, désactivez ceci.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4743"/>
-        <location filename="../qt/ui_dock_effects.h" line="4271"/>
+        <location filename="../qt/dock_effects.ui" line="4791"/>
+        <location filename="../qt/ui_dock_effects.h" line="4314"/>
         <source>Penetrating</source>
         <translation>Traversante</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4750"/>
-        <location filename="../qt/ui_dock_effects.h" line="4273"/>
+        <location filename="../qt/dock_effects.ui" line="4798"/>
+        <location filename="../qt/ui_dock_effects.h" line="4316"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Emitter size (radius) of each auto‑generated random light.&lt;/p&gt;&lt;p&gt;Larger values behave more like area lights, producing softer shadows and broader highlights; smaller values approach point lights with sharper shadows. Very large sizes can flatten contrast.&lt;/p&gt;&lt;p&gt;Effective when “Random lights group” is enabled. Default: 0.1.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Taille de l&apos;émetteur (rayon) de chaque lumière aléatoire auto-générée.&lt;/p&gt;&lt;p&gt;Des valeurs plus grandes se comportent davantage comme des sources de surface, produisant des ombres plus douces et des reflets plus larges ; des valeurs plus petites s&apos;approchent des lumières ponctuelles avec des ombres plus nettes. Des tailles très grandes peuvent aplatir le contraste.&lt;/p&gt;&lt;p&gt;Efficace quand « groupe de lumières aléatoires » est activé. Par défaut : 0,1.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4757"/>
-        <location filename="../qt/ui_dock_effects.h" line="4276"/>
+        <location filename="../qt/dock_effects.ui" line="4805"/>
+        <location filename="../qt/ui_dock_effects.h" line="4319"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Brightness of the visible light source (glow/halo) for each auto‑generated random light.&lt;/p&gt;&lt;p&gt;Affects only how strongly the emitter itself is drawn on screen; it does not change scene illumination (use “Intensity” for that). Works together with “Size” to define the halo’s radius. Not used for directional lights.&lt;/p&gt;&lt;p&gt;Higher values make brighter, more noticeable bulbs.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Luminosité de la source de lumière visible (lueur/halo) pour chaque lumière aléatoire auto-générée.&lt;/p&gt;&lt;p&gt;Affecte uniquement la façon dont l&apos;émetteur lui-même est dessiné à l&apos;écran ; ne change pas l&apos;éclairage de la scène (utilisez « Intensity » pour cela). Fonctionne avec « Size » pour définir le rayon du halo. Non utilisé pour les lumières directionnelles.&lt;/p&gt;&lt;p&gt;Des valeurs plus élevées donnent des ampoules plus brillantes et visibles.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4764"/>
-        <location filename="../qt/ui_dock_effects.h" line="4279"/>
+        <location filename="../qt/dock_effects.ui" line="4812"/>
+        <location filename="../qt/ui_dock_effects.h" line="4322"/>
         <source>&lt;p&gt;Second color of the random lights. Used only when the coloring type is &apos;&lt;i&gt;Two colors&lt;/i&gt;&apos; or &apos;&lt;i&gt;Two colors based on distance&lt;/i&gt;&apos;.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Deuxième couleur des lumières aléatoires. Utilisée uniquement quand le type de coloration est &apos;&lt;i&gt;Deux couleurs&lt;/i&gt;&apos; or &apos;&lt;i&gt;Deux couleurs selon la distance&lt;/i&gt;&apos;.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4774"/>
-        <location filename="../qt/ui_dock_effects.h" line="4283"/>
+        <location filename="../qt/dock_effects.ui" line="4822"/>
+        <location filename="../qt/ui_dock_effects.h" line="4326"/>
         <source>&lt;p&gt;First color of the auto-generated random lights. Used by all lights for the &apos;&lt;i&gt;Single color&lt;/i&gt;&apos; type and as the first of two colors for the remaining colored types.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Première couleur des lumières aléatoires auto-générées. Utilisée par toutes les lumières pour le type «&lt;i&gt;Couleur unique&lt;/i&gt; et comme première des deux couleurs pour les autres types colorés.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4789"/>
-        <location filename="../qt/ui_dock_effects.h" line="4287"/>
+        <location filename="../qt/dock_effects.ui" line="4837"/>
+        <location filename="../qt/ui_dock_effects.h" line="4330"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Simulates a large amount of lights and is relatively fast to render.&lt;/p&gt;&lt;p&gt;An orbit trap is a point, a 2D, or 3D shape defined in 3D space. The brightness of the point is dependent on how close the point&apos;s orbit gets to the orbit trap shape during the chosen iterations.&lt;/p&gt;&lt;p&gt;This effect is difficult to setup and often you need to try many different orbit trap settings.&lt;/p&gt;&lt;p&gt;These light sources illuminate the fractal surface, but do not cast shadows.&lt;/p&gt;&lt;p&gt;Example:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - orbit trap lights.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Simule une grande quantité de lumières et est relativement rapide à rendre.&lt;/p&gt;&lt;p&gt;Un piège orbital est un point, une forme 2D ou 3D définie dans l&apos;espace 3D. La luminosité du point dépend de la proximité de l&apos;orbite du point par rapport à la forme du piège orbital durant les itérations choisies.&lt;/p&gt;&lt;p&gt;Cet effet est difficile à configurer et il faut souvent essayer beaucoup de réglages différents de piège orbital.&lt;/p&gt;&lt;p&gt;Ces sources lumineuses éclairent la surface de la fractale, mais ne projettent pas d&apos;ombres.&lt;/p&gt;&lt;p&gt;Example:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - orbit trap lights.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4792"/>
-        <location filename="../qt/ui_dock_effects.h" line="4289"/>
+        <location filename="../qt/dock_effects.ui" line="4840"/>
+        <location filename="../qt/ui_dock_effects.h" line="4332"/>
         <source>Orbit &amp;trap lights</source>
         <translation>&amp;Lumières à piège orbital</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4827"/>
-        <location filename="../qt/ui_dock_effects.h" line="4291"/>
+        <location filename="../qt/dock_effects.ui" line="4875"/>
+        <location filename="../qt/ui_dock_effects.h" line="4334"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Interpret the Orbit trap center relative to the fractal’s origin.&lt;/p&gt;&lt;p&gt;When enabled, the orbit‑trap distance is computed using coordinates relative to the fractal start/constant (z − C), effectively anchoring the trap to the fractal’s local origin. When disabled, the distance uses absolute coordinates (z), so the trap center is in world space.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Interpréter le centre du piège orbital relativement à l&apos;origine de la fractale.&lt;/p&gt;&lt;p&gt;Quand activé, la distance du piège orbital est calculée avec des coordonnées relatives au point de départ/constante de la fractale (z − C), ancrant de fait le piège à l&apos;origine locale de la fractale. Quand désactivé, la distance utilise des coordonnées absolues (z), donc le centre du piège est dans l&apos;espace monde.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4830"/>
-        <location filename="../qt/ui_dock_effects.h" line="4293"/>
+        <location filename="../qt/dock_effects.ui" line="4878"/>
+        <location filename="../qt/ui_dock_effects.h" line="4336"/>
         <source>Orbit trap center relative to the origin</source>
         <translation>Centre du piège orbital relatif à l&apos;origine</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4837"/>
-        <location filename="../qt/ui_dock_effects.h" line="4294"/>
+        <location filename="../qt/dock_effects.ui" line="4885"/>
+        <location filename="../qt/ui_dock_effects.h" line="4337"/>
         <source>Minimum iteration:</source>
         <translation>Itération minimale&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4844"/>
-        <location filename="../qt/ui_dock_effects.h" line="4296"/>
+        <location filename="../qt/dock_effects.ui" line="4892"/>
+        <location filename="../qt/ui_dock_effects.h" line="4339"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Size of the Orbit trap shape used by Fake lights.&lt;/p&gt;&lt;p&gt;Meaning depends on Shape: - Circle: ring radius - Square: half edge length - Sphere: shell radius - Cube: half edge length - Point/Line: this value is not used&lt;/p&gt;&lt;p&gt;Applied in the trap’s local space around the Orbit trap center. Use “Thickness” to control the shell’s falloff width.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Taille de la forme du piège orbital utilisée par les fake lights.&lt;/p&gt;&lt;p&gt;Le sens dépend de la forme : - Cercle : rayon de l&apos;anneau - Carré : demi-longueur du côté - Sphère : rayon de la coque - Cube : demi-longueur du côté - Point/Ligne : cette valeur n&apos;est pas utilisée&lt;/p&gt;&lt;p&gt;Appliqué dans l&apos;espace local du piège autour du centre du piège orbital. Utilisez « Thickness » pour contrôler la largeur d&apos;atténuation de la coque.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4851"/>
-        <location filename="../qt/ui_dock_effects.h" line="4298"/>
+        <location filename="../qt/dock_effects.ui" line="4899"/>
+        <location filename="../qt/ui_dock_effects.h" line="4341"/>
         <source>Maximum iteration:</source>
         <translation>Itération maximale&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4858"/>
-        <location filename="../qt/dock_effects.ui" line="4865"/>
-        <location filename="../qt/dock_effects.ui" line="5366"/>
-        <location filename="../qt/ui_dock_effects.h" line="4300"/>
-        <location filename="../qt/ui_dock_effects.h" line="4303"/>
-        <location filename="../qt/ui_dock_effects.h" line="4392"/>
+        <location filename="../qt/dock_effects.ui" line="4906"/>
+        <location filename="../qt/dock_effects.ui" line="4913"/>
+        <location filename="../qt/dock_effects.ui" line="5414"/>
+        <location filename="../qt/ui_dock_effects.h" line="4343"/>
+        <location filename="../qt/ui_dock_effects.h" line="4346"/>
+        <location filename="../qt/ui_dock_effects.h" line="4435"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Position of orbit trap point&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Position du point du piège orbital&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4878"/>
-        <location filename="../qt/ui_dock_effects.h" line="4306"/>
+        <location filename="../qt/dock_effects.ui" line="4926"/>
+        <location filename="../qt/ui_dock_effects.h" line="4349"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;First iteration taken for orbit trap calculation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Première itération retenue pour le calcul du piège orbital&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4904"/>
-        <location filename="../qt/ui_dock_effects.h" line="4309"/>
+        <location filename="../qt/dock_effects.ui" line="4952"/>
+        <location filename="../qt/ui_dock_effects.h" line="4352"/>
         <source>Shape size:</source>
         <translation>Taille de la forme&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4911"/>
-        <location filename="../qt/ui_dock_effects.h" line="4310"/>
+        <location filename="../qt/dock_effects.ui" line="4959"/>
+        <location filename="../qt/ui_dock_effects.h" line="4353"/>
         <source>Line length:</source>
         <translation>Longueur de ligne :</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4918"/>
-        <location filename="../qt/ui_dock_effects.h" line="4312"/>
+        <location filename="../qt/dock_effects.ui" line="4966"/>
+        <location filename="../qt/ui_dock_effects.h" line="4355"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Total length of the &lt;i&gt;Line&lt;/i&gt; orbit trap shape, centered on the Orbit trap center and oriented by Orbit rotation. Past the ends of the segment the distance is measured to the nearest end point.&lt;/p&gt;&lt;p&gt;0 means an infinite line (default). Used only by the &lt;i&gt;Line&lt;/i&gt; shape.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Longueur totale de la forme de piège orbital &lt;i&gt;Line&lt;/i&gt;, centrée sur le centre du piège orbital et orientée par la rotation orbitale. Au-delà des extrémités du segment, la distance est mesurée jusqu'au point final le plus proche.&lt;/p&gt;&lt;p&gt;0 signifie une ligne infinie (par défaut). Utilisé uniquement par la forme &lt;i&gt;Line&lt;/i&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Longueur totale de la forme de piège orbital &lt;i&gt;Line&lt;/i&gt;, centrée sur le centre du piège orbital et orientée par la rotation orbitale. Au-delà des extrémités du segment, la distance est mesurée jusqu&apos;au point final le plus proche.&lt;/p&gt;&lt;p&gt;0 signifie une ligne infinie (par défaut). Utilisé uniquement par la forme &lt;i&gt;Line&lt;/i&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4925"/>
-        <location filename="../qt/ui_dock_effects.h" line="4315"/>
+        <location filename="../qt/dock_effects.ui" line="4973"/>
+        <location filename="../qt/ui_dock_effects.h" line="4358"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Relative thickness of the light glow around the orbit trap shape. Higher values soften and widen the light falloff.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Épaisseur relative de la lueur autour de la forme du piège orbital. Des valeurs plus élevées adoucissent et élargissent l&apos;atténuation de la lumière.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4932"/>
-        <location filename="../qt/ui_dock_effects.h" line="4325"/>
+        <location filename="../qt/dock_effects.ui" line="4980"/>
+        <location filename="../qt/ui_dock_effects.h" line="4368"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt;Select the orbit‑trap shape used by Fake lights (lighting is driven by the distance to this shape).&lt;/p&gt; &lt;p&gt;&lt;i&gt;Point&lt;/i&gt; — a single point source near the trap center (default).&lt;/p&gt; &lt;p&gt;&lt;i&gt;Line&lt;/i&gt; — a line through the center; Line length = total length (0 = infinite); use Orbit rotation to set its direction.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Circle&lt;/i&gt; — a circular ring around a central axis; Size = ring radius; Rotation sets the axis.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Square&lt;/i&gt; — a square ring; Size = half edge; Rotation sets orientation.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Sphere&lt;/i&gt; — a spherical shell; Size = radius.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Cube&lt;/i&gt; — a cubic shell; Size = half edge length.&lt;/p&gt; &lt;p&gt;Tip: Use Thickness to control falloff width, Visibility/Visibility size for reach, and set center/Relative center and Orbit rotation as needed. Effective when “Fake lights” is enabled.&lt;/p&gt; &lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt;Choisissez la forme du piège orbital utilisée par les fake lights (l'éclairage est piloté par la distance à cette forme).&lt;/p&gt; &lt;p&gt;&lt;i&gt;Point&lt;/i&gt; — une source ponctuelle unique près du centre du piège (par défaut).&lt;/p&gt; &lt;p&gt;&lt;i&gt;Line&lt;/i&gt; — une ligne traversant le centre ; Longueur de ligne = longueur totale (0 = infinie) ; utilisez la rotation orbitale pour définir sa direction.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Circle&lt;/i&gt; — un anneau circulaire autour d'un axe central ; Taille = rayon de l'anneau ; Rotation définit l'axe.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Square&lt;/i&gt; — un anneau carré ; Taille = demi-côté ; Rotation définit l'orientation.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Sphere&lt;/i&gt; — une coque sphérique ; Taille = rayon.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Cube&lt;/i&gt; — une coque cubique ; Taille = demi-longueur du côté.&lt;/p&gt; &lt;p&gt;Conseil : utilisez l'épaisseur pour contrôler la largeur d'atténuation, Visibilité/taille de visibilité pour la portée, et définissez le centre/centre relatif et la rotation orbitale selon besoin. Efficace quand « fake lights » est activé.&lt;/p&gt; &lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt;Choisissez la forme du piège orbital utilisée par les fake lights (l&apos;éclairage est piloté par la distance à cette forme).&lt;/p&gt; &lt;p&gt;&lt;i&gt;Point&lt;/i&gt; — une source ponctuelle unique près du centre du piège (par défaut).&lt;/p&gt; &lt;p&gt;&lt;i&gt;Line&lt;/i&gt; — une ligne traversant le centre ; Longueur de ligne = longueur totale (0 = infinie) ; utilisez la rotation orbitale pour définir sa direction.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Circle&lt;/i&gt; — un anneau circulaire autour d&apos;un axe central ; Taille = rayon de l&apos;anneau ; Rotation définit l&apos;axe.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Square&lt;/i&gt; — un anneau carré ; Taille = demi-côté ; Rotation définit l&apos;orientation.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Sphere&lt;/i&gt; — une coque sphérique ; Taille = rayon.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Cube&lt;/i&gt; — une coque cubique ; Taille = demi-longueur du côté.&lt;/p&gt; &lt;p&gt;Conseil : utilisez l&apos;épaisseur pour contrôler la largeur d&apos;atténuation, Visibilité/taille de visibilité pour la portée, et définissez le centre/centre relatif et la rotation orbitale selon besoin. Efficace quand « fake lights » est activé.&lt;/p&gt; &lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt;Select the orbit‑trap shape used by Fake lights (lighting is driven by the distance to this shape).&lt;/p&gt; &lt;p&gt;&lt;i&gt;Point&lt;/i&gt; — a single point source near the trap center (default).&lt;/p&gt; &lt;p&gt;&lt;i&gt;Line&lt;/i&gt; — an infinite line through the center; use Orbit rotation to set its direction.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Circle&lt;/i&gt; — a circular ring around a central axis; Size = ring radius; Rotation sets the axis.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Square&lt;/i&gt; — a square ring; Size = half edge; Rotation sets orientation.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Sphere&lt;/i&gt; — a spherical shell; Size = radius.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Cube&lt;/i&gt; — a cubic shell; Size = half edge length.&lt;/p&gt; &lt;p&gt;Tip: Use Thickness to control falloff width, Visibility/Visibility size for reach, and set center/Relative center and Orbit rotation as needed. Effective when “Fake lights” is enabled.&lt;/p&gt; &lt;/body&gt;&lt;/html&gt;</source>
         <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt; &lt;p&gt;Choisissez la forme du piège orbital utilisée par les fake lights (l&apos;éclairage est piloté par la distance à cette forme).&lt;/p&gt; &lt;p&gt;&lt;i&gt;Point&lt;/i&gt; — une source ponctuelle unique près du centre du piège (par défaut).&lt;/p&gt; &lt;p&gt;&lt;i&gt;Line&lt;/i&gt; — une ligne infinie traversant le centre ; utilisez la rotation orbitale pour définir sa direction.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Circle&lt;/i&gt; — un anneau circulaire autour d&apos;un axe central ; Taille = rayon de l&apos;anneau ; Rotation définit l&apos;axe.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Square&lt;/i&gt; — un anneau carré ; Taille = demi-côté ; Rotation définit l&apos;orientation.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Sphere&lt;/i&gt; — une coque sphérique ; Taille = rayon.&lt;/p&gt; &lt;p&gt;&lt;i&gt;Cube&lt;/i&gt; — une coque cubique ; Taille = demi-longueur du côté.&lt;/p&gt; &lt;p&gt;Conseil : utilisez l&apos;épaisseur pour contrôler la largeur d&apos;atténuation, Visibilité/taille de visibilité pour la portée, et définissez le centre/centre relatif et la rotation orbitale selon besoin. Efficace quand « fake lights » est activé.&lt;/p&gt; &lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4936"/>
-        <location filename="../qt/ui_dock_effects.h" line="4317"/>
+        <location filename="../qt/dock_effects.ui" line="4984"/>
+        <location filename="../qt/ui_dock_effects.h" line="4360"/>
         <source>Point</source>
         <translation>Point</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4941"/>
-        <location filename="../qt/ui_dock_effects.h" line="4318"/>
+        <location filename="../qt/dock_effects.ui" line="4989"/>
+        <location filename="../qt/ui_dock_effects.h" line="4361"/>
         <source>Line</source>
         <translation>Ligne</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4946"/>
-        <location filename="../qt/ui_dock_effects.h" line="4319"/>
+        <location filename="../qt/dock_effects.ui" line="4994"/>
+        <location filename="../qt/ui_dock_effects.h" line="4362"/>
         <source>Circle</source>
         <translation>Cercle</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4951"/>
-        <location filename="../qt/ui_dock_effects.h" line="4320"/>
+        <location filename="../qt/dock_effects.ui" line="4999"/>
+        <location filename="../qt/ui_dock_effects.h" line="4363"/>
         <source>Square</source>
         <translation>Carré</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4956"/>
-        <location filename="../qt/ui_dock_effects.h" line="4321"/>
+        <location filename="../qt/dock_effects.ui" line="4696"/>
+        <location filename="../qt/dock_effects.ui" line="5004"/>
+        <location filename="../qt/ui_dock_effects.h" line="4288"/>
+        <location filename="../qt/ui_dock_effects.h" line="4364"/>
         <source>Sphere</source>
         <translation>Sphère</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4961"/>
-        <location filename="../qt/ui_dock_effects.h" line="4322"/>
+        <location filename="../qt/dock_effects.ui" line="4673"/>
+        <location filename="../qt/ui_dock_effects.h" line="4284"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Radius of the area around the Center of distribution where auto-generated random lights are placed. For the cube it is ±radius along X/Y/Z; for the sphere and cylinder it is their radius; for the torus it is the radius of its ring.&lt;/p&gt;&lt;p&gt;Increase to spread lights wider; decrease to cluster them near the center. Works with “Maximum distance from fractal” to keep lights near the surface. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_effects.ui" line="4680"/>
+        <location filename="../qt/ui_dock_effects.h" line="4286"/>
+        <source>Distribution shape:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_effects.ui" line="4687"/>
+        <location filename="../qt/ui_dock_effects.h" line="4293"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Shape of the volume around the Center of distribution where auto-generated random lights are placed.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Cube&lt;/span&gt; — ±Distribution radius along X/Y/Z.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Sphere&lt;/span&gt; — a ball with the Distribution radius.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Cylinder&lt;/span&gt; — Distribution radius around the Z axis, ±Distribution radius along Z.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Torus&lt;/span&gt; — a ring with the Distribution radius in the XY plane, around the Z axis. The thickness of its tube is set by Torus tube radius.&lt;/p&gt;&lt;p&gt;Lights are still only placed within Maximum distance from fractal.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_effects.ui" line="4691"/>
+        <location filename="../qt/dock_effects.ui" line="5009"/>
+        <location filename="../qt/ui_dock_effects.h" line="4287"/>
+        <location filename="../qt/ui_dock_effects.h" line="4365"/>
         <source>Cube</source>
         <translation>Cube</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4969"/>
-        <location filename="../qt/ui_dock_effects.h" line="4327"/>
+        <location filename="../qt/dock_effects.ui" line="4701"/>
+        <location filename="../qt/ui_dock_effects.h" line="4289"/>
+        <source>Cylinder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_effects.ui" line="4706"/>
+        <location filename="../qt/ui_dock_effects.h" line="4290"/>
+        <source>Torus</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_effects.ui" line="4714"/>
+        <location filename="../qt/ui_dock_effects.h" line="4295"/>
+        <source>Torus tube radius:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_effects.ui" line="4721"/>
+        <location filename="../qt/ui_dock_effects.h" line="4297"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Radius of the tube of the torus distribution shape, as a fraction of the Distribution radius (0.001–1).&lt;/p&gt;&lt;p&gt;Used only when Distribution shape is Torus.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/dock_effects.ui" line="5017"/>
+        <location filename="../qt/ui_dock_effects.h" line="4370"/>
         <source>Intensity on surface:</source>
         <translation>Intensité sur la surface&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="4976"/>
-        <location filename="../qt/ui_dock_effects.h" line="4328"/>
+        <location filename="../qt/dock_effects.ui" line="5024"/>
+        <location filename="../qt/ui_dock_effects.h" line="4371"/>
         <source>Visibility of glow (volumetric effect):</source>
         <translation>Visibilité de la lueur (effet volumétrique)&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5002"/>
-        <location filename="../qt/ui_dock_effects.h" line="4331"/>
+        <location filename="../qt/dock_effects.ui" line="5050"/>
+        <location filename="../qt/ui_dock_effects.h" line="4374"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Brightness of visible lights. It is volumetric effect.&lt;/p&gt;&lt;p&gt;Quality of this effect can by controled by &lt;span style=&quot; font-style:italic;&quot;&gt;Effects / Volumetric / Custom DE step multiplier for volumetric effects&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Luminosité des lumières visibles. C&apos;est un effet volumétrique.&lt;/p&gt;&lt;p&gt;La qualité de cet effet peut être contrôlée par &lt;span style=&quot; font-style:italic;&quot;&gt;Effets / Volumétrique / Multiplicateur de pas de DE personnalisé pour les effets volumétriques&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5057"/>
-        <location filename="../qt/dock_effects.ui" line="5088"/>
-        <location filename="../qt/dock_effects.ui" line="5179"/>
-        <location filename="../qt/ui_dock_effects.h" line="4340"/>
-        <location filename="../qt/ui_dock_effects.h" line="4345"/>
-        <location filename="../qt/ui_dock_effects.h" line="4356"/>
+        <location filename="../qt/dock_effects.ui" line="5105"/>
+        <location filename="../qt/dock_effects.ui" line="5136"/>
+        <location filename="../qt/dock_effects.ui" line="5227"/>
+        <location filename="../qt/ui_dock_effects.h" line="4383"/>
+        <location filename="../qt/ui_dock_effects.h" line="4388"/>
+        <location filename="../qt/ui_dock_effects.h" line="4399"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rotate the Orbit trap shape around the selected axis (degrees).&lt;/p&gt;&lt;p&gt;Effects by shape: - Line: sets the line direction. - Circle: sets the ring’s axis. - Square: sets the plane/orientation. - Cube: sets the cube orientation. - Sphere: usually no visible effect. - Point: no effect.&lt;/p&gt;&lt;p&gt;Notes: - Angles are in degrees; internal order is Z → Y → X. - Rotation is applied around the Orbit trap center (see “Relative center”).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tourne la forme du piège orbital autour de l&apos;axe sélectionné (degrés).&lt;/p&gt;&lt;p&gt;Effets selon la forme : - Ligne : définit la direction de la ligne. - Cercle : définit l&apos;axe de l&apos;anneau. - Carré : définit le plan/orientation. - Cube : définit l&apos;orientation du cube. - Sphère : généralement aucun effet visible. - Point : aucun effet.&lt;/p&gt;&lt;p&gt;Notes : - Les angles sont en degrés ; l&apos;ordre interne est Z → Y → X. - La rotation est appliquée autour du centre du piège orbital (voir « centre relatif »).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5113"/>
-        <location filename="../qt/ui_dock_effects.h" line="4349"/>
+        <location filename="../qt/dock_effects.ui" line="5161"/>
+        <location filename="../qt/ui_dock_effects.h" line="4392"/>
         <source>Shape:</source>
         <translation>Forme&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5136"/>
-        <location filename="../qt/ui_dock_effects.h" line="4351"/>
+        <location filename="../qt/dock_effects.ui" line="5184"/>
+        <location filename="../qt/ui_dock_effects.h" line="4394"/>
         <source>Shape rotation:</source>
         <translation>Rotation de la forme&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5159"/>
-        <location filename="../qt/ui_dock_effects.h" line="4353"/>
+        <location filename="../qt/dock_effects.ui" line="5207"/>
+        <location filename="../qt/ui_dock_effects.h" line="4396"/>
         <source>Softness:</source>
         <translation>Douceur&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5204"/>
-        <location filename="../qt/ui_dock_effects.h" line="4361"/>
+        <location filename="../qt/dock_effects.ui" line="5252"/>
+        <location filename="../qt/ui_dock_effects.h" line="4404"/>
         <source>&lt;p&gt;Adds a second set of orbit trap lights. When enabled, color 1 is used only for the first captured iteration and color 2 for the second and further iterations.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Ajoute un deuxième jeu de lumières à piège orbital. Lorsqu&apos;activé, la couleur 1 n&apos;est utilisée que pour la première itération captée et la couleur 2 pour les itérations suivantes.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5207"/>
-        <location filename="../qt/ui_dock_effects.h" line="4363"/>
+        <location filename="../qt/dock_effects.ui" line="5255"/>
+        <location filename="../qt/ui_dock_effects.h" line="4406"/>
         <source>Enable color 2 (for second and further iterations)</source>
         <translation>Activer la couleur 2 (à partir de la deuxième itération)</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5231"/>
-        <location filename="../qt/ui_dock_effects.h" line="4364"/>
+        <location filename="../qt/dock_effects.ui" line="5279"/>
+        <location filename="../qt/ui_dock_effects.h" line="4407"/>
         <source>Color 2:</source>
         <translation>Couleur 2&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5248"/>
-        <location filename="../qt/ui_dock_effects.h" line="4370"/>
+        <location filename="../qt/dock_effects.ui" line="5296"/>
+        <location filename="../qt/ui_dock_effects.h" line="4413"/>
         <source>&lt;p&gt;Adds a third set of orbit trap lights. When enabled, color 2 is used only for the second captured iteration and color 3 for the third and further iterations.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Ajoute un troisième jeu de lumières à piège orbital. Lorsqu&apos;activé, la couleur 2 n&apos;est utilisée que pour la deuxième itération captée et la couleur 3 pour les troisièmes et suivantes.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5251"/>
-        <location filename="../qt/ui_dock_effects.h" line="4372"/>
+        <location filename="../qt/dock_effects.ui" line="5299"/>
+        <location filename="../qt/ui_dock_effects.h" line="4415"/>
         <source>Enable color 3 (for third and further iterations)</source>
         <translation>Activer la couleur 3 (à partir de la troisième itération)</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5275"/>
-        <location filename="../qt/ui_dock_effects.h" line="4373"/>
+        <location filename="../qt/dock_effects.ui" line="5323"/>
+        <location filename="../qt/ui_dock_effects.h" line="4416"/>
         <source>Color 3:</source>
         <translation>Couleur 3&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5298"/>
-        <location filename="../qt/ui_dock_effects.h" line="4379"/>
+        <location filename="../qt/dock_effects.ui" line="5346"/>
+        <location filename="../qt/ui_dock_effects.h" line="4422"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensity of illumination of fractal surface&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensité de l&apos;éclairage de la surface de la fractale&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5311"/>
-        <location filename="../qt/ui_dock_effects.h" line="4382"/>
+        <location filename="../qt/dock_effects.ui" line="5359"/>
+        <location filename="../qt/ui_dock_effects.h" line="4425"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Last iteration taken for orbit trap calculation&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dernière itération retenue pour le calcul du piège orbital&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5327"/>
-        <location filename="../qt/ui_dock_effects.h" line="4385"/>
+        <location filename="../qt/dock_effects.ui" line="5375"/>
+        <location filename="../qt/ui_dock_effects.h" line="4428"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Size of visible lights (scale is logarithmic)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Taille des lumières visibles (l&apos;échelle est logarithmique)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5352"/>
-        <location filename="../qt/ui_dock_effects.h" line="4389"/>
+        <location filename="../qt/dock_effects.ui" line="5400"/>
+        <location filename="../qt/ui_dock_effects.h" line="4432"/>
         <source>Orbit trap center:</source>
         <translation>Centre du piège orbital&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5359"/>
-        <location filename="../qt/ui_dock_effects.h" line="4390"/>
+        <location filename="../qt/dock_effects.ui" line="5407"/>
+        <location filename="../qt/ui_dock_effects.h" line="4433"/>
         <source>Relative thickness:</source>
         <translation>Épaisseur relative&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5396"/>
-        <location filename="../qt/ui_dock_effects.h" line="4451"/>
+        <location filename="../qt/dock_effects.ui" line="5444"/>
+        <location filename="../qt/ui_dock_effects.h" line="4494"/>
         <source>Post effects</source>
         <translation>Effets post-rendu</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5413"/>
-        <location filename="../qt/ui_dock_effects.h" line="4396"/>
+        <location filename="../qt/dock_effects.ui" line="5461"/>
+        <location filename="../qt/ui_dock_effects.h" line="4439"/>
         <source>Loads settings from a selected fractal file into all parameters of the Post-effects tab.</source>
         <translation>Charge les paramètres d&apos;un fichier de fractale sélectionné dans tous les paramètres de l&apos;onglet Effets post-rendu.</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5423"/>
-        <location filename="../qt/ui_dock_effects.h" line="4400"/>
+        <location filename="../qt/dock_effects.ui" line="5471"/>
+        <location filename="../qt/ui_dock_effects.h" line="4443"/>
         <source>Saves all parameters of the Post-effects tab to a selected file.</source>
         <translation>Enregistre tous les paramètres de l&apos;onglet Effets post-rendu dans un fichier sélectionné.</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5433"/>
-        <location filename="../qt/ui_dock_effects.h" line="4404"/>
+        <location filename="../qt/dock_effects.ui" line="5481"/>
+        <location filename="../qt/ui_dock_effects.h" line="4447"/>
         <source>Restores all parameters of the Post-effects tab to their default values.</source>
         <translation>Restaure tous les paramètres de l&apos;onglet Effets post-rendu à leurs valeurs par défaut.</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5443"/>
-        <location filename="../qt/ui_dock_effects.h" line="4408"/>
+        <location filename="../qt/dock_effects.ui" line="5491"/>
+        <location filename="../qt/ui_dock_effects.h" line="4451"/>
         <source>Randomizes parameters of the Post-effects tab to generate new, random settings.</source>
         <translation>Randomise les paramètres de l&apos;onglet Effets post-rendu pour générer de nouveaux paramètres aléatoires.</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5501"/>
-        <location filename="../qt/ui_dock_effects.h" line="4412"/>
+        <location filename="../qt/dock_effects.ui" line="5549"/>
+        <location filename="../qt/ui_dock_effects.h" line="4455"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Update image after changes of post effects settings. Can be updated even after image rendering.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mettre à jour l&apos;image après les modifications des réglages des effets postérieurs. Peut être mise à jour même après le rendu de l&apos;image.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5511"/>
-        <location filename="../qt/ui_dock_effects.h" line="4416"/>
+        <location filename="../qt/dock_effects.ui" line="5559"/>
+        <location filename="../qt/ui_dock_effects.h" line="4459"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable the HDR Blur post effect (bloom-like glow on bright areas).&lt;/p&gt;&lt;p&gt;This applies a weighted blur in HDR space after rendering. Controls below: - Radius: overall spread of the blur (image-size relative). - Intensity: strength/threshold of the blur contribution.&lt;/p&gt;&lt;p&gt;Notes: - Operates on HDR image data; does not change lighting or exposure. - Uses OpenCL if available, otherwise CPU. - Larger Radius increases render time.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active l&apos;effet postérieur de flou HDR (lueur de type bloom sur les zones claires).&lt;/p&gt;&lt;p&gt;Applique un flou pondéré dans l&apos;espace HDR après le rendu. Réglages ci-dessous : - Rayon : étalement global du flou (relatif à la taille de l&apos;image). - Intensité : force/seuil de la contribution du flou.&lt;/p&gt;&lt;p&gt;Notes : - Opère sur des données d&apos;image HDR ; ne change pas l&apos;éclairage ni l&apos;exposition. - Utilise OpenCL si disponible, sinon le CPU. - Un plus grand rayon augmente le temps de rendu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5514"/>
-        <location filename="../qt/ui_dock_effects.h" line="4418"/>
+        <location filename="../qt/dock_effects.ui" line="5562"/>
+        <location filename="../qt/ui_dock_effects.h" line="4461"/>
         <source>HDR Bl&amp;ur</source>
         <translation>&amp;Flou HDR</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5549"/>
-        <location filename="../qt/ui_dock_effects.h" line="4420"/>
+        <location filename="../qt/dock_effects.ui" line="5597"/>
+        <location filename="../qt/ui_dock_effects.h" line="4463"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sets the radius (spread) of the HDR Blur bloom.&lt;/p&gt;&lt;p&gt;The blur size is relative to image dimensions. Approximate pixel radius = radius × (image width + image height) × 0.001.&lt;/p&gt;&lt;p&gt;Larger values give a wider, softer glow; smaller values keep highlights tight. Bigger radius increases processing time. Works with Intensity to control strength.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Définit le rayon (étalement) du bloom du flou HDR.&lt;/p&gt;&lt;p&gt;La taille du flou est relative aux dimensions de l&apos;image. Rayon de pixel approximatif = rayon × (largeur de l&apos;image + hauteur de l&apos;image) × 0,001.&lt;/p&gt;&lt;p&gt;Des valeurs plus grandes donnent une lueur plus large et douce ; des valeurs plus petites gardent les reflets serrés. Un plus grand rayon augmente le temps de traitement. Fonctionne avec l&apos;intensité pour contrôler la force.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5577"/>
-        <location filename="../qt/dock_effects.ui" line="5737"/>
-        <location filename="../qt/ui_dock_effects.h" line="4424"/>
-        <location filename="../qt/ui_dock_effects.h" line="4446"/>
+        <location filename="../qt/dock_effects.ui" line="5625"/>
+        <location filename="../qt/dock_effects.ui" line="5785"/>
+        <location filename="../qt/ui_dock_effects.h" line="4467"/>
+        <location filename="../qt/ui_dock_effects.h" line="4489"/>
         <source>Blur radius:</source>
         <translation>Rayon du flou&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5597"/>
-        <location filename="../qt/ui_dock_effects.h" line="4427"/>
+        <location filename="../qt/dock_effects.ui" line="5645"/>
+        <location filename="../qt/ui_dock_effects.h" line="4470"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls the strength of the HDR Blur contribution. Lower values produce a stronger, brighter bloom; higher values dampen the effect.&lt;/p&gt;&lt;p&gt;Works together with Radius (spread) but does not change the blur size.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Contrôle la force de la contribution du flou HDR. Des valeurs plus basses produisent un bloom plus fort et plus lumineux ; des valeurs plus élevées atténuent l&apos;effet.&lt;/p&gt;&lt;p&gt;Fonctionne avec le rayon (étalement) mais ne change pas la taille du flou.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5630"/>
-        <location filename="../qt/ui_dock_effects.h" line="4432"/>
+        <location filename="../qt/dock_effects.ui" line="5678"/>
+        <location filename="../qt/ui_dock_effects.h" line="4475"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable the Chromatic Aberration post effect (RGB channel separation).&lt;/p&gt;&lt;p&gt;This simulates lens dispersion by shifting color channels radially from the image center.&lt;/p&gt;&lt;p&gt;Controls inside: - Radius: overall spread of the separation (relative to image size). - Aberration intensity: strength of the channel offset. - Reverse: flip direction (outward vs inward shift).&lt;/p&gt;&lt;p&gt;Notes: - Post-processing only; does not affect lighting or geometry. - Uses OpenCL if available.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active l&apos;effet postérieur d&apos;aberration chromatique (séparation des canaux RVB).&lt;/p&gt;&lt;p&gt;Cela simule la dispersion de la lentille en décalant les canaux de couleur radialement depuis le centre de l&apos;image.&lt;/p&gt;&lt;p&gt;Contrôles internes : - Rayon : étalement global de la séparation (relatif à la taille de l&apos;image). - Aberration intensity : force du décalage des canaux. - Inverser : changer le sens (décalage vers l&apos;extérieur ou vers l&apos;intérieur).&lt;/p&gt;&lt;p&gt;Notes : - Post-traitement uniquement ; n&apos;affecte pas l&apos;éclairage ni la géométrie. - Utilise OpenCL si disponible.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5633"/>
-        <location filename="../qt/ui_dock_effects.h" line="4434"/>
+        <location filename="../qt/dock_effects.ui" line="5681"/>
+        <location filename="../qt/ui_dock_effects.h" line="4477"/>
         <source>Chromatic aberration</source>
         <translation>Aberration chromatique</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5662"/>
-        <location filename="../qt/ui_dock_effects.h" line="4435"/>
+        <location filename="../qt/dock_effects.ui" line="5710"/>
+        <location filename="../qt/ui_dock_effects.h" line="4478"/>
         <source>Aberration intensity:</source>
         <translation>Intensité de l&apos;aberration&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5675"/>
-        <location filename="../qt/ui_dock_effects.h" line="4437"/>
+        <location filename="../qt/dock_effects.ui" line="5723"/>
+        <location filename="../qt/ui_dock_effects.h" line="4480"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Controls the strength of RGB channel separation (color fringing) in Chromatic Aberration.&lt;/p&gt;&lt;p&gt;Higher values increase the offset between color channels and widen the visible fringes, especially toward the image edges. Lower values keep the effect subtle. Works together with Radius (spread) and does not change direction (use Reverse to flip).&lt;/p&gt;&lt;p&gt;Notes: - Stronger intensity can increase processing time. - Post-processing only; does not affect lighting or geometry.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Contrôle la force de la séparation des canaux RVB (franges de couleur) dans l&apos;aberration chromatique.&lt;/p&gt;&lt;p&gt;Des valeurs plus élevées augmentent le décalage entre les canaux de couleur et élargissent les franges visibles, surtout vers les bords de l&apos;image. Des valeurs plus basses gardent l&apos;effet subtil. Fonctionne avec le rayon (étalement) et ne change pas le sens (utilisez Inverser pour le retourner).&lt;/p&gt;&lt;p&gt;Notes : - Une intensité plus forte peut augmenter le temps de traitement. - Post-traitement uniquement ; n&apos;affecte pas l&apos;éclairage ni la géométrie.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5709"/>
-        <location filename="../qt/ui_dock_effects.h" line="4442"/>
+        <location filename="../qt/dock_effects.ui" line="5757"/>
+        <location filename="../qt/ui_dock_effects.h" line="4485"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sets the base radius (spread) of Chromatic Aberration.&lt;/p&gt;&lt;p&gt;The effective spread is relative to image size and grows with distance from the image center, producing wider color fringing toward the edges. Increase for more pronounced, wider separation; decrease to keep fringes tight.&lt;/p&gt;&lt;p&gt;Notes: - Works with Aberration intensity (strength); does not change direction (see Reverse). - Larger values increase processing time.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Définit le rayon de base (étalement) de l&apos;aberration chromatique.&lt;/p&gt;&lt;p&gt;L&apos;étalement effectif est relatif à la taille de l&apos;image et augmente avec la distance au centre de l&apos;image, produisant des franges de couleur plus larges vers les bords. Augmentez pour une séparation plus marquée et large ; diminuez pour garder des franges serrées.&lt;/p&gt;&lt;p&gt;Notes : - Fonctionne avec l&apos;intensité d&apos;aberration (force) ; ne change pas le sens (voir Inverser). - Des valeurs plus grandes augmentent le temps de traitement.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5744"/>
-        <location filename="../qt/ui_dock_effects.h" line="4448"/>
+        <location filename="../qt/dock_effects.ui" line="5792"/>
+        <location filename="../qt/ui_dock_effects.h" line="4491"/>
         <source>&lt;p&gt;Flip the direction of Chromatic Aberration (RGB channel offset). When enabled, the color fringing shifts in the opposite radial direction: channels move inward toward the image center instead of outward, which also swaps the apparent order of the colored fringes.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Inverse le sens de l&apos;aberration chromatique (décalage des canaux RVB). Quand activé, les franges de couleur se décalent dans le sens radial opposé : les canaux se rapprochent du centre de l&apos;image au lieu de s&apos;en éloigner, ce qui permute aussi l&apos;ordre apparent des franges colorées.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/dock_effects.ui" line="5753"/>
-        <location filename="../qt/ui_dock_effects.h" line="4450"/>
+        <location filename="../qt/dock_effects.ui" line="5801"/>
+        <location filename="../qt/ui_dock_effects.h" line="4493"/>
         <source>Reverse color order</source>
         <translation>Inverser l&apos;ordre des couleurs</translation>
     </message>
@@ -7901,7 +8042,7 @@ des lumières&#xa0;:</translation>
         <location filename="../qt/dock_image_adjustments.ui" line="622"/>
         <location filename="../qt/ui_dock_image_adjustments.h" line="807"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Defines how stereoscopic image will be rendered.&lt;/p&gt;&lt;p&gt;Left-right - View for left eye will be rendered on the left side of the image. View for right eye will be on the right side.&lt;/p&gt;&lt;p&gt;Top-bottom - View for left eye will be rendered on the top half of the image. View for right eye will be on the bottom half of the image.&lt;/p&gt;&lt;p&gt;Anaglyph red/cyan - Image will be rendered as an anaglyph dedicated for red/cyan 3D glasses. Using this option it is possible to edit the fractal with 3D view directly in the application window using regular display.  Cheap 3D glasses are all that is required. For fractal exploration it is recommended to not use SSAO ambient occlusion, because it is rendered in 2 passes (try to use &amp;quot;Fast&amp;quot; ambient occlusion).&lt;/p&gt;&lt;p&gt;Left eye only / Right eye only - Only the view for one eye will be rendered, as a full image with the set resolution. It is the same image as the corresponding half of the Left - right mode, so both eyes can be rendered separately (e.g. on two computers).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Définit comment l'image stéréoscopique sera rendue.&lt;/p&gt;&lt;p&gt;Gauche-droite - La vue pour l'œil gauche sera rendue sur le côté gauche de l'image. La vue pour l'œil droit sera sur le côté droit.&lt;/p&gt;&lt;p&gt;Haut-bas - La vue pour l'œil gauche sera rendue sur la moitié haute de l'image. La vue pour l'œil droit sera sur la moitié basse de l'image.&lt;/p&gt;&lt;p&gt;Anaglyphe rouge/cyan - L'image sera rendue comme un anaglyphe destiné aux lunettes 3D rouge/cyan. Avec cette option, il est possible d'éditer la fractale en vue 3D directement dans la fenêtre de l'application à l'aide d'un écran ordinaire. De simples lunettes 3D bon marché suffisent. Pour l'exploration de fractales, il est recommandé de ne pas utiliser l'occlusion ambiante SSAO, car elle est rendue en 2 passes (essayez l'occlusion ambiante « Rapide »).&lt;/p&gt;&lt;p&gt;Œil gauche uniquement / Œil droit uniquement - Seule la vue d'un œil est rendue, comme une image complète à la résolution définie. C'est la même image que la moitié correspondante du mode Gauche - droite ; les deux yeux peuvent donc être rendus séparément (par ex. sur deux ordinateurs).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Définit comment l&apos;image stéréoscopique sera rendue.&lt;/p&gt;&lt;p&gt;Gauche-droite - La vue pour l&apos;œil gauche sera rendue sur le côté gauche de l&apos;image. La vue pour l&apos;œil droit sera sur le côté droit.&lt;/p&gt;&lt;p&gt;Haut-bas - La vue pour l&apos;œil gauche sera rendue sur la moitié haute de l&apos;image. La vue pour l&apos;œil droit sera sur la moitié basse de l&apos;image.&lt;/p&gt;&lt;p&gt;Anaglyphe rouge/cyan - L&apos;image sera rendue comme un anaglyphe destiné aux lunettes 3D rouge/cyan. Avec cette option, il est possible d&apos;éditer la fractale en vue 3D directement dans la fenêtre de l&apos;application à l&apos;aide d&apos;un écran ordinaire. De simples lunettes 3D bon marché suffisent. Pour l&apos;exploration de fractales, il est recommandé de ne pas utiliser l&apos;occlusion ambiante SSAO, car elle est rendue en 2 passes (essayez l&apos;occlusion ambiante « Rapide »).&lt;/p&gt;&lt;p&gt;Œil gauche uniquement / Œil droit uniquement - Seule la vue d&apos;un œil est rendue, comme une image complète à la résolution définie. C&apos;est la même image que la moitié correspondante du mode Gauche - droite ; les deux yeux peuvent donc être rendus séparément (par ex. sur deux ordinateurs).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Defines how stereoscopic image will be rendered.&lt;/p&gt;&lt;p&gt;Left-right - View for left eye will be rendered on the left side of the image. View for right eye will be on the right side.&lt;/p&gt;&lt;p&gt;Top-bottom - View for left eye will be rendered on the top half of the image. View for right eye will be on the bottom half of the image.&lt;/p&gt;&lt;p&gt;Anaglyph red/cyan - Image will be rendered as an anaglyph dedicated for red/cyan 3D glasses. Using this option it is possible to edit the fractal with 3D view directly in the application window using regular display.  Cheap 3D glasses are all that is required. For fractal exploration it is recommended to not use SSAO ambient occlusion, because it is rendered in 2 passes (try to use &amp;quot;Fast&amp;quot; ambient occlusion).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -10545,13 +10686,13 @@ de pas de ray-marching</translation>
         <location filename="../qt/dock_statistics.ui" line="82"/>
         <location filename="../qt/ui_dock_statistics.h" line="163"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Histogram of fractal iteration count.&lt;/b&gt; For every point evaluated by the distance estimation along the traced rays, the program records the iteration at which the fractal formula stopped (bailout iteration).&lt;/p&gt;&lt;p&gt;X axis: iteration count, from 0 up to the 99.7 percentile of the distribution, so that a short tail of extreme values does not squash the chart. Bins beyond this limit are not drawn; an arrow at the right edge of the plot marks them. The whole range is limited by the Maximum iterations value; samples that reach this limit fall into an overflow bin which is not drawn.&lt;/p&gt;&lt;p&gt;Y axis: number of samples per bin, normalized so that the most common value fills the plot height.&lt;/p&gt;&lt;p&gt;Text overlay: min is the 0.3 percentile of the distribution, mode is the most common value, max is the highest iteration count actually recorded, avg is the average iteration count per evaluated point.&lt;/p&gt;&lt;p&gt;Values close to the maximum indicate interior points or thin surface details that use the whole iteration budget.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Histogramme du nombre d'itérations de la fractale.&lt;/b&gt; Pour chaque point évalué par l'estimation de distance le long des rayons tracés, le programme enregistre l'itération à laquelle la formule de la fractale s'est arrêtée (itération de bailout).&lt;/p&gt;&lt;p&gt;Axe X : nombre d'itérations, de 0 jusqu'au 99,7e percentile de la distribution, afin qu'une courte queue de valeurs extrêmes n'écrase pas le graphique. Les classes au-delà de cette limite ne sont pas dessinées ; une flèche au bord droit du graphique les signale. La plage entière est limitée par la valeur Itérations maximales ; les échantillons atteignant cette limite tombent dans une classe de débordement non dessinée.&lt;/p&gt;&lt;p&gt;Axe Y : nombre d'échantillons par classe, normalisé pour que la valeur la plus fréquente remplisse la hauteur du graphique.&lt;/p&gt;&lt;p&gt;Texte incrusté : min est le 0,3e percentile de la distribution, mode est la valeur la plus fréquente, max est le nombre d'itérations réellement le plus élevé enregistré, avg est le nombre moyen d'itérations par point évalué.&lt;/p&gt;&lt;p&gt;Des valeurs proches du maximum indiquent des points intérieurs ou des détails de surface fins qui consomment tout le budget d'itérations.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Histogramme du nombre d&apos;itérations de la fractale.&lt;/b&gt; Pour chaque point évalué par l&apos;estimation de distance le long des rayons tracés, le programme enregistre l&apos;itération à laquelle la formule de la fractale s&apos;est arrêtée (itération de bailout).&lt;/p&gt;&lt;p&gt;Axe X : nombre d&apos;itérations, de 0 jusqu&apos;au 99,7e percentile de la distribution, afin qu&apos;une courte queue de valeurs extrêmes n&apos;écrase pas le graphique. Les classes au-delà de cette limite ne sont pas dessinées ; une flèche au bord droit du graphique les signale. La plage entière est limitée par la valeur Itérations maximales ; les échantillons atteignant cette limite tombent dans une classe de débordement non dessinée.&lt;/p&gt;&lt;p&gt;Axe Y : nombre d&apos;échantillons par classe, normalisé pour que la valeur la plus fréquente remplisse la hauteur du graphique.&lt;/p&gt;&lt;p&gt;Texte incrusté : min est le 0,3e percentile de la distribution, mode est la valeur la plus fréquente, max est le nombre d&apos;itérations réellement le plus élevé enregistré, avg est le nombre moyen d&apos;itérations par point évalué.&lt;/p&gt;&lt;p&gt;Des valeurs proches du maximum indiquent des points intérieurs ou des détails de surface fins qui consomment tout le budget d&apos;itérations.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_statistics.ui" line="130"/>
         <location filename="../qt/ui_dock_statistics.h" line="171"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Histogram of ray-marching step count.&lt;/b&gt; Each traced ray (primary rays as well as reflection and refraction bounces) contributes one sample: the number of distance estimation evaluations made before the surface was found or the maximum raymarching steps limit was reached.&lt;/p&gt;&lt;p&gt;X axis: step count, from 0 up to the 99.7 percentile of the distribution, so that a short tail of long rays does not squash the chart. Bins beyond this limit are not drawn; an arrow at the right edge of the plot marks them. The chart has 1000 bins in total; rays needing more steps fall into an overflow bin which is not drawn.&lt;/p&gt;&lt;p&gt;Y axis: number of rays per bin, normalized so that the most common value fills the plot height.&lt;/p&gt;&lt;p&gt;Text overlay: min is the 0.3 percentile of the distribution, mode is the most common step count, max is the highest step count actually recorded, avg is the average number of steps per ray.&lt;/p&gt;&lt;p&gt;A long right tail means the scene is expensive to trace, for example because of large scene depth, low DE factor or volumetric effects.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Histogramme du nombre de pas de ray-marching.&lt;/b&gt; Chaque rayon tracé (rayons primaires ainsi que les réflexions et réfractions) contribue un échantillon : le nombre d'évaluations d'estimation de distance effectuées avant que la surface soit trouvée ou que la limite de pas de raymarching maximaux soit atteinte.&lt;/p&gt;&lt;p&gt;Axe X : nombre de pas, de 0 jusqu'au 99,7e percentile de la distribution, afin qu'une courte queue de rayons longs n'écrase pas le graphique. Les classes au-delà de cette limite ne sont pas dessinées ; une flèche au bord droit du graphique les signale. Le graphique comporte 1000 classes au total ; les rayons nécessitant plus de pas tombent dans une classe de débordement non dessinée.&lt;/p&gt;&lt;p&gt;Axe Y : nombre de rayons par classe, normalisé pour que la valeur la plus fréquente remplisse la hauteur du graphique.&lt;/p&gt;&lt;p&gt;Texte incrusté : min est le 0,3e percentile de la distribution, mode est le nombre de pas le plus fréquent, max est le nombre de pas réellement le plus élevé enregistré, avg est le nombre moyen de pas par rayon.&lt;/p&gt;&lt;p&gt;Une longue queue à droite signifie que la scène est coûteuse à tracer, par exemple à cause d'une grande profondeur de scène, d'un facteur DE faible ou d'effets volumétriques.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Histogramme du nombre de pas de ray-marching.&lt;/b&gt; Chaque rayon tracé (rayons primaires ainsi que les réflexions et réfractions) contribue un échantillon : le nombre d&apos;évaluations d&apos;estimation de distance effectuées avant que la surface soit trouvée ou que la limite de pas de raymarching maximaux soit atteinte.&lt;/p&gt;&lt;p&gt;Axe X : nombre de pas, de 0 jusqu&apos;au 99,7e percentile de la distribution, afin qu&apos;une courte queue de rayons longs n&apos;écrase pas le graphique. Les classes au-delà de cette limite ne sont pas dessinées ; une flèche au bord droit du graphique les signale. Le graphique comporte 1000 classes au total ; les rayons nécessitant plus de pas tombent dans une classe de débordement non dessinée.&lt;/p&gt;&lt;p&gt;Axe Y : nombre de rayons par classe, normalisé pour que la valeur la plus fréquente remplisse la hauteur du graphique.&lt;/p&gt;&lt;p&gt;Texte incrusté : min est le 0,3e percentile de la distribution, mode est le nombre de pas le plus fréquent, max est le nombre de pas réellement le plus élevé enregistré, avg est le nombre moyen de pas par rayon.&lt;/p&gt;&lt;p&gt;Une longue queue à droite signifie que la scène est coûteuse à tracer, par exemple à cause d&apos;une grande profondeur de scène, d&apos;un facteur DE faible ou d&apos;effets volumétriques.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/dock_statistics.ui" line="147"/>
@@ -10674,154 +10815,184 @@ de pas de ray-marching</translation>
         <translation>attente de %1 secondes</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="409"/>
+        <location filename="../src/animation_flight.cpp" line="410"/>
         <source>Recording flight animation. Frame: </source>
         <translation>Enregistrement de l&apos;animation en vol. Image&#xa0;: </translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="417"/>
+        <location filename="../src/animation_flight.cpp" line="418"/>
         <source>Paused. Frame: </source>
         <translation>En pause. Image&#xa0;: </translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="599"/>
         <location filename="../src/animation_flight.cpp" line="601"/>
+        <location filename="../src/animation_flight.cpp" line="603"/>
         <source>preview</source>
         <translation>aperçu</translation>
     </message>
     <message>
-        <location filename="../src/animation_flight.cpp" line="1262"/>
+        <location filename="../src/animation_flight.cpp" line="1264"/>
         <source>Refreshing animation frames</source>
         <translation>Actualisation des images d&apos;animation</translation>
+    </message>
+</context>
+<context>
+    <name>cFormulaComboBox</name>
+    <message>
+        <location filename="../qt/formula_combo_box.cpp" line="244"/>
+        <source>*** Favourites ***</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/formula_combo_box.cpp" line="332"/>
+        <source>Remove from favourites</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/formula_combo_box.cpp" line="332"/>
+        <source>Add to favourites</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>cFractalCalculationParameters</name>
     <message>
         <location filename="../qt/fractal_calculation_parameters.ui" line="14"/>
-        <location filename="../qt/ui_fractal_calculation_parameters.h" line="271"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="278"/>
         <source>Form</source>
         <translation>Form</translation>
     </message>
     <message>
         <location filename="../qt/fractal_calculation_parameters.ui" line="20"/>
-        <location filename="../qt/ui_fractal_calculation_parameters.h" line="272"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="279"/>
         <source>Calculation parameters</source>
         <translation>Paramètres de calcul</translation>
     </message>
     <message>
         <location filename="../qt/fractal_calculation_parameters.ui" line="49"/>
-        <location filename="../qt/ui_fractal_calculation_parameters.h" line="274"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="281"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of iterations to calculate for this formula&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nombre d&apos;itérations à calculer pour cette formule&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/fractal_calculation_parameters.ui" line="62"/>
-        <location filename="../qt/ui_fractal_calculation_parameters.h" line="276"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="283"/>
         <source>Maximum number of fractal iterations:</source>
         <translation>Nombre maximum d&apos;itérations de la fractale&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/fractal_calculation_parameters.ui" line="77"/>
-        <location filename="../qt/ui_fractal_calculation_parameters.h" line="277"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="284"/>
         <source>C constant addition for this fractal formula</source>
         <translation>Ajout de la constante C pour cette formule de fractale</translation>
     </message>
     <message>
         <location filename="../qt/fractal_calculation_parameters.ui" line="95"/>
-        <location filename="../qt/ui_fractal_calculation_parameters.h" line="279"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="286"/>
         <source>&lt;p&gt;Replaces the per-pixel iteration constant (c taken from the point coordinates) with the fixed Julia constant below. The result is the Julia set of the formula instead of the Mandelbrot-like set.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Remplace la constante d&apos;itération par pixel (c issue des coordonnées du point) par la constante de Julia fixe ci-dessous. Le résultat est l&apos;ensemble de Julia de la formule au lieu de l&apos;ensemble de type Mandelbrot.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/fractal_calculation_parameters.ui" line="98"/>
-        <location filename="../qt/ui_fractal_calculation_parameters.h" line="281"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="288"/>
         <source>&amp;Julia mode</source>
         <translation>Mode &amp;Julia</translation>
     </message>
     <message>
         <location filename="../qt/fractal_calculation_parameters.ui" line="133"/>
-        <location filename="../qt/fractal_calculation_parameters.ui" line="243"/>
-        <location filename="../qt/ui_fractal_calculation_parameters.h" line="282"/>
-        <location filename="../qt/ui_fractal_calculation_parameters.h" line="295"/>
+        <location filename="../qt/fractal_calculation_parameters.ui" line="253"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="289"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="306"/>
         <source>y:</source>
         <translation>y&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/fractal_calculation_parameters.ui" line="143"/>
-        <location filename="../qt/ui_fractal_calculation_parameters.h" line="283"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="290"/>
         <source>Julia constant (c):</source>
         <translation>Constante de Julia (c)&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/fractal_calculation_parameters.ui" line="150"/>
-        <location filename="../qt/ui_fractal_calculation_parameters.h" line="285"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="292"/>
         <source>Y component of the constant c added to the orbit in Julia mode.</source>
         <translation>Composante Y de la constante c ajoutée à l&apos;orbite en mode Julia.</translation>
     </message>
     <message>
         <location filename="../qt/fractal_calculation_parameters.ui" line="163"/>
-        <location filename="../qt/ui_fractal_calculation_parameters.h" line="288"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="295"/>
         <source>X component of the constant c added to the orbit in Julia mode.</source>
         <translation>Composante X de la constante c ajoutée à l&apos;orbite en mode Julia.</translation>
     </message>
     <message>
         <location filename="../qt/fractal_calculation_parameters.ui" line="182"/>
-        <location filename="../qt/fractal_calculation_parameters.ui" line="375"/>
-        <location filename="../qt/ui_fractal_calculation_parameters.h" line="290"/>
-        <location filename="../qt/ui_fractal_calculation_parameters.h" line="313"/>
+        <location filename="../qt/fractal_calculation_parameters.ui" line="385"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="297"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="324"/>
         <source>z:</source>
         <translation>z&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/fractal_calculation_parameters.ui" line="198"/>
-        <location filename="../qt/fractal_calculation_parameters.ui" line="359"/>
-        <location filename="../qt/ui_fractal_calculation_parameters.h" line="291"/>
-        <location filename="../qt/ui_fractal_calculation_parameters.h" line="312"/>
+        <location filename="../qt/fractal_calculation_parameters.ui" line="369"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="298"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="323"/>
         <source>x:</source>
         <translation>x&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/fractal_calculation_parameters.ui" line="208"/>
-        <location filename="../qt/ui_fractal_calculation_parameters.h" line="293"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="300"/>
         <source>Z component of the constant c added to the orbit in Julia mode.</source>
         <translation>Composante Z de la constante c ajoutée à l&apos;orbite en mode Julia.</translation>
     </message>
     <message>
-        <location filename="../qt/fractal_calculation_parameters.ui" line="253"/>
-        <location filename="../qt/ui_fractal_calculation_parameters.h" line="297"/>
+        <location filename="../qt/fractal_calculation_parameters.ui" line="226"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="303"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pick the Julia constant (C) from the rendered image.&lt;/p&gt;&lt;p&gt;After pressing this button the mouse function switches to &quot;Get Julia constant&quot;: click a point of the fractal which has interesting features and its coordinates (transformed into this object&apos;s local space) are assigned to the Julia constant fields (C.x, C.y, C.z) of the currently selected object.&lt;/p&gt;&lt;p&gt;Julia mode is enabled automatically for that object, so the entire fractal will have shapes similar to the previously selected place.&lt;/p&gt;&lt;p&gt;Notes: works with formulas that support Julia mode; change the mouse function to exit picking.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/fractal_calculation_parameters.ui" line="229"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="305"/>
+        <source>Get Julia constant by mouse pointer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/fractal_calculation_parameters.ui" line="263"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="308"/>
         <source>&lt;p&gt;X multiplier of the constant c added on each iteration. Works in both standard and Julia mode; 1.0 means no scaling.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Multiplicateur X de la constante c ajoutée à chaque itération. Fonctionne en mode standard et Julia ; 1,0 signifie pas de mise à l&apos;échelle.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/fractal_calculation_parameters.ui" line="284"/>
-        <location filename="../qt/ui_fractal_calculation_parameters.h" line="302"/>
+        <location filename="../qt/fractal_calculation_parameters.ui" line="294"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="313"/>
         <source>&lt;p&gt;Y multiplier of the constant c added on each iteration. Works in both standard and Julia mode; 1.0 means no scaling.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Multiplicateur Y de la constante c ajoutée à chaque itération. Fonctionne en mode standard et Julia ; 1,0 signifie pas de mise à l&apos;échelle.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/fractal_calculation_parameters.ui" line="315"/>
-        <location filename="../qt/ui_fractal_calculation_parameters.h" line="307"/>
+        <location filename="../qt/fractal_calculation_parameters.ui" line="325"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="318"/>
         <source>&lt;p&gt;Z multiplier of the constant c added on each iteration. Works in both standard and Julia mode; 1.0 means no scaling.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Multiplicateur Z de la constante c ajoutée à chaque itération. Fonctionne en mode standard et Julia ; 1,0 signifie pas de mise à l&apos;échelle.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/fractal_calculation_parameters.ui" line="346"/>
-        <location filename="../qt/ui_fractal_calculation_parameters.h" line="311"/>
+        <location filename="../qt/fractal_calculation_parameters.ui" line="356"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="322"/>
         <source>Constant multiplier:</source>
         <translation>Multiplicateur de la constante&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/fractal_calculation_parameters.ui" line="385"/>
-        <location filename="../qt/ui_fractal_calculation_parameters.h" line="314"/>
+        <location filename="../qt/fractal_calculation_parameters.ui" line="395"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="325"/>
         <source>Initial w-axis value
 for 4D fractals</source>
         <translation>Valeur initiale de l&apos;axe w
 pour les fractales 4D</translation>
     </message>
     <message>
-        <location filename="../qt/fractal_calculation_parameters.ui" line="393"/>
-        <location filename="../qt/ui_fractal_calculation_parameters.h" line="317"/>
+        <location filename="../qt/fractal_calculation_parameters.ui" line="403"/>
+        <location filename="../qt/ui_fractal_calculation_parameters.h" line="328"/>
         <source>&lt;p&gt;Initial value of the w (4th) coordinate of the orbit point. Used by 4D / hypercomplex fractal formulas.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Valeur initiale de la coordonnée w (4e) du point de l&apos;orbite. Utilisée par les formules de fractales 4D/hypercomplexes.&lt;/p&gt;</translation>
     </message>
@@ -11557,29 +11728,29 @@ pour les fractales 4D</translation>
 <context>
     <name>cHeadless</name>
     <message>
-        <location filename="../src/headless.cpp" line="126"/>
+        <location filename="../src/headless.cpp" line="142"/>
         <source>Image saved to: %1
 </source>
         <translation>Image enregistrée dans&#xa0;: %1
 </translation>
     </message>
     <message>
-        <location filename="../src/headless.cpp" line="350"/>
+        <location filename="../src/headless.cpp" line="366"/>
         <source>Total number of iters</source>
         <translation>Nombre total d&apos;itérations</translation>
     </message>
     <message>
-        <location filename="../src/headless.cpp" line="354"/>
+        <location filename="../src/headless.cpp" line="370"/>
         <source>Number of iters / pixel</source>
         <translation>Nombre d&apos;itérations / pixel</translation>
     </message>
     <message>
-        <location filename="../src/headless.cpp" line="359"/>
+        <location filename="../src/headless.cpp" line="375"/>
         <source>Number of iters / second</source>
         <translation>Nombre d&apos;itérations / seconde</translation>
     </message>
     <message>
-        <location filename="../src/headless.cpp" line="364"/>
+        <location filename="../src/headless.cpp" line="380"/>
         <source>Percentage of wrong DE</source>
         <translation>Pourcentage de DE erronées</translation>
     </message>
@@ -11596,25 +11767,25 @@ pour les fractales 4D</translation>
     <name>cImageSaveDialog</name>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="14"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="604"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="625"/>
         <source>Save Image</source>
         <translation>Enregistrer l&apos;image</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="54"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="606"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="627"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;JPG&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The quality value will be ignored, since JPG only supports 8 bit precision.&lt;/p&gt;&lt;p&gt;Every image channel will be saved as a separate file with appended postfix.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;PNG&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The quality value can be 8 bit or 16 bit (32 bit will result in 16 bit precision).&lt;/p&gt;&lt;p&gt;Every image channel will be saved as a separate file. &lt;/p&gt;&lt;p&gt;Only exception can be alpha channel:&lt;/p&gt;&lt;p&gt;If both Color and Alpha channel are selected and &amp;quot;Append alpha to image (only PNG and TIFF)&amp;quot;, then color + alpha will be saved to a RGBA image with quality and postfix of color row.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;TIFF&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The quality value can be 8 bit, 16 bit or 32 bit.&lt;/p&gt;&lt;p&gt;Every image channel will be saved as a separate file. &lt;/p&gt;&lt;p&gt;Only exception can be alpha channel:&lt;/p&gt;&lt;p&gt;If both Color and Alpha channel are selected and &amp;quot;Append alpha to image (only PNG and TIFF)&amp;quot;, then color + alpha will be saved to a RGBA image with quality and postfix of color row.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;JPEG XL&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The quality value can be 8 bit, 16 bit or 32 bit. 32 bit stores full float precision and preserves HDR values above 1.0.&lt;/p&gt;&lt;p&gt;Every image channel will be saved as a separate file. &lt;/p&gt;&lt;p&gt;Only exception can be alpha channel:&lt;/p&gt;&lt;p&gt;If both Color and Alpha channel are selected and &amp;quot;Append alpha to image (JPEG XL)&amp;quot;, then color + alpha will be saved to a RGBA image with quality and postfix of color row.&lt;/p&gt;&lt;p&gt;Extra options: encoder effort, distance, lossless mode and HDR mode (SDR, float linear or PQ BT.2100 with the configured SDR white point).&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;HDR (Radiance)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The quality value is ignored, the RGBE format has a fixed precision (shared exponent per pixel).&lt;/p&gt;&lt;p&gt;The color channel stores the scene linear image, so values above 1.0 are kept and no gamma correction is applied.&lt;/p&gt;&lt;p&gt;The format has no alpha channel, so every image channel (including alpha) is saved as a separate file.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;EXR&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The quality value can be 16 bit or 32 bit (8 bit will result in 16 bit precision).&lt;/p&gt;&lt;p&gt;The postfix will be ignored since all image channels will be saved to one file.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;JPG&lt;/span&gt;&lt;/p&gt;&lt;p&gt;La valeur de qualité sera ignorée, car JPG ne prend en charge que la précision 8 bits.&lt;/p&gt;&lt;p&gt;Chaque canal d&apos;image sera enregistré dans un fichier séparé avec le suffixe ajouté.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;PNG&lt;/span&gt;&lt;/p&gt;&lt;p&gt;La valeur de qualité peut être 8 bits ou 16 bits (32 bits donnera une précision de 16 bits).&lt;/p&gt;&lt;p&gt;Chaque canal d&apos;image sera enregistré dans un fichier séparé. &lt;/p&gt;&lt;p&gt;La seule exception peut être le canal alpha :&lt;/p&gt;&lt;p&gt;Si les canaux Couleur et Alpha sont tous deux sélectionnés avec « Ajouter l&apos;alpha à l&apos;image (PNG et TIFF uniquement) », alors couleur + alpha seront enregistrés dans une image RGBA avec la qualité et le suffixe de la ligne couleur.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;TIFF&lt;/span&gt;&lt;/p&gt;&lt;p&gt;La valeur de qualité peut être 8 bits, 16 bits ou 32 bits.&lt;/p&gt;&lt;p&gt;Chaque canal d&apos;image sera enregistré dans un fichier séparé. &lt;/p&gt;&lt;p&gt;La seule exception peut être le canal alpha :&lt;/p&gt;&lt;p&gt;Si les canaux Couleur et Alpha sont tous deux sélectionnés avec « Ajouter l&apos;alpha à l&apos;image (PNG et TIFF uniquement) », alors couleur + alpha seront enregistrés dans une image RGBA avec la qualité et le suffixe de la ligne couleur.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;JPEG XL&lt;/span&gt;&lt;/p&gt;&lt;p&gt;La valeur de qualité peut être 8 bits, 16 bits ou 32 bits. 32 bits stocke une précision flottante complète et préserve les valeurs HDR supérieures à 1,0.&lt;/p&gt;&lt;p&gt;Chaque canal d&apos;image sera enregistré dans un fichier séparé. &lt;/p&gt;&lt;p&gt;La seule exception peut être le canal alpha :&lt;/p&gt;&lt;p&gt;Si les canaux Couleur et Alpha sont tous deux sélectionnés avec « Ajouter l&apos;alpha à l&apos;image (JPEG XL) », alors couleur + alpha seront enregistrés dans une image RGBA avec la qualité et le suffixe de la ligne couleur.&lt;/p&gt;&lt;p&gt;Options supplémentaires : effort de l&apos;encodeur, distance, mode sans perte et mode HDR (SDR, linéaire flottant ou PQ BT.2100 avec le point blanc SDR configuré).&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;HDR (Radiance)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;La valeur de qualité est ignorée ; le format RGBE a une précision fixe (exposant partagé par pixel).&lt;/p&gt;&lt;p&gt;Le canal couleur stocke l&apos;image linéaire de scène, donc les valeurs supérieures à 1,0 sont conservées et aucune correction gamma n&apos;est appliquée.&lt;/p&gt;&lt;p&gt;Le format n&apos;a pas de canal alpha, donc chaque canal d&apos;image (y compris alpha) est enregistré dans un fichier séparé.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;EXR&lt;/span&gt;&lt;/p&gt;&lt;p&gt;La valeur de qualité peut être 16 bits ou 32 bits (8 bits donnera une précision de 16 bits).&lt;/p&gt;&lt;p&gt;Le suffixe sera ignoré puisque tous les canaux d&apos;image seront enregistrés dans un seul fichier.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="57"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="610"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="631"/>
         <source>Image Settings</source>
         <translation>Paramètres d&apos;image</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="78"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="611"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="632"/>
         <source>These settings affect &quot;Save as JPG/PNG/EXR/TIFF/JPEG XL/HDR&quot; actions
  and saving animation frames.</source>
         <translation>Ces paramètres affectent les actions «Enregistrer en JPG/PNG/EXR/TIFF/JPEG XL/HDR»
@@ -11623,30 +11794,30 @@ pour les fractales 4D</translation>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="91"/>
         <location filename="../qt/image_save_dialog.ui" line="414"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="613"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="656"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="634"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="677"/>
         <source>Image Channel</source>
         <translation>Canal d&apos;image</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="98"/>
         <location filename="../qt/image_save_dialog.ui" line="332"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="614"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="643"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="635"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="664"/>
         <source>Quality</source>
         <translation>Qualité</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="105"/>
         <location filename="../qt/image_save_dialog.ui" line="346"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="615"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="645"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="636"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="666"/>
         <source>Postfix</source>
         <translation>Suffixe</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="112"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="616"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="637"/>
         <source>Color</source>
         <translation>Couleur</translation>
     </message>
@@ -11662,17 +11833,19 @@ pour les fractales 4D</translation>
         <location filename="../qt/image_save_dialog.ui" line="541"/>
         <location filename="../qt/image_save_dialog.ui" line="560"/>
         <location filename="../qt/image_save_dialog.ui" line="586"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="617"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="623"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="629"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="647"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="658"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="663"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="669"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="674"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="680"/>
+        <location filename="../qt/image_save_dialog.ui" line="622"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="638"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="644"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="650"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="668"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="679"/>
         <location filename="../qt/ui_image_save_dialog.h" line="684"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="689"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="690"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="695"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="701"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="705"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="710"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="719"/>
         <source>8 bit</source>
         <translation>8 bits</translation>
     </message>
@@ -11688,17 +11861,19 @@ pour les fractales 4D</translation>
         <location filename="../qt/image_save_dialog.ui" line="546"/>
         <location filename="../qt/image_save_dialog.ui" line="565"/>
         <location filename="../qt/image_save_dialog.ui" line="591"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="618"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="624"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="630"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="648"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="659"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="664"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="670"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="675"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="681"/>
+        <location filename="../qt/image_save_dialog.ui" line="627"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="639"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="645"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="651"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="669"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="680"/>
         <location filename="../qt/ui_image_save_dialog.h" line="685"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="690"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="691"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="696"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="702"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="706"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="711"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="720"/>
         <source>16 bit</source>
         <translation>16 bits</translation>
     </message>
@@ -11714,119 +11889,121 @@ pour les fractales 4D</translation>
         <location filename="../qt/image_save_dialog.ui" line="551"/>
         <location filename="../qt/image_save_dialog.ui" line="570"/>
         <location filename="../qt/image_save_dialog.ui" line="596"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="619"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="625"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="631"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="649"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="660"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="665"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="671"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="676"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="682"/>
+        <location filename="../qt/image_save_dialog.ui" line="632"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="640"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="646"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="652"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="670"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="681"/>
         <location filename="../qt/ui_image_save_dialog.h" line="686"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="691"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="692"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="697"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="703"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="707"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="712"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="721"/>
         <source>32 bit</source>
         <translation>32 bits</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="148"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="622"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="643"/>
         <source>Alpha</source>
         <translation>Alpha</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="181"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="628"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="649"/>
         <source>Z Buffer</source>
         <translation>Tampon Z</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="219"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="634"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="655"/>
         <source>Z-buffer options</source>
         <translation>Options du tampon Z</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="240"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="635"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="656"/>
         <source>Invert z-buffer</source>
         <translation>Inverser le tampon Z</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="247"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="636"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="657"/>
         <source>Logarithmic scale</source>
         <translation>Échelle logarithmique</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="254"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="637"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="658"/>
         <source>Use contant depth range</source>
         <translation>Utiliser une plage de profondeur constante</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="278"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="638"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="659"/>
         <source>maximum z-depth</source>
         <translation>profondeur Z maximale</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="285"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="639"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="660"/>
         <source>minimum z-depth</source>
         <translation>profondeur Z minimale</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="306"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="640"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="661"/>
         <source>Optional Image Channels</source>
         <translation>Canaux d&apos;image optionnels</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="339"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="644"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="665"/>
         <source>Global illumination</source>
         <translation>Illumination globale</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="379"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="651"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="672"/>
         <source>Diffuse</source>
         <translation>Diffus</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="386"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="652"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="673"/>
         <source>World Normal</source>
         <translation>Normale monde</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="393"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="653"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="674"/>
         <source>Specular</source>
         <translation>Spéculaire</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="407"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="655"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="676"/>
         <source>World</source>
         <translation>Monde</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="447"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="662"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="683"/>
         <source>Shadows</source>
         <translation>Ombres</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="480"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="668"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="689"/>
         <source>Surface Normal</source>
         <translation>Normale de surface</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="532"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="678"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="699"/>
         <source>Following channels are only rendered on demand
 and will only be present after enabling and re-render.</source>
         <translation>Les canaux suivants ne sont rendus que sur demande
@@ -11834,115 +12011,127 @@ et ne seront présents qu&apos;après activation et re-rendu.</translation>
     </message>
     <message>
         <location filename="../qt/image_save_dialog.ui" line="578"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="688"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="709"/>
         <source>Not denoised</source>
         <translation>Non débruité</translation>
     </message>
     <message>
-        <location filename="../qt/image_save_dialog.ui" line="616"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="694"/>
+        <location filename="../qt/image_save_dialog.ui" line="611"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="716"/>
+        <source>&lt;p&gt;Saves the image as it was before the DOF effect was applied. The post effects applied after DOF (HDR blur, chromatic aberration) are applied to this image too.&lt;/p&gt;&lt;p&gt;The image exists only when DOF is enabled during rendering. It is not available for the Monte Carlo DOF and for red-cyan stereoscopic images. Needs additional memory for a copy of the image.&lt;/p&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/image_save_dialog.ui" line="614"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="718"/>
+        <source>Without DOF</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/image_save_dialog.ui" line="652"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="724"/>
         <source>Misc Image Settings</source>
         <translation>Autres paramètres d&apos;image</translation>
     </message>
     <message>
-        <location filename="../qt/image_save_dialog.ui" line="642"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="695"/>
+        <location filename="../qt/image_save_dialog.ui" line="678"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="725"/>
         <source>Append alpha to image (only PNG and TIFF)</source>
         <translation>Ajouter l&apos;alpha à l&apos;image (PNG et TIFF uniquement)</translation>
     </message>
     <message>
-        <location filename="../qt/image_save_dialog.ui" line="659"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="696"/>
+        <location filename="../qt/image_save_dialog.ui" line="695"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="726"/>
         <source>JPEG quality:</source>
         <translation>Qualité JPEG&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/image_save_dialog.ui" line="666"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="697"/>
+        <location filename="../qt/image_save_dialog.ui" line="702"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="727"/>
         <source>Use linear colorspace (only EXR)</source>
         <translation>Utiliser l&apos;espace colorimétrique linéaire (EXR uniquement)</translation>
     </message>
     <message>
-        <location filename="../qt/image_save_dialog.ui" line="673"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="698"/>
+        <location filename="../qt/image_save_dialog.ui" line="709"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="728"/>
         <source>Save each channel in separate folder</source>
         <translation>Enregistrer chaque canal dans un dossier séparé</translation>
     </message>
     <message>
-        <location filename="../qt/image_save_dialog.ui" line="680"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="699"/>
+        <location filename="../qt/image_save_dialog.ui" line="716"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="729"/>
         <source>Save stereoscopic left and right images in separate files
 (stereoscopic mode has to be &quot;left-right&quot;)</source>
         <translation>Enregistrer les images gauche et droite stéréoscopiques dans des fichiers séparés
 (le mode stéréoscopique doit être «left-right»)</translation>
     </message>
     <message>
-        <location filename="../qt/image_save_dialog.ui" line="688"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="701"/>
+        <location filename="../qt/image_save_dialog.ui" line="724"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="731"/>
         <source>Save fractal settings together with the image</source>
         <translation>Enregistrer les paramètres de la fractale avec l&apos;image</translation>
     </message>
     <message>
-        <location filename="../qt/image_save_dialog.ui" line="695"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="702"/>
+        <location filename="../qt/image_save_dialog.ui" line="731"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="732"/>
         <source>JPEG XL effort:</source>
         <translation>Effort JPEG XL&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/image_save_dialog.ui" line="702"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="704"/>
+        <location filename="../qt/image_save_dialog.ui" line="738"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="734"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Encoder effort from 1 (fastest) to 9 (smallest file). The encoder runs multi-threaded, so even high effort values are usable on modern CPUs.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Effort de l&apos;encodeur de 1 (le plus rapide) à 9 (fichier le plus petit). L&apos;encodeur fonctionne en multi-thread, donc même des efforts élevés restent utilisables sur les CPU modernes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/image_save_dialog.ui" line="715"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="706"/>
+        <location filename="../qt/image_save_dialog.ui" line="751"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="736"/>
         <source>JPEG XL distance:</source>
         <translation>Distance JPEG XL&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/image_save_dialog.ui" line="722"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="708"/>
+        <location filename="../qt/image_save_dialog.ui" line="758"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="738"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Butteraugli distance: lower means higher quality. 1.0 is visually lossless, values close to 0.0 are near-lossless. Ignored when lossless mode is enabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Distance Butteraugli : une valeur basse signifie une qualité supérieure. 1,0 est visuellement sans perte, les valeurs proches de 0,0 sont quasi sans perte. Ignorée lorsque le mode sans perte est activé.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/image_save_dialog.ui" line="738"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="710"/>
+        <location filename="../qt/image_save_dialog.ui" line="774"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="740"/>
         <source>JPEG XL HDR mode:</source>
         <translation>Mode HDR JPEG XL&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/image_save_dialog.ui" line="745"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="716"/>
+        <location filename="../qt/image_save_dialog.ui" line="781"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="746"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR: image stored with 8 or 16 bit precision and sRGB transfer function.&lt;/p&gt;&lt;p&gt;Float HDR: full 32 bit values matching the screen (brightness, contrast, saturation, hdr and gamma adjustments applied), highlights above 1.0 are kept, like an EXR file. Viewers tone-map them to the display.&lt;/p&gt;&lt;p&gt;PQ BT.2100: screen matched values converted with the SMPTE ST 2084 curve for HDR displays, using the SDR white point below.&lt;/p&gt;&lt;p&gt;Only affects the color channel with 32 bit quality; data channels (zbuffer, normals, ...) are always stored linear.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR : image stockée avec une précision de 8 ou 16 bits et une fonction de transfert sRVB.&lt;/p&gt;&lt;p&gt;Flottant HDR : valeurs complètes en 32 bits correspondant à l'écran (réglages de luminosité, contraste, saturation, hdr et gamma appliqués), les hautes lumières au-delà de 1,0 sont conservées, comme dans un fichier EXR. Les visionneuses appliquent un tone-mapping vers l'affichage.&lt;/p&gt;&lt;p&gt;PQ BT.2100 : valeurs correspondant à l'écran, converties avec la courbe SMPTE ST 2084 pour les affichages HDR, utilisant le point blanc SDR ci-dessous.&lt;/p&gt;&lt;p&gt;Affecte uniquement le canal couleur avec une qualité 32 bits ; les canaux de données (zbuffer, normales, ...) sont toujours stockés en linéaire.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR : image stockée avec une précision de 8 ou 16 bits et une fonction de transfert sRVB.&lt;/p&gt;&lt;p&gt;Flottant HDR : valeurs complètes en 32 bits correspondant à l&apos;écran (réglages de luminosité, contraste, saturation, hdr et gamma appliqués), les hautes lumières au-delà de 1,0 sont conservées, comme dans un fichier EXR. Les visionneuses appliquent un tone-mapping vers l&apos;affichage.&lt;/p&gt;&lt;p&gt;PQ BT.2100 : valeurs correspondant à l&apos;écran, converties avec la courbe SMPTE ST 2084 pour les affichages HDR, utilisant le point blanc SDR ci-dessous.&lt;/p&gt;&lt;p&gt;Affecte uniquement le canal couleur avec une qualité 32 bits ; les canaux de données (zbuffer, normales, ...) sont toujours stockés en linéaire.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/image_save_dialog.ui" line="754"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="712"/>
+        <location filename="../qt/image_save_dialog.ui" line="790"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="742"/>
         <source>Float HDR (32 bit, screen matched)</source>
-        <translation>Flottant HDR (32 bits, identique à l'écran)</translation>
+        <translation>Flottant HDR (32 bits, identique à l&apos;écran)</translation>
     </message>
     <message>
-        <location filename="../qt/image_save_dialog.ui" line="807"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="724"/>
+        <location filename="../qt/image_save_dialog.ui" line="843"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="754"/>
         <source>PNG compression level:</source>
         <translation>Niveau de compression PNG :</translation>
     </message>
     <message>
-        <location filename="../qt/image_save_dialog.ui" line="814"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="726"/>
+        <location filename="../qt/image_save_dialog.ui" line="850"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="756"/>
         <source>&lt;p&gt;zlib compression level of the saved PNG images, from 0 (no compression, fastest saving, largest files) to 9 (smallest files, slowest saving). 6 is the libpng default. The image data is lossless at every level.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Niveau de compression zlib des images PNG enregistrées, de 0 (pas de compression, sauvegarde la plus rapide, fichiers les plus volumineux) à 9 (fichiers les plus petits, sauvegarde la plus lente). 6 est la valeur par défaut de libpng. Les données d'image restent sans perte à tous les niveaux.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Niveau de compression zlib des images PNG enregistrées, de 0 (pas de compression, sauvegarde la plus rapide, fichiers les plus volumineux) à 9 (fichiers les plus petits, sauvegarde la plus lente). 6 est la valeur par défaut de libpng. Les données d&apos;image restent sans perte à tous les niveaux.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR: image stored with 8 or 16 bit precision and sRGB transfer function.&lt;/p&gt;&lt;p&gt;Float linear: full 32 bit scene linear values (may exceed 1.0), like an EXR file. Viewers tone-map them to the display.&lt;/p&gt;&lt;p&gt;PQ BT.2100: values converted with the SMPTE ST 2084 curve for HDR displays, using the SDR white point below.&lt;/p&gt;&lt;p&gt;Only affects the color channel with 32 bit quality; data channels (zbuffer, normals, ...) are always stored linear.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR : image stockée avec une précision de 8 ou 16 bits et une fonction de transfert sRVB.&lt;/p&gt;&lt;p&gt;Linéaire flottant : valeurs linéaires de scène complètes en 32 bits (peuvent dépasser 1,0), comme un fichier EXR. Les visionneuses appliquent un tone-mapping vers l&apos;affichage.&lt;/p&gt;&lt;p&gt;PQ BT.2100 : valeurs converties avec la courbe SMPTE ST 2084 pour les affichages HDR, utilisant le point blanc SDR ci-dessous.&lt;/p&gt;&lt;p&gt;Affecte uniquement le canal couleur avec une qualité 32 bits ; les canaux de données (zbuffer, normales, ...) sont toujours stockés en linéaire.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/image_save_dialog.ui" line="749"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="711"/>
+        <location filename="../qt/image_save_dialog.ui" line="785"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="741"/>
         <source>SDR (8/16 bit, sRGB)</source>
         <translation>SDR (8/16 bits, sRVB)</translation>
     </message>
@@ -11951,32 +12140,32 @@ et ne seront présents qu&apos;après activation et re-rendu.</translation>
         <translation type="vanished">Linéaire flottant (32 bits, HDR de scène)</translation>
     </message>
     <message>
-        <location filename="../qt/image_save_dialog.ui" line="759"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="713"/>
+        <location filename="../qt/image_save_dialog.ui" line="795"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="743"/>
         <source>PQ BT.2100 (32 bit, display HDR)</source>
         <translation>PQ BT.2100 (32 bits, HDR d&apos;affichage)</translation>
     </message>
     <message>
-        <location filename="../qt/image_save_dialog.ui" line="767"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="718"/>
+        <location filename="../qt/image_save_dialog.ui" line="803"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="748"/>
         <source>JPEG XL SDR white (nits):</source>
         <translation>Blanc SDR JPEG XL (nits)&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/image_save_dialog.ui" line="774"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="720"/>
+        <location filename="../qt/image_save_dialog.ui" line="810"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="750"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Display luminance that a scene linear value of 1.0 is mapped to in PQ mode. Typical values are 203 (PQ SDR reference) or 100 (legacy).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Luminance d&apos;affichage vers laquelle une valeur linéaire de scène de 1,0 est projetée en mode PQ. Valeurs typiques : 203 (référence SDR PQ) ou 100 (héritage).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/image_save_dialog.ui" line="793"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="722"/>
+        <location filename="../qt/image_save_dialog.ui" line="829"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="752"/>
         <source>Save JPEG XL in lossless mode (overrides distance)</source>
         <translation>Enregistrer JPEG XL en mode sans perte (remplace la distance)</translation>
     </message>
     <message>
-        <location filename="../qt/image_save_dialog.ui" line="800"/>
-        <location filename="../qt/ui_image_save_dialog.h" line="723"/>
+        <location filename="../qt/image_save_dialog.ui" line="836"/>
+        <location filename="../qt/ui_image_save_dialog.h" line="753"/>
         <source>Append alpha to image (JPEG XL)</source>
         <translation>Ajouter l&apos;alpha à l&apos;image (JPEG XL)</translation>
     </message>
@@ -11984,45 +12173,45 @@ et ne seront présents qu&apos;après activation et re-rendu.</translation>
 <context>
     <name>cInterface</name>
     <message>
-        <location filename="../src/interface.cpp" line="2015"/>
-        <location filename="../src/interface.cpp" line="2038"/>
+        <location filename="../src/interface.cpp" line="2030"/>
+        <location filename="../src/interface.cpp" line="2053"/>
         <source>Fractals (*.txt *.fract)</source>
         <translation>Fractales (*.txt *.fract)</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2020"/>
+        <location filename="../src/interface.cpp" line="2035"/>
         <source>Save settings from %1</source>
         <translation>Enregistrer les paramètres depuis %1</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2043"/>
+        <location filename="../src/interface.cpp" line="2058"/>
         <source>Load settings to %1</source>
         <translation>Charger les paramètres vers %1</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2188"/>
+        <location filename="../src/interface.cpp" line="2203"/>
         <source>Cleaning up</source>
         <translation>Nettoyage en cours</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2189"/>
+        <location filename="../src/interface.cpp" line="2204"/>
         <source>Do you want to clean up settings?
 It will take a while</source>
         <translation>Voulez-vous nettoyer les paramètres&#xa0;?
 Cela prendra un certain temps</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2210"/>
+        <location filename="../src/interface.cpp" line="2225"/>
         <source>Image auto-saved to %1</source>
         <translation>Image auto-enregistrée vers %1</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2306"/>
+        <location filename="../src/interface.cpp" line="2321"/>
         <source>Missing texture</source>
         <translation>Texture manquante</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2309"/>
+        <location filename="../src/interface.cpp" line="2324"/>
         <source>Parameter %1
 uses texture file
 %2
@@ -12037,42 +12226,42 @@ qui est manquant.
 Que souhaitez-vous faire&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2312"/>
+        <location filename="../src/interface.cpp" line="2327"/>
         <source>Use default</source>
         <translation>Utiliser la valeur par défaut</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2313"/>
+        <location filename="../src/interface.cpp" line="2328"/>
         <source>Select file...</source>
         <translation>Sélectionner un fichier...</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2314"/>
+        <location filename="../src/interface.cpp" line="2329"/>
         <source>Search...</source>
         <translation>Rechercher...</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2315"/>
+        <location filename="../src/interface.cpp" line="2330"/>
         <source>Ignore</source>
         <translation>Ignorer</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2339"/>
+        <location filename="../src/interface.cpp" line="2354"/>
         <source>Images (*.jpg *.jpeg *.png *.bmp *.hdr)</source>
         <translation>Images (*.jpg *.jpeg *.png *.bmp *.hdr)</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2343"/>
+        <location filename="../src/interface.cpp" line="2358"/>
         <source>Select file for %1</source>
         <translation>Sélectionner un fichier pour %1</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2389"/>
+        <location filename="../src/interface.cpp" line="2404"/>
         <source>Some files of the same were found:</source>
         <translation>Plusieurs fichiers identiques ont été trouvés&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../src/interface.cpp" line="2390"/>
+        <location filename="../src/interface.cpp" line="2405"/>
         <source>Select one from proposed files</source>
         <translation>Sélectionnez-en un parmi les fichiers proposés</translation>
     </message>
@@ -12080,53 +12269,53 @@ Que souhaitez-vous faire&#xa0;?</translation>
 <context>
     <name>cKeyframeAnimation</name>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="481"/>
         <location filename="../src/animation_keyframes.cpp" line="483"/>
+        <location filename="../src/animation_keyframes.cpp" line="485"/>
         <source>Keyframe
 previews</source>
         <translation>Aperçus des
 images clés</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="486"/>
-        <location filename="../src/animation_keyframes.cpp" line="487"/>
+        <location filename="../src/animation_keyframes.cpp" line="488"/>
+        <location filename="../src/animation_keyframes.cpp" line="489"/>
         <source>Frames/keyframe</source>
         <translation>Images/image clé</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="491"/>
-        <location filename="../src/animation_keyframes.cpp" line="492"/>
+        <location filename="../src/animation_keyframes.cpp" line="493"/>
+        <location filename="../src/animation_keyframes.cpp" line="494"/>
         <source>Camera speed [units/frame]</source>
         <translation>Vitesse de la caméra [unités/image]</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1341"/>
+        <location filename="../src/animation_keyframes.cpp" line="1343"/>
         <source>Refreshing animation frames</source>
         <translation>Actualisation des images d&apos;animation</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1778"/>
+        <location filename="../src/animation_keyframes.cpp" line="1780"/>
         <source>Exporting keyframes to flight</source>
         <translation>Export des images clés vers le vol</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="1977"/>
+        <location filename="../src/animation_keyframes.cpp" line="2024"/>
         <source>Audio</source>
         <translation>Audio</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="2121"/>
+        <location filename="../src/animation_keyframes.cpp" line="2168"/>
         <source>Camera distance from selected keyframe: %1</source>
         <translation>Distance de la caméra depuis l&apos;image clé sélectionnée&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="2505"/>
-        <location filename="../src/animation_keyframes.cpp" line="2507"/>
+        <location filename="../src/animation_keyframes.cpp" line="2552"/>
+        <location filename="../src/animation_keyframes.cpp" line="2554"/>
         <source>Frame: 000000</source>
         <translation>Image&#xa0;: 000000</translation>
     </message>
     <message>
-        <location filename="../src/animation_keyframes.cpp" line="2510"/>
+        <location filename="../src/animation_keyframes.cpp" line="2557"/>
         <source>Frame: %1</source>
         <translation>Image&#xa0;: %1</translation>
     </message>
@@ -12654,223 +12843,223 @@ la lumière</translation>
     <name>cMaterialEditor</name>
     <message>
         <location filename="../qt/material_editor.ui" line="14"/>
-        <location filename="../qt/ui_material_editor.h" line="3358"/>
+        <location filename="../qt/ui_material_editor.h" line="3365"/>
         <source>Form</source>
         <translation>Form</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="37"/>
-        <location filename="../qt/ui_material_editor.h" line="3360"/>
+        <location filename="../qt/ui_material_editor.h" line="3367"/>
         <source>Restores all material parameters in the editor to their default values. </source>
         <translation>Restaure tous les paramètres du matériau dans l&apos;éditeur à leurs valeurs par défaut. </translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="40"/>
-        <location filename="../qt/ui_material_editor.h" line="3362"/>
+        <location filename="../qt/ui_material_editor.h" line="3369"/>
         <source>Reset</source>
         <translation>Réinitialiser</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="47"/>
-        <location filename="../qt/ui_material_editor.h" line="3364"/>
+        <location filename="../qt/ui_material_editor.h" line="3371"/>
         <source>&lt;p&gt;Randomizes material parameters to generate a new, unique material appearance. Useful for exploring creative variations quickly.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Randomise les paramètres du matériau pour générer une nouvelle apparence de matériau unique. Utile pour explorer rapidement des variations créatives.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="50"/>
-        <location filename="../qt/ui_material_editor.h" line="3366"/>
+        <location filename="../qt/ui_material_editor.h" line="3373"/>
         <source>Randomize</source>
         <translation>Randomiser</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="63"/>
-        <location filename="../qt/ui_material_editor.h" line="3368"/>
+        <location filename="../qt/ui_material_editor.h" line="3375"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Opens navigator window which allows changes to material parameters with instant preview.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ouvre la fenêtre du navigateur qui permet de modifier les paramètres du matériau avec un aperçu instantané.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="66"/>
-        <location filename="../qt/ui_material_editor.h" line="3370"/>
+        <location filename="../qt/ui_material_editor.h" line="3377"/>
         <source>Navi</source>
         <translation>Navi</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="73"/>
-        <location filename="../qt/ui_material_editor.h" line="3372"/>
+        <location filename="../qt/ui_material_editor.h" line="3379"/>
         <source>Opens the user manual chapter about materials.</source>
         <translation>Ouvre le chapitre du manuel sur les matériaux.</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="116"/>
-        <location filename="../qt/ui_material_editor.h" line="3374"/>
+        <location filename="../qt/ui_material_editor.h" line="3381"/>
         <source>Material name:</source>
         <translation>Nom du matériau&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="129"/>
-        <location filename="../qt/ui_material_editor.h" line="3376"/>
+        <location filename="../qt/ui_material_editor.h" line="3383"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Material name used in Material Manager&lt;/p&gt;&lt;p&gt;Tip: Well named materials will be easier to find in Material Manager&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nom du matériau utilisé dans le gestionnaire de matériaux&lt;/p&gt;&lt;p&gt;Conseil : des matériaux bien nommés seront plus faciles à trouver dans le gestionnaire de matériaux&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="174"/>
-        <location filename="../qt/ui_material_editor.h" line="3379"/>
+        <location filename="../qt/ui_material_editor.h" line="3386"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables coloring of fractal surface using mathematical algorithms and a color palette. &lt;/p&gt;&lt;p&gt;This option works only for fractal objects, (not for primitive objects.)&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;palette off&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;palette on&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - resolution 1.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - colouring enabled.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active la coloration de la surface de la fractale à l&apos;aide d&apos;algorithmes mathématiques et d&apos;une palette de couleurs. &lt;/p&gt;&lt;p&gt;Cette option ne fonctionne que pour les objets fractals (pas pour les objets primitifs.)&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;palette désactivée&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;palette activée&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - resolution 1.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - colouring enabled.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="177"/>
-        <location filename="../qt/ui_material_editor.h" line="3381"/>
+        <location filename="../qt/ui_material_editor.h" line="3388"/>
         <source>&amp;Use colors from gradients</source>
         <translation>&amp;Utiliser les couleurs des dégradés</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="201"/>
-        <location filename="../qt/ui_material_editor.h" line="3383"/>
+        <location filename="../qt/ui_material_editor.h" line="3390"/>
         <source>&lt;p&gt;When enabled, the surface color is selected from the gradient below according to the fractal color index. When disabled, the single surface color is used instead.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Quand activé, la couleur de surface est sélectionnée dans le dégradé ci-dessous selon l&apos;index de couleur de la fractale. Quand désactivé, la seule couleur de surface est utilisée.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="204"/>
         <location filename="../qt/material_editor.ui" line="2764"/>
-        <location filename="../qt/ui_material_editor.h" line="3385"/>
-        <location filename="../qt/ui_material_editor.h" line="3772"/>
+        <location filename="../qt/ui_material_editor.h" line="3392"/>
+        <location filename="../qt/ui_material_editor.h" line="3779"/>
         <source>Surface color</source>
         <translation>Couleur de surface</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="228"/>
-        <location filename="../qt/ui_material_editor.h" line="3387"/>
+        <location filename="../qt/ui_material_editor.h" line="3394"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gradient which defines the colors of the fractal surface.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dégradé qui définit les couleurs de la surface de la fractale.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="238"/>
-        <location filename="../qt/ui_material_editor.h" line="3390"/>
+        <location filename="../qt/ui_material_editor.h" line="3397"/>
         <source>&lt;p&gt;When enabled, the specular highlight color is multiplied by the gradient color selected by the fractal color index.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Quand activé, la couleur du reflet spéculaire est multipliée par la couleur du dégradé sélectionnée par l&apos;index de couleur de la fractale.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="241"/>
-        <location filename="../qt/ui_material_editor.h" line="3392"/>
+        <location filename="../qt/ui_material_editor.h" line="3399"/>
         <source>Specular highlights</source>
         <translation>Reflets spéculaires</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="265"/>
-        <location filename="../qt/ui_material_editor.h" line="3394"/>
+        <location filename="../qt/ui_material_editor.h" line="3401"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gradient which defines the colors of the specular highlights.&lt;/p&gt;&lt;p&gt;Brighter colors increase the highlights intensity. A black color creates no highlights.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dégradé qui définit les couleurs des reflets spéculaires.&lt;/p&gt;&lt;p&gt;Les couleurs plus claires augmentent l&apos;intensité des reflets. Une couleur noire ne crée aucun reflet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="275"/>
-        <location filename="../qt/ui_material_editor.h" line="3397"/>
+        <location filename="../qt/ui_material_editor.h" line="3404"/>
         <source>&lt;p&gt;When enabled, the gradient modulates the glossiness of the specular highlights (brighter colors produce a glossier surface) and tints the diffusely scattered reflections.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Quand activé, le dégradé module la brillance des reflets spéculaires (les couleurs plus claires produisent une surface plus brillante) et teinte les réflexions diffusées.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="278"/>
-        <location filename="../qt/ui_material_editor.h" line="3399"/>
+        <location filename="../qt/ui_material_editor.h" line="3406"/>
         <source>Diffuse (brighter -&gt; higher glossiness)</source>
         <translation>Diffus (plus clair -&gt; brillance plus élevée)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="302"/>
-        <location filename="../qt/ui_material_editor.h" line="3401"/>
+        <location filename="../qt/ui_material_editor.h" line="3408"/>
         <source>&lt;p&gt;Gradient which defines the glossiness of the surface. Brighter colors produce a more glossy surface, e.g. brighter specular highlights of a smaller width. It also tints the diffusely scattered reflections.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Dégradé qui définit la brillance de la surface. Les couleurs plus claires produisent une surface plus brillante, p. ex. des reflets spéculaires plus lumineux et de largeur plus petite. Il teinte aussi les réflexions diffusées.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="312"/>
-        <location filename="../qt/ui_material_editor.h" line="3404"/>
+        <location filename="../qt/ui_material_editor.h" line="3411"/>
         <source>&lt;p&gt;When enabled, the luminosity color is taken from the gradient selected by the fractal color index instead of the single luminosity color.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Quand activé, la couleur de luminosité est issue du dégradé sélectionné par l&apos;index de couleur de la fractale au lieu de la seule couleur de luminosité.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="315"/>
         <location filename="../qt/material_editor.ui" line="3659"/>
-        <location filename="../qt/ui_material_editor.h" line="3406"/>
-        <location filename="../qt/ui_material_editor.h" line="3898"/>
+        <location filename="../qt/ui_material_editor.h" line="3413"/>
+        <location filename="../qt/ui_material_editor.h" line="3905"/>
         <source>Luminosity</source>
         <translation>Luminosité</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="339"/>
-        <location filename="../qt/ui_material_editor.h" line="3408"/>
+        <location filename="../qt/ui_material_editor.h" line="3415"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gradient which defines the luminosity of the fractal.&lt;/p&gt;&lt;p&gt;Higher brighness of gradient colors provides a higher luminosity.&lt;/p&gt;&lt;p&gt;This effect works only when the luminosity value is greater than zero.&lt;/p&gt;&lt;p&gt;To illuminate other objects by this gradient, &lt;span style=&quot; font-style:italic;&quot;&gt;Monte Carlo Algorithm&lt;/span&gt; / &lt;span style=&quot; font-style:italic;&quot;&gt;Calculate MC Global Illumination &lt;/span&gt;must be enabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dégradé qui définit la luminosité de la fractale.&lt;/p&gt;&lt;p&gt;Une luminosité plus élevée des couleurs du dégradé donne une luminosité plus forte.&lt;/p&gt;&lt;p&gt;Cet effet ne fonctionne que lorsque la valeur de luminosité est supérieure à zéro.&lt;/p&gt;&lt;p&gt;Pour éclairer d&apos;autres objets grâce à ce dégradé, &lt;span style=&quot; font-style:italic;&quot;&gt;Algorithme Monte Carlo&lt;/span&gt; / &lt;span style=&quot; font-style:italic;&quot;&gt;Calculer l&apos;illumination globale MC &lt;/span&gt;doit être activé.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="349"/>
-        <location filename="../qt/ui_material_editor.h" line="3411"/>
+        <location filename="../qt/ui_material_editor.h" line="3418"/>
         <source>&lt;p&gt;When enabled, the surface roughness is modulated by the brightness of the gradient selected by the fractal color index. Works only when &apos;&lt;i&gt;Rough surface&lt;/i&gt;&apos; is enabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Quand activé, la rugosité de la surface est modulée par la luminosité du dégradé sélectionné par l&apos;index de couleur de la fractale. Fonctionne uniquement lorsque «&lt;i&gt;Surface rugueuse&lt;/i&gt; est activé.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="352"/>
-        <location filename="../qt/ui_material_editor.h" line="3413"/>
+        <location filename="../qt/ui_material_editor.h" line="3420"/>
         <source>Roughness (brighter -&gt; higher roughness)</source>
         <translation>Rugosité (plus clair -&gt; rugosité plus élevée)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="376"/>
-        <location filename="../qt/ui_material_editor.h" line="3415"/>
+        <location filename="../qt/ui_material_editor.h" line="3422"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gradient which defines the roughness of the fractal surface.&lt;/p&gt;&lt;p&gt;A higher value provides higher roughness. A black color makes a smooth surface.&lt;/p&gt;&lt;p&gt;This gradient works only when &amp;quot;Rough surface&amp;quot; is enabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dégradé qui définit la rugosité de la surface de la fractale.&lt;/p&gt;&lt;p&gt;Une valeur plus élevée donne une rugosité plus forte. Une couleur noire donne une surface lisse.&lt;/p&gt;&lt;p&gt;Ce dégradé ne fonctionne que lorsque « Surface rugueuse » est activé.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="386"/>
-        <location filename="../qt/ui_material_editor.h" line="3418"/>
+        <location filename="../qt/ui_material_editor.h" line="3425"/>
         <source>&lt;p&gt;When enabled, the reflectance is multiplied by the gradient color selected by the fractal color index. Perlin noise for reflectance also uses this gradient.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Quand activé, la réflectance est multipliée par la couleur du dégradé sélectionnée par l&apos;index de couleur de la fractale. Le bruit de Perlin pour la réflectance utilise aussi ce dégradé.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="389"/>
-        <location filename="../qt/ui_material_editor.h" line="3420"/>
+        <location filename="../qt/ui_material_editor.h" line="3427"/>
         <source>Reflectance</source>
         <translation>Réflectance</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="413"/>
-        <location filename="../qt/ui_material_editor.h" line="3422"/>
+        <location filename="../qt/ui_material_editor.h" line="3429"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gradient which defines the reflected light colors.&lt;/p&gt;&lt;p&gt;Brighter colors increase reflectance. A black color creates no reflections.&lt;/p&gt;&lt;p&gt;This gradient works only when &lt;span style=&quot; font-style:italic;&quot;&gt;reflectance&lt;/span&gt; is greater than zero.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dégradé qui définit les couleurs de la lumière réfléchie.&lt;/p&gt;&lt;p&gt;Les couleurs plus claires augmentent la réflectance. Une couleur noire ne crée aucune réflexion.&lt;/p&gt;&lt;p&gt;Ce dégradé ne fonctionne que lorsque &lt;span style=&quot; font-style:italic;&quot;&gt;reflectance&lt;/span&gt; est supérieure à zéro.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="423"/>
-        <location filename="../qt/ui_material_editor.h" line="3425"/>
+        <location filename="../qt/ui_material_editor.h" line="3432"/>
         <source>&lt;p&gt;When enabled, the transparency color is multiplied by the gradient color selected by the fractal color index. Perlin noise for transparency also uses this gradient.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Quand activé, la couleur de transparence est multipliée par la couleur du dégradé sélectionnée par l&apos;index de couleur de la fractale. Le bruit de Perlin pour la transparence utilise aussi ce dégradé.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="426"/>
-        <location filename="../qt/material_editor.ui" line="4279"/>
-        <location filename="../qt/ui_material_editor.h" line="3427"/>
-        <location filename="../qt/ui_material_editor.h" line="3996"/>
+        <location filename="../qt/material_editor.ui" line="4289"/>
+        <location filename="../qt/ui_material_editor.h" line="3434"/>
+        <location filename="../qt/ui_material_editor.h" line="4007"/>
         <source>Transparency</source>
         <translation>Transparence</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="450"/>
-        <location filename="../qt/ui_material_editor.h" line="3429"/>
+        <location filename="../qt/ui_material_editor.h" line="3436"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Gradient which defines the transparency colors of the fractal.&lt;/p&gt;&lt;p&gt;Brighter colors increase transparency. A black color creates no transparency.&lt;/p&gt;&lt;p&gt;This gradient works only if &lt;span style=&quot; font-style:italic;&quot;&gt;transparency of surface&lt;/span&gt; is greater than zero.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dégradé qui définit les couleurs de transparence de la fractale.&lt;/p&gt;&lt;p&gt;Les couleurs plus claires augmentent la transparence. Une couleur noire ne crée aucune transparence.&lt;/p&gt;&lt;p&gt;Ce dégradé ne fonctionne que si &lt;span style=&quot; font-style:italic;&quot;&gt;transparence de la surface&lt;/span&gt; est supérieure à zéro.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="465"/>
-        <location filename="../qt/ui_material_editor.h" line="3431"/>
+        <location filename="../qt/ui_material_editor.h" line="3438"/>
         <source>Color speed:</source>
         <translation>Vitesse de couleur&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="472"/>
-        <location filename="../qt/ui_material_editor.h" line="3432"/>
+        <location filename="../qt/ui_material_editor.h" line="3439"/>
         <source>Palette offset:</source>
         <translation>Décalage de la palette&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="479"/>
-        <location filename="../qt/ui_material_editor.h" line="3433"/>
+        <location filename="../qt/ui_material_editor.h" line="3440"/>
         <source>Orbit trap
 sphere radius:</source>
         <translation>Rayon de la sphère du
@@ -12878,7 +13067,7 @@ piège orbital&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="496"/>
-        <location filename="../qt/ui_material_editor.h" line="3436"/>
+        <location filename="../qt/ui_material_editor.h" line="3443"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Direction vector of the line used in the orbit trap coloring algorithm&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vecteur direction de la ligne utilisée dans l&apos;algorithme de coloration par piège orbital&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -12886,123 +13075,123 @@ piège orbital&#xa0;:</translation>
         <location filename="../qt/material_editor.ui" line="519"/>
         <location filename="../qt/material_editor.ui" line="687"/>
         <location filename="../qt/material_editor.ui" line="750"/>
-        <location filename="../qt/ui_material_editor.h" line="3439"/>
-        <location filename="../qt/ui_material_editor.h" line="3465"/>
-        <location filename="../qt/ui_material_editor.h" line="3474"/>
+        <location filename="../qt/ui_material_editor.h" line="3446"/>
+        <location filename="../qt/ui_material_editor.h" line="3472"/>
+        <location filename="../qt/ui_material_editor.h" line="3481"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Direction vector of line in orbit trap algorithm for coloring&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vecteur direction de la ligne dans l&apos;algorithme de piège orbital pour la coloration&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="526"/>
-        <location filename="../qt/material_editor.ui" line="5447"/>
-        <location filename="../qt/material_editor.ui" line="5463"/>
-        <location filename="../qt/material_editor.ui" line="6026"/>
-        <location filename="../qt/material_editor.ui" line="6116"/>
-        <location filename="../qt/ui_material_editor.h" line="3441"/>
-        <location filename="../qt/ui_material_editor.h" line="4191"/>
-        <location filename="../qt/ui_material_editor.h" line="4192"/>
-        <location filename="../qt/ui_material_editor.h" line="4289"/>
-        <location filename="../qt/ui_material_editor.h" line="4305"/>
+        <location filename="../qt/material_editor.ui" line="5457"/>
+        <location filename="../qt/material_editor.ui" line="5473"/>
+        <location filename="../qt/material_editor.ui" line="6036"/>
+        <location filename="../qt/material_editor.ui" line="6126"/>
+        <location filename="../qt/ui_material_editor.h" line="3448"/>
+        <location filename="../qt/ui_material_editor.h" line="4202"/>
+        <location filename="../qt/ui_material_editor.h" line="4203"/>
+        <location filename="../qt/ui_material_editor.h" line="4300"/>
+        <location filename="../qt/ui_material_editor.h" line="4316"/>
         <source>x:</source>
         <translation>x&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="536"/>
-        <location filename="../qt/material_editor.ui" line="5408"/>
-        <location filename="../qt/material_editor.ui" line="5553"/>
-        <location filename="../qt/material_editor.ui" line="5970"/>
-        <location filename="../qt/material_editor.ui" line="5986"/>
-        <location filename="../qt/ui_material_editor.h" line="3442"/>
-        <location filename="../qt/ui_material_editor.h" line="4188"/>
-        <location filename="../qt/ui_material_editor.h" line="4207"/>
-        <location filename="../qt/ui_material_editor.h" line="4282"/>
-        <location filename="../qt/ui_material_editor.h" line="4283"/>
+        <location filename="../qt/material_editor.ui" line="5418"/>
+        <location filename="../qt/material_editor.ui" line="5563"/>
+        <location filename="../qt/material_editor.ui" line="5980"/>
+        <location filename="../qt/material_editor.ui" line="5996"/>
+        <location filename="../qt/ui_material_editor.h" line="3449"/>
+        <location filename="../qt/ui_material_editor.h" line="4199"/>
+        <location filename="../qt/ui_material_editor.h" line="4218"/>
+        <location filename="../qt/ui_material_editor.h" line="4293"/>
+        <location filename="../qt/ui_material_editor.h" line="4294"/>
         <source>z:</source>
         <translation>z&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="552"/>
-        <location filename="../qt/ui_material_editor.h" line="3444"/>
+        <location filename="../qt/ui_material_editor.h" line="3451"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color palette speed sets the frequency of color changing&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;speed 0.3&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;speed 1.0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;speed 5.0&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - colour speed 0.3.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - colouring enabled.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - colour speed 5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La vitesse de la palette de couleurs définit la fréquence de changement de couleur&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;vitesse 0,3&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;vitesse 1,0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;vitesse 5,0&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - colour speed 0.3.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - colouring enabled.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - colour speed 5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="592"/>
-        <location filename="../qt/ui_material_editor.h" line="3449"/>
+        <location filename="../qt/ui_material_editor.h" line="3456"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Radius of the sphere used in the orbit trap coloring algorithm &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rayon de la sphère utilisée dans l&apos;algorithme de coloration par piège orbital &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="629"/>
-        <location filename="../qt/ui_material_editor.h" line="3460"/>
+        <location filename="../qt/ui_material_editor.h" line="3467"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Selection between different coloring algorithms based on an orbit trap calculation, (distance of point from orbit trap.)&lt;/p&gt;&lt;p&gt;- Standard: orbit trap defined as a point at the origin.  The value is the value at the &lt;span style=&quot; text-decoration: underline;&quot;&gt;end&lt;/span&gt; of orbit trap iterations&lt;/p&gt;&lt;p&gt;The rest of the algorithms use the minimum value recorded &lt;span style=&quot; text-decoration: underline;&quot;&gt;during&lt;/span&gt; the orbit trap iterations.&lt;/p&gt;&lt;p&gt;- orbit trap: z.Dot(point): orbit trap defined as the starting coordinates of the point being iterated&lt;/p&gt;&lt;p&gt;- orbit trap: Sphere: orbit trap defined as a sphere surface&lt;/p&gt;&lt;p&gt;- orbit trap: Cross: orbit trap defined as a cross&lt;/p&gt;&lt;p&gt;- orbit trap: Line: orbit trap defined as a line in set direction&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sélection entre différents algorithmes de coloration basés sur un calcul de piège orbital (distance du point au piège orbital.)&lt;/p&gt;&lt;p&gt;- Standard : piège orbital défini comme un point à l&apos;origine. La valeur est la valeur au &lt;span style=&quot; text-decoration: underline;&quot;&gt;end&lt;/span&gt; des itérations du piège orbital&lt;/p&gt;&lt;p&gt;Les autres algorithmes utilisent la valeur minimale enregistrée &lt;span style=&quot; text-decoration: underline;&quot;&gt;during&lt;/span&gt; les itérations du piège orbital.&lt;/p&gt;&lt;p&gt;- orbit trap: z.Dot(point) : piège orbital défini comme les coordonnées de départ du point en cours d&apos;itération&lt;/p&gt;&lt;p&gt;- orbit trap: Sphere : piège orbital défini comme une surface sphérique&lt;/p&gt;&lt;p&gt;- orbit trap: Cross : piège orbital défini comme une croix&lt;/p&gt;&lt;p&gt;- orbit trap: Line : piège orbital défini comme une ligne dans la direction définie&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="633"/>
-        <location filename="../qt/ui_material_editor.h" line="3453"/>
+        <location filename="../qt/ui_material_editor.h" line="3460"/>
         <source>Standard</source>
         <translation>Standard</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="638"/>
-        <location filename="../qt/ui_material_editor.h" line="3454"/>
+        <location filename="../qt/ui_material_editor.h" line="3461"/>
         <source>orbit trap: z.Dot(point)</source>
         <translation>orbit trap: z.Dot(point)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="643"/>
-        <location filename="../qt/ui_material_editor.h" line="3455"/>
+        <location filename="../qt/ui_material_editor.h" line="3462"/>
         <source>orbit trap: Sphere</source>
         <translation>orbit trap: Sphere</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="648"/>
-        <location filename="../qt/ui_material_editor.h" line="3456"/>
+        <location filename="../qt/ui_material_editor.h" line="3463"/>
         <source>orbit trap: Cross</source>
         <translation>orbit trap: Cross</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="653"/>
-        <location filename="../qt/ui_material_editor.h" line="3457"/>
+        <location filename="../qt/ui_material_editor.h" line="3464"/>
         <source>orbit trap: Line</source>
         <translation>orbit trap: Line</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="661"/>
-        <location filename="../qt/material_editor.ui" line="5431"/>
-        <location filename="../qt/material_editor.ui" line="5537"/>
-        <location filename="../qt/material_editor.ui" line="5996"/>
-        <location filename="../qt/material_editor.ui" line="6061"/>
-        <location filename="../qt/ui_material_editor.h" line="3462"/>
-        <location filename="../qt/ui_material_editor.h" line="4190"/>
-        <location filename="../qt/ui_material_editor.h" line="4206"/>
-        <location filename="../qt/ui_material_editor.h" line="4284"/>
-        <location filename="../qt/ui_material_editor.h" line="4293"/>
+        <location filename="../qt/material_editor.ui" line="5441"/>
+        <location filename="../qt/material_editor.ui" line="5547"/>
+        <location filename="../qt/material_editor.ui" line="6006"/>
+        <location filename="../qt/material_editor.ui" line="6071"/>
+        <location filename="../qt/ui_material_editor.h" line="3469"/>
+        <location filename="../qt/ui_material_editor.h" line="4201"/>
+        <location filename="../qt/ui_material_editor.h" line="4217"/>
+        <location filename="../qt/ui_material_editor.h" line="4295"/>
+        <location filename="../qt/ui_material_editor.h" line="4304"/>
         <source>y:</source>
         <translation>y&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="671"/>
-        <location filename="../qt/ui_material_editor.h" line="3463"/>
+        <location filename="../qt/ui_material_editor.h" line="3470"/>
         <source>Coloring algorithm:</source>
         <translation>Algorithme de coloration&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="700"/>
-        <location filename="../qt/ui_material_editor.h" line="3468"/>
+        <location filename="../qt/ui_material_editor.h" line="3475"/>
         <source>&lt;p&gt;Offset applied to the fractal coloring palette. Shifts the color mapping along the palette, allowing fine-tuning of color distribution on the fractal surface. Used in combination with coloring speed and gradients.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Décalage appliqué à la palette de coloration de la fractale. Décale le plaquage de couleur le long de la palette, permettant d&apos;affiner la distribution des couleurs sur la surface de la fractale. Utilisé en combinaison avec la vitesse de coloration et les dégradés.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="731"/>
-        <location filename="../qt/ui_material_editor.h" line="3472"/>
+        <location filename="../qt/ui_material_editor.h" line="3479"/>
         <source>w:</source>
         <translation>w&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="757"/>
-        <location filename="../qt/ui_material_editor.h" line="3476"/>
+        <location filename="../qt/ui_material_editor.h" line="3483"/>
         <source>Orbit trap line
 direction vector:</source>
         <translation>Vecteur direction
@@ -13010,493 +13199,493 @@ de la ligne du piège orbital&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="767"/>
-        <location filename="../qt/ui_material_editor.h" line="3479"/>
+        <location filename="../qt/ui_material_editor.h" line="3486"/>
         <source>&lt;p&gt;When enabled, the w (4th) component of the orbit point takes part in the orbit trap coloring metric (length and dot products, minimum distance for the cross algorithm).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Quand activé, la composante w (4e) du point de l&apos;orbite participe à la métrique de coloration par piège orbital (longueurs et produits scalaires, distance minimale pour l&apos;algorithme de croix).&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="777"/>
-        <location filename="../qt/ui_material_editor.h" line="3482"/>
+        <location filename="../qt/ui_material_editor.h" line="3489"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;For backwards compatibility.  If enabled, OpenCL and Non-OpenCL modes will sometimes render different coloring.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pour la rétrocompatibilité. Si activé, les modes OpenCL et non-OpenCL rendront parfois une coloration différente.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="787"/>
-        <location filename="../qt/ui_material_editor.h" line="3485"/>
+        <location filename="../qt/ui_material_editor.h" line="3492"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Can be used for controlling the relative size of the three color components in the Hybrid Mode.&lt;/p&gt;&lt;p&gt;These controls can also be used for pre-V2.15 backwards compatibility&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Peut servir à contrôler la taille relative des trois composantes de couleur dans le mode hybride.&lt;/p&gt;&lt;p&gt;Ces contrôles peuvent aussi servir pour la rétrocompatibilité pré-V2.15&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="790"/>
-        <location filename="../qt/ui_material_editor.h" line="3487"/>
+        <location filename="../qt/ui_material_editor.h" line="3494"/>
         <source>Extra Hybrid Mode Co&amp;lor Options</source>
         <translation>Options de &amp;couleur supplémentaires du mode hybride</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="816"/>
-        <location filename="../qt/ui_material_editor.h" line="3488"/>
+        <location filename="../qt/ui_material_editor.h" line="3495"/>
         <source>Hybrid Mode Color</source>
         <translation>Couleur du mode hybride</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="836"/>
-        <location filename="../qt/ui_material_editor.h" line="3489"/>
+        <location filename="../qt/ui_material_editor.h" line="3496"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:400;&quot;&gt;radDivDe scale:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:400;&quot;&gt;radDivDe scale:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="843"/>
-        <location filename="../qt/ui_material_editor.h" line="3491"/>
+        <location filename="../qt/ui_material_editor.h" line="3498"/>
         <source>Multiplier of the radius/DE component (r/DE * 5000) in the Hybrid Mode coloring.</source>
         <translation>Multiplicateur de la composante radius/DE (r/DE * 5000) dans la coloration en mode hybride.</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="880"/>
-        <location filename="../qt/ui_material_editor.h" line="3495"/>
+        <location filename="../qt/ui_material_editor.h" line="3502"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:400;&quot;&gt;aux.color scale:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:400;&quot;&gt;aux.color scale:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="887"/>
-        <location filename="../qt/ui_material_editor.h" line="3497"/>
+        <location filename="../qt/ui_material_editor.h" line="3504"/>
         <source>Multiplier of the aux.color component (aux.color * 100) in the Hybrid Mode coloring.</source>
         <translation>Multiplicateur de la composante aux.color (aux.color * 100) dans la coloration en mode hybride.</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="918"/>
-        <location filename="../qt/ui_material_editor.h" line="3502"/>
+        <location filename="../qt/ui_material_editor.h" line="3509"/>
         <source>Multiplier of the orbit trap component (minimumR * 1000) in the Hybrid Mode coloring.</source>
         <translation>Multiplicateur de la composante du piège orbital (minimumR * 1000) dans la coloration en mode hybride.</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="955"/>
-        <location filename="../qt/ui_material_editor.h" line="3506"/>
+        <location filename="../qt/ui_material_editor.h" line="3513"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:400;&quot;&gt;orbit trap scale:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:400;&quot;&gt;échelle du piège orbital :&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="967"/>
-        <location filename="../qt/ui_material_editor.h" line="3508"/>
+        <location filename="../qt/ui_material_editor.h" line="3515"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;At Default Color_Speed the distance between two colors is 256. With these functions this distance = 1.0, e.g. a radius of 1.0 is one color step from the color at the origin. Similarly an addition of 1.0 = 256, cos period 1 =256.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;At the end of these functions, the colorValue is then multiplied by * 256.&lt;/p&gt;&lt;p&gt;Settings vary widely depending on such factors as fractal type &amp;amp; size, location and number of iterations.&lt;/p&gt;&lt;p&gt;Adjusting the color speed may be required.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;À la vitesse Color_Speed par défaut, la distance entre deux couleurs est 256. Avec ces fonctions cette distance = 1,0, p. ex. un rayon de 1,0 est un pas de couleur depuis la couleur à l&apos;origine. De même, une addition de 1,0 = 256, une période cosinus de 1 = 256.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;À la fin de ces fonctions, colorValue est ensuite multiplié par 256.&lt;/p&gt;&lt;p&gt;Les réglages varient beaucoup selon des facteurs tels que le type et la taille de la fractale, la localisation et le nombre d&apos;itérations.&lt;/p&gt;&lt;p&gt;Un réglage de la vitesse de couleur peut être nécessaire.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="970"/>
-        <location filename="../qt/ui_material_editor.h" line="3510"/>
+        <location filename="../qt/ui_material_editor.h" line="3517"/>
         <source>C&amp;olor by numbers</source>
         <translation>&amp;Couleur par nombres</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1005"/>
-        <location filename="../qt/ui_material_editor.h" line="3511"/>
+        <location filename="../qt/ui_material_editor.h" line="3518"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:400;&quot;&gt;initial colorValue:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:400;&quot;&gt;initial colorValue:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1018"/>
-        <location filename="../qt/ui_material_editor.h" line="3513"/>
+        <location filename="../qt/ui_material_editor.h" line="3520"/>
         <source>&lt;p&gt;Base colorValue for every point, added before the other components (1.0 = one whole color step at the default color speed).&lt;/p&gt;</source>
         <translation>&lt;p&gt;ColorValue de base pour chaque point, ajoutée avant les autres composantes (1,0 = un pas de couleur entier à la vitesse par défaut).&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1048"/>
-        <location filename="../qt/ui_material_editor.h" line="3518"/>
+        <location filename="../qt/ui_material_editor.h" line="3525"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&amp;quot;c&amp;quot; (aux.c) is the original coordinates of the point being iterated. These &amp;quot;c&amp;quot; functions, color the point domain before the fractal is iterated, e.g. assigning an Initial ColorValue (default,  all = 0.0.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&amp;quot;c&amp;quot; (aux.c) est la coordonnée d&apos;origine du point en cours d&apos;itération. Ces fonctions « c » colorent le domaine du point avant l&apos;itération de la fractale, p. ex. en assignant une Initial ColorValue (par défaut, tout = 0,0.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1051"/>
-        <location filename="../qt/ui_material_editor.h" line="3520"/>
+        <location filename="../qt/ui_material_editor.h" line="3527"/>
         <source>co&amp;lorValue Initial Conditions Components</source>
         <translation>&amp;Composantes des conditions initiales de colorValue</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1080"/>
-        <location filename="../qt/ui_material_editor.h" line="3522"/>
+        <location filename="../qt/ui_material_editor.h" line="3529"/>
         <source>&lt;p&gt;Adds the length of the starting point vector c (|c|), multiplied by its weight, to the colorValue.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Ajoute la longueur du vecteur de départ c (|c|), multipliée par son poids, à colorValue.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1090"/>
-        <location filename="../qt/ui_material_editor.h" line="3524"/>
+        <location filename="../qt/ui_material_editor.h" line="3531"/>
         <source>c radius * scale:</source>
         <translation>c radius * scale:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1097"/>
-        <location filename="../qt/ui_material_editor.h" line="3525"/>
+        <location filename="../qt/ui_material_editor.h" line="3532"/>
         <source>c.z * scale:</source>
         <translation>c.z * scale:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1104"/>
-        <location filename="../qt/ui_material_editor.h" line="3526"/>
+        <location filename="../qt/ui_material_editor.h" line="3533"/>
         <source>c.x * scale:</source>
         <translation>c.x * scale:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1111"/>
-        <location filename="../qt/ui_material_editor.h" line="3527"/>
+        <location filename="../qt/ui_material_editor.h" line="3534"/>
         <source>c.y * scale:</source>
         <translation>c.y * scale:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1118"/>
-        <location filename="../qt/ui_material_editor.h" line="3529"/>
+        <location filename="../qt/ui_material_editor.h" line="3536"/>
         <source>Weight of the c radius component: colorValue += |c| * weight.</source>
         <translation>Poids de la composante du rayon de c&#xa0;: colorValue += |c| * weight.</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1149"/>
-        <location filename="../qt/ui_material_editor.h" line="3534"/>
+        <location filename="../qt/ui_material_editor.h" line="3541"/>
         <source>color_cz = c.z * scale_z;  colorValue = color_cx + color_cy + color_cz.</source>
         <translation>color_cz = c.z * scale_z;  colorValue = color_cx + color_cy + color_cz.</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1180"/>
-        <location filename="../qt/ui_material_editor.h" line="3539"/>
+        <location filename="../qt/ui_material_editor.h" line="3546"/>
         <source>&lt;p&gt;Adds the scaled c.x, c.y and c.z components (original coordinates of the iterated point) to the colorValue.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Ajoute les composantes c.x, c.y et c.z mises à l&apos;échelle (coordonnées d&apos;origine du point itéré) à colorValue.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1190"/>
-        <location filename="../qt/ui_material_editor.h" line="3542"/>
+        <location filename="../qt/ui_material_editor.h" line="3549"/>
         <source>color_cy = c.y * scale_y;  colorValue = color_cx + color_cy + color_cz.</source>
         <translation>color_cy = c.y * scale_y;  colorValue = color_cx + color_cy + color_cz.</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1221"/>
-        <location filename="../qt/ui_material_editor.h" line="3547"/>
+        <location filename="../qt/ui_material_editor.h" line="3554"/>
         <source>color_cx = c.x * scale_x;  colorValue = color_cx + color_cy + color_cz.</source>
         <translation>color_cx = c.x * scale_x;  colorValue = color_cx + color_cy + color_cz.</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1254"/>
-        <location filename="../qt/ui_material_editor.h" line="3552"/>
+        <location filename="../qt/ui_material_editor.h" line="3559"/>
         <source>&lt;p&gt;Disables the abs() operation on the c coordinates before weighting (default: abs() is applied). With signed values the colorValue can cancel out, so it may need to be increased.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Désactive l&apos;opération abs() sur les coordonnées c avant la pondération (par défaut : abs() est appliquée). Avec des valeurs signées, colorValue peut s&apos;annuler, donc il faudra peut-être l&apos;augmenter.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1267"/>
-        <location filename="../qt/ui_material_editor.h" line="3554"/>
+        <location filename="../qt/ui_material_editor.h" line="3561"/>
         <source>Fractal Color Components</source>
         <translation>Composantes de couleur de la fractale</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1288"/>
-        <location filename="../qt/ui_material_editor.h" line="3556"/>
+        <location filename="../qt/ui_material_editor.h" line="3563"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;OrbitTrap weight  scales the colorValue input from the chosen Coloring Algorithm above (orbit traps). This allows blending of this input with other functions.&lt;/p&gt;&lt;p&gt;Initial minimumR is a separate limit set in the code  to control the size of this colorValue.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Le poids du piège orbital met à l&apos;échelle l&apos;entrée de colorValue provenant de l&apos;algorithme de coloration choisi ci-dessus (pièges orbitaux). Cela permet de mélanger cette entrée avec d&apos;autres fonctions.&lt;/p&gt;&lt;p&gt;minimumR initial est une limite distincte fixée dans le code pour contrôler la taille de ce colorValue.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1291"/>
-        <location filename="../qt/ui_material_editor.h" line="3558"/>
+        <location filename="../qt/ui_material_editor.h" line="3565"/>
         <source>Orbit trap com&amp;ponent</source>
         <translation>Composante du piège or&amp;bital</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1321"/>
-        <location filename="../qt/ui_material_editor.h" line="3559"/>
+        <location filename="../qt/ui_material_editor.h" line="3566"/>
         <source>weight of 19.5 = old default (minimumR * 5000)</source>
         <translation>un poids de 19,5 = ancienne valeur par défaut (minimumR * 5000)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1334"/>
-        <location filename="../qt/ui_material_editor.h" line="3560"/>
+        <location filename="../qt/ui_material_editor.h" line="3567"/>
         <source>weight of 3.9 = old hybrid default (minimumR * 1000)</source>
         <translation>un poids de 3,9 = ancienne valeur par défaut hybride (minimumR * 1000)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1352"/>
-        <location filename="../qt/ui_material_editor.h" line="3561"/>
+        <location filename="../qt/ui_material_editor.h" line="3568"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:400;&quot;&gt;orbit trap weight:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:400;&quot;&gt;poids du piège orbital :&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1365"/>
-        <location filename="../qt/ui_material_editor.h" line="3563"/>
+        <location filename="../qt/ui_material_editor.h" line="3570"/>
         <source>&lt;p&gt;Weight of the orbit trap component: colorValue += minimum orbit trap distance * weight. Weight 19.5 is equivalent to the old default (minimumR * 5000), 3.9 to the old hybrid default (minimumR * 1000).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Poids de la composante du piège orbital : colorValue += distance minimale du piège orbital * poids. Un poids de 19,5 équivaut à l&apos;ancienne valeur par défaut (minimumR * 5000), 3,9 à l&apos;ancienne valeur par défaut hybride (minimumR * 1000).&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1398"/>
-        <location filename="../qt/ui_material_editor.h" line="3568"/>
+        <location filename="../qt/ui_material_editor.h" line="3575"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;These components collect and update data with every iteration. &lt;/p&gt;&lt;p&gt;aux.color is what collects theXYZplane and radius components, as in the original Mandelbox UI: Coloring Parameters.&lt;/p&gt;&lt;p&gt;aux.colorHybrid is the input from some experimental color Transforms.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ces composantes collectent et mettent à jour les données à chaque itération. &lt;/p&gt;&lt;p&gt;aux.color est ce qui collecte les composantes XYZplan et rayon, comme dans l&apos;interface Mandelbox d&apos;origine : paramètres de coloration.&lt;/p&gt;&lt;p&gt;aux.colorHybrid est l&apos;entrée issue de certaines transformations de couleur expérimentales.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1401"/>
-        <location filename="../qt/ui_material_editor.h" line="3570"/>
+        <location filename="../qt/ui_material_editor.h" line="3577"/>
         <source>a&amp;uxillary color components</source>
         <translation>Composantes de couleur au&amp;xiliaires</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1431"/>
-        <location filename="../qt/ui_material_editor.h" line="3571"/>
+        <location filename="../qt/ui_material_editor.h" line="3578"/>
         <source>weight of 0.39 =  old hybrid default (aux.color * 100)</source>
         <translation>un poids de 0,39 = ancienne valeur par défaut hybride (aux.color * 100)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1449"/>
-        <location filename="../qt/ui_material_editor.h" line="3572"/>
+        <location filename="../qt/ui_material_editor.h" line="3579"/>
         <source>aux. color weight:</source>
         <translation>Poids de la couleur aux.&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1462"/>
-        <location filename="../qt/ui_material_editor.h" line="3574"/>
+        <location filename="../qt/ui_material_editor.h" line="3581"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use with fractals that have aux.color components. aux.color must be enabled on the formula UI.&lt;/p&gt;&lt;p&gt;These functions update a running colorValue total, every iteration (may result in localized cuts in the color)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;À utiliser avec des fractales ayant des composantes aux.color. aux.color doit être activé dans l&apos;interface de la formule.&lt;/p&gt;&lt;p&gt;Ces fonctions mettent à jour un total colorValue courant à chaque itération (peut produire des coupures localisées dans la couleur)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1493"/>
-        <location filename="../qt/ui_material_editor.h" line="3578"/>
+        <location filename="../qt/ui_material_editor.h" line="3585"/>
         <source>aux. color hybrid weight:</source>
         <translation>Poids de la couleur aux. hybride&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1506"/>
-        <location filename="../qt/ui_material_editor.h" line="3580"/>
+        <location filename="../qt/ui_material_editor.h" line="3587"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;For BETA transforms: trans_hybrid_color &amp;amp; trans_hybrid_color2.&lt;/p&gt;&lt;p&gt;Parameter controls weight of aux.colorHybrid values.&lt;/p&gt;&lt;p&gt;Assume these functions may not be backwards compatible in later releases.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pour les transformations BETA : trans_hybrid_color &amp;amp; trans_hybrid_color2.&lt;/p&gt;&lt;p&gt;Le paramètre contrôle le poids des valeurs aux.colorHybrid.&lt;/p&gt;&lt;p&gt;Partez du principe que ces fonctions peuvent ne pas être rétrocompatibles dans les versions ultérieures.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1536"/>
-        <location filename="../qt/ui_material_editor.h" line="3585"/>
+        <location filename="../qt/ui_material_editor.h" line="3592"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ColorValue is derived from the radius of the point at termination.&lt;/p&gt;&lt;p&gt;Radius derived changes in colorValue are often inside the fractal. Can use with pseudoKleinian type structures.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ColorValue est dérivé du rayon du point à la terminaison.&lt;/p&gt;&lt;p&gt;Les variations de colorValue dérivées du rayon se trouvent souvent à l&apos;intérieur de la fractale. Peut s&apos;utiliser avec des structures de type pseudoKleinian.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1539"/>
-        <location filename="../qt/ui_material_editor.h" line="3587"/>
+        <location filename="../qt/ui_material_editor.h" line="3594"/>
         <source>rad&amp;ius components</source>
         <translation>Composantes du &amp;rayon</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1563"/>
-        <location filename="../qt/ui_material_editor.h" line="3589"/>
+        <location filename="../qt/ui_material_editor.h" line="3596"/>
         <source>Divides the radius by 1e13 before weighting (useful for fractals with very large orbits).</source>
         <translation>Divise le rayon par 1e13 avant la pondération (utile pour les fractales à très grandes orbites).</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1573"/>
-        <location filename="../qt/ui_material_editor.h" line="3592"/>
+        <location filename="../qt/ui_material_editor.h" line="3599"/>
         <source>Squares the radius before weighting: rad = rad * rad.</source>
         <translation>Élève le rayon au carré avant la pondération&#xa0;: rad = rad * rad.</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1588"/>
-        <location filename="../qt/ui_material_editor.h" line="3595"/>
+        <location filename="../qt/ui_material_editor.h" line="3602"/>
         <source>&lt;p&gt;Weight of the radius component: colorValue += radius (at the end of the iterations) * weight.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Poids de la composante du rayon : colorValue += rayon (à la fin des itérations) * poids.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1619"/>
-        <location filename="../qt/ui_material_editor.h" line="3599"/>
+        <location filename="../qt/ui_material_editor.h" line="3606"/>
         <source>radius  * scale:</source>
         <translation>radius  * scale:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1631"/>
-        <location filename="../qt/ui_material_editor.h" line="3601"/>
+        <location filename="../qt/ui_material_editor.h" line="3608"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ColorValue is derived from the radius of the point divided by the DE value, at termination.&lt;/p&gt;&lt;p&gt;Radius derived changes in colorValue are often inside the fractal. Can use with pseudoKleinian type structures.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ColorValue est dérivé du rayon du point divisé par la valeur DE, à la terminaison.&lt;/p&gt;&lt;p&gt;Les variations de colorValue dérivées du rayon se trouvent souvent à l&apos;intérieur de la fractale. Peut s&apos;utiliser avec des structures de type pseudoKleinian.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1634"/>
-        <location filename="../qt/ui_material_editor.h" line="3603"/>
+        <location filename="../qt/ui_material_editor.h" line="3610"/>
         <source>rad&amp;ius / DE components</source>
         <translation>Composantes &amp;rayon / DE</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1664"/>
-        <location filename="../qt/ui_material_editor.h" line="3604"/>
+        <location filename="../qt/ui_material_editor.h" line="3611"/>
         <source>scale of 19.5 = old hybrid default ( r  * 5000) / DE )</source>
         <translation>une échelle de 19,5 = ancienne valeur par défaut hybride ( r  * 5000) / DE )</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1671"/>
-        <location filename="../qt/ui_material_editor.h" line="3606"/>
+        <location filename="../qt/ui_material_editor.h" line="3613"/>
         <source>Divides the radius by 1e13 before dividing it by the DE value.</source>
         <translation>Divise le rayon par 1e13 avant de le diviser par la valeur DE.</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1681"/>
-        <location filename="../qt/ui_material_editor.h" line="3609"/>
+        <location filename="../qt/ui_material_editor.h" line="3616"/>
         <source>Squares the radius before dividing it by the DE value.</source>
         <translation>Élève le rayon au carré avant de le diviser par la valeur DE.</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1696"/>
-        <location filename="../qt/ui_material_editor.h" line="3612"/>
+        <location filename="../qt/ui_material_editor.h" line="3619"/>
         <source>Weight of the radius/DE component: colorValue += (radius / DE) * weight.</source>
         <translation>Poids de la composante rayon/DE&#xa0;: colorValue += (radius / DE) * weight.</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1727"/>
-        <location filename="../qt/ui_material_editor.h" line="3616"/>
+        <location filename="../qt/ui_material_editor.h" line="3623"/>
         <source>radius  / DE  * scale</source>
         <translation>radius  / DE  * scale</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1739"/>
-        <location filename="../qt/ui_material_editor.h" line="3618"/>
+        <location filename="../qt/ui_material_editor.h" line="3625"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ColorValue is derived from the coordinates of the point at termination&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ColorValue est dérivé des coordonnées du point à la terminaison&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1742"/>
-        <location filename="../qt/ui_material_editor.h" line="3620"/>
+        <location filename="../qt/ui_material_editor.h" line="3627"/>
         <source>xyz &amp;bias</source>
         <translation>Biais &amp;xyz</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1766"/>
-        <location filename="../qt/ui_material_editor.h" line="3622"/>
+        <location filename="../qt/ui_material_editor.h" line="3629"/>
         <source>&lt;p&gt;Divides the z coordinates by 1e13 before weighting (useful for fractals with very large orbits).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Divise les coordonnées z par 1e13 avant la pondération (utile pour les fractales à très grandes orbites).&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1781"/>
-        <location filename="../qt/ui_material_editor.h" line="3625"/>
+        <location filename="../qt/ui_material_editor.h" line="3632"/>
         <source>Squares the z.x component after scaling: z.x = z.x * z.x.</source>
         <translation>Élève la composante z.x au carré après la mise à l&apos;échelle&#xa0;: z.x = z.x * z.x.</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1791"/>
-        <location filename="../qt/ui_material_editor.h" line="3628"/>
+        <location filename="../qt/ui_material_editor.h" line="3635"/>
         <source>Squares the z.z component after scaling: z.z = z.z * z.z.</source>
         <translation>Élève la composante z.z au carré après la mise à l&apos;échelle&#xa0;: z.z = z.z * z.z.</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1801"/>
-        <location filename="../qt/ui_material_editor.h" line="3630"/>
+        <location filename="../qt/ui_material_editor.h" line="3637"/>
         <source>z.z * scale:</source>
         <translation>z.z * scale:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1814"/>
-        <location filename="../qt/ui_material_editor.h" line="3632"/>
+        <location filename="../qt/ui_material_editor.h" line="3639"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;color_y  = z.y   *  scale_y ;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;colorValue = color_x + color_y + color_z;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;color_y  = z.y   *  scale_y ;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;colorValue = color_x + color_y + color_z;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1845"/>
-        <location filename="../qt/ui_material_editor.h" line="3637"/>
+        <location filename="../qt/ui_material_editor.h" line="3644"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;colorValue *= (1.0 + ( i * scale));&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;colorValue *= (1.0 + ( i * scale));&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1870"/>
-        <location filename="../qt/ui_material_editor.h" line="3642"/>
+        <location filename="../qt/ui_material_editor.h" line="3649"/>
         <source>Squares the z.y component after scaling: z.y = z.y * z.y.</source>
         <translation>Élève la composante z.y au carré après la mise à l&apos;échelle&#xa0;: z.y = z.y * z.y.</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1880"/>
-        <location filename="../qt/ui_material_editor.h" line="3644"/>
+        <location filename="../qt/ui_material_editor.h" line="3651"/>
         <source>iter scale :</source>
         <translation>iter scale :</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1887"/>
-        <location filename="../qt/ui_material_editor.h" line="3645"/>
+        <location filename="../qt/ui_material_editor.h" line="3652"/>
         <source>z.y * scale:</source>
         <translation>z.y * scale:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1900"/>
-        <location filename="../qt/ui_material_editor.h" line="3647"/>
+        <location filename="../qt/ui_material_editor.h" line="3654"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;color_x  = z.x   *  scale_x ;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;colorValue = color_x + color_y + color_z;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;color_x  = z.x   *  scale_x ;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;colorValue = color_x + color_y + color_z;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1925"/>
-        <location filename="../qt/ui_material_editor.h" line="3651"/>
+        <location filename="../qt/ui_material_editor.h" line="3658"/>
         <source>sqrd</source>
         <translation>sqrd</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1938"/>
-        <location filename="../qt/ui_material_editor.h" line="3653"/>
+        <location filename="../qt/ui_material_editor.h" line="3660"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;color_z  = z.z   *  scale_z ;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;colorValue = color_x + color_y + color_z;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;color_z  = z.z   *  scale_z ;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;colorValue = color_x + color_y + color_z;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1963"/>
-        <location filename="../qt/ui_material_editor.h" line="3657"/>
+        <location filename="../qt/ui_material_editor.h" line="3664"/>
         <source>z.x * scale:</source>
         <translation>z.x * scale:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1972"/>
-        <location filename="../qt/ui_material_editor.h" line="3659"/>
+        <location filename="../qt/ui_material_editor.h" line="3666"/>
         <source>&lt;p&gt;Disables the abs() operation on the z coordinates before weighting (default: abs() is applied). With signed values the colorValue can cancel out, so it may need to be increased.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Désactive l&apos;opération abs() sur les coordonnées z avant la pondération (par défaut : abs() est appliquée). Avec des valeurs signées, colorValue peut s&apos;annuler, donc il faudra peut-être l&apos;augmenter.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1985"/>
-        <location filename="../qt/ui_material_editor.h" line="3662"/>
+        <location filename="../qt/ui_material_editor.h" line="3669"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;As these functions are simply iteration based, they will produce sharp changes in color based on the iteration count at termination.&lt;/p&gt;&lt;p&gt;Adjusting the color speed may be required, depending on the size of the fractal and location.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Comme ces fonctions sont simplement basées sur l&apos;itération, elles produiront des changements brusques de couleur selon le nombre d&apos;itérations à la terminaison.&lt;/p&gt;&lt;p&gt;Un réglage de la vitesse de couleur peut être nécessaire, selon la taille de la fractale et sa localisation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="1988"/>
-        <location filename="../qt/ui_material_editor.h" line="3664"/>
+        <location filename="../qt/ui_material_editor.h" line="3671"/>
         <source>color&amp;Value iteration components</source>
         <translation>&amp;Composantes d&apos;itération de colorValue</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2017"/>
-        <location filename="../qt/ui_material_editor.h" line="3666"/>
+        <location filename="../qt/ui_material_editor.h" line="3673"/>
         <source>&lt;p&gt;Enables the iteration addition: colorValue += scale * (iteration - startIteration) for points that terminate after the start iteration.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Active l&apos;addition d&apos;itération : colorValue += scale * (iteration - startIteration) pour les points qui terminent après l&apos;itération de départ.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2033"/>
-        <location filename="../qt/ui_material_editor.h" line="3669"/>
+        <location filename="../qt/ui_material_editor.h" line="3676"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;colorValue += addValue * ( i - startIter);&lt;/p&gt;&lt;p&gt;An addValue of 1.0 equals one whole color step along the palette, at default color speed of 1.0.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;colorValue += addValue * ( i - startIter);&lt;/p&gt;&lt;p&gt;Une valeur addValue de 1,0 correspond à un pas de couleur entier le long de la palette, à la vitesse de couleur par défaut de 1,0.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2058"/>
-        <location filename="../qt/ui_material_editor.h" line="3674"/>
+        <location filename="../qt/ui_material_editor.h" line="3681"/>
         <source>&lt;p&gt;Enables the iteration scaling: colorValue *= 1 + scale * (iteration - startIteration). Needs another component supplying a range of colorValues.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Active la mise à l&apos;échelle d&apos;itération : colorValue *= 1 + scale * (iteration - startIteration). Nécessite une autre composante fournissant une plage de colorValues.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2068"/>
-        <location filename="../qt/ui_material_editor.h" line="3677"/>
+        <location filename="../qt/ui_material_editor.h" line="3684"/>
         <source>Iteration number at which the iteration based add and scale functions start to be used.</source>
         <translation>Numéro d&apos;itération à partir duquel les fonctions d&apos;ajout et d&apos;échelle basées sur l&apos;itération commencent à être utilisées.</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2090"/>
-        <location filename="../qt/ui_material_editor.h" line="3680"/>
+        <location filename="../qt/ui_material_editor.h" line="3687"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;colorValue *=  1.0 +   ( scale * ( i  -  startIter));&lt;/p&gt;&lt;p&gt;This function will not work on its own, it always needs some other component supplying a range of colorValues.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;colorValue *=  1.0 +   ( scale * ( i  -  startIter));&lt;/p&gt;&lt;p&gt;Cette fonction ne fonctionnera pas seule, elle a toujours besoin d&apos;une autre composante fournissant une plage de colorValues.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2115"/>
-        <location filename="../qt/ui_material_editor.h" line="3684"/>
+        <location filename="../qt/ui_material_editor.h" line="3691"/>
         <source>start function at iteration:</source>
         <translation>démarrer la fonction à l&apos;itération&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2130"/>
-        <location filename="../qt/ui_material_editor.h" line="3685"/>
+        <location filename="../qt/ui_material_editor.h" line="3692"/>
         <source>Final ColorValue Controls</source>
         <translation>Contrôles finaux de ColorValue</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2148"/>
-        <location filename="../qt/ui_material_editor.h" line="3687"/>
+        <location filename="../qt/ui_material_editor.h" line="3694"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;These options deform the Final ColorValues derived from the previous functions.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ces options déforment les ColorValues finaux dérivés des fonctions précédentes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2151"/>
-        <location filename="../qt/ui_material_editor.h" line="3689"/>
+        <location filename="../qt/ui_material_editor.h" line="3696"/>
         <source>Palette deformin&amp;g options</source>
         <translation>Options de &amp;déformation de la palette</translation>
     </message>
@@ -13504,39 +13693,39 @@ de la ligne du piège orbital&#xa0;:</translation>
         <location filename="../qt/material_editor.ui" line="2175"/>
         <location filename="../qt/material_editor.ui" line="2326"/>
         <location filename="../qt/material_editor.ui" line="2439"/>
-        <location filename="../qt/ui_material_editor.h" line="3691"/>
-        <location filename="../qt/ui_material_editor.h" line="3713"/>
-        <location filename="../qt/ui_material_editor.h" line="3729"/>
+        <location filename="../qt/ui_material_editor.h" line="3698"/>
+        <location filename="../qt/ui_material_editor.h" line="3720"/>
+        <location filename="../qt/ui_material_editor.h" line="3736"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Function produces an addition to the ColorValues based on its current value.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La fonction produit une addition aux ColorValues basée sur sa valeur actuelle.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2178"/>
-        <location filename="../qt/ui_material_editor.h" line="3693"/>
+        <location filename="../qt/ui_material_editor.h" line="3700"/>
         <source>addition curv&amp;e function</source>
         <translation>fonction de &amp;courbe additive</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2207"/>
-        <location filename="../qt/ui_material_editor.h" line="3695"/>
+        <location filename="../qt/ui_material_editor.h" line="3702"/>
         <source>&lt;p&gt;Controls how fast the addition curve approaches its maximum (bigger values produce a wider, smoother transition).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Contrôle la vitesse à laquelle la courbe additive approche son maximum (des valeurs plus grandes produisent une transition plus large et plus douce).&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2238"/>
-        <location filename="../qt/ui_material_editor.h" line="3699"/>
+        <location filename="../qt/ui_material_editor.h" line="3706"/>
         <source>spread factor:</source>
         <translation>facteur de dispersion&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2245"/>
-        <location filename="../qt/ui_material_editor.h" line="3700"/>
+        <location filename="../qt/ui_material_editor.h" line="3707"/>
         <source>maximum add:</source>
         <translation>ajout maximal&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2252"/>
-        <location filename="../qt/ui_material_editor.h" line="3702"/>
+        <location filename="../qt/ui_material_editor.h" line="3709"/>
         <source>colorValue threshold above which the addition curve starts to act.</source>
         <translation>seuil de colorValue au-delà duquel la courbe additive commence à agir.</translation>
     </message>
@@ -13544,129 +13733,129 @@ de la ligne du piège orbital&#xa0;:</translation>
         <location filename="../qt/material_editor.ui" line="2283"/>
         <location filename="../qt/material_editor.ui" line="2365"/>
         <location filename="../qt/material_editor.ui" line="2547"/>
-        <location filename="../qt/ui_material_editor.h" line="3706"/>
-        <location filename="../qt/ui_material_editor.h" line="3717"/>
-        <location filename="../qt/ui_material_editor.h" line="3744"/>
+        <location filename="../qt/ui_material_editor.h" line="3713"/>
+        <location filename="../qt/ui_material_editor.h" line="3724"/>
+        <location filename="../qt/ui_material_editor.h" line="3751"/>
         <source>start value:</source>
         <translation>valeur de départ&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2290"/>
-        <location filename="../qt/ui_material_editor.h" line="3708"/>
+        <location filename="../qt/ui_material_editor.h" line="3715"/>
         <source>&lt;p&gt;Maximum value added to the colorValue by the curve (approached when colorValue grows far above the start value).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Valeur maximale ajoutée à colorValue par la courbe (atteinte quand colorValue dépasse largement la valeur de départ).&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2329"/>
-        <location filename="../qt/ui_material_editor.h" line="3715"/>
+        <location filename="../qt/ui_material_editor.h" line="3722"/>
         <source>paraboli&amp;c function</source>
         <translation>fonction &amp;parabolique</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2358"/>
-        <location filename="../qt/ui_material_editor.h" line="3716"/>
+        <location filename="../qt/ui_material_editor.h" line="3723"/>
         <source>parab scale:</source>
         <translation>échelle parabolique&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2372"/>
-        <location filename="../qt/ui_material_editor.h" line="3719"/>
+        <location filename="../qt/ui_material_editor.h" line="3726"/>
         <source>&lt;p&gt;colorValue threshold above which the parabolic function is applied. Note: currently the formula subtracts the trig function start value as the offset.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Seuil de colorValue au-delà duquel la fonction parabolique est appliquée. Remarque : actuellement la formule soustrait la valeur de départ de la fonction trigonométrique comme décalage.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2403"/>
-        <location filename="../qt/ui_material_editor.h" line="3724"/>
+        <location filename="../qt/ui_material_editor.h" line="3731"/>
         <source>Multiplier of the parabolic term added to the colorValue.</source>
         <translation>Multiplicateur du terme parabolique ajouté à colorValue.</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2442"/>
-        <location filename="../qt/ui_material_editor.h" line="3731"/>
+        <location filename="../qt/ui_material_editor.h" line="3738"/>
         <source>t&amp;rig function</source>
         <translation>fonction &amp;trigonométrique</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2471"/>
-        <location filename="../qt/ui_material_editor.h" line="3733"/>
+        <location filename="../qt/ui_material_editor.h" line="3740"/>
         <source>Amplitude of the cosine wave added to the colorValue.</source>
         <translation>Amplitude de l&apos;onde cosinus ajoutée à colorValue.</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2502"/>
-        <location filename="../qt/ui_material_editor.h" line="3737"/>
+        <location filename="../qt/ui_material_editor.h" line="3744"/>
         <source>cosine add:</source>
         <translation>ajout cosinus&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2509"/>
-        <location filename="../qt/ui_material_editor.h" line="3738"/>
+        <location filename="../qt/ui_material_editor.h" line="3745"/>
         <source>cosine period:</source>
         <translation>période du cosinus&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2516"/>
-        <location filename="../qt/ui_material_editor.h" line="3740"/>
+        <location filename="../qt/ui_material_editor.h" line="3747"/>
         <source>&lt;p&gt;colorValue threshold above which the trigonometric function starts; it is also used as the phase offset of the wave.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Seuil de colorValue au-delà duquel la fonction trigonométrique démarre ; il sert aussi de décalage de phase de l&apos;onde.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2554"/>
-        <location filename="../qt/ui_material_editor.h" line="3746"/>
+        <location filename="../qt/ui_material_editor.h" line="3753"/>
         <source>Period of the cosine wave in colorValue units (1.0 = 256 palette colors).</source>
         <translation>Période de l&apos;onde cosinus en unités colorValue (1,0 = 256 couleurs de la palette).</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2595"/>
-        <location filename="../qt/ui_material_editor.h" line="3751"/>
+        <location filename="../qt/ui_material_editor.h" line="3758"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Function rounds adjacent colorValues to produces solid color bands (i.e. no transitions between colors.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La fonction arrondit les colorValues adjacents pour produire des bandes de couleur pleines (c.-à-d. pas de transition entre les couleurs.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2598"/>
-        <location filename="../qt/ui_material_editor.h" line="3753"/>
+        <location filename="../qt/ui_material_editor.h" line="3760"/>
         <source>roun&amp;d</source>
         <translation>&amp;Arrondi</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2627"/>
-        <location filename="../qt/ui_material_editor.h" line="3755"/>
+        <location filename="../qt/ui_material_editor.h" line="3762"/>
         <source>&lt;p&gt;&lt;b&gt;Quantization step of the round function:&lt;/b&gt; colorValue is divided by it, rounded to the nearest integer and multiplied back, producing flat color bands.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Pas de quantification de la fonction d&apos;arrondi :&lt;/b&gt; colorValue est divisé par elle, arrondi à l&apos;entier le plus proche et multiplié en retour, produisant des bandes de couleur plates.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2658"/>
-        <location filename="../qt/ui_material_editor.h" line="3759"/>
+        <location filename="../qt/ui_material_editor.h" line="3766"/>
         <source>round scale</source>
         <translation>échelle d&apos;arrondi</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2677"/>
-        <location filename="../qt/ui_material_editor.h" line="3760"/>
+        <location filename="../qt/ui_material_editor.h" line="3767"/>
         <source>min colorValue</source>
         <translation>colorValue min</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2690"/>
-        <location filename="../qt/ui_material_editor.h" line="3762"/>
+        <location filename="../qt/ui_material_editor.h" line="3769"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Limit of minimum colorValue (units are still 1.0 = 256 colorValue units).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Limite du colorValue minimal (les unités restent 1,0 = 256 unités de colorValue).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2715"/>
-        <location filename="../qt/ui_material_editor.h" line="3766"/>
+        <location filename="../qt/ui_material_editor.h" line="3773"/>
         <source>max colorValue</source>
         <translation>colorValue max</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2728"/>
-        <location filename="../qt/ui_material_editor.h" line="3768"/>
+        <location filename="../qt/ui_material_editor.h" line="3775"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Limit of maximum colorValue (units are still 1.0 = 256 colorValue units).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Limite du colorValue maximal (les unités restent 1,0 = 256 unités de colorValue).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2796"/>
-        <location filename="../qt/ui_material_editor.h" line="3774"/>
+        <location filename="../qt/ui_material_editor.h" line="3781"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of the object&apos;s surface . This color is used when &apos;Use colors from palette&apos; is disabled or when the material is to be applied to a non-fractal object.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Couleur de la surface de l&apos;objet. Cette couleur est utilisée lorsque « Utiliser les couleurs de la palette » est désactivé ou lorsque le matériau est appliqué à un objet non fractal.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -13674,33 +13863,33 @@ de la ligne du piège orbital&#xa0;:</translation>
         <location filename="../qt/material_editor.ui" line="2799"/>
         <location filename="../qt/material_editor.ui" line="3094"/>
         <location filename="../qt/material_editor.ui" line="3730"/>
-        <location filename="../qt/material_editor.ui" line="4052"/>
-        <location filename="../qt/material_editor.ui" line="4328"/>
-        <location filename="../qt/material_editor.ui" line="4386"/>
-        <location filename="../qt/ui_material_editor.h" line="3776"/>
-        <location filename="../qt/ui_material_editor.h" line="3819"/>
-        <location filename="../qt/ui_material_editor.h" line="3909"/>
-        <location filename="../qt/ui_material_editor.h" line="3960"/>
-        <location filename="../qt/ui_material_editor.h" line="4005"/>
-        <location filename="../qt/ui_material_editor.h" line="4018"/>
+        <location filename="../qt/material_editor.ui" line="4062"/>
+        <location filename="../qt/material_editor.ui" line="4338"/>
+        <location filename="../qt/material_editor.ui" line="4396"/>
+        <location filename="../qt/ui_material_editor.h" line="3783"/>
+        <location filename="../qt/ui_material_editor.h" line="3826"/>
+        <location filename="../qt/ui_material_editor.h" line="3916"/>
+        <location filename="../qt/ui_material_editor.h" line="3971"/>
+        <location filename="../qt/ui_material_editor.h" line="4016"/>
+        <location filename="../qt/ui_material_editor.h" line="4029"/>
         <source>PushButton</source>
         <translation>PushButton</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2806"/>
-        <location filename="../qt/ui_material_editor.h" line="3777"/>
+        <location filename="../qt/ui_material_editor.h" line="3784"/>
         <source>Single color:</source>
         <translation>Couleur unique&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2815"/>
-        <location filename="../qt/ui_material_editor.h" line="3779"/>
+        <location filename="../qt/ui_material_editor.h" line="3786"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use image file as color texture.&lt;/p&gt;&lt;p&gt;Color texture is mixed with &apos;Single Color&apos; (if palette is off) or &apos;Palette&apos; (if palette is on). &lt;/p&gt;&lt;p&gt;example:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - color texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Utiliser un fichier image comme texture de couleur.&lt;/p&gt;&lt;p&gt;La texture de couleur est mélangée avec la « couleur unique » (si la palette est désactivée) ou la « palette » (si la palette est activée). &lt;/p&gt;&lt;p&gt;example:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - color texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2818"/>
-        <location filename="../qt/ui_material_editor.h" line="3781"/>
+        <location filename="../qt/ui_material_editor.h" line="3788"/>
         <source>Use color texture from an &amp;image</source>
         <translation>Utiliser une texture de couleur depuis une &amp;image</translation>
     </message>
@@ -13708,13 +13897,13 @@ de la ligne du piège orbital&#xa0;:</translation>
         <location filename="../qt/material_editor.ui" line="2847"/>
         <location filename="../qt/material_editor.ui" line="3483"/>
         <location filename="../qt/material_editor.ui" line="3806"/>
-        <location filename="../qt/material_editor.ui" line="4135"/>
-        <location filename="../qt/material_editor.ui" line="4965"/>
-        <location filename="../qt/ui_material_editor.h" line="3782"/>
-        <location filename="../qt/ui_material_editor.h" line="3872"/>
-        <location filename="../qt/ui_material_editor.h" line="3920"/>
-        <location filename="../qt/ui_material_editor.h" line="3972"/>
-        <location filename="../qt/ui_material_editor.h" line="4110"/>
+        <location filename="../qt/material_editor.ui" line="4145"/>
+        <location filename="../qt/material_editor.ui" line="4975"/>
+        <location filename="../qt/ui_material_editor.h" line="3789"/>
+        <location filename="../qt/ui_material_editor.h" line="3879"/>
+        <location filename="../qt/ui_material_editor.h" line="3927"/>
+        <location filename="../qt/ui_material_editor.h" line="3983"/>
+        <location filename="../qt/ui_material_editor.h" line="4121"/>
         <source>Texture intensity:</source>
         <translation>Intensité de la texture&#xa0;:</translation>
     </message>
@@ -13722,927 +13911,939 @@ de la ligne du piège orbital&#xa0;:</translation>
         <location filename="../qt/material_editor.ui" line="2854"/>
         <location filename="../qt/material_editor.ui" line="3490"/>
         <location filename="../qt/material_editor.ui" line="3813"/>
-        <location filename="../qt/material_editor.ui" line="4142"/>
-        <location filename="../qt/material_editor.ui" line="4492"/>
-        <location filename="../qt/material_editor.ui" line="4597"/>
-        <location filename="../qt/material_editor.ui" line="4972"/>
-        <location filename="../qt/material_editor.ui" line="5057"/>
-        <location filename="../qt/material_editor.ui" line="5155"/>
-        <location filename="../qt/ui_material_editor.h" line="3783"/>
-        <location filename="../qt/ui_material_editor.h" line="3873"/>
-        <location filename="../qt/ui_material_editor.h" line="3921"/>
-        <location filename="../qt/ui_material_editor.h" line="3973"/>
-        <location filename="../qt/ui_material_editor.h" line="4035"/>
-        <location filename="../qt/ui_material_editor.h" line="4052"/>
-        <location filename="../qt/ui_material_editor.h" line="4111"/>
-        <location filename="../qt/ui_material_editor.h" line="4125"/>
-        <location filename="../qt/ui_material_editor.h" line="4146"/>
+        <location filename="../qt/material_editor.ui" line="4152"/>
+        <location filename="../qt/material_editor.ui" line="4502"/>
+        <location filename="../qt/material_editor.ui" line="4607"/>
+        <location filename="../qt/material_editor.ui" line="4982"/>
+        <location filename="../qt/material_editor.ui" line="5067"/>
+        <location filename="../qt/material_editor.ui" line="5165"/>
+        <location filename="../qt/ui_material_editor.h" line="3790"/>
+        <location filename="../qt/ui_material_editor.h" line="3880"/>
+        <location filename="../qt/ui_material_editor.h" line="3928"/>
+        <location filename="../qt/ui_material_editor.h" line="3984"/>
+        <location filename="../qt/ui_material_editor.h" line="4046"/>
+        <location filename="../qt/ui_material_editor.h" line="4063"/>
+        <location filename="../qt/ui_material_editor.h" line="4122"/>
+        <location filename="../qt/ui_material_editor.h" line="4136"/>
+        <location filename="../qt/ui_material_editor.h" line="4157"/>
         <source>Texture path:</source>
         <translation>Chemin de la texture&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2867"/>
-        <location filename="../qt/ui_material_editor.h" line="3785"/>
+        <location filename="../qt/ui_material_editor.h" line="3792"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Path to image with color texture&lt;/p&gt;&lt;p&gt;To use animated textures (image sequences), replace numbers by &apos;%&apos; symbol. Example: If sequence of images is as showed below: &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Then use following file name: texture%%%%.jpg&lt;br/&gt;This tells the program to treat this as not a single image but as a sequence of images with 4 digit index.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Chemin de l&apos;image avec la texture de couleur&lt;/p&gt;&lt;p&gt;Pour utiliser des textures animées (séquences d&apos;images), remplacez les chiffres par le symbole &apos;%&apos;. Exemple : si la séquence d&apos;images est comme montré ci-dessous : &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Ensuite, utilisez le nom de fichier suivant : texture%%%%.jpg&lt;br/&gt;Cela indique au programme de traiter ceci non pas comme une seule image mais comme une séquence d&apos;images avec un index à 4 chiffres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2880"/>
-        <location filename="../qt/ui_material_editor.h" line="3788"/>
+        <location filename="../qt/ui_material_editor.h" line="3795"/>
         <source>&lt;p&gt;Adjusts the influence of the loaded color texture on the material&apos;s surface color. A value of 0 uses only the base color; a value of 1 uses only the texture. Intermediate values blend between the two.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Ajuste l&apos;influence de la texture de couleur chargée sur la couleur de surface du matériau. Une valeur de 0 n&apos;utilise que la couleur de base ; une valeur de 1 n&apos;utilise que la texture. Les valeurs intermédiaires mélangent les deux.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2907"/>
-        <location filename="../qt/ui_material_editor.h" line="3793"/>
+        <location filename="../qt/ui_material_editor.h" line="3800"/>
         <source>&lt;p&gt;Applies the Perlin noise pattern to the surface color. Requires the main &apos;&lt;i&gt;Perlin noise&lt;/i&gt;&apos; option to be enabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Applique le motif de bruit de Perlin à la couleur de surface. Nécessite l&apos;option principale «&lt;i&gt;Bruit de Perlin&lt;/i&gt; option d&apos;être activée.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2910"/>
-        <location filename="../qt/ui_material_editor.h" line="3795"/>
+        <location filename="../qt/ui_material_editor.h" line="3802"/>
         <source>Use perlin noise for color</source>
         <translation>Utiliser du bruit de Perlin pour la couleur</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2943"/>
-        <location filename="../qt/ui_material_editor.h" line="3797"/>
+        <location filename="../qt/ui_material_editor.h" line="3804"/>
         <source>&lt;p&gt;Strength of the Perlin noise influence on the surface color (0 = no effect, 1 = the noise fully modulates the color). When the &apos;&lt;i&gt;Surface color&lt;/i&gt;&apos; gradient is enabled, the gradient is sampled along the noise value.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Force de l&apos;influence du bruit de Perlin sur la couleur de surface (0 = aucun effet, 1 = le bruit module entièrement la couleur). Lorsque le «&lt;i&gt;Couleur de surface&lt;/i&gt; dégradé est activé, le dégradé est échantillonné selon la valeur du bruit.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2968"/>
-        <location filename="../qt/material_editor.ui" line="3927"/>
-        <location filename="../qt/material_editor.ui" line="4256"/>
-        <location filename="../qt/material_editor.ui" line="5217"/>
-        <location filename="../qt/ui_material_editor.h" line="3801"/>
-        <location filename="../qt/ui_material_editor.h" line="3939"/>
-        <location filename="../qt/ui_material_editor.h" line="3991"/>
-        <location filename="../qt/ui_material_editor.h" line="4157"/>
+        <location filename="../qt/material_editor.ui" line="3937"/>
+        <location filename="../qt/material_editor.ui" line="4266"/>
+        <location filename="../qt/material_editor.ui" line="5227"/>
+        <location filename="../qt/ui_material_editor.h" line="3808"/>
+        <location filename="../qt/ui_material_editor.h" line="3950"/>
+        <location filename="../qt/ui_material_editor.h" line="4002"/>
+        <location filename="../qt/ui_material_editor.h" line="4168"/>
         <source>intensity</source>
         <translation>intensité</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2975"/>
-        <location filename="../qt/ui_material_editor.h" line="3803"/>
+        <location filename="../qt/ui_material_editor.h" line="3810"/>
         <source>Inverts the noise value (1 - value) before applying it to the surface color.</source>
         <translation>Inverse la valeur du bruit (1 - value) avant de l&apos;appliquer à la couleur de surface.</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2978"/>
-        <location filename="../qt/material_editor.ui" line="3937"/>
-        <location filename="../qt/material_editor.ui" line="4266"/>
-        <location filename="../qt/material_editor.ui" line="4743"/>
-        <location filename="../qt/material_editor.ui" line="4838"/>
-        <location filename="../qt/material_editor.ui" line="5227"/>
-        <location filename="../qt/ui_material_editor.h" line="3805"/>
-        <location filename="../qt/ui_material_editor.h" line="3943"/>
-        <location filename="../qt/ui_material_editor.h" line="3995"/>
-        <location filename="../qt/ui_material_editor.h" line="4077"/>
-        <location filename="../qt/ui_material_editor.h" line="4093"/>
-        <location filename="../qt/ui_material_editor.h" line="4161"/>
+        <location filename="../qt/material_editor.ui" line="3947"/>
+        <location filename="../qt/material_editor.ui" line="4276"/>
+        <location filename="../qt/material_editor.ui" line="4753"/>
+        <location filename="../qt/material_editor.ui" line="4848"/>
+        <location filename="../qt/material_editor.ui" line="5237"/>
+        <location filename="../qt/ui_material_editor.h" line="3812"/>
+        <location filename="../qt/ui_material_editor.h" line="3954"/>
+        <location filename="../qt/ui_material_editor.h" line="4006"/>
+        <location filename="../qt/ui_material_editor.h" line="4088"/>
+        <location filename="../qt/ui_material_editor.h" line="4104"/>
+        <location filename="../qt/ui_material_editor.h" line="4172"/>
         <source>invert</source>
         <translation>inverser</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="2991"/>
-        <location filename="../qt/ui_material_editor.h" line="3806"/>
+        <location filename="../qt/ui_material_editor.h" line="3813"/>
         <source>Shading</source>
         <translation>Ombrage</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3009"/>
-        <location filename="../qt/ui_material_editor.h" line="3807"/>
+        <location filename="../qt/ui_material_editor.h" line="3814"/>
         <source>(effect of angle of incidence of light)</source>
         <translation>(effet de l&apos;angle d&apos;incidence de la lumière)</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3018"/>
-        <location filename="../qt/ui_material_editor.h" line="3808"/>
+        <location filename="../qt/ui_material_editor.h" line="3815"/>
         <source>Shading:</source>
         <translation>Ombrage&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3031"/>
-        <location filename="../qt/ui_material_editor.h" line="3810"/>
+        <location filename="../qt/ui_material_editor.h" line="3817"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;angle of incidence effects intensity&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;shading 0.0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;shading 1.0 &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - shading 0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - shading 1.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;les effets de l&apos;angle d&apos;incidence sur l&apos;intensité&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;ombrage 0,0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;ombrage 1,0 &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - shading 0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - shading 1.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3058"/>
-        <location filename="../qt/ui_material_editor.h" line="3814"/>
+        <location filename="../qt/ui_material_editor.h" line="3821"/>
         <source>Specular highlight</source>
         <translation>Reflet spéculaire</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3078"/>
-        <location filename="../qt/ui_material_editor.h" line="3815"/>
+        <location filename="../qt/ui_material_editor.h" line="3822"/>
         <source>Specular highlight color:</source>
         <translation>Couleur du reflet spéculaire&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3091"/>
-        <location filename="../qt/ui_material_editor.h" line="3817"/>
+        <location filename="../qt/ui_material_editor.h" line="3824"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of specular highlights&lt;/p&gt;&lt;p&gt;example:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - specular highlight color.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Couleur des reflets spéculaires&lt;/p&gt;&lt;p&gt;example:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - specular highlight color.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3103"/>
-        <location filename="../qt/ui_material_editor.h" line="3821"/>
+        <location filename="../qt/ui_material_editor.h" line="3828"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Plastic specular reflection has color defined by &lt;span style=&quot; font-style:italic;&quot;&gt;Specular highlight color&lt;/span&gt; and depends on light source color. Surface color doesn&apos;t affect specular reflection color.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La réflexion spéculaire plastique a une couleur définie par &lt;span style=&quot; font-style:italic;&quot;&gt;Couleur du reflet spéculaire&lt;/span&gt; et dépend de la couleur de la source lumineuse. La couleur de surface n&apos;affecte pas la couleur de la réflexion spéculaire.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3106"/>
-        <location filename="../qt/ui_material_editor.h" line="3823"/>
+        <location filename="../qt/ui_material_editor.h" line="3830"/>
         <source>Plastic specular reflection</source>
         <translation>Réflexion spéculaire plastique</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3141"/>
-        <location filename="../qt/ui_material_editor.h" line="3825"/>
+        <location filename="../qt/ui_material_editor.h" line="3832"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Size of specular highlights&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;width 0.1&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;width 1.0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;width 5.0&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - specular highlight width 0.1.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - specular highlight width 1.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - specular highlight width 5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Taille des reflets spéculaires&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;largeur 0,1&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;largeur 1,0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;largeur 5,0&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - specular highlight width 0.1.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - specular highlight width 1.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - specular highlight width 5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3172"/>
-        <location filename="../qt/ui_material_editor.h" line="3830"/>
+        <location filename="../qt/ui_material_editor.h" line="3837"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensity of specular highlights&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;brightness 0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;brightness 5 &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specularity 0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specularity 5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensité des reflets spéculaires&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;brightness 0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;brightness 5 &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specularity 0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specularity 5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3194"/>
         <location filename="../qt/material_editor.ui" line="3251"/>
-        <location filename="../qt/ui_material_editor.h" line="3834"/>
-        <location filename="../qt/ui_material_editor.h" line="3840"/>
+        <location filename="../qt/ui_material_editor.h" line="3841"/>
+        <location filename="../qt/ui_material_editor.h" line="3847"/>
         <source>Specular highlight brightness:</source>
         <translation>Luminosité du reflet spéculaire&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3204"/>
         <location filename="../qt/material_editor.ui" line="3261"/>
-        <location filename="../qt/ui_material_editor.h" line="3835"/>
-        <location filename="../qt/ui_material_editor.h" line="3841"/>
+        <location filename="../qt/ui_material_editor.h" line="3842"/>
+        <location filename="../qt/ui_material_editor.h" line="3848"/>
         <source>Specular highlight width:</source>
         <translation>Largeur du reflet spéculaire&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3219"/>
-        <location filename="../qt/ui_material_editor.h" line="3837"/>
+        <location filename="../qt/ui_material_editor.h" line="3844"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Metallic specular reflection has color defined by &lt;span style=&quot; font-style:italic;&quot;&gt;Specular highlight color&lt;/span&gt; and depends on light source color and surface color.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La réflexion spéculaire métallique a une couleur définie par &lt;span style=&quot; font-style:italic;&quot;&gt;Couleur du reflet spéculaire&lt;/span&gt; et dépend de la couleur de la source lumineuse et de la couleur de surface.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3222"/>
-        <location filename="../qt/ui_material_editor.h" line="3839"/>
+        <location filename="../qt/ui_material_editor.h" line="3846"/>
         <source>Metallic specular reflection</source>
         <translation>Réflexion spéculaire métallique</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3277"/>
-        <location filename="../qt/ui_material_editor.h" line="3843"/>
+        <location filename="../qt/ui_material_editor.h" line="3850"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensity of metallic specular highlights&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;brightness 0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;brightness 5&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specularity 0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specular metallic 5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensité des reflets spéculaires métalliques&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;brightness 0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;brightness 5&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specularity 0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specular metallic 5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3305"/>
-        <location filename="../qt/ui_material_editor.h" line="3848"/>
+        <location filename="../qt/ui_material_editor.h" line="3855"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Width of metallic specular highlights &lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;width 0.2&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;width 2&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specular metallic width 02.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specular metallic width 2.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Largeur des reflets spéculaires métalliques &lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;largeur 0,2&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;largeur 2&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specular metallic width 02.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specular metallic width 2.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3330"/>
-        <location filename="../qt/ui_material_editor.h" line="3852"/>
+        <location filename="../qt/ui_material_editor.h" line="3859"/>
         <source>Roughness</source>
         <translation>Rugosité</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3346"/>
-        <location filename="../qt/ui_material_editor.h" line="3854"/>
+        <location filename="../qt/ui_material_editor.h" line="3861"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Roughness of metallic specular highlights &lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;roughness 0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;roughness 5&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specular metallic 5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specular metallic roughness 10.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rugosité des reflets spéculaires métalliques &lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;rugosité 0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;rugosité 5&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specular metallic 5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/image - shader - specular metallic roughness 10.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3379"/>
-        <location filename="../qt/ui_material_editor.h" line="3859"/>
+        <location filename="../qt/ui_material_editor.h" line="3866"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Makes surface rough. This effect works well with enabled Monte Carlo algorithms.&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - roughness 0,05.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rend la surface rugueuse. Cet effet fonctionne bien avec les algorithmes Monte Carlo activés.&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - roughness 0,05.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3382"/>
-        <location filename="../qt/ui_material_editor.h" line="3861"/>
+        <location filename="../qt/ui_material_editor.h" line="3868"/>
         <source>Rough surface</source>
         <translation>Surface rugueuse</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3411"/>
-        <location filename="../qt/ui_material_editor.h" line="3862"/>
+        <location filename="../qt/ui_material_editor.h" line="3869"/>
         <source>Roughness:</source>
         <translation>Rugosité&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3427"/>
-        <location filename="../qt/ui_material_editor.h" line="3864"/>
+        <location filename="../qt/ui_material_editor.h" line="3871"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Roughness of object surface&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;roughness 0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;roughness 0.05&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - roughness 0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - roughness 0,05.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rugosité de la surface de l&apos;objet&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;rugosité 0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;rugosité 0,05&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - roughness 0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - roughness 0,05.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3451"/>
-        <location filename="../qt/ui_material_editor.h" line="3869"/>
+        <location filename="../qt/ui_material_editor.h" line="3876"/>
         <source>&lt;p&gt;Use an image file as a roughness map texture. Brighter pixels make the surface rougher (stronger normal perturbation of the rough surface effect).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Utiliser un fichier image comme texture de carte de rugosité. Les pixels plus clairs rendent la surface plus rugueuse (perturbation normale plus forte de l&apos;effet de surface rugueuse).&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3454"/>
-        <location filename="../qt/ui_material_editor.h" line="3871"/>
+        <location filename="../qt/ui_material_editor.h" line="3878"/>
         <source>Use roughness map texture</source>
         <translation>Utiliser une texture de carte de rugosité</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3497"/>
-        <location filename="../qt/ui_material_editor.h" line="3875"/>
+        <location filename="../qt/ui_material_editor.h" line="3882"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Path to image with roughness map texture&lt;/p&gt;&lt;p&gt;To use animated textures (image sequences), replace numbers by &apos;%&apos; symbol. Example: If sequence of images is as showed below: &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Then use following file name: texture%%%%.jpg&lt;br/&gt;This tells the program to treat this as not a single image but as a sequence of images with 4 digit index.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Chemin de l&apos;image avec la texture de carte de rugosité&lt;/p&gt;&lt;p&gt;Pour utiliser des textures animées (séquences d&apos;images), remplacez les chiffres par le symbole &apos;%&apos;. Exemple : si la séquence d&apos;images est comme montré ci-dessous : &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Ensuite, utilisez le nom de fichier suivant : texture%%%%.jpg&lt;br/&gt;Cela indique au programme de traiter ceci non pas comme une seule image mais comme une séquence d&apos;images avec un index à 4 chiffres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3510"/>
-        <location filename="../qt/ui_material_editor.h" line="3878"/>
+        <location filename="../qt/ui_material_editor.h" line="3885"/>
         <source>&lt;p&gt;Controls how strongly the roughness texture modulates the surface roughness (0 = texture ignored, 1 = fully applied, higher values amplify the effect).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Contrôle à quel point la texture de rugosité module la rugosité de la surface (0 = texture ignorée, 1 = entièrement appliquée, des valeurs plus élevées amplifient l&apos;effet).&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3546"/>
-        <location filename="../qt/ui_material_editor.h" line="3883"/>
+        <location filename="../qt/ui_material_editor.h" line="3890"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Iridescence makes gradual changes of surface colour as the angle of view or the angle of illumination changes. &lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Iridescence disabled&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Iridescence enabled&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - iridescence off.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - iridescence on.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;L&apos;iridescence produit des changements graduels de la couleur de surface quand l&apos;angle de vue ou l&apos;angle d&apos;éclairage change. &lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Iridescence désactivée&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Iridescence activée&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - iridescence off.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - iridescence on.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3549"/>
-        <location filename="../qt/ui_material_editor.h" line="3885"/>
+        <location filename="../qt/ui_material_editor.h" line="3892"/>
         <source>Iridescence</source>
         <translation>Irridescence</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3575"/>
-        <location filename="../qt/material_editor.ui" line="5064"/>
-        <location filename="../qt/ui_material_editor.h" line="3886"/>
-        <location filename="../qt/ui_material_editor.h" line="4126"/>
+        <location filename="../qt/material_editor.ui" line="5074"/>
+        <location filename="../qt/ui_material_editor.h" line="3893"/>
+        <location filename="../qt/ui_material_editor.h" line="4137"/>
         <source>Intensity:</source>
         <translation>Intensité&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3582"/>
-        <location filename="../qt/ui_material_editor.h" line="3888"/>
+        <location filename="../qt/ui_material_editor.h" line="3895"/>
         <source>&lt;p&gt;&lt;b&gt;Saturation of the rainbow colors:&lt;/b&gt; higher values produce more vivid colors, 0 disables the color changes.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Saturation des couleurs arc-en-ciel :&lt;/b&gt; des valeurs plus élevées produisent des couleurs plus vives, 0 désactive les changements de couleur.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3613"/>
-        <location filename="../qt/ui_material_editor.h" line="3892"/>
+        <location filename="../qt/ui_material_editor.h" line="3899"/>
         <source>Subsurface relative thickness</source>
         <translation>Épaisseur relative subsurface</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3623"/>
-        <location filename="../qt/ui_material_editor.h" line="3894"/>
+        <location filename="../qt/ui_material_editor.h" line="3901"/>
         <source>&lt;p&gt;Scales the estimated thickness of the thin subsurface layer. It changes how fast the rainbow color bands cycle over the surface.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Met à l&apos;échelle l&apos;épaisseur estimée de la fine couche subsurface. Cela change la vitesse à laquelle les bandes de couleur arc-en-ciel se répètent sur la surface.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3679"/>
-        <location filename="../qt/ui_material_editor.h" line="3899"/>
+        <location filename="../qt/ui_material_editor.h" line="3906"/>
         <source>Luminosity:</source>
         <translation>Luminosité&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3692"/>
-        <location filename="../qt/ui_material_editor.h" line="3901"/>
+        <location filename="../qt/ui_material_editor.h" line="3908"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensity of the luminosity of the selected color.&lt;/p&gt;&lt;p&gt;Note: luminosity effect illuminates near objects only when Global Illumination is enabled.&lt;/p&gt;&lt;p&gt;Example of luminosity effect:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - luminosity.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensité de la luminosité de la couleur sélectionnée.&lt;/p&gt;&lt;p&gt;Remarque : l&apos;effet de luminosité n&apos;éclaire les objets proches que lorsque l&apos;illumination globale est activée.&lt;/p&gt;&lt;p&gt;Exemple d&apos;effet de luminosité :&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - luminosity.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3714"/>
-        <location filename="../qt/ui_material_editor.h" line="3905"/>
+        <location filename="../qt/ui_material_editor.h" line="3912"/>
         <source>Luminosity color:</source>
         <translation>Couleur de luminosité&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3727"/>
-        <location filename="../qt/ui_material_editor.h" line="3907"/>
+        <location filename="../qt/ui_material_editor.h" line="3914"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of the luminosity effect.&lt;/p&gt;&lt;p&gt;Note: the luminosity effect illuminates near objects only when Global Illumination is enabled.&lt;/p&gt;&lt;p&gt;Example of luminosity effect:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - luminosity.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Couleur de l&apos;effet de luminosité.&lt;/p&gt;&lt;p&gt;Remarque : l&apos;effet de luminosité n&apos;éclaire les objets proches que lorsque l&apos;illumination globale est activée.&lt;/p&gt;&lt;p&gt;Exemple d&apos;effet de luminosité :&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - luminosity.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3737"/>
-        <location filename="../qt/ui_material_editor.h" line="3910"/>
+        <location filename="../qt/ui_material_editor.h" line="3917"/>
         <source>Emission multiplier:</source>
         <translation>Multiplicateur d&apos;émission&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3750"/>
-        <location filename="../qt/ui_material_editor.h" line="3912"/>
+        <location filename="../qt/ui_material_editor.h" line="3919"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Multiplier of luminosity intensity which controls amount of emitted light in global illumination effect.&lt;/p&gt;&lt;p&gt;Note: luminosity effect illuminates near objects only when Global Illumination is enabled.&lt;/p&gt;&lt;p&gt;Example of luminosity effect:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - luminosity.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Multiplicateur de l&apos;intensité de luminosité qui contrôle la quantité de lumière émise dans l&apos;effet d&apos;illumination globale.&lt;/p&gt;&lt;p&gt;Remarque : l&apos;effet de luminosité n&apos;éclaire les objets proches que lorsque l&apos;illumination globale est activée.&lt;/p&gt;&lt;p&gt;Exemple d&apos;effet de luminosité :&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - luminosity.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3774"/>
-        <location filename="../qt/ui_material_editor.h" line="3917"/>
+        <location filename="../qt/ui_material_editor.h" line="3924"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use an image as a texture for luminosity effect.&lt;/p&gt;&lt;p&gt;Example:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - luminosity texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Utiliser une image comme texture pour l&apos;effet de luminosité.&lt;/p&gt;&lt;p&gt;Example:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - luminosity texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3777"/>
-        <location filename="../qt/ui_material_editor.h" line="3919"/>
+        <location filename="../qt/ui_material_editor.h" line="3926"/>
         <source>Use luminosity te&amp;xture</source>
         <translation>Utiliser une texture de &amp;luminosité</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3826"/>
-        <location filename="../qt/ui_material_editor.h" line="3923"/>
+        <location filename="../qt/ui_material_editor.h" line="3930"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Path to image with luminosity texture&lt;/p&gt;&lt;p&gt;To use animated textures (image sequences), replace numbers by &apos;%&apos; symbol. Example: If sequence of images is as showed below: &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Then use following file name: texture%%%%.jpg&lt;br/&gt;This tells the program to treat this as not a single image but as a sequence of images with 4 digit index.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Chemin de l&apos;image avec la texture de luminosité&lt;/p&gt;&lt;p&gt;Pour utiliser des textures animées (séquences d&apos;images), remplacez les chiffres par le symbole &apos;%&apos;. Exemple : si la séquence d&apos;images est comme montré ci-dessous : &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Ensuite, utilisez le nom de fichier suivant : texture%%%%.jpg&lt;br/&gt;Cela indique au programme de traiter ceci non pas comme une seule image mais comme une séquence d&apos;images avec un index à 4 chiffres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/material_editor.ui" line="3839"/>
-        <location filename="../qt/ui_material_editor.h" line="3926"/>
+        <location filename="../qt/ui_material_editor.h" line="3933"/>
         <source>&lt;p&gt;Controls how much the luminosity texture affects the material&apos;s self-illumination. Higher values increase the contribution of the texture to the final luminosity.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Contrôle à quel point la texture de luminosité affecte l&apos;auto-éclairage du matériau. Des valeurs plus élevées augmentent la contribution de la texture à la luminosité finale.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="3866"/>
-        <location filename="../qt/ui_material_editor.h" line="3931"/>
+        <location filename="../qt/material_editor.ui" line="3861"/>
+        <location filename="../qt/ui_material_editor.h" line="3938"/>
+        <source>&lt;p&gt;Multiply mode: the luminosity texture is multiplied with the luminosity color (or the luminosity gradient) instead of being added to it, so the texture masks the luminosity. Texture intensity blends between no masking (0) and full masking (1), as for the color texture.&lt;/p&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/material_editor.ui" line="3864"/>
+        <location filename="../qt/ui_material_editor.h" line="3940"/>
+        <source>Multiply texture with luminosity color / gradient</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/material_editor.ui" line="3876"/>
+        <location filename="../qt/ui_material_editor.h" line="3942"/>
         <source>&lt;p&gt;Applies the Perlin noise pattern to the luminosity effect. Requires the main &apos;&lt;i&gt;Perlin noise&lt;/i&gt;&apos; option to be enabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Applique le motif de bruit de Perlin à l&apos;effet de luminosité. Nécessite l&apos;option principale «&lt;i&gt;Bruit de Perlin&lt;/i&gt; option d&apos;être activée.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="3869"/>
-        <location filename="../qt/ui_material_editor.h" line="3933"/>
+        <location filename="../qt/material_editor.ui" line="3879"/>
+        <location filename="../qt/ui_material_editor.h" line="3944"/>
         <source>Use perlin noise for luminosity</source>
         <translation>Utiliser du bruit de Perlin pour la luminosité</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="3902"/>
-        <location filename="../qt/ui_material_editor.h" line="3935"/>
+        <location filename="../qt/material_editor.ui" line="3912"/>
+        <location filename="../qt/ui_material_editor.h" line="3946"/>
         <source>&lt;p&gt;Strength of the Perlin noise influence on the luminosity (0 = no effect; the noise multiplies the luminosity, or adds gradient colors when the &apos;&lt;i&gt;Luminosity&lt;/i&gt;&apos; gradient is enabled).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Force de l&apos;influence du bruit de Perlin sur la luminosité (0 = aucun effet ; le bruit multiplie la luminosité, ou ajoute les couleurs du dégradé lorsque le «&lt;i&gt;Luminosity&lt;/i&gt; dégradé est activé).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="3934"/>
-        <location filename="../qt/ui_material_editor.h" line="3941"/>
+        <location filename="../qt/material_editor.ui" line="3944"/>
+        <location filename="../qt/ui_material_editor.h" line="3952"/>
         <source>Inverts the noise value (1 - value) before applying it to the luminosity.</source>
         <translation>Inverse la valeur du bruit (1 - value) avant de l&apos;appliquer à la luminosité.</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="3950"/>
-        <location filename="../qt/ui_material_editor.h" line="3944"/>
+        <location filename="../qt/material_editor.ui" line="3960"/>
+        <location filename="../qt/ui_material_editor.h" line="3955"/>
         <source>Reflections and refraction</source>
         <translation>Réflexions et réfraction</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="3974"/>
-        <location filename="../qt/ui_material_editor.h" line="3946"/>
+        <location filename="../qt/material_editor.ui" line="3984"/>
+        <location filename="../qt/ui_material_editor.h" line="3957"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If enabled the reflectance is calculated from Fresnel&apos;s equations.  Reflectance is dependant on the angle of incidence of the ray.&lt;/p&gt;&lt;p&gt;To apply this effect, enable ray-traced reflections in &lt;span style=&quot; font-style:italic;&quot;&gt;Raytracing&lt;/span&gt; tab&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Fresnel&apos;s equations off&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Fresnel&apos;s equations on&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - reflectance fresnel off.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - reflectance fresnel.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Si activé, la réflectance est calculée à partir des équations de Fresnel. La réflectance dépend de l&apos;angle d&apos;incidence du rayon.&lt;/p&gt;&lt;p&gt;Pour appliquer cet effet, activez les réflexions par raytracing dans &lt;span style=&quot; font-style:italic;&quot;&gt;Raytracing&lt;/span&gt; tab&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Équations de Fresnel désactivées&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Équations de Fresnel activées&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - reflectance fresnel off.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - reflectance fresnel.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="3977"/>
-        <location filename="../qt/ui_material_editor.h" line="3948"/>
+        <location filename="../qt/material_editor.ui" line="3987"/>
+        <location filename="../qt/ui_material_editor.h" line="3959"/>
         <source>Fresnel&apos;s equations for reflectance</source>
         <translation>Équations de Fresnel pour la réflectance</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="3986"/>
-        <location filename="../qt/ui_material_editor.h" line="3949"/>
+        <location filename="../qt/material_editor.ui" line="3996"/>
+        <location filename="../qt/ui_material_editor.h" line="3960"/>
         <source>Index of refraction:</source>
         <translation>Indice de réfraction&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="3999"/>
-        <location filename="../qt/ui_material_editor.h" line="3951"/>
+        <location filename="../qt/material_editor.ui" line="4009"/>
+        <location filename="../qt/ui_material_editor.h" line="3962"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Index of refraction of the material. It has influence on transparent objects and on non-transparent reflective objects. It affects the calculation in Fresnel&apos;s equations. &lt;/p&gt;&lt;p&gt;To apply this effect, enable ray-traced reflections in &lt;span style=&quot; font-style:italic;&quot;&gt;Raytracing&lt;/span&gt; tab&lt;/p&gt;&lt;p&gt;Example values: vacuum 1.0; glass.1.5; water 1.35; diamond 2.41&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;index of refraction 1.0 (gas or vacuum)&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;index of refraction 1.5 (glass)&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;index of refraction 2.0&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency index of refraction 1.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency index of refraction 1.5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency index of refraction 2.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Indice de réfraction du matériau. Il a une influence sur les objets transparents et sur les objets réfléchissants non transparents. Il affecte le calcul des équations de Fresnel. &lt;/p&gt;&lt;p&gt;Pour appliquer cet effet, activez les réflexions par raytracing dans &lt;span style=&quot; font-style:italic;&quot;&gt;Raytracing&lt;/span&gt; tab&lt;/p&gt;&lt;p&gt;Valeurs d&apos;exemple : vide 1,0 ; verre 1,5 ; eau 1,35 ; diamant 2,41&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;indice de réfraction 1,0 (gaz ou vide)&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;indice de réfraction 1,5 (verre)&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;indice de réfraction 2,0&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency index of refraction 1.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency index of refraction 1.5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency index of refraction 2.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4023"/>
-        <location filename="../qt/ui_material_editor.h" line="3956"/>
+        <location filename="../qt/material_editor.ui" line="4033"/>
+        <location filename="../qt/ui_material_editor.h" line="3967"/>
         <source>Reflections</source>
         <translation>Réflexions</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4043"/>
-        <location filename="../qt/ui_material_editor.h" line="3958"/>
+        <location filename="../qt/material_editor.ui" line="4053"/>
+        <location filename="../qt/ui_material_editor.h" line="3969"/>
         <source>&lt;p&gt;Color which tints the ray-traced reflected light: the reflected image is multiplied by this color. To apply this effect, enable ray-traced reflections in the Raytracing tab.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Couleur qui teinte la lumière réfléchie par raytracing : l&apos;image réfléchie est multipliée par cette couleur. Pour appliquer cet effet, activez les réflexions par raytracing dans l&apos;onglet Raytracing.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4059"/>
-        <location filename="../qt/ui_material_editor.h" line="3961"/>
+        <location filename="../qt/material_editor.ui" line="4069"/>
+        <location filename="../qt/ui_material_editor.h" line="3972"/>
         <source>Reflectance:</source>
         <translation>Réflectance&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4072"/>
-        <location filename="../qt/ui_material_editor.h" line="3963"/>
+        <location filename="../qt/material_editor.ui" line="4082"/>
+        <location filename="../qt/ui_material_editor.h" line="3974"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensity of light reflection effect&lt;/p&gt;&lt;p&gt;To apply this effect, enable ray-traced reflections in &lt;span style=&quot; font-style:italic;&quot;&gt;Raytracing&lt;/span&gt; tab or environment mapping&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;reflectance 0.5&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;reflectance 0.8&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;reflectance 1.0 (perfect reflection)&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - reflectance 0.5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - reflectance 0.8.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - reflectance 1.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensité de l&apos;effet de réflexion de la lumière&lt;/p&gt;&lt;p&gt;Pour appliquer cet effet, activez les réflexions par raytracing dans &lt;span style=&quot; font-style:italic;&quot;&gt;Raytracing&lt;/span&gt; onglet ou mapping d&apos;environnement&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;réflectance 0,5&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;réflectance 0,8&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;réflectance 1,0 (réflexion parfaite)&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - reflectance 0.5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - reflectance 0.8.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - reflectance 1.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4094"/>
-        <location filename="../qt/ui_material_editor.h" line="3967"/>
+        <location filename="../qt/material_editor.ui" line="4104"/>
+        <location filename="../qt/ui_material_editor.h" line="3978"/>
         <source>Color of reflections:</source>
         <translation>Couleur des réflexions&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4103"/>
-        <location filename="../qt/ui_material_editor.h" line="3969"/>
+        <location filename="../qt/material_editor.ui" line="4113"/>
+        <location filename="../qt/ui_material_editor.h" line="3980"/>
         <source>Use an image file as a reflectance map texture. Brighter pixels reflect more light.</source>
         <translation>Utiliser un fichier image comme texture de carte de réflectance. Les pixels plus clairs réfléchissent plus de lumière.</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4106"/>
-        <location filename="../qt/ui_material_editor.h" line="3971"/>
+        <location filename="../qt/material_editor.ui" line="4116"/>
+        <location filename="../qt/ui_material_editor.h" line="3982"/>
         <source>Use reflectance map texture</source>
         <translation>Utiliser une texture de carte de réflectance</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4149"/>
-        <location filename="../qt/ui_material_editor.h" line="3975"/>
+        <location filename="../qt/material_editor.ui" line="4159"/>
+        <location filename="../qt/ui_material_editor.h" line="3986"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Path to image with reflectance map texture&lt;/p&gt;&lt;p&gt;To use animated textures (image sequences), replace numbers by &apos;%&apos; symbol. Example: If sequence of images is as showed below: &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Then use following file name: texture%%%%.jpg&lt;br/&gt;This tells the program to treat this as not a single image but as a sequence of images with 4 digit index.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Chemin de l&apos;image avec la texture de carte de réflectance&lt;/p&gt;&lt;p&gt;Pour utiliser des textures animées (séquences d&apos;images), remplacez les chiffres par le symbole &apos;%&apos;. Exemple : si la séquence d&apos;images est comme montré ci-dessous : &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Ensuite, utilisez le nom de fichier suivant : texture%%%%.jpg&lt;br/&gt;Cela indique au programme de traiter ceci non pas comme une seule image mais comme une séquence d&apos;images avec un index à 4 chiffres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4162"/>
-        <location filename="../qt/ui_material_editor.h" line="3978"/>
+        <location filename="../qt/material_editor.ui" line="4172"/>
+        <location filename="../qt/ui_material_editor.h" line="3989"/>
         <source>&lt;p&gt;Controls how strongly the reflectance texture modulates the amount of reflected light (0 = texture ignored, 1 = fully applied, higher values amplify the effect). Requires ray-traced reflections or environment mapping.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Contrôle à quel point la texture de réflectance module la quantité de lumière réfléchie (0 = texture ignorée, 1 = entièrement appliquée, des valeurs plus élevées amplifient l&apos;effet). Nécessite les réflexions par raytracing ou un mapping d&apos;environnement.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4195"/>
-        <location filename="../qt/ui_material_editor.h" line="3983"/>
+        <location filename="../qt/material_editor.ui" line="4205"/>
+        <location filename="../qt/ui_material_editor.h" line="3994"/>
         <source>&lt;p&gt;Applies the Perlin noise pattern to the reflectance. Requires the main &apos;&lt;i&gt;Perlin noise&lt;/i&gt;&apos; option to be enabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Applique le motif de bruit de Perlin à la réflectance. Nécessite l&apos;option principale «&lt;i&gt;Bruit de Perlin&lt;/i&gt; option d&apos;être activée.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4198"/>
-        <location filename="../qt/ui_material_editor.h" line="3985"/>
+        <location filename="../qt/material_editor.ui" line="4208"/>
+        <location filename="../qt/ui_material_editor.h" line="3996"/>
         <source>Use perlin noise for reflectance</source>
         <translation>Utiliser du bruit de Perlin pour la réflectance</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4231"/>
-        <location filename="../qt/ui_material_editor.h" line="3987"/>
+        <location filename="../qt/material_editor.ui" line="4241"/>
+        <location filename="../qt/ui_material_editor.h" line="3998"/>
         <source>&lt;p&gt;Strength of the Perlin noise influence on the reflectance (0 = no effect, 1 = the noise fully modulates the reflected light).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Force de l&apos;influence du bruit de Perlin sur la réflectance (0 = aucun effet, 1 = le bruit module entièrement la lumière réfléchie).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4263"/>
-        <location filename="../qt/ui_material_editor.h" line="3993"/>
+        <location filename="../qt/material_editor.ui" line="4273"/>
+        <location filename="../qt/ui_material_editor.h" line="4004"/>
         <source>Inverts the noise value (1 - value) before applying it to the reflectance.</source>
         <translation>Inverse la valeur du bruit (1 - value) avant de l&apos;appliquer à la réflectance.</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4302"/>
-        <location filename="../qt/ui_material_editor.h" line="3997"/>
+        <location filename="../qt/material_editor.ui" line="4312"/>
+        <location filename="../qt/ui_material_editor.h" line="4008"/>
         <source>Transparency of surface:</source>
         <translation>Transparence de la surface&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4315"/>
-        <location filename="../qt/ui_material_editor.h" line="3999"/>
+        <location filename="../qt/material_editor.ui" line="4325"/>
+        <location filename="../qt/ui_material_editor.h" line="4010"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Apply color gradient to the volume of the object (if transparency of volume is lower than 1)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Applique le dégradé de couleurs au volume de l&apos;objet (si la transparence du volume est inférieure à 1)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4318"/>
-        <location filename="../qt/ui_material_editor.h" line="4001"/>
+        <location filename="../qt/material_editor.ui" line="4328"/>
+        <location filename="../qt/ui_material_editor.h" line="4012"/>
         <source>Use color gradient for interior</source>
         <translation>Utiliser un dégradé de couleurs pour l&apos;intérieur</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4325"/>
-        <location filename="../qt/ui_material_editor.h" line="4003"/>
+        <location filename="../qt/material_editor.ui" line="4335"/>
+        <location filename="../qt/ui_material_editor.h" line="4014"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Color of interior of transparent objects.&lt;/p&gt;&lt;p&gt;To apply this effect, enable ray-traced reflections in &lt;span style=&quot; font-style:italic;&quot;&gt;Raytracing&lt;/span&gt; tab&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Couleur de l&apos;intérieur des objets transparents.&lt;/p&gt;&lt;p&gt;Pour appliquer cet effet, activez les réflexions par raytracing dans &lt;span style=&quot; font-style:italic;&quot;&gt;Raytracing&lt;/span&gt; tab&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4335"/>
-        <location filename="../qt/ui_material_editor.h" line="4007"/>
+        <location filename="../qt/material_editor.ui" line="4345"/>
+        <location filename="../qt/ui_material_editor.h" line="4018"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transparency of the fractal interior. Thicker parts of the object will appear less transparent than thinner parts.&lt;/p&gt;&lt;p&gt;To apply this effect, enable ray-traced reflections in &lt;span style=&quot; font-style:italic;&quot;&gt;Raytracing&lt;/span&gt; tab&lt;/p&gt;&lt;p&gt;Examples for yellow color of volume&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;transparency 0.5&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;transparency 0.8&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;transparency 1.0&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency of volume 0.5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency of volume 0.8.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency of surface 1.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transparence de l&apos;intérieur de la fractale. Les parties plus épaisses de l&apos;objet paraîtront moins transparentes que les parties plus fines.&lt;/p&gt;&lt;p&gt;Pour appliquer cet effet, activez les réflexions par raytracing dans &lt;span style=&quot; font-style:italic;&quot;&gt;Raytracing&lt;/span&gt; tab&lt;/p&gt;&lt;p&gt;Exemples pour une couleur jaune du volume&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;transparence 0,5&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;transparence 0,8&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;transparence 1,0&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency of volume 0.5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency of volume 0.8.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency of surface 1.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4342"/>
-        <location filename="../qt/ui_material_editor.h" line="4009"/>
+        <location filename="../qt/material_editor.ui" line="4352"/>
+        <location filename="../qt/ui_material_editor.h" line="4020"/>
         <source>Color of transparency:</source>
         <translation>Couleur de la transparence&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4355"/>
-        <location filename="../qt/ui_material_editor.h" line="4011"/>
+        <location filename="../qt/material_editor.ui" line="4365"/>
+        <location filename="../qt/ui_material_editor.h" line="4022"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transparency of fractal surface. &lt;/p&gt;&lt;p&gt;This effect simulates glass or other refractive materials. For fast rendering, it is recommended to decrease the &apos;maximum number of iterations&apos; to as low a value as will still produce acceptable  image quality ( e.g. maybe about 20 iterations).&lt;/p&gt;&lt;p&gt;To apply this effect, enable ray-traced reflections in &lt;span style=&quot; font-style:italic;&quot;&gt;Raytracing&lt;/span&gt; tab &lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;transparency 0.5&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;transparency 0.8&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;transparency 1.0&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency of surface 0.5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency of surface 0.8.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency of surface 1.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Transparence de la surface de la fractale. &lt;/p&gt;&lt;p&gt;Cet effet simule du verre ou d&apos;autres matériaux réfringents. Pour un rendu rapide, il est recommandé de diminuer le « nombre maximal d&apos;itérations » à une valeur aussi basse que possible tout en conservant une qualité d&apos;image acceptable (p. ex. peut-être une vingtaine d&apos;itérations).&lt;/p&gt;&lt;p&gt;Pour appliquer cet effet, activez les réflexions par raytracing dans &lt;span style=&quot; font-style:italic;&quot;&gt;Raytracing&lt;/span&gt; tab &lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;transparence 0,5&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;transparence 0,8&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;transparence 1,0&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency of surface 0.5.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency of surface 0.8.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - transparency of surface 1.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4377"/>
-        <location filename="../qt/ui_material_editor.h" line="4016"/>
+        <location filename="../qt/material_editor.ui" line="4387"/>
+        <location filename="../qt/ui_material_editor.h" line="4027"/>
         <source>&lt;p&gt;Color which tints the light passing through the transparent surface. Used when the &apos;&lt;i&gt;Transparency&lt;/i&gt;&apos; gradient is disabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Couleur qui teinte la lumière traversant la surface transparente. Utilisée lorsque le «&lt;i&gt;Transparency&lt;/i&gt; dégradé est désactivé.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4393"/>
-        <location filename="../qt/ui_material_editor.h" line="4019"/>
+        <location filename="../qt/material_editor.ui" line="4403"/>
+        <location filename="../qt/ui_material_editor.h" line="4030"/>
         <source>Transparency of volume:</source>
         <translation>Transparence du volume&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4400"/>
-        <location filename="../qt/ui_material_editor.h" line="4020"/>
+        <location filename="../qt/material_editor.ui" line="4410"/>
+        <location filename="../qt/ui_material_editor.h" line="4031"/>
         <source>Color of volume:</source>
         <translation>Couleur du volume&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4413"/>
-        <location filename="../qt/ui_material_editor.h" line="4022"/>
+        <location filename="../qt/material_editor.ui" line="4423"/>
+        <location filename="../qt/ui_material_editor.h" line="4033"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scatters the light inside the object. It involves calculation of shadows through the volume of the object.&lt;/p&gt;&lt;p&gt;Because the effect is slow for calculation, it is recomended to decrease Maximum number of fractal iterations to a level which does not change the appearance of the objects.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Diffuse la lumière à l&apos;intérieur de l&apos;objet. Cela implique le calcul d&apos;ombres à travers le volume de l&apos;objet.&lt;/p&gt;&lt;p&gt;Comme l&apos;effet est lent à calculer, il est recommandé de diminuer le nombre maximal d&apos;itérations de la fractale à un niveau qui ne change pas l&apos;apparence des objets.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4416"/>
-        <location filename="../qt/ui_material_editor.h" line="4024"/>
+        <location filename="../qt/material_editor.ui" line="4426"/>
+        <location filename="../qt/ui_material_editor.h" line="4035"/>
         <source>Subsurface scattering</source>
         <translation>Diffusion subsurface</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4425"/>
-        <location filename="../qt/ui_material_editor.h" line="4026"/>
+        <location filename="../qt/material_editor.ui" line="4435"/>
+        <location filename="../qt/ui_material_editor.h" line="4037"/>
         <source>&lt;p&gt;Use an image file as a transparency color map texture: it modulates the transparency color on the surface and inside the object volume.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Utiliser un fichier image comme texture de carte des couleurs de transparence : elle module la couleur de transparence sur la surface et à l&apos;intérieur du volume de l&apos;objet.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4428"/>
-        <location filename="../qt/ui_material_editor.h" line="4028"/>
+        <location filename="../qt/material_editor.ui" line="4438"/>
+        <location filename="../qt/ui_material_editor.h" line="4039"/>
         <source>Use transparency color map texture</source>
         <translation>Utiliser une texture de carte des couleurs de transparence</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4457"/>
-        <location filename="../qt/ui_material_editor.h" line="4030"/>
+        <location filename="../qt/material_editor.ui" line="4467"/>
+        <location filename="../qt/ui_material_editor.h" line="4041"/>
         <source>&lt;p&gt;Controls how strongly the texture modulates the transparency color on the surface (0 = texture ignored, 1 = fully applied, higher values amplify the effect).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Contrôle à quel point la texture module la couleur de transparence sur la surface (0 = texture ignorée, 1 = entièrement appliquée, des valeurs plus élevées amplifient l&apos;effet).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4485"/>
-        <location filename="../qt/material_editor.ui" line="4604"/>
-        <location filename="../qt/ui_material_editor.h" line="4034"/>
-        <location filename="../qt/ui_material_editor.h" line="4053"/>
+        <location filename="../qt/material_editor.ui" line="4495"/>
+        <location filename="../qt/material_editor.ui" line="4614"/>
+        <location filename="../qt/ui_material_editor.h" line="4045"/>
+        <location filename="../qt/ui_material_editor.h" line="4064"/>
         <source>Texture intensity on surface:</source>
         <translation>Intensité de la texture sur la surface&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4499"/>
-        <location filename="../qt/ui_material_editor.h" line="4037"/>
+        <location filename="../qt/material_editor.ui" line="4509"/>
+        <location filename="../qt/ui_material_editor.h" line="4048"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Path to image with transparency color map texture&lt;/p&gt;&lt;p&gt;To use animated textures (image sequences), replace numbers by &apos;%&apos; symbol. Example: If sequence of images is as showed below: &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Then use following file name: texture%%%%.jpg&lt;br/&gt;This tells the program to treat this as not a single image but as a sequence of images with 4 digit index.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Chemin de l&apos;image avec la texture de carte des couleurs de transparence&lt;/p&gt;&lt;p&gt;Pour utiliser des textures animées (séquences d&apos;images), remplacez les chiffres par le symbole &apos;%&apos;. Exemple : si la séquence d&apos;images est comme montré ci-dessous : &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Ensuite, utilisez le nom de fichier suivant : texture%%%%.jpg&lt;br/&gt;Cela indique au programme de traiter ceci non pas comme une seule image mais comme une séquence d&apos;images avec un index à 4 chiffres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4512"/>
-        <location filename="../qt/ui_material_editor.h" line="4040"/>
+        <location filename="../qt/material_editor.ui" line="4522"/>
+        <location filename="../qt/ui_material_editor.h" line="4051"/>
         <source>&lt;p&gt;Controls how strongly the texture modulates the transparency color inside the object volume (0 = texture ignored, 1 = fully applied, higher values amplify the effect).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Contrôle à quel point la texture module la couleur de transparence à l&apos;intérieur du volume de l&apos;objet (0 = texture ignorée, 1 = entièrement appliquée, des valeurs plus élevées amplifient l&apos;effet).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4540"/>
-        <location filename="../qt/material_editor.ui" line="4639"/>
-        <location filename="../qt/ui_material_editor.h" line="4044"/>
-        <location filename="../qt/ui_material_editor.h" line="4059"/>
+        <location filename="../qt/material_editor.ui" line="4550"/>
+        <location filename="../qt/material_editor.ui" line="4649"/>
+        <location filename="../qt/ui_material_editor.h" line="4055"/>
+        <location filename="../qt/ui_material_editor.h" line="4070"/>
         <source>Texture intensity in volume:</source>
         <translation>Intensité de la texture dans le volume&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4552"/>
-        <location filename="../qt/ui_material_editor.h" line="4046"/>
+        <location filename="../qt/material_editor.ui" line="4562"/>
+        <location filename="../qt/ui_material_editor.h" line="4057"/>
         <source>&lt;p&gt;Use an image file as a transparency alpha (opacity) texture: bright pixels make the surface less transparent, dark pixels allow more light through.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Utiliser un fichier image comme texture d&apos;alpha de transparence (opacité) : les pixels clairs rendent la surface moins transparente, les pixels sombres laissent passer plus de lumière.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4555"/>
-        <location filename="../qt/ui_material_editor.h" line="4048"/>
+        <location filename="../qt/material_editor.ui" line="4565"/>
+        <location filename="../qt/ui_material_editor.h" line="4059"/>
         <source>Use transparency texture (alpha)</source>
         <translation>Utiliser une texture de transparence (alpha)</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4584"/>
-        <location filename="../qt/ui_material_editor.h" line="4050"/>
+        <location filename="../qt/material_editor.ui" line="4594"/>
+        <location filename="../qt/ui_material_editor.h" line="4061"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Path to image with transparency alpha texture&lt;/p&gt;&lt;p&gt;To use animated textures (image sequences), replace numbers by &apos;%&apos; symbol. Example: If sequence of images is as showed below: &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Then use following file name: texture%%%%.jpg&lt;br/&gt;This tells the program to treat this as not a single image but as a sequence of images with 4 digit index.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Chemin de l&apos;image avec la texture d&apos;alpha de transparence&lt;/p&gt;&lt;p&gt;Pour utiliser des textures animées (séquences d&apos;images), remplacez les chiffres par le symbole &apos;%&apos;. Exemple : si la séquence d&apos;images est comme montré ci-dessous : &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Ensuite, utilisez le nom de fichier suivant : texture%%%%.jpg&lt;br/&gt;Cela indique au programme de traiter ceci non pas comme une seule image mais comme une séquence d&apos;images avec un index à 4 chiffres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4611"/>
-        <location filename="../qt/ui_material_editor.h" line="4055"/>
+        <location filename="../qt/material_editor.ui" line="4621"/>
+        <location filename="../qt/ui_material_editor.h" line="4066"/>
         <source>&lt;p&gt;Controls how strongly the alpha texture reduces the transparency on the surface (0 = no influence, 1 = fully applied, higher values amplify the effect).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Contrôle à quel point la texture alpha réduit la transparence sur la surface (0 = aucune influence, 1 = entièrement appliquée, des valeurs plus élevées amplifient l&apos;effet).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4646"/>
-        <location filename="../qt/ui_material_editor.h" line="4061"/>
+        <location filename="../qt/material_editor.ui" line="4656"/>
+        <location filename="../qt/ui_material_editor.h" line="4072"/>
         <source>&lt;p&gt;Controls how strongly the alpha texture reduces the transparency inside the object volume (0 = no influence, 1 = fully applied, higher values amplify the effect).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Contrôle à quel point la texture alpha réduit la transparence à l&apos;intérieur du volume de l&apos;objet (0 = aucune influence, 1 = entièrement appliquée, des valeurs plus élevées amplifient l&apos;effet).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4679"/>
-        <location filename="../qt/ui_material_editor.h" line="4066"/>
+        <location filename="../qt/material_editor.ui" line="4689"/>
+        <location filename="../qt/ui_material_editor.h" line="4077"/>
         <source>&lt;p&gt;Applies the Perlin noise pattern to the transparency color on the surface and inside the volume. Requires the main &apos;&lt;i&gt;Perlin noise&lt;/i&gt;&apos; option to be enabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Applique le motif de bruit de Perlin à la couleur de transparence sur la surface et dans le volume. Nécessite l&apos;option principale «&lt;i&gt;Bruit de Perlin&lt;/i&gt; option d&apos;être activée.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4682"/>
-        <location filename="../qt/ui_material_editor.h" line="4068"/>
+        <location filename="../qt/material_editor.ui" line="4692"/>
+        <location filename="../qt/ui_material_editor.h" line="4079"/>
         <source>Use perlin noise for transparency color</source>
         <translation>Utiliser du bruit de Perlin pour la couleur de transparence</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4715"/>
-        <location filename="../qt/ui_material_editor.h" line="4070"/>
+        <location filename="../qt/material_editor.ui" line="4725"/>
+        <location filename="../qt/ui_material_editor.h" line="4081"/>
         <source>&lt;p&gt;Strength of the Perlin noise influence on the transparency color on the surface (0 = no effect, 1 = the noise fully modulates the color).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Force de l&apos;influence du bruit de Perlin sur la couleur de transparence sur la surface (0 = aucun effet, 1 = le bruit module entièrement la couleur).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4740"/>
-        <location filename="../qt/ui_material_editor.h" line="4075"/>
+        <location filename="../qt/material_editor.ui" line="4750"/>
+        <location filename="../qt/ui_material_editor.h" line="4086"/>
         <source>Inverts the noise value (1 - value) before applying it to the transparency color.</source>
         <translation>Inverse la valeur du bruit (1 - value) avant de l&apos;appliquer à la couleur de transparence.</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4750"/>
-        <location filename="../qt/material_editor.ui" line="4828"/>
-        <location filename="../qt/ui_material_editor.h" line="4078"/>
+        <location filename="../qt/material_editor.ui" line="4760"/>
+        <location filename="../qt/material_editor.ui" line="4838"/>
         <location filename="../qt/ui_material_editor.h" line="4089"/>
+        <location filename="../qt/ui_material_editor.h" line="4100"/>
         <source>intensity on surface</source>
         <translation>intensité sur la surface</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4757"/>
-        <location filename="../qt/material_editor.ui" line="4876"/>
-        <location filename="../qt/ui_material_editor.h" line="4079"/>
-        <location filename="../qt/ui_material_editor.h" line="4099"/>
+        <location filename="../qt/material_editor.ui" line="4767"/>
+        <location filename="../qt/material_editor.ui" line="4886"/>
+        <location filename="../qt/ui_material_editor.h" line="4090"/>
+        <location filename="../qt/ui_material_editor.h" line="4110"/>
         <source>intensity in volume</source>
         <translation>intensité dans le volume</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4770"/>
-        <location filename="../qt/ui_material_editor.h" line="4081"/>
+        <location filename="../qt/material_editor.ui" line="4780"/>
+        <location filename="../qt/ui_material_editor.h" line="4092"/>
         <source>&lt;p&gt;Strength of the Perlin noise influence on the transparency color inside the object volume (0 = no effect, 1 = the noise fully modulates the color).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Force de l&apos;influence du bruit de Perlin sur la couleur de transparence à l&apos;intérieur du volume de l&apos;objet (0 = aucun effet, 1 = le bruit module entièrement la couleur).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4798"/>
-        <location filename="../qt/ui_material_editor.h" line="4086"/>
+        <location filename="../qt/material_editor.ui" line="4808"/>
+        <location filename="../qt/ui_material_editor.h" line="4097"/>
         <source>&lt;p&gt;Applies the Perlin noise pattern to the transparency alpha: bright noise areas make the object less transparent. Requires the main &apos;&lt;i&gt;Perlin noise&lt;/i&gt;&apos; option to be enabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Applique le motif de bruit de Perlin à l&apos;alpha de transparence : les zones claires du bruit rendent l&apos;objet moins transparent. Nécessite l&apos;option principale «&lt;i&gt;Bruit de Perlin&lt;/i&gt; option d&apos;être activée.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4801"/>
-        <location filename="../qt/ui_material_editor.h" line="4088"/>
+        <location filename="../qt/material_editor.ui" line="4811"/>
+        <location filename="../qt/ui_material_editor.h" line="4099"/>
         <source>Use perlin noise for alpha</source>
         <translation>Utiliser du bruit de Perlin pour alpha</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4835"/>
-        <location filename="../qt/ui_material_editor.h" line="4091"/>
+        <location filename="../qt/material_editor.ui" line="4845"/>
+        <location filename="../qt/ui_material_editor.h" line="4102"/>
         <source>Inverts the noise value (1 - value) before applying it to the transparency alpha.</source>
         <translation>Inverse la valeur du bruit (1 - value) avant de l&apos;appliquer à alpha de la transparence.</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4851"/>
-        <location filename="../qt/ui_material_editor.h" line="4095"/>
+        <location filename="../qt/material_editor.ui" line="4861"/>
+        <location filename="../qt/ui_material_editor.h" line="4106"/>
         <source>&lt;p&gt;Strength of the Perlin noise influence on the transparency alpha on the surface (0 = no effect, 1 = the noise fully controls the opacity).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Force de l&apos;influence du bruit de Perlin sur l&apos;alpha de transparence sur la surface (0 = aucun effet, 1 = le bruit contrôle entièrement l&apos;opacité).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4889"/>
-        <location filename="../qt/ui_material_editor.h" line="4101"/>
+        <location filename="../qt/material_editor.ui" line="4899"/>
+        <location filename="../qt/ui_material_editor.h" line="4112"/>
         <source>&lt;p&gt;Strength of the Perlin noise influence on the transparency alpha inside the object volume (0 = no effect, 1 = the noise fully controls the opacity).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Force de l&apos;influence du bruit de Perlin sur l&apos;alpha de transparence à l&apos;intérieur du volume de l&apos;objet (0 = aucun effet, 1 = le bruit contrôle entièrement l&apos;opacité).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4917"/>
-        <location filename="../qt/ui_material_editor.h" line="4105"/>
+        <location filename="../qt/material_editor.ui" line="4927"/>
+        <location filename="../qt/ui_material_editor.h" line="4116"/>
         <source>Note: reduce Maximum number of fractal iterations to the level which will not cause changes to the objects shape. It will significantly speed up calculations.</source>
         <translation>Remarque&#xa0;: réduisez le nombre maximal d&apos;itérations de la fractale à un niveau qui ne provoque pas de changement de la forme des objets. Cela accélérera considérablement les calculs.</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4933"/>
-        <location filename="../qt/ui_material_editor.h" line="4107"/>
+        <location filename="../qt/material_editor.ui" line="4943"/>
+        <location filename="../qt/ui_material_editor.h" line="4118"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Diffusion texture controls the amount and color of the reflected light. It also controls the intensity and width of the specular reflections.&lt;/p&gt;&lt;p&gt;Areas with brighter colors will reflect more light, the specular reflection will be brighter and the size of the specular reflections will be smaller (i.e. simulates polished surface.)&lt;/p&gt;&lt;p&gt;Dark areas will not reflect light, and the specular reflections will be dark and wide (i.e. simulates a rough surface). &lt;/p&gt;&lt;p&gt;Example:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - diffusion texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La texture de diffusion contrôle la quantité et la couleur de la lumière réfléchie. Elle contrôle aussi l&apos;intensité et la largeur des réflexions spéculaires.&lt;/p&gt;&lt;p&gt;Les zones plus claires réfléchiront plus de lumière, la réflexion spéculaire sera plus brillante et sa taille plus petite (c.-à-d. simule une surface polie.)&lt;/p&gt;&lt;p&gt;Les zones sombres ne réfléchiront pas la lumière, et les réflexions spéculaires seront sombres et larges (c.-à-d. simulent une surface rugueuse). &lt;/p&gt;&lt;p&gt;Example:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - diffusion texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4936"/>
-        <location filename="../qt/ui_material_editor.h" line="4109"/>
+        <location filename="../qt/material_editor.ui" line="4946"/>
+        <location filename="../qt/ui_material_editor.h" line="4120"/>
         <source>Use diffusion &amp;texture</source>
         <translation>Utiliser une texture de &amp;diffusion</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4985"/>
-        <location filename="../qt/ui_material_editor.h" line="4113"/>
+        <location filename="../qt/material_editor.ui" line="4995"/>
+        <location filename="../qt/ui_material_editor.h" line="4124"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Path to the image to be used for diffusion texture&lt;/p&gt;&lt;p&gt;To use animated textures (image sequences), replace numbers by &apos;%&apos; symbol. Example: If sequence of images is as showed below: &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Then use following file name: texture%%%%.jpg&lt;br/&gt;This tells the program to treat this as not a single image but as a sequence of images with 4 digit index.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Chemin de l&apos;image à utiliser comme texture de diffusion&lt;/p&gt;&lt;p&gt;Pour utiliser des textures animées (séquences d&apos;images), remplacez les chiffres par le symbole &apos;%&apos;. Exemple : si la séquence d&apos;images est comme montré ci-dessous : &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Ensuite, utilisez le nom de fichier suivant : texture%%%%.jpg&lt;br/&gt;Cela indique au programme de traiter ceci non pas comme une seule image mais comme une séquence d&apos;images avec un index à 4 chiffres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="4998"/>
-        <location filename="../qt/ui_material_editor.h" line="4116"/>
+        <location filename="../qt/material_editor.ui" line="5008"/>
+        <location filename="../qt/ui_material_editor.h" line="4127"/>
         <source>&lt;p&gt;Controls how strongly the diffusion texture modulates the reflected light and the specular highlights (0 = texture ignored, 1 = fully applied).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Contrôle à quel point la texture de diffusion module la lumière réfléchie et les reflets spéculaires (0 = texture ignorée, 1 = entièrement appliquée).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5025"/>
-        <location filename="../qt/ui_material_editor.h" line="4121"/>
+        <location filename="../qt/material_editor.ui" line="5035"/>
+        <location filename="../qt/ui_material_editor.h" line="4132"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Normal mapping is a technique used for faking the lighting of bumps and dents – an implementation of bump mapping. Normal map texture changes locally the direction of the surface normal vector, (i.e. &lt;span style=&quot; text-decoration: underline;&quot;&gt;simulates&lt;/span&gt; local changes of the surface angle). It causes changes to the way that the light is reflected or diffused. Normal maps do not deform the object surface, but just give the appearance of deformation.&lt;/p&gt;&lt;p&gt;Normal map textures uses color components to define the direction of the deflection of a normal vector. Red represents X axis, green represents Y axis and blue represents Z axis. &lt;/p&gt;&lt;p&gt;Normal maps can be derived from height maps (bumpmaps)&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Example normal map texture:&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Example height map&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/normal_map_texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/displacement_texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;Example object with normal map texture:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - normal map texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Le mapping normal est une technique utilisée pour simuler l&apos;éclairage de renflements et de creux – une mise en œuvre du bump mapping. La texture de carte normale change localement la direction du vecteur normal de la surface, (c.-à-d. &lt;span style=&quot; text-decoration: underline;&quot;&gt;simulates&lt;/span&gt; changements locaux de l&apos;angle de la surface). Cela modifie la façon dont la lumière est réfléchie ou diffusée. Les cartes normales ne déforment pas la surface de l&apos;objet, mais n&apos;en donnent que l&apos;apparence de déformation.&lt;/p&gt;&lt;p&gt;Les textures de carte normale utilisent les composantes de couleur pour définir la direction de la déviation d&apos;un vecteur normal. Le rouge représente l&apos;axe X, le vert l&apos;axe Y et le bleu l&apos;axe Z. &lt;/p&gt;&lt;p&gt;Les cartes normales peuvent être dérivées de cartes de hauteur (bumpmaps)&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Texture de carte normale d&apos;exemple :&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Carte de hauteur d&apos;exemple&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/normal_map_texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/displacement_texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;Objet d&apos;exemple avec texture de carte normale :&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - normal map texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5028"/>
-        <location filename="../qt/ui_material_editor.h" line="4124"/>
+        <location filename="../qt/material_editor.ui" line="5038"/>
+        <location filename="../qt/ui_material_editor.h" line="4135"/>
         <source>Use normal &amp;map texture</source>
         <translation>Utiliser une texture de carte &amp;normale</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5071"/>
-        <location filename="../qt/ui_material_editor.h" line="4128"/>
+        <location filename="../qt/material_editor.ui" line="5081"/>
+        <location filename="../qt/ui_material_editor.h" line="4139"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensity of bumps.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Intensité des renflements.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5084"/>
-        <location filename="../qt/ui_material_editor.h" line="4131"/>
+        <location filename="../qt/material_editor.ui" line="5094"/>
+        <location filename="../qt/ui_material_editor.h" line="4142"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Path to the image to be used as the normal map texture&lt;/p&gt;&lt;p&gt;To use animated textures (image sequences), replace numbers by &apos;%&apos; symbol. Example: If sequence of images is as showed below: &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Then use following file name: texture%%%%.jpg&lt;br/&gt;This tells the program to treat this as not a single image but as a sequence of images with 4 digit index.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Chemin de l&apos;image à utiliser comme texture de carte normale&lt;/p&gt;&lt;p&gt;Pour utiliser des textures animées (séquences d&apos;images), remplacez les chiffres par le symbole &apos;%&apos;. Exemple : si la séquence d&apos;images est comme montré ci-dessous : &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Ensuite, utilisez le nom de fichier suivant : texture%%%%.jpg&lt;br/&gt;Cela indique au programme de traiter ceci non pas comme une seule image mais comme une séquence d&apos;images avec un index à 4 chiffres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5091"/>
-        <location filename="../qt/ui_material_editor.h" line="4134"/>
+        <location filename="../qt/material_editor.ui" line="5101"/>
+        <location filename="../qt/ui_material_editor.h" line="4145"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enables the use of greyscale heightmaps as bump maps, like on the image below. The bump map is internally converted to a normal map. &lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/displacement_texture.jpg&quot;/&gt;&lt;/p&gt;&lt;p&gt;This texture can give the following result:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - normal map texture from bumpmap.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active l&apos;utilisation de cartes de hauteur en niveaux de gris comme cartes de relief, comme sur l&apos;image ci-dessous. La carte de relief est convertie en interne en carte normale. &lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/displacement_texture.jpg&quot;/&gt;&lt;/p&gt;&lt;p&gt;Cette texture peut donner le résultat suivant :&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - normal map texture from bumpmap.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5094"/>
-        <location filename="../qt/ui_material_editor.h" line="4136"/>
+        <location filename="../qt/material_editor.ui" line="5104"/>
+        <location filename="../qt/ui_material_editor.h" line="4147"/>
         <source>Normal map derived from greyscale bump map</source>
         <translation>Carte normale dérivée d&apos;une carte de relief en niveaux de gris</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5101"/>
-        <location filename="../qt/ui_material_editor.h" line="4138"/>
+        <location filename="../qt/material_editor.ui" line="5111"/>
+        <location filename="../qt/ui_material_editor.h" line="4149"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;There are two standards of normal maps. The difference between them is in the direction of the Y component of the normal vector. Visually when the Y component is swapped then the green component of the texture is inverted.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;standard&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;inverted&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/normal_map_texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/normal_map_texture_g_inv.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;To recognize which standard it is, check how the colors are located on the convex part of the texture.&lt;/p&gt;&lt;p&gt;Standard:   top left corner - green,  bottom right- red&lt;/p&gt;&lt;p&gt;Inverted:    bottom left corner - green,  right top - red&lt;/p&gt;&lt;p&gt;If you use inverted texture, then this check box should be ticked.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Il existe deux standards de cartes normales. La différence entre eux réside dans le sens de la composante Y du vecteur normal. Visuellement, quand la composante Y est inversée, la composante verte de la texture est inversée.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;standard&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;inverted&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/normal_map_texture.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/normal_map_texture_g_inv.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;Pour reconnaître de quel standard il s&apos;agit, vérifiez comment les couleurs sont placées sur la partie convexe de la texture.&lt;/p&gt;&lt;p&gt;Standard : coin supérieur gauche - vert, coin inférieur droit - rouge&lt;/p&gt;&lt;p&gt;Inversé : coin inférieur gauche - vert, coin supérieur droit - rouge&lt;/p&gt;&lt;p&gt;Si vous utilisez une texture inversée, cette case doit être cochée.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5104"/>
-        <location filename="../qt/ui_material_editor.h" line="4140"/>
+        <location filename="../qt/material_editor.ui" line="5114"/>
+        <location filename="../qt/ui_material_editor.h" line="4151"/>
         <source>Invert green (Y+ / Y-)</source>
         <translation>Inverser le vert (Y+ / Y-)</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5116"/>
-        <location filename="../qt/ui_material_editor.h" line="4142"/>
+        <location filename="../qt/material_editor.ui" line="5126"/>
+        <location filename="../qt/ui_material_editor.h" line="4153"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Displacement map technique uses texture to cause an effect where the actual geometric position of points over the textured surface are displaced. It gives the surfaces a greater sense of depth and detail, permitting self-shadowing. In contrast to normal mapping, it deforms object surface.&lt;/p&gt;&lt;p&gt;Example displacement map texture (in most cases it can be the same as for bump maps). Brighter pixels will give bigger embossing of surface.&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/displacement_texture.jpg&quot;/&gt;&lt;/p&gt;&lt;p&gt;Example result:&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - displacement map.jpg&quot;/&gt;&lt;/p&gt;&lt;p&gt;Note: displacement map does not work with cubic mapping of texture.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La technique de carte de déplacement utilise une texture pour produire un effet où la position géométrique réelle des points sur la surface texturée est déplacée. Elle donne aux surfaces une meilleure sensation de profondeur et de détail, permettant un auto-ombrage. Contrairement au mapping normal, elle déforme la surface de l&apos;objet.&lt;/p&gt;&lt;p&gt;Texture de carte de déplacement d&apos;exemple (dans la plupart des cas, identique à celle des cartes de relief). Les pixels plus clairs donneront un relief plus marqué de la surface.&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/displacement_texture.jpg&quot;/&gt;&lt;/p&gt;&lt;p&gt;Résultat d&apos;exemple :&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - displacement map.jpg&quot;/&gt;&lt;/p&gt;&lt;p&gt;Remarque : la carte de déplacement ne fonctionne pas avec un plaquage cubique de texture.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5119"/>
-        <location filename="../qt/ui_material_editor.h" line="4144"/>
+        <location filename="../qt/material_editor.ui" line="5129"/>
+        <location filename="../qt/ui_material_editor.h" line="4155"/>
         <source>Use displacement &amp;map texture</source>
         <translation>Utiliser une texture de carte de &amp;déplacement</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5148"/>
-        <location filename="../qt/ui_material_editor.h" line="4145"/>
+        <location filename="../qt/material_editor.ui" line="5158"/>
+        <location filename="../qt/ui_material_editor.h" line="4156"/>
         <source>Displacement height:</source>
         <translation>Hauteur de déplacement&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5168"/>
-        <location filename="../qt/ui_material_editor.h" line="4148"/>
+        <location filename="../qt/material_editor.ui" line="5178"/>
+        <location filename="../qt/ui_material_editor.h" line="4159"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Path to image with displacement map texture&lt;/p&gt;&lt;p&gt;To use animated textures (image sequences), replace numbers by &apos;%&apos; symbol. Example: If sequence of images is as showed below: &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Then use following file name: texture%%%%.jpg&lt;br/&gt;This tells the program to treat this as not a single image but as a sequence of images with 4 digit index.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Chemin de l&apos;image avec la texture de carte de déplacement&lt;/p&gt;&lt;p&gt;Pour utiliser des textures animées (séquences d&apos;images), remplacez les chiffres par le symbole &apos;%&apos;. Exemple : si la séquence d&apos;images est comme montré ci-dessous : &lt;br/&gt;texture0001.jpg&lt;br/&gt;texture0002.jpg&lt;br/&gt;etc&lt;/p&gt;&lt;p&gt;Ensuite, utilisez le nom de fichier suivant : texture%%%%.jpg&lt;br/&gt;Cela indique au programme de traiter ceci non pas comme une seule image mais comme une séquence d&apos;images avec un index à 4 chiffres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5175"/>
-        <location filename="../qt/ui_material_editor.h" line="4151"/>
+        <location filename="../qt/material_editor.ui" line="5185"/>
+        <location filename="../qt/ui_material_editor.h" line="4162"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Height of displacement. Height is in the same units as object sizes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Hauteur du déplacement. La hauteur est dans les mêmes unités que la taille des objets.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5187"/>
-        <location filename="../qt/ui_material_editor.h" line="4154"/>
+        <location filename="../qt/material_editor.ui" line="5197"/>
+        <location filename="../qt/ui_material_editor.h" line="4165"/>
         <source>&lt;p&gt;Displaces the object surface along the ray using the Perlin noise pattern, producing real geometric bumps. Requires the main &apos;&lt;i&gt;Perlin noise&lt;/i&gt;&apos; option to be enabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Déplace la surface de l&apos;objet le long du rayon à l&apos;aide du motif de bruit de Perlin, produisant de véritables renflements géométriques. Nécessite l&apos;option principale «&lt;i&gt;Bruit de Perlin&lt;/i&gt; option d&apos;être activée.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5190"/>
-        <location filename="../qt/ui_material_editor.h" line="4156"/>
+        <location filename="../qt/material_editor.ui" line="5200"/>
+        <location filename="../qt/ui_material_editor.h" line="4167"/>
         <source>Use perlin noise for displacement</source>
         <translation>Utiliser du bruit de Perlin pour le déplacement</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5224"/>
-        <location filename="../qt/ui_material_editor.h" line="4159"/>
+        <location filename="../qt/material_editor.ui" line="5234"/>
+        <location filename="../qt/ui_material_editor.h" line="4170"/>
         <source>Inverts the noise value (1 - value), swapping bumps and dents.</source>
         <translation>Inverse la valeur du bruit (1 - value), échangeant les bosses et les creux.</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5234"/>
-        <location filename="../qt/ui_material_editor.h" line="4163"/>
+        <location filename="../qt/material_editor.ui" line="5244"/>
+        <location filename="../qt/ui_material_editor.h" line="4174"/>
         <source>&lt;p&gt;Maximum height of the displacement produced by the Perlin noise, in the same units as object sizes.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Hauteur maximale du déplacement produit par le bruit de Perlin, dans les mêmes unités que la taille des objets.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5244"/>
-        <location filename="../qt/ui_material_editor.h" line="4165"/>
+        <location filename="../qt/material_editor.ui" line="5254"/>
+        <location filename="../qt/ui_material_editor.h" line="4176"/>
         <source>Texture mapping</source>
         <translation>Cartographie de texture</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5265"/>
-        <location filename="../qt/ui_material_editor.h" line="4167"/>
+        <location filename="../qt/material_editor.ui" line="5275"/>
+        <location filename="../qt/ui_material_editor.h" line="4178"/>
         <source>&lt;p&gt;When enabled, texture coordinates are taken from the fractal orbit (orbit trap inside a bounding cube) instead of the point position, wrapping the texture over the fractal structure. Works only for fractal objects.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Quand activé, les coordonnées de texture sont issues de l&apos;orbite de la fractale (piège orbital dans un cube englobant) au lieu de la position du point, drapant la texture sur la structure fractale. Fonctionne uniquement pour les objets fractals.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5268"/>
-        <location filename="../qt/ui_material_editor.h" line="4169"/>
+        <location filename="../qt/material_editor.ui" line="5278"/>
+        <location filename="../qt/ui_material_editor.h" line="4180"/>
         <source>Fractalize texture</source>
         <translation>Fractaliser la texture</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5286"/>
-        <location filename="../qt/ui_material_editor.h" line="4170"/>
+        <location filename="../qt/material_editor.ui" line="5296"/>
+        <location filename="../qt/ui_material_editor.h" line="4181"/>
         <source>Map texture to fractal shape using algorithm basing on orbit traps</source>
         <translation>Projette la texture sur la forme de la fractale grâce à un algorithme basé sur les pièges orbitaux</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5298"/>
-        <location filename="../qt/ui_material_editor.h" line="4171"/>
+        <location filename="../qt/material_editor.ui" line="5308"/>
+        <location filename="../qt/ui_material_editor.h" line="4182"/>
         <source>start orbit trap at iteration:</source>
         <translation>démarrer le piège orbital à l&apos;itération&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5308"/>
-        <location filename="../qt/ui_material_editor.h" line="4172"/>
+        <location filename="../qt/material_editor.ui" line="5318"/>
+        <location filename="../qt/ui_material_editor.h" line="4183"/>
         <source>Orbit trap cube size</source>
         <translation>Taille du cube du piège orbital</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5315"/>
-        <location filename="../qt/ui_material_editor.h" line="4174"/>
+        <location filename="../qt/material_editor.ui" line="5325"/>
+        <location filename="../qt/ui_material_editor.h" line="4185"/>
         <source>&lt;p&gt;Half-size of the cube which captures the orbit for the texture mapping (in units relative to the iterated point). When the orbit escapes the cube, no fractalized texture is produced.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Demi-taille du cube qui capture l&apos;orbite pour le plaquage de texture (en unités relatives au point itéré). Quand l&apos;orbite sort du cube, aucune texture fractalisée n&apos;est produite.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5322"/>
-        <location filename="../qt/ui_material_editor.h" line="4177"/>
+        <location filename="../qt/material_editor.ui" line="5332"/>
+        <location filename="../qt/ui_material_editor.h" line="4188"/>
         <source>&lt;p&gt;First iteration at which the orbit can be captured into the cube for the fractalized texture mapping.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Première itération à laquelle l&apos;orbite peut être capturée dans le cube pour le plaquage de texture fractalisé.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5343"/>
-        <location filename="../qt/ui_material_editor.h" line="4179"/>
+        <location filename="../qt/material_editor.ui" line="5353"/>
+        <location filename="../qt/ui_material_editor.h" line="4190"/>
         <source>Animated textures (image sequences)</source>
-        <translation>Textures animées (séquences d'images)</translation>
+        <translation>Textures animées (séquences d&apos;images)</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5361"/>
-        <location filename="../qt/ui_material_editor.h" line="4180"/>
+        <location filename="../qt/material_editor.ui" line="5371"/>
+        <location filename="../qt/ui_material_editor.h" line="4191"/>
         <source>Speed (images per frame):</source>
         <translation>Vitesse (images de séquence par image :</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5368"/>
-        <location filename="../qt/ui_material_editor.h" line="4182"/>
+        <location filename="../qt/material_editor.ui" line="5378"/>
+        <location filename="../qt/ui_material_editor.h" line="4193"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Speed of animated textures of this material (image sequences with &apos;%&apos; in the file name, e.g. texture%%%%.png) in images per animation frame.&lt;/p&gt;&lt;p&gt;1.0 uses the next image for every animation frame, 0.5 moves by half an image per frame, 2.0 skips every second image and 0 always uses the first image.&lt;/p&gt;&lt;p&gt;Without blending, a speed below 1.0 holds each image for several frames; enable blending between texture frames for a smooth change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vitesse des textures animées de ce matériau (séquences avec '%' dans le nom de fichier, par ex. texture%%%%.png), en images de la séquence par image d'animation.&lt;/p&gt;&lt;p&gt;1.0 utilise l'image suivante de la séquence pour chaque image d'animation, 0.5 avance de la moitié d'une image par frame, 2.0 saute une image de séquence sur deux et 0 utilise toujours la première image.&lt;/p&gt;&lt;p&gt;Sans mélange, une vitesse inférieure à 1.0 fige chaque image pendant plusieurs frames ; activez le mélange entre images de texture pour un changement fluide.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vitesse des textures animées de ce matériau (séquences avec &apos;%&apos; dans le nom de fichier, par ex. texture%%%%.png), en images de la séquence par image d&apos;animation.&lt;/p&gt;&lt;p&gt;1.0 utilise l&apos;image suivante de la séquence pour chaque image d&apos;animation, 0.5 avance de la moitié d&apos;une image par frame, 2.0 saute une image de séquence sur deux et 0 utilise toujours la première image.&lt;/p&gt;&lt;p&gt;Sans mélange, une vitesse inférieure à 1.0 fige chaque image pendant plusieurs frames ; activez le mélange entre images de texture pour un changement fluide.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5384"/>
-        <location filename="../qt/ui_material_editor.h" line="4185"/>
+        <location filename="../qt/material_editor.ui" line="5394"/>
+        <location filename="../qt/ui_material_editor.h" line="4196"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When the speed of animated textures puts an animation frame between two images of the sequence, the two images are mixed linearly (e.g. at image position 2.25: 75% of image 2 and 25% of image 3), so the texture changes smoothly.&lt;/p&gt;&lt;p&gt;When disabled, the image with the position rounded down is used.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lorsque la vitesse des textures animées place une image d'animation entre deux images de la séquence, les deux images sont mélangées linéairement (par ex. à la position d'image 2.25 : 75 % de l'image 2 et 25 % de l'image 3), et la texture change donc en douceur.&lt;/p&gt;&lt;p&gt;Lorsque désactivé, l'image dont la position est arrondie à l'inférieur est utilisée.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lorsque la vitesse des textures animées place une image d&apos;animation entre deux images de la séquence, les deux images sont mélangées linéairement (par ex. à la position d&apos;image 2.25 : 75 % de l&apos;image 2 et 25 % de l&apos;image 3), et la texture change donc en douceur.&lt;/p&gt;&lt;p&gt;Lorsque désactivé, l&apos;image dont la position est arrondie à l&apos;inférieur est utilisée.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5387"/>
-        <location filename="../qt/ui_material_editor.h" line="4187"/>
+        <location filename="../qt/material_editor.ui" line="5397"/>
+        <location filename="../qt/ui_material_editor.h" line="4198"/>
         <source>Blend between texture frames</source>
         <translation>Mélange entre les images de texture</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5418"/>
-        <location filename="../qt/ui_material_editor.h" line="4189"/>
+        <location filename="../qt/material_editor.ui" line="5428"/>
+        <location filename="../qt/ui_material_editor.h" line="4200"/>
         <source>Mapping type:</source>
         <translation>Type de cartographie&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5473"/>
-        <location filename="../qt/ui_material_editor.h" line="4193"/>
+        <location filename="../qt/material_editor.ui" line="5483"/>
+        <location filename="../qt/ui_material_editor.h" line="4204"/>
         <source>Texture scale:
 (relative to
 object size)</source>
@@ -14651,98 +14852,98 @@ object size)</source>
 la taille de l&apos;objet)</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5488"/>
-        <location filename="../qt/ui_material_editor.h" line="4196"/>
+        <location filename="../qt/material_editor.ui" line="5498"/>
+        <location filename="../qt/ui_material_editor.h" line="4207"/>
         <source>alpha:</source>
         <translation>alpha&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5504"/>
-        <location filename="../qt/ui_material_editor.h" line="4203"/>
+        <location filename="../qt/material_editor.ui" line="5514"/>
+        <location filename="../qt/ui_material_editor.h" line="4214"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Geometry of texture mapping&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Planar - texture is mapped as a 2D plane&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Spherical - texture is mapped as a sphere around the object center&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - planar mapping.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - spherical mapping.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Cylindrical - texture is mapped as a cylinder around the object axis&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Cubic - texture is mapped in accordance with the surface direction of a cube.&lt;br/&gt;Note: this mapping cannot be used with a displacement map &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - cylindrical mapping.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - cubic mapping.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Géométrie du plaquage de texture&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Plan - la texture est plaquée comme un plan 2D&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Spérique - la texture est plaquée comme une sphère autour du centre de l&apos;objet&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - planar mapping.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - spherical mapping.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;table border=&quot;0&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;2&quot; cellpadding=&quot;0&quot;&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;Cylindrique - la texture est plaquée comme un cylindre autour de l&apos;axe de l&apos;objet&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Cubique - la texture est plaquée selon la direction de la surface d&apos;un cube.&lt;br/&gt;Remarque : ce plaquage ne peut pas être utilisé avec une carte de déplacement. &lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - cylindrical mapping.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - cubic mapping.jpg&quot;/&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5508"/>
-        <location filename="../qt/ui_material_editor.h" line="4197"/>
+        <location filename="../qt/material_editor.ui" line="5518"/>
+        <location filename="../qt/ui_material_editor.h" line="4208"/>
         <source>Spherical</source>
         <translation>Sphérique</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5513"/>
-        <location filename="../qt/ui_material_editor.h" line="4198"/>
+        <location filename="../qt/material_editor.ui" line="5523"/>
+        <location filename="../qt/ui_material_editor.h" line="4209"/>
         <source>Cubic</source>
         <translation>Cubique</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5518"/>
-        <location filename="../qt/ui_material_editor.h" line="4199"/>
+        <location filename="../qt/material_editor.ui" line="5528"/>
+        <location filename="../qt/ui_material_editor.h" line="4210"/>
         <source>Cylindrical</source>
         <translation>Cylindrique</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5523"/>
-        <location filename="../qt/ui_material_editor.h" line="4200"/>
+        <location filename="../qt/material_editor.ui" line="5533"/>
+        <location filename="../qt/ui_material_editor.h" line="4211"/>
         <source>Planar</source>
         <translation>Plan</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5563"/>
-        <location filename="../qt/ui_material_editor.h" line="4208"/>
+        <location filename="../qt/material_editor.ui" line="5573"/>
+        <location filename="../qt/ui_material_editor.h" line="4219"/>
         <source>Texture
 rotation:</source>
         <translation>Rotation
 de la texture&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5577"/>
-        <location filename="../qt/ui_material_editor.h" line="4210"/>
+        <location filename="../qt/material_editor.ui" line="5587"/>
+        <location filename="../qt/ui_material_editor.h" line="4221"/>
         <source>beta:</source>
         <translation>bêta&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5593"/>
-        <location filename="../qt/ui_material_editor.h" line="4211"/>
+        <location filename="../qt/material_editor.ui" line="5603"/>
+        <location filename="../qt/ui_material_editor.h" line="4222"/>
         <source>gamma:</source>
         <translation>gamma&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5609"/>
-        <location filename="../qt/ui_material_editor.h" line="4213"/>
+        <location filename="../qt/material_editor.ui" line="5619"/>
+        <location filename="../qt/ui_material_editor.h" line="4224"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Position of the center of the texture. Position is relative to the texture size.&lt;/p&gt;&lt;p&gt;Note: size of texture is always 1 x 1 x 1.&lt;/p&gt;&lt;p&gt;Example of changed texture center [0.3, 0.3, 0.0] &lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - cubic mapping - center 0.3 0.3 0.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Position du centre de la texture. La position est relative à la taille de la texture.&lt;/p&gt;&lt;p&gt;Remarque : la taille de la texture est toujours 1 x 1 x 1.&lt;/p&gt;&lt;p&gt;Exemple de centre de texture modifié [0.3, 0.3, 0.0] &lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - cubic mapping - center 0.3 0.3 0.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5640"/>
-        <location filename="../qt/material_editor.ui" line="5671"/>
-        <location filename="../qt/ui_material_editor.h" line="4218"/>
-        <location filename="../qt/ui_material_editor.h" line="4223"/>
+        <location filename="../qt/material_editor.ui" line="5650"/>
+        <location filename="../qt/material_editor.ui" line="5681"/>
+        <location filename="../qt/ui_material_editor.h" line="4229"/>
+        <location filename="../qt/ui_material_editor.h" line="4234"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Position of center of the texture. Position is relative to object size.&lt;/p&gt;&lt;p&gt;Note: object size of fractal object is always 1 x 1 x 1.&lt;/p&gt;&lt;p&gt;Example of changed texture center [0.3, 0.3, 0.0] &lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - cubic mapping - center 0.3 0.3 0.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Position du centre de la texture. La position est relative à la taille de l&apos;objet.&lt;/p&gt;&lt;p&gt;Remarque : la taille de l&apos;objet d&apos;un objet fractal est toujours 1 x 1 x 1.&lt;/p&gt;&lt;p&gt;Exemple de centre de texture modifié [0.3, 0.3, 0.0] &lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - cubic mapping - center 0.3 0.3 0.0.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5696"/>
-        <location filename="../qt/material_editor.ui" line="5703"/>
-        <location filename="../qt/material_editor.ui" line="5710"/>
-        <location filename="../qt/ui_material_editor.h" line="4228"/>
-        <location filename="../qt/ui_material_editor.h" line="4231"/>
-        <location filename="../qt/ui_material_editor.h" line="4234"/>
+        <location filename="../qt/material_editor.ui" line="5706"/>
+        <location filename="../qt/material_editor.ui" line="5713"/>
+        <location filename="../qt/material_editor.ui" line="5720"/>
+        <location filename="../qt/ui_material_editor.h" line="4239"/>
+        <location filename="../qt/ui_material_editor.h" line="4242"/>
+        <location filename="../qt/ui_material_editor.h" line="4245"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Size of the texture. Size is relative to object size.&lt;/p&gt;&lt;p&gt;Note: object size of fractal object is always 1 x 1 x 1.&lt;/p&gt;&lt;p&gt;Example of changed texture scale [0.3, 0.3, 0.3] &lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - cubic mapping - scaled down.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Taille de la texture. La taille est relative à la taille de l&apos;objet.&lt;/p&gt;&lt;p&gt;Remarque : la taille de l&apos;objet d&apos;un objet fractal est toujours 1 x 1 x 1.&lt;/p&gt;&lt;p&gt;Exemple d&apos;échelle de texture modifiée [0.3, 0.3, 0.3] &lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - cubic mapping - scaled down.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5723"/>
-        <location filename="../qt/material_editor.ui" line="5754"/>
-        <location filename="../qt/material_editor.ui" line="5785"/>
-        <location filename="../qt/ui_material_editor.h" line="4237"/>
-        <location filename="../qt/ui_material_editor.h" line="4242"/>
-        <location filename="../qt/ui_material_editor.h" line="4247"/>
+        <location filename="../qt/material_editor.ui" line="5733"/>
+        <location filename="../qt/material_editor.ui" line="5764"/>
+        <location filename="../qt/material_editor.ui" line="5795"/>
+        <location filename="../qt/ui_material_editor.h" line="4248"/>
+        <location filename="../qt/ui_material_editor.h" line="4253"/>
+        <location filename="../qt/ui_material_editor.h" line="4258"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rotation of the texture relative to the object orientation.&lt;/p&gt;&lt;p&gt;Example of rotated texture&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - planar mapping - rotated.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rotation de la texture par rapport à l&apos;orientation de l&apos;objet.&lt;/p&gt;&lt;p&gt;Exemple de texture tournée&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;:/tooltips/tooltips_images/material - planar mapping - rotated.jpg&quot;/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5810"/>
-        <location filename="../qt/ui_material_editor.h" line="4251"/>
+        <location filename="../qt/material_editor.ui" line="5820"/>
+        <location filename="../qt/ui_material_editor.h" line="4262"/>
         <source>Texture center:
 (relative to
 object size)</source>
@@ -14751,100 +14952,100 @@ object size)</source>
 la taille de l&apos;objet)</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5824"/>
-        <location filename="../qt/ui_material_editor.h" line="4255"/>
+        <location filename="../qt/material_editor.ui" line="5834"/>
+        <location filename="../qt/ui_material_editor.h" line="4266"/>
         <source>&lt;p&gt;Enables procedural Perlin noise for the material. Individual effects (color, luminosity, reflectance, transparency, displacement) must be enabled separately in their sections.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Active le bruit de Perlin procédural pour le matériau. Les effets individuels (couleur, luminosité, réflectance, transparence, déplacement) doivent être activés séparément dans leurs sections.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5827"/>
-        <location filename="../qt/ui_material_editor.h" line="4257"/>
+        <location filename="../qt/material_editor.ui" line="5837"/>
+        <location filename="../qt/ui_material_editor.h" line="4268"/>
         <source>Perlin noise</source>
         <translation>Bruit de Perlin</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5856"/>
-        <location filename="../qt/ui_material_editor.h" line="4258"/>
+        <location filename="../qt/material_editor.ui" line="5866"/>
+        <location filename="../qt/ui_material_editor.h" line="4269"/>
         <source>Noise position
 offset:</source>
         <translation>Décalage de la position
 du bruit&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5864"/>
-        <location filename="../qt/material_editor.ui" line="6006"/>
-        <location filename="../qt/material_editor.ui" line="6109"/>
-        <location filename="../qt/ui_material_editor.h" line="4261"/>
-        <location filename="../qt/ui_material_editor.h" line="4286"/>
-        <location filename="../qt/ui_material_editor.h" line="4303"/>
+        <location filename="../qt/material_editor.ui" line="5874"/>
+        <location filename="../qt/material_editor.ui" line="6016"/>
+        <location filename="../qt/material_editor.ui" line="6119"/>
+        <location filename="../qt/ui_material_editor.h" line="4272"/>
+        <location filename="../qt/ui_material_editor.h" line="4297"/>
+        <location filename="../qt/ui_material_editor.h" line="4314"/>
         <source>&lt;p&gt;Defines the period (scale) of the Perlin noise along each axis. Larger values create broader, slower variations; smaller values create finer details.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Définit la période (échelle) du bruit de Perlin le long de chaque axe. Des valeurs plus grandes créent des variations plus larges et lentes ; des valeurs plus petites créent un détail plus fin.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5877"/>
-        <location filename="../qt/ui_material_editor.h" line="4264"/>
+        <location filename="../qt/material_editor.ui" line="5887"/>
+        <location filename="../qt/ui_material_editor.h" line="4275"/>
         <source>&lt;p&gt;If enabled, uses the absolute value of the Perlin noise (mirrored around 0.5), producing a symmetric, always positive noise pattern.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Si activé, utilise la valeur absolue du bruit de Perlin (miroité autour de 0,5), produisant un motif de bruit symétrique et toujours positif.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5880"/>
-        <location filename="../qt/ui_material_editor.h" line="4266"/>
+        <location filename="../qt/material_editor.ui" line="5890"/>
+        <location filename="../qt/ui_material_editor.h" line="4277"/>
         <source>abs() function</source>
         <translation>fonction abs()</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5887"/>
-        <location filename="../qt/material_editor.ui" line="6071"/>
-        <location filename="../qt/material_editor.ui" line="6126"/>
-        <location filename="../qt/ui_material_editor.h" line="4268"/>
-        <location filename="../qt/ui_material_editor.h" line="4295"/>
-        <location filename="../qt/ui_material_editor.h" line="4307"/>
+        <location filename="../qt/material_editor.ui" line="5897"/>
+        <location filename="../qt/material_editor.ui" line="6081"/>
+        <location filename="../qt/material_editor.ui" line="6136"/>
+        <location filename="../qt/ui_material_editor.h" line="4279"/>
+        <location filename="../qt/ui_material_editor.h" line="4306"/>
+        <location filename="../qt/ui_material_editor.h" line="4318"/>
         <source>&lt;p&gt;Offsets the Perlin noise pattern in 3D space, allowing you to shift the noise effect without changing its scale or orientation.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Décale le motif de bruit de Perlin dans l&apos;espace 3D, permettant de déplacer l&apos;effet de bruit sans changer son échelle ni son orientation.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5894"/>
-        <location filename="../qt/ui_material_editor.h" line="4270"/>
+        <location filename="../qt/material_editor.ui" line="5904"/>
+        <location filename="../qt/ui_material_editor.h" line="4281"/>
         <source>Noise period:</source>
         <translation>Période du bruit&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5901"/>
-        <location filename="../qt/ui_material_editor.h" line="4271"/>
+        <location filename="../qt/material_editor.ui" line="5911"/>
+        <location filename="../qt/ui_material_editor.h" line="4282"/>
         <source>Noise iterations</source>
         <translation>Itérations du bruit</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5914"/>
-        <location filename="../qt/material_editor.ui" line="6084"/>
-        <location filename="../qt/material_editor.ui" line="6139"/>
-        <location filename="../qt/ui_material_editor.h" line="4273"/>
-        <location filename="../qt/ui_material_editor.h" line="4298"/>
-        <location filename="../qt/ui_material_editor.h" line="4310"/>
+        <location filename="../qt/material_editor.ui" line="5924"/>
+        <location filename="../qt/material_editor.ui" line="6094"/>
+        <location filename="../qt/material_editor.ui" line="6149"/>
+        <location filename="../qt/ui_material_editor.h" line="4284"/>
+        <location filename="../qt/ui_material_editor.h" line="4309"/>
+        <location filename="../qt/ui_material_editor.h" line="4321"/>
         <source>&lt;p&gt;Rotates the Perlin noise pattern around the respective axis, affecting the orientation of noise features.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Tourne le motif de bruit de Perlin autour de l&apos;axe respectif, affectant l&apos;orientation des caractères du bruit.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="5945"/>
-        <location filename="../qt/ui_material_editor.h" line="4278"/>
+        <location filename="../qt/material_editor.ui" line="5955"/>
+        <location filename="../qt/ui_material_editor.h" line="4289"/>
         <source>&lt;p&gt;Adds a constant offset to the Perlin noise value before applying it, useful for biasing the effect or controlling thresholds.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Ajoute un décalage constant à la valeur du bruit de Perlin avant son application, utile pour biaiser l&apos;effet ou contrôler les seuils.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="6013"/>
-        <location filename="../qt/ui_material_editor.h" line="4288"/>
+        <location filename="../qt/material_editor.ui" line="6023"/>
+        <location filename="../qt/ui_material_editor.h" line="4299"/>
         <source>Value offset</source>
         <translation>Décalage de la valeur</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="6042"/>
-        <location filename="../qt/ui_material_editor.h" line="4291"/>
+        <location filename="../qt/material_editor.ui" line="6052"/>
+        <location filename="../qt/ui_material_editor.h" line="4302"/>
         <source>&lt;p&gt;Sets the number of octaves (layers) for Perlin noise, increasing the complexity and detail of the noise pattern.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Définit le nombre d&apos;octaves (couches) du bruit de Perlin, augmentant la complexité et le détail du motif de bruit.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/material_editor.ui" line="6164"/>
-        <location filename="../qt/ui_material_editor.h" line="4314"/>
+        <location filename="../qt/material_editor.ui" line="6174"/>
+        <location filename="../qt/ui_material_editor.h" line="4325"/>
         <source>Noise
 rotation:</source>
         <translation>Rotation
@@ -15555,7 +15756,7 @@ du bruit&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/objects_tree_widget.cpp" line="532"/>
-        <location filename="../qt/objects_tree_widget.cpp" line="2615"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="2622"/>
         <source>Change boolean operator</source>
         <translation>Changer l&apos;opérateur booléen</translation>
     </message>
@@ -15590,33 +15791,33 @@ du bruit&#xa0;:</translation>
         <translation>&lt;b&gt;Editing:&lt;/b&gt; %1 &amp;nbsp;&amp;nbsp; &lt;b&gt;Type:&lt;/b&gt; %2</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="1997"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="2001"/>
         <source>&lt;b&gt;Hybrid sequence:&lt;/b&gt; iteration to formula mapping</source>
         <translation>&lt;b&gt;Séquence hybride :&lt;/b&gt; correspondance itération-formule</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="2048"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="2052"/>
         <source>Iteration %1 uses fractal object %2 (%3)</source>
-        <translation>L'itération %1 utilise l'objet fractal %2 (%3)</translation>
+        <translation>L&apos;itération %1 utilise l&apos;objet fractal %2 (%3)</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="2052"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="2056"/>
         <source>Iteration %1: no formula in range (sequence terminates)</source>
         <translation>Itération %1 : aucune formule dans la plage (la séquence se termine)</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="2062"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="2066"/>
         <source>Sequence continues beyond the %1 displayed iterations</source>
         <translation>La séquence se poursuit au-delà des %1 itérations affichées</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="2608"/>
-        <location filename="../qt/objects_tree_widget.cpp" line="2665"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="2615"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="2672"/>
         <source>Rename</source>
         <translation>Renommer</translation>
     </message>
     <message>
-        <location filename="../qt/objects_tree_widget.cpp" line="2665"/>
+        <location filename="../qt/objects_tree_widget.cpp" line="2672"/>
         <source>New name:</source>
         <translation>Nouveau nom&#xa0;:</translation>
     </message>
@@ -15698,17 +15899,17 @@ du bruit&#xa0;:</translation>
         <translation>Compilation des programmes OpenCL</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2175"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2181"/>
         <source>OpenCl - rendering image (workgroup %1 pixels)</source>
         <translation>OpenCl - rendu de l&apos;image (groupe de travail de %1 pixels)</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2421"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2431"/>
         <source>OpenCl - rendering image</source>
         <translation>OpenCl - rendu de l&apos;image</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_fractal.cpp" line="2487"/>
+        <location filename="../src/opencl_engine_render_fractal.cpp" line="2513"/>
         <source>OpenCL - rendering image finished</source>
         <translation>OpenCL - rendu de l&apos;image terminé</translation>
     </message>
@@ -15716,12 +15917,12 @@ du bruit&#xa0;:</translation>
 <context>
     <name>cOpenClEngineRenderNebula</name>
     <message>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="487"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="493"/>
         <source>OpenCl - rendering nebula fractal</source>
         <translation>OpenCl - rendu de la fractale nébuleuse</translation>
     </message>
     <message>
-        <location filename="../src/opencl_engine_render_nebula.cpp" line="554"/>
+        <location filename="../src/opencl_engine_render_nebula.cpp" line="560"/>
         <source>OpenCl - rendering nebula</source>
         <translation>OpenCl - rendu de la nébuleuse</translation>
     </message>
@@ -15835,1115 +16036,1159 @@ lors du rendu de fractales ou d&apos;effets complexes.</translation>
     <name>cPreferencesDialog</name>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="14"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1753"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1789"/>
         <source>Program Preferences</source>
         <translation>Préférences du programme</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="36"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1755"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1791"/>
         <source>Application preferences organized in tabs: General, Image, OpenCL and Keyboard.</source>
         <translation>Préférences de l&apos;application organisées en onglets&#xa0;: Général, Image, OpenCL et Clavier.</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="47"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1932"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1973"/>
         <source>General</source>
         <translation>Général</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="83"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1757"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1793"/>
         <source>Default file paths</source>
         <translation>Chemins de fichiers par défaut</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="109"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1759"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1795"/>
         <source>&lt;p&gt;Folder with the default (shared) texture files. Used as the starting location in file dialogs for textures.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Dossier des fichiers de textures par défaut (partagés). Utilisé comme emplacement de départ dans les boîtes de dialogue pour les textures.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="116"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1761"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1797"/>
         <source>Settings:</source>
         <translation>Paramètres&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="123"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1763"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1799"/>
         <source>Folder where the toolbar presets are stored.</source>
         <translation>Dossier où sont stockées les configurations par défaut de la barre d&apos;outils.</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="130"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1765"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1801"/>
         <source>Images:</source>
         <translation>Images&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="137"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1767"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1803"/>
         <source>&lt;p&gt;Folder with fractal settings (*.fract) files. Used as the starting location in settings open/save dialogs.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Dossier des fichiers de paramètres de fractales (*.fract). Utilisé comme emplacement de départ dans les boîtes de dialogue d&apos;ouverture/enregistrement des paramètres.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="144"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1769"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1805"/>
         <source>Default textures:</source>
         <translation>Textures par défaut&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="151"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1770"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1806"/>
         <source>Toolbar</source>
         <translation>Barre d&apos;outils</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="158"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1772"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1808"/>
         <source>Selects the folder with the default textures.</source>
         <translation>Sélectionne le dossier des textures par défaut.</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="172"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1775"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1811"/>
         <source>User textures:</source>
         <translation>Textures utilisateur&#xa0;:</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="179"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1777"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1813"/>
         <source>Folder where the rendered images are saved by default.</source>
         <translation>Dossier où les images rendues sont enregistrées par défaut.</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="186"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1780"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1816"/>
         <source>Selects the default folder for saved images.</source>
         <translation>Sélectionne le dossier par défaut des images enregistrées.</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="200"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1784"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1820"/>
         <source>Selects the folder with the toolbar presets.</source>
         <translation>Sélectionne le dossier des configurations de la barre d&apos;outils.</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="214"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1788"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1824"/>
         <source>Selects the folder with the settings files.</source>
         <translation>Sélectionne le dossier des fichiers de paramètres.</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="228"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1792"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1828"/>
         <source>&lt;p&gt;Folder for the user&apos;s own textures. Used as the starting location in file dialogs when saving new textures.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Dossier des textures personnelles de l&apos;utilisateur. Utilisé comme emplacement de départ dans les boîtes de dialogue lors de l&apos;enregistrement de nouvelles textures.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="235"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1795"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1831"/>
         <source>Selects the folder for the user textures.</source>
         <translation>Sélectionne le dossier des textures utilisateur.</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="254"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1798"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1834"/>
         <source>System Look and Feel</source>
         <translation>Apparence du système</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="275"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1799"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1835"/>
         <source>To apply changes of these settings you need to restart the application</source>
         <translation>Pour appliquer les modifications de ces paramètres, vous devez redémarrer l&apos;application</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="287"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1810"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1846"/>
         <source>&lt;p&gt;Color skin (theme) of the interface. To apply the change you need to restart the application.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Thème couleur (skin) de l&apos;interface. Pour appliquer la modification, vous devez redémarrer l&apos;application.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="291"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1800"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1836"/>
         <source>normal</source>
         <translation>normal</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="296"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1801"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1837"/>
         <source>dark</source>
         <translation>dark</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="301"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1802"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1838"/>
         <source>light</source>
         <translation>light</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="306"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1803"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1839"/>
         <source>space light</source>
         <translation>space light</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="311"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1804"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1840"/>
         <source>space dark</source>
         <translation>space dark</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="316"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1805"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1841"/>
         <source>space dark green</source>
         <translation>space dark green</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="321"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1806"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1842"/>
         <source>space dark blue</source>
         <translation>space dark blue</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="326"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1807"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1843"/>
         <source>space dark red</source>
         <translation>space dark red</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="334"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1813"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1849"/>
         <source>&lt;p&gt;Size of the interface font in points. To apply the change you need to restart the application.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Taille de la police de l&apos;interface en points. Pour appliquer la modification, vous devez redémarrer l&apos;application.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="347"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1816"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1852"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Language of application texts.&lt;/p&gt;&lt;p&gt;You need to restart application to apply changes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Langue des textes de l&apos;application.&lt;/p&gt;&lt;p&gt;Vous devez redémarrer l&apos;application pour appliquer les modifications.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="354"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1818"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1854"/>
         <source>Toolbar icon size (pixels)</source>
         <translation>Taille des icônes de la barre d&apos;outils (pixels)</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="361"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1820"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1856"/>
         <source>&lt;p&gt;Base style of the interface widgets. To apply the change you need to restart the application.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Style de base des composants de l&apos;interface. Pour appliquer la modification, vous devez redémarrer l&apos;application.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="368"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1823"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1859"/>
         <source>Size of the toolbar icons in pixels.</source>
         <translation>Taille des icônes de la barre d&apos;outils en pixels.</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="384"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1825"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1861"/>
         <source>UI Style type</source>
         <translation>Style d&apos;interface</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="391"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1826"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1862"/>
         <source>UI font size (points)</source>
         <translation>Taille de la police de l&apos;interface (points)</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="398"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1827"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1863"/>
         <source>UI Skin</source>
         <translation>Thème de l&apos;interface</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="405"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1828"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1864"/>
         <source>Custom formula editor font size (points)</source>
         <translation>Taille de la police de l&apos;éditeur de formules personnalisées (points)</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="415"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1830"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1866"/>
         <source>&lt;p&gt;When enabled, the group boxes in the interface are colored using random colors generated from the seed value. It makes it easier to visually distinguish the parameter groups.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Lorsqu&apos;activé, les groupes de l&apos;interface sont colorés à l&apos;aide de couleurs aléatoires générées à partir de la valeur de graine. Cela facilite la distinction visuelle des groupes de paramètres.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="418"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1832"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1868"/>
         <source>Colorize group&amp;Boxes</source>
         <translation>Colorer les &amp;groupes</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="441"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1833"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1869"/>
         <source>Seed for random colors</source>
         <translation>Graine des couleurs aléatoires</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="448"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1835"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1871"/>
         <source>&lt;p&gt;Seed of the random colors used to colorize the group boxes. Changing it generates a new color scheme.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Graine des couleurs aléatoires utilisées pour colorer les groupes. La modifier génère une nouvelle palette de couleurs.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="469"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1838"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1874"/>
         <source>Size of the font (points) used in the Custom Formula Editor.</source>
         <translation>Taille de la police (en points) utilisée dans l&apos;éditeur de formules personnalisées.</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="482"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1840"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1876"/>
         <source>Language</source>
         <translation>Langue</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="489"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1842"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1878"/>
         <source>Enables showing the help tooltips when the mouse pointer hovers over interface elements.</source>
         <translation>Active l&apos;affichage des infobulles d&apos;aide au survol des éléments de l&apos;interface.</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="492"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1844"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1880"/>
         <source>Display tooltips</source>
         <translation>Afficher les infobulles</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="499"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1846"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1882"/>
         <source>&lt;p&gt;Spacing between the widgets inside the interface layouts. Smaller values make the panels more compact.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Espacement entre les composants dans les mises en page de l&apos;interface. Des valeurs plus petites rendent les panneaux plus compacts.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="512"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1848"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1884"/>
         <source>UI layout spacing</source>
         <translation>Espacement de la mise en page</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="524"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1849"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1885"/>
         <source>Randomizer</source>
         <translation>Randomiseur</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="547"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1855"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1891"/>
         <source>Size of the preview thumbnails displayed in the Randomizer dialog.</source>
         <translation>Taille des vignettes d&apos;aperçu affichées dans la boîte de dialogue du randomiseur.</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="551"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1850"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1886"/>
         <source>Small</source>
         <translation>Petit</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="556"/>
         <location filename="../qt/preferences_dialog.ui" line="592"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1851"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1860"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1887"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1896"/>
         <source>Medium</source>
         <translation>Moyen</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="561"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1852"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1888"/>
         <source>Big</source>
         <translation>Grand</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="569"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1857"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1893"/>
         <source>Preview size</source>
         <translation>Taille d&apos;aperçu</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="576"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1858"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1894"/>
         <source>Preview quality</source>
         <translation>Qualité d&apos;aperçu</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="583"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1864"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1900"/>
         <source>Quality of the preview images rendered by the Randomizer.</source>
         <translation>Qualité des images d&apos;aperçu rendues par le randomiseur.</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="587"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1859"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1895"/>
         <source>Low</source>
         <translation>Faible</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="597"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1861"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1897"/>
         <source>High</source>
         <translation>Élevée</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="610"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1866"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1902"/>
         <source>Advanced</source>
         <translation>Avancée</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="639"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1867"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1903"/>
         <source>Max. number of CPU cores to use</source>
         <translation>Nombre max. de cœurs CPU à utiliser</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="646"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1869"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1905"/>
         <source>Maximum number of CPU cores used for the rendering threads.</source>
         <translation>Nombre maximum de cœurs CPU utilisés pour les threads de rendu.</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="659"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1871"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1907"/>
         <source>Max. RAM for texture cache (GB)</source>
         <translation>RAM max. pour le cache de textures (Go)</translation>
     </message>
     <message>
         <location filename="../qt/preferences_dialog.ui" line="666"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1873"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1909"/>
         <source>Maximum amount of RAM (in GB) reserved for the cache of loaded textures.</source>
         <translation>Quantité maximale de RAM (en Go) réservée au cache des textures chargées.</translation>
     </message>
     <message>
+        <location filename="../qt/preferences_dialog.ui" line="682"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1911"/>
+        <source>Save intermediate image every (minutes):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../qt/preferences_dialog.ui" line="689"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1875"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1913"/>
+        <source>&lt;p&gt;While a still image is rendering, saves the image rendered so far every given number of minutes, so a long render is not lost if it is interrupted. 0 turns it off.&lt;/p&gt;&lt;p&gt;Command line renders write &amp;lt;output name&amp;gt;_autosave next to the output file. Renders in the main window write &amp;lt;settings name&amp;gt;_autosave.png to the default image folder. The file is overwritten by each save and kept after the render finishes.&lt;/p&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/preferences_dialog.ui" line="692"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1915"/>
+        <source>off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/preferences_dialog.ui" line="712"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1916"/>
         <source>Logging verbosity level</source>
         <translation>Niveau de verbosité du journal</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="696"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1882"/>
+        <location filename="../qt/preferences_dialog.ui" line="719"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1923"/>
         <source>&lt;p&gt;Scheduling priority of the rendering threads. Higher priority gives more CPU time to rendering but the interface may become less responsive.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Priorité d&apos;ordonnancement des threads de rendu. Une priorité plus élevée accorde plus de temps CPU au rendu mais l&apos;interface peut devenir moins réactive.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="703"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1876"/>
+        <location filename="../qt/preferences_dialog.ui" line="726"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1917"/>
         <source>Lowest priority</source>
         <translation>Priorité la plus basse</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="708"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1877"/>
+        <location filename="../qt/preferences_dialog.ui" line="731"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1918"/>
         <source>Low priority</source>
         <translation>Priorité basse</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="713"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1878"/>
+        <location filename="../qt/preferences_dialog.ui" line="736"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1919"/>
         <source>Normal priority</source>
         <translation>Priorité normale</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="718"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1879"/>
+        <location filename="../qt/preferences_dialog.ui" line="741"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1920"/>
         <source>High priority</source>
         <translation>Priorité élevée</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="732"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1885"/>
+        <location filename="../qt/preferences_dialog.ui" line="755"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1926"/>
         <source>Interval between the automatic re-renders when &apos;Auto-refresh&apos; is enabled (seconds).</source>
         <translation>Intervalle entre les rendus automatiques lorsque «Actualisation auto» est activé (secondes).</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="757"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1889"/>
+        <location filename="../qt/preferences_dialog.ui" line="780"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1930"/>
         <source>Image auto-refresh period [seconds]</source>
         <translation>Période d&apos;actualisation automatique de l&apos;image [secondes]</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="764"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1890"/>
+        <location filename="../qt/preferences_dialog.ui" line="787"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1931"/>
         <source>Rendering threads priority</source>
         <translation>Priorité des threads de rendu</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="771"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1892"/>
+        <location filename="../qt/preferences_dialog.ui" line="794"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1933"/>
         <source>&lt;p&gt;&lt;b&gt;Amount of information written to the log file:&lt;/b&gt; 0 = only important messages, 3 = full debug output.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Quantité d&apos;informations écrites dans le fichier journal :&lt;/b&gt; 0 = seuls les messages importants, 3 = sortie de débogage complète.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="787"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1895"/>
+        <location filename="../qt/preferences_dialog.ui" line="810"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1936"/>
         <source>Enables the debug output printed to the console (stderr).</source>
         <translation>Active la sortie de débogage affichée dans la console (stderr).</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="790"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1897"/>
+        <location filename="../qt/preferences_dialog.ui" line="813"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1938"/>
         <source>Console debug output</source>
         <translation>Sortie de débogage dans la console</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="799"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1898"/>
+        <location filename="../qt/preferences_dialog.ui" line="822"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1939"/>
         <source>Path to log file:</source>
         <translation>Chemin du fichier journal&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="812"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1899"/>
+        <location filename="../qt/preferences_dialog.ui" line="835"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1940"/>
         <source>Animation render times</source>
-        <translation>Temps de rendu de l'animation</translation>
+        <translation>Temps de rendu de l&apos;animation</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="833"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1901"/>
+        <location filename="../qt/preferences_dialog.ui" line="856"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1942"/>
         <source>&lt;p&gt;Measures the render time of every frame of keyframe and flight animations. The times are appended to the file &lt;b&gt;render_times.csv&lt;/b&gt; in the animation output folder (keyframe animation: frame, keyframe, subframe, seconds; flight animation: frame, seconds) and the minimum, mean and maximum time is written to the log when the animation ends.&lt;/p&gt;&lt;p&gt;Frames skipped because they are already rendered are not timed. With NetRender only the frames rendered by the server are timed.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Mesure le temps de rendu de chaque image des animations par images clés et des animations en vol. Les temps sont ajoutés au fichier &lt;b&gt;render_times.csv&lt;/b&gt; dans le dossier de sortie de l'animation (animation par images clés : frame, keyframe, subframe, seconds ; animation en vol : frame, seconds) et le temps minimal, moyen et maximal est écrit dans le journal à la fin de l'animation.&lt;/p&gt;&lt;p&gt;Les images ignorées car déjà rendues ne sont pas mesurées. Avec NetRender, seules les images rendues par le serveur sont mesurées.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Mesure le temps de rendu de chaque image des animations par images clés et des animations en vol. Les temps sont ajoutés au fichier &lt;b&gt;render_times.csv&lt;/b&gt; dans le dossier de sortie de l&apos;animation (animation par images clés : frame, keyframe, subframe, seconds ; animation en vol : frame, seconds) et le temps minimal, moyen et maximal est écrit dans le journal à la fin de l&apos;animation.&lt;/p&gt;&lt;p&gt;Les images ignorées car déjà rendues ne sont pas mesurées. Avec NetRender, seules les images rendues par le serveur sont mesurées.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="836"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1903"/>
+        <location filename="../qt/preferences_dialog.ui" line="859"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1944"/>
         <source>Save render time of each animation frame</source>
-        <translation>Enregistrer le temps de rendu de chaque image d'animation</translation>
+        <translation>Enregistrer le temps de rendu de chaque image d&apos;animation</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="843"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1904"/>
+        <location filename="../qt/preferences_dialog.ui" line="866"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1945"/>
         <source>List frames slower than [seconds]</source>
         <translation>Lister les images plus lentes que [secondes]</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="850"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1906"/>
+        <location filename="../qt/preferences_dialog.ui" line="873"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1947"/>
         <source>&lt;p&gt;When render times are saved, the frames which took longer than this number of seconds are listed in the log at the end of the animation. 0 disables the list.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Lorsque les temps de rendu sont enregistrés, les images ayant pris plus de secondes que cette valeur sont listées dans le journal à la fin de l'animation. 0 désactive la liste.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Lorsque les temps de rendu sont enregistrés, les images ayant pris plus de secondes que cette valeur sont listées dans le journal à la fin de l&apos;animation. 0 désactive la liste.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="866"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1909"/>
+        <location filename="../qt/preferences_dialog.ui" line="889"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1950"/>
         <source>Exits the application without asking for confirmation.</source>
         <translation>Quitte l&apos;application sans demander de confirmation.</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="869"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1911"/>
+        <location filename="../qt/preferences_dialog.ui" line="892"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1952"/>
         <source>Do not ask for quit confirmation</source>
         <translation>Ne pas demander de confirmation de fermeture</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="876"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1913"/>
+        <location filename="../qt/preferences_dialog.ui" line="899"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1954"/>
         <source>&lt;p&gt;Hides the popup with the fractal description and preview shown after loading a settings file.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Masque le pop-up avec la description et l&apos;aperçu de la fractale affiché après le chargement d&apos;un fichier de paramètres.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="879"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1915"/>
+        <location filename="../qt/preferences_dialog.ui" line="902"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1956"/>
         <source>Do not show description on settings load</source>
         <translation>Ne pas afficher la description au chargement des paramètres</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="886"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1917"/>
+        <location filename="../qt/preferences_dialog.ui" line="909"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1958"/>
         <source>&lt;p&gt;Adds the author text to the description of the scene when the settings are saved with &lt;b&gt;Save settings&lt;/b&gt; or &lt;b&gt;Save settings to clipboard&lt;/b&gt;. The text also appears in the &lt;b&gt;Description&lt;/b&gt; tab, where it can be edited for that file.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Ajoute le texte d'auteur à la description de la scène lorsque les réglages sont enregistrés via &lt;b&gt;Enregistrer les réglages&lt;/b&gt; ou &lt;b&gt;Enregistrer les réglages dans le presse-papiers&lt;/b&gt;. Le texte apparaît aussi dans l'onglet &lt;b&gt;Description&lt;/b&gt;, où il peut être modifié pour ce fichier.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Ajoute le texte d&apos;auteur à la description de la scène lorsque les réglages sont enregistrés via &lt;b&gt;Enregistrer les réglages&lt;/b&gt; ou &lt;b&gt;Enregistrer les réglages dans le presse-papiers&lt;/b&gt;. Le texte apparaît aussi dans l&apos;onglet &lt;b&gt;Description&lt;/b&gt;, où il peut être modifié pour ce fichier.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="889"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1919"/>
+        <location filename="../qt/preferences_dialog.ui" line="912"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1960"/>
         <source>Add author text to saved settings</source>
-        <translation>Ajouter le texte d'auteur aux réglages enregistrés</translation>
+        <translation>Ajouter le texte d&apos;auteur aux réglages enregistrés</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="910"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1921"/>
+        <location filename="../qt/preferences_dialog.ui" line="933"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1962"/>
         <source>&lt;p&gt;Text added as a line of the description, e.g. the author name or a Creative Commons statement. &lt;b&gt;%date%&lt;/b&gt; and &lt;b&gt;%time%&lt;/b&gt; are replaced by the date and time of saving. Saving the same file again updates that line instead of adding a second one.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Texte ajouté en tant que ligne de la description, par ex. le nom de l'auteur ou une mention Creative Commons. &lt;b&gt;%date%&lt;/b&gt; et &lt;b&gt;%time%&lt;/b&gt; sont remplacés par la date et l'heure de l'enregistrement. Enregistrer à nouveau le même fichier met à jour cette ligne au lieu d'en ajouter une seconde.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Texte ajouté en tant que ligne de la description, par ex. le nom de l&apos;auteur ou une mention Creative Commons. &lt;b&gt;%date%&lt;/b&gt; et &lt;b&gt;%time%&lt;/b&gt; sont remplacés par la date et l&apos;heure de l&apos;enregistrement. Enregistrer à nouveau le même fichier met à jour cette ligne au lieu d&apos;en ajouter une seconde.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="913"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1923"/>
+        <location filename="../qt/preferences_dialog.ui" line="936"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1964"/>
         <source>Settings by ... %date%</source>
         <translation>Réglages de ... %date%</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="923"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1925"/>
+        <location filename="../qt/preferences_dialog.ui" line="946"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1966"/>
         <source>&lt;p&gt;Restores the default toolbar presets. Existing files in the toolbar folder may be overwritten (the program asks for confirmation).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Restaure les configurations par défaut de la barre d&apos;outils. Les fichiers existants dans le dossier de la barre d&apos;outils peuvent être écrasés (le programme demande une confirmation).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="926"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1927"/>
+        <location filename="../qt/preferences_dialog.ui" line="949"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1968"/>
         <source>Retrieve default toolbar presets</source>
         <translation>Récupérer les configurations par défaut de la barre d&apos;outils</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="933"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1929"/>
+        <location filename="../qt/preferences_dialog.ui" line="956"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1970"/>
         <source>&lt;p&gt;Copies the default material pack into the materials folder. Existing files may be overwritten (the program asks for confirmation).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Copie le pack de matériaux par défaut dans le dossier des matériaux. Les fichiers existants peuvent être écrasés (le programme demande une confirmation).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="936"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1931"/>
+        <location filename="../qt/preferences_dialog.ui" line="959"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1972"/>
         <source>Retrieve default materials in material folder</source>
         <translation>Récupérer les matériaux par défaut dans le dossier des matériaux</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="965"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2210"/>
+        <location filename="../qt/preferences_dialog.ui" line="988"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2266"/>
         <source>Image</source>
         <translation>Image</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1001"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1934"/>
+        <location filename="../qt/preferences_dialog.ui" line="1024"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1975"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;JPG&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The quality value will be ignored, since JPG only supports 8 bit precision.&lt;/p&gt;&lt;p&gt;Every image channel will be saved as a separate file with appended postfix.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;PNG&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The quality value can be 8 bit or 16 bit (32 bit will result in 16 bit precision).&lt;/p&gt;&lt;p&gt;Every image channel will be saved as a separate file. &lt;/p&gt;&lt;p&gt;Only exception can be alpha channel:&lt;/p&gt;&lt;p&gt;If both Color and Alpha channel are selected and &amp;quot;Append alpha to image (only PNG and TIFF)&amp;quot;, then color + alpha will be saved to a RGBA image with quality and postfix of color row.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;TIFF&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The quality value can be 8 bit, 16 bit or 32 bit.&lt;/p&gt;&lt;p&gt;Every image channel will be saved as a separate file. &lt;/p&gt;&lt;p&gt;Only exception can be alpha channel:&lt;/p&gt;&lt;p&gt;If both Color and Alpha channel are selected and &amp;quot;Append alpha to image (only PNG and TIFF)&amp;quot;, then color + alpha will be saved to a RGBA image with quality and postfix of color row.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;JPEG XL&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The quality value can be 8 bit, 16 bit or 32 bit. 32 bit stores full float precision and preserves HDR values above 1.0.&lt;/p&gt;&lt;p&gt;Every image channel will be saved as a separate file. &lt;/p&gt;&lt;p&gt;Only exception can be alpha channel:&lt;/p&gt;&lt;p&gt;If both Color and Alpha channel are selected and &amp;quot;Append alpha to image (JPEG XL)&amp;quot;, then color + alpha will be saved to a RGBA image with quality and postfix of color row.&lt;/p&gt;&lt;p&gt;Extra options: encoder effort, distance, lossless mode and HDR mode (SDR, float linear or PQ BT.2100 with the configured SDR white point).&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;HDR (Radiance)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The quality value is ignored, the RGBE format has a fixed precision (shared exponent per pixel).&lt;/p&gt;&lt;p&gt;The color channel stores the scene linear image, so values above 1.0 are kept and no gamma correction is applied.&lt;/p&gt;&lt;p&gt;The format has no alpha channel, so every image channel (including alpha) is saved as a separate file.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;EXR&lt;/span&gt;&lt;/p&gt;&lt;p&gt;The quality value can be 16 bit or 32 bit (8 bit will result in 16 bit precision).&lt;/p&gt;&lt;p&gt;The postfix will be ignored since all image channels will be saved to one file.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;JPG&lt;/span&gt;&lt;/p&gt;&lt;p&gt;La valeur de qualité sera ignorée, car JPG ne prend en charge que la précision 8 bits.&lt;/p&gt;&lt;p&gt;Chaque canal d&apos;image sera enregistré dans un fichier séparé avec le suffixe ajouté.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;PNG&lt;/span&gt;&lt;/p&gt;&lt;p&gt;La valeur de qualité peut être 8 bits ou 16 bits (32 bits donnera une précision de 16 bits).&lt;/p&gt;&lt;p&gt;Chaque canal d&apos;image sera enregistré dans un fichier séparé. &lt;/p&gt;&lt;p&gt;La seule exception peut être le canal alpha :&lt;/p&gt;&lt;p&gt;Si les canaux Couleur et Alpha sont tous deux sélectionnés avec « Ajouter l&apos;alpha à l&apos;image (PNG et TIFF uniquement) », alors couleur + alpha seront enregistrés dans une image RGBA avec la qualité et le suffixe de la ligne couleur.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;TIFF&lt;/span&gt;&lt;/p&gt;&lt;p&gt;La valeur de qualité peut être 8 bits, 16 bits ou 32 bits.&lt;/p&gt;&lt;p&gt;Chaque canal d&apos;image sera enregistré dans un fichier séparé. &lt;/p&gt;&lt;p&gt;La seule exception peut être le canal alpha :&lt;/p&gt;&lt;p&gt;Si les canaux Couleur et Alpha sont tous deux sélectionnés avec « Ajouter l&apos;alpha à l&apos;image (PNG et TIFF uniquement) », alors couleur + alpha seront enregistrés dans une image RGBA avec la qualité et le suffixe de la ligne couleur.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;JPEG XL&lt;/span&gt;&lt;/p&gt;&lt;p&gt;La valeur de qualité peut être 8 bits, 16 bits ou 32 bits. 32 bits stocke une précision flottante complète et préserve les valeurs HDR supérieures à 1,0.&lt;/p&gt;&lt;p&gt;Chaque canal d&apos;image sera enregistré dans un fichier séparé. &lt;/p&gt;&lt;p&gt;La seule exception peut être le canal alpha :&lt;/p&gt;&lt;p&gt;Si les canaux Couleur et Alpha sont tous deux sélectionnés avec « Ajouter l&apos;alpha à l&apos;image (JPEG XL) », alors couleur + alpha seront enregistrés dans une image RGBA avec la qualité et le suffixe de la ligne couleur.&lt;/p&gt;&lt;p&gt;Options supplémentaires : effort de l&apos;encodeur, distance, mode sans perte et mode HDR (SDR, linéaire flottant ou PQ BT.2100 avec le point blanc SDR configuré).&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;HDR (Radiance)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;La valeur de qualité est ignorée ; le format RGBE a une précision fixe (exposant partagé par pixel).&lt;/p&gt;&lt;p&gt;Le canal couleur stocke l&apos;image linéaire de scène, donc les valeurs supérieures à 1,0 sont conservées et aucune correction gamma n&apos;est appliquée.&lt;/p&gt;&lt;p&gt;Le format n&apos;a pas de canal alpha, donc chaque canal d&apos;image (y compris alpha) est enregistré dans un fichier séparé.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;EXR&lt;/span&gt;&lt;/p&gt;&lt;p&gt;La valeur de qualité peut être 16 bits ou 32 bits (8 bits donnera une précision de 16 bits).&lt;/p&gt;&lt;p&gt;Le suffixe sera ignoré puisque tous les canaux d&apos;image seront enregistrés dans un seul fichier.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1004"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1938"/>
+        <location filename="../qt/preferences_dialog.ui" line="1027"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1979"/>
         <source>Image Settings</source>
         <translation>Paramètres d&apos;image</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1025"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1939"/>
+        <location filename="../qt/preferences_dialog.ui" line="1048"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1980"/>
         <source>These settings affect &quot;Save as JPG/PNG/EXR/TIFF/JPEG XL/HDR&quot; actions
  and saving animation frames.</source>
         <translation>Ces paramètres affectent les actions «Enregistrer en JPG/PNG/EXR/TIFF/JPEG XL/HDR»
  et l&apos;enregistrement des images d&apos;animation.</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1038"/>
-        <location filename="../qt/preferences_dialog.ui" line="1372"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1941"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2035"/>
+        <location filename="../qt/preferences_dialog.ui" line="1061"/>
+        <location filename="../qt/preferences_dialog.ui" line="1395"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1982"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2076"/>
         <source>Image Channel</source>
         <translation>Canal d&apos;image</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1045"/>
-        <location filename="../qt/preferences_dialog.ui" line="1389"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1942"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2040"/>
+        <location filename="../qt/preferences_dialog.ui" line="1068"/>
+        <location filename="../qt/preferences_dialog.ui" line="1412"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1983"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2081"/>
         <source>Quality</source>
         <translation>Qualité</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1052"/>
-        <location filename="../qt/preferences_dialog.ui" line="1576"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1943"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2104"/>
+        <location filename="../qt/preferences_dialog.ui" line="1075"/>
+        <location filename="../qt/preferences_dialog.ui" line="1599"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1984"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2145"/>
         <source>Postfix</source>
         <translation>Suffixe</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1059"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1945"/>
+        <location filename="../qt/preferences_dialog.ui" line="1082"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1986"/>
         <source>Saves the color channel of the rendered image.</source>
         <translation>Enregistre le canal couleur de l&apos;image rendue.</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1062"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1947"/>
+        <location filename="../qt/preferences_dialog.ui" line="1085"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1988"/>
         <source>Color</source>
         <translation>Couleur</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1072"/>
-        <location filename="../qt/preferences_dialog.ui" line="1114"/>
-        <location filename="../qt/preferences_dialog.ui" line="1156"/>
-        <location filename="../qt/preferences_dialog.ui" line="1322"/>
-        <location filename="../qt/preferences_dialog.ui" line="1396"/>
-        <location filename="../qt/preferences_dialog.ui" line="1428"/>
-        <location filename="../qt/preferences_dialog.ui" line="1450"/>
-        <location filename="../qt/preferences_dialog.ui" line="1472"/>
-        <location filename="../qt/preferences_dialog.ui" line="1534"/>
-        <location filename="../qt/preferences_dialog.ui" line="1613"/>
-        <location filename="../qt/preferences_dialog.ui" line="1645"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1953"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1968"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1983"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2023"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2046"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2057"/>
+        <location filename="../qt/preferences_dialog.ui" line="1095"/>
+        <location filename="../qt/preferences_dialog.ui" line="1137"/>
+        <location filename="../qt/preferences_dialog.ui" line="1179"/>
+        <location filename="../qt/preferences_dialog.ui" line="1345"/>
+        <location filename="../qt/preferences_dialog.ui" line="1419"/>
+        <location filename="../qt/preferences_dialog.ui" line="1451"/>
+        <location filename="../qt/preferences_dialog.ui" line="1473"/>
+        <location filename="../qt/preferences_dialog.ui" line="1495"/>
+        <location filename="../qt/preferences_dialog.ui" line="1557"/>
+        <location filename="../qt/preferences_dialog.ui" line="1636"/>
+        <location filename="../qt/preferences_dialog.ui" line="1668"/>
+        <location filename="../qt/preferences_dialog.ui" line="1710"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1994"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2009"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2024"/>
         <location filename="../qt/ui_preferences_dialog.h" line="2064"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2071"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2094"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2122"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2133"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2087"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2098"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2105"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2112"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2135"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2163"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2174"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2189"/>
         <source>Bit precision of the saved image channel. Higher values increase the file size.</source>
         <translation>Précision en bits du canal enregistré. Des valeurs plus élevées augmentent la taille du fichier.</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1076"/>
-        <location filename="../qt/preferences_dialog.ui" line="1118"/>
-        <location filename="../qt/preferences_dialog.ui" line="1160"/>
-        <location filename="../qt/preferences_dialog.ui" line="1326"/>
-        <location filename="../qt/preferences_dialog.ui" line="1400"/>
-        <location filename="../qt/preferences_dialog.ui" line="1432"/>
-        <location filename="../qt/preferences_dialog.ui" line="1454"/>
-        <location filename="../qt/preferences_dialog.ui" line="1476"/>
-        <location filename="../qt/preferences_dialog.ui" line="1538"/>
-        <location filename="../qt/preferences_dialog.ui" line="1617"/>
-        <location filename="../qt/preferences_dialog.ui" line="1649"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1948"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1963"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1978"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2018"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2041"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2052"/>
+        <location filename="../qt/preferences_dialog.ui" line="1099"/>
+        <location filename="../qt/preferences_dialog.ui" line="1141"/>
+        <location filename="../qt/preferences_dialog.ui" line="1183"/>
+        <location filename="../qt/preferences_dialog.ui" line="1349"/>
+        <location filename="../qt/preferences_dialog.ui" line="1423"/>
+        <location filename="../qt/preferences_dialog.ui" line="1455"/>
+        <location filename="../qt/preferences_dialog.ui" line="1477"/>
+        <location filename="../qt/preferences_dialog.ui" line="1499"/>
+        <location filename="../qt/preferences_dialog.ui" line="1561"/>
+        <location filename="../qt/preferences_dialog.ui" line="1640"/>
+        <location filename="../qt/preferences_dialog.ui" line="1672"/>
+        <location filename="../qt/preferences_dialog.ui" line="1714"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1989"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2004"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2019"/>
         <location filename="../qt/ui_preferences_dialog.h" line="2059"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2066"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2089"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2117"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2128"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2082"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2093"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2100"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2107"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2130"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2158"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2169"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2184"/>
         <source>8 bit</source>
         <translation>8 bits</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1081"/>
-        <location filename="../qt/preferences_dialog.ui" line="1123"/>
-        <location filename="../qt/preferences_dialog.ui" line="1165"/>
-        <location filename="../qt/preferences_dialog.ui" line="1331"/>
-        <location filename="../qt/preferences_dialog.ui" line="1405"/>
-        <location filename="../qt/preferences_dialog.ui" line="1437"/>
-        <location filename="../qt/preferences_dialog.ui" line="1459"/>
-        <location filename="../qt/preferences_dialog.ui" line="1481"/>
-        <location filename="../qt/preferences_dialog.ui" line="1543"/>
-        <location filename="../qt/preferences_dialog.ui" line="1622"/>
-        <location filename="../qt/preferences_dialog.ui" line="1654"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1949"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1964"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1979"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2019"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2042"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2053"/>
+        <location filename="../qt/preferences_dialog.ui" line="1104"/>
+        <location filename="../qt/preferences_dialog.ui" line="1146"/>
+        <location filename="../qt/preferences_dialog.ui" line="1188"/>
+        <location filename="../qt/preferences_dialog.ui" line="1354"/>
+        <location filename="../qt/preferences_dialog.ui" line="1428"/>
+        <location filename="../qt/preferences_dialog.ui" line="1460"/>
+        <location filename="../qt/preferences_dialog.ui" line="1482"/>
+        <location filename="../qt/preferences_dialog.ui" line="1504"/>
+        <location filename="../qt/preferences_dialog.ui" line="1566"/>
+        <location filename="../qt/preferences_dialog.ui" line="1645"/>
+        <location filename="../qt/preferences_dialog.ui" line="1677"/>
+        <location filename="../qt/preferences_dialog.ui" line="1719"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1990"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2005"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2020"/>
         <location filename="../qt/ui_preferences_dialog.h" line="2060"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2067"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2090"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2118"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2129"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2083"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2094"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2101"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2108"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2131"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2159"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2170"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2185"/>
         <source>16 bit</source>
         <translation>16 bits</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1086"/>
-        <location filename="../qt/preferences_dialog.ui" line="1128"/>
-        <location filename="../qt/preferences_dialog.ui" line="1170"/>
-        <location filename="../qt/preferences_dialog.ui" line="1336"/>
-        <location filename="../qt/preferences_dialog.ui" line="1410"/>
-        <location filename="../qt/preferences_dialog.ui" line="1442"/>
-        <location filename="../qt/preferences_dialog.ui" line="1464"/>
-        <location filename="../qt/preferences_dialog.ui" line="1486"/>
-        <location filename="../qt/preferences_dialog.ui" line="1548"/>
-        <location filename="../qt/preferences_dialog.ui" line="1627"/>
-        <location filename="../qt/preferences_dialog.ui" line="1659"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1950"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1965"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1980"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2020"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2043"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2054"/>
+        <location filename="../qt/preferences_dialog.ui" line="1109"/>
+        <location filename="../qt/preferences_dialog.ui" line="1151"/>
+        <location filename="../qt/preferences_dialog.ui" line="1193"/>
+        <location filename="../qt/preferences_dialog.ui" line="1359"/>
+        <location filename="../qt/preferences_dialog.ui" line="1433"/>
+        <location filename="../qt/preferences_dialog.ui" line="1465"/>
+        <location filename="../qt/preferences_dialog.ui" line="1487"/>
+        <location filename="../qt/preferences_dialog.ui" line="1509"/>
+        <location filename="../qt/preferences_dialog.ui" line="1571"/>
+        <location filename="../qt/preferences_dialog.ui" line="1650"/>
+        <location filename="../qt/preferences_dialog.ui" line="1682"/>
+        <location filename="../qt/preferences_dialog.ui" line="1724"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1991"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2006"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2021"/>
         <location filename="../qt/ui_preferences_dialog.h" line="2061"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2068"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2091"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2119"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2130"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2084"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2095"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2102"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2109"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2132"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2160"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2171"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2186"/>
         <source>32 bit</source>
         <translation>32 bits</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1094"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1956"/>
+        <location filename="../qt/preferences_dialog.ui" line="1117"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="1997"/>
         <source>Text appended to the file name of the saved &apos;color&apos; channel image.</source>
         <translation>Texte ajouté au nom de fichier de l&apos;image du canal «couleur».</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1104"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1960"/>
+        <location filename="../qt/preferences_dialog.ui" line="1127"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2001"/>
         <source>Saves the alpha channel (transparency/coverage) of the rendered image.</source>
         <translation>Enregistre le canal alpha (transparence/recouvrement) de l&apos;image rendue.</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1107"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1962"/>
+        <location filename="../qt/preferences_dialog.ui" line="1130"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2003"/>
         <source>Alpha</source>
         <translation>Alpha</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1136"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1971"/>
+        <location filename="../qt/preferences_dialog.ui" line="1159"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2012"/>
         <source>Text appended to the file name of the saved &apos;alpha&apos; channel image.</source>
         <translation>Texte ajouté au nom de fichier de l&apos;image du canal «alpha».</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1146"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1975"/>
+        <location filename="../qt/preferences_dialog.ui" line="1169"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2016"/>
         <source>&lt;p&gt;&lt;b&gt;Saves the z-buffer (depth) channel:&lt;/b&gt; each pixel encodes the distance of the visible surface from the camera.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Enregistre le canal du tampon Z (profondeur) :&lt;/b&gt; chaque pixel encode la distance de la surface visible depuis la caméra.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1149"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1977"/>
+        <location filename="../qt/preferences_dialog.ui" line="1172"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2018"/>
         <source>Z Buffer</source>
         <translation>Tampon Z</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1178"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1986"/>
+        <location filename="../qt/preferences_dialog.ui" line="1201"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2027"/>
         <source>Text appended to the file name of the saved &apos;zbuffer&apos; channel image.</source>
         <translation>Texte ajouté au nom de fichier de l&apos;image du canal «zbuffer».</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1193"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1989"/>
+        <location filename="../qt/preferences_dialog.ui" line="1216"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2030"/>
         <source>Z-buffer options</source>
         <translation>Options du tampon Z</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1214"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1991"/>
+        <location filename="../qt/preferences_dialog.ui" line="1237"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2032"/>
         <source>&lt;p&gt;&lt;b&gt;Inverts the saved depth map:&lt;/b&gt; without it the distant objects are bright, with it the near objects become bright.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Inverse la carte de profondeur enregistrée :&lt;/b&gt; sans elle les objets éloignés sont clairs, avec elle les objets proches deviennent clairs.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1217"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1993"/>
+        <location filename="../qt/preferences_dialog.ui" line="1240"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2034"/>
         <source>Invert z-buffer</source>
         <translation>Inverser le tampon Z</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1224"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1995"/>
+        <location filename="../qt/preferences_dialog.ui" line="1247"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2036"/>
         <source>&lt;p&gt;Maps the depth values to the image using a logarithmic scale, which keeps more precision for the surfaces close to the camera.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Projetne les valeurs de profondeur sur l&apos;image à l&apos;aide d&apos;une échelle logarithmique, ce qui conserve plus de précision pour les surfaces proches de la caméra.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1227"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1997"/>
+        <location filename="../qt/preferences_dialog.ui" line="1250"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2038"/>
         <source>Logarithmic scale</source>
         <translation>Échelle logarithmique</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1234"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="1999"/>
+        <location filename="../qt/preferences_dialog.ui" line="1257"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2040"/>
         <source>&lt;p&gt;Uses the fixed minimum and maximum depth values below instead of computing the range from the rendered image.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Utilise les valeurs fixes de profondeur minimale et maximale ci-dessous au lieu de calculer la plage à partir de l&apos;image rendue.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1237"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2001"/>
+        <location filename="../qt/preferences_dialog.ui" line="1260"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2042"/>
         <source>Use constant depth range</source>
         <translation>Utiliser une plage de profondeur constante</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1261"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2002"/>
+        <location filename="../qt/preferences_dialog.ui" line="1284"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2043"/>
         <source>maximum z-depth</source>
         <translation>profondeur Z maximale</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1268"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2003"/>
+        <location filename="../qt/preferences_dialog.ui" line="1291"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2044"/>
         <source>minimum z-depth</source>
         <translation>profondeur Z minimale</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1275"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2005"/>
+        <location filename="../qt/preferences_dialog.ui" line="1298"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2046"/>
         <source>&lt;p&gt;Depth value (distance from the camera) which is mapped to the darkest pixel of the z-buffer image.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Valeur de profondeur (distance depuis la caméra) projetée sur le pixel le plus sombre de l&apos;image du tampon Z.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1282"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2008"/>
+        <location filename="../qt/preferences_dialog.ui" line="1305"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2049"/>
         <source>&lt;p&gt;Depth value (distance from the camera) which is mapped to the brightest pixel of the z-buffer image.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Valeur de profondeur (distance depuis la caméra) projetée sur le pixel le plus clair de l&apos;image du tampon Z.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1297"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2011"/>
+        <location filename="../qt/preferences_dialog.ui" line="1320"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2052"/>
         <source>&lt;p&gt;Enables saving the additional render passes as separate images. The channels marked as on-demand require re-rendering after being enabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Active l&apos;enregistrement des passes de rendu supplémentaires comme images séparées. Les canaux marqués « sur demande » nécessitent un re-rendu après activation.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1300"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2013"/>
+        <location filename="../qt/preferences_dialog.ui" line="1323"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2054"/>
         <source>Op&amp;tional Image Channels</source>
         <translation>Canaux d&apos;image &amp;optionnels</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1312"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2015"/>
+        <location filename="../qt/preferences_dialog.ui" line="1335"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2056"/>
         <source>Saves the diffuse color pass (surface colors without the lighting effects).</source>
         <translation>Enregistre la passe de couleur diffuse (couleurs de surface sans les effets d&apos;éclairage).</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1315"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2017"/>
+        <location filename="../qt/preferences_dialog.ui" line="1338"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2058"/>
         <source>Diffuse</source>
         <translation>Diffus</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1344"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2025"/>
+        <location filename="../qt/preferences_dialog.ui" line="1367"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2066"/>
         <source>Following channels are only rendered on demand
 and will only be present after enabling and re-render.</source>
         <translation>Les canaux suivants ne sont rendus que sur demande
 et ne seront présents qu&apos;après activation et re-rendu.</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1352"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2028"/>
+        <location filename="../qt/preferences_dialog.ui" line="1375"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2069"/>
         <source>Saves the world position pass: coordinates of the visible surfaces encoded as colors.</source>
         <translation>Enregistre la passe de position monde&#xa0;: coordonnées des surfaces visibles encodées en couleurs.</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1355"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2030"/>
+        <location filename="../qt/preferences_dialog.ui" line="1378"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2071"/>
         <source>World</source>
         <translation>Monde</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1362"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2032"/>
+        <location filename="../qt/preferences_dialog.ui" line="1385"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2073"/>
         <source>&lt;p&gt;Saves the image as it was before the denoiser was applied (available with Monte Carlo rendering).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Enregistre l&apos;image telle qu&apos;elle était avant l&apos;application du débruiteur (disponible avec le rendu Monte Carlo).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1365"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2034"/>
+        <location filename="../qt/preferences_dialog.ui" line="1388"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2075"/>
         <source>Not denoised</source>
         <translation>Non débruité</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1379"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2037"/>
+        <location filename="../qt/preferences_dialog.ui" line="1402"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2078"/>
         <source>Saves the global illumination pass: only the indirect light contribution.</source>
         <translation>Enregistre la passe d&apos;illumination globale&#xa0;: uniquement la contribution de la lumière indirecte.</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1382"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2039"/>
+        <location filename="../qt/preferences_dialog.ui" line="1405"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2080"/>
         <source>Global illumination</source>
         <translation>Illumination globale</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1418"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2049"/>
+        <location filename="../qt/preferences_dialog.ui" line="1441"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2090"/>
         <source>&lt;p&gt;&lt;b&gt;Saves the surface normals pass:&lt;/b&gt; the orientation of the visible surfaces encoded as colors.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Enregistre la passe des normales de surface :&lt;/b&gt; l&apos;orientation des surfaces visibles encodée en couleurs.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1421"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2051"/>
+        <location filename="../qt/preferences_dialog.ui" line="1444"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2092"/>
         <source>Surface Normal</source>
         <translation>Normale de surface</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1494"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2074"/>
+        <location filename="../qt/preferences_dialog.ui" line="1517"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2115"/>
         <source>Text appended to the file name of the saved &apos;specular&apos; channel image.</source>
         <translation>Texte ajouté au nom de fichier de l&apos;image du canal «specular».</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1504"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2078"/>
+        <location filename="../qt/preferences_dialog.ui" line="1527"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2119"/>
         <source>Text appended to the file name of the saved &apos;world&apos; channel image.</source>
         <translation>Texte ajouté au nom de fichier de l&apos;image du canal «world».</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1514"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2082"/>
+        <location filename="../qt/preferences_dialog.ui" line="1537"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2123"/>
         <source>Saves the specular highlights pass.</source>
         <translation>Enregistre la passe des reflets spéculaires.</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1517"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2084"/>
+        <location filename="../qt/preferences_dialog.ui" line="1540"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2125"/>
         <source>Specular</source>
         <translation>Spéculaire</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1524"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2086"/>
+        <location filename="../qt/preferences_dialog.ui" line="1547"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2127"/>
         <source>Text appended to the file name of the saved &apos;diffuse&apos; channel image.</source>
         <translation>Texte ajouté au nom de fichier de l&apos;image du canal «diffuse».</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1556"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2097"/>
+        <location filename="../qt/preferences_dialog.ui" line="1579"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2138"/>
         <source>Text appended to the file name of the saved &apos;shadow_channel&apos; channel image.</source>
         <translation>Texte ajouté au nom de fichier de l&apos;image du canal «shadow_channel».</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1566"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2101"/>
+        <location filename="../qt/preferences_dialog.ui" line="1589"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2142"/>
         <source>Text appended to the file name of the saved &apos;normalWorld&apos; channel image.</source>
         <translation>Texte ajouté au nom de fichier de l&apos;image du canal «normalWorld».</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1583"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2106"/>
+        <location filename="../qt/preferences_dialog.ui" line="1606"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2147"/>
         <source>&lt;p&gt;Saves the world-space surface normals pass (orientation of the surfaces relative to the world axes).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Enregistre la passe des normales de surface en espace monde (orientation des surfaces par rapport aux axes du monde).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1586"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2108"/>
+        <location filename="../qt/preferences_dialog.ui" line="1609"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2149"/>
         <source>World Normal</source>
         <translation>Normale monde</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1593"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2110"/>
+        <location filename="../qt/preferences_dialog.ui" line="1616"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2151"/>
         <source>Text appended to the file name of the saved &apos;gi_channel&apos; channel image.</source>
         <translation>Texte ajouté au nom de fichier de l&apos;image du canal «gi_channel».</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1603"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2114"/>
+        <location filename="../qt/preferences_dialog.ui" line="1626"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2155"/>
         <source>Saves the shadow pass: how much light is blocked at each visible surface.</source>
         <translation>Enregistre la passe d&apos;ombres&#xa0;: quantité de lumière bloquée sur chaque surface visible.</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1606"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2116"/>
+        <location filename="../qt/preferences_dialog.ui" line="1629"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2157"/>
         <source>Shadows</source>
         <translation>Ombres</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1635"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2125"/>
+        <location filename="../qt/preferences_dialog.ui" line="1658"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2166"/>
         <source>Text appended to the file name of the saved &apos;normal&apos; channel image.</source>
         <translation>Texte ajouté au nom de fichier de l&apos;image du canal «normal».</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1667"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2136"/>
+        <location filename="../qt/preferences_dialog.ui" line="1690"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2177"/>
         <source>Text appended to the file name of the saved &apos;not_denoised_channel&apos; channel image.</source>
         <translation>Texte ajouté au nom de fichier de l&apos;image du canal «not_denoised_channel».</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1682"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2139"/>
+        <location filename="../qt/preferences_dialog.ui" line="1700"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2181"/>
+        <source>&lt;p&gt;Saves the image as it was before the DOF effect was applied. The post effects applied after DOF (HDR blur, chromatic aberration) are applied to this image too.&lt;/p&gt;&lt;p&gt;The image exists only when DOF is enabled during rendering. It is not available for the Monte Carlo DOF and for red-cyan stereoscopic images. Needs additional memory for a copy of the image.&lt;/p&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/preferences_dialog.ui" line="1703"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2183"/>
+        <source>Without DOF</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/preferences_dialog.ui" line="1732"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2192"/>
+        <source>Text appended to the file name of the saved &apos;without_dof_channel&apos; channel image.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qt/preferences_dialog.ui" line="1747"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2195"/>
         <source>Misc Image Settings</source>
         <translation>Autres paramètres d&apos;image</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1708"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2141"/>
+        <location filename="../qt/preferences_dialog.ui" line="1773"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2197"/>
         <source>Saves the image in the linear colorspace instead of sRGB. Works only for the EXR format.</source>
         <translation>Enregistre l&apos;image dans l&apos;espace colorimétrique linéaire au lieu de sRVB. Fonctionne uniquement avec le format EXR.</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1711"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2143"/>
+        <location filename="../qt/preferences_dialog.ui" line="1776"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2199"/>
         <source>Use linear colorspace (only EXR)</source>
         <translation>Utiliser l&apos;espace colorimétrique linéaire (EXR uniquement)</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1718"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2145"/>
+        <location filename="../qt/preferences_dialog.ui" line="1783"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2201"/>
         <source>Stores each image channel in a separate subfolder named after the channel.</source>
         <translation>Range chaque canal d&apos;image dans un sous-dossier nommé d&apos;après le canal.</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1721"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2147"/>
+        <location filename="../qt/preferences_dialog.ui" line="1786"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2203"/>
         <source>Save each channel in separate folder</source>
         <translation>Enregistrer chaque canal dans un dossier séparé</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1728"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2149"/>
+        <location filename="../qt/preferences_dialog.ui" line="1793"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2205"/>
         <source>&lt;p&gt;Saves the left and right eye images as two separate files instead of one combined image. Works with the &apos;left-right&apos; stereoscopic mode.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Enregistre les images gauche et droite comme deux fichiers séparés au lieu d&apos;une seule image combinée. Fonctionne avec le mode stéréoscopique « left-right ».&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1731"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2151"/>
+        <location filename="../qt/preferences_dialog.ui" line="1796"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2207"/>
         <source>Save stereoscopic left and right images in separate files
 (stereoscopic mode has to be &quot;left-right&quot;)</source>
         <translation>Enregistrer les images gauche et droite stéréoscopiques dans des fichiers séparés
 (le mode stéréoscopique doit être «left-right»)</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1739"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2153"/>
+        <location filename="../qt/preferences_dialog.ui" line="1804"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2209"/>
         <source>JPEG quality:</source>
         <translation>Qualité JPEG&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1746"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2155"/>
+        <location filename="../qt/preferences_dialog.ui" line="1811"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2211"/>
         <source>&lt;p&gt;When both color and alpha channels are enabled, they are saved together as a single RGBA image (PNG and TIFF only).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Lorsque les canaux couleur et alpha sont activés, ils sont enregistrés ensemble dans une seule image RGBA (PNG et TIFF uniquement).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1749"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2157"/>
+        <location filename="../qt/preferences_dialog.ui" line="1814"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2213"/>
         <source>Append alpha to image (only PNG and TIFF)</source>
         <translation>Ajouter l&apos;alpha à l&apos;image (PNG et TIFF uniquement)</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1756"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2159"/>
+        <location filename="../qt/preferences_dialog.ui" line="1821"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2215"/>
         <source>Quality of the saved JPEG images (1-100). JPEG always uses 8 bit precision.</source>
         <translation>Qualité des images JPEG enregistrées (1-100). JPEG utilise toujours une précision de 8 bits.</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1769"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2162"/>
+        <location filename="../qt/preferences_dialog.ui" line="1834"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2218"/>
         <source>&lt;p&gt;Embeds the fractal settings into the saved image file, so the scene can be loaded back from the image.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Intègre les paramètres de la fractale dans le fichier image enregistré, afin que la scène puisse être rechargée depuis l&apos;image.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1772"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2164"/>
+        <location filename="../qt/preferences_dialog.ui" line="1837"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2220"/>
         <source>Save fractal settings together with the image</source>
         <translation>Enregistrer les paramètres de la fractale avec l&apos;image</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1779"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2165"/>
+        <location filename="../qt/preferences_dialog.ui" line="1844"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2221"/>
         <source>JPEG XL effort:</source>
         <translation>Effort JPEG XL&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1786"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2167"/>
+        <location filename="../qt/preferences_dialog.ui" line="1851"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2223"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Encoder effort from 1 (fastest) to 9 (smallest file). The encoder runs multi-threaded, so even high effort values are usable on modern CPUs.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Effort de l&apos;encodeur de 1 (le plus rapide) à 9 (fichier le plus petit). L&apos;encodeur fonctionne en multi-thread, donc même des efforts élevés restent utilisables sur les CPU modernes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1799"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2169"/>
+        <location filename="../qt/preferences_dialog.ui" line="1864"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2225"/>
         <source>JPEG XL distance:</source>
         <translation>Distance JPEG XL&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1806"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2171"/>
+        <location filename="../qt/preferences_dialog.ui" line="1871"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2227"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Butteraugli distance: lower means higher quality. 1.0 is visually lossless, values close to 0.0 are near-lossless. Ignored when lossless mode is enabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Distance Butteraugli : une valeur basse signifie une qualité supérieure. 1,0 est visuellement sans perte, les valeurs proches de 0,0 sont quasi sans perte. Ignorée lorsque le mode sans perte est activé.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1822"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2173"/>
+        <location filename="../qt/preferences_dialog.ui" line="1887"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2229"/>
         <source>JPEG XL HDR mode:</source>
         <translation>Mode HDR JPEG XL&#xa0;:</translation>
     </message>
@@ -16952,8 +17197,8 @@ et ne seront présents qu&apos;après activation et re-rendu.</translation>
         <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR : image stockée avec une précision de 8 ou 16 bits et une fonction de transfert sRVB.&lt;/p&gt;&lt;p&gt;Linéaire flottant : valeurs linéaires de scène complètes en 32 bits (peuvent dépasser 1,0), comme un fichier EXR. Les visionneuses appliquent un tone-mapping vers l&apos;affichage.&lt;/p&gt;&lt;p&gt;PQ BT.2100 : valeurs converties avec la courbe SMPTE ST 2084 pour les affichages HDR, utilisant le point blanc SDR ci-dessous.&lt;/p&gt;&lt;p&gt;Affecte uniquement le canal couleur avec une qualité 32 bits ; les canaux de données (zbuffer, normales, ...) sont toujours stockés en linéaire.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1833"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2174"/>
+        <location filename="../qt/preferences_dialog.ui" line="1898"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2230"/>
         <source>SDR (8/16 bit, sRGB)</source>
         <translation>SDR (8/16 bits, sRVB)</translation>
     </message>
@@ -16962,536 +17207,536 @@ et ne seront présents qu&apos;après activation et re-rendu.</translation>
         <translation type="vanished">Linéaire flottant (32 bits, HDR de scène)</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1843"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2176"/>
+        <location filename="../qt/preferences_dialog.ui" line="1908"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2232"/>
         <source>PQ BT.2100 (32 bit, display HDR)</source>
         <translation>PQ BT.2100 (32 bits, HDR d&apos;affichage)</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1851"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2181"/>
+        <location filename="../qt/preferences_dialog.ui" line="1916"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2237"/>
         <source>JPEG XL SDR white (nits):</source>
         <translation>Blanc SDR JPEG XL (nits)&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1858"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2183"/>
+        <location filename="../qt/preferences_dialog.ui" line="1923"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2239"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Display luminance that a scene linear value of 1.0 is mapped to in PQ mode. Typical values are 203 (PQ SDR reference) or 100 (legacy).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Luminance d&apos;affichage vers laquelle une valeur linéaire de scène de 1,0 est projetée en mode PQ. Valeurs typiques : 203 (référence SDR PQ) ou 100 (héritage).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1877"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2186"/>
+        <location filename="../qt/preferences_dialog.ui" line="1942"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2242"/>
         <source>Saves the JPEG XL image losslessly. Overrides the JPEG XL distance setting.</source>
         <translation>Enregistre l&apos;image JPEG XL sans perte. Remplace le paramètre de distance JPEG XL.</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1880"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2188"/>
+        <location filename="../qt/preferences_dialog.ui" line="1945"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2244"/>
         <source>Save JPEG XL in lossless mode (overrides distance)</source>
         <translation>Enregistrer JPEG XL en mode sans perte (remplace la distance)</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1887"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2190"/>
+        <location filename="../qt/preferences_dialog.ui" line="1952"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2246"/>
         <source>&lt;p&gt;When both color and alpha channels are enabled, they are saved together as a single RGBA JPEG XL image.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Lorsque les canaux couleur et alpha sont activés, ils sont enregistrés ensemble dans une seule image JPEG XL RGBA.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1890"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2192"/>
+        <location filename="../qt/preferences_dialog.ui" line="1955"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2248"/>
         <source>Append alpha to image (JPEG XL)</source>
         <translation>Ajouter l&apos;alpha à l&apos;image (JPEG XL)</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1922"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2197"/>
+        <location filename="../qt/preferences_dialog.ui" line="1987"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2253"/>
         <source>Thumbnail options</source>
         <translation>Options des vignettes</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1948"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2199"/>
+        <location filename="../qt/preferences_dialog.ui" line="2013"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2255"/>
         <source>&lt;p&gt;Enables rendering of the scene thumbnails (file dialog previews, toolbar preset buttons, keyframe and queue previews, thumbnail cache) with OpenCL when it is available. When disabled, thumbnails are always rendered using the CPU, leaving the GPU free for other work. Scenes using custom formulas are always rendered with OpenCL, since they cannot be rendered on the CPU.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Active le rendu des vignettes de la scène (aperçus des boîtes de dialogue, boutons de configuration de la barre d&apos;outils, aperçus des images clés et de la file, cache des vignettes) avec OpenCL lorsqu&apos;il est disponible. Désactivé, les vignettes sont toujours rendues par le CPU, laissant le GPU libre pour d&apos;autres tâches. Les scènes utilisant des formules personnalisées sont toujours rendues avec OpenCL, car elles ne peuvent pas être rendues par le CPU.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1951"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2201"/>
+        <location filename="../qt/preferences_dialog.ui" line="2016"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2257"/>
         <source>Render thumbnails with OpenCL (if OpenCL enabled)</source>
         <translation>Rendre les vignettes avec OpenCL (si OpenCL activé)</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1958"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2203"/>
+        <location filename="../qt/preferences_dialog.ui" line="2023"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2259"/>
         <source>&lt;p&gt;Generates the thumbnail images for the files in the queue and stores them in the thumbnail cache.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Génère les images miniatures pour les fichiers de la file et les stocke dans le cache des vignettes.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1961"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2205"/>
+        <location filename="../qt/preferences_dialog.ui" line="2026"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2261"/>
         <source>Generate</source>
         <translation>Générer</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1972"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2207"/>
+        <location filename="../qt/preferences_dialog.ui" line="2037"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2263"/>
         <source>Deletes all thumbnails stored in the cache.</source>
         <translation>Efface toutes les vignettes stockées dans le cache.</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1975"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2209"/>
+        <location filename="../qt/preferences_dialog.ui" line="2040"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2265"/>
         <source>Clear</source>
         <translation>Effacer</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2013"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2273"/>
+        <location filename="../qt/preferences_dialog.ui" line="2078"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2329"/>
         <source>OpenCL (GPU)</source>
         <translation>OpenCL (GPU)</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2049"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2212"/>
+        <location filename="../qt/preferences_dialog.ui" line="2114"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2268"/>
         <source>Enables rendering acceleration using OpenCL devices (GPUs, CPUs, accelerator cards).</source>
         <translation>Active l&apos;accélération du rendu à l&apos;aide des périphériques OpenCL (GPU, CPU, cartes accélératrices).</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2052"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2214"/>
+        <location filename="../qt/preferences_dialog.ui" line="2117"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2270"/>
         <source>OpenCL ena&amp;ble</source>
         <translation>Activer &amp;OpenCL</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2076"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2215"/>
+        <location filename="../qt/preferences_dialog.ui" line="2141"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2271"/>
         <source>This will offload the rendering to an OpenCL device (GPU, CPU, Accelerator Card).</source>
         <translation>Cela déporte le rendu vers un périphérique OpenCL (GPU, CPU, carte accélératrice).</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2129"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2227"/>
+        <location filename="../qt/preferences_dialog.ui" line="2194"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2283"/>
         <source>&lt;p&gt;Memory limit (MB) for a single OpenCL buffer. The slider is linked with the value field next to it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Limite mémoire (Mo) pour un seul tampon OpenCL. Le curseur est lié au champ de valeur adjacent.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2313"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2266"/>
+        <location filename="../qt/preferences_dialog.ui" line="2378"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2322"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Job size multiplier increases size of OpenCL jobs (size of tiles).&lt;/p&gt;&lt;p&gt;Higher value can increase rendering speed, but too high can slow down rendering.&lt;/p&gt;&lt;p&gt;Too high value can cause higher GPU memory usage makeing the program unstable. It also increases the time of rendering a single tile, which can cause GPU driver timeouts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Le multiplicateur de taille des tâches augmente la taille des tâches OpenCL (taille des carreaux).&lt;/p&gt;&lt;p&gt;Une valeur plus élevée peut augmenter la vitesse de rendu, mais une valeur trop élevée peut ralentir le rendu.&lt;/p&gt;&lt;p&gt;Une valeur trop élevée peut augmenter l&apos;utilisation mémoire du GPU et rendre le programme instable. Elle augmente aussi le temps de rendu d&apos;un seul carreau, ce qui peut provoquer des dépassements de délai du pilote GPU.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2091"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2216"/>
+        <location filename="../qt/preferences_dialog.ui" line="2156"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2272"/>
         <source>Device</source>
         <translation>Périphérique</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2306"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2264"/>
+        <location filename="../qt/preferences_dialog.ui" line="2371"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2320"/>
         <source>Precision</source>
         <translation>Précision</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2115"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2223"/>
+        <location filename="../qt/preferences_dialog.ui" line="2180"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2279"/>
         <source>Selects the clang-format executable used to reformat the custom formula code.</source>
         <translation>Sélectionne l&apos;exécutable clang-format utilisé pour reformater le code de formule personnalisée.</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2221"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2246"/>
+        <location filename="../qt/preferences_dialog.ui" line="2286"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2302"/>
         <source>&lt;p&gt;Path to the clang-format program used by the Custom Formula Editor for formatting the formula source code.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Chemin du programme clang-format utilisé par l&apos;éditeur de formules personnalisées pour formater le code source de la formule.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2161"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2233"/>
+        <location filename="../qt/preferences_dialog.ui" line="2226"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2289"/>
         <source>Suggested memory limit:</source>
         <translation>Limite mémoire suggérée&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2098"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2217"/>
+        <location filename="../qt/preferences_dialog.ui" line="2163"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2273"/>
         <source>Platforms</source>
         <translation>Plateformes</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2178"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2235"/>
+        <location filename="../qt/preferences_dialog.ui" line="2243"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2291"/>
         <source>Job size multiplier:</source>
         <translation>Multiplicateur de taille des tâches&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2230"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2255"/>
+        <location filename="../qt/preferences_dialog.ui" line="2295"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2311"/>
         <source>&lt;p&gt;&lt;b&gt;Which OpenCL devices are used for rendering:&lt;/b&gt; all GPU devices, the default device, all devices or all CPU devices.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Quels périphériques OpenCL sont utilisés pour le rendu :&lt;/b&gt; tous les périphériques GPU, le périphérique par défaut, tous les périphériques ou tous les périphériques CPU.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2234"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2248"/>
+        <location filename="../qt/preferences_dialog.ui" line="2299"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2304"/>
         <source>All GPU devices</source>
         <translation>Tous les périphériques GPU</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2239"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2249"/>
+        <location filename="../qt/preferences_dialog.ui" line="2304"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2305"/>
         <source>Default device</source>
         <translation>Périphérique par défaut</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2244"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2250"/>
+        <location filename="../qt/preferences_dialog.ui" line="2309"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2306"/>
         <source>All devices</source>
         <translation>Tous les périphériques</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2249"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2251"/>
+        <location filename="../qt/preferences_dialog.ui" line="2314"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2307"/>
         <source>All CPU devices</source>
         <translation>Tous les périphériques CPU</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2254"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2252"/>
+        <location filename="../qt/preferences_dialog.ui" line="2319"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2308"/>
         <source>All accelerators</source>
         <translation>Tous les accélérateurs</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2262"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2258"/>
+        <location filename="../qt/preferences_dialog.ui" line="2327"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2314"/>
         <source>&lt;p&gt;List of the detected OpenCL devices. Check the devices which should take part in rendering.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Liste des périphériques OpenCL détectés. Cochez les périphériques qui doivent participer au rendu.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2151"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2230"/>
+        <location filename="../qt/preferences_dialog.ui" line="2216"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2286"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;It disables &apos;compute cache&apos; used by NVidia driver. It is sometimes needed to use this option to refresh precompiled OpenCL programs after changing OpenCL source files (e.g. after upgrade of the program).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Désactive le « compute cache » utilisé par le pilote NVidia. Il est parfois nécessaire d&apos;utiliser cette option pour rafraîchir les programmes OpenCL précompilés après modification des fichiers sources OpenCL (par ex. après une mise à jour du programme).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2154"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2232"/>
+        <location filename="../qt/preferences_dialog.ui" line="2219"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2288"/>
         <source>Disable cache for OpenCL programs</source>
         <translation>Désactiver le cache des programmes OpenCL</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2105"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2219"/>
+        <location filename="../qt/preferences_dialog.ui" line="2170"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2275"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;It enables -cl-fast-relaxed-math OpenCL flag. It provides additional speed by removing some checks to the math operations like division by zero or Not-a-Number. In some cases it can lead to unpredictable results.&lt;/p&gt;&lt;p&gt;It is needed to restart the program to apply this option.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Active l&apos;attribut OpenCL -cl-fast-relaxed-math. Il apporte une vitesse supplémentaire en supprimant certains contrôles des opérations mathématiques comme la division par zéro ou Not-a-Number. Dans certains cas, cela peut conduire à des résultats imprévisibles.&lt;/p&gt;&lt;p&gt;Il faut redémarrer le programme pour appliquer cette option.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2108"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2221"/>
+        <location filename="../qt/preferences_dialog.ui" line="2173"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2277"/>
         <source>Use fast relaxed math</source>
         <translation>Utiliser le calcul rapide approximatif</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2188"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2240"/>
+        <location filename="../qt/preferences_dialog.ui" line="2253"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2296"/>
         <source>&lt;p&gt;Floating point precision of the OpenCL kernels: single is faster, double is more accurate and slower (not always supported by the device).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Précision flottante des noyaux OpenCL : simple est plus rapide, double est plus précis et plus lent (pas toujours pris en charge par le périphérique).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2195"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2236"/>
+        <location filename="../qt/preferences_dialog.ui" line="2260"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2292"/>
         <source>single</source>
         <translation>simple</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2200"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2237"/>
+        <location filename="../qt/preferences_dialog.ui" line="2265"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2293"/>
         <source>double</source>
         <translation>double</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2299"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2263"/>
+        <location filename="../qt/preferences_dialog.ui" line="2364"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2319"/>
         <source>Memory Limit:</source>
         <translation>Limite mémoire&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2171"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2234"/>
+        <location filename="../qt/preferences_dialog.ui" line="2236"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2290"/>
         <source>clang-format path:</source>
         <translation>Chemin de clang-format&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2280"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2261"/>
+        <location filename="../qt/preferences_dialog.ui" line="2345"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2317"/>
         <source>&lt;p&gt;List of the detected OpenCL platforms (driver stacks). Select the platforms from which the devices are taken.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Liste des plateformes OpenCL détectées (piles de pilotes). Sélectionnez les plateformes dont les périphériques sont issus.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2208"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2243"/>
+        <location filename="../qt/preferences_dialog.ui" line="2273"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2299"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Memory limit for single memory buffer used by OpenCL programs.&lt;/p&gt;&lt;p&gt;It should be set not higher than suggested memory limit showed below.&lt;/p&gt;&lt;p&gt;If SSAO or DOF effects need more memory than limit, they will be rendered using CPU.&lt;/p&gt;&lt;p&gt;Higher memory limit can allow rendering SSAO and DOF effects using GPU at higher resolution, but program can produce errors or be unstable.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Limite mémoire pour un seul tampon mémoire utilisé par les programmes OpenCL.&lt;/p&gt;&lt;p&gt;Elle doit être réglée à une valeur non supérieure à la limite mémoire suggérée affichée ci-dessous.&lt;/p&gt;&lt;p&gt;Si les effets SSAO ou DOF nécessitent plus de mémoire que la limite, ils seront rendus par le CPU.&lt;/p&gt;&lt;p&gt;Une limite mémoire plus élevée peut permettre de rendre les effets SSAO et DOF avec le GPU à une résolution supérieure, mais le programme peut produire des erreurs ou être instable.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1829"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2179"/>
+        <location filename="../qt/preferences_dialog.ui" line="1894"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2235"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR: image stored with 8 or 16 bit precision and sRGB transfer function.&lt;/p&gt;&lt;p&gt;Float HDR: full 32 bit values matching the screen (brightness, contrast, saturation, hdr and gamma adjustments applied), highlights above 1.0 are kept, like an EXR file. Viewers tone-map them to the display.&lt;/p&gt;&lt;p&gt;PQ BT.2100: screen matched values converted with the SMPTE ST 2084 curve for HDR displays, using the SDR white point below.&lt;/p&gt;&lt;p&gt;Only affects the color channel with 32 bit quality; data channels (zbuffer, normals, ...) are always stored linear.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR : image stockée avec une précision de 8 ou 16 bits et une fonction de transfert sRVB.&lt;/p&gt;&lt;p&gt;Flottant HDR : valeurs complètes en 32 bits correspondant à l'écran (réglages de luminosité, contraste, saturation, hdr et gamma appliqués), les hautes lumières au-delà de 1,0 sont conservées, comme dans un fichier EXR. Les visionneuses appliquent un tone-mapping vers l'affichage.&lt;/p&gt;&lt;p&gt;PQ BT.2100 : valeurs correspondant à l'écran, converties avec la courbe SMPTE ST 2084 pour les affichages HDR, utilisant le point blanc SDR ci-dessous.&lt;/p&gt;&lt;p&gt;Affecte uniquement le canal couleur avec une qualité 32 bits ; les canaux de données (zbuffer, normales, ...) sont toujours stockés en linéaire.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR : image stockée avec une précision de 8 ou 16 bits et une fonction de transfert sRVB.&lt;/p&gt;&lt;p&gt;Flottant HDR : valeurs complètes en 32 bits correspondant à l&apos;écran (réglages de luminosité, contraste, saturation, hdr et gamma appliqués), les hautes lumières au-delà de 1,0 sont conservées, comme dans un fichier EXR. Les visionneuses appliquent un tone-mapping vers l&apos;affichage.&lt;/p&gt;&lt;p&gt;PQ BT.2100 : valeurs correspondant à l&apos;écran, converties avec la courbe SMPTE ST 2084 pour les affichages HDR, utilisant le point blanc SDR ci-dessous.&lt;/p&gt;&lt;p&gt;Affecte uniquement le canal couleur avec une qualité 32 bits ; les canaux de données (zbuffer, normales, ...) sont toujours stockés en linéaire.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1838"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2175"/>
+        <location filename="../qt/preferences_dialog.ui" line="1903"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2231"/>
         <source>Float HDR (32 bit, screen matched)</source>
-        <translation>Flottant HDR (32 bits, identique à l'écran)</translation>
+        <translation>Flottant HDR (32 bits, identique à l&apos;écran)</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1897"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2193"/>
+        <location filename="../qt/preferences_dialog.ui" line="1962"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2249"/>
         <source>PNG compression level:</source>
         <translation>Niveau de compression PNG :</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="1904"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2195"/>
+        <location filename="../qt/preferences_dialog.ui" line="1969"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2251"/>
         <source>&lt;p&gt;zlib compression level of the saved PNG images, from 0 (no compression, fastest saving, largest files) to 9 (smallest files, slowest saving). 6 is the libpng default. The image data is lossless at every level.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Niveau de compression zlib des images PNG enregistrées, de 0 (pas de compression, sauvegarde la plus rapide, fichiers les plus volumineux) à 9 (fichiers les plus petits, sauvegarde la plus lente). 6 est la valeur par défaut de libpng. Les données d'image restent sans perte à tous les niveaux.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Niveau de compression zlib des images PNG enregistrées, de 0 (pas de compression, sauvegarde la plus rapide, fichiers les plus volumineux) à 9 (fichiers les plus petits, sauvegarde la plus lente). 6 est la valeur par défaut de libpng. Les données d&apos;image restent sans perte à tous les niveaux.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2326"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2269"/>
+        <location filename="../qt/preferences_dialog.ui" line="2391"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2325"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Deletes the cache of compiled OpenCL programs (Mandelbulber build cache and NVIDIA driver compute cache).&lt;/p&gt;&lt;p&gt;Useful after program updates or when OpenCL compilation produces strange errors. The kernels will be recompiled during the next render, which takes extra time.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Supprime le cache des programmes OpenCL compilés (cache de compilation de Mandelbulber et cache de calcul du pilote NVIDIA).&lt;/p&gt;&lt;p&gt;Utile après des mises à jour du programme ou lorsque la compilation OpenCL produit des erreurs bizarres. Les noyaux seront recompilés lors du prochain rendu, ce qui prend du temps supplémentaire.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2329"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2271"/>
+        <location filename="../qt/preferences_dialog.ui" line="2394"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2327"/>
         <source>Clear OpenCL cache</source>
         <translation>Vider le cache OpenCL</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2338"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2272"/>
+        <location filename="../qt/preferences_dialog.ui" line="2403"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2328"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mandelbulber can use OpenCL to accelerate rendering.&lt;br/&gt;For more information about setup and workflow see the User Manual&lt;br/&gt;under Menu &amp;gt; Help &amp;gt; User Manual.&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mandelbulber peut utiliser OpenCL pour accélérer le rendu.&lt;br/&gt;Pour plus d&apos;informations sur la configuration et le flux de travail, voir le Manuel utilisateur&lt;br/&gt;sous Menu &gt; Aide &gt; Manuel utilisateur.&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2372"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2346"/>
+        <location filename="../qt/preferences_dialog.ui" line="2437"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2402"/>
         <source>Shortcuts</source>
         <translation>Raccourcis</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2380"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2275"/>
+        <location filename="../qt/preferences_dialog.ui" line="2445"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2331"/>
         <source>Restores the default keyboard layout (Q/Z/A/S/W/D for movement, arrow keys for rotation).</source>
         <translation>Restaure la disposition clavier par défaut (Q/Z/A/S/W/D pour le déplacement, flèches pour la rotation).</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2383"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2277"/>
+        <location filename="../qt/preferences_dialog.ui" line="2448"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2333"/>
         <source>Default layout</source>
         <translation>Disposition par défaut</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2390"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2279"/>
+        <location filename="../qt/preferences_dialog.ui" line="2455"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2335"/>
         <source>&lt;p&gt;Sets the Mandelbulber 3D style keyboard layout (W/S/A/D + E/C for movement, I/J/K/L for rotation, U/O for roll).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Définit la disposition clavier de style Mandelbulber 3D (W/S/A/D + E/C pour le déplacement, I/J/K/L pour la rotation, U/O pour le roulis).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2393"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2281"/>
+        <location filename="../qt/preferences_dialog.ui" line="2458"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2337"/>
         <source>MB3D layout</source>
         <translation>Disposition MB3D</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2417"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2283"/>
+        <location filename="../qt/preferences_dialog.ui" line="2482"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2339"/>
         <source>&lt;p&gt;Shortcut for starting the rendering. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Raccourci pour démarrer le rendu. Cliquez dans le champ et appuyez sur la touche (ou combinaison) pour le modifier.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2424"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2285"/>
+        <location filename="../qt/preferences_dialog.ui" line="2489"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2341"/>
         <source>Render</source>
         <translation>Rendu</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2431"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2287"/>
+        <location filename="../qt/preferences_dialog.ui" line="2496"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2343"/>
         <source>&lt;p&gt;Shortcut for stopping the rendering. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Raccourci pour arrêter le rendu. Cliquez dans le champ et appuyez sur la touche (ou combinaison) pour le modifier.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2438"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2289"/>
+        <location filename="../qt/preferences_dialog.ui" line="2503"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2345"/>
         <source>Stop</source>
         <translation>Arrêt</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2445"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2291"/>
+        <location filename="../qt/preferences_dialog.ui" line="2510"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2347"/>
         <source>&lt;p&gt;Shortcut for moving the camera forward. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Raccourci pour déplacer la caméra vers l&apos;avant. Cliquez dans le champ et appuyez sur la touche (ou combinaison) pour le modifier.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2452"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2293"/>
+        <location filename="../qt/preferences_dialog.ui" line="2517"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2349"/>
         <source>Move forward</source>
         <translation>Avancer</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2459"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2295"/>
+        <location filename="../qt/preferences_dialog.ui" line="2524"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2351"/>
         <source>&lt;p&gt;Shortcut for moving the camera backward. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Raccourci pour déplacer la caméra vers l&apos;arrière. Cliquez dans le champ et appuyez sur la touche (ou combinaison) pour le modifier.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2466"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2297"/>
+        <location filename="../qt/preferences_dialog.ui" line="2531"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2353"/>
         <source>Move backward</source>
         <translation>Reculer</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2473"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2299"/>
+        <location filename="../qt/preferences_dialog.ui" line="2538"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2355"/>
         <source>&lt;p&gt;Shortcut for strafing the camera left. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Raccourci pour translater la caméra vers la gauche. Cliquez dans le champ et appuyez sur la touche (ou combinaison) pour le modifier.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2480"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2301"/>
+        <location filename="../qt/preferences_dialog.ui" line="2545"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2357"/>
         <source>Move left</source>
         <translation>Aller à gauche</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2487"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2303"/>
+        <location filename="../qt/preferences_dialog.ui" line="2552"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2359"/>
         <source>&lt;p&gt;Shortcut for strafing the camera right. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Raccourci pour translater la caméra vers la droite. Cliquez dans le champ et appuyez sur la touche (ou combinaison) pour le modifier.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2494"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2305"/>
+        <location filename="../qt/preferences_dialog.ui" line="2559"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2361"/>
         <source>Move right</source>
         <translation>Aller à droite</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2501"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2307"/>
+        <location filename="../qt/preferences_dialog.ui" line="2566"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2363"/>
         <source>&lt;p&gt;Shortcut for lifting the camera up. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Raccourci pour monter la caméra. Cliquez dans le champ et appuyez sur la touche (ou combinaison) pour le modifier.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2508"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2309"/>
+        <location filename="../qt/preferences_dialog.ui" line="2573"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2365"/>
         <source>Move up</source>
         <translation>Monter</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2515"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2311"/>
+        <location filename="../qt/preferences_dialog.ui" line="2580"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2367"/>
         <source>&lt;p&gt;Shortcut for lowering the camera. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Raccourci pour baisser la caméra. Cliquez dans le champ et appuyez sur la touche (ou combinaison) pour le modifier.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2522"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2313"/>
+        <location filename="../qt/preferences_dialog.ui" line="2587"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2369"/>
         <source>Move down</source>
         <translation>Descendre</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2529"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2315"/>
+        <location filename="../qt/preferences_dialog.ui" line="2594"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2371"/>
         <source>&lt;p&gt;Shortcut for turning the view to the left. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Raccourci pour tourner la vue vers la gauche. Cliquez dans le champ et appuyez sur la touche (ou combinaison) pour le modifier.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2536"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2317"/>
+        <location filename="../qt/preferences_dialog.ui" line="2601"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2373"/>
         <source>Rotate left</source>
         <translation>Pivoter à gauche</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2543"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2319"/>
+        <location filename="../qt/preferences_dialog.ui" line="2608"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2375"/>
         <source>&lt;p&gt;Shortcut for turning the view to the right. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Raccourci pour tourner la vue vers la droite. Cliquez dans le champ et appuyez sur la touche (ou combinaison) pour le modifier.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2550"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2321"/>
+        <location filename="../qt/preferences_dialog.ui" line="2615"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2377"/>
         <source>Rotate right</source>
         <translation>Pivoter à droite</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2557"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2323"/>
+        <location filename="../qt/preferences_dialog.ui" line="2622"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2379"/>
         <source>&lt;p&gt;Shortcut for tilting the view up. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Raccourci pour incliner la vue vers le haut. Cliquez dans le champ et appuyez sur la touche (ou combinaison) pour le modifier.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2564"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2325"/>
+        <location filename="../qt/preferences_dialog.ui" line="2629"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2381"/>
         <source>Rotate up</source>
         <translation>Pivoter vers le haut</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2571"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2327"/>
+        <location filename="../qt/preferences_dialog.ui" line="2636"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2383"/>
         <source>&lt;p&gt;Shortcut for tilting the view down. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Raccourci pour incliner la vue vers le bas. Cliquez dans le champ et appuyez sur la touche (ou combinaison) pour le modifier.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2578"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2330"/>
+        <location filename="../qt/preferences_dialog.ui" line="2643"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2386"/>
         <source>&lt;p&gt;Shortcut for adding an animation keyframe. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Raccourci pour l&apos;ajout d&apos;une image clé d&apos;animation. Cliquez dans le champ et appuyez sur la touche (ou combinaison) pour le modifier.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2585"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2332"/>
+        <location filename="../qt/preferences_dialog.ui" line="2650"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2388"/>
         <source>Add keyframe</source>
         <translation>Ajouter une image clé</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2592"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2334"/>
+        <location filename="../qt/preferences_dialog.ui" line="2657"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2390"/>
         <source>&lt;p&gt;Modifier used while dragging to change an animation keyframe. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Modificateur utilisé pendant le glissement pour modifier une image clé d&apos;animation. Cliquez dans le champ et appuyez sur la touche (ou combinaison) pour le modifier.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2599"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2336"/>
+        <location filename="../qt/preferences_dialog.ui" line="2664"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2392"/>
         <source>Modify keyframe</source>
         <translation>Modifier l&apos;image clé</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2606"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2337"/>
+        <location filename="../qt/preferences_dialog.ui" line="2671"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2393"/>
         <source>Rotate down</source>
         <translation>Pivoter vers le bas</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2613"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2339"/>
+        <location filename="../qt/preferences_dialog.ui" line="2678"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2395"/>
         <source>&lt;p&gt;Shortcut for rotating (rolling) the image to the left. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Raccourci pour faire pivoter (roulis) l&apos;image vers la gauche. Cliquez dans le champ et appuyez sur la touche (ou combinaison) pour le modifier.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2620"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2342"/>
+        <location filename="../qt/preferences_dialog.ui" line="2685"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2398"/>
         <source>&lt;p&gt;Shortcut for rotating (rolling) the image to the right. Click in the field and press the key (or combination) to change it.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Raccourci pour faire pivoter (roulis) l&apos;image vers la droite. Cliquez dans le champ et appuyez sur la touche (ou combinaison) pour le modifier.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2627"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2344"/>
+        <location filename="../qt/preferences_dialog.ui" line="2692"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2400"/>
         <source>Roll left</source>
         <translation>Roulis à gauche</translation>
     </message>
     <message>
-        <location filename="../qt/preferences_dialog.ui" line="2634"/>
-        <location filename="../qt/ui_preferences_dialog.h" line="2345"/>
+        <location filename="../qt/preferences_dialog.ui" line="2699"/>
+        <location filename="../qt/ui_preferences_dialog.h" line="2401"/>
         <source>Roll right</source>
         <translation>Roulis à droite</translation>
     </message>
@@ -17662,12 +17907,12 @@ la primitive</translation>
     <message>
         <location filename="../qt/pushbutton_anim_sound.cpp" line="78"/>
         <source>Animation by sound is enabled</source>
-        <translation>L'animation par le son est activée</translation>
+        <translation>L&apos;animation par le son est activée</translation>
     </message>
     <message>
         <location filename="../qt/pushbutton_anim_sound.cpp" line="79"/>
         <source>Animation by sound is disabled (audio file is loaded)</source>
-        <translation>L'animation par le son est désactivée (fichier audio chargé)</translation>
+        <translation>L&apos;animation par le son est désactivée (fichier audio chargé)</translation>
     </message>
     <message>
         <location filename="../qt/pushbutton_anim_sound.cpp" line="86"/>
@@ -18177,43 +18422,43 @@ la primitive</translation>
 <context>
     <name>cRenderJob</name>
     <message>
-        <location filename="../src/render_job.cpp" line="691"/>
-        <location filename="../src/render_job.cpp" line="732"/>
+        <location filename="../src/render_job.cpp" line="700"/>
+        <location filename="../src/render_job.cpp" line="741"/>
         <source>OpenCl - rendering - all finished</source>
         <translation>OpenCl - rendu - tout terminé</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="753"/>
+        <location filename="../src/render_job.cpp" line="762"/>
         <source>Finished Render</source>
         <translation>Rendu terminé</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="753"/>
+        <location filename="../src/render_job.cpp" line="762"/>
         <source>The image has been rendered completely.</source>
         <translation>L&apos;image a été entièrement rendue.</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="810"/>
+        <location filename="../src/render_job.cpp" line="819"/>
         <source>OpenCl - rendering nebula finished</source>
         <translation>OpenCl - rendu de la nébuleuse terminé</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="943"/>
+        <location filename="../src/render_job.cpp" line="952"/>
         <source>OpenCl - waiting for free GPU</source>
         <translation>OpenCl - en attente d&apos;un GPU libre</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="968"/>
+        <location filename="../src/render_job.cpp" line="977"/>
         <source>OpenCl - rendering finished</source>
         <translation>OpenCl - rendu terminé</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="1039"/>
+        <location filename="../src/render_job.cpp" line="1048"/>
         <source>OpenCl - rendering SSAO finished</source>
         <translation>OpenCl - rendu SSAO terminé</translation>
     </message>
     <message>
-        <location filename="../src/render_job.cpp" line="1105"/>
+        <location filename="../src/render_job.cpp" line="1121"/>
         <source>OpenCl - rendering Post Filter finished</source>
         <translation>OpenCl - rendu du filtre postérieur terminé</translation>
     </message>
@@ -18434,14 +18679,19 @@ Si le script commence par # alors l&apos;évaluation du script est omise</transl
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../qt/settings_cleaner.cpp" line="93"/>
+        <location filename="../qt/settings_cleaner.cpp" line="167"/>
         <source>Initializing</source>
         <translation>Initialisation</translation>
     </message>
     <message>
-        <location filename="../qt/settings_cleaner.cpp" line="225"/>
+        <location filename="../qt/settings_cleaner.cpp" line="274"/>
         <source>Trying parameter: %1:%2</source>
         <translation>Paramètre à l&apos;essai&#xa0;: %1:%2</translation>
+    </message>
+    <message>
+        <location filename="../qt/settings_cleaner.cpp" line="320"/>
+        <source>Pass %1: %2</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -19090,7 +19340,7 @@ Remplacez un paramètre de fractale sous la forme «fractal&lt;N&gt;_KEY=VALUE»
     <message>
         <location filename="../src/command_line_interface.cpp" line="196"/>
         <source>Makes --regression-render and --regression-compare handle only the regression scenes named in &lt;FILE&gt;, one name per line, so that a scheduler can give several machines sets of scenes that take about the same time.</source>
-        <translation>Fait en sorte que --regression-render et --regression-compare ne traitent que les scènes de régression nommées dans &lt;FILE&gt;, un nom par ligne, afin qu'un ordonnanceur puisse donner à plusieurs machines des ensembles de scènes prenant à peu près le même temps.</translation>
+        <translation>Fait en sorte que --regression-render et --regression-compare ne traitent que les scènes de régression nommées dans &lt;FILE&gt;, un nom par ligne, afin qu&apos;un ordonnanceur puisse donner à plusieurs machines des ensembles de scènes prenant à peu près le même temps.</translation>
     </message>
     <message>
         <location filename="../src/command_line_interface.cpp" line="200"/>

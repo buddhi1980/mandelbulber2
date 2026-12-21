@@ -594,11 +594,56 @@ void cManipulations::SetByMouse(
 				}
 				case RenderedImage::clickGetJuliaConstant:
 				{
-					par->Set("julia_c", point);
-					emit signalEnableJuliaMode();
-					emit signalWriteInterfaceJulia(par);
+					// Since 2.35 the Julia constant is a per-object property (node_NNNN_julia_c),
+					// so it is written to the currently selected objects-tree node. Fractal nodes
+					// inside a hybrid group share the group's Julia parameters (the group editor
+					// owns the Julia fields), so such clicks are redirected to the parent node.
+					int targetNodeId =
+						renderedImageWidget ? renderedImageWidget->GetCurrentObjectNodeId() : -1;
 
-					// StartRender();
+					cObjectsTree objectsTree;
+					objectsTree.CreateNodeDataFromParameters(par);
+					cObjectsTree::nodeData_t &nodeDataMap = objectsTree.GetNodeDataMap();
+					auto nodeIt = nodeDataMap.find(targetNodeId);
+					if (nodeIt != nodeDataMap.end() && nodeIt.value().type == enumNodeType::fractal
+							&& nodeIt.value().parentId > 0)
+					{
+						auto parentIt = nodeDataMap.find(nodeIt.value().parentId);
+						if (parentIt != nodeDataMap.end() && parentIt.value().type == enumNodeType::hybrid)
+							targetNodeId = parentIt.value().id;
+					}
+
+					QString prefix = QString("node_%1_").arg(targetNodeId, 4, 10, QChar('0'));
+					if (targetNodeId > 0 && par->IfExists(prefix + "julia_c"))
+					{
+						// Convert the world surface point into the node's local fractal space,
+						// mirroring the render pipeline (worldToLocalMatrix, then repeat in local
+						// space), so the Julia set reproduces the picked feature even for moved,
+						// rotated, scaled or repeated objects.
+						CVector3 juliaPoint = point;
+						for (const auto &node : objectsTree.GetNodeDataListForRendering())
+						{
+							if (node.id == targetNodeId)
+							{
+								CVector3 repeatForLocalSpace = node.repeat / node.absScale;
+								juliaPoint =
+									repeatForLocalSpace.Length() > 0.0
+										? node.worldToLocalMatrix.TransformPoint(point).repeatMod(repeatForLocalSpace)
+										: node.worldToLocalMatrix.TransformPoint(point);
+								break;
+							}
+						}
+
+						par->Set(prefix + "julia_c", juliaPoint);
+						par->Set(prefix + "julia_mode", true);
+
+						// Refresh the objects dock editor so the new C values and the enabled
+						// Julia mode are visible for the target node
+						if (fractalWidget)
+							fractalWidget->SynchronizeInterfaceFractals(par, parFractal, qInterface::write);
+
+						emit signalRender();
+					}
 					break;
 				}
 				case RenderedImage::clickPlacePrimitive:
