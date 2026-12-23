@@ -26,7 +26,7 @@ geometry. Everything below reflects the current sources (`src/`, `opencl/engines
 | Fresnel | `src/common_math.cpp` (`Reflectance`) | `opencl/engines/shader_fresnel.cl` |
 | Iridescence | `src/shader_iridescence.cpp` | `opencl/engines/shader_iridescence.cl` |
 | Env. mapping | `src/shader_env_mapping.cpp` | `opencl/engines/shader_env_mapping.cl` |
-| UI | `qt/light_sources_manager.*`, `qt/light_editor.*`, `qt/light_widget.*` (dock `qt/dock_effects.*`) | - |
+| UI | `qt/objects_tree_widget.*` (light nodes - since 2.36), `qt/light_editor.*`, `qt/light_widget.*` (dock `qt/dock_effects.*` keeps only the global/random/fake-light controls) | - |
 
 ## Light source types - `cLight::enumLightType`
 
@@ -55,7 +55,7 @@ preset positions, colors and intensities.
 
 | Parameter | cLight field | Default / notes |
 | --- | --- | --- |
-| `is_defined`, `name`, `enabled` | - | light exists only if `lightN_is_defined` (this is how `cLights` counts sources) |
+| `is_defined`, `name`, `enabled` | - | light is collected only if `lightN_is_defined` **and** a `light` tree node with `objectId = N` exists and is enabled (2.36+; see "Lighting UI (2.36+)") |
 | `intensity` | `intensity` | multiplied by global `all_lights_intensity` (default 1.0); light1 = 1.0, light2 = 0.325 ... |
 | `color` | `color` | light color, multiplies diffuse and specular result |
 | `visibility` | `visibility` | global multiplier `all_lights_visibility`; used by volumetrics (bell-shaped light density) and visible-light sprites |
@@ -63,7 +63,7 @@ preset positions, colors and intensities.
 | `cast_shadows` | `castShadows` | gates the `AuxShadow()` march (default true) |
 | `penetrating` | `penetrating` | for directional: short shadow distance; otherwise fades soft shadow by `(distance-i)/distance` |
 | `relative_position` | `relativePosition` | position/target relative to camera |
-| `position`, `target`, `use_target_point`, `rotation`, `alpha`, `beta` | geometry | rotation is converted `/180.8 * PI` (note the constant) |
+| `position`, `target`, `use_target_point`, `rotation`, `alpha`, `beta` | geometry | since 2.36 these are node-local offsets (the `light` node transform is baked on top); rotation is converted `/180.8 * PI` (note the constant) |
 | `cone_angle`, `cone_soft_angle` | cone | degrees, defaults 10.0 / 1.0 (spot) |
 | `size` | `size` | spot tip radius & MC soft-shadow jitter radius; multiplied by `all_lights_size` |
 | `soft_shadow_cone` | `softShadowCone` | penumbra angle (degrees/180\*PI), default 1.0 |
@@ -80,7 +80,9 @@ intensity by 10.
 ## Number of lights, random light group
 
 `cLights::Set()` (`src/lights.cpp`) scans the parameter container for `lightN_is_defined`
-entries - the light count is unbounded (limited only by rendering cost). Additionally a
+entries; since 2.36 a light only enters the list when a matching `light` objects-tree node exists and
+is enabled, and the node transform is baked in (`ApplyNodeTransform`) - the light count is otherwise
+unbounded (limited only by rendering cost). Additionally a
 **random lights group** (`random_lights_group`, `random_lights_number`, default 20, up to 99999)
 generates temporary `lightPoint` sources: each is placed by rejection sampling around
 `random_lights_distribution_center`/`..._distribution_radius`, retrying until the scene distance
@@ -105,18 +107,44 @@ Coloring follows `random_lights_coloring_type` (`cLights::enumRandomLightsColori
 | 2 | `two` | random mix of `random_lights_color` and `random_lights_color_2` |
 | 3 | `distance` | mix of the two colors weighted by distance to the fractal surface |
 
+## Lighting UI (2.36+): lights as objects-tree nodes
+
+`cLightSourcesManager` was **removed**; light management moved to `cObjectsTreeWidget`
+(`qt/objects_tree_widget.*`), where every light source is a `light` node in the scene tree
+([Object tree](../04-objects/01-object-tree.md)). Consequences for rendering and l10n:
+
+- Each `light` node's `objectId` **is** the light number N, so the link between the tree and the
+  unchanged `lightN_*` parameter set is by that id (`cLights::Set()` maps them). A defined light
+  with no enabled light node is ignored (the tree Enable checkbox is the master switch;
+  `lightN_enabled` remains a second AND-factor).
+- `lightN_position` / `lightN_target` are interpreted as **node-local** offsets: after the existing
+  `cLight::setParameters()` runs (including the camera-relative mode), `cLight::ApplyNodeTransform()`
+  bakes the accumulated node `worldMatrix` (position/target) and `rotationMatrix` (direction vectors,
+  re-normalized; `rotMatrix` recomposed) into the light. Random-light-group sources are generated
+  code-side and bypass the node requirement.
+- Because the bake happens CPU-side before the OpenCL upload, `sLightCl`/`BuildLightsData` and every
+  shader (light shading, shadows, volumetric, visible sprites) consume already world-transformed
+  vectors - the shading algorithms did not change.
+- Files `< 2.36` are migrated by `CreateLightNodesForLegacyLights()` (identity nodes, old `lightN_*`
+  values preserved) - see [Object tree / migration](../04-objects/01-object-tree.md).
+
 ## Lighting UI
 
-- `qt/light_sources_manager.*` - tab per light (Add / Duplicate / Delete / "Place light" buttons,
-  context menu, auto-refresh timer, `ResetToDefaultLights()`); hosted in `qt/dock_effects.ui`.
+- `qt/objects_tree_widget.*` - **Add light** button (type dialog directional/point/spot/projection/
+  beam), per-node color swatch in the material column, `lightN_type`-driven icon, and a `cLightEditor`
+  embedded below the tree as the node editor. Deleting/duplicating a light node keeps the `lightN_*`
+  set in sync.
 - `qt/light_editor.*` - one editor panel bound to a light id; shows/hides controls per type
-  (projection options group only for `lightProjection`, angle preview only for
-  `lightDirectional`, target checkbox hidden for `lightBeam`, etc.).
+  (projection options group only for `lightProjection`, angle preview only for `lightDirectional`,
+  target checkbox hidden for `lightBeam`, etc.). In the tree it runs `SetPlacementMode(true)`, which
+  hides the light-local position/target/relative controls (world placement comes from the node) while
+  keeping the aim dial as a node-local rotation offset.
 - `qt/light_widget.*` - `cLightWidget`: draggable 3D-style angle dial painting the light cone
   against the camera frame (emits `angleChanged(alpha, beta)`), used for directional aim;
   supports relative mode.
 - Global scaling (`all_lights_intensity`, `all_lights_visibility`, `all_lights_size`,
-  `fill_light_color`, `aux_light_auto_intensity`) lives in the same Effects dock.
+  `fill_light_color`, `aux_light_auto_intensity`, random-lights group, fake lights) stays in the
+  Effects dock (`qt/dock_effects.*`).
 
 ## Diffuse shading: `LightShading()`
 

@@ -1530,6 +1530,20 @@ void RenderedImage::DisplayAllLights()
 	mRotInv.RotateX(-rotation.y / 180.0 * M_PI);
 	mRotInv.RotateZ(-rotation.x / 180.0 * M_PI);
 
+	// Light placement lives in the objects tree (same rule as the renderer in
+	// cLights::Set): a light without an enabled light node is not drawn; the node's
+	// accumulated transform is baked into the temporary cLight so the overlay follows
+	// groups just like the actual shading does.
+	cObjectsTree lightsTree;
+	lightsTree.CreateNodeDataFromParameters(params);
+	std::vector<cObjectsTree::sNodeDataForRendering> lightNodes =
+		lightsTree.GetNodeDataListForRendering();
+	QHash<int, const cObjectsTree::sNodeDataForRendering *> lightNodeByNumber;
+	for (const cObjectsTree::sNodeDataForRendering &node : lightNodes)
+	{
+		if (node.type == enumNodeType::light) lightNodeByNumber.insert(node.userObjectId, &node);
+	}
+
 	QList<QString> listOfParameters = params->GetListOfParameters();
 	for (auto &parameterName : listOfParameters)
 	{
@@ -1540,11 +1554,18 @@ void RenderedImage::DisplayAllLights()
 			int lightIndex = parameterName.mid(lengthOfPrefix, positionOfDash - lengthOfPrefix).toInt();
 			if (parameterName.mid(positionOfDash + 1) == "is_defined")
 			{
-				const cLight light(lightIndex, params, false, true, false);
+				const cObjectsTree::sNodeDataForRendering *lightNode =
+					lightNodeByNumber.value(lightIndex, nullptr);
+				if (!lightNode) continue;
+
+				cLight light(lightIndex, params, false, true, false);
+				light.ApplyNodeTransform(
+					lightNode->worldToLocalMatrix.InverseAffine(), lightNode->rotationMatrix);
 
 				if (light.enabled)
 				{
-					bool bold = lightIndex == currentLightIndex;
+					// the light whose tree node is selected in the objects tree is drawn bolder
+					bool bold = lightNode->id == currentNodeId;
 					double thickness = (bold) ? 2.0 : 1.0;
 
 					if (light.type != cLight::lightDirectional)
@@ -1573,18 +1594,18 @@ void RenderedImage::DisplayAllLights()
 
 							line3D(light.position - CVector3(sizeFactor, 0.0, 0.0),
 								light.position + CVector3(sizeFactor, 0.0, 0.0), camera, target, mRotInv,
-								perspectiveType, fov, width, height, color, thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 20,
-								1);
+								perspectiveType, fov, width, height, color, thickness, sRGBFloat(0.7f, 0.7f, 0.7f),
+								20, 1);
 
 							line3D(light.position - CVector3(0.0, sizeFactor, 0.0),
 								light.position + CVector3(0.0, sizeFactor, 0.0), camera, target, mRotInv,
-								perspectiveType, fov, width, height, color, thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 20,
-								1);
+								perspectiveType, fov, width, height, color, thickness, sRGBFloat(0.7f, 0.7f, 0.7f),
+								20, 1);
 
 							line3D(light.position - CVector3(0.0, 0.0, sizeFactor),
 								light.position + CVector3(0.0, 0.0, sizeFactor), camera, target, mRotInv,
-								perspectiveType, fov, width, height, color, thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 20,
-								1);
+								perspectiveType, fov, width, height, color, thickness, sRGBFloat(0.7f, 0.7f, 0.7f),
+								20, 1);
 						}
 
 						if (light.type == cLight::lightConical)

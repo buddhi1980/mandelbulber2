@@ -61,6 +61,17 @@ public:
 	void setParameters(int _id, const std::shared_ptr<cParameterContainer> lightParam,
 		bool loadTextures, bool quiet, bool useNetRender);
 
+	// Applies the accumulated objects-tree transform of the light node to the light
+	// geometry. Must be called right after setParameters(): the light's local-space
+	// quantities (position/target offsets, direction vectors, rotMatrix as computed
+	// from lightN_* parameters including the optional camera-relative mode) are mapped
+	// into world space: points through the node world matrix, directions through the
+	// node world rotation (scale stripped) and re-normalized. This bake is the only
+	// place where the tree touches lights; all shaders and the OpenCL upload consume
+	// the already-transformed values, so no shader changes are needed.
+	void ApplyNodeTransform(
+		const CMatrix44 &nodeWorldMatrix, const CRotationMatrix &nodeWorldRotation);
+
 	static QString Name(const QString &name, int lightId)
 	{
 		return QString("light%1_").arg(lightId) + name;

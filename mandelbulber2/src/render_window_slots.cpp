@@ -532,7 +532,6 @@ void RenderWindow::slotMenuLoadPreset(QString filename)
 	gInterfaceReadyForSynchronization = false;
 	parSettings.Decode(gPar, gParFractal, gAnimFrames, gKeyframes);
 	gMainInterface->materialListModel->Regenerate();
-	ui->widgetEffects->RegenerateLights();
 
 	gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::write);
 	gInterfaceReadyForSynchronization = true;

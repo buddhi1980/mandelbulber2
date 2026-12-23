@@ -84,7 +84,6 @@
 #include "qt/detached_window.h"
 #include "qt/dock_effects.h"
 #include "qt/dock_navigation.h"
-#include "qt/light_sources_manager.h"
 #include "qt/material_editor.h"
 #include "qt/my_group_box.h"
 #include "qt/my_progress_bar.h"
@@ -976,7 +975,6 @@ void cInterface::Undo()
 	if (gUndo->Undo(gPar, gParFractal, gAnimFrames, gKeyframes, &refreshFrames, &refreshKeyframes))
 	{
 		materialListModel->Regenerate();
-		mainWindow->ui->widgetEffects->RegenerateLights();
 		gInterfaceReadyForSynchronization = false;
 		SynchronizeInterface(gPar, gParFractal, qInterface::write);
 		if (refreshFrames) gFlightAnimation->RefreshTable();
@@ -996,7 +994,6 @@ void cInterface::Redo()
 	if (gUndo->Redo(gPar, gParFractal, gAnimFrames, gKeyframes, &refreshFrames, &refreshKeyframes))
 	{
 		materialListModel->Regenerate();
-		mainWindow->ui->widgetEffects->RegenerateLights();
 		gInterfaceReadyForSynchronization = false;
 		SynchronizeInterface(gPar, gParFractal, qInterface::write);
 		if (refreshFrames) gFlightAnimation->RefreshTable();
@@ -1490,7 +1487,6 @@ bool cInterface::AutoRecovery() const
 			parSettings.LoadFromFile(systemDirectories.GetAutosaveFile());
 			parSettings.Decode(gPar, gParFractal, gAnimFrames, gKeyframes);
 			materialListModel->Regenerate();
-			mainWindow->ui->widgetEffects->RegenerateLights();
 			SynchronizeInterface(gPar, gParFractal, qInterface::write);
 			gInterfaceReadyForSynchronization = true;
 			gFlightAnimation->RefreshTable();
@@ -2098,17 +2094,12 @@ void cInterface::LoadLocalSettings(const QWidget *widget)
 
 void cInterface::ResetLocalSettings(const QWidget *widget, bool resetLightSources)
 {
-	if (resetLightSources)
-	{
-		// The light sources are a dynamic list: resetting their values alone would leave the added
-		// lights in place (only disabled) and could not bring back a deleted light #1. Restore the
-		// default list first, so the parameter list below is taken from the new light editors.
-		QList<cLightSourcesManager *> lightManagers = widget->findChildren<cLightSourcesManager *>();
-		if (auto *manager = qobject_cast<cLightSourcesManager *>(const_cast<QWidget *>(widget)))
-			lightManagers.append(manager);
-		for (cLightSourcesManager *manager : lightManagers)
-			manager->ResetToDefaultLights();
-	}
+	// resetLightSources is kept for signature compatibility only: since light sources
+	// are managed as objects-tree nodes, there is no dynamic light list to restore here
+	// anymore. The per-panel reset below restores the default values of every lightN_*
+	// parameter found in the widget, which is the desired behaviour for the embedded
+	// light editor.
+	Q_UNUSED(resetLightSources);
 
 	QStringList listOfParameters = CreateListOfParametersInWidget(widget);
 

@@ -114,16 +114,41 @@ private:
 		QTreeWidgetItem *item, int nodeId, std::shared_ptr<cParameterContainer> params);
 	void attachEnableCheckbox(QTreeWidgetItem *item, int nodeId, bool checked);
 
+	// Light nodes: shows a rectangular color swatch (the light color) in the material
+	// column instead of the material miniature. Clicking the swatch opens a color dialog
+	// writing lightN_color (N = node objectId).
+	void attachLightColorWidget(
+		QTreeWidgetItem *item, int nodeId, std::shared_ptr<cParameterContainer> params);
+
+	// Replaces the material-column widget of an existing light node with a fresh color
+	// swatch (used after the color was edited in the light editor panel).
+	void refreshLightColorWidget(QTreeWidgetItem *item);
+
+	// Resolves the icon for a light node from its current lightN_type parameter.
+	static QString lightIconPathForType(int lightType);
+
 	// Opens the modal material manager for the given tree node and writes the chosen
 	// material id (or -1 for "no material") into the node_XXXX_material parameter.
 	void openMaterialManagerForNode(int nodeId);
 
 	// Finds the tree item associated with a node id (searches the whole tree).
 	QTreeWidgetItem *findItemByNodeId(int nodeId) const;
+
+	// Finds the tree item of the light node bound to the given light number (objectId).
+	QTreeWidgetItem *itemForLightNumber(int lightNumber) const;
 	int findNextAvailableNodeId() const;
 	int findNextAvailableFractalObjectId() const;
 	int findNextAvailablePrimitiveObjectId() const;
 	int findNextAvailableGroupObjectId() const;
+
+	// Next free light number: smallest positive integer that is neither a light node's
+	// objectId in the current tree nor an already-defined lightN_* set in the parameters.
+	// (objectId of a light node IS the light number used in the lightN_* parameter keys.)
+	int findNextAvailableLightNumber() const;
+
+	// Dialog to pick the light type (mirrors showPrimitiveSelectionDialog). Returns the
+	// cLight::enumLightType value; *ok reflects whether a choice was made.
+	int showLightSelectionDialog(bool *ok);
 	QTreeWidgetItem *selectedGroupTarget() const;
 	static bool isGroupType(enumNodeType type);
 	static bool isBooleanGroupType(enumNodeType type);
@@ -144,6 +169,11 @@ private:
 	QLabel *buildInfoLabel(QTreeWidgetItem *item, enumNodeType type);
 	QWidget *buildFractalEditor(int objectId, QTreeWidgetItem *item);
 	QWidget *buildPrimitiveEditor(QTreeWidgetItem *item, int objectId);
+
+	// Builds the editor panel for a light node: the light parameters editor (cLightEditor,
+	// placement fields hidden, driven by the node transform) plus the general object
+	// parameters (node position/rotation/scale) below it.
+	QWidget *buildLightEditor(QTreeWidgetItem *item, int lightNumber);
 	QWidget *buildGeneralObjectParametersEditor(QTreeWidgetItem *item);
 	void hideRepeatFieldsForBooleanGroups(QWidget *widget, int nodeType);
 
@@ -169,6 +199,7 @@ private slots:
 	void slotAddGroup();
 	void slotAddFractal();
 	void slotAddPrimitive();
+	void slotAddLight();
 	void slotDeleteObject();
 	void slotDuplicateObject();
 	void slotItemSelectionChanged();

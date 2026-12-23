@@ -1196,9 +1196,9 @@ bool cSettings::DecodeOneLine(std::shared_ptr<cParameterContainer> par, QString 
 				if (conversionOK && nodeId > 0)
 				{
 					static const QStringList validNodeParams = {"definition", "position", "rotation", "scale",
-						"repeat", "material", "detail_level_multiplier", "julia_mode", "julia_c",
+						"repeat", "material", "enabled", "detail_level_multiplier", "julia_mode", "julia_c",
 						"fractal_constant_factor", "initial_waxis", "smooth_de_combine_enable",
-						"smooth_de_combine_distance", "formula_maxiter"};
+						"smooth_de_combine_distance", "formula_maxiter", "formula_stop_iteration"};
 					QString shortName = split.mid(2).join('_');
 					if (validNodeParams.contains(shortName))
 					{

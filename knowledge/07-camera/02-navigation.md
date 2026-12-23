@@ -89,7 +89,7 @@ it also flags a continuous drag in `sMouseDragInitData` (`src/manipulations.h` L
 
 | Click mode | Drag flag | Drag handler (`MouseDragDelta`, left button) | Wheel |
 | --- | --- | --- | --- |
-| "Place light #N" (`clickPlaceLight`) | `lightDrag` | `LightDragLeftButton()` - moves `light<N>_position` | `MoveLightByWheel()` |
+| "Place light #N" (`clickPlaceLight`) | `lightDrag` | `LightDragLeftButton()` - for a tree-bound absolute light moves its `node_NNNN_position`, otherwise legacy `light<N>_position` | `MoveLightByWheel()` (same node/param split) |
 | "Place <primitive>" (`clickPlacePrimitive`) | `primitiveDrag` | `PrimitiveDragLeftButton()` - moves legacy `primitive_<type>_<id>_position` | `MovePrimitiveByWheel()` |
 | "Place <object>" (`clickPlaceObject`, objects-tree node) | `objectDrag` | `ObjectDragLeftButton()` - moves `node_NNNN_position` | `MoveObjectByWheel()` |
 

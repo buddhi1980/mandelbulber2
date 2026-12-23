@@ -553,6 +553,14 @@
 <context>
     <name>QObject</name>
     <message>
+        <source>Light color; click to change</source>
+        <translation>Kolor światła; kliknij, aby zmienić</translation>
+    </message>
+    <message>
+        <source>Choose light color</source>
+        <translation>Wybierz kolor światła</translation>
+    </message>
+    <message>
         <source>Rendering Depth Of Field effect</source>
         <translation type="vanished">Renderowanie efektu głębi ostrości</translation>
     </message>
@@ -20984,6 +20992,58 @@ wielkości obiektu)</translation>
 <context>
     <name>cObjectsTreeWidget</name>
     <message>
+        <source>Add Light</source>
+        <translation>Dodaj światło</translation>
+    </message>
+    <message>
+        <source>Select light type</source>
+        <translation>Wybierz typ światła</translation>
+    </message>
+    <message>
+        <source>Directional</source>
+        <translation>Kierunkowe</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punktowe</translation>
+    </message>
+    <message>
+        <source>Spot</source>
+        <translation>Reflektor</translation>
+    </message>
+    <message>
+        <source>Projection</source>
+        <translation>Projektor</translation>
+    </message>
+    <message>
+        <source>Beam</source>
+        <translation>Świetlówka</translation>
+    </message>
+    <message>
+        <source>Sun-like light with parallel rays; aimed by its rotation. Typically placed relative to the camera.</source>
+        <translation>Światło podobne do słonecznego, o równoległych promieniach; celowane obrotem. Zwykle umieszczane względem kamery.</translation>
+    </message>
+    <message>
+        <source>Emits light equally in all directions from a single point.</source>
+        <translation>Emituje światło równomiernie we wszystkich kierunkach z jednego punktu.</translation>
+    </message>
+    <message>
+        <source>Emits light through a cone (spotlight) around its aim direction.</source>
+        <translation>Emituje światło stożkiem (reflektor) wokół kierunku celowania.</translation>
+    </message>
+    <message>
+        <source>Projects a texture through a cone, like a gobo slide projector.</source>
+        <translation>Rzutuje teksturę przez stożek światła, działając jak projektor slajdów.</translation>
+    </message>
+    <message>
+        <source>Line light stretched between the source position and its target point.</source>
+        <translation>Światło liniowe rozciągnięte między pozycją źródła a punktem docelowym.</translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;Adds a light source object to the tree (into the currently selected group). Opens a dialog to choose the light type: directional, point, spot, projection or beam. The light inherits the position and rotation of its parent groups; its parameters are edited in the panel below. Use the Enable checkbox to switch the light off.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Dodaje obiekt źródła światła do drzewa (do aktualnie zaznaczonej grupy). Otwiera okno wyboru typu światła: kierunkowe, punktowe, reflektor, projektor lub świetlówka. Światło odziedzicza pozycję i obrót grup nadrzędnych; jego parametry edituje się w panelu poniżej. Pole włączenia powoduje wyłączenie światła.&lt;/p&gt;</translation>
+    </message>
+    <message>
         <location filename="../qt/objects_tree_widget.ui" line="14"/>
         <location filename="../qt/ui_objects_tree_widget.h" line="151"/>
         <source>Form</source>
@@ -21064,7 +21124,7 @@ wielkości obiektu)</translation>
     <message>
         <location filename="../qt/objects_tree_widget.ui" line="110"/>
         <location filename="../qt/ui_objects_tree_widget.h" line="177"/>
-        <source>&lt;p&gt;Displays wire-frame previews of the primitives and origin crosses of the objects in the render window. The overlay follows the parameter edits while this option is enabled.&lt;/p&gt;</source>
+        <source>&lt;p&gt;Displays wire-frame previews of the primitives, origin crosses of the objects and light-source markers in the render window. The overlay follows the parameter edits while this option is enabled.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Wyświetla w oknie renderowania podgląd szkieletowy prymitywów oraz krzyże początkowe obiektów. Nakładka śledzi zmiany parametrów, gdy opcja jest włączona.&lt;/p&gt;</translation>
     </message>
     <message>

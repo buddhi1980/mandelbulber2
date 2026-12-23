@@ -211,6 +211,35 @@ void cLight::setParameters(int _id, const std::shared_ptr<cParameterContainer> l
 	}
 }
 
+void cLight::ApplyNodeTransform(
+	const CMatrix44 &nodeWorldMatrix, const CRotationMatrix &nodeWorldRotation)
+{
+	// Points (position, target) are interpreted as offsets in the light node's local
+	// space; map them to world space with the full node transform (rotation, scale,
+	// translation included in nodeWorldMatrix).
+	position = nodeWorldMatrix.TransformPoint(position);
+	target = nodeWorldMatrix.TransformPoint(target);
+
+	// Direction vectors: rotation only; uniform scale cancels out on normalization.
+	// A zero-length vector is left untouched (e.g. degenerate target==position case).
+	auto rotateDirection = [&nodeWorldRotation](CVector3 &v)
+	{
+		if (v.Length() > 0.0)
+		{
+			v = nodeWorldRotation.RotateVector(v);
+			v.Normalize();
+		}
+	};
+	rotateDirection(lightDirection);
+	rotateDirection(lightTopVector);
+	rotateDirection(lightRightVector);
+
+	// Recompose the light's own rotation matrix so it stays consistent with the
+	// rotated direction vectors. It is currently only informational (mirrored into
+	// sLightCl but not consumed by kernels); keeping it correct avoids future traps.
+	rotMatrix = CRotationMatrix(nodeWorldRotation.GetMatrix() * rotMatrix.GetMatrix());
+}
+
 float cLight::CalculateCone(CVector3 point, const CVector3 &lightVector, sRGBFloat &outColor) const
 {
 	outColor = {1.0, 1.0, 1.0};

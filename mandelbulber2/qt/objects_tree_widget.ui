@@ -94,6 +94,16 @@
        </property>
       </widget>
      </item>
+     <item row="0" column="4">
+      <widget class="QPushButton" name="pushButton_add_light">
+       <property name="toolTip">
+        <string>&lt;p&gt;Adds a light source object to the tree (into the currently selected group). Opens a dialog to choose the light type: directional, point, spot, projection or beam. The light inherits the position and rotation of its parent groups; its parameters are edited in the panel below. Use the Enable checkbox to switch the light off.&lt;/p&gt;</string>
+       </property>
+       <property name="text">
+        <string>Add Light</string>
+       </property>
+      </widget>
+     </item>
      <item row="1" column="3">
       <widget class="QPushButton" name="pushButton_refresh">
        <property name="toolTip">
@@ -107,7 +117,7 @@
      <item row="1" column="1" colspan="2">
       <widget class="QCheckBox" name="checkBox_displayWireFramePreviews">
        <property name="toolTip">
-        <string>&lt;p&gt;Displays wire-frame previews of the primitives and origin crosses of the objects in the render window. The overlay follows the parameter edits while this option is enabled.&lt;/p&gt;</string>
+        <string>&lt;p&gt;Displays wire-frame previews of the primitives, origin crosses of the objects and light-source markers in the render window. The overlay follows the parameter edits while this option is enabled.&lt;/p&gt;</string>
        </property>
        <property name="text">
         <string>Display wire-frame previews</string>

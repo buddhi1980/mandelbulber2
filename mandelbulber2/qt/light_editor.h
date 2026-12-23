@@ -56,13 +56,28 @@ public:
 	~cLightEditor() override;
 	void AssignLight(std::shared_ptr<cParameterContainer> params, int index);
 
+	// When a light is edited as an objects-tree node, its placement (position in the world,
+	// aim direction) is provided by the node transform from the general object parameters
+	// panel. This mode hides the light-local position widgets and the camera-relative
+	// checkbox so the user does not see two competing placement controls. The rotation
+	// spin boxes and the angle dial stay active: lightN_rotation composes with the node
+	// rotation as a local aim offset (baked by cLight::ApplyNodeTransform). The dial is
+	// forced to the absolute convention so its mapping matches the visible spin boxes.
+	// lightN_position keeps its stored value and acts as a node-local offset.
+	void SetPlacementMode(bool placedFromTree);
+
 private:
 	Ui::cLightEditor *ui;
 	int lightIndex = -1;
 
 	bool isLightAssigned = false;
+	bool placementFromTree = false;
 	double lightAngleAlpha = 0.0;
 	double lightAngleBeta = 0.0;
+
+	// Re-hides the light-local placement controls (position/target/relative) after any
+	// slot that recomputes widget visibility; no-op when the editor is in standalone mode.
+	void applyPlacementHiding();
 
 	std::shared_ptr<cParameterContainer> parameterContainer;
 	cAutomatedWidgets *automatedWidgets;

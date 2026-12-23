@@ -22,12 +22,17 @@ Core files:
 
 `enumNodeType` (`src/object_node_type.h`) is small — there are **no dedicated transformation or
 generic-group node types**; transformations are attributes carried by every node, and grouping is
-done with hybrid/boolean group nodes:
+done with hybrid/boolean group nodes. Light nodes (`light`, value 3, 2.36+) are leaf
+"non-geometry" nodes: `CalculateDistanceFromObjectsTree()` and the OpenCL twin skip them with an
+explicit `continue` (like disabled nodes), and the `sParamRender`/`cPrimitives` objectData mapping
+filters by node type so a light numbered N never hijacks fractal slot N
+(`WriteInternalNodeID(..., enumNodeType, ...)` takes the expected type since 2.36):
 
 | Value | Name | Role |
 | --- | --- | --- |
 | 1 | `fractal` | Leaf: one formula (or the tail of a hybrid sequence), evaluated with the full fractal iteration pipeline |
 | 2 | `primitive` | Leaf: one geometric primitive (see [primitives](02-primitives.md)) |
+| 3 | `light` | Leaf: one light source (new in 2.36). Carries no geometry - it is skipped by the distance estimators of both engines. Its `objectId` is the light number N, linking it to the `lightN_*` parameter set; the accumulated node transform is baked into the light vectors by `cLights::Set()` (see [lights](../06-visual-effects/02-lights.md)) |
 | 10 | `hybrid` | Group whose fractal children are iterated as one combined DE sequence (see fusions/sequences doc) |
 | 11 | `booleanAdd` | Group: union (min of distances) |
 | 12 | `booleanMul` | Group: intersection (max of distances) |
@@ -190,6 +195,15 @@ Highlights (verified in code):
   new `booleanAdd` root named "fractals"/"primitives" that receives the global
   `fractal_*`/`all_primitives_*` transforms when the group is homogeneous), deletes empty groups,
   and temporary legacy parameters are finally removed.
+- **Light nodes (2.36+)**: `cObjectsTreeMigrator::CreateLightNodesForLegacyLights()` runs for every
+  file `fileVersion < 2.36` (a block in `Compatibility2()` after the pre-2.35 tree migration). For
+  each `lightN_is_defined` with no bound light node it appends a `light` leaf at the World root with
+  an identity transform and `objectId = N`, so `worldMatrix * lightN_position` reproduces the exact
+  pre-tree position (old values unchanged). It also folds the two enable switches into one:
+  `node_XXXX_enabled = lightN_enabled`, then `lightN_enabled := true` (the tree Enable checkbox
+  becomes the master). Files written by the current 2.36-dev tree before this feature are not
+  migrated; since a light without a node is ignored by `cLights::Set()`, such dev-stage scenes
+  render without their lights (accepted, development-version only).
 
 ## Objects tree UI
 
@@ -200,21 +214,31 @@ Highlights (verified in code):
   a label per node type.
 - Toolbar/slots: **Add group** (dialog: Hybrid fractal / Boolean ADD / Boolean MUL / Boolean SUB,
   each with a purpose tooltip), **Add fractal**, **Add primitive** (icon+description selector, see
-  [primitives](02-primitives.md)), **Delete object**, **Duplicate object** (deep subtree copy via
-  `CollectSubtreeFromParams()`/`DuplicateNodesInParams()` which reallocates node ids, object ids
-  and per-fractal containers).
+  [primitives](02-primitives.md)), **Add light** (since 2.36: type dialog directional/point/spot/
+  projection/beam; allocates the next free light number as the node objectId and calls
+  `InitLightParams`, so node and `lightN_*` set are created together), **Delete object** (a light
+  node also deletes its whole `lightN_*` parameter set), **Duplicate object** (deep subtree copy
+  via `CollectSubtreeFromParams()`/`DuplicateNodesInParams()` which reallocates node ids, object
+  ids, per-fractal containers — and, for light nodes, the light number plus the `lightN_*` values).
 - **Drag & drop** re-parenting (`cDragDropTreeWidget`: drop above/on/below an item), context menu
   with *Rename* and *Change boolean operator* (converts ADD/MUL/SUB in place and rewrites
-  `node_XXXX_definition`).
+  `node_XXXX_definition`). Leaf-only placements are validated: primitives and lights cannot be
+  dropped into a `hybrid` group, and lights (like primitives) are leaves - they cannot become a
+  parent (drop-on-item requires a group type).
 - **Enable checkbox** per node (writes `node_XXXX_enabled`; disabled nodes are skipped entirely by
   the renderer, together with their subtree).
 - **Material thumbnail** per node (mini `cMaterialWidget`; hidden for children of hybrid groups and
   for `material == -1`); left-click opens the modal material manager which writes
-  `node_XXXX_material`.
+  `node_XXXX_material`. Light nodes instead show a **rectangular light-color swatch** in that
+  column (click → color dialog writing `lightN_color`), and their tree icon reflects the current
+  `lightN_type` (`:/navigation/icons/light_*.svg`).
 - **Node editor** below the tree (rebuilt on selection, values read back on change): fractal nodes
   embed the standard formula editor (`cFractalObject`, bound to the per-fractal container) plus
   general object parameters and fractal calculation parameters renamed to the `node_XXXX_` prefix;
-  primitive nodes load `formula/ui/primitive_<type>.ui`; group nodes show the general parameters
+  primitive nodes load `formula/ui/primitive_<type>.ui`; light nodes embed a `cLightEditor` in tree
+  placement mode (`SetPlacementMode(true)`: the light-local position/target/relative controls are
+  hidden, the world placement comes from the node) plus the general object parameters; group nodes
+  show the general parameters
   (repeat fields hidden for boolean groups), calculation parameters, and for hybrids a **sequence
   preview** table (iteration number -> formula icon, generated with the real
   `cHybridFractalSequences` logic).

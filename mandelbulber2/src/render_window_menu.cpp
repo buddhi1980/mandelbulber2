@@ -490,7 +490,6 @@ void RenderWindow::slotMenuLoadSettingsFromFile(QString fileName)
 	parSettings.LoadFromFile(fileName);
 	parSettings.Decode(gPar, gParFractal, gAnimFrames, gKeyframes);
 	gMainInterface->materialListModel->Regenerate();
-	ui->widgetEffects->RegenerateLights();
 
 	gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::write);
 	gInterfaceReadyForSynchronization = true;
@@ -519,7 +518,6 @@ void RenderWindow::slotMenuLoadSettingsFromClipboard()
 		gInterfaceReadyForSynchronization = false;
 		parSettings.Decode(gPar, gParFractal, gAnimFrames, gKeyframes);
 		gMainInterface->materialListModel->Regenerate();
-		ui->widgetEffects->RegenerateLights();
 
 		gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::write);
 		gInterfaceReadyForSynchronization = true;

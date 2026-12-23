@@ -35,6 +35,7 @@
 #include "light_editor.h"
 
 #include <QDebug>
+#include <QSet>
 
 #include "ui_light_editor.h"
 
@@ -108,6 +109,53 @@ void cLightEditor::AssignLight(std::shared_ptr<cParameterContainer> params, int 
 	}
 }
 
+void cLightEditor::SetPlacementMode(bool placedFromTree)
+{
+	this->placementFromTree = placedFromTree;
+	if (!placedFromTree)
+	{
+		// Standalone mode (legacy docks): all placement controls stay as designed by .ui.
+		// Re-run the type-dependent visibility so previously hidden widgets come back.
+		slotChangedLightType(ui->comboBox_type->currentIndex());
+		return;
+	}
+
+	// Tree mode: the node transform of the general object parameters panel owns the world
+	// placement. Hide the light-local position/target inputs and the camera-relative switch
+	// to avoid two competing controls. Rotation spin boxes and the angle dial remain visible:
+	// lightN_rotation is applied as a node-local aim offset on top of the node rotation,
+	// lightN_position keeps its stored value and acts as a node-local offset.
+	applyPlacementHiding();
+
+	// The dial must render the same convention the user will get after baking: absolute
+	// (not camera relative), regardless of the stored lightN_relative_position value.
+	ui->widget_angle_preview->SetRelativeMode(false);
+}
+
+void cLightEditor::applyPlacementHiding()
+{
+	if (!placementFromTree) return;
+
+	// Widget names carry the "_lightN" tag inserted by AssignLight(); strip it so the
+	// comparison works regardless of the light index.
+	const QString lightTag = QString("_light%1").arg(lightIndex);
+	static const QSet<QString> hideWidgets = {"vect3_position_x", "vect3_position_y",
+		"vect3_position_z", "vect3_target_x", "vect3_target_y", "vect3_target_z",
+		"checkBox_use_target_point", "checkBox_relative_position"};
+	static const QSet<QString> hideLabelTexts = {"x:", "y:", "z:", "Position:", "Target:"};
+
+	for (QWidget *widget : findChildren<QWidget *>())
+	{
+		QString baseName = widget->objectName();
+		baseName.remove(lightTag);
+		if (hideWidgets.contains(baseName)) widget->setVisible(false);
+	}
+	for (QLabel *label : findChildren<QLabel *>())
+	{
+		if (hideLabelTexts.contains(label->text())) label->setVisible(false);
+	}
+}
+
 void cLightEditor::slotChangedLightType(int index)
 {
 	cLight::enumLightType lightType = static_cast<cLight::enumLightType>(index);
@@ -140,6 +188,10 @@ void cLightEditor::slotChangedLightType(int index)
 	ui->vect3_target_x->setVisible(visibleTarget);
 	ui->vect3_target_y->setVisible(visibleTarget);
 	ui->vect3_target_z->setVisible(visibleTarget);
+
+	// In tree placement mode the light-local position/target controls must stay hidden even
+	// after a type change re-computes their visibility.
+	applyPlacementHiding();
 }
 
 void cLightEditor::slotChangedLightAngleX(double angle)
@@ -201,4 +253,7 @@ void cLightEditor::slotChangedUseTarget(int state)
 	ui->vect3_target_x->setVisible(state);
 	ui->vect3_target_y->setVisible(state);
 	ui->vect3_target_z->setVisible(state);
+
+	// Re-apply tree-mode hiding so toggling target usage does not reveal position controls.
+	applyPlacementHiding();
 }

@@ -160,15 +160,15 @@ colors, random colors+positions, brightness ±, saturation ±, invert (icons
 `gradient_color_N` style parameters (see
 [../06-visual-effects/01-coloring.md](../06-visual-effects/01-coloring.md)).
 
-## Light sources manager — `qt/light_sources_manager.*` (`cLightSourcesManager`)
+## Light sources — managed as objects-tree nodes (since 2.36)
 
-Widget used in the Effects dock area: a `MyTabWidgetWithCheckboxes` with one tab per light
-(each tab hosts a `cLightWidget`/`light_editor` panel), plus New / Duplicate / Delete / Place
-buttons and a "show wireframe lights" checkbox (`show_wireframe_lights`). "Place" just selects
-the matching "Place light #N" entry in the mouse-click-function combo, switching the main image
-into click-to-place mode (`slotButtonPlaceLight`, L291; drag placement handled in
-`cManipulations::LightDragLeftButton`, see [../07-camera/02-navigation.md](../07-camera/02-navigation.md)).
-Random lights configuration lives in `cDockEffects`. Cross-link:
+The former `cLightSourcesManager` widget (`qt/light_sources_manager.*`) is **removed**. Each light
+source is now a `light` node in the objects tree (`cObjectsTreeWidget`, see
+[../04-objects/01-object-tree.md](../04-objects/01-object-tree.md)); the Effects dock keeps only the
+global / random-lights / fake-lights controls. Selecting a light node shows a `cLightEditor`
+(`SetPlacementMode(true)`) below the tree; the "Place light #N" click mode and the wireframe overlay
+(`show_wireframe_lights`, now driven by the tree's combined wire-frame checkbox) still work.
+Random lights configuration remains in `cDockEffects`. Cross-link:
 [../06-visual-effects/02-lights.md](../06-visual-effects/02-lights.md).
 
 ## Material manager and editor — `qt/material_manager_view.*`, `qt/material_editor.*`

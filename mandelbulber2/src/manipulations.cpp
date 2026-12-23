@@ -53,6 +53,43 @@
 #include "qt/dock_fractal.h"
 #include "qt/dock_navigation.h"
 
+// Places a light at the given world position, honoring the objects-tree model: when the
+// light number has a bound `light` node and the light is not camera-relative, the NODE
+// translation is written (compensated by the node rotation/scale applied to the
+// lightN_position offset) so the effective baked world position matches the request.
+// Returns true when a node was updated; false means the caller should fall back to the
+// legacy direct lightN_position write (node-less dev scenes, relative lights).
+static bool setLightWorldPosition(
+	std::shared_ptr<cParameterContainer> par, int lightIndex, const CVector3 &worldPosition)
+{
+	int targetNodeId = -1;
+	for (const cObjectsTree::sNodeListItem &nodeInfo : cObjectsTree::GetListOfNodes(par))
+	{
+		if (nodeInfo.type == enumNodeType::light && nodeInfo.objectId == lightIndex)
+		{
+			targetNodeId = nodeInfo.id;
+			break;
+		}
+	}
+	if (targetNodeId < 0) return false;
+
+	cObjectsTree objectsTree;
+	objectsTree.CreateNodeDataFromParameters(par);
+	const QString nodePrefix = QString("node_%1_").arg(targetNodeId, 4, 10, QChar('0'));
+	const CMatrix44 parentWorldMatrix = objectsTree.GetParentWorldMatrix(targetNodeId);
+
+	const CVector3 lightOffset = par->Get<CVector3>(cLight::Name("position", lightIndex));
+	const CVector3 nodeRotation = par->Get<CVector3>(nodePrefix + "rotation");
+	const double nodeScale = par->Get<double>(nodePrefix + "scale");
+	CRotationMatrix rotMat;
+	rotMat.SetRotation2(nodeRotation * (M_PI / 180.0));
+	const CVector3 offsetInParent = rotMat.RotateVector(lightOffset * nodeScale);
+
+	const CVector3 parentPoint = parentWorldMatrix.InverseAffine().TransformPoint(worldPosition);
+	par->Set(nodePrefix + "position", parentPoint - offsetInParent);
+	return true;
+}
+
 cManipulations::cManipulations(QObject *parent) : QObject(parent)
 {
 	// TODO Auto-generated constructor stub
@@ -586,10 +623,29 @@ void cManipulations::SetByMouse(
 						pointCorrected = CVector3(point2.x, point2.z, point2.y);
 					}
 
-					par->Set(cLight::Name("position", lightIndex), pointCorrected);
-					if (autoIntensity) par->Set(cLight::Name("intensity", lightIndex), intensity);
-					emit signalWriteInterfaceLights(par);
-					emit signalRender();
+					// Tree placement: for node-bound absolute lights the world position comes
+					// from the node transform, so the NODE translation is written (compensating
+					// the node-local lightN_position offset) so the light lands under the cursor.
+					// Camera-relative lights keep the legacy semantics: their lightN_position is
+					// the camera-frame offset, which is what the placement computes.
+					const bool placedOnNode =
+						!relativePosition && setLightWorldPosition(par, lightIndex, pointCorrected);
+
+					if (placedOnNode)
+					{
+						if (autoIntensity) par->Set(cLight::Name("intensity", lightIndex), intensity);
+						emit signalWriteInterfacePrimitives(par);
+						if (fractalWidget)
+							fractalWidget->SynchronizeInterfaceFractals(par, parFractal, qInterface::write);
+						emit signalRender();
+					}
+					else
+					{
+						par->Set(cLight::Name("position", lightIndex), pointCorrected);
+						if (autoIntensity) par->Set(cLight::Name("intensity", lightIndex), intensity);
+						emit signalWriteInterfaceLights(par);
+						emit signalRender();
+					}
 					break;
 				}
 				case RenderedImage::clickGetJuliaConstant:
@@ -743,6 +799,27 @@ void cManipulations::MouseDragStart(
 		mouseDragData.lightDrag = true;
 
 		mouseDragData.objectStartPosition = par->Get<CVector3>(cLight::Name("position", lightIndex));
+		// For a tree-bound absolute light the drag math works in world space, so cache the
+		// effective (node-baked) world position instead of the raw local offset.
+		if (!par->Get<bool>(cLight::Name("relative_position", lightIndex)))
+		{
+			for (const cObjectsTree::sNodeListItem &nodeInfo : cObjectsTree::GetListOfNodes(par))
+			{
+				if (nodeInfo.type != enumNodeType::light || nodeInfo.objectId != lightIndex) continue;
+				cObjectsTree objectsTree;
+				objectsTree.CreateNodeDataFromParameters(par);
+				const QString nodePrefix = QString("node_%1_").arg(nodeInfo.id, 4, 10, QChar('0'));
+				const CMatrix44 parentWorldMatrix = objectsTree.GetParentWorldMatrix(nodeInfo.id);
+				const CVector3 nodePos = par->Get<CVector3>(nodePrefix + "position");
+				const CVector3 nodeRotation = par->Get<CVector3>(nodePrefix + "rotation");
+				const double nodeScale = par->Get<double>(nodePrefix + "scale");
+				CRotationMatrix rotMat;
+				rotMat.SetRotation2(nodeRotation * (M_PI / 180.0));
+				mouseDragData.objectStartPosition = parentWorldMatrix.TransformPoint(
+					rotMat.RotateVector(mouseDragData.objectStartPosition * nodeScale) + nodePos);
+				break;
+			}
+		}
 	}
 	else if (clickMode == RenderedImage::clickPlacePrimitive)
 	{
@@ -1014,7 +1091,6 @@ void cManipulations::LightDragLeftButton(
 {
 	bool relativePosition =
 		par->Get<bool>(cLight::Name("relative_position", mouseDragData.lightIndex));
-
 	cCameraTarget cameraTarget(
 		mouseDragData.startCamera, mouseDragData.startTarget, mouseDragData.startTopVector);
 
@@ -1064,7 +1140,12 @@ void cManipulations::LightDragLeftButton(
 		newLightPosition = mouseDragData.startCamera + viewVector * lightScreenPosition.z;
 	}
 
-	par->Set(cLight::Name("position", mouseDragData.lightIndex), newLightPosition);
+	// Tree-bound absolute lights move their node; relative or node-less lights fall back
+	// to the legacy direct parameter write.
+	if (relativePosition || !setLightWorldPosition(par, mouseDragData.lightIndex, newLightPosition))
+	{
+		par->Set(cLight::Name("position", mouseDragData.lightIndex), newLightPosition);
+	}
 }
 
 void cManipulations::PrimitiveDragLeftButton(
@@ -1242,6 +1323,10 @@ void cManipulations::MouseDragDelta(int dx, int dy)
 				QElapsedTimer timerStartRender;
 				timerStartRender.start();
 				if (effectsWidget) SynchronizeInterfaceWindow(effectsWidget, par, qInterface::write);
+				// A tree-bound light drag writes node_NNNN_position, so refresh the objects
+				// tree too (no-op for relative / node-less legacy placement).
+				if (fractalWidget)
+					fractalWidget->SynchronizeInterfaceFractals(par, parFractal, qInterface::write);
 				renderedImageWidget->update();
 				mouseDragData.lastStartRenderingTime = timerStartRender.elapsed();
 			}
@@ -1297,11 +1382,11 @@ void cManipulations::MoveLightByWheel(double deltaWheel)
 {
 	double deltaLog = exp(deltaWheel * 0.0001);
 
-	CVector3 lightPosition =
-		par->Get<CVector3>(cLight::Name("position", renderedImageWidget->GetCurrentLightIndex()));
+	const int lightIndex = renderedImageWidget->GetCurrentLightIndex();
 
-	bool relativePosition =
-		par->Get<bool>(cLight::Name("relative_position", renderedImageWidget->GetCurrentLightIndex()));
+	CVector3 lightPosition = par->Get<CVector3>(cLight::Name("position", lightIndex));
+
+	bool relativePosition = par->Get<bool>(cLight::Name("relative_position", lightIndex));
 
 	CVector3 newLightPosition;
 
@@ -1317,7 +1402,52 @@ void cManipulations::MoveLightByWheel(double deltaWheel)
 		newLightPosition = cameraPosition + newLightVector;
 	}
 
-	par->Set(cLight::Name("position", renderedImageWidget->GetCurrentLightIndex()), newLightPosition);
+	// Tree placement: for node-bound absolute lights the wheel moves the NODE so the
+	// effective world position scales along the camera vector. Camera-relative lights
+	// are placed by the camera anyway, so their local offset keeps the legacy behavior.
+	int targetNodeId = -1;
+	if (!relativePosition)
+	{
+		for (const cObjectsTree::sNodeListItem &nodeInfo : cObjectsTree::GetListOfNodes(par))
+		{
+			if (nodeInfo.type == enumNodeType::light && nodeInfo.objectId == lightIndex)
+			{
+				targetNodeId = nodeInfo.id;
+				break;
+			}
+		}
+	}
+
+	if (targetNodeId >= 0)
+	{
+		cObjectsTree objectsTree;
+		objectsTree.CreateNodeDataFromParameters(par);
+		const QString nodePrefix = QString("node_%1_").arg(targetNodeId, 4, 10, QChar('0'));
+		const CMatrix44 parentWorldMatrix = objectsTree.GetParentWorldMatrix(targetNodeId);
+
+		// world position of the light = parentWorld * (node rotation/scale * offset + nodePos)
+		const CVector3 nodePos = par->Get<CVector3>(nodePrefix + "position");
+		const CVector3 nodeRotation = par->Get<CVector3>(nodePrefix + "rotation");
+		const double nodeScale = par->Get<double>(nodePrefix + "scale");
+		CRotationMatrix rotMat;
+		rotMat.SetRotation2(nodeRotation * (M_PI / 180.0));
+		const CVector3 offsetInParent = rotMat.RotateVector(lightPosition * nodeScale);
+		const CVector3 worldPosition = parentWorldMatrix.TransformPoint(offsetInParent + nodePos);
+
+		const CVector3 cameraPosition = par->Get<CVector3>("camera");
+		const CVector3 newWorld = cameraPosition + (worldPosition - cameraPosition) * deltaLog;
+
+		// solve for the node translation: nodePos = parentToLocal(newWorld) - offsetInParent
+		const CVector3 newParentPoint = parentWorldMatrix.InverseAffine().TransformPoint(newWorld);
+		par->Set(nodePrefix + "position", newParentPoint - offsetInParent);
+
+		if (fractalWidget)
+			fractalWidget->SynchronizeInterfaceFractals(par, parFractal, qInterface::write);
+	}
+	else
+	{
+		par->Set(cLight::Name("position", lightIndex), newLightPosition);
+	}
 
 	if (effectsWidget)
 	{

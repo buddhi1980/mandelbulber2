@@ -537,11 +537,14 @@ std::vector<cObjectsTree::sNodeDataForRendering> cObjectsTree::GetNodeDataListFo
 }
 
 void cObjectsTree::WriteInternalNodeID(int userObjectID, int internalObjectID, int primitiveIdx,
-	std::vector<cObjectsTree::sNodeDataForRendering> *nodes)
+	enumNodeType nodeType, std::vector<cObjectsTree::sNodeDataForRendering> *nodes)
 {
 	for (sNodeDataForRendering &node : *nodes)
 	{
-		if (node.userObjectId == userObjectID)
+		// Match by objectId AND node type. Light nodes reuse the objectId space (their
+		// objectId is the light number), so a type filter prevents a light from hijacking
+		// a fractal/primitive id in the fallback mapping path.
+		if (node.userObjectId == userObjectID && node.type == nodeType)
 		{
 			node.internalObjectId = internalObjectID;
 			node.primitiveIdx = primitiveIdx;
