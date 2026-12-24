@@ -214,11 +214,49 @@ void cLight::setParameters(int _id, const std::shared_ptr<cParameterContainer> l
 void cLight::ApplyNodeTransform(
 	const CMatrix44 &nodeWorldMatrix, const CRotationMatrix &nodeWorldRotation)
 {
-	// Points (position, target) are interpreted as offsets in the light node's local
-	// space; map them to world space with the full node transform (rotation, scale,
-	// translation included in nodeWorldMatrix).
-	position = nodeWorldMatrix.TransformPoint(position);
-	target = nodeWorldMatrix.TransformPoint(target);
+	// lightN_relative_position checked: the light is placed in the camera coordinate
+	// frame by setParameters(); per that checkbox's meaning the objects-tree relations
+	// are ignored completely (position and aim stay camera-relative in world space).
+	if (relativePosition) return;
+
+	// lightN_use_target_point checked: the light is aimed from its world position at
+	// lightN_target, which is an absolute world-space point independent from the tree.
+	// Bake only the position through the node transform, then re-aim from the baked
+	// position at the untouched target.
+	if (useTargetPoint)
+	{
+		// Absolute placement: the node position IS the light position; the
+		// lightN_position offset is ignored (it only carries meaning in the
+		// camera-relative mode handled by setParameters()).
+		position = nodeWorldMatrix.TransformPoint(CVector3(0.0, 0.0, 0.0));
+
+		lightDirection = position - target;
+		if (lightDirection.Length() > 0)
+			lightDirection.Normalize();
+		else
+			lightDirection = CVector3(1.0, 0.0, 0.0);
+
+		lightTopVector = CVector3(0.0, 0.0, 1.0);
+
+		lightRightVector = lightDirection.Cross(lightTopVector);
+		lightRightVector.Normalize();
+
+		lightTopVector = lightDirection.Cross(lightRightVector);
+		lightTopVector.Normalize();
+
+		// The aim now comes from the two world points, not from the light rotation
+		// angles; rotMatrix is informational only, keep it world-consistent anyway.
+		rotMatrix = CRotationMatrix(nodeWorldRotation.GetMatrix() * rotMatrix.GetMatrix());
+		return;
+	}
+
+	// Default (relative switch off, aim by angles): the node position IS the light
+	// position - lightN_position is ignored, so the two do not add up. lightN_target
+	// stays an absolute world-space point (only the beam type consumes it). The aim
+	// direction comes from the light rotation angles composed with the node rotation:
+	// rotate the direction vectors through the node world rotation (scale stripped)
+	// and re-normalize.
+	position = nodeWorldMatrix.TransformPoint(CVector3(0.0, 0.0, 0.0));
 
 	// Direction vectors: rotation only; uniform scale cancels out on normalization.
 	// A zero-length vector is left untouched (e.g. degenerate target==position case).

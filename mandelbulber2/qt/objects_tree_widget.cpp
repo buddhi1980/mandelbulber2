@@ -763,6 +763,12 @@ void cObjectsTreeWidget::slotAddLight()
 	// Light nodes carry no material
 	QString prefix = QString("node_%1").arg(newNodeId, 4, 10, QChar('0'));
 	params->Set(prefix + "_material", -1);
+	// Seed the node with the same default position InitLightParams() wrote into
+	// lightN_position. In absolute mode the node position IS the light position
+	// (lightN_position is ignored there), while in camera-relative mode
+	// lightN_position acts as the camera-frame offset; keeping both in sync means a
+	// freshly added light lands where the legacy presets expect it.
+	params->Set(prefix + "_position", params->Get<CVector3>(cLight::Name("position", lightNumber)));
 
 	QTreeWidgetItem *newItem = createNodeItem(
 		newNodeId, enumNodeType::light, lightNumber, QString("Light #%1").arg(lightNumber), QString());
@@ -2241,8 +2247,10 @@ QWidget *cObjectsTreeWidget::buildPrimitiveEditor(QTreeWidgetItem *item, int obj
 }
 
 // Builds the editor for a light node: the light parameters panel (cLightEditor in tree
-// placement mode: light-local position/target/relative controls hidden, the world position
-// comes from the node) plus the general object parameters (node position/rotation/scale).
+// placement mode: the light-local position inputs are hidden while the node owns the
+// world placement; the relative-position and target-point checkboxes override this, see
+// cLight::ApplyNodeTransform) plus the general object parameters (node position/rotation/
+// scale).
 QWidget *cObjectsTreeWidget::buildLightEditor(QTreeWidgetItem *item, int lightNumber)
 {
 	cLightEditor *lightEditor = new cLightEditor();

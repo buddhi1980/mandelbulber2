@@ -45,7 +45,11 @@ area/rect, disk, or cylinder/tube light types in this codebase.
 
 Every point-like light uses `target` (or the alpha/beta angle-derived direction when
 `use_target_point` is off); `relative_position` makes position and target offsets given in the
-camera coordinate frame (`cCameraTarget` forward/top/right vectors).
+camera coordinate frame (`cCameraTarget` forward/top/right vectors). With `relative_position` set,
+the objects-tree node transform is ignored for that light - it stays camera-mounted regardless of
+where its `light` node sits in the tree. In the absolute mode the node position IS the light
+position (`lightN_position` is ignored by the bake); `target` (`lightN_target`) is always an
+absolute world-space point that does not follow the node.
 
 ## Light parameters (per source, prefix `lightN_`)
 
@@ -62,8 +66,8 @@ preset positions, colors and intensities.
 | `volumetric_visibility`, `volumetric` | - | per-light volumetric contribution flag/factor |
 | `cast_shadows` | `castShadows` | gates the `AuxShadow()` march (default true) |
 | `penetrating` | `penetrating` | for directional: short shadow distance; otherwise fades soft shadow by `(distance-i)/distance` |
-| `relative_position` | `relativePosition` | position/target relative to camera |
-| `position`, `target`, `use_target_point`, `rotation`, `alpha`, `beta` | geometry | since 2.36 these are node-local offsets (the `light` node transform is baked on top); rotation is converted `/180.8 * PI` (note the constant) |
+| `relative_position` | `relativePosition` | position/target relative to camera; also makes the light ignore its objects-tree node transform (2.36+) |
+| `position`, `target`, `use_target_point`, `rotation`, `alpha`, `beta` | geometry | since 2.36: in absolute mode the `light` node position IS the light position (`lightN_position` ignored), `lightN_target` is an absolute world point, `rotation` is a node-local aim offset composed with the node rotation; with `relative_position` the position/target are camera-frame offsets and the tree is skipped; rotation is converted `/180.8 * PI` (note the constant) |
 | `cone_angle`, `cone_soft_angle` | cone | degrees, defaults 10.0 / 1.0 (spot) |
 | `size` | `size` | spot tip radius & MC soft-shadow jitter radius; multiplied by `all_lights_size` |
 | `soft_shadow_cone` | `softShadowCone` | penumbra angle (degrees/180\*PI), default 1.0 |
@@ -117,28 +121,39 @@ Coloring follows `random_lights_coloring_type` (`cLights::enumRandomLightsColori
   unchanged `lightN_*` parameter set is by that id (`cLights::Set()` maps them). A defined light
   with no enabled light node is ignored (the tree Enable checkbox is the master switch;
   `lightN_enabled` remains a second AND-factor).
-- `lightN_position` / `lightN_target` are interpreted as **node-local** offsets: after the existing
-  `cLight::setParameters()` runs (including the camera-relative mode), `cLight::ApplyNodeTransform()`
-  bakes the accumulated node `worldMatrix` (position/target) and `rotationMatrix` (direction vectors,
-  re-normalized; `rotMatrix` recomposed) into the light. Random-light-group sources are generated
-  code-side and bypass the node requirement.
+- Placement in absolute mode: the `light` node position IS the light position - `cLight::ApplyNodeTransform()`
+  sets `position` to the node world position (the `lightN_position` offset is ignored there, it only
+  edits the camera-frame offset of the relative mode) and keeps `lightN_target` as an absolute
+  world-space point; the rotation-derived direction vectors are baked through the node
+  `rotationMatrix` (re-normalized; `rotMatrix` recomposed). With `lightN_relative_position` the node
+  transform is ignored completely (the light stays camera-relative); with `lightN_use_target_point`
+  the aim (`lightDirection`/`lightTopVector`/`lightRightVector`) is recomputed from the baked world
+  position and the absolute target. Random-light-group sources are generated code-side and bypass the
+  node requirement.
 - Because the bake happens CPU-side before the OpenCL upload, `sLightCl`/`BuildLightsData` and every
   shader (light shading, shadows, volumetric, visible sprites) consume already world-transformed
   vectors - the shading algorithms did not change.
-- Files `< 2.36` are migrated by `CreateLightNodesForLegacyLights()` (identity nodes, old `lightN_*`
-  values preserved) - see [Object tree / migration](../04-objects/01-object-tree.md).
+- Files `< 2.36` are migrated by `CreateLightNodesForLegacyLights()` (node position seeded from the
+  legacy `lightN_position`, other `lightN_*` values preserved) - see
+  [Object tree / migration](../04-objects/01-object-tree.md).
 
 ## Lighting UI
 
 - `qt/objects_tree_widget.*` - **Add light** button (type dialog directional/point/spot/projection/
   beam), per-node color swatch in the material column, `lightN_type`-driven icon, and a `cLightEditor`
-  embedded below the tree as the node editor. Deleting/duplicating a light node keeps the `lightN_*`
-  set in sync.
+  embedded below the tree as the node editor. A newly added light gets its preset position written
+  to both `lightN_position` and the node's `node_XXXX_position` (`slotAddLight`), so it lands in the
+  same spot whichever placement mode is later selected. Deleting/duplicating a light node keeps the
+  `lightN_*` set in sync.
 - `qt/light_editor.*` - one editor panel bound to a light id; shows/hides controls per type
   (projection options group only for `lightProjection`, angle preview only for `lightDirectional`,
-  target checkbox hidden for `lightBeam`, etc.). In the tree it runs `SetPlacementMode(true)`, which
-  hides the light-local position/target/relative controls (world placement comes from the node) while
-  keeping the aim dial as a node-local rotation offset.
+  target checkbox hidden for `lightBeam`, etc.). In the tree it runs `SetPlacementMode(true)`:
+  the light-local position inputs are hidden while the node owns the placement, and the
+  `checkBox_relative_position` / `checkBox_use_target_point` switches (plus the `lightN_target`
+  fields, bound by the interface synchronizer) stay visible - checking "relative to camera" shows
+  the position inputs again as camera-frame offsets and makes the light ignore the tree, checking
+  "use target point" exposes the target fields as absolute world coordinates. The aim dial follows
+  the relative switch.
 - `qt/light_widget.*` - `cLightWidget`: draggable 3D-style angle dial painting the light cone
   against the camera frame (emits `angleChanged(alpha, beta)`), used for directional aim;
   supports relative mode.

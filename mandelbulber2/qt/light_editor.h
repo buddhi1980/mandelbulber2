@@ -56,14 +56,15 @@ public:
 	~cLightEditor() override;
 	void AssignLight(std::shared_ptr<cParameterContainer> params, int index);
 
-	// When a light is edited as an objects-tree node, its placement (position in the world,
-	// aim direction) is provided by the node transform from the general object parameters
-	// panel. This mode hides the light-local position widgets and the camera-relative
-	// checkbox so the user does not see two competing placement controls. The rotation
-	// spin boxes and the angle dial stay active: lightN_rotation composes with the node
-	// rotation as a local aim offset (baked by cLight::ApplyNodeTransform). The dial is
-	// forced to the absolute convention so its mapping matches the visible spin boxes.
-	// lightN_position keeps its stored value and acts as a node-local offset.
+	// When a light is edited as an objects-tree node, its default placement comes from
+	// the node transform in the general object parameters panel, so the light-local
+	// position inputs are hidden. Both legacy checkboxes stay visible: the
+	// camera-relative switch (lightN_relative_position) ignores the tree relations and
+	// shows the position inputs again as camera-frame offsets, and "use target point"
+	// (lightN_use_target_point) aims the light at lightN_target given as an absolute
+	// world-space position. The rotation spin boxes and the angle dial stay active:
+	// lightN_rotation composes with the node rotation as a local aim offset (baked by
+	// cLight::ApplyNodeTransform).
 	void SetPlacementMode(bool placedFromTree);
 
 private:
@@ -75,8 +76,9 @@ private:
 	double lightAngleAlpha = 0.0;
 	double lightAngleBeta = 0.0;
 
-	// Re-hides the light-local placement controls (position/target/relative) after any
-	// slot that recomputes widget visibility; no-op when the editor is in standalone mode.
+	// Toggles the light-local position inputs in tree mode: hidden while the node
+	// transform owns the placement, shown again for camera-relative lights. No-op when
+	// the editor is in standalone mode.
 	void applyPlacementHiding();
 
 	std::shared_ptr<cParameterContainer> parameterContainer;

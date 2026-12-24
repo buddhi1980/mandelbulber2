@@ -665,7 +665,7 @@ void cObjectsTreeMigrator::CreateLightNodesForLegacyLights(std::shared_ptr<cPara
 		usedNodeIds.insert(nextNodeId);
 
 		// Register the full node parameter set with defaults, then override the fields
-		// that matter for a light leaf: identity transform, no material, World parent.
+		// that matter for a light leaf: legacy position, no material, World parent.
 		InitNodeParams(nextNodeId, par);
 		const QString prefix = NodePrefix(nextNodeId);
 
@@ -681,7 +681,19 @@ void cObjectsTreeMigrator::CreateLightNodesForLegacyLights(std::shared_ptr<cPara
 		par->Set(NodeDefinitionParam(nextNodeId),
 			MakeNodeDefinition(
 				lightName, nextNodeId, enumNodeType::light, 0, lightNumber, ++maxRootDisplayOrder));
-		par->Set(prefix + "position", CVector3(0.0, 0.0, 0.0));
+		// Absolute tree placement: cLight::ApplyNodeTransform uses the node position as
+		// the light position and ignores lightN_position, so seed the node with the
+		// legacy lightN_position to keep the pre-2.36 world position. Camera-relative
+		// lights ignore the tree entirely, so their node stays at the origin.
+		CVector3 legacyLightPosition(0.0, 0.0, 0.0);
+		const QString relativeParam = QString("light%1_relative_position").arg(lightNumber);
+		const QString positionParam = QString("light%1_position").arg(lightNumber);
+		if ((!par->IfExists(relativeParam) || !par->Get<bool>(relativeParam))
+				&& par->IfExists(positionParam))
+		{
+			legacyLightPosition = par->Get<CVector3>(positionParam);
+		}
+		par->Set(prefix + "position", legacyLightPosition);
 		par->Set(prefix + "rotation", CVector3(0.0, 0.0, 0.0));
 		par->Set(prefix + "scale", 1.0);
 		par->Set(prefix + "material", -1);

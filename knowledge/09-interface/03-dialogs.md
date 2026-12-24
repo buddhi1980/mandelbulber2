@@ -166,7 +166,8 @@ The former `cLightSourcesManager` widget (`qt/light_sources_manager.*`) is **rem
 source is now a `light` node in the objects tree (`cObjectsTreeWidget`, see
 [../04-objects/01-object-tree.md](../04-objects/01-object-tree.md)); the Effects dock keeps only the
 global / random-lights / fake-lights controls. Selecting a light node shows a `cLightEditor`
-(`SetPlacementMode(true)`) below the tree; the "Place light #N" click mode and the wireframe overlay
+(`SetPlacementMode(true)` - node owns the placement unless the restored camera-relative or
+absolute-target-point switches are set) below the tree; the "Place light #N" click mode and the wireframe overlay
 (`show_wireframe_lights`, now driven by the tree's combined wire-frame checkbox) still work.
 Random lights configuration remains in `cDockEffects`. Cross-link:
 [../06-visual-effects/02-lights.md](../06-visual-effects/02-lights.md).

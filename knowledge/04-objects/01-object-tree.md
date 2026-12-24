@@ -198,8 +198,11 @@ Highlights (verified in code):
 - **Light nodes (2.36+)**: `cObjectsTreeMigrator::CreateLightNodesForLegacyLights()` runs for every
   file `fileVersion < 2.36` (a block in `Compatibility2()` after the pre-2.35 tree migration). For
   each `lightN_is_defined` with no bound light node it appends a `light` leaf at the World root with
-  an identity transform and `objectId = N`, so `worldMatrix * lightN_position` reproduces the exact
-  pre-tree position (old values unchanged). It also folds the two enable switches into one:
+  `objectId = N`; the node position is seeded from the legacy `lightN_position` (camera-relative
+  lights keep the node at the origin), so the node reproduces the exact pre-tree world position -
+  in absolute mode `cLight::ApplyNodeTransform()` uses the node position as the light position and
+  ignores `lightN_position` (old values otherwise unchanged). It also folds the two enable switches
+  into one:
   `node_XXXX_enabled = lightN_enabled`, then `lightN_enabled := true` (the tree Enable checkbox
   becomes the master). Files written by the current 2.36-dev tree before this feature are not
   migrated; since a light without a node is ignored by `cLights::Set()`, such dev-stage scenes
@@ -236,8 +239,10 @@ Highlights (verified in code):
   embed the standard formula editor (`cFractalObject`, bound to the per-fractal container) plus
   general object parameters and fractal calculation parameters renamed to the `node_XXXX_` prefix;
   primitive nodes load `formula/ui/primitive_<type>.ui`; light nodes embed a `cLightEditor` in tree
-  placement mode (`SetPlacementMode(true)`: the light-local position/target/relative controls are
-  hidden, the world placement comes from the node) plus the general object parameters; group nodes
+  placement mode (`SetPlacementMode(true)`: the light-local position inputs are hidden while the
+  node owns the world placement; the camera-relative and target-point checkboxes are restored and,
+  when set, re-expose camera-frame position offsets / an absolute world target point - see
+  [lights](../06-visual-effects/02-lights.md)) plus the general object parameters; group nodes
   show the general parameters
   (repeat fields hidden for boolean groups), calculation parameters, and for hybrids a **sequence
   preview** table (iteration number -> formula icon, generated with the real
