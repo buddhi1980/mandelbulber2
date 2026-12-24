@@ -73,7 +73,12 @@ on a FILO stack) and assigns `level`. `GetNodeDataListForRendering()` then, per 
    `p_parent = R * (s * p_local) + t` (rotation in degrees via `CRotationMatrix::SetRotation2`),
    and **accumulates**: `worldMatrix = parentWorldMatrix * localMatrix`.
 3. Extracts world-space `position` (translation column), `scale` (norm of a rotation*scale row) and
-   `rotation` (3x3 block divided by scale).
+   `rotation` (3x3 block divided by scale, decomposed by `CRotationMatrix::GetRotation2()` - the
+   result is in **radians**). The accumulated `rotationMatrix` is rebuilt directly from those
+   radians (`SetRotation2(worldRotation)`); do not apply a second `/180*PI` conversion here - the
+   pre-2.36 code did exactly that and shrank the world rotation ~57x, so lights (spot/projection
+   aim) and texture-mapping normals barely rotated with their parent group (fixed in
+   `GetNodeDataListForRendering`, `src/objects_tree.cpp` ~L485).
 4. Resolves material: an ancestor group with `material != -1` overrides all descendants (the
    accumulated parent material wins over the node's own value).
 5. Stores the node's **own** `repeat` — repeat is not inherited from parents.

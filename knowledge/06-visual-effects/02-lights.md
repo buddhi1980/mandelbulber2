@@ -135,7 +135,11 @@ Coloring follows `random_lights_coloring_type` (`cLights::enumRandomLightsColori
   node requirement.
 - Because the bake happens CPU-side before the OpenCL upload, `sLightCl`/`BuildLightsData` and every
   shader (light shading, shadows, volumetric, visible sprites) consume already world-transformed
-  vectors - the shading algorithms did not change.
+  vectors - the shading algorithms did not change. Note the bake is only as good as the node
+  `rotationMatrix` it is fed: that matrix must carry the full accumulated world rotation in radians
+  (a fixed double deg->rad conversion in `GetNodeDataListForRendering` used to shrink it ~57x,
+  making spot/projection beams translate but not rotate with parent groups - see
+  [object tree](../04-objects/01-object-tree.md)).
 - Files `< 2.36` are migrated by `CreateLightNodesForLegacyLights()` (node position seeded from the
   legacy `lightN_position`, other `lightN_*` values preserved) - see
   [Object tree / migration](../04-objects/01-object-tree.md).

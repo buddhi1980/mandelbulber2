@@ -482,7 +482,10 @@ std::vector<cObjectsTree::sNodeDataForRendering> cObjectsTree::GetNodeDataListFo
 
 		nodeDataForRendering.position = worldPosition;
 		nodeDataForRendering.rotation = worldRotation;
-		nodeDataForRendering.rotationMatrix.SetRotation2(worldRotation * (M_PI / 180.0));
+		// worldRotation comes from GetRotation2(), which is already in radians and uses
+		// the same convention as SetRotation2(); converting it again (/180*PI) would shrink
+		// the accumulated world rotation 57 times (lights and texture mapping barely rotate).
+		nodeDataForRendering.rotationMatrix.SetRotation2(worldRotation);
 		nodeDataForRendering.scale = worldScale;
 		nodeDataForRendering.material = effectiveMaterial;
 		nodeDataForRendering.repeat = leafRepeat;
