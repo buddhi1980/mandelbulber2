@@ -120,7 +120,10 @@ Coloring follows `random_lights_coloring_type` (`cLights::enumRandomLightsColori
 - Each `light` node's `objectId` **is** the light number N, so the link between the tree and the
   unchanged `lightN_*` parameter set is by that id (`cLights::Set()` maps them). A defined light
   with no enabled light node is ignored (the tree Enable checkbox is the master switch;
-  `lightN_enabled` remains a second AND-factor).
+  `lightN_enabled` remains a second AND-factor). Only a light that has **no light node at all**
+  in the tree (broken scene) triggers the "is defined but has no light node" warning - a node
+  disabled in the tree, or under a disabled ancestor, is a deliberate switch-off and is skipped
+  silently (the check uses `cObjectsTree::GetNodeDataMap()`, which keeps disabled nodes).
 - Placement in absolute mode: the `light` node position IS the light position - `cLight::ApplyNodeTransform()`
   sets `position` to the node world position (the `lightN_position` offset is ignored there, it only
   edits the camera-frame offset of the relative mode) and keeps `lightN_target` as an absolute
