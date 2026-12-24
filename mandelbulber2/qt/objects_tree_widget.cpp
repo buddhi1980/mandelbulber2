@@ -187,8 +187,11 @@ public:
 protected:
 	void mousePressEvent(QMouseEvent *event) override
 	{
-		if (event->button() == Qt::LeftButton && onClick) onClick();
+		// The base handler runs first: onClick opens a modal color dialog and may
+		// refresh (and schedule deletion of) this very label, so no member access
+		// must happen after the callback returns.
 		QLabel::mousePressEvent(event);
+		if (event->button() == Qt::LeftButton && onClick) onClick();
 	}
 };
 } // namespace
@@ -1261,7 +1264,9 @@ void cObjectsTreeWidget::openMaterialManagerForNode(int nodeId)
 					if (existing)
 					{
 						ui->treeWidget_objects->removeItemWidget(item, treeCol::material);
-						delete existing;
+						// removeItemWidget already schedules deleteLater; do not
+						// delete synchronously here (could run inside widget's own event)
+						existing->deleteLater();
 					}
 				}
 				else
@@ -1357,7 +1362,10 @@ void cObjectsTreeWidget::refreshLightColorWidget(QTreeWidgetItem *item)
 	if (existing)
 	{
 		ui->treeWidget_objects->removeItemWidget(item, treeCol::material);
-		delete existing;
+		// Deferred deletion is mandatory: this function runs inside the old swatch's
+		// own mousePressEvent (through its onClick callback), so a synchronous
+		// delete would leave a dangling this for the rest of that handler (SIGSEGV).
+		existing->deleteLater();
 	}
 	attachLightColorWidget(item, nodeId, params);
 }
