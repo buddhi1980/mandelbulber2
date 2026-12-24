@@ -143,7 +143,9 @@ Coloring follows `random_lights_coloring_type` (`cLights::enumRandomLightsColori
   beam), per-node color swatch in the material column, `lightN_type`-driven icon, and a `cLightEditor`
   embedded below the tree as the node editor. A newly added light gets its preset position written
   to both `lightN_position` and the node's `node_XXXX_position` (`slotAddLight`), so it lands in the
-  same spot whichever placement mode is later selected. Deleting/duplicating a light node keeps the
+  same spot whichever placement mode is later selected. The general-parameters panel of a light node
+  hides the geometry-only controls (`node_XXXX_repeat`, `node_XXXX_detail_level_multiplier`,
+  `node_XXXX_smooth_de_combine_*`). Deleting/duplicating a light node keeps the
   `lightN_*` set in sync.
 - `qt/light_editor.*` - one editor panel bound to a light id; shows/hides controls per type
   (projection options group only for `lightProjection`, angle preview only for `lightDirectional`,

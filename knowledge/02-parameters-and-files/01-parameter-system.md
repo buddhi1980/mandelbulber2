@@ -203,6 +203,15 @@ holding keyboard focus are skipped on write so typing is not interrupted. The gl
 central widget, the material editor and the optional detached window, plus
 `widgetDockFractal->SynchronizeInterfaceFractals()` for the fractal containers.
 
+Invalid number input (since #1161, fixes #902): in `read` mode the numeric line-edit handlers
+(`edit_`, `logedit_`, `vect3_`, `vect4_`) check the `ok` flag of `systemData.locale.toDouble()`.
+If the text is blank or not a number, the parameter keeps its value and the field is immediately
+restored to it; previously such text parsed as `0` and was then clamped to the parameter minimum
+(which is how `detail` could be autosaved as `1e-08`). The helper actions of `MyLineEdit`
+(double, half, round, invert-sign, slider-driven updates in `qt/my_line_edit.cpp`) are likewise
+no-ops while the field is not a number. Valid-but-out-of-range numbers still clamp to min/max,
+and the `text_*` handlers are unaffected (an empty string is a legitimate value there).
+
 ## Slider pairing: automated_widgets (src/automated_widgets.*)
 
 `cAutomatedWidgets::ConnectSignalsForSlidersInWindow()` walks all `QSlider`/`QDial` children of a

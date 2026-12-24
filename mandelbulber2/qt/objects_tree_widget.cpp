@@ -2331,6 +2331,23 @@ QWidget *cObjectsTreeWidget::buildGeneralObjectParametersEditor(QTreeWidgetItem 
 
 	hideRepeatFieldsForBooleanGroups(generalParams, getNodeType(item));
 
+	// Light nodes carry no geometry: the repeat tiling, the detail level multiplier and
+	// the smooth DE combine pair have no meaning for them, so hide those controls (the
+	// whole smooth-de groupBox is hidden, which covers both its widgets).
+	if (enumNodeType(getNodeType(item)) == enumNodeType::light)
+	{
+		for (QWidget *child : generalParams->findChildren<QWidget *>())
+		{
+			const QString name = child->objectName();
+			if (name.contains("repeat", Qt::CaseInsensitive)
+					|| name.contains("detail_level_multiplier", Qt::CaseInsensitive)
+					|| name.contains("smooth_de_combine", Qt::CaseInsensitive))
+			{
+				child->setVisible(false);
+			}
+		}
+	}
+
 	return generalParams;
 }
 

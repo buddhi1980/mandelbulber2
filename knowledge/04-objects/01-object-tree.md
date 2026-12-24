@@ -242,7 +242,9 @@ Highlights (verified in code):
   placement mode (`SetPlacementMode(true)`: the light-local position inputs are hidden while the
   node owns the world placement; the camera-relative and target-point checkboxes are restored and,
   when set, re-expose camera-frame position offsets / an absolute world target point - see
-  [lights](../06-visual-effects/02-lights.md)) plus the general object parameters; group nodes
+  [lights](../06-visual-effects/02-lights.md)) plus the general object parameters with the
+  geometry-only fields hidden (repeat, detail level multiplier and the whole smooth DE combine
+  group make no sense for a light); group nodes
   show the general parameters
   (repeat fields hidden for boolean groups), calculation parameters, and for hybrids a **sequence
   preview** table (iteration number -> formula icon, generated with the real
