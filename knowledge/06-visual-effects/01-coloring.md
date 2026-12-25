@@ -186,7 +186,11 @@ are emitted only for enabled features.
   `"<pos*10000> <RRGGBBhex>"` pairs, the last color not written because it duplicates the first
   (closed loop). Parsing automatically appends a copy of the first color at position 1.0, so the
   gradient is always cyclic. Example: `0 ff0000 5000 00ff00` means red at 0, green at 0.5, red
-  again at 1.0.
+  again at 1.0. Since PR #1183 the parser guarantees the class invariant of at least two colors:
+  a malformed value that yields fewer (empty string, extra space shifting a color onto an even
+  field, single-color value) falls back to the default white pair and logs a qCritical, because
+  `Interpolate()`/`InterpolateFloat()`/`GetColorByIndex()` read the pair of neighboring colors and
+  went out of bounds on shorter lists before.
 - Compatibility: files older than 2.19 stored plain color lists in `..._surface_color_palette`;
   `src/settings_compatibility.cpp` converts them to evenly-spaced gradient strings and renames
   the parameter to `..._surface_color_gradient`. Old global names (`coloring_speed`,
