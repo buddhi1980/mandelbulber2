@@ -774,6 +774,58 @@ void Test::settingsAuthorText() const
 	QCOMPARE(cSettings::AddAuthorTextToDescription(cc, "[CC BY 4.0]", second), cc);
 }
 
+void Test::settingsFramesColumns() const
+{
+	// the [keyframes] decoder must never read a row past its last column: column widths come
+	// from the header and rows whose cell count does not match the header are rejected.
+	// These cases used to run past the end of the cell list in the old DecodeFramesLine
+	auto decodedKeyframes = [](const QString &csv)
+	{
+		std::shared_ptr<cParameterContainer> testPar(new cParameterContainer);
+		std::shared_ptr<cFractalContainer> testParFractal(new cFractalContainer);
+		std::shared_ptr<cKeyframes> testKeyframes(new cKeyframes());
+
+		testPar->SetContainerName("main");
+		InitParams(testPar);
+		InitNodeParams(1, testPar);
+		InitMaterialParams(1, testPar);
+		for (int i = 0; i < testParFractal->size(); i++)
+		{
+			testParFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+			InitFractalParams(testParFractal->at(i));
+		}
+
+		// the header parser takes a plain number, so use MANDELBULBER_VERSION here,
+		// not MANDELBULBER_VERSION_STRING which carries the -dev suffix
+		const QString settings = QString(
+			"# Mandelbulber settings file\n# version %1\n"
+			"# all parameters\n[keyframes]\n%2")
+															 .arg(QString::number(MANDELBULBER_VERSION), csv);
+
+		cSettings parSettings(cSettings::formatFullText);
+		parSettings.BeQuiet(true);
+		parSettings.LoadFromString(settings);
+		parSettings.Decode(testPar, testParFractal, nullptr, testKeyframes);
+		return testKeyframes->GetNumberOfFrames();
+	};
+
+	// main_camera is a CVector3 declared in a single column: the decoder must not read past
+	// the row, it broadcasts the scalar cell onto the vector track instead
+	const int n1 = decodedKeyframes("frame;framesPerKeyframe;main_camera\n0;1;3\n");
+	QCOMPARE(n1, 1);
+
+	// the same parameter in the three columns the writer emits for it
+	const QString wellFormed =
+		"frame;framesPerKeyframe;main_camera_x;main_camera_y;main_camera_z\n0;1;3;-6;2\n";
+	const int n2 = decodedKeyframes(wellFormed);
+	QCOMPARE(n2, 1);
+
+	// a header row with only the "frame" column lacks framesPerKeyframe and is rejected:
+	// the old DecodeFramesHeader compared lineSplit[1] before establishing it exists
+	const int n3 = decodedKeyframes("frame\n");
+	QCOMPARE(n3, 0);
+}
+
 void Test::renderSimpleWrapper() const
 {
 	if (IsBenchmarking())

@@ -83,6 +83,7 @@ private slots:
 	void testMorphSplineEnds() const;
 	void testKeyframeWrapper() const;
 	void settingsAuthorText() const;
+	void settingsFramesColumns() const;
 	void renderSimpleWrapper() const;
 	void randomLightsDistributionShape() const;
 	void testImageSaveWrapper() const;
