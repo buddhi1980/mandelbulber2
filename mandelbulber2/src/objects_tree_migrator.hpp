@@ -77,6 +77,75 @@ struct sLegacyMigrationContext
 	double fileVersion;
 };
 
+/**
+ * Identifies the value converter to apply to animation cells when a legacy [keyframes]
+ * column is re-targeted by the migration journal. The converters themselves live in
+ * settings_compatibility.cpp and are shared with the plain-parameter import (single
+ * source of truth). The mapping enum -> function is fixed; new entries must be appended.
+ */
+enum class eAnimValueConv : int
+{
+	identity = 0,
+	vector3ToScalarX,							 // legacy vector scale -> scalar node scale (take .x)
+	fovLegacyToDegrees,						 // pre-2.21 fov factor -> degrees (depends on perspective_type)
+	lightIntensityLegacy,					 // pre-2.25 aux light intensity / 4
+	lightSizeLegacy,							 // pre-2.25 aux light size * 2
+	volumetricVisibilityRenorm,		 // pre-2.25 volumetric_visibility / intensity
+	light1IntensityByFogBoost,		 // pre-2.28 light1 intensity / iteration fog boost
+	paletteToGradientString,			 // pre-2.19 flat palette string -> gradient string
+	paletteOffsetLegacy,					 // pre-2.19 coloring_palette_offset rescaling
+	paletteSpeedLegacy,						 // pre-2.19 coloring_speed rescaling
+	deltaDEFunctionSwap,					 // pre-2.09 delta_DE_function values 0 <-> 2
+	deltaDEFunctionNormalize,			 // pre-2.07 non-linear DE function -> logarithmic
+	constantFactorScalarToTriplet, // pre-2.05 scalar fractal_constant_factor -> vector
+	randomLightsColorType,				 // pre-2.28 random_lights_one_color_enable -> coloring type
+	waterRelativeAmplitude,				 // pre-2.13 water amplitude -> relative amplitude (/ length)
+};
+
+/**
+ * One destination of a re-targeted animation track: which live parameter in which
+ * container the old column's cells should be written to, and how the cell values
+ * must be converted on the way.
+ */
+struct sAnimTarget
+{
+	sAnimTarget() = default;
+	sAnimTarget(const QString &_containerName, const QString &_parameterName,
+		eAnimValueConv _valueConv = eAnimValueConv::identity)
+			: containerName(_containerName), parameterName(_parameterName), valueConv(_valueConv)
+	{
+	}
+
+	// destination container as used by cAnimationFrames: "main" or "fractal0".."fractal8"
+	QString containerName;
+
+	// destination parameter name inside that container (e.g. "node_0002_position")
+	QString parameterName;
+
+	// converter applied to cell values before storing them in the destination
+	eAnimValueConv valueConv = eAnimValueConv::identity;
+};
+
+/**
+ * Journal record produced by cObjectsTreeMigrator: one legacy parameter (identified by
+ * the container + name exactly as written in a pre-2.35 file) and the list of new-format
+ * destinations its animation track has to be mapped to. An empty target list means the
+ * parameter was dropped by the migration without a successor. Entries are recorded for
+ * every visited slot/primitive regardless of isDefaultValue() gating, so the mapping is
+ * a function of the tree structure, not of the file content.
+ */
+struct sParamMove
+{
+	// source container as written in the file: usually "main", sometimes "fractalK"
+	QString oldContainerName;
+
+	// legacy parameter name including the slot/primitive suffix, e.g. "julia_mode_3"
+	QString oldParameterName;
+
+	// destinations; more than one means fan-out, none means "no successor"
+	QList<sAnimTarget> targets;
+};
+
 class cObjectsTreeMigrator
 {
 public:
@@ -118,17 +187,53 @@ public:
 	static void FlattenBooleanAddGroups(
 		std::shared_ptr<cParameterContainer> par, int &nextGroupObjectId);
 
+	// Creates objects-tree nodes for light sources defined only by lightN_* parameters
+	// (settings files < 2.36). For every light with lightN_is_defined == true and no
+	// matching light node, appends a leaf node of type enumNodeType::light at the World
+	// root with an identity transform and objectId = light number, so the effective light
+	// geometry (worldMatrix * lightN_position offset) is identical to the pre-tree model.
+	// Normalizes the enable state: node_XXXX_enabled takes the old lightN_enabled value,
+	// then lightN_enabled is set to true (the tree checkbox becomes the master switch).
+	static void CreateLightNodesForLegacyLights(std::shared_ptr<cParameterContainer> par);
+
 	// Primitive params which are migrated into node params have to be removed once the
 	// migration is done, also when the file turns out to need no migration at all.
 	static void DeleteTemporaryLegacyPrimitiveTransformParams(
 		std::shared_ptr<cParameterContainer> par);
 	static void DeleteTemporaryLegacyPrimitiveNodeParams(std::shared_ptr<cParameterContainer> par);
 
+	// Structural mappings recorded by the migration (F2 of the animation import plan).
+	// Valid only after MigrateToObjectsTree() ran; consumed by the deferred animation
+	// section decode to re-target [keyframes]/[frames] columns of pre-2.35 files.
+	const QVector<sParamMove> &GetParamMoves() const { return paramMoves; }
+
+	// Writes the journal to the log for diagnostics and test comparisons.
+	void DumpParamMoves() const;
+
 private:
+	// Journal helpers. addMoveTarget() registers one destination for a legacy key;
+	// appendFanOut distinguishes intentional fan-out (true: destinations accumulate)
+	// from re-decisions of the migration (false: the destination list is replaced,
+	// so a later, authoritative pass overrides an earlier provisional one).
+	void addMoveTarget(const QString &oldContainer, const QString &oldName, const sAnimTarget &target,
+		bool appendFanOut);
+
+	// Registers a legacy parameter as dropped (no destination in 2.35+).
+	void addNoTargetMove(const QString &oldContainer, const QString &oldName);
+
+	// Convenience: the "node_XXXX_*" parameters all live in the main container.
+	static sAnimTarget nodeTarget(
+		int nodeId, const QString &parameterName, eAnimValueConv valueConv = eAnimValueConv::identity);
+
+	// Convenience: destination inside a per-fractal container (0-based index).
+	static sAnimTarget fractalTarget(int fractalIndex, const QString &parameterName,
+		eAnimValueConv valueConv = eAnimValueConv::identity);
+
 	static QStringList GetLegacyPrimitiveTypes();
 
-	// Moves the flat per-fractal parameters into the per-formula containers.
-	static void MigrateLegacyParamsToFractal(
+	// Moves the flat per-fractal parameters into the per-formula containers. Records the
+	// corresponding animation-track mappings in the journal.
+	void MigrateLegacyParamsToFractal(
 		std::shared_ptr<cParameterContainer> par, std::shared_ptr<cFractalContainer> fract);
 
 	// Drops the temporary parameters injected before decoding once they are consumed.
@@ -148,20 +253,30 @@ private:
 	static QString NodePrefix(int nodeId);
 	static QString NodeDefinitionParam(int nodeId);
 	static void SetNodeParent(std::shared_ptr<cParameterContainer> par, int nodeId, int parentId);
-	static void CopyFormulaTransform(std::shared_ptr<cParameterContainer> par, const QString &prefix,
-		std::shared_ptr<cParameterContainer> fracPar);
-	static void CopyPrimitiveTransform(std::shared_ptr<cParameterContainer> par,
-		const QString &primitiveFullName, const QString &prefix);
-	static void CopyPrimitiveSmoothDECombine(std::shared_ptr<cParameterContainer> par,
-		const QString &primitiveFullName, const QString &prefix);
-	static void CopyOneFractalParams(
-		std::shared_ptr<cParameterContainer> par, const QString &prefix, int formulaIndex);
-	static void CopyFractalParams(std::shared_ptr<cParameterContainer> par, const QString &prefix);
+	// The Copy* helpers migrate values onto a node and record in the journal how the legacy
+	// animation columns of the source parameters must be re-targeted. The slot/node ids are
+	// needed only for the journal keys (1-based legacy slot as written in the file).
+	void CopyFormulaTransform(std::shared_ptr<cParameterContainer> par, const QString &prefix,
+		std::shared_ptr<cParameterContainer> fracPar, int legacySlot, int nodeId);
+	void CopyPrimitiveTransform(std::shared_ptr<cParameterContainer> par,
+		const QString &primitiveFullName, const QString &prefix, int nodeId);
+	void CopyPrimitiveSmoothDECombine(std::shared_ptr<cParameterContainer> par,
+		const QString &primitiveFullName, const QString &prefix, int nodeId);
+	void CopyPrimitiveNodeParams(std::shared_ptr<cParameterContainer> par,
+		const QString &primitiveFullName, const QString &prefix, int nodeId);
+	void CopyOneFractalParams(
+		std::shared_ptr<cParameterContainer> par, const QString &prefix, int formulaIndex, int nodeId);
+	void CopyFractalParams(
+		std::shared_ptr<cParameterContainer> par, const QString &prefix, int nodeId);
+	void RegisterLegacyGlobalFractalMoves(std::shared_ptr<cParameterContainer> par, int nodeId);
 	static QList<int> GetEnabledFractals(std::shared_ptr<cFractalContainer> fract);
 	static bool GetFractalEnableFlag(std::shared_ptr<cParameterContainer> par,
 		std::shared_ptr<cFractalContainer> fract, int fractalIndex);
 
 	sLegacyMigrationContext context;
+
+	// structural mappings recorded during migration (see sParamMove)
+	QVector<sParamMove> paramMoves;
 };
 
 #endif /* MANDELBULBER2_SRC_OBJECTS_TREE_MIGRATOR_HPP_ */

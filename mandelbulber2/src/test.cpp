@@ -42,6 +42,8 @@
 #include "animation_frames.hpp"
 #include "animation_keyframes.hpp"
 #include "audio_track.h"
+#include "camera_path_export.hpp"
+#include "camera_target.hpp"
 #include "cimage.hpp"
 #include "color_gradient.h"
 #include "files.h"
@@ -286,6 +288,101 @@ void Test::renderExamples() const
 	}
 }
 
+void Test::exportCameraPath() const
+{
+	// the exported camera path has one row per animation frame with the camera interpolated
+	// the same way as for rendering (issue #575)
+	std::shared_ptr<cParameterContainer> testPar(new cParameterContainer);
+	std::shared_ptr<cFractalContainer> testParFractal(new cFractalContainer);
+	std::shared_ptr<cKeyframes> testKeyframes(new cKeyframes());
+	testPar->SetContainerName("main");
+	InitParams(testPar);
+	for (int i = 0; i < testParFractal->size(); i++)
+	{
+		testParFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+		InitFractalParams(testParFractal->at(i));
+	}
+	testPar->Set("camera_top", CVector3(0.0, 0.0, 1.0));
+
+	testKeyframes->AddAnimatedParameter("main_camera", testPar, testParFractal);
+	testKeyframes->AddAnimatedParameter("main_target", testPar, testParFractal);
+	testKeyframes->AddAnimatedParameter("main_fov", testPar, testParFractal);
+
+	// three keyframes: looking along +Y, along -X, and along +X and down by 45 degrees
+	const CVector3 cameras[] = {
+		CVector3(0.0, -5.0, 0.0), CVector3(5.0, 0.0, 0.0), CVector3(-5.0, 0.0, 5.0)};
+	const double fovs[] = {53.13, 40.0, 70.0};
+	const CVector3 rotations[] = {
+		CVector3(0.0, 0.0, 0.0), CVector3(90.0, 0.0, 0.0), CVector3(-90.0, -45.0, 0.0)};
+	const int framesPerKeyframe = 10;
+	for (int k = 0; k < 3; k++)
+	{
+		testPar->Set("camera", cameras[k]);
+		testPar->Set("target", CVector3(0.0, 0.0, 0.0));
+		testPar->Set("fov", fovs[k]);
+		testKeyframes->AddFrame(testPar, testParFractal, framesPerKeyframe);
+	}
+
+	const std::vector<sCameraPathFrame> cameraPath =
+		CalculateCameraPath(testKeyframes, testPar, testParFractal);
+	QCOMPARE(int(cameraPath.size()), testKeyframes->GetTotalNumberOfFrames());
+	QVERIFY(int(cameraPath.size()) >= 2 * framesPerKeyframe + 1);
+
+	// the keyframes themselves
+	for (int k = 0; k < 3; k++)
+	{
+		const sCameraPathFrame &frame = cameraPath[k * framesPerKeyframe];
+		QCOMPARE(frame.frame, k * framesPerKeyframe);
+		QVERIFY((frame.position - cameras[k]).Length() < 1e-9);
+		QVERIFY((frame.rotation - rotations[k]).Length() < 1e-6);
+		QVERIFY(qAbs(frame.verticalFov - fovs[k]) < 1e-9);
+	}
+
+	// the files contain the same values as a direct interpolation of each frame
+	for (const QString &extension : {QString("chan"), QString("csv")})
+	{
+		const QString fileName = testFolder() + QDir::separator() + "camera_path." + extension;
+		QString error;
+		QVERIFY2(
+			ExportCameraPath(fileName, cameraPath, params::perspThreePoint, &error), qPrintable(error));
+		QFile file(fileName);
+		QVERIFY(file.open(QIODevice::ReadOnly | QIODevice::Text));
+		QStringList rows = QString(file.readAll()).split('\n', Qt::SkipEmptyParts);
+		if (extension == "csv")
+		{
+			QVERIFY(rows.first().startsWith("#"));
+			while (rows.first().startsWith("#"))
+				rows.removeFirst();
+			QCOMPARE(rows.takeFirst(), QString("frame,x,y,z,yaw,pitch,roll,vfov"));
+		}
+		QCOMPARE(int(rows.size()), int(cameraPath.size()));
+
+		testKeyframes->ClearMorphCache();
+		for (int frameIndex = 0; frameIndex < rows.size(); frameIndex++)
+		{
+			const QStringList values = rows[frameIndex].split(extension == "csv" ? ',' : ' ');
+			QCOMPARE(values.size(), 8);
+			QCOMPARE(values[0].toInt(), frameIndex);
+
+			const cAnimationFrames::sAnimationFrame interpolated =
+				testKeyframes->GetInterpolatedFrame(frameIndex, testPar, testParFractal);
+			const CVector3 camera = interpolated.parameters.Get<CVector3>("main_camera");
+			const cCameraTarget cameraTarget(
+				camera, interpolated.parameters.Get<CVector3>("main_target"), CVector3(0.0, 0.0, 1.0));
+			const CVector3 rotation = cameraTarget.GetRotation() * (180.0 / M_PI);
+			const double expected[] = {camera.x, camera.y, camera.z, rotation.x, rotation.y, rotation.z,
+				interpolated.parameters.Get<double>("main_fov")};
+			for (int i = 0; i < 7; i++)
+				QVERIFY2(qAbs(values[i + 1].toDouble() - expected[i]) < 1e-9,
+					qPrintable(QString("frame %1 column %2: %3 != %4")
+							.arg(frameIndex)
+							.arg(i + 1)
+							.arg(values[i + 1])
+							.arg(expected[i], 0, 'g', 15)));
+		}
+	}
+}
+
 void Test::netrender()
 {
 	if (IsBenchmarking()) return; // no reasonable generic network benchmark
@@ -344,6 +441,38 @@ void Test::netRenderFileDestination() const
 	QVERIFY(QFile::exists(flightDir + "flight00001.png"));
 	QVERIFY(!QFile::exists(keyframeDir + "flight00001.png"));
 	QVERIFY(QFile::exists(flightDir + "alpha" + QDir::separator() + "flight00002.png"));
+	QVERIFY(!receiver.IsReceiving());
+}
+
+void Test::netRenderFileNameTraversal() const
+{
+	if (IsBenchmarking()) return;
+	// a file name sent by a NetRender client must not be able to place the frame outside the
+	// destination folder
+	const QString destinationDir =
+		testFolder() + QDir::separator() + "netrenderTraversal" + QDir::separator();
+	CreateFolder(destinationDir);
+	const QString oldKeyframeDir = gPar->Get<QString>("anim_keyframe_dir");
+	gPar->Set("anim_keyframe_dir", destinationDir);
+
+	const QByteArray data("frame data");
+	cNetRenderFileReceiver receiver;
+	auto receive = [&receiver, &data](int clientIndex, const QString &name)
+	{
+		receiver.ReceiveHeader(clientIndex, data.size(), name);
+		receiver.ReceiveChunk(clientIndex, 1, data);
+	};
+
+	const QString escaped = testFolder() + QDir::separator() + "escaped.png";
+	receive(0, "1_.." + QString(QDir::separator()) + "escaped.png");
+	receive(1, "DIR[..]2_escaped.png");
+	// a plain name is still accepted
+	receive(2, "3_accepted.png");
+
+	gPar->Set("anim_keyframe_dir", oldKeyframeDir);
+
+	QVERIFY(!QFile::exists(escaped));
+	QVERIFY(QFile::exists(destinationDir + "accepted.png"));
 	QVERIFY(!receiver.IsReceiving());
 }
 
@@ -644,6 +773,58 @@ void Test::settingsAuthorText() const
 	const QString cc = cSettings::AddAuthorTextToDescription("scene", "[CC BY 4.0]", first);
 	QCOMPARE(cc, QString("scene\n[CC BY 4.0] "));
 	QCOMPARE(cSettings::AddAuthorTextToDescription(cc, "[CC BY 4.0]", second), cc);
+}
+
+void Test::settingsFramesColumns() const
+{
+	// the [keyframes] decoder must never read a row past its last column: column widths come
+	// from the header and rows whose cell count does not match the header are rejected.
+	// These cases used to run past the end of the cell list in the old DecodeFramesLine
+	auto decodedKeyframes = [](const QString &csv)
+	{
+		std::shared_ptr<cParameterContainer> testPar(new cParameterContainer);
+		std::shared_ptr<cFractalContainer> testParFractal(new cFractalContainer);
+		std::shared_ptr<cKeyframes> testKeyframes(new cKeyframes());
+
+		testPar->SetContainerName("main");
+		InitParams(testPar);
+		InitNodeParams(1, testPar);
+		InitMaterialParams(1, testPar);
+		for (int i = 0; i < testParFractal->size(); i++)
+		{
+			testParFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+			InitFractalParams(testParFractal->at(i));
+		}
+
+		// the header parser takes a plain number, so use MANDELBULBER_VERSION here,
+		// not MANDELBULBER_VERSION_STRING which carries the -dev suffix
+		const QString settings = QString(
+			"# Mandelbulber settings file\n# version %1\n"
+			"# all parameters\n[keyframes]\n%2")
+															 .arg(QString::number(MANDELBULBER_VERSION), csv);
+
+		cSettings parSettings(cSettings::formatFullText);
+		parSettings.BeQuiet(true);
+		parSettings.LoadFromString(settings);
+		parSettings.Decode(testPar, testParFractal, nullptr, testKeyframes);
+		return testKeyframes->GetNumberOfFrames();
+	};
+
+	// main_camera is a CVector3 declared in a single column: the decoder must not read past
+	// the row, it broadcasts the scalar cell onto the vector track instead
+	const int n1 = decodedKeyframes("frame;framesPerKeyframe;main_camera\n0;1;3\n");
+	QCOMPARE(n1, 1);
+
+	// the same parameter in the three columns the writer emits for it
+	const QString wellFormed =
+		"frame;framesPerKeyframe;main_camera_x;main_camera_y;main_camera_z\n0;1;3;-6;2\n";
+	const int n2 = decodedKeyframes(wellFormed);
+	QCOMPARE(n2, 1);
+
+	// a header row with only the "frame" column lacks framesPerKeyframe and is rejected:
+	// the old DecodeFramesHeader compared lineSplit[1] before establishing it exists
+	const int n3 = decodedKeyframes("frame\n");
+	QCOMPARE(n3, 0);
 }
 
 void Test::renderSimpleWrapper() const
@@ -1268,9 +1449,9 @@ void Test::colorGradientFromString() const
 	// so a gradient string which does not yield two of them has to fall back to the default
 	// instead of leaving a list those functions read outside of
 	const QString incompleteGradients[] = {
-		QString(), // no value
-		"0 ", // the color field is empty
-		"0  ffffff", // the color lands on an even field, so it is read as a position
+		QString(),					// no value
+		"0 ",								// the color field is empty
+		"0  ffffff",				// the color lands on an even field, so it is read as a position
 		"0  ffffff ffffff", // one color only
 		"0  0 ffffff",
 	};

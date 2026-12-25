@@ -63,6 +63,20 @@ picking: "Set fog visibility" (`basic_fog_visibility`), "Set DOF focus" (`DOF_fo
 "Get Julia constant", "Get point coordinates" (measurements dock), "Place light #N",
 "Place <object>" (objects-tree node, `clickPlaceObject`), "Wrap limits around object".
 
+**"Get Julia constant"** (`clickGetJuliaConstant`) is per-object since 2.35: the picked world
+surface point is converted to the local fractal space of the currently selected objects-tree node
+(`RenderedImage::GetCurrentObjectNodeId()`, mirroring the render pipeline:
+`worldToLocalMatrix.TransformPoint` then `repeatMod(repeat / absScale)`) and written to that
+node's `node_NNNN_julia_c`, with `node_NNNN_julia_mode` set to true; fractal nodes inside a hybrid
+group are redirected to the parent group node (the group owns the Julia parameters). The handler
+then syncs the objects dock editor and emits `signalRender()`. Picking is one-shot because
+`cInterface::StartRender` resets the click mode afterwards. In 2.34 this wrote the global `julia_c`
+and had a companion preview-camera feature; the preview is gone (see "Performance during
+navigation").
+The mode can also be entered from a button in the node's calculation-parameters editor
+(`qt/fractal_calculation_parameters.ui`, `pushButton_get_julia_constant`), which just switches
+the mouse function combo.
+
 `RenderWindow::slotMouseClickOnImage` (`src/render_window_slots.cpp` L113) and
 `slotMouseWheelRotatedWithKeyOnImage` (L320) route Qt events into `cManipulations` depending on
 the selected click function.
@@ -75,7 +89,7 @@ it also flags a continuous drag in `sMouseDragInitData` (`src/manipulations.h` L
 
 | Click mode | Drag flag | Drag handler (`MouseDragDelta`, left button) | Wheel |
 | --- | --- | --- | --- |
-| "Place light #N" (`clickPlaceLight`) | `lightDrag` | `LightDragLeftButton()` - moves `light<N>_position` | `MoveLightByWheel()` |
+| "Place light #N" (`clickPlaceLight`) | `lightDrag` | `LightDragLeftButton()` - for a tree-bound absolute light moves its `node_NNNN_position`, otherwise legacy `light<N>_position` | `MoveLightByWheel()` (same node/param split) |
 | "Place <primitive>" (`clickPlacePrimitive`) | `primitiveDrag` | `PrimitiveDragLeftButton()` - moves legacy `primitive_<type>_<id>_position` | `MovePrimitiveByWheel()` |
 | "Place <object>" (`clickPlaceObject`, objects-tree node) | `objectDrag` | `ObjectDragLeftButton()` - moves `node_NNNN_position` | `MoveObjectByWheel()` |
 
@@ -182,8 +196,10 @@ There is no separate "navigate" rendering code path: navigation always launches 
 - `auto_refresh` + `auto_refresh_period` app parameters: when checked (Navigation dock), a timer
   re-renders whenever the settings hash changes (`cInterface::StartRender`, hash comparison in
   `src/interface.cpp` ~L654) - the alternative to explicit "render" clicks;
-- Julia mode helper: `julia_preview` / `julia_preview_distance` adjust the camera for the
-  4D-cross-section preview navigation.
+- Julia preview: the `julia_preview` / `julia_preview_distance` app parameters still exist
+  (`src/initparameters.cpp` ~L532-533) but have **no consumers** in the 2.35+ code - the old
+  2.34 preview-camera navigation was removed together with the objects-tree refactoring (the
+  per-node "Get Julia constant" click mode replaced it without a preview option).
 
 ## Undo of navigation
 

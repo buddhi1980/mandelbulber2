@@ -124,10 +124,6 @@ void cDockEffects::ConnectSignals() const
 	connect(ui->pushButton_clouds_randomize, &QPushButton::clicked, this,
 		&cDockEffects::slotPressedButtonCloudsRandomize);
 
-	connect(ui->widget_light_sources_manager,
-		&cLightSourcesManager::signalChangeLightPlacementDistance, this,
-		&cDockEffects::slotSetAuxLightManualPlacementDistance);
-
 	connect(ui->groupCheck_env_mapping_enable, &QGroupBox::toggled, this,
 		&cDockEffects::slotEnvMappingToggled);
 
@@ -150,7 +146,10 @@ void cDockEffects::slotSynchronizeInterfaceDOF(std::shared_ptr<cParameterContain
 
 void cDockEffects::slotSynchronizeInterfaceLights(std::shared_ptr<cParameterContainer> par) const
 {
-	SynchronizeInterfaceWindow(ui->widget_light_sources_manager, par, qInterface::write);
+	// The per-light editor tabs moved to the objects tree (light nodes); the dock only
+	// keeps the auxiliary placement controls, which still need live updates after a
+	// mouse-driven light placement.
+	SynchronizeInterfaceWindow(ui->groupBox_8, par, qInterface::write);
 }
 
 void cDockEffects::slotSynchronizeInterfaceRandomLights(
@@ -283,11 +282,6 @@ void cDockEffects::slotPressedButtonCloudsRandomize()
 	ui->spinboxInt_clouds_random_seed->setValue(rnd);
 }
 
-void cDockEffects::RegenerateLights()
-{
-	ui->widget_light_sources_manager->Regenerate();
-}
-
 void cDockEffects::slotPressedButtonNavi()
 {
 	gMainInterface->SynchronizeInterface(params, fractalParams, qInterface::read);
@@ -310,22 +304,18 @@ void cDockEffects::AssignParameterContainers(
 	std::shared_ptr<cParameterContainer> _params, std::shared_ptr<cFractalContainer> _fractalParams)
 {
 	cMyWidgetWithParams::AssignParameterContainers(_params, _fractalParams);
-	ui->widget_light_sources_manager->AssignParameterContainers(_params, _fractalParams);
-
-	ui->widget_light_sources_manager->Init();
 }
 
 void cDockEffects::AssignSpecialWidgets(
 	RenderedImage *_renderedImage, QComboBox *_mouseFunctionCombo)
 {
 	cMyWidgetWithParams::AssignSpecialWidgets(_renderedImage, _mouseFunctionCombo);
-	ui->widget_light_sources_manager->AssignSpecialWidgets(
-		renderedImageWidget, mouseFunctionComboWidget);
 }
 
 void cDockEffects::slotNewParametersFromNavi()
 {
-	RegenerateLights();
+	// Nothing special anymore: the per-light editors were moved to the objects tree,
+	// which is refreshed by the global interface synchronization.
 }
 
 void cDockEffects::slotPressedButtonFogDistDouble()

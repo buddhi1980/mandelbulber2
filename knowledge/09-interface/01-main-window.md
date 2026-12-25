@@ -103,6 +103,10 @@ dialogs (`light_sources_manager.ui`, `primitives_manager.ui`), not in the main w
   `cInterface::StopRender()`, which sets `stopRequest`; if the render has run longer than 10 minutes
   a confirmation dialog appears. `Shift+Esc` triggers a *global* stop request
   (`cInterface::GlobalStopRequest`, handled in `RenderWindow::keyPressEvent`).
+  Verified quirk (2.36-dev): neither `StartRender()` nor the UI clears `stopRequest` again - it is
+  reset only by `OptimizeStepFactor()`, the ray/measure helpers and the animation paths. So a lone
+  STOP leaves the flag stale and the *next* still-render is aborted almost immediately (jobs poll
+  the same pointer); pressing an optimizer button in between "revives" normal rendering.
 - There is **no double-click-to-full-render** gesture — a grep for double-click handlers shows them
   only in animation tables and the settings browser. The full-quality path is always the Render
   action.
@@ -119,6 +123,11 @@ dialogs (`light_sources_manager.ui`, `primitives_manager.ui`), not in the main w
   - *Navigator window*: interactive low-resolution flying preview (see below).
   - For automatic step-factor optimization `cInterface::OptimizeStepFactor()` uses
     `SetQuickRenderParameters()` (256 px, no AO/DoF/reflections, CPU only) as throwaway probes.
+    It pauses auto refresh via `DisablePeriodicRefresh()` and every exit path must call
+    `ReEnablePeriodicRefresh()`: master (2.36-dev, tested live) leaked the pause on the
+    engine-busy / stopped-mid-run / step-limit early returns, leaving the Auto-refresh checkbox
+    off after the optimizer aborted (issue #568); PR #1164 moves the busy check before the pause
+    and restores on the two early returns.
 - **Image display zoom** (`comboBox_image_preview_scale`) only affects the on-screen preview
   (`cImage::CreatePreview(scale, …)` + `UpdatePreview`), never the saved file.
 - On close (`RenderWindow::closeEvent` → `cInterface::QuitApplicationDialog`) the app asks for
@@ -153,7 +162,9 @@ through `slotMouseWheelRotatedWithKeyOnImage` (see mouse functions below).
 ## Mouse interaction
 
 `comboBox_mouse_click_function` selects a `RenderedImage::enumClickMode` (`rendered_image_widget.hpp`):
-No action, Move the camera, Set fog visibility, Set DOF focus, Get Julia constant, Place light #n,
+No action, Move the camera, Set fog visibility, Set DOF focus, Get Julia constant (writes the
+picked point to the selected objects-tree node's `node_NNNN_julia_c`, per-object since 2.35),
+Place light #n,
 Place primitive, Place object, Place random light center, Get coordinates, Wrap limits around object,
 Flight speed control. `cInterface::ComboMouseClickUpdate()` builds the list dynamically (one entry
 per defined light, primitive entry reflects the selected primitive type, etc.). All click/drag/wheel

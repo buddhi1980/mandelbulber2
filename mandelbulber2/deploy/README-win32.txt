@@ -27,8 +27,7 @@ DOWNLOAD:        https://sourceforge.net/projects/mandelbulber/
 DEVELOPMENT:     https://github.com/buddhi1980/mandelbulber2/
 COMMUNITY:       https://fractalforums.org/
                  https://www.facebook.com/groups/mandelbulber/
-FANSITE:         http://www.mandelbulber.com
-                 http://www.mandelbulber.org
+FANSITE:         https://www.mandelbulber.com
 
 LICENCE:         GNU GPL v3.0
 
@@ -65,8 +64,8 @@ find in this very folder.
 Also you can open it from Mandelbulber under: [Menu > Help > User Manual]
 A lot of useful information you can find  in the tooltips.  Just hover with the
 mouse pointer over the edit fields.
-More useful material can be found in the wiki documentation for old
-Mandelbulber (v1) here: http://wiki.mandelbulber.com/index.php?title=Main_Page
+The documentation of the old Mandelbulber (v1) wiki is no longer online;
+its content is now part of the user manual shipped with the program.
 
 
 7. COMMAND LINE INTERFACE

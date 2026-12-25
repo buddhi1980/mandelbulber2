@@ -85,6 +85,80 @@ cSettingsCleaner::~cSettingsCleaner()
 	delete ui;
 }
 
+/**
+ * Exception list for the cleaner. Parameters for which the small test preview cannot reliably
+ * judge the visibility of a change (quality settings, postprocessing, iteration counts) must be
+ * kept as they are. Used for both the main container and the fractal/node containers.
+ */
+static bool isParameterExcluded(const QString &parameterName)
+{
+	if (parameterName == "image_width") return true;
+	if (parameterName == "image_height") return true;
+	if (parameterName == "N") return true;
+	if (parameterName == "detail_level") return true;
+	// quality settings: the small preview doesn't show their effect
+	if (parameterName == "DE_factor") return true;
+	if (parameterName == "DE_thresh") return true;
+	if (parameterName == "constant_DE_threshold") return true;
+	// raymarching step limits - part of the advanced quality settings group, they change the
+	// full render (and render time) even when the small preview looks identical
+	if (parameterName == "advanced_quality") return true;
+	if (parameterName == "abs_max_marching_step") return true;
+	if (parameterName == "abs_min_marching_step") return true;
+	if (parameterName == "rel_max_marching_step") return true;
+	if (parameterName == "rel_min_marching_step") return true;
+	if (parameterName == "detail_size_max") return true;
+	if (parameterName == "detail_size_min") return true;
+	if (parameterName == "deltade_relative_delta") return true;
+	if (parameterName == "max_raymarching_steps") return true;
+	// denoiser settings: their effect is hidden in the noise of the small preview
+	if (parameterName == "MC_denoiser_enable") return true;
+	if (parameterName == "MC_denoiser_strength") return true;
+	// postprocessing saturation: a small change stays below the preview comparison threshold
+	if (parameterName == "saturation") return true;
+	// DoF geometry: blur size and focus plane are not reliably judged on the small preview,
+	// and toggling DoF itself must not be undone while its parameters are kept
+	if (parameterName == "DOF_enabled") return true;
+	if (parameterName == "DOF_radius") return true;
+	if (parameterName == "DOF_focus") return true;
+	// iteration count: reduces render time but changes full-render quality of deep areas;
+	// exists also in fractal/node containers (per formula slot), so it is checked in both loops
+	if (parameterName == "formula_maxiter") return true;
+	// selects which background colours are used; its effect depends on the view direction
+	if (parameterName == "background_3_colors_enable") return true;
+	if (parameterName == "reflections_max") return true;
+	if (parameterName == "DOF_samples") return true;
+	if (parameterName == "DOF_min_samples") return true;
+	if (parameterName == "DOF_max_noise") return true;
+	if (parameterName == "DOF_monte_carlo") return true;
+	if (parameterName == "image_proportion") return true;
+	if (parameterName == "MC_soft_shadows_enable") return true;
+	if (parameterName == "antialiasing_enabled") return true;
+	if (parameterName == "antialiasing_size") return true;
+	if (parameterName == "antialiasing_ocl_depth") return true;
+	if (parameterName == "antialiasing_adaptive") return true;
+	if (parameterName == "description") return true;
+	if (parameterName.contains("animSound")) return true;
+	if (parameterName == "camera_distance_to_target") return true;
+	if (parameterName == "camera_rotation") return true;
+	if (parameterName == "view_distance_max") return true;
+	if (parameterName == "stereo_mode") return true;
+	// the test render shows frame 0, where the animation of textures has no effect
+	if (parameterName.contains("mat") && parameterName.contains("texture_animation_")) return true;
+	if (parameterName == "formula_code") return true;
+	if (parameterName.contains("flight_")) return true;
+	if (parameterName.contains("keyframe_")) return true;
+	if (parameterName.contains("voxel_")) return true;
+	if (parameterName.contains("mat") && parameterName.contains("is_defined")) return true;
+	if (parameterName.contains("mat") && parameterName.contains("name")) return true;
+	if (parameterName.contains("mat") && parameterName.contains("rough_surface")) return true;
+	if (parameterName.contains("mat") && parameterName.contains("use_colors_from_palette"))
+		return true;
+	if (parameterName.contains("light") && parameterName.contains("is_defined")) return true;
+	if (parameterName.contains("node") && parameterName.contains("definition")) return true;
+	return false;
+}
+
 void cSettingsCleaner::runCleaner()
 {
 	Wait(100);
@@ -138,44 +212,9 @@ void cSettingsCleaner::runCleaner()
 	for (QString parameterName : listOfMainParameters)
 	{
 		if (!actualParams->isDefaultValue(parameterName)
-				&& actualParams->GetParameterType(parameterName) == paramStandard)
+				&& actualParams->GetParameterType(parameterName) == paramStandard
+				&& !isParameterExcluded(parameterName))
 		{
-			// exceptions
-			if (parameterName == "image_width") continue;
-			if (parameterName == "image_height") continue;
-			if (parameterName == "N") continue;
-			if (parameterName == "detail_level") continue;
-			if (parameterName == "reflections_max") continue;
-			if (parameterName == "DOF_samples") continue;
-			if (parameterName == "DOF_min_samples") continue;
-			if (parameterName == "DOF_max_noise") continue;
-			if (parameterName == "DOF_monte_carlo") continue;
-			if (parameterName == "image_proportion") continue;
-			if (parameterName == "MC_soft_shadows_enable") continue;
-			if (parameterName == "antialiasing_enabled") continue;
-			if (parameterName == "antialiasing_size") continue;
-			if (parameterName == "antialiasing_ocl_depth") continue;
-			if (parameterName == "antialiasing_adaptive") continue;
-			if (parameterName == "description") continue;
-			if (parameterName.contains("animSound")) continue;
-			if (parameterName == "camera_distance_to_target") continue;
-			if (parameterName == "camera_rotation") continue;
-			if (parameterName == "view_distance_max") continue;
-			if (parameterName == "stereo_mode") continue;
-			// the test render shows frame 0, where the animation of textures has no effect
-			if (parameterName.contains("mat") && parameterName.contains("texture_animation_")) continue;
-			if (parameterName == "formula_code") continue;
-			if (parameterName.contains("flight_")) continue;
-			if (parameterName.contains("keyframe_")) continue;
-			if (parameterName.contains("voxel_")) continue;
-			if (parameterName.contains("mat") && parameterName.contains("is_defined")) continue;
-			if (parameterName.contains("mat") && parameterName.contains("name")) continue;
-			if (parameterName.contains("mat") && parameterName.contains("rough_surface")) continue;
-			if (parameterName.contains("mat") && parameterName.contains("use_colors_from_palette"))
-				continue;
-			if (parameterName.contains("light") && parameterName.contains("is_defined")) continue;
-			if (parameterName.contains("node") && parameterName.contains("definition")) continue;
-
 			sDefaultedParameter par;
 			par.parameterName = parameterName;
 			par.actualContainer = actualParams;
@@ -189,7 +228,8 @@ void cSettingsCleaner::runCleaner()
 		for (QString parameterName : listOfFractalParameters)
 		{
 			if (!actualFractalParams->at(i)->isDefaultValue(parameterName)
-					&& actualFractalParams->at(i)->GetParameterType(parameterName) == paramStandard)
+					&& actualFractalParams->at(i)->GetParameterType(parameterName) == paramStandard
+					&& !isParameterExcluded(parameterName))
 			{
 				sDefaultedParameter par;
 				par.parameterName = parameterName;
@@ -201,77 +241,94 @@ void cSettingsCleaner::runCleaner()
 	}
 
 	// checking all listed parameters if can be defaulted
+	// Defaulting one parameter can make another one irrelevant (e.g. disabling a feature hides
+	// its sub-parameters), so the parameters which were kept are checked again until a pass
+	// doesn't default anything more.
 
+	const int maxPasses = 4;
+	QList<sDefaultedParameter> listOfParametersToCheck = listOfAllModifiedParameters;
 	cProgressText progressText;
-	progressText.ResetTimer();
-	int count = 0;
 
-	for (sDefaultedParameter par : listOfAllModifiedParameters)
+	for (int pass = 1; pass <= maxPasses && !listOfParametersToCheck.isEmpty(); pass++)
 	{
+		progressText.ResetTimer();
+		int count = 0;
+		QList<sDefaultedParameter> listOfKeptParameters;
+
+		for (sDefaultedParameter par : listOfParametersToCheck)
+		{
+			if (stopRequest) break;
+
+			std::shared_ptr<cParameterContainer> container = par.actualContainer;
+			QString parameterName = par.parameterName;
+
+			//	qDebug() << container->GetContainerName() << parameterName;
+
+			cOneParameter settingBeforeClean = container->GetAsOneParameter(parameterName);
+
+			cOneParameter settingCleaned = settingBeforeClean;
+			settingCleaned.SetMultiVal(settingCleaned.GetMultiVal(valueDefault), valueActual);
+			container->SetFromOneParameter(parameterName, settingCleaned);
+
+			ui->label_parameterName->setText(
+				tr("Trying parameter: %1:%2").arg(container->GetContainerName()).arg(parameterName));
+
+			double distanceAfterCleaning = gMainInterface->GetDistanceForPoint(
+				actualParams->Get<CVector3>("camera"), actualParams, actualFractalParams);
+			bool changedDistance = false;
+			if (distanceAfterCleaning < referenceDistane * 0.9
+					|| distanceAfterCleaning > referenceDistane * 1.1)
+			{
+				changedDistance = true;
+				// qDebug() << "changed distance" << referenceDistane << distanceAfterCleaning;
+			}
+
+			if (!changedDistance)
+			{
+				ui->previewwidget_cleaned->AssignParameters(actualParams, actualFractalParams);
+				QApplication::processEvents();
+				ui->previewwidget_cleaned->slotRender();
+				QApplication::processEvents();
+				while (!ui->previewwidget_cleaned->IsRendered())
+				{
+					QApplication::processEvents();
+					Wait(10);
+				}
+			}
+
+			cleanedImage = ui->previewwidget_cleaned->GetImage();
+			double diff = cleanedImage->VisualCompare(actualImage, false);
+
+			if (diff > 1.5 * referenceNoise || changedDistance)
+			{
+				container->SetFromOneParameter(parameterName, settingBeforeClean);
+				listOfKeptParameters.append(par);
+			}
+			else
+			{
+				QString itemText = QString("%1_%2: %3 -> %4")
+														 .arg(container->GetContainerName())
+														 .arg(parameterName)
+														 .arg(settingBeforeClean.Get<QString>(valueActual))
+														 .arg(settingCleaned.Get<QString>(valueActual));
+				ui->listWidget->addItem(itemText);
+				listOfAllDefaultedParameters.append(par);
+			}
+
+			count++;
+			double progress = double(count) / listOfParametersToCheck.size();
+			QString progressBarText = tr("Pass %1: %2").arg(pass).arg(progressText.getText(progress));
+			ui->progressBar->setFormat(progressBarText);
+			ui->progressBar->setValue(progress * 1000);
+
+			QApplication::processEvents();
+		}
+
 		if (stopRequest) break;
 
-		std::shared_ptr<cParameterContainer> container = par.actualContainer;
-		QString parameterName = par.parameterName;
-
-		//	qDebug() << container->GetContainerName() << parameterName;
-
-		cOneParameter settingBeforeClean = container->GetAsOneParameter(parameterName);
-
-		cOneParameter settingCleaned = settingBeforeClean;
-		settingCleaned.SetMultiVal(settingCleaned.GetMultiVal(valueDefault), valueActual);
-		container->SetFromOneParameter(parameterName, settingCleaned);
-
-		ui->label_parameterName->setText(
-			tr("Trying parameter: %1:%2").arg(container->GetContainerName()).arg(parameterName));
-
-		double distanceAfterCleaning = gMainInterface->GetDistanceForPoint(
-			actualParams->Get<CVector3>("camera"), actualParams, actualFractalParams);
-		bool changedDistance = false;
-		if (distanceAfterCleaning < referenceDistane * 0.9
-				|| distanceAfterCleaning > referenceDistane * 1.1)
-		{
-			changedDistance = true;
-			// qDebug() << "changed distance" << referenceDistane << distanceAfterCleaning;
-		}
-
-		if (!changedDistance)
-		{
-			ui->previewwidget_cleaned->AssignParameters(actualParams, actualFractalParams);
-			QApplication::processEvents();
-			ui->previewwidget_cleaned->slotRender();
-			QApplication::processEvents();
-			while (!ui->previewwidget_cleaned->IsRendered())
-			{
-				QApplication::processEvents();
-				Wait(10);
-			}
-		}
-
-		cleanedImage = ui->previewwidget_cleaned->GetImage();
-		double diff = cleanedImage->VisualCompare(actualImage, false);
-
-		if (diff > 1.5 * referenceNoise || changedDistance)
-		{
-			container->SetFromOneParameter(parameterName, settingBeforeClean);
-		}
-		else
-		{
-			QString itemText = QString("%1_%2: %3 -> %4")
-													 .arg(container->GetContainerName())
-													 .arg(parameterName)
-													 .arg(settingBeforeClean.Get<QString>(valueActual))
-													 .arg(settingCleaned.Get<QString>(valueActual));
-			ui->listWidget->addItem(itemText);
-			listOfAllDefaultedParameters.append(par);
-		}
-
-		count++;
-		double progress = double(count) / listOfAllModifiedParameters.size();
-		QString progressBarText = progressText.getText(progress);
-		ui->progressBar->setFormat(progressBarText);
-		ui->progressBar->setValue(progress * 1000);
-
-		QApplication::processEvents();
+		bool nothingDefaulted = listOfKeptParameters.size() == listOfParametersToCheck.size();
+		listOfParametersToCheck = listOfKeptParameters;
+		if (nothingDefaulted) break;
 	}
 
 	// render last version of image

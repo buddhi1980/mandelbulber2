@@ -127,7 +127,8 @@ Controls how `Save as …` (all formats from the Image menu) behaves; all parame
 - *Z-buffer options*: `zbuffer_invert`, `zbuffer_logarithmic`, constant depth range
   (`zbuffer_constant_range` with `zbuffer_min_depth`/`zbuffer_max_depth`).
 - *Optional Image Channels*: additional AOVs rendered on demand — diffuse, world positions, world
-  normals, surface normals, specular, shadow channel, global illumination, non-denoised,
+  normals, surface normals, specular, shadow channel, global illumination, ambient occlusion
+  (raw AO factor before intensity/colour; PR #1162), non-denoised,
   without-DOF (color image from before the DoF effect; requires DoF on, not Monte-Carlo DoF,
   not two-pass red-cyan stereo) — (`*_enabled`, `*_quality`, `*_postfix`); a note explains they
   appear only when requested.
@@ -149,7 +150,8 @@ Device selection for the renderer: enable switch (`opencl_enabled`), platform li
 (`listWidget_opencl_platform_list`, writes `opencl_platform`), multi-select device list
 (`listWidget_opencl_device_list`, joined hashes stored in `opencl_device_list`), device type filter
 (`opencl_device_type`: gpu/default/all/cpu/accelerator), precision (`opencl_precision`: single /
-double), memory limit (`opencl_memory_limit` MB with slider + suggested value), job size multiplier
+double - **experimental, the double path is not usable yet**, issue #442; see
+[engines](../01-overview/03-cpu-and-opencl-engines.md)), memory limit (`opencl_memory_limit` MB with slider + suggested value), job size multiplier
 (`opencl_job_size_multiplier`), `checkBox_opencl_use_fast_relaxed_math`,
 `checkBox_opencl_disable_build_cache`, a *clang-format path* field
 (`clang_format_path`, used by the custom formula editor) and a **Clear OpenCL cache** button that

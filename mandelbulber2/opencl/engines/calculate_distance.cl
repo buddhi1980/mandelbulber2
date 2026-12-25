@@ -495,6 +495,12 @@ formulaOut CalculateDistance(__constant sClInConstants *consts, float3 point,
 		{
 			continue;
 		}
+		// Light leaf nodes carry no geometry (see CPU calculate_distance.cpp);
+		// their transform is baked into the light parameters before upload.
+		if (node->type == nodeTypeLight)
+		{
+			continue;
+		}
 		float distance = 1e20f;
 		int objectId = -1;
 		int sequenceIndex = -1;

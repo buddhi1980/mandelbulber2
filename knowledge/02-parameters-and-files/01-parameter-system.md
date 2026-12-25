@@ -87,7 +87,10 @@ double dVal[4]; int iVal[4]; QString sVal; enumVarType type; bool typeDefined;
   components; for `typeRgb` the components are parsed as hexadecimal. Doubles are parsed with the
   **default `QLocale`** — the same object that writes them — never with `QLocale::system()` (PR #1156,
   fixes #976: a read/write locale mismatch zeroed values when Windows user overrides made the
-  decimal point equal to the group separator).
+  decimal point equal to the group separator). When a `typeVector3`/`typeVector4` value is read from
+  text with **fewer components than the vector needs** (a param once stored as a single number in an
+  old `.fract`), the missing trailing components are **zeroed** rather than left at their previous
+  in-memory value (PR #1160); so an old scalar `ao_light_map_rotation 30` loads cleanly as `(30, 0, 0)`.
 * `Get(QString&)` is the file-writing path: doubles as `"%L1"` with `'g',15` (15 significant digits,
   locale decimal separator!), vectors as `"x y z"`, colors as three 4-digit hex numbers, bools as
   `"0"/"1"` (the writer converts them to `true`/`false`, see `cSettings::CreateOneLine`).
@@ -199,6 +202,15 @@ holding keyboard focus are skipped on write so typing is not interrupted. The gl
 (effects, image adjustments, navigation, rendering engine, queue, animation, measurement), the
 central widget, the material editor and the optional detached window, plus
 `widgetDockFractal->SynchronizeInterfaceFractals()` for the fractal containers.
+
+Invalid number input (since #1161, fixes #902): in `read` mode the numeric line-edit handlers
+(`edit_`, `logedit_`, `vect3_`, `vect4_`) check the `ok` flag of `systemData.locale.toDouble()`.
+If the text is blank or not a number, the parameter keeps its value and the field is immediately
+restored to it; previously such text parsed as `0` and was then clamped to the parameter minimum
+(which is how `detail` could be autosaved as `1e-08`). The helper actions of `MyLineEdit`
+(double, half, round, invert-sign, slider-driven updates in `qt/my_line_edit.cpp`) are likewise
+no-ops while the field is not a number. Valid-but-out-of-range numbers still clamp to min/max,
+and the `text_*` handlers are unaffected (an empty string is a legitimate value there).
 
 ## Slider pairing: automated_widgets (src/automated_widgets.*)
 

@@ -221,6 +221,16 @@
        </widget>
       </item>
       <item>
+       <widget class="QPushButton" name="pushButton_get_julia_constant">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pick the Julia constant (C) from the rendered image.&lt;/p&gt;&lt;p&gt;After pressing this button the mouse function switches to &quot;Get Julia constant&quot;: click a point of the fractal which has interesting features and its coordinates (transformed into this object's local space) are assigned to the Julia constant fields (C.x, C.y, C.z) of the currently selected object.&lt;/p&gt;&lt;p&gt;Julia mode is enabled automatically for that object, so the entire fractal will have shapes similar to the previously selected place.&lt;/p&gt;&lt;p&gt;Notes: works with formulas that support Julia mode; change the mouse function to exit picking.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
+        <property name="text">
+         <string>Get Julia constant by mouse pointer</string>
+        </property>
+       </widget>
+      </item>
+      <item>
        <layout class="QGridLayout" name="gridLayout_76" columnstretch="0,0,1">
         <property name="leftMargin">
          <number>0</number>

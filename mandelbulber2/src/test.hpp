@@ -75,12 +75,15 @@ private slots:
 	static void init();
 	static void cleanup();
 	void renderExamplesWrapper() const;
+	void exportCameraPath() const;
 	void netrender();
 	void netRenderFileDestination() const;
+	void netRenderFileNameTraversal() const;
 	void testFlightWrapper() const;
 	void testMorphSplineEnds() const;
 	void testKeyframeWrapper() const;
 	void settingsAuthorText() const;
+	void settingsFramesColumns() const;
 	void renderSimpleWrapper() const;
 	void randomLightsDistributionShape() const;
 	void testImageSaveWrapper() const;

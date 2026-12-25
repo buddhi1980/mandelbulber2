@@ -110,6 +110,19 @@ silicon). The project offers three build systems:
     `../extlib/opencl`;
   - `mandelbulber-opencl-mac.pro` / `mandelbulber-opencl-m1.pro` — macOS variants
     (`macos.pri`, Homebrew or `CONFIG+=macdeps` static deps built by `mac/build_deps.sh`);
+    the application bundle is described **without a hand-written `Info.plist`** (the repository
+    contains no `.plist` at all): `qmake/macos.pri` sets `CONFIG += app_bundle` and copies
+    `formula/`, `opencl/` and the `deploy/share/mandelbulber2/*` data trees into
+    `Contents/Resources` via `QMAKE_BUNDLE_DATA`, while `qmake/common.pri` supplies the identity -
+    `VERSION = 2.36`, `QMAKE_FULL_VERSION = 2.36` and `QMAKE_TARGET_BUNDLE_PREFIX = com.mandelbulber`
+    (L28-L30), plus `macx:ICON = $$ROOT/mac/mandelbulber2.icns` (L168). Qt's own
+    `Info.plist.app` template maps those to `CFBundleShortVersionString`, `CFBundleVersion` and
+    `CFBundleIdentifier` (`com.mandelbulber.mandelbulber2`), which is how the old complaint about
+    missing version numbers in the macOS bundle (issue #887) got resolved; the code reads the data
+    back from the bundle through the `SHARED_DIR_IS_APP_DIR` path (`src/system.cpp`).
+    **Not** covered by this: code signing and notarization - no `codesign` / `notarytool` /
+    `spctl` / `productbuild` step exists in `mac/*.sh` or `.github/workflows/macos.yml`, which is
+    what still keeps #796 open and is the build-side cause of #970 (ad-hoc signing).
   - `debug.pro` / `debug-opencl.pro` — debug configurations.
   A typical Linux build: `qmake ../qmake/mandelbulber-opencl.pro && make -j`.
 - **CMake** — `cmake/CMakeLists.txt` requires Qt6 (C++17) and PNG/GSL/LZO; optional

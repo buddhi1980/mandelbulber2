@@ -61,6 +61,21 @@ public:
 	void setParameters(int _id, const std::shared_ptr<cParameterContainer> lightParam,
 		bool loadTextures, bool quiet, bool useNetRender);
 
+	// Applies the accumulated objects-tree transform of the light node to the light
+	// geometry. Must be called right after setParameters(). In the default (absolute)
+	// mode the node position IS the light position: lightN_position is ignored (it
+	// only edits the camera-frame offset of the relative mode), lightN_target stays an
+	// absolute world-space point and the rotation-derived direction vectors are mapped
+	// through the node world rotation (scale stripped) and re-normalized. Two switches
+	// refine this: with lightN_relative_position the node transform is ignored at all
+	// (the light stays camera-relative, resolved to world space by setParameters());
+	// with lightN_use_target_point the aim is recomputed from the baked world position
+	// and the absolute target point instead of from the rotation angles. This bake is
+	// the only place where the tree touches lights; all shaders and the OpenCL upload
+	// consume the already-transformed values, so no shader changes are needed.
+	void ApplyNodeTransform(
+		const CMatrix44 &nodeWorldMatrix, const CRotationMatrix &nodeWorldRotation);
+
 	static QString Name(const QString &name, int lightId)
 	{
 		return QString("light%1_").arg(lightId) + name;

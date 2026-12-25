@@ -40,6 +40,17 @@
 #include "initparameters.hpp"
 #include "system_directories.hpp"
 
+namespace
+{
+// True when name can be used as a single file or folder name, so that appending it to a folder
+// cannot leave that folder.
+bool IsPlainPathComponent(const QString &name)
+{
+	if (name.isEmpty() || name == "." || name == "..") return false;
+	return !name.contains(QChar('/')) && !name.contains(QChar('\\'));
+}
+} // namespace
+
 cNetRenderFileReceiver::cNetRenderFileReceiver(QObject *parent) : QObject(parent) {}
 
 cNetRenderFileReceiver::~cNetRenderFileReceiver() = default;
@@ -75,6 +86,14 @@ void cNetRenderFileReceiver::ReceiveHeader(int clientIndex, qint64 _size, QStrin
 
 	int firstDash = receivedFileName.indexOf('_');
 	QString fileName = receivedFileName.mid(firstDash + 1);
+
+	// fileName and dirName come from the client and are appended to the NetRender folder here and
+	// to the destination folder in ReceiveChunk(), so both have to stay a single path component
+	if (!IsPlainPathComponent(fileName) || (!dirName.isEmpty() && !IsPlainPathComponent(dirName)))
+	{
+		qCritical() << "ReceiveHeader(): Rejected file name" << _fileName;
+		return;
+	}
 
 	QString fullFilePath =
 		systemDirectories.GetNetrenderFolder() + QDir::separator() + dirName + fileName;
