@@ -84,6 +84,13 @@ skipped; if a *group* itself is picked it is enabled and one child is randomized
 `RandomizeOneParameter` draws within the parameter's min/max/step from `cOneParameter` defaults.
 Quality knobs: `randomizer_preview_size` / `randomizer_preview_quality` app parameters.
 
+Dialog sizing (PR #1168, merged): the grid of 13 fixed-size `cThumbnailWidget` previews sets
+the dialog's ~1032x963 minimum, which overflows small laptop screens. `cRandomizerDialog::FitPreviewsToScreen()`
+runs once before the previews are created and shrinks the preview size (4:3 kept, >= 32 px tall) until
+the dialog's minimum fits the available screen area minus the title bar; on large screens nothing changes.
+An earlier fix (#1123) was reverted (#1165) because it only capped the window - previews grew back after
+move/resize.
+
 After each preview renders (`slotPreviewRendered`), the version is compared with the original,
 with the "empty sky" reference and with the other versions, using `cImage::VisualCompare` against
 the measured reference noise; if too similar (or the camera ended inside geometry -
