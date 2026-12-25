@@ -62,13 +62,10 @@ cp -v "$SUPPORT/qmake/common.pri" "$RESOURCES/makefiles/"
 # copying documentation files into standard Resources subfolders
 mkdir -vp "$RESOURCES/doc"
 cp -v "$SUPPORT/deploy/NEWS" "$RESOURCES/doc/"
-DOCFILE="$(curl -s https://api.github.com/repos/buddhi1980/mandelbulber_doc/releases/latest | grep browser_download_url | grep -i '\.pdf' | head -n 1 | cut -d '"' -f 4 || true)"
-echo "Downloading manual from: $DOCFILE"
-if [ -n "$DOCFILE" ]; then
-  wget -O "$RESOURCES/doc/Mandelbulber_Manual.pdf" "$DOCFILE" || echo "PDF manual download failed, continuing"
-else
-  echo "No PDF manual found in latest release, skipping download"
-fi
+# the PDF manual is tracked in the repo (deploy/doc). Downloading it from the
+# latest GitHub release was unreliable (the old source repo returned 404, so packages
+# silently shipped no manual) and the automatic release build is no longer used.
+cp -v "$SUPPORT/deploy/doc/Mandelbulber_Manual.pdf" "$RESOURCES/doc/"
 # c++abicopy (files may not exist on macOS 12+ due to dyld shared cache)
 mkdir -p "$PACK/Contents/Frameworks/"
 if [ -f "/usr/lib/libc++abi.dylib" ]; then

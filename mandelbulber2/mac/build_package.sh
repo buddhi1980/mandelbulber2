@@ -101,13 +101,10 @@ cp "$SUPPORT/qmake/common.pri" "$RESOURCES/makefiles/"
 # copying documentation files into standard Resources subfolders
 mkdir -p "$RESOURCES/doc"
 cp "$SUPPORT/deploy/NEWS" "$RESOURCES/doc/"
-DOCFILE="$(curl -s https://api.github.com/repos/buddhi1980/mandelbulber_doc/releases/latest | grep browser_download_url | grep -i '\.pdf' | head -n 1 | cut -d '"' -f 4 || true)"
-echo "Downloading manual from: $DOCFILE"
-if [ -n "$DOCFILE" ]; then
-	curl -fsSL -o "$RESOURCES/doc/Mandelbulber_Manual.pdf" "$DOCFILE" || echo "PDF manual download failed, continuing"
-else
-	echo "No PDF manual found in latest release, skipping download"
-fi
+# the PDF manual is tracked in the repo (deploy/doc). Downloading it from the
+# latest GitHub release was unreliable (the old source repo returned 404, so packages
+# silently shipped no manual) and the automatic release build is no longer used.
+cp "$SUPPORT/deploy/doc/Mandelbulber_Manual.pdf" "$RESOURCES/doc/"
 
 macdeployqt mandelbulber2.app -dmg -verbose=2
 # macdeployqt reports an hdiutil error ("create failed - Resource busy", seen on CI runners)

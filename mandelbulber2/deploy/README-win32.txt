@@ -64,8 +64,8 @@ find in this very folder.
 Also you can open it from Mandelbulber under: [Menu > Help > User Manual]
 A lot of useful information you can find  in the tooltips.  Just hover with the
 mouse pointer over the edit fields.
-More useful material can be found in the wiki documentation for old
-Mandelbulber (v1) here: https://web.archive.org/web/20180106221725/http://wiki.mandelbulber.com/index.php?title=Main_Page
+The documentation of the old Mandelbulber (v1) wiki is no longer online;
+its content is now part of the user manual shipped with the program.
 
 
 7. COMMAND LINE INTERFACE
