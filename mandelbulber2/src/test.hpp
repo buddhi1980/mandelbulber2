@@ -95,6 +95,7 @@ private slots:
 	void ensureFileExtension() const;
 	void animatedTextureFrames() const;
 	void textureBlend() const;
+	void colorGradientFromString() const;
 };
 
 #endif /* MANDELBULBER2_SRC_TEST_HPP_ */

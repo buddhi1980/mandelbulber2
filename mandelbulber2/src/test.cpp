@@ -42,9 +42,10 @@
 #include "animation_frames.hpp"
 #include "animation_keyframes.hpp"
 #include "audio_track.h"
-#include "cimage.hpp"
 #include "camera_path_export.hpp"
 #include "camera_target.hpp"
+#include "cimage.hpp"
+#include "color_gradient.h"
 #include "files.h"
 #include "headless.h"
 #include "initparameters.hpp"
@@ -1440,4 +1441,41 @@ void Test::textureBlend() const
 	same.Blend(first, 0.5f, cTexture::useMipmaps);
 	QCOMPARE(same.GetFileName(), firstName);
 	QCOMPARE(same.FastPixel(1, 1).R, first.FastPixel(1, 1).R);
+}
+
+void Test::colorGradientFromString() const
+{
+	// Interpolate() and GetColorByIndex() address the gradient as a pair of neighboring colors,
+	// so a gradient string which does not yield two of them has to fall back to the default
+	// instead of leaving a list those functions read outside of
+	const QString incompleteGradients[] = {
+		QString(),					// no value
+		"0 ",								// the color field is empty
+		"0  ffffff",				// the color lands on an even field, so it is read as a position
+		"0  ffffff ffffff", // one color only
+		"0  0 ffffff",
+	};
+	for (const QString &value : incompleteGradients)
+	{
+		cColorGradient gradient;
+		gradient.SetColorsFromString(value);
+		const QString colorCount =
+			QString("gradient \"%1\" has %2 colors").arg(value).arg(gradient.GetNumberOfColors());
+		QVERIFY2(gradient.GetNumberOfColors() >= 2, qPrintable(colorCount));
+		const sRGB color = gradient.GetColor(0.5f, false);
+		QCOMPARE(color.R, 255);
+		QCOMPARE(color.G, 255);
+		QCOMPARE(color.B, 255);
+		const sRGBFloat colorFloat = gradient.GetColorFloat(0.5f, false);
+		QVERIFY(colorFloat.R > 0.9f && colorFloat.R <= 1.0f);
+	}
+
+	// a gradient as written by GetColorsAsString() keeps every color
+	cColorGradient gradient;
+	gradient.SetColorsFromString("0 db8f34 4213 183522 8241 74d384 9445 45ac84");
+	QCOMPARE(gradient.GetNumberOfColors(), 5); // the first color is repeated at position 1.0
+	const sRGB first = gradient.GetColor(0.0f, false);
+	QCOMPARE(first.R, 0xdb);
+	QCOMPARE(first.G, 0x8f);
+	QCOMPARE(first.B, 0x34);
 }
