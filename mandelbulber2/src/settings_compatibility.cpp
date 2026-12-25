@@ -504,20 +504,26 @@ void cSettings::Compatibility(QString &name, QString &value) const
 				int lightIndex = split.last().toInt();
 				QString prefix = QString("light%1").arg(lightIndex + 1);
 
-				if (split.at(2) == "intensity")
-					name = QString("%1_intensity").arg(prefix);
-				else if (split.at(2) == "position")
-					name = QString("%1_position").arg(prefix);
-				else if (split.at(2) == "enabled")
-					name = QString("%1_enabled").arg(prefix);
-				else if (split.at(2) == "colour")
-					name = QString("%1_color").arg(prefix);
-				else if (split.at(2) == "volumetric")
+				// the property name sits in split.at(2) and the volumetric subtype in
+				// split.at(3); a malformed legacy name with fewer parts must not index
+				// past the list (QList::at only checks the index through Q_ASSERT_X)
+				if (split.size() > 2)
 				{
-					if (split.at(3) == "intensity")
-						name = QString("%1_volumetric_visibility").arg(prefix);
-					else if (split.at(3) == "enabled")
-						name = QString("%1_volumetric").arg(prefix);
+					if (split.at(2) == "intensity")
+						name = QString("%1_intensity").arg(prefix);
+					else if (split.at(2) == "position")
+						name = QString("%1_position").arg(prefix);
+					else if (split.at(2) == "enabled")
+						name = QString("%1_enabled").arg(prefix);
+					else if (split.at(2) == "colour")
+						name = QString("%1_color").arg(prefix);
+					else if (split.at(2) == "volumetric" && split.size() > 3)
+					{
+						if (split.at(3) == "intensity")
+							name = QString("%1_volumetric_visibility").arg(prefix);
+						else if (split.at(3) == "enabled")
+							name = QString("%1_volumetric").arg(prefix);
+					}
 				}
 			}
 		}

@@ -963,6 +963,47 @@ void Test::settingsFramesColumns() const
 	QCOMPARE(n3, 0);
 }
 
+void Test::settingsAuxLightLegacyName() const
+{
+	// Compatibility() renames legacy aux_light_* parameters (files < v2.25) by splitting the
+	// parameter name on '_' and reading split.at(2) (the property) and split.at(3) (the
+	// volumetric subtype). The parameter name comes straight off the .fract line, so a name
+	// with too few parts used to index past the split list: QList::at() only checks the index
+	// through Q_ASSERT_X, compiled out in release, so split.at(2)/at(3) read out of bounds.
+	auto decode = [](double version, const QString &paramLine)
+	{
+		std::shared_ptr<cParameterContainer> testPar(new cParameterContainer);
+		std::shared_ptr<cFractalContainer> testParFractal(new cFractalContainer);
+
+		testPar->SetContainerName("main");
+		InitParams(testPar);
+		InitNodeParams(1, testPar);
+		InitMaterialParams(1, testPar);
+		for (int i = 0; i < testParFractal->size(); i++)
+		{
+			testParFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+			InitFractalParams(testParFractal->at(i));
+		}
+
+		const QString settings = QString(
+			"# Mandelbulber settings file\n# version %1\n"
+			"# all parameters\n[main_parameters]\n%2")
+															 .arg(QString::number(version), paramLine);
+
+		cSettings parSettings(cSettings::formatFullText);
+		parSettings.BeQuiet(true);
+		parSettings.LoadFromString(settings);
+		return parSettings.Decode(testPar, testParFractal, nullptr, nullptr);
+	};
+
+	// malformed legacy names (fewer than three / four underscore parts) must not read past the
+	// split list; decoding completes instead of touching memory outside the list
+	QVERIFY(decode(2.20, "aux_light 1;\n"));
+	QVERIFY(decode(2.20, "aux_light_volumetric 1;\n"));
+	// a well formed legacy aux_light name is still accepted
+	QVERIFY(decode(2.20, "aux_light_intensity_2 1.5;\n"));
+}
+
 void Test::renderSimpleWrapper() const
 {
 	if (IsBenchmarking())

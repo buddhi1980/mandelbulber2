@@ -91,6 +91,7 @@ private slots:
 	void settingsAuthorText() const;
 	void migrateUnusedFormulaSlots() const;
 	void settingsFramesColumns() const;
+	void settingsAuxLightLegacyName() const;
 	void renderSimpleWrapper() const;
 	void renderSceneWithoutObjects() const;
 	void randomLightsDistributionShape() const;
