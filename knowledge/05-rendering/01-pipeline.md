@@ -205,9 +205,13 @@ over per-format savers (`ImageFileSavePNG/JPG/TIFF/JXL/HDR/EXR`). Supported
 `enumImageFileType`: **PNG=0, JPG=1, EXR=2, TIFF=3, JXL=4, HDR=5** (no WEBP in this tree).
 `SaveImage()` (`src/files.cpp`) iterates the **content channels** -
 `color, alpha, zbuffer, normal, specular, diffuse, world, normalWorld, shadow_channel,
-gi_channel, not_denoised_channel, without_dof_channel` - each with a quality of
+gi_channel, not_denoised_channel, without_dof_channel, ao_channel` - each with a quality of
 **8/16/32 bit/channel** (`enumImageChannelQualityType`) and a filename postfix, driven by
-app parameters like `color_enabled`, `zbuffer_quality`, `normal_postfix`. Unlike the float-map
+app parameters like `color_enabled`, `zbuffer_quality`, `normal_postfix`. Caution when
+hand-editing a `.fract`: the quality parameters store the **enum value 0/1/2**, not the
+literal 8/16/32 - an out-of-range number silently falls into the 8-bit writer branch while
+TIFF still declares float samples, yielding an all-black channel file (verified while
+testing PR #1162; pre-existing behavior, not channel-specific). Unlike the float-map
 channels, `without_dof_channel` is an RGB(+alpha) colour image: the savers reuse the colour
 channel code on a temporary image compiled from `cImage` pre-DoF buffers
 (`CreateImageWithoutDof()`); EXR writes it as a `nodof.R/G/B` layer, HDR as its own file
@@ -215,9 +219,11 @@ channel code on a temporary image compiled from `cImage` pre-DoF buffers
 like the main colour image** - they are not written from a single sample any more, which was the
 noise reported in issue #956 (`b733ac46e`, "Corrected rendering/saving of optional image channels in
 MC mode"). Channels that are still *not* offered, despite being requested in the same thread:
-dedicated volumetric, orbit-trap and reflection maps (`ImageFileSave::ImageChannelNames()` stops at
-`without_dof_channel`; an AO image channel is only *proposed* by the still-open PR #1162, and the
-`gi_channel` pass is the closest thing currently in master). Format-specific
+dedicated volumetric, orbit-trap, reflection, emission and fog maps (`ImageFileSave::ImageChannelNames()`
+stops at `ao_channel`; the AO image channel was added by PR #1162, merged 2026-12-25 as
+1b76ffa4e - tested on Linux CPU + OpenCL, details in
+[AO output channel](../06-visual-effects/03-ao-gi.md) - and the
+`gi_channel` pass remains the closest thing to a full lighting decomposition). Format-specific
 notes: PNG via custom libpng writer (`png_calls.c`, 8/16-bit, optional alpha,
 `png_compression_level`, `append_alpha_png`, `linear_colorspace`), JPG via Qt
 (`jpeg_quality`), EXR via OpenEXR (float), TIFF via libtiff, JXL via libjxl with
