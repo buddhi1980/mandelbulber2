@@ -51,7 +51,7 @@ Neighbour samples are rejected when their CoC sign differs from the centre's (a 
 in-focus pixel does not suck in blurred foreground/background), otherwise weighted by
 `1.1 - |blur1|/|blur2|` scaled x10. Result goes to the float post-image channel.
 
-**Phase II - reversed blur** (dof.cpp L162-360; GPU mirror `dof_phase2.cl`): the true
+**Phase II - reversed blur** (dof.cpp; GPU mirror `dof_phase2.cl`): the true
 physical image is the *splat* of every pixel over its CoC disk, but splatting in raster
 order would smear foreground over background. Mandelbulber approximates correct ordering by
 sorting the whole z-buffer (`QuickSortZBuffer`, a hand-written quicksort over
@@ -63,14 +63,40 @@ repeated `DOF_number_of_passes` times with a freshly randomized order each pass,
 is what `blurOpacity` controls - higher opacity spreads each splat further, lower keeps
 points sharper.
 
+**Determinism (PR #1151).** The classic DoF post effect is now pixel-identical across
+re-renders of the same input, on both CPU and GPU:
+- The shuffle uses its *own* seed (`randomSeed = 1`) through the caller-owned-seed
+  overloads `RandomInt(unsigned int&)` / `Random(int, unsigned int&)` added to
+  `src/common_math.cpp` (the global `Random()` keeps delegating to the shared
+  `gRandomSeed` stream for everything else). Same seed every pass and every render, so
+  the randomized order is repeatable and independent of the render threads' global state.
+- CPU phase II: the blur entries of one batch are computed in parallel, then blending is
+  split into horizontal bands of output rows (up to 128), and each band applies *all*
+  entries of the batch in sorted order. Overlapping discs therefore always blend into a
+  pixel in the same order, whatever the thread count (`sBlurEntry` struct in `dof.cpp`).
+- GPU phase 2 is no longer a scatter (which raced on overlapping discs even before):
+  see GPU specifics below.
+
 **GPU specifics.** `cOpenClEngineRenderDOF::RenderDOF`
-(`src/opencl_engine_render_dof.cpp` L79-259) runs `DOFPhase1` as a kernel, then does the
-sorting/randomization of the z-buffer list **on the CPU** (reusing
-`cPostRenderingDOF::QuickSortZBuffer`), uploads `sSortedZBufferCl` and executes `DOFPhase2`
-once per pass. If the OpenCL engine fails to compile or lacks memory, it transparently
-falls back to the CPU `cPostRenderingDOF::Render` (L113-124). The whole thing operates on
-the image post-effect channel, so it is resolution-driven, not DE-driven: cost scales with
-`maxRadius^2` and passes, and is independent of fractal complexity.
+(`src/opencl_engine_render_dof.cpp`) runs `DOFPhase1` as a kernel, then does the
+sorting/randomization of the z-buffer list **on the CPU**: sequential shuffle (the old
+`omp parallel` version raced on shared array entries and the seed), reusing
+`cPostRenderingDOF::QuickSortZBuffer`. Phase 2 (`cOpenClEngineRenderDOFPhase2`) is
+**per-pixel over tile lists** (PR #1151): the host walks the sorted entries and packs them
+into batches; for each 16x16 tile (`DOF_PHASE2_TILE_SIZE` in `opencl/dof_cl.h`) it keeps
+the list of entries whose disc reaches that tile, in sorted order, uploaded as
+`sDOFEntryCl` entries + `tileStart`/`tileList` index buffers. The kernel assigns one
+work-item per pixel: it reads the pixel once, applies its tile's entries in sorted order
+with the same arithmetic as the old scatter, writes once - no two work-items touch a pixel.
+Batch limits bound the work per kernel run: the whole batch's tile lists must fit
+`numberOfTiles x maxTileListAverage` items (256/tile on average) and no single tile list may
+exceed `maxTileListLength` (1024 entries, i.e. entries applied per pixel per run); entries
+that do not fit continue in the next batch (`opencl_engine_render_dof_phase2.h/.cpp`). This
+also made GPU phase 2 faster than the old scatter (PR measured ~2x at 1080p). If the
+OpenCL engine fails to compile or lacks memory, it transparently falls back to the CPU
+`cPostRenderingDOF::Render`. The whole thing operates on the image post-effect channel, so
+it is resolution-driven, not DE-driven: cost scales with `maxRadius^2` and passes, and is
+independent of fractal complexity.
 
 ## Monte-Carlo DoF
 
@@ -190,7 +216,7 @@ code), lens distortion, god rays, iris shapes/blade diffraction - not implemente
 | Path | Cost |
 | --- | --- |
 | Classic DoF CPU | O(passes x maxRadius^2) per pixel, OpenMP, image-only - fine at any scene complexity |
-| Classic DoF GPU | same on GPU + CPU-side z sort/randomize per pass; falls back to CPU on failure |
+| Classic DoF GPU | same on GPU + CPU-side z sort/sequential shuffle per pass; tile-list phase 2 is faster than the old scatter (PR #1151); falls back to CPU on failure |
 | MC DoF | full ray-march (and shading, shadows, AO, GI) repeated up to `DOF_samples` per pixel; render time grows linearly with samples and super-linearly with GI on; the classic mode is skipped entirely |
 | Post chromatic / HDR blur | additional full-frame blur kernels, O(radius^2) per pixel; chromatic post filter requires OpenCL |
 
