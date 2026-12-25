@@ -1,6 +1,6 @@
 /**
  * Mandelbulber v2, a 3D fractal generator  _%}}i*<.        ____                _______
- * Copyright (C) 2020 Mandelbulber Team   _>]|=||i=i<,     / __ \___  ___ ___  / ___/ /
+ * Copyright (C) 2026 Mandelbulber Team   _>]|=||i=i<,     / __ \___  ___ ___  / ___/ /
  *                                        \><||i|=>>%)    / /_/ / _ \/ -_) _ \/ /__/ /__
  * This file is part of Mandelbulber.     )<=i=]=|=i<>    \____/ .__/\__/_//_/\___/____/
  * The project is licensed under GPLv3,   -<>>=|><|||`        /_/
@@ -17,16 +17,51 @@
 REAL4 MandelbulbIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
 	// if (aux->r < 1e-21f) aux->r = 1e-21f;
-	REAL th0 = asin(z.z / aux->r) + fractal->bulb.betaAngleOffset;
-	REAL ph0 = atan2(z.y, z.x) + fractal->bulb.alphaAngleOffset;
-	REAL rp = pow(aux->r, fractal->bulb.power - 1.0f);
-	REAL th = th0 * fractal->bulb.power;
-	REAL ph = ph0 * fractal->bulb.power;
-	REAL cth = native_cos(th);
-	aux->DE = (rp * aux->DE) * fractal->bulb.power + 1.0f;
-	rp *= aux->r;
-	z.x = cth * native_cos(ph) * rp;
-	z.y = cth * native_sin(ph) * rp;
-	z.z = native_sin(th) * rp;
+	REAL power = fractal->bulb.power;
+	if ((power == 8.0f || power == 9.0f) && fractal->bulb.alphaAngleOffset == 0.0f
+			&& fractal->bulb.betaAngleOffset == 0.0f)
+	{
+		// a.xy and a.zw hold (cos, sin) of the two angles. Multiplying them as complex numbers adds the
+		// angles, so three squarings give 8 * angle without trigonometric functions.
+		REAL rxy = native_sqrt(z.x * z.x + z.y * z.y);
+		REAL4 a = (REAL4){rxy / aux->r, z.z / aux->r, 1.0f, 0.0f};
+		if (rxy > 0.0f)
+		{
+			a.z = z.x / rxy;
+			a.w = z.y / rxy;
+		}
+		REAL4 b = a;
+		for (int n = 0; n < 3; n++)
+		{
+			a = (REAL4){a.x * a.x - a.y * a.y, 2.0f * a.x * a.y, a.z * a.z - a.w * a.w, 2.0f * a.z * a.w};
+		}
+		REAL r2 = aux->r * aux->r;
+		REAL rp = r2 * r2 * r2 * aux->r;
+		if (power == 9.0f)
+		{
+			a = (REAL4){
+				a.x * b.x - a.y * b.y, a.x * b.y + a.y * b.x, a.z * b.z - a.w * b.w, a.z * b.w + a.w * b.z};
+			rp *= aux->r;
+		}
+		aux->DE = (rp * aux->DE) * power + 1.0f;
+		rp *= aux->r;
+		z.x = a.x * a.z * rp;
+		z.y = a.x * a.w * rp;
+		z.z = a.y * rp;
+	}
+	else
+	{
+		REAL th0 = asin(z.z / aux->r) + fractal->bulb.betaAngleOffset;
+		REAL ph0 = atan2(z.y, z.x) + fractal->bulb.alphaAngleOffset;
+		REAL rp = pow(aux->r, fractal->bulb.power - 1.0f);
+		REAL th = th0 * fractal->bulb.power;
+		REAL ph = ph0 * fractal->bulb.power;
+		REAL cth = native_cos(th);
+		aux->DE = (rp * aux->DE) * fractal->bulb.power + 1.0f;
+		rp *= aux->r;
+		z.x = cth * native_cos(ph) * rp;
+		z.y = cth * native_sin(ph) * rp;
+		z.z = native_sin(th) * rp;
+	}
 	return z;
 }
