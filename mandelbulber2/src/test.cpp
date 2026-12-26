@@ -58,6 +58,7 @@
 #include "netrender_file_receiver.hpp"
 #include "opencl_global.h"
 #include "opencl_hardware.h"
+#include "placement_grid.h"
 #include "random.hpp"
 #include "regression_test.hpp"
 #include "render_data.hpp"
@@ -1350,6 +1351,43 @@ void Test::numberLocale() const
 		parsedVector.Get(vector);
 		QVERIFY2(vector == CVector3(0.25, -1e-15, 1234567.5),
 			qPrintable(QString("%1: %2 parsed wrong").arg(locale.name(), text)));
+	}
+}
+
+void Test::placementGrid() const
+{
+	if (IsBenchmarking()) return;
+	sPlacementGridSettings settings;
+	const CVector3 target(3.26, -1.1, 7.0);
+
+	// automatic spacing is 1, 2 or 5 times a power of 10
+	auto spacing = [&](double distance)
+	{ return PlacementGridSpacing(settings, target - CVector3(0.0, distance, 0.0), target); };
+	QVERIFY(qAbs(spacing(5.0) - 1.0) < 1e-9);
+	QVERIFY(qAbs(spacing(12.0) - 2.0) < 1e-9);
+	QVERIFY(qAbs(spacing(49.0) - 5.0) < 1e-9);
+	QVERIFY(qAbs(spacing(6e-9) - 1e-9) < 1e-18);
+	QCOMPARE(spacing(0.0), 1.0);
+
+	settings.spacing = 0.5;
+	settings.origin = CVector3(0.1, 0.2, 0.3);
+	QCOMPARE(spacing(5.0), 0.5);
+	QCOMPARE(int(PlacementGridLines(settings, CVector3(), target).size()), 42);
+	settings.planeXZ = true;
+	settings.planeYZ = true;
+	const std::vector<sPlacementGridLine> lines = PlacementGridLines(settings, CVector3(), target);
+	QCOMPARE(int(lines.size()), 126);
+	for (const sPlacementGridLine &line : lines)
+	{
+		// parallel to the axis, and at multiples of the spacing from the origin
+		const CVector3 direction = line.point2 - line.point1;
+		QVERIFY(qAbs(direction.Length() - 10.0) < 1e-9);
+		const double component =
+			line.axis == 0 ? direction.x : (line.axis == 1 ? direction.y : direction.z);
+		QVERIFY(qAbs(component - 10.0) < 1e-9);
+		const CVector3 steps = (line.point1 - settings.origin) / settings.spacing;
+		for (double step : {steps.x, steps.y, steps.z})
+			QVERIFY(qAbs(step - floor(step + 0.5)) < 1e-9);
 	}
 }
 

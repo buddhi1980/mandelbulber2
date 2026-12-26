@@ -94,6 +94,7 @@ private slots:
 	void animatedFileName() const;
 	void numberLocale() const;
 	void ensureFileExtension() const;
+	void placementGrid() const;
 	void animatedTextureFrames() const;
 	void textureBlend() const;
 	void schedulerLineNumberBounds() const;

@@ -44,6 +44,7 @@
 #include "algebra.hpp"
 #include "animation_path_data.hpp"
 #include "objects_tree.h"
+#include "placement_grid.h"
 #include "primitive_item.h"
 #include "rendered_tile_data.hpp"
 #include "stereo.h"
@@ -116,6 +117,7 @@ public:
 	void SetLightsVisibility(bool enable) { lightsVisible = enable; }
 	void SetPrimitivesVisibility(bool enable) { primitivesVisible = enable; }
 	void SetGridType(enumGridType gridType);
+	void SetPlacementGrid(const sPlacementGridSettings &settings);
 	void SetFlightData(const sFlightData &fData) { flightData = fData; }
 	void SetPlaceBehindObjects(bool behind) { placeLightBehind = behind; }
 	void SetCameraMovementMode(int index) { cameraMovementMode = index; }
@@ -171,6 +173,8 @@ private:
 	void PaintLastRenderedTilesInfo();
 	void DisplayAllLights();
 	void DisplayAllPrimitives();
+	void DisplayPlacementGrid();
+	void DisplayPlacementGridCoordinates();
 	void line3D(const CVector3 &p1, const CVector3 &p2, const CVector3 &camera,
 		const CVector3 &target, const CRotationMatrix &mRotInv,
 		params::enumPerspectiveType perspectiveType, double fov, double imgWidth, double imgHeight,
@@ -219,6 +223,7 @@ private:
 	double smoothLastZMouse;
 	enumClickMode clickMode;
 	enumGridType gridType;
+	sPlacementGridSettings placementGrid;
 	int cameraMovementMode;
 	QList<QVariant> clickModeData;
 	QTimer *timerRefreshImage;

@@ -35,6 +35,8 @@
 
 #include "rendered_image_widget.hpp"
 
+#include <cmath>
+
 #include <QApplication>
 #include <QKeyEvent>
 #include <QMouseEvent>
@@ -54,6 +56,12 @@
 #include "trace_behind.h"
 
 using namespace Qt;
+
+namespace
+{
+// lines of the placement grid are drawn in short segments, so the depth is right along the line
+const int placementGridSegments = 20;
+} // namespace
 
 RenderedImage::RenderedImage(QWidget *parent) : QWidget(parent)
 {
@@ -126,6 +134,11 @@ void RenderedImage::paintEvent(QPaintEvent *event)
 				DisplayAllPrimitives();
 			}
 
+			if (placementGrid.visible)
+			{
+				DisplayPlacementGrid();
+			}
+
 			if (cursorVisible && isFocus)
 			{
 				if (z < 1e10 || enumClickMode(clickModeData.at(0).toInt()) == clickFlightSpeedControl)
@@ -164,6 +177,11 @@ void RenderedImage::paintEvent(QPaintEvent *event)
 			{
 				DisplayCoordinates();
 			}
+		}
+
+		if (params && placementGrid.visible && isFocus && !anaglyphMode)
+		{
+			DisplayPlacementGridCoordinates();
 		}
 
 		if (params && cursorVisible && clickMode != clickFlightSpeedControl)
@@ -1193,6 +1211,148 @@ void RenderedImage::SetGridType(enumGridType _gridType)
 {
 	gridType = _gridType;
 	update();
+}
+
+void RenderedImage::SetPlacementGrid(const sPlacementGridSettings &settings)
+{
+	placementGrid = settings;
+	update();
+}
+
+void RenderedImage::DisplayPlacementGrid()
+{
+	const CVector3 camera = params->Get<CVector3>("camera");
+	const CVector3 target = params->Get<CVector3>("target");
+	const CVector3 rotation = params->Get<CVector3>("camera_rotation");
+	const params::enumPerspectiveType perspectiveType =
+		static_cast<params::enumPerspectiveType>(params->Get<int>("perspective_type"));
+	const double fov = CalcFOV(params->Get<double>("fov"), perspectiveType);
+	const int width = image->GetPreviewWidth();
+	const int height = image->GetPreviewHeight();
+
+	CRotationMatrix mRotInv;
+	mRotInv.RotateY(-rotation.z / 180.0 * M_PI);
+	mRotInv.RotateX(-rotation.y / 180.0 * M_PI);
+	mRotInv.RotateZ(-rotation.x / 180.0 * M_PI);
+
+	const sRGB8 colors[3] = {sRGB8(255, 60, 60), sRGB8(60, 220, 60), sRGB8(80, 130, 255)};
+	for (const sPlacementGridLine &line : PlacementGridLines(placementGrid, camera, target))
+	{
+		const float opacity = line.throughOrigin ? 0.9f : 0.5f;
+		line3D(line.point1, line.point2, camera, target, mRotInv, perspectiveType, fov, width, height,
+			colors[line.axis], line.throughOrigin ? 2.0 : 1.0, sRGBFloat(opacity, opacity, opacity),
+			placementGridSegments, 1);
+	}
+}
+
+// shows the coordinates of the grid line which is under the mouse pointer
+void RenderedImage::DisplayPlacementGridCoordinates()
+{
+	const CVector3 camera = params->Get<CVector3>("camera");
+	const CVector3 target = params->Get<CVector3>("target");
+	const CVector3 rotation = params->Get<CVector3>("camera_rotation");
+	const params::enumPerspectiveType perspectiveType =
+		static_cast<params::enumPerspectiveType>(params->Get<int>("perspective_type"));
+	const double fov = CalcFOV(params->Get<double>("fov"), perspectiveType);
+	const int width = image->GetPreviewWidth();
+	const int height = image->GetPreviewHeight();
+
+	CRotationMatrix mRotInv;
+	mRotInv.RotateY(-rotation.z / 180.0 * M_PI);
+	mRotInv.RotateX(-rotation.y / 180.0 * M_PI);
+	mRotInv.RotateZ(-rotation.x / 180.0 * M_PI);
+
+	const double dpiScale = image->GetDpiScale();
+	const double maxDistance = 5.0 * dpiScale;
+	const CVector2<int> imagePoint = lastMousePosition / image->GetPreviewScale();
+	if (imagePoint.x < 0 || imagePoint.y < 0 || imagePoint.x >= int(image->GetWidth())
+			|| imagePoint.y >= int(image->GetHeight()))
+		return;
+	const double surfaceDepth = image->GetPixelZBuffer(imagePoint.x, imagePoint.y);
+
+	auto project = [&](const CVector3 &point)
+	{ return InvProjection3D(point, camera, mRotInv, perspectiveType, fov, width, height); };
+
+	// nearest visible point of the grid
+	bool found = false;
+	double nearest = maxDistance;
+	CVector3 nearestPoint;
+	for (const sPlacementGridLine &line : PlacementGridLines(placementGrid, camera, target))
+	{
+		const CVector3 step = (line.point2 - line.point1) / placementGridSegments;
+		for (int i = 0; i < placementGridSegments; i++)
+		{
+			CVector3 start = line.point1 + step * i;
+			CVector3 end = start + step;
+			CVector3 screenStart = project(start);
+			CVector3 screenEnd = project(end);
+			if (!(screenStart.z > 0.0 && screenEnd.z > 0.0)) continue;
+
+			// The middle of the visible part isn't the middle in space because of the perspective, so
+			// the segment is cut in halves until it is short on the screen.
+			auto distanceToMouse = [&](const CVector3 &a, const CVector3 &b)
+			{
+				const double dx = b.x - a.x;
+				const double dy = b.y - a.y;
+				const double length2 = dx * dx + dy * dy;
+				double t = 0.0;
+				if (length2 > 0.0)
+					t = ((lastMousePosition.x - a.x) * dx + (lastMousePosition.y - a.y) * dy) / length2;
+				t = qBound(0.0, t, 1.0);
+				return std::hypot(a.x + dx * t - lastMousePosition.x, a.y + dy * t - lastMousePosition.y);
+			};
+			if (distanceToMouse(screenStart, screenEnd) >= nearest) continue;
+			for (int j = 0; j < 30; j++)
+			{
+				const CVector3 middle = (start + end) * 0.5;
+				const CVector3 screenMiddle = project(middle);
+				if (distanceToMouse(screenStart, screenMiddle) < distanceToMouse(screenMiddle, screenEnd))
+				{
+					end = middle;
+					screenEnd = screenMiddle;
+				}
+				else
+				{
+					start = middle;
+					screenStart = screenMiddle;
+				}
+			}
+			const double distance = distanceToMouse(screenStart, screenEnd);
+			if (distance < nearest && screenStart.z <= surfaceDepth)
+			{
+				nearest = distance;
+				nearestPoint = start;
+				found = true;
+			}
+		}
+	}
+	if (!found) return;
+
+	// digits which are not more precise than the grid
+	const double spacing = PlacementGridSpacing(placementGrid, camera, target);
+	const int decimals = qBound(0, int(ceil(-log10(spacing))) + 2, 15);
+	auto toString = [&](double value)
+	{
+		const double unit = pow(10.0, -decimals);
+		return QString::number(floor(value / unit + 0.5) * unit + 0.0, 'f', decimals);
+	};
+	const QString text = tr("grid") + "\nx: " + toString(nearestPoint.x)
+											 + "\ny: " + toString(nearestPoint.y) + "\nz: " + toString(nearestPoint.z);
+
+	QPainter painter(this);
+	painter.setRenderHints(QPainter::Antialiasing | QPainter::SmoothPixmapTransform);
+	QRect textRect = painter.boundingRect(QRect(), Qt::AlignTop | Qt::AlignLeft, text);
+	textRect.setHeight(textRect.height() + 2);
+	// on the left side, because the coordinates of the surface are shown on the right side
+	textRect.moveTopRight(
+		QPoint(lastMousePosition.x / dpiScale - 30, lastMousePosition.y / dpiScale + 3));
+	if (textRect.left() < 0) textRect.moveLeft(lastMousePosition.x / dpiScale + 30);
+	if (textRect.bottom() > height / dpiScale) textRect.moveBottom(int(height / dpiScale) - 1);
+	painter.setOpacity(0.8);
+	painter.setPen(QPen(Qt::white, 1, Qt::SolidLine));
+	painter.setBrush(QBrush(QColor(0, 60, 0)));
+	painter.drawRoundedRect(textRect, 3, 3);
+	painter.drawText(textRect, Qt::AlignTop | Qt::AlignLeft, text);
 }
 
 void RenderedImage::SetAnimationPath(const sAnimationPathData &_animationPath)
