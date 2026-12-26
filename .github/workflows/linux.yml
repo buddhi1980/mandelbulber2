@@ -113,12 +113,15 @@ jobs:
           cp appdir/usr/share/icons/hicolor/256x256/apps/mandelbulber.png appdir/usr/share/icons/hicolor/256x256/apps/mandelbulber2.png || true
           cp appdir/usr/share/icons/hicolor/256x256/apps/mandelbulber.png appdir/mandelbulber.png
           
+          # GitHub answers a download now and then with a temporary error (429, 5xx)
+          DOWNLOAD="wget -c -nv --tries=8 --waitretry=30 --retry-connrefused --retry-on-http-error=429,500,502,503,504"
+          
           # 1. Download modern linuxdeploy core (Qt6 compatible bundle pipeline)
-          wget -c -nv "https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage"
+          $DOWNLOAD "https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage"
           chmod a+x linuxdeploy-x86_64.AppImage
           
           # 2. Download the mandatory Qt plugin for linuxdeploy
-          wget -c -nv "https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage"
+          $DOWNLOAD "https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage"
           chmod a+x linuxdeploy-plugin-qt-x86_64.AppImage
           
           # Clean environment variables to prevent local host leakage
@@ -133,6 +136,6 @@ jobs:
             --desktop-file appdir/usr/share/applications/*.desktop
           
           # 4. Corrected community uploadtool link
-          wget -c -nv "https://github.com/probonopd/uploadtool/raw/master/upload.sh"
+          $DOWNLOAD "https://github.com/probonopd/uploadtool/raw/master/upload.sh"
           export UPLOADTOOL_ISPRERELEASE=true
           bash upload.sh Mandelbulber*.AppImage*
