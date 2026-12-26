@@ -44,6 +44,10 @@ Two root locations are resolved at startup (`InitSystem`, `src/system.cpp` ~L80-
 | `icons/` | app icons (`mandelbulber.png`, 128px variant) | window/taskbar icons |
 | `doc/` (installed from `deploy/doc`) | generated HTML manual `index.html` (+ `css/`, referenced `img/`), legacy `Mandelbulber_Manual.pdf`, NEWS | see Help section |
 
+Git stores no file dates, so the build workflows run `tools/set_example_dates.py` before packaging: it
+sets the modification time of every example to the date of the commit which added it (renames are
+followed). In a shallow clone it only prints a warning.
+
 ## Downloading missing assets
 
 - **`cResourceHttpProvider`** (`src/resource_http_provider.hpp/.cpp`) is the live mechanism: when

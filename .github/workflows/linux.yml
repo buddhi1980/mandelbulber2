@@ -30,8 +30,15 @@ jobs:
       CCACHE_MAXSIZE: 1G
 
     steps:
+      # the whole history without old file contents, for the dates of the examples
       - name: Checkout Code
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Set Dates of Examples
+        run: python3 mandelbulber2/tools/set_example_dates.py
 
       - name: Install System Dependencies
         run: |
