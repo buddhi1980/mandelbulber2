@@ -39,10 +39,13 @@
 
 #include "formula_combo_box.h"
 
+#include <QApplication>
 #include <QDebug>
 #include <QLineEdit>
 #include <QMenu>
 #include <QStandardItemModel>
+#include <QStyle>
+#include <QStyleFactory>
 #include <QWidget>
 
 #include "src/common_math.h"
@@ -67,6 +70,20 @@ cFormulaComboBox::cFormulaComboBox(QWidget *parent) : QComboBox(parent), CommonM
 
 	setFocusPolicy(Qt::StrongFocus);
 	setEditable(true);
+
+	// The macOS style draws an editable combo box with the height of the native control, regardless
+	// of the widget height, and clips the formula icon to it. Fusion uses the whole height
+	if (style()->inherits("QMacStyle"))
+	{
+		// setStyle() does not take the ownership; one style object is shared by all formula combo boxes
+		static QStyle *fusionStyle = nullptr;
+		if (!fusionStyle)
+		{
+			fusionStyle = QStyleFactory::create("Fusion");
+			if (fusionStyle) fusionStyle->setParent(qApp);
+		}
+		if (fusionStyle) setStyle(fusionStyle);
+	}
 
 	// add a filter model to filter matching items
 	pFilterModel = new QSortFilterProxyModel(this);
