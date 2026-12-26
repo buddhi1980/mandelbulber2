@@ -10,3 +10,9 @@ Then you can invoke these scripts on the command line with `python3 [SCRIPT_NAME
 	See also useful examples in mbsettings_examples.py on how to use this class.
 	Note: mbsettings_examples.py rewrites `../examples/flight_anim_menger sponge_3.fract`;
 	copy the scripts and the example file to a folder of your own first.
+
+- mbrender.py
+	Renders a settings file to an image from Python: `render('scene.fract', 'scene.png')`.
+	The size and other parameters can be changed for the render, and OpenCL can be used.
+	Together with mbsettings.py this is enough to create, change and render scenes from a script.
+	Set the environment variable MANDELBULBER2 to the path of the program if it is not found.
