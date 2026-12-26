@@ -66,6 +66,7 @@
 #include "system_data.hpp"
 #include "system_directories.hpp"
 #include "undo.h"
+#include "unused_animation_parameters.h"
 #include "wait.hpp"
 #include "write_log.hpp"
 
@@ -1593,6 +1594,13 @@ void cFlightAnimation::InterpolateForward(int row, int column)
 
 void cFlightAnimation::slotRefreshTable()
 {
+	if (sender() == ui->pushButton_flight_refresh_table)
+	{
+		mainInterface->SynchronizeInterface(params, fractalParams, qInterface::read);
+		if (AskToRemoveUnusedFormulaParameters(
+					frames, fractalParams, mainInterface->mainWindow->GetCentralWidget()))
+			gUndo->Store(params, fractalParams, frames, nullptr);
+	}
 	RefreshTable();
 }
 

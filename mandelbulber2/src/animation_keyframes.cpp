@@ -68,6 +68,7 @@
 #include "system_data.hpp"
 #include "system_directories.hpp"
 #include "undo.h"
+#include "unused_animation_parameters.h"
 #include "write_log.hpp"
 
 #include "qt/dock_animation.h"
@@ -1697,6 +1698,13 @@ void cKeyframeAnimation::CopyToAllKeyframes(int row, int column)
 
 void cKeyframeAnimation::slotRefreshTable()
 {
+	if (sender() == ui->pushButton_refresh_keyframe_table)
+	{
+		mainInterface->SynchronizeInterface(params, fractalParams, qInterface::read);
+		if (AskToRemoveUnusedFormulaParameters(
+					keyframes, fractalParams, mainInterface->mainWindow->GetCentralWidget()))
+			gUndo->Store(params, fractalParams, nullptr, keyframes);
+	}
 	RefreshTable();
 }
 

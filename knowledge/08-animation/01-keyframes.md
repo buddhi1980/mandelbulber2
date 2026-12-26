@@ -178,6 +178,15 @@ across all frames. The path is produced by `UpdateAnimationPathSingleParameter()
 (`horizontalSlider_actualFrame`). The chart is hidden unless a parameter row (`row > cameraSpeedRow`)
 is selected.
 
+### Parameters left from another formula
+
+When the formula of a slot is changed, its animated parameters stay in the table. The *Refresh table*
+buttons of keyframe and flight animation look for them with `FindUnusedFormulaParameters()`
+([`unused_animation_parameters.cpp`](../../mandelbulber2/src/unused_animation_parameters.cpp)): tracks
+of a `fractalN` container which have no widget in the `.ui` file of the formula now selected. The user
+is asked whether to remove them; the removal can be undone. Slots with a custom formula are left out.
+Position and rotation belong to the object tree (`main` container), so they are always kept.
+
 ## Evaluation and rendering per frame
 
 `cKeyframeAnimation::RenderKeyframes()`
