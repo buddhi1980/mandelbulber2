@@ -40,6 +40,7 @@
 #include <QHeaderView>
 #include <QLabel>
 #include <QLineEdit>
+#include <QLocale>
 #include <QMenu>
 #include <QPushButton>
 #include <QScrollBar>
@@ -237,6 +238,30 @@ void cChangedParametersDialog::slotItemDoubleClicked(QTreeWidgetItem *item, int 
 	if (item->flags() & Qt::ItemIsEditable) treeWidget->editItem(item, columnValue);
 }
 
+// text which is not a number would be stored as zero
+static bool IsValidValue(const QString &value, parameterContainer::enumVarType type)
+{
+	int components = 0;
+	switch (type)
+	{
+		case parameterContainer::typeInt:
+		case parameterContainer::typeDouble: components = 1; break;
+		case parameterContainer::typeVector3: components = 3; break;
+		case parameterContainer::typeVector4: components = 4; break;
+		default: return true;
+	}
+
+	const QStringList numbers = value.split(' ');
+	if (numbers.size() != components) return false;
+	for (const QString &number : numbers)
+	{
+		bool valid = false;
+		QLocale().toDouble(number, &valid);
+		if (!valid) return false;
+	}
+	return true;
+}
+
 void cChangedParametersDialog::slotItemChanged(QTreeWidgetItem *item, int column)
 {
 	if (updating || column != columnValue) return;
@@ -245,6 +270,14 @@ void cChangedParametersDialog::slotItemChanged(QTreeWidgetItem *item, int column
 	const QString name = item->text(columnName);
 	QString value = item->text(columnValue);
 	if (value == item->data(columnValue, Qt::UserRole).toString()) return;
+
+	if (!IsValidValue(value, container->GetVarType(name)))
+	{
+		updating = true;
+		item->setText(columnValue, item->data(columnValue, Qt::UserRole).toString());
+		updating = false;
+		return;
+	}
 
 	if (container->GetVarType(name) == typeBool)
 		value = (value.trimmed().toLower() == "true" || value.trimmed() == "1") ? "1" : "0";
