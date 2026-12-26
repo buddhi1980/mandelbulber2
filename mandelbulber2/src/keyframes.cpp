@@ -41,6 +41,8 @@
 
 #include <QDebug>
 
+#include "camera_path_interpolation.hpp"
+
 std::shared_ptr<cKeyframes> gKeyframes;
 
 cKeyframes::cKeyframes() : cAnimationFrames() {}
@@ -205,7 +207,83 @@ cAnimationFrames::sAnimationFrame cKeyframes::GetInterpolatedFrame(int frameInde
 		// Add the interpolated parameter to the interpolated frame
 		interpolated.parameters.AddParamFromOneParameter(fullParameterName, oneParameter);
 	}
+
+	if (params && params->IfExists("keyframe_optical_flow_camera")
+			&& params->Get<bool>("keyframe_optical_flow_camera"))
+	{
+		InterpolateCamera(frameIndex, params, &interpolated);
+	}
 	return interpolated; // Return the interpolated frame
+}
+
+void cKeyframes::InterpolateCamera(int frameIndex,
+	const std::shared_ptr<cParameterContainer> &params, sAnimationFrame *interpolated) const
+{
+	const QString cameraName = "main_camera";
+	const QString targetName = "main_target";
+	const QString topName = "main_camera_top";
+	if (!interpolated->parameters.IfExists(cameraName)
+			|| !interpolated->parameters.IfExists(targetName))
+		return;
+	const bool topIsAnimated = interpolated->parameters.IfExists(topName);
+
+	// keyframes with a defined camera
+	std::vector<sCameraKey> keys;
+	int numberOfFrames = 0;
+	for (const sAnimationFrame &frame : frames)
+	{
+		const cOneParameter camera = frame.parameters.GetAsOneParameter(cameraName);
+		const cOneParameter target = frame.parameters.GetAsOneParameter(targetName);
+		if (!camera.IsEmpty() && !target.IsEmpty())
+		{
+			sCameraKey key;
+			key.time = numberOfFrames;
+			key.camera = camera.Get<CVector3>(parameterContainer::valueActual);
+			key.target = target.Get<CVector3>(parameterContainer::valueActual);
+			key.top = params->Get<CVector3>("camera_top");
+			if (topIsAnimated)
+			{
+				const cOneParameter top = frame.parameters.GetAsOneParameter(topName);
+				if (!top.IsEmpty()) key.top = top.Get<CVector3>(parameterContainer::valueActual);
+			}
+			keys.push_back(key);
+		}
+		numberOfFrames += frame.numberOfSubFrames;
+	}
+	const int count = int(keys.size());
+	if (count < 2) return;
+
+	if (looped)
+	{
+		// repeat the keys, so every segment has neighbours
+		const std::vector<sCameraKey> period = keys;
+		keys.clear();
+		for (int i = -2; i < count + 2; i++)
+		{
+			const int index = (i + 2 * count) % count;
+			sCameraKey key = period[index];
+			key.time += double((i - index) / count) * numberOfFrames;
+			keys.push_back(key);
+		}
+	}
+
+	size_t k = 0;
+	while (k + 2 < keys.size() && keys[k + 1].time <= frameIndex)
+		k++;
+
+	const sCameraKey result = InterpolateCameraOpticalFlow(k > 0 ? &keys[k - 1] : nullptr, keys[k],
+		keys[k + 1], k + 2 < keys.size() ? &keys[k + 2] : nullptr, frameIndex);
+
+	const auto setParameter = [&](const QString &name, const CVector3 &value)
+	{
+		cOneParameter parameter = interpolated->parameters.GetAsOneParameter(name);
+		parameter.Set(value, parameterContainer::valueActual);
+		interpolated->parameters.SetFromOneParameter(name,
+			ApplyAudioAnimation(frameIndex, parameter, name.mid(QString("main_").length()), params));
+	};
+	setParameter(cameraName, result.camera);
+	setParameter(targetName, result.target);
+	if (topIsAnimated) setParameter(topName, result.top);
 }
 
 void cKeyframes::GetInterpolatedFrameAndConsolidate(int index,

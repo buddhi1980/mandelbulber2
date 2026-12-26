@@ -76,6 +76,7 @@ private slots:
 	static void cleanup();
 	void renderExamplesWrapper() const;
 	void exportCameraPath() const;
+	void opticalFlowCameraPath() const;
 	void netrender();
 	void netRenderFileDestination() const;
 	void netRenderFileNameTraversal() const;

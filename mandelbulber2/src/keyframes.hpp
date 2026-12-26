@@ -84,6 +84,10 @@ public:
 		const std::shared_ptr<cParameterContainer> &params);
 
 private:
+	// replaces camera, target and top vector by the ones on the optical flow camera path
+	void InterpolateCamera(int frameIndex, const std::shared_ptr<cParameterContainer> &params,
+		sAnimationFrame *interpolated) const;
+
 	QList<cMorph *> morph;
 	std::vector<int> keyframesIndexesTable;
 	std::vector<int> framesIndexesTable;

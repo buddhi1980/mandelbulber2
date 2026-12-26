@@ -386,6 +386,122 @@ void Test::exportCameraPath() const
 	}
 }
 
+void Test::opticalFlowCameraPath() const
+{
+	// camera path with a steady speed of the image (issue #961)
+	std::shared_ptr<cParameterContainer> testPar(new cParameterContainer);
+	std::shared_ptr<cFractalContainer> testParFractal(new cFractalContainer);
+	testPar->SetContainerName("main");
+	InitParams(testPar);
+	for (int i = 0; i < testParFractal->size(); i++)
+	{
+		testParFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+		InitFractalParams(testParFractal->at(i));
+	}
+
+	struct sKey
+	{
+		CVector3 camera, target, top;
+		int frames;
+	};
+	const auto createKeyframes = [&](const std::vector<sKey> &keys, bool looped)
+	{
+		std::shared_ptr<cKeyframes> keyframes(new cKeyframes());
+		for (const QString &name : {"main_camera", "main_target", "main_camera_top"})
+			keyframes->AddAnimatedParameter(name, testPar, testParFractal);
+		for (const sKey &key : keys)
+		{
+			testPar->Set("camera", key.camera);
+			testPar->Set("target", key.target);
+			testPar->Set("camera_top", key.top);
+			keyframes->AddFrame(testPar, testParFractal, key.frames);
+		}
+		keyframes->SetLooped(looped);
+		keyframes->UpdateFramesIndexesTable();
+		return keyframes;
+	};
+	const auto cameraAt = [&](const std::shared_ptr<cKeyframes> &keyframes, int frameIndex)
+	{
+		const cAnimationFrames::sAnimationFrame frame =
+			keyframes->GetInterpolatedFrame(frameIndex, testPar, testParFractal);
+		return cCameraTarget(frame.parameters.Get<CVector3>("main_camera"),
+			frame.parameters.Get<CVector3>("main_target"),
+			frame.parameters.Get<CVector3>("main_camera_top"));
+	};
+	// movement of the image: shift of the target and zoom, relative to the size of the view
+	const auto imageSpeed = [](const cCameraTarget &a, const cCameraTarget &b)
+	{
+		return std::hypot(
+			2.0 * (b.GetTarget() - a.GetTarget()).Length() / sqrt(a.GetDistance() * b.GetDistance()),
+			log(b.GetDistance() / a.GetDistance()));
+	};
+
+	const CVector3 up(0.0, 0.0, 1.0);
+	const CVector3 detail(0.3, -0.7, 0.2);
+	const CVector3 direction(0.6, -0.8, 0.0);
+	QCOMPARE(testPar->Get<bool>("keyframe_optical_flow_camera"), false);
+	testPar->Set("keyframe_optical_flow_camera", true);
+
+	// from the whole object to a small detail: the speed is the same in all frames
+	const std::shared_ptr<cKeyframes> zoom =
+		createKeyframes({{CVector3(0.0, -6.0, 0.0), CVector3(0.0, 0.0, 0.0), up, 100},
+											{detail + direction * 1e-9, detail, up, 100}},
+			false);
+	const int lastFrame = zoom->GetTotalNumberOfFrames() - 1;
+	QCOMPARE(lastFrame, 100);
+	const double firstSpeed = imageSpeed(cameraAt(zoom, 0), cameraAt(zoom, 1));
+	QVERIFY(firstSpeed > 0.1);
+	for (int i = 1; i < lastFrame; i++)
+	{
+		const double speed = imageSpeed(cameraAt(zoom, i), cameraAt(zoom, i + 1));
+		QVERIFY2(qAbs(speed / firstSpeed - 1.0) < 0.02,
+			qPrintable(QString("frame %1: speed %2, at the start %3").arg(i).arg(speed).arg(firstSpeed)));
+	}
+
+	// without a movement of the target it is an exponential zoom
+	const std::shared_ptr<cKeyframes> straight = createKeyframes(
+		{{detail + direction, detail, up, 10}, {detail + direction * 1e-6, detail, up, 10}}, false);
+	QVERIFY(qAbs(cameraAt(straight, 5).GetDistance() / 1e-3 - 1.0) < 1e-9);
+
+	// path with rotations, more keyframes and different numbers of frames
+	const std::vector<sKey> keys = {{CVector3(0.0, -6.0, 1.0), CVector3(0.0, 0.0, 0.0), up, 20},
+		{detail + direction * 1e-3, detail, CVector3(0.3, 0.0, 1.0), 50},
+		{detail + direction * 2e-3 + CVector3(0.0, 0.0, 1e-3), detail, CVector3(1.0, 0.0, 0.5), 30},
+		{CVector3(4.0, 3.0, 1.0), CVector3(-0.5, 0.2, 0.0), up, 40}};
+	for (const bool looped : {false, true})
+	{
+		const std::shared_ptr<cKeyframes> path = createKeyframes(keys, looped);
+		const int total = path->GetTotalNumberOfFrames();
+		QCOMPARE(total, looped ? 140 : 101);
+		int start = 0;
+		for (const sKey &key : keys)
+		{
+			// the path goes through the keyframes...
+			const cCameraTarget expected(key.camera, key.target, key.top);
+			const cCameraTarget current = cameraAt(path, start);
+			QVERIFY(
+				(current.GetCamera() - expected.GetCamera()).Length() < 1e-9 * expected.GetDistance());
+			QVERIFY((current.GetTopVector() - expected.GetTopVector()).Length() < 1e-9);
+
+			// ... without a jump of the speed
+			if (looped || (start > 0 && start < total - 1))
+			{
+				const cCameraTarget before = cameraAt(path, (start + total - 1) % total);
+				const cCameraTarget after = cameraAt(path, (start + 1) % total);
+				const double speedBefore = imageSpeed(before, current);
+				const double speedAfter = imageSpeed(current, after);
+				QVERIFY2(qAbs(speedAfter / speedBefore - 1.0) < 0.3,
+					qPrintable(QString("looped %1 frame %2: speed %3, then %4")
+							.arg(looped)
+							.arg(start)
+							.arg(speedBefore)
+							.arg(speedAfter)));
+			}
+			start += key.frames;
+		}
+	}
+}
+
 void Test::netrender()
 {
 	if (IsBenchmarking()) return; // no reasonable generic network benchmark
