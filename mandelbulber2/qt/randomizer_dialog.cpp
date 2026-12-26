@@ -1373,11 +1373,11 @@ void cRandomizerDialog::slotCleanUp()
 	*actualParams = *actualParamsCleaned;
 	*actualFractParams = *actualFractParamsCleaned;
 
-	FinishPreparation();
-
 	// refresh actual reference image
 	RefreshReferenceImage();
 	ui->previewwidget_actual->setToolTip(CreateTooltipText(actualListOfChangedParameters));
+
+	FinishPreparation();
 }
 
 void cRandomizerDialog::slotAddToKeyframes()
