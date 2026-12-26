@@ -173,7 +173,7 @@ Real options of `mandelbulber2 --help` (from `src/command_line_interface.cpp`):
 | `-X, --never-delete`, `-C, --no-cli-color`, `--stats`, `--logfilepath F` | headless behavior helpers |
 | `-t, --test`, `-b, --benchmark [N]` | built-in test cases / benchmarks |
 | `--regression-render F`, `--regression-compare BEFORE`, `--regression-shard K/N`, `--regression-once`, `--regression-scenes FILE`, `--regression-list` | statistical image regression tooling for CI |
-| `--help-input`, `--help-examples`, `--help-opencl` | extended help (input lists, example commands, OpenCL device selection) |
+| `--help-input`, `--help-examples`, `--help-opencl` | extended help (input lists, example commands, OpenCL device selection); handled headless, no `$DISPLAY` needed (since PR #1188) |
 | `settings_file` (positional) | `.fract` to load; several files, a folder or a `.fractlist` switch the run to headless queue rendering; `-` reads the whole settings text from stdin |
 
 Example headless OpenCL render:
