@@ -36,8 +36,8 @@
 
 #include <memory>
 
-#include <QTemporaryDir>
 #include <QTextStream>
+#include <QTemporaryDir>
 
 #ifndef NO_QT_MULTIMEDIA_AUDIO
 #include <QAudioDecoder>
