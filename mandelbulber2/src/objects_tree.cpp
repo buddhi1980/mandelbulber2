@@ -171,19 +171,19 @@ void cObjectsTree::SetLockToCamera(
 													 * oldTree.GetParentWorldMatrix(nodeId)
 													 * NodeLocalToWorldMatrix(newTree.nodeDataMap.value(nodeId));
 
-	// parts of the matrix, the same way as in GetNodeDataListForRendering()
+	// parts of the matrix, the rotation is transposed like in NodeLocalToWorldMatrix()
 	const double scale =
 		sqrt(matrix.m11 * matrix.m11 + matrix.m12 * matrix.m12 + matrix.m13 * matrix.m13);
 	if (scale < 1e-300) return;
 	CMatrix33 rotation;
 	rotation.m11 = matrix.m11 / scale;
-	rotation.m12 = matrix.m12 / scale;
-	rotation.m13 = matrix.m13 / scale;
-	rotation.m21 = matrix.m21 / scale;
+	rotation.m12 = matrix.m21 / scale;
+	rotation.m13 = matrix.m31 / scale;
+	rotation.m21 = matrix.m12 / scale;
 	rotation.m22 = matrix.m22 / scale;
-	rotation.m23 = matrix.m23 / scale;
-	rotation.m31 = matrix.m31 / scale;
-	rotation.m32 = matrix.m32 / scale;
+	rotation.m23 = matrix.m32 / scale;
+	rotation.m31 = matrix.m13 / scale;
+	rotation.m32 = matrix.m23 / scale;
 	rotation.m33 = matrix.m33 / scale;
 	params->Set(prefix + "position", CVector3(matrix.m14, matrix.m24, matrix.m34));
 	params->Set(prefix + "rotation", CRotationMatrix(rotation).GetRotation2() * (180.0 / M_PI));
