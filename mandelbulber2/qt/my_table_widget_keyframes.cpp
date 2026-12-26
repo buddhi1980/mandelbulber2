@@ -167,7 +167,16 @@ void MyTableWidgetKeyframes::columnContextMenuRequest(QPoint point) const
 			actionInsertInBetween = menu->addAction(tr("Insert keyframe in between"));
 		}
 
-		actionDeleteFrames = menu->addAction(tr("Delete rendered frames for this keyframe"));
+		// apply the rendered-frames deletion to the whole selection when the clicked
+		// keyframe is part of a multi-column selection (same rule as keyframe deletion)
+		if (keyframesToDelete.size() > 1)
+		{
+			actionDeleteFrames = menu->addAction(tr("Delete rendered frames for selected keyframes"));
+		}
+		else
+		{
+			actionDeleteFrames = menu->addAction(tr("Delete rendered frames for this keyframe"));
+		}
 
 		QAction *selectedItem = menu->exec(horizontalHeader()->viewport()->mapToGlobal(point));
 
@@ -195,8 +204,7 @@ void MyTableWidgetKeyframes::columnContextMenuRequest(QPoint point) const
 			}
 			else if (selectedItem == actionDeleteFrames)
 			{
-				gKeyframeAnimation->DeleteRenderedFramesForKeyframe(
-					column - cKeyframeAnimation::reservedColumns);
+				gKeyframeAnimation->DeleteRenderedFramesForKeyframes(keyframesToDelete);
 			}
 		}
 	}

@@ -152,7 +152,15 @@ geometry (constants in [`animation_keyframes.hpp`](../../mandelbulber2/src/anima
 Context-menu operations on cells/columns (`my_table_widget_keyframes.cpp`):
 **Render this keyframe**, **Interpolate next keyframes** (`InterpolateForward`), **Copy value to all
 keyframes** (`CopyToAllKeyframes`), and **Multiply/Increase values** for a multi-cell selection
-(`ModifyValueInCells`, `modifyModeMultiply`/`modifyModeIncrease`). Keyframe lifecycle: `slotAddKeyframe`
+(`ModifyValueInCells`, `modifyModeMultiply`/`modifyModeIncrease`). **Delete rendered frames for
+this/selected keyframe(s)** (`cKeyframeAnimation::DeleteRenderedFramesForKeyframes`) removes the
+image files of every selected keyframe column from `anim_keyframe_dir`: each keyframe owns the
+global frame range `[GetFrameIndexForKeyframe(k), GetFrameIndexForKeyframe(k+1)-1]` (its own frame
+plus its sub-frames, excluding the next key's frame; the last keyframe has no range and is
+skipped). Contiguous selections are merged into single ranges, one confirmation dialog lists all
+ranges, and `cAnimationFrames::WipeFramesFromFolder(folder, start, end)` deletes `frame_*.png` and
+the alpha/zbuffer/normal/specular variants per frame index (issue #882; multi-column support
+reuses `GetSelectedKeyframes()`, the same selection rule as "Delete selected keyframes"). Keyframe lifecycle: `slotAddKeyframe`
 (appends), `slotInsertKeyframe` / `InsertKeyframeInBetween`, `slotDeleteKeyframe` /
 `DeleteKeyframes` (sorted high→low so indices stay valid), `DeleteFramesFrom` / `DeleteFramesTo`.
 Adding a key captures the current settings into a new `sAnimationFrame` (`NewKeyframe` →

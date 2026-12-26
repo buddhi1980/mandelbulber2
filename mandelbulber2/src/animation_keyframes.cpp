@@ -2315,32 +2315,82 @@ void cKeyframeAnimation::InsertKeyframeInBetween(int index)
 	}
 }
 
-void cKeyframeAnimation::DeleteRenderedFramesForKeyframe(int keyframeIndex)
+// Deletes the rendered frame image files belonging to all given keyframes. Each keyframe
+// owns the frames from its own index up to the frame before the next keyframe; the last
+// keyframe has no following segment and is skipped (same as the old single-keyframe
+// behaviour). Contiguous keyframes are merged into single frame ranges so the user gets
+// one confirmation dialog listing all affected ranges.
+void cKeyframeAnimation::DeleteRenderedFramesForKeyframes(const QList<int> &keyframeIndexes)
 {
-	if (keyframeIndex < keyframes->GetNumberOfFrames() - 1)
+	const int numberOfKeyframes = keyframes->GetNumberOfFrames();
+
+	QList<int> sortedIndexes = keyframeIndexes;
+	std::sort(sortedIndexes.begin(), sortedIndexes.end());
+
+	// build sorted, non-overlapping [start, end] frame ranges
+	QList<QPair<int, int>> ranges;
+	for (const int keyframeIndex : sortedIndexes)
 	{
-		int startFrame = keyframes->GetFrameIndexForKeyframe(keyframeIndex);
-		int endFrame = keyframes->GetFrameIndexForKeyframe(keyframeIndex + 1) - 1;
-
-		SynchronizeInterfaceWindow(
-			ui->scrollAreaWidgetContents_keyframeAnimationParameters, params, qInterface::read);
-
-		QString folder = params->Get<QString>("anim_keyframe_dir");
-
-		const QMessageBox::StandardButton reply = QMessageBox::question(
-			mainInterface->mainWindow->GetCentralWidget(), QObject::tr("Deleting rendered frames"),
-			QObject::tr("This will delete rendered frames from %1 to %2\n"
-									"in the image folder.\n"
-									"%3\n"
-									"Proceed?")
-				.arg(startFrame)
-				.arg(endFrame)
-				.arg(folder),
-			QMessageBox::Yes | QMessageBox::No);
-
-		if (reply == QMessageBox::Yes)
+		if (keyframeIndex < 0 || keyframeIndex >= numberOfKeyframes - 1) continue;
+		const int startFrame = keyframes->GetFrameIndexForKeyframe(keyframeIndex);
+		const int endFrame = keyframes->GetFrameIndexForKeyframe(keyframeIndex + 1) - 1;
+		if (!ranges.isEmpty() && startFrame <= ranges.last().second + 1)
 		{
-			cAnimationFrames::WipeFramesFromFolder(folder, startFrame, endFrame);
+			// adjacent or overlapping segment - extend the previous range instead of adding a new one
+			ranges.last().second = qMax(ranges.last().second, endFrame);
+		}
+		else
+		{
+			ranges.append(qMakePair(startFrame, endFrame));
+		}
+	}
+
+	if (ranges.isEmpty()) return;
+
+	SynchronizeInterfaceWindow(
+		ui->scrollAreaWidgetContents_keyframeAnimationParameters, params, qInterface::read);
+
+	QString folder = params->Get<QString>("anim_keyframe_dir");
+
+	QString message;
+	if (ranges.size() == 1)
+	{
+		// keep the original wording for the single-range case (already translated)
+		message = QObject::tr(
+			"This will delete rendered frames from %1 to %2\n"
+			"in the image folder.\n"
+			"%3\n"
+			"Proceed?")
+								.arg(ranges.first().first)
+								.arg(ranges.first().second)
+								.arg(folder);
+	}
+	else
+	{
+		QString rangesText;
+		for (const QPair<int, int> &range : ranges)
+		{
+			if (!rangesText.isEmpty()) rangesText += ", ";
+			rangesText += QString("%1-%2").arg(range.first).arg(range.second);
+		}
+		message = QObject::tr(
+			"This will delete rendered frames from these ranges:\n%1\n"
+			"in the image folder.\n"
+			"%2\n"
+			"Proceed?")
+								.arg(rangesText)
+								.arg(folder);
+	}
+
+	const QMessageBox::StandardButton reply =
+		QMessageBox::question(mainInterface->mainWindow->GetCentralWidget(),
+			QObject::tr("Deleting rendered frames"), message, QMessageBox::Yes | QMessageBox::No);
+
+	if (reply == QMessageBox::Yes)
+	{
+		for (const QPair<int, int> &range : ranges)
+		{
+			cAnimationFrames::WipeFramesFromFolder(folder, range.first, range.second);
 		}
 	}
 }

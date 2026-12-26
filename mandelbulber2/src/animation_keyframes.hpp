@@ -115,7 +115,9 @@ public:
 	void UpdateActualCameraPosition(const CVector3 &cameraPosition);
 	void SetNetRenderStartingFrames(const QVector<int> &startingFrames);
 	void InsertKeyframeInBetween(int index);
-	void DeleteRenderedFramesForKeyframe(int keyframeInxed);
+	// deletes rendered frame files belonging to all given keyframes (indexes in the
+	// keyframe list); contiguous keyframes are merged into single frame ranges
+	void DeleteRenderedFramesForKeyframes(const QList<int> &keyframeIndexes);
 	void CopyToAllKeyframes(int row, int column);
 	void ModifyValueInCells(const QList<QTableWidgetItem *> &selectedItemsList, enumModifyMode mode);
 	void AddAnimatedParameter(
