@@ -55,7 +55,7 @@ From `src/initparameters.cpp` L217-225 (keys used verbatim in `.fract` files):
 | `ambient_occlusion_fast_tune` | 1.0 | 1e-5..1e5 | Darkening scale in fast mode (`params->ambientOcclusionFastTune`) |
 | `ambient_occlusion_color` | white | sRGB | Tint of the AO contribution (all modes) |
 | `SSAO_random_mode` | false | - | Stochastic angles/radii for SSAO |
-| `ao_light_map_rotation` (x/y/z) | 0.0 | -180..180 | Rotation of the light-map coordinate system |
+| `ao_light_map_rotation` | `(0, 0, 0)` | -180..180 per axis | Rotation of the light-map coordinate system. Registered as a **`CVector3`** (`addParam(CVector3, …, morphAkimaAngle)`, `src/initparameters.cpp`), matching the three UI spin boxes (`spinboxd3_ao_light_map_rotation_x/y/z`, `qt/dock_effects.ui`) and the `Get<CVector3>` read in `src/fractparams.cpp`. All three axes now survive a save/load cycle. This 3-axis fix was PR #1160 (issue #763), now merged. The rotated hemisphere directions are pre-computed on CPU in `cRenderWorker::PrepareAOVectors()` and uploaded to the GPU, so the fix affects the OpenCL light-map render too even though no `.cl` file changed |
 | `file_lightmap` | `textures/lightmap.jpg` | - | AO light map used by multiple-rays mode |
 
 There is **no** explicit AO "distance" or "self-shadowing" parameter: the march range is
@@ -151,6 +151,19 @@ gated by checkboxes (`src/shader_global_illumination.cpp`, GPU `shader_global_il
   `render_worker.cpp` L366-368, L517) and can be exported with `gi_channel_enabled`
   (+ `gi_channel_quality`, `gi_channel_postfix "_gi"`, `src/initparameters.cpp` L585-617;
   content type `IMAGE_CONTENT_GLOBAL_ILLUMINATION` in the image savers).
+- **AO output channel (PR #1162, merged 2026-12-25 as 1b76ffa4e).** The PR adds
+  `ao_channel_enabled/quality/postfix` and content type `IMAGE_CONTENT_AMBIENT_OCCLUSION`,
+  capturing the raw AO factor before the `ambient_occlusion` intensity and
+  `ambient_occlusion_color` multipliers: taken in `ObjectShader` for fast/multi-ray modes
+  (CPU `shader_object.cpp`, GPU `shader_object.cl`), written by the SSAO post pass in
+  screen-space mode (`ssao_worker.cpp`, `opencl_engine_render_ssao.cpp`; background pixels
+  forced to 1.0), averaged over AA/MC repeats like the GI channel. Note when inspecting
+  the result: in multiple-rays mode the "raw" AO is already **tinted by the light map**
+  (`AOVectorsAround[].color` sampled from `file_lightmap`, default `textures/lightmap.jpg`
+  - see `PrepareAOVectors`), so the channel is colored, not grayscale; fast and
+  screen-space modes produce neutral channels. Verified on Linux CPU and OpenCL: the main
+  image is unchanged within run-to-run noise, the GPU channel matches the CPU one
+  (correlation ~1.0), all-1.0 when AO is disabled.
 
 ## GI-adjacent approximations
 

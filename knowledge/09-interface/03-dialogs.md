@@ -40,12 +40,22 @@ Algorithm (verified in `qt/settings_cleaner.cpp`):
 1. renders a reference preview twice with the same settings - the difference defines the render's
    own noise (`cImage::VisualCompare`) and is the accept/reject threshold (1.5× noise);
 2. collects all `paramStandard` parameters whose value differs from default, minus a hardcoded
-   exception list (image size, antialiasing, `N`, `detail_level`, camera derived values, flight /
-   keyframe / voxel prefixes, `mat*_is_defined`, texture animations, ...);
+   exception list in the shared helper `isParameterExcluded()` (applied to the main container and
+   to the fractal/node containers both - this is what protects per-slot `formula_maxiter`); it
+   covers: image size, antialiasing, `N`, `detail_level`, DE-quality settings (`DE_factor`,
+   `DE_thresh`, `constant_DE_threshold`), the whole advanced-quality group (`advanced_quality`,
+   `*_marching_step`, `detail_size_*`, `deltade_relative_delta`, `max_raymarching_steps`), MC
+   denoiser (`MC_denoiser_*`), `saturation`, DoF (`DOF_enabled`, `DOF_samples/_min_samples/_max_noise/
+   _monte_carlo/_radius/_focus`), `background_3_colors_enable`, camera derived values, flight /
+   keyframe / voxel prefixes, `mat*_is_defined`, texture animations, ...;
 3. for each candidate: set it back to default, re-render the small preview, and additionally
    check the camera-to-surface distance (`GetDistanceForPoint` must not move >10%) - if the image
    or the distance changed, the value is restored, otherwise the parameter stays defaulted and is
    listed in the dialog's `listWidget` as `container_parameterName: old -> default`;
+   since #1157 this runs in **repeated passes** (at most 4): the parameters kept in one pass are
+   re-tested in the next, so resetting an enable flag in an earlier pass lets a now-irrelevant
+   sub-parameter be defaulted in a later pass, and one run reaches the final result. The progress
+   bar shows "Pass N"; Stop ends the loop;
 4. OK copies the cleaned containers into the global ones; double-clicking a list entry puts that
    single parameter back.
 
@@ -74,6 +84,13 @@ skipped; if a *group* itself is picked it is enabled and one child is randomized
 `RandomizeOneParameter` draws within the parameter's min/max/step from `cOneParameter` defaults.
 Quality knobs: `randomizer_preview_size` / `randomizer_preview_quality` app parameters.
 
+Dialog sizing (PR #1168, merged): the grid of 13 fixed-size `cThumbnailWidget` previews sets
+the dialog's ~1032x963 minimum, which overflows small laptop screens. `cRandomizerDialog::FitPreviewsToScreen()`
+runs once before the previews are created and shrinks the preview size (4:3 kept, >= 32 px tall) until
+the dialog's minimum fits the available screen area minus the title bar; on large screens nothing changes.
+An earlier fix (#1123) was reverted (#1165) because it only capped the window - previews grew back after
+move/resize.
+
 After each preview renders (`slotPreviewRendered`), the version is compared with the original,
 with the "empty sky" reference and with the other versions, using `cImage::VisualCompare` against
 the measured reference noise; if too similar (or the camera ended inside geometry -
@@ -94,7 +111,7 @@ Options in the panel (each widget is an automated widget bound to a parameter):
 
 | Group | Widgets |
 | --- | --- |
-| Optional channels | enable checkboxes + quality combos + filename postfixes for: color, alpha, zbuffer, normal, normalWorld, specular, diffuse, world, shadow, GI, not-denoised, without-DOF (`ImageFileSave::ImageChannelNames()`); "save channels in separate folders"; quality = 8/16/32 bit (`enumImageChannelQualityType`) |
+| Optional channels | enable checkboxes + quality combos + filename postfixes for: color, alpha, zbuffer, normal, normalWorld, specular, diffuse, world, shadow, GI, not-denoised, without-DOF, AO (`ImageFileSave::ImageChannelNames()`); "save channels in separate folders"; quality = 8/16/32 bit (`enumImageChannelQualityType`) |
 | Z-buffer | invert, logarithmic, constant-range with min/max depth |
 | Extra | append alpha PNG/JXL, linear color space, alpha enabled |
 | JPEG | quality (`jpeg_quality`) |
@@ -150,15 +167,16 @@ colors, random colors+positions, brightness ±, saturation ±, invert (icons
 `gradient_color_N` style parameters (see
 [../06-visual-effects/01-coloring.md](../06-visual-effects/01-coloring.md)).
 
-## Light sources manager — `qt/light_sources_manager.*` (`cLightSourcesManager`)
+## Light sources — managed as objects-tree nodes (since 2.36)
 
-Widget used in the Effects dock area: a `MyTabWidgetWithCheckboxes` with one tab per light
-(each tab hosts a `cLightWidget`/`light_editor` panel), plus New / Duplicate / Delete / Place
-buttons and a "show wireframe lights" checkbox (`show_wireframe_lights`). "Place" just selects
-the matching "Place light #N" entry in the mouse-click-function combo, switching the main image
-into click-to-place mode (`slotButtonPlaceLight`, L291; drag placement handled in
-`cManipulations::LightDragLeftButton`, see [../07-camera/02-navigation.md](../07-camera/02-navigation.md)).
-Random lights configuration lives in `cDockEffects`. Cross-link:
+The former `cLightSourcesManager` widget (`qt/light_sources_manager.*`) is **removed**. Each light
+source is now a `light` node in the objects tree (`cObjectsTreeWidget`, see
+[../04-objects/01-object-tree.md](../04-objects/01-object-tree.md)); the Effects dock keeps only the
+global / random-lights / fake-lights controls. Selecting a light node shows a `cLightEditor`
+(`SetPlacementMode(true)` - node owns the placement unless the restored camera-relative or
+absolute-target-point switches are set) below the tree; the "Place light #N" click mode and the wireframe overlay
+(`show_wireframe_lights`, now driven by the tree's combined wire-frame checkbox) still work.
+Random lights configuration remains in `cDockEffects`. Cross-link:
 [../06-visual-effects/02-lights.md](../06-visual-effects/02-lights.md).
 
 ## Material manager and editor — `qt/material_manager_view.*`, `qt/material_editor.*`

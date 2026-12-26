@@ -38,6 +38,7 @@
 
 #include "settings.hpp"
 
+#include <QHash>
 #include <QSet>
 #include <QString>
 #include <QStringList>
@@ -52,7 +53,239 @@
 #include "object_node_type.h"
 #include "objects_tree_migrator.hpp"
 #include "projection_3d.hpp"
+#include "system_data.hpp"
 #include "write_log.hpp"
+
+// ============================================================================
+// Pure legacy value converters (checklist F3.1)
+//
+// Extracted from Compatibility()/Compatibility2() so the plain-parameter import
+// and the deferred [keyframes]/[frames] decode (variant C2) share one source of
+// truth for every value transformation. Each function is side-effect free: it
+// takes the old value (and explicit context) and returns the new value. The
+// eAnimValueConv -> function mapping consumed by the animation pass is below.
+// ============================================================================
+
+namespace legacyValueConv
+{
+// pre-2.21: the "fov" parameter stored a tangent-style factor; convert to degrees
+// (the magic 53.13 value means "default" and maps to 1.0 first)
+inline double ConvertFovLegacy(double fov, params::enumPerspectiveType perspectiveType)
+{
+	if (fov == 53.13) fov = 1.0;
+	switch (perspectiveType)
+	{
+		case params::perspThreePoint: return atan(fov / 2.0) * 360.0 / M_PI;
+		case params::perspFishEye:
+		case params::perspFishEyeCut: return fov * 180.0;
+		case params::perspEquirectangular: return fov * 360.0;
+	}
+	return fov;
+}
+
+// pre-2.25: aux light intensity was scaled by factor 4
+inline double ConvertLightIntensityLegacy(double intensity)
+{
+	return intensity / 4.0;
+}
+
+// pre-2.25: aux light size was halved
+inline double ConvertLightSizeLegacy(double size)
+{
+	return size * 2.0;
+}
+
+// pre-2.25: volumetric visibility was relative to the (already converted) intensity
+inline double RenormalizeVolumetricVisibility(double visibility, double convertedIntensity)
+{
+	return visibility / convertedIntensity;
+}
+
+// pre-2.28: light1 intensity included the iteration fog brightness boost
+inline double ScaleLight1ByFogBoost(double intensity, double boost)
+{
+	return intensity / boost;
+}
+
+// pre-2.19: flat color palette string -> "position color" gradient pairs
+inline QString ConvertPaletteToGradient(const QString &paletteValue)
+{
+	QStringList split = paletteValue.split(" ");
+	int numberOfColors = split.size();
+	// Skip trailing invalid color entries
+	if (split.last().size() < 6) numberOfColors -= 1;
+
+	double step = 1.0 / numberOfColors;
+	QString newValue;
+	for (int i = 0; i < numberOfColors; i++)
+	{
+		int pos = int(i * step * 10000.0);
+		if (i > 0) newValue += " ";
+		newValue += QString("%1 %2").arg(pos).arg(split[i]);
+	}
+	return newValue;
+}
+
+// number of colors in a stored gradient string ("pos color pos color ...")
+inline int PaletteSizeFromGradient(const QString &gradient)
+{
+	return gradient.split(" ").size() / 2;
+}
+
+// pre-2.19: palette offset/speed were relative to the palette color count
+inline double ScalePaletteOffset(double offset, int paletteSize)
+{
+	return offset / paletteSize;
+}
+inline double ScalePaletteSpeed(double speed, int paletteSize)
+{
+	return speed * 10.0 / paletteSize;
+}
+
+// pre-2.09: delta_DE_function encoding swapped values 0 and 2
+inline int SwapDeltaDEFunction(int value)
+{
+	if (value == 0) return 2;
+	if (value == 2) return 0;
+	return value;
+}
+
+// pre-2.07: all non-linear DE functions became the logarithmic one
+inline int NormalizeDEFunction(int value)
+{
+	if (fractal::enumDEFunctionType(value) != fractal::linearDEFunction)
+	{
+		return int(fractal::logarithmicDEFunction);
+	}
+	return value;
+}
+
+// pre-2.05: scalar fractal_constant_factor tripled into a vector value string
+inline QString TripletFromScalar(const QString &value)
+{
+	return value + " " + value + " " + value;
+}
+
+// pre-2.13: water amplitude was absolute; the new parameter is relative to length
+inline double WaterRelativeAmplitude(double amplitude, double length)
+{
+	return amplitude / length;
+}
+
+// pre-2.28: the single-color bool flag became a coloring type enum
+inline QString RandomLightsColoringType(const QString &value)
+{
+	return value.contains("true") ? QString("single") : value;
+}
+} // namespace legacyValueConv
+
+/**
+ * Apply a journal-declared value converter to a raw [keyframes]/[frames] cell string.
+ * Called by the deferred animation decode (F4) before the cell is parsed into its
+ * parameter type. ctx.baseline points at the post-migration main container (source of
+ * constants like fov perspective type, fog boost, gradient size, water length);
+ * rowValues carries already-converted numeric cell values of the current row keyed by
+ * destination full parameter name (for interdependent converters such as the
+ * volumetric visibility renormalization which needs the row's light intensity).
+ */
+QString cSettings::ApplyLegacyAnimValue(eAnimValueConv conv, const QString &cell,
+	const sAnimTarget &target, const cParameterContainer &baseline,
+	const QHash<QString, double> &rowValues) const
+{
+	using namespace legacyValueConv;
+
+	if (cell.isEmpty() || conv == eAnimValueConv::identity)
+	{
+		return cell;
+	}
+
+	const double v = systemData.locale.toDouble(everyLocaleDouble(cell));
+	switch (conv)
+	{
+		case eAnimValueConv::identity: return cell;
+		case eAnimValueConv::vector3ToScalarX:
+			// the reduction of a merged _x/_y/_z group onto the scalar .x is performed by
+			// the animation section decoder when it assembles the destination track
+			return cell;
+		case eAnimValueConv::fovLegacyToDegrees:
+		{
+			params::enumPerspectiveType perspectiveType =
+				params::enumPerspectiveType(baseline.Get<int>("perspective_type"));
+			return everyLocaleDouble(QString::number(ConvertFovLegacy(v, perspectiveType), 'f', 12));
+		}
+		case eAnimValueConv::lightIntensityLegacy:
+			return everyLocaleDouble(QString::number(ConvertLightIntensityLegacy(v), 'f', 12));
+		case eAnimValueConv::lightSizeLegacy:
+			return everyLocaleDouble(QString::number(ConvertLightSizeLegacy(v), 'f', 12));
+		case eAnimValueConv::volumetricVisibilityRenorm:
+		{
+			// the divisor is the same row's converted lightN_intensity, falling back to
+			// the baseline value when intensity is not animated
+			QString intensityName = target.parameterName.section('_', 1, 1);
+			intensityName.prepend("light");
+			intensityName += "_intensity";
+			intensityName.prepend(target.containerName + "_");
+			double intensity = baseline.Get<double>(intensityName);
+			if (rowValues.contains(intensityName))
+			{
+				intensity = rowValues.value(intensityName);
+			}
+			return everyLocaleDouble(
+				QString::number(RenormalizeVolumetricVisibility(v, intensity), 'f', 12));
+		}
+		case eAnimValueConv::light1IntensityByFogBoost:
+		{
+			if (!baseline.Get<bool>("iteration_fog_enable"))
+			{
+				return cell;
+			}
+			return everyLocaleDouble(QString::number(
+				ScaleLight1ByFogBoost(v, baseline.Get<double>("iteration_fog_brightness_boost")), 'f', 12));
+		}
+		case eAnimValueConv::paletteToGradientString: return ConvertPaletteToGradient(cell);
+		case eAnimValueConv::paletteOffsetLegacy:
+		{
+			// decision D-011 (F3.4): palette size comes from the baseline gradient
+			QString gradientName = target.parameterName;
+			gradientName.replace("coloring_palette_offset", "surface_color_gradient");
+			int paletteSize = PaletteSizeFromGradient(baseline.Get<QString>(gradientName));
+			if (paletteSize < 1) paletteSize = 1;
+			return everyLocaleDouble(QString::number(ScalePaletteOffset(v, paletteSize), 'f', 12));
+		}
+		case eAnimValueConv::paletteSpeedLegacy:
+		{
+			QString gradientName = target.parameterName;
+			gradientName.replace("coloring_speed", "surface_color_gradient");
+			int paletteSize = PaletteSizeFromGradient(baseline.Get<QString>(gradientName));
+			if (paletteSize < 1) paletteSize = 1;
+			return everyLocaleDouble(QString::number(ScalePaletteSpeed(v, paletteSize), 'f', 12));
+		}
+		case eAnimValueConv::deltaDEFunctionSwap: return QString::number(SwapDeltaDEFunction(int(v)));
+		case eAnimValueConv::deltaDEFunctionNormalize:
+			return QString::number(NormalizeDEFunction(int(v)));
+		case eAnimValueConv::constantFactorScalarToTriplet: return TripletFromScalar(cell);
+		case eAnimValueConv::randomLightsColorType: return RandomLightsColoringType(cell);
+		case eAnimValueConv::waterRelativeAmplitude:
+		{
+			// target name pattern: primitive_water_N_relative_amplitude; the old cell held
+			// the absolute amplitude, divided at import by the same primitive's length
+			QString lengthParam = target.parameterName;
+			lengthParam.replace("relative_amplitude", "length");
+			const QString lengthFull = target.containerName + "_" + lengthParam;
+			double length = baseline.Get<double>(lengthParam);
+			if (rowValues.contains(lengthFull))
+			{
+				length = rowValues.value(lengthFull);
+			}
+			if (length == 0.0)
+			{
+				return cell;
+			}
+			return everyLocaleDouble(QString::number(WaterRelativeAmplitude(v, length), 'f', 12));
+		}
+	}
+	return cell;
+}
 
 /**
  * Compatibility handler for settings files older than v2.25.
@@ -125,8 +358,8 @@ void cSettings::Compatibility(QString &name, QString &value) const
 	{
 		if (name == QString("fractal_constant_factor"))
 		{
-			QString newValue = value + " " + value + " " + value;
-			value = newValue;
+			// scalar -> vector value migration (pure function shared with the animation pass)
+			value = legacyValueConv::TripletFromScalar(value);
 		}
 	}
 
@@ -182,13 +415,10 @@ void cSettings::Compatibility(QString &name, QString &value) const
 	{
 		if (name == QString("delta_DE_function"))
 		{
-			if (value == QString("0"))
+			// strictly the 0/2 tokens swap (same as the historical string compare)
+			if (value == QString("0") || value == QString("2"))
 			{
-				value = "2";
-			}
-			else if (value == QString("2"))
-			{
-				value = "0";
+				value = QString::number(legacyValueConv::SwapDeltaDEFunction(value.toInt()));
 			}
 		}
 	}
@@ -215,21 +445,8 @@ void cSettings::Compatibility(QString &name, QString &value) const
 		{
 			name.replace("surface_color_palette", "surface_color_gradient");
 
-			QStringList split = value.split(" ");
-			int numberOfColors = split.size();
-
-			// Skip trailing invalid color entries
-			if (split.last().size() < 6) numberOfColors -= 1;
-
-			double step = 1.0 / numberOfColors;
-			QString newValue;
-			for (int i = 0; i < numberOfColors; i++)
-			{
-				int pos = int(i * step * 10000.0);
-				if (i > 0) newValue += " ";
-				newValue += QString("%1 %2").arg(pos).arg(split[i]);
-			}
-			value = newValue;
+			// flat palette -> gradient string (pure function shared with the animation pass)
+			value = legacyValueConv::ConvertPaletteToGradient(value);
 		}
 
 		if (name.contains("luminosity_color_thesame"))
@@ -312,10 +529,8 @@ void cSettings::Compatibility(QString &name, QString &value) const
 		if (name == QString("random_lights_one_color_enable"))
 		{
 			name = QString("random_lights_coloring_type");
-			if (value.contains("true"))
-			{
-				value = QString("single");
-			}
+			// bool -> enum value mapping shared with the animation pass
+			value = legacyValueConv::RandomLightsColoringType(value);
 		}
 	}
 }
@@ -331,9 +546,8 @@ void cSettings::Compatibility2(
 	// === v2.06: normalize DE function, enable IFS rotation ===
 	if (fileVersion <= 2.06)
 	{
-		if (fractal::enumDEFunctionType(par->Get<int>("delta_DE_function"))
-				!= fractal::linearDEFunction)
-			par->Set("delta_DE_function", int(fractal::logarithmicDEFunction));
+		par->Set("delta_DE_function",
+			legacyValueConv::NormalizeDEFunction(par->Get<int>("delta_DE_function")));
 
 		if (fract)
 		{
@@ -385,10 +599,11 @@ void cSettings::Compatibility2(
 		{
 			if (listOfLoadedPrimitives[i].contains("primitive_water"))
 			{
-				double relativeAmplitude =
-					par->Get<double>(listOfLoadedPrimitives[i] + "_relative_amplitude")
-					/ par->Get<double>(listOfLoadedPrimitives[i] + "_length");
-				par->Set(listOfLoadedPrimitives[i] + "_relative_amplitude", relativeAmplitude);
+				// absolute amplitude -> relative (length from the same primitive)
+				par->Set(listOfLoadedPrimitives[i] + "_relative_amplitude",
+					legacyValueConv::WaterRelativeAmplitude(
+						par->Get<double>(listOfLoadedPrimitives[i] + "_relative_amplitude"),
+						par->Get<double>(listOfLoadedPrimitives[i] + "_length")));
 			}
 		}
 	}
@@ -412,10 +627,13 @@ void cSettings::Compatibility2(
 			QString coloringOffsetParameter = mat + "_coloring_palette_offset";
 			QString colorPaletteParameter = mat + "_surface_color_gradient";
 			QString coloringSpeedParameter = mat + "_coloring_speed";
-			int paletteSize = par->Get<QString>(colorPaletteParameter).split(" ").size() / 2;
-			par->Set(coloringOffsetParameter, par->Get<double>(coloringOffsetParameter) / paletteSize);
-			par->Set(
-				coloringSpeedParameter, par->Get<double>(coloringSpeedParameter) * 10.0 / paletteSize);
+			// rescaling by the gradient color count moved to the shared pure functions
+			const int paletteSize =
+				legacyValueConv::PaletteSizeFromGradient(par->Get<QString>(colorPaletteParameter));
+			par->Set(coloringOffsetParameter, legacyValueConv::ScalePaletteOffset(
+																					par->Get<double>(coloringOffsetParameter), paletteSize));
+			par->Set(coloringSpeedParameter,
+				legacyValueConv::ScalePaletteSpeed(par->Get<double>(coloringSpeedParameter), paletteSize));
 
 			if (par->Get<bool>(mat + "_luminosity_gradient_enable"))
 				par->Set(mat + "_luminosity_gradient", par->Get<QString>(mat + "_surface_color_gradient"));
@@ -444,18 +662,8 @@ void cSettings::Compatibility2(
 	{
 		params::enumPerspectiveType perspectiveType =
 			params::enumPerspectiveType(par->Get<int>("perspective_type"));
-		double fov = par->Get<double>("fov");
-		if (fov == 53.13) fov = 1.0;
-
-		double fovDegrees = 0.0;
-		switch (perspectiveType)
-		{
-			case params::perspThreePoint: fovDegrees = atan(fov / 2.0) * 360.0 / M_PI; break;
-			case params::perspFishEye:
-			case params::perspFishEyeCut: fovDegrees = fov * 180.0; break;
-			case params::perspEquirectangular: fovDegrees = fov * 360.0; break;
-		}
-		par->Set("fov", fovDegrees);
+		// conversion body moved to the shared pure function (used by the animation pass too)
+		par->Set("fov", legacyValueConv::ConvertFovLegacy(par->Get<double>("fov"), perspectiveType));
 	}
 
 	// === v2.22: enable IFS edge if non-zero ===
@@ -515,18 +723,21 @@ void cSettings::Compatibility2(
 				if (!par->isDefaultValue(QString("light%1_intensity").arg(i)))
 				{
 					par->Set(QString("light%1_intensity").arg(i),
-						par->Get<double>(QString("light%1_intensity").arg(i)) / 4.0);
+						legacyValueConv::ConvertLightIntensityLegacy(
+							par->Get<double>(QString("light%1_intensity").arg(i))));
 				}
 				if (!par->isDefaultValue(QString("light%1_size").arg(i)))
 				{
 					par->Set(
-						QString("light%1_size").arg(i), par->Get<double>(QString("light%1_size").arg(i)) * 2.0);
+						QString("light%1_size").arg(i), legacyValueConv::ConvertLightSizeLegacy(
+																							par->Get<double>(QString("light%1_size").arg(i))));
 				}
 				if (par->Get<double>(QString("light%1_volumetric").arg(i)))
 				{
 					par->Set(QString("light%1_volumetric_visibility").arg(i),
-						par->Get<double>(QString("light%1_volumetric_visibility").arg(i))
-							/ par->Get<double>(QString("light%1_intensity").arg(i)));
+						legacyValueConv::RenormalizeVolumetricVisibility(
+							par->Get<double>(QString("light%1_volumetric_visibility").arg(i)),
+							par->Get<double>(QString("light%1_intensity").arg(i))));
 				}
 				par->Set(QString("light%1_penetrating").arg(i), par->Get<bool>("light1_penetrating"));
 				par->Set(QString("light%1_cast_shadows").arg(i), par->Get<bool>("light1_cast_shadows"));
@@ -552,9 +763,9 @@ void cSettings::Compatibility2(
 		{
 			if (par->Get<bool>("iteration_fog_enable"))
 			{
-				double iterFogBoost = par->Get<double>("iteration_fog_brightness_boost");
 				par->Set(cLight::Name("intensity", 1),
-					par->Get<double>(cLight::Name("intensity", 1)) / iterFogBoost);
+					legacyValueConv::ScaleLight1ByFogBoost(par->Get<double>(cLight::Name("intensity", 1)),
+						par->Get<double>("iteration_fog_brightness_boost")));
 			}
 		}
 	}
@@ -585,43 +796,175 @@ void cSettings::Compatibility2(
 			cObjectsTreeMigrator migrator(sLegacyMigrationContext(settingsText, fileVersion));
 			migrator.MigrateToObjectsTree(par, fract, nextGroupObjectId);
 			cObjectsTreeMigrator::FlattenBooleanAddGroups(par, nextGroupObjectId);
+			// keep the structural mapping journal for the deferred animation section
+			// decode (variant C2): [keyframes]/[frames] columns are re-targeted with it
+			migrationJournal = migrator.GetParamMoves();
+			// diagnostic dump (log file level 2): used by the F2.6 journal validation
+			migrator.DumpParamMoves();
 		}
 		cObjectsTreeMigrator::DeleteTemporaryLegacyPrimitiveTransformParams(par);
 		cObjectsTreeMigrator::DeleteTemporaryLegacyPrimitiveNodeParams(par);
 	}
-}
 
-struct sLegacyAnimMap
-{
-	const char *prefix;
-	const char *baseName;
-};
-
-static const sLegacyAnimMap gLegacyAnimPrefixes[] = {
-	{"main_formula_weight_", "formula_weight"},
-	{"main_formula_iterations_", "formula_iterations"},
-	{"dont_add_c_constant_", "dont_add_c_constant"},
-	{"fractal_constant_factor_", "fractal_constant_factor"},
-	{"julia_mode_", "julia_mode"},
-	{"julia_c_", "julia_c"},
-};
-
-QString cSettings::ConvertLegacyAnimationParamName(const QString &oldName)
-{
-	// Convert legacy animation parameter names to new format (fileVersion < 2.35)
-	// Mirrors MigrateLegacyParamsToFractal() in Compatibility2()
-	// Pattern: oldName_N -> fractalN_newName
-	for (const auto &entry : gLegacyAnimPrefixes)
+	// === v2.36: light sources become objects-tree nodes ===
+	// Files <= 2.35 keep lights only in lightN_* parameters; create the corresponding
+	// light nodes (identity transform, objectId = light number) for every defined light
+	// that does not have one yet. Runs after the <2.35 tree migration and before the
+	// deferred [keyframes]/[frames] decode. Files written by the current dev tree
+	// (>= 2.36) already carry the nodes; dev-stage files without them are unsupported
+	// by design (lights without nodes are ignored by cLights::Set).
+	if (fileVersion < 2.36)
 	{
-		QString prefix = entry.prefix;
-		if (oldName.startsWith(prefix))
+		cObjectsTreeMigrator::CreateLightNodesForLegacyLights(par);
+	}
+
+	// === animation journal: value-conversion self-mappings (checklist F3.5/F4.3) ===
+	// Parameters which keep their container but whose VALUES were converted in the
+	// branches above get a mapping record with the converter id, so the deferred
+	// animation decode applies exactly the same conversion to the keyframe cells.
+	if (fileVersion < 2.35)
+	{
+		if (fileVersion < 2.21)
 		{
-			int lastUnderscore = oldName.lastIndexOf('_');
-			int fractalIndex = oldName.mid(lastUnderscore + 1).toInt();
-			return QString("fractal%1_%2").arg(fractalIndex).arg(entry.baseName);
+			addAnimConv("main", "fov", eAnimValueConv::fovLegacyToDegrees);
+		}
+		if (fileVersion < 2.25)
+		{
+			for (int i = 2; i <= 5; i++)
+			{
+				addAnimConv(
+					"main", QString("light%1_intensity").arg(i), eAnimValueConv::lightIntensityLegacy);
+				addAnimConv("main", QString("light%1_size").arg(i), eAnimValueConv::lightSizeLegacy);
+				addAnimConv("main", QString("light%1_volumetric_visibility").arg(i),
+					eAnimValueConv::volumetricVisibilityRenorm);
+			}
+		}
+		if (fileVersion < 2.28)
+		{
+			addAnimConv("main", "light1_intensity", eAnimValueConv::light1IntensityByFogBoost);
+			// the bool flag became an enum: rename + value map in one record
+			addAnimRenamed("main", "random_lights_one_color_enable", "main",
+				"random_lights_coloring_type", eAnimValueConv::randomLightsColorType);
+		}
+		if (fileVersion < 2.19)
+		{
+			// per material: palette offset/speed rescale and the flat palette string track
+			for (int mat = 1; mat <= 9; mat++)
+			{
+				addAnimConv("main", QString("mat%1_coloring_palette_offset").arg(mat),
+					eAnimValueConv::paletteOffsetLegacy);
+				addAnimConv(
+					"main", QString("mat%1_coloring_speed").arg(mat), eAnimValueConv::paletteSpeedLegacy);
+				addAnimRenamed("main", QString("mat%1_surface_color_palette").arg(mat), "main",
+					QString("mat%1_surface_color_gradient").arg(mat),
+					eAnimValueConv::paletteToGradientString);
+			}
+		}
+		if (fileVersion <= 2.06)
+		{
+			// linear_DE_mode was folded into delta_DE_function which ≤2.06 files then force
+			// to logarithmic at load: animating either is meaningless for these versions
+			addAnimDrop("main", "linear_DE_mode");
+			addAnimDrop("main", "delta_DE_function");
+		}
+		else if (fileVersion < 2.09)
+		{
+			addAnimConv("main", "delta_DE_function", eAnimValueConv::deltaDEFunctionSwap);
+		}
+		if (fileVersion <= 2.04)
+		{
+			// scalar constant factor: stamp the triplet converter onto whatever destinations
+			// the structural pass registered (or create the self record when unhandled)
+			addAnimConv("main", "fractal_constant_factor", eAnimValueConv::constantFactorScalarToTriplet);
+		}
+		if (fileVersion < 2.13)
+		{
+			// water amplitude cells were absolute; divide by the primitive length
+			for (int i = 1; i <= 9; i++)
+			{
+				addAnimRenamed("main", QString("primitive_water_%1_amplitude").arg(i), "main",
+					QString("primitive_water_%1_relative_amplitude").arg(i),
+					eAnimValueConv::waterRelativeAmplitude);
+			}
+		}
+
+		// diagnostic dump AFTER the self-mappings (complements DumpParamMoves above)
+		for (const sParamMove &move : migrationJournal)
+		{
+			QStringList targetTexts;
+			for (const sAnimTarget &target : move.targets)
+			{
+				targetTexts.append(QString("%1_%2(conv:%3)")
+						.arg(target.containerName)
+						.arg(target.parameterName)
+						.arg(int(target.valueConv)));
+			}
+			WriteLog(QString("JournalFinal: %1_%2 -> [%3]")
+								 .arg(move.oldContainerName)
+								 .arg(move.oldParameterName)
+								 .arg(targetTexts.join(" , ")),
+				3);
 		}
 	}
-	return oldName;
+}
+
+/**
+ * Journal helper: stamp a value converter onto an existing record's identity targets, or
+ * create a self-mapping record (name unchanged) when the structural pass did not register
+ * the parameter. Used for the Compatibility2() value branches (fov, lights, palettes...).
+ */
+void cSettings::addAnimConv(const QString &container, const QString &name, eAnimValueConv conv)
+{
+	for (sParamMove &move : migrationJournal)
+	{
+		if (move.oldContainerName == container && move.oldParameterName == name)
+		{
+			for (sAnimTarget &t : move.targets)
+			{
+				if (t.valueConv == eAnimValueConv::identity)
+				{
+					t.valueConv = conv;
+				}
+			}
+			return;
+		}
+	}
+	migrationJournal.append(sParamMove{container, name, {sAnimTarget(container, name, conv)}});
+}
+
+/**
+ * Journal helper: register/re-record a rename (optionally with a converter). Replaces any
+ * existing record for the same source key.
+ */
+void cSettings::addAnimRenamed(const QString &container, const QString &oldName,
+	const QString &newContainer, const QString &newName, eAnimValueConv conv)
+{
+	for (sParamMove &move : migrationJournal)
+	{
+		if (move.oldContainerName == container && move.oldParameterName == oldName)
+		{
+			move.targets = {sAnimTarget(newContainer, newName, conv)};
+			return;
+		}
+	}
+	migrationJournal.append(
+		sParamMove{container, oldName, {sAnimTarget(newContainer, newName, conv)}});
+}
+
+/**
+ * Journal helper: mark a source key as dropped, replacing any existing record.
+ */
+void cSettings::addAnimDrop(const QString &container, const QString &oldName)
+{
+	for (sParamMove &move : migrationJournal)
+	{
+		if (move.oldContainerName == container && move.oldParameterName == oldName)
+		{
+			move.targets.clear();
+			return;
+		}
+	}
+	migrationJournal.append(sParamMove{container, oldName, {}});
 }
 
 void cSettings::PreCompatibilityMaterials(int matIndex, std::shared_ptr<cParameterContainer> par)

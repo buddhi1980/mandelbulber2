@@ -166,6 +166,11 @@
     <file>icons/group_add.svg</file>
     <file>icons/group_mul.svg</file>
     <file>icons/group_sub.svg</file>
+    <file>icons/light_directional.svg</file>
+    <file>icons/light_point.svg</file>
+    <file>icons/light_spot.svg</file>
+    <file>icons/light_projection.svg</file>
+    <file>icons/light_beam.svg</file>
     <file>icons/arrow-down-double.png</file>
     <file>icons/arrow-up-double.png</file>
     <file>icons/go-down.png</file>

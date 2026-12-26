@@ -111,7 +111,13 @@ for per-frame image-channel folders) then 1 MB `SEND_FILE_DATA` chunks after eve
 `ACK`. Server's `cNetRenderFileReceiver` reassembles under the per-user netrender
 cache folder (`systemDirectories.GetNetrenderFolder()`) and moves completed files
 into the animation output directory (`anim_keyframe_dir` / `anim_flight_dir`,
-selected via `SetDestinationDirParameter`). Textures that animation frames need
+selected via `SetDestinationDirParameter`). Since PR #1174 `ReceiveHeader()`
+validates both the `DIR[...]` folder and the file name with `IsPlainPathComponent()`
+(rejects empty, `.`, `..`, anything containing `/` or `\`): a peer cannot steer the
+written file outside the destination folder (path traversal); rejected transfers
+are logged via `qCritical()` and dropped, while legitimate senders always pass
+(single-component names from `QFileInfo::fileName()` plus one-level channel folder).
+Covered by the `Test::netRenderFileNameTraversal()` testcase. Textures that animation frames need
 are fetched on demand with `REQ_FILE` (cached under the MD4 hash of name+frame in
 the same cache folder, `GetFileFromNetRender`). `WaitForClientsFinished` /
 `WaitForFilesSent` (60 s progress-reset timeouts) and `IsReceivingFiles()` ensure
@@ -129,10 +135,14 @@ nothing is lost before the server exits (used in headless mode).
   `--client HOST[:port]` / `-H` connects a headless client; `gPar` netrender
   parameters are honoured so `--nogui` clients work unattended
   (`cHeadless::slotNetRender`).
-- Note the role gate: when the app runs as a netrender **client**, `gPar->Set
-  ("opencl_enabled", false)` is forced at startup (`command_line_interface.cpp`
-  / client connect path), i.e. distributed stills are rendered on CPU (see
-  [calculation modes](02-calculation-modes.md)).
+- There is **no** role gate for the renderer: nothing forces `opencl_enabled=false` on a
+  client. The only app setting that crosses the wire is `opencl_mode`
+  (`cNetRenderServer::listOfAppSettingToTransfer`, `src/netrender_server.hpp`), while
+  `opencl_enabled` is a `paramApp` (default `false`, `src/initparameters.cpp`) and stays
+  local to each machine. Clients therefore render distributed stills on CPU (see
+  [calculation modes](02-calculation-modes.md)) only *by default*: a client that happens
+  to have OpenCL switched on takes the GPU branch in `cRenderJob::RenderJobThreadFunction()`
+  and never registers the line-sharing signals - the unresolved failure of issue #531.
 
 ## Configuration parameters
 
@@ -149,7 +159,10 @@ nothing is lost before the server exits (used in headless mode).
 - **No authentication or encryption**: any host that can reach port 5555 can
   register as a client or connect as a server peer; a malicious server can make a
   client quit (`KICK_AND_KILL`) or overwrite its scene settings via `JOB`. Use it
-  on trusted networks only.
+  on trusted networks only. The one hardened spot: received animation file names
+  are checked so they cannot escape the destination folder (PR #1174, see
+  Animations above); scene settings and textures sent by a malicious *server* are
+  still trusted as-is.
 - Integrity is limited to a 16-bit checksum per message and the major-version
   gate; mismatched builds refuse to work together.
 - Still-image distribution is CPU/line-based only; OpenCL clients render whole

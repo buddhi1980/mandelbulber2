@@ -84,6 +84,7 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam("flight_rotation_speed", 10.0, morphNone, paramStandard);
 	par->addParam("flight_show_thumbnails", false, morphNone, paramApp);
 	par->addParam("flight_add_speeds", true, morphNone, paramStandard);
+	par->addParam("flight_start_paused", false, morphNone, paramApp);
 	par->addParam("flight_movement_speed_vector", CVector3(0.0, 0.0, 0.0), morphNone, paramStandard);
 	par->addParam("flight_rotation_speed_vector", CVector3(0.0, 0.0, 0.0), morphNone, paramStandard);
 	par->addParam("flight_sec_per_frame", 1.0, morphNone, paramApp);
@@ -221,7 +222,7 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam(
 		"ambient_occlusion_mode", int(params::AOModeScreenSpace), morphLinear, paramStandard);
 	par->addParam("ambient_occlusion_color", sRGB(65535, 65535, 65535), morphLinear, paramStandard);
-	par->addParam("ao_light_map_rotation", 0.0, -180.0, 180.0, morphLinear, paramStandard);
+	par->addParam("ao_light_map_rotation", CVector3(0.0, 0.0, 0.0), morphAkimaAngle, paramStandard);
 	par->addParam("SSAO_random_mode", false, morphLinear, paramStandard);
 	par->addParam("glow_enabled", true, morphLinear, paramStandard);
 	par->addParam("glow_intensity", 0.2, 0.0, 1e15, morphLinear, paramStandard);
@@ -590,6 +591,7 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam("world_enabled", false, morphNone, paramApp);
 	par->addParam("shadow_channel_enabled", false, morphNone, paramApp);
 	par->addParam("gi_channel_enabled", false, morphNone, paramApp);
+	par->addParam("ao_channel_enabled", false, morphNone, paramApp);
 	par->addParam("not_denoised_channel_enabled", false, morphNone, paramApp);
 	par->addParam("without_dof_channel_enabled", false, morphNone, paramApp);
 
@@ -610,6 +612,8 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 		"shadow_channel_quality", int(ImageFileSave::IMAGE_CHANNEL_QUALITY_32), morphNone, paramApp);
 	par->addParam(
 		"gi_channel_quality", int(ImageFileSave::IMAGE_CHANNEL_QUALITY_32), morphNone, paramApp);
+	par->addParam(
+		"ao_channel_quality", int(ImageFileSave::IMAGE_CHANNEL_QUALITY_32), morphNone, paramApp);
 	par->addParam("not_denoised_channel_quality", int(ImageFileSave::IMAGE_CHANNEL_QUALITY_32),
 		morphNone, paramApp);
 	par->addParam("without_dof_channel_quality", int(ImageFileSave::IMAGE_CHANNEL_QUALITY_8),
@@ -625,6 +629,7 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam("world_postfix", QString("_world"), morphNone, paramApp);
 	par->addParam("shadow_channel_postfix", QString("_shadow"), morphNone, paramApp);
 	par->addParam("gi_channel_postfix", QString("_gi"), morphNone, paramApp);
+	par->addParam("ao_channel_postfix", QString("_ao"), morphNone, paramApp);
 	par->addParam("not_denoised_channel_postfix", QString("_not_denoised"), morphNone, paramApp);
 	par->addParam("without_dof_channel_postfix", QString("_nodof"), morphNone, paramApp);
 

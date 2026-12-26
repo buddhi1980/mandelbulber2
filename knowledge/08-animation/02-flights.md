@@ -35,6 +35,7 @@ Flight parameters (from [`initparameters.cpp`](../../mandelbulber2/src/initparam
 | `flight_rotation_speed` | 10.0 | yaw/pitch rate (÷100 in code) |
 | `flight_roll_speed` | 10.0 | roll rate (÷100 in code) |
 | `flight_add_speeds` | true | also record the velocity vectors as animated params |
+| `flight_start_paused` | false | **paramApp**: start `RecordFlight` already paused at frame 0 (space bar starts it) |
 | `flight_movement_speed_vector` | (0,0,0) | camera velocity, persisted for continue-recording |
 | `flight_rotation_speed_vector` | (0,0,0) | angular velocity, persisted |
 | `flight_sec_per_frame` | 1.0 | max render time per recorded preview frame |
@@ -47,7 +48,11 @@ Flight parameters (from [`initparameters.cpp`](../../mandelbulber2/src/initparam
 `cFlightAnimation::RecordFlight()`
 ([`animation_flight.cpp`](../../mandelbulber2/src/animation_flight.cpp)) runs a loop
 (`while (!stopRequest)`) that, per iteration, advances the camera with a damped integrator and
-appends one recorded frame:
+appends one recorded frame. The loop supports pausing (`recordPause`, toggled by space bar via
+`slotRecordPause`): while paused it only pumps events (`processEvents()` + `Wait(10)`, so it does
+not burn CPU) and records nothing; since #1158 it can enter that state already at startup when
+the app option `flight_start_paused` is on, letting the user position the camera before the
+first frame:
 
 ```
 // speed (from speedMode)

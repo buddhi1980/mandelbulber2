@@ -44,6 +44,9 @@ typedef enum
 {
 	nodeTypeFractal = 1,
 	nodeTypePrimitive = 2,
+	// Light source leaf node: no geometry, skipped by distance estimation;
+	// mirrors CPU enumNodeType::light (value 3)
+	nodeTypeLight = 3,
 	nodeTypeHybrid = 10,
 	nodeTypeBooleanAdd = 11,
 	nodeTypeBooleanMul = 12,
@@ -55,17 +58,17 @@ typedef struct ALIGN16
 {
 	matrix33 rotationMatrix;
 	matrix44 worldToLocalMatrix;
-	
+
 	cl_float3 repeat;
 	cl_float3 julia_c;
 	cl_float3 fractal_constant_factor;
-	
+
 	cl_float scale;
 	cl_float absScale;
 	cl_float detailLevelMultiplier;
 	cl_float initial_waxis;
 	cl_float smooth_de_combine_distance;
-	
+
 	cl_int id;
 	cl_int parentId;
 	cl_int userObjectId;
@@ -81,8 +84,8 @@ typedef struct ALIGN16
 	cl_int smooth_de_combine_enable;
 
 	cl_int formula_maxiter;
-	
-		enumNodeTypeCl type;
+
+	enumNodeTypeCl type;
 } sNodeDataForRenderingCl;
 
 #endif /* MANDELBULBER2_OPENCL_NODE_DATA_CL_H_ */

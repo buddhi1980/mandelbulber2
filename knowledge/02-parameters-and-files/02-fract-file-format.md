@@ -132,16 +132,26 @@ while decoding:
   throws if those columns are missing.
 * Column names are full parameter names: `main_camera_x`, `fractal0_power`, `mat1_…` — vector
   parameters expand to `_x/_y/_z` (`_w` for 4D) and colors to `_R/_G/_B` decimal columns.
-  `DecodeFramesHeader()` re-merges the suffixed columns by suffix inspection and registers each
-  parameter as animated (`cAnimationFrames::AddAnimatedParameter`).
+  Since the pre-2.35 animation-import fix (plan variant C2) the sections are **not decoded inline
+  during the `Decode()` line loop**: their raw lines are buffered (`pendingFramesLines` /
+  `pendingKeyframeLines`) and processed by `cSettings::DecodeAnimationSection()` AFTER
+  `Compatibility2()` migrated the containers. The column groups (merged by suffix inspection)
+  are mapped onto live destinations through the objects-tree migration journal
+  (`resolveLegacyAnimTargets()`) with `Compatibility()` name renames as fallback, converted cell
+  values are written into the real containers, `AddFrame()` snapshots them and the container
+  baseline is finally restored. Files ≥ 2.35 map to identity destinations (empty journal).
 * One row per keyframe: frame index must be consecutive (`Missing frame no N` error otherwise);
   empty cells mark the parameter "not set at this frame" (`SetEmpty`).
 * A final `interpolation;…` row (keyframes only) stores the per-parameter `morphType`
-  (`morphNone/morphLinear/morphAkima/…`), applied via `cKeyframes::ChangeMorphType`.
+  (`morphNone/morphLinear/morphAkima/…`), applied via `cKeyframes::ChangeMorphType`. For pre-2.35
+  files it is mapped positionally over the SOURCE column groups (fan-out tracks inherit the morph;
+  dropped columns still consume an entry).
 
-After line parsing, if the keyframes object ended up with no animated parameters at all, `Decode()`
-registers default tracks for `camera`, `target` and `camera_top`; parameters starting with
-`animsound_` are deferred until animation data is loaded (`linesWithSoundParameters`);
+After the deferred section decode, if the keyframes object ended up with no animated parameters at
+all, `Decode()` registers default tracks for `camera`, `target` and `camera_top`; parameters
+starting with `animsound_` are deferred until animation data is loaded
+(`linesWithSoundParameters`) and their embedded track names are rewritten by
+`rewriteAnimSoundLine()` using the journal-collected rename map (fan-out duplicates the line);
 `flightanimsound_*` lines are ignored. Finally `LoadAllAudioFiles()` loads the referenced audio.
 
 ## Thumbnails

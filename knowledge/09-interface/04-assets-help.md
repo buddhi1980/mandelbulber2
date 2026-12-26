@@ -65,16 +65,31 @@ Two root locations are resolved at startup (`InitSystem`, `src/system.cpp` ~L80-
 ## Translations
 
 - Catalogs: `mandelbulber2/language/<locale>.ts` + compiled `.qm`. UI languages: **en, pl, de,
-  it, nl, es, fr, zh** (`systemData.supportedLanguages`, system.cpp L262-L269; the .pro
+  it, nl, es, fr, zh** (`systemData.supportedLanguages`, `src/system.cpp` ~L294-L301; the .pro
   `TRANSLATIONS` in `qmake/common.pri` lists en/de/pl/it/nl/es/fr). A second family
   `formula_<locale>.ts/.qm` translates the dynamically loaded formula panels (the `formula_work/`
   folder holds intermediate JSON for assisted passes).
-- Loading: `UpdateLanguage()` (`src/system.cpp` L613, called from `src/main.cpp` before and after
+- `supportedLanguages` is a **`QMap<QString,QString>`** (`src/system_data.hpp:92`), keyed by locale
+  code (`de_DE` -> `Deutsch`). It used to be a `QHash`, which made the combo order differ between
+  runs; the map type is what keeps the list stable (part of PR #1120, issues #768/#880).
+- Loading: `UpdateLanguage()` (`src/system.cpp` ~L646, called from `src/main.cpp` before and after
   the main window) loads `sharedDir/language/<locale>.qm` and `formula_<locale>.qm` plus Qt's own
   `qt(_base)_<locale>` catalogs. Locale = system locale unless the app parameter `language`
-  overrides it.
+  overrides it (`language` defaults to the string `unknown`, `src/initparameters.cpp:559`).
 - Switching: Preferences dialog combo `comboboxLanguage` writes the `language` parameter; the
   tooltip explicitly says a **restart is required**.
+- **The combo must never be left empty** (`qt/preferences_dialog.cpp:90-114`). If `language` is not
+  one of the supported keys (the fresh `unknown` default), the dialog preselects the entry matching
+  the system locale, falling back to a language-prefix match (`de_AT` -> `de_DE`) and finally to
+  English. This is the fix for issues #768 ("German chosen, still English after restart") and #880
+  (wrong default language): previously the code tried to find the raw locale name (`de_DE`) among
+  the *display* names (`Deutsch`), never matched, and pressing OK stored an empty language, which
+  then resolved to English - so the bug was on the save side, not in the catalogs, and it was
+  famously hard to reproduce for the maintainers.
+- Completeness is measurable, not guessed: `python3 gpt_tools/find_missing_tranlations.py --summary
+  mandelbulber2/language/<locale>.ts` reports `type="unfinished"` and empty entries (plural-numerus
+  aware). As of 2.36-dev the Dutch catalog is complete (0 missing over ~20k entries), and the 2.35
+  release added zh_CN and fr_FR while refreshing de/es/it/nl/zh.
 - Workflow (per `AGENTS.md` + `gpt_tools/`): refresh with
   `/usr/lib/qt6/bin/lupdate ../qmake/mandelbulber-opencl-no-installer.pro` (from the build dir),
   find gaps with `gpt_tools/find_missing_tranlations.py`, add entries to

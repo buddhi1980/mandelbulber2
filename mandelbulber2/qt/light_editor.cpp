@@ -35,6 +35,7 @@
 #include "light_editor.h"
 
 #include <QDebug>
+#include <QSet>
 
 #include "ui_light_editor.h"
 
@@ -108,6 +109,56 @@ void cLightEditor::AssignLight(std::shared_ptr<cParameterContainer> params, int 
 	}
 }
 
+void cLightEditor::SetPlacementMode(bool placedFromTree)
+{
+	this->placementFromTree = placedFromTree;
+	if (!placedFromTree)
+	{
+		// Standalone mode (legacy docks): all placement controls stay as designed by .ui.
+		// Re-run the type-dependent visibility so previously hidden widgets come back.
+		slotChangedLightType(ui->comboBox_type->currentIndex());
+		return;
+	}
+
+	// Tree mode: by default the node transform of the general object parameters panel
+	// owns the world placement, so the light-local position inputs are hidden while the
+	// node is the placement source. Both legacy checkboxes stay visible:
+	// - "relative to camera" ignores the tree and turns lightN_position back into a
+	//   camera-frame offset (the inputs are shown again);
+	// - "use target point" aims the light at lightN_target, an absolute world-space
+	//   point independent from the tree (the target inputs stay visible when set).
+	// Rotation spin boxes and the angle dial remain visible: lightN_rotation is applied
+	// as a node-local aim offset on top of the node rotation.
+	applyPlacementHiding();
+
+	// The dial must follow the camera-relative switch (its state is bound to
+	// lightN_relative_position by the interface synchronizer).
+	ui->widget_angle_preview->SetRelativeMode(ui->checkBox_relative_position->isChecked());
+}
+
+void cLightEditor::applyPlacementHiding()
+{
+	if (!placementFromTree) return;
+
+	// Widget names carry the "_lightN" tag inserted by AssignLight(); strip it so the
+	// comparison works regardless of the light index.
+	const QString lightTag = QString("_light%1").arg(lightIndex);
+	// lightN_position edits a camera-frame offset only while the relative-position
+	// checkbox is on; otherwise the objects-tree node owns the placement.
+	const bool showPosition = ui->checkBox_relative_position->isChecked();
+	// Position row widgets of groupBox_3 (label/label_21/22/23 are the "Position:",
+	// "x:", "y:", "z:" texts; the target row has its own label_target* names).
+	static const QSet<QString> positionWidgets = {"vect3_position_x", "vect3_position_y",
+		"vect3_position_z", "label", "label_21", "label_22", "label_23"};
+
+	for (QWidget *widget : findChildren<QWidget *>())
+	{
+		QString baseName = widget->objectName();
+		baseName.remove(lightTag);
+		if (positionWidgets.contains(baseName)) widget->setVisible(showPosition);
+	}
+}
+
 void cLightEditor::slotChangedLightType(int index)
 {
 	cLight::enumLightType lightType = static_cast<cLight::enumLightType>(index);
@@ -140,6 +191,11 @@ void cLightEditor::slotChangedLightType(int index)
 	ui->vect3_target_x->setVisible(visibleTarget);
 	ui->vect3_target_y->setVisible(visibleTarget);
 	ui->vect3_target_z->setVisible(visibleTarget);
+
+	// In tree placement mode the light-local position controls must keep their
+	// relative-checkbox-dependent visibility even after a type change re-computed the
+	// other widgets (the target row stays available: it edits an absolute world point).
+	applyPlacementHiding();
 }
 
 void cLightEditor::slotChangedLightAngleX(double angle)
@@ -180,6 +236,9 @@ void cLightEditor::slotChangedLightAngles(double alpha, double beta)
 void cLightEditor::slotChangedRelativeMode(int state)
 {
 	ui->widget_angle_preview->SetRelativeMode(bool(state));
+	// In tree mode the light-local position inputs are meaningful only for
+	// camera-relative lights (otherwise the node transform owns the placement).
+	applyPlacementHiding();
 }
 
 void cLightEditor::slotChangedUseTarget(int state)
@@ -201,4 +260,7 @@ void cLightEditor::slotChangedUseTarget(int state)
 	ui->vect3_target_x->setVisible(state);
 	ui->vect3_target_y->setVisible(state);
 	ui->vect3_target_z->setVisible(state);
+
+	// Re-apply tree-mode hiding so toggling target usage does not reveal position controls.
+	applyPlacementHiding();
 }

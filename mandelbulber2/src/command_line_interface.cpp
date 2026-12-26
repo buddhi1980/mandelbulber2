@@ -985,13 +985,22 @@ void cCommandLineInterface::handleArgs()
 			{
 				// hint: do not use auto loading of v1 files in batch mode
 				parSettings.LoadFromFile(filename);
-				parSettings.Decode(gPar, gParFractal, gAnimFrames, gKeyframes);
+				// (checklist F4.15) a failed Decode() leaves the containers in a half-migrated
+				// state; saving then silently destroys the sections that failed to load (e.g.
+				// the whole [keyframes]), so the touch must not write
+				const bool decoded = parSettings.Decode(gPar, gParFractal, gAnimFrames, gKeyframes);
 				settingsSpecified = true;
 				systemData.lastSettingsFile = filename;
 				systemData.settingsLoadedFromCLI = true;
 
 				if (cliData.touch)
 				{
+					if (!decoded)
+					{
+						qCritical() << "cCommandLineInterface::handleArgs(): settings did not "
+													 "decode cleanly, refusing to re-save the file";
+						exit(2);
+					}
 					parSettings.CreateText(gPar, gParFractal, gAnimFrames, gKeyframes);
 					parSettings.SaveToFile(filename);
 					WriteLogString("cCommandLineInterface::handleArgs(): touched file", filename, 3);

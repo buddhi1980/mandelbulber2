@@ -482,7 +482,10 @@ std::vector<cObjectsTree::sNodeDataForRendering> cObjectsTree::GetNodeDataListFo
 
 		nodeDataForRendering.position = worldPosition;
 		nodeDataForRendering.rotation = worldRotation;
-		nodeDataForRendering.rotationMatrix.SetRotation2(worldRotation * (M_PI / 180.0));
+		// worldRotation comes from GetRotation2(), which is already in radians and uses
+		// the same convention as SetRotation2(); converting it again (/180*PI) would shrink
+		// the accumulated world rotation 57 times (lights and texture mapping barely rotate).
+		nodeDataForRendering.rotationMatrix.SetRotation2(worldRotation);
 		nodeDataForRendering.scale = worldScale;
 		nodeDataForRendering.material = effectiveMaterial;
 		nodeDataForRendering.repeat = leafRepeat;
@@ -537,11 +540,14 @@ std::vector<cObjectsTree::sNodeDataForRendering> cObjectsTree::GetNodeDataListFo
 }
 
 void cObjectsTree::WriteInternalNodeID(int userObjectID, int internalObjectID, int primitiveIdx,
-	std::vector<cObjectsTree::sNodeDataForRendering> *nodes)
+	enumNodeType nodeType, std::vector<cObjectsTree::sNodeDataForRendering> *nodes)
 {
 	for (sNodeDataForRendering &node : *nodes)
 	{
-		if (node.userObjectId == userObjectID)
+		// Match by objectId AND node type. Light nodes reuse the objectId space (their
+		// objectId is the light number), so a type filter prevents a light from hijacking
+		// a fractal/primitive id in the fallback mapping path.
+		if (node.userObjectId == userObjectID && node.type == nodeType)
 		{
 			node.internalObjectId = internalObjectID;
 			node.primitiveIdx = primitiveIdx;

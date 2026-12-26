@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a0e8ff"/><stop offset="100%" stop-color="#2090c0"/>
+    </linearGradient>
+  </defs>
+  <circle cx="22" cy="22" r="10" fill="url(#beamGrad)" stroke="#10506a" stroke-width="4"/>
+  <circle cx="78" cy="78" r="10" fill="url(#beamGrad)" stroke="#10506a" stroke-width="4"/>
+  <line x1="28" y1="28" x2="72" y2="72" stroke="url(#beamGrad)" stroke-width="14" stroke-linecap="round"/>
+</svg>

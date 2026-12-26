@@ -14,10 +14,14 @@ Everything below was verified against the 2.35 master sources and against live t
 ### 1. CPU renderer: one global, unsynchronized LCG
 
 All stochastic CPU shading draws come from `Random()` / `RandomInt()`
-(`src/common_math.cpp`, ~L47-70): a Park-Miller generator whose entire state is the single
+(`src/common_math.cpp`, ~L47-85): a Park-Miller generator whose entire state is the single
 global `unsigned int gRandomSeed`, initialized to 1 and never reset or guarded by a mutex.
 Every `cRenderWorker` thread reads and writes the same variable, so **the value a given
-pixel or ray step gets depends on the thread interleaving at that microsecond**. Consumers:
+pixel or ray step gets depends on the thread interleaving at that microsecond**.
+Since PR #1151 `common_math` also offers seed-owning overloads `RandomInt(unsigned int&)`
+and `Random(int, unsigned int&)` - a caller that passes its own seed is fully repeatable
+and does not touch the shared stream; the classic DoF post effect is the current user of
+that route. Consumers of the *shared* stream:
 
 | What | Where | Note |
 | --- | --- | --- |
@@ -25,7 +29,12 @@ pixel or ray step gets depends on the thread interleaving at that microsecond**.
 | Monte-Carlo AA pixel jitter | `src/render_worker.cpp`, ~L228 | random offset within the pixel when `monteCarlo` (MC DoF) is on and grid AA is off. |
 | GI ray perturbation | `src/shader_global_illumination.cpp`, ~L61 | random direction offsets per bounce. |
 | AO sample selection | `src/shader_ambient_occlusion.cpp`, ~L54 | random choice among precomputed AO vectors. |
-| Classic DoF z-buffer randomization | `src/dof.cpp`, ~L240 | random source-pixel shuffle per pass. |
+
+Note: the **classic DoF** post effect used to be a consumer too (z-buffer shuffle on the
+global stream, plus order-dependent parallel blending). Since PR #1151 it is deterministic
+end to end: own fixed seed, band-split CPU blending, per-pixel tile-list GPU kernel -
+repeated renders over the same input are pixel-identical. See
+[DoF](../06-visual-effects/04-dof.md). MC DoF remains genuinely stochastic.
 
 Two extra amplifiers:
 

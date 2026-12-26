@@ -224,7 +224,9 @@ void cPrimitives::Set(const std::shared_ptr<cParameterContainer> par,
 		{
 			for (auto &node : *objectTreeNodes)
 			{
-				if (node.userObjectId == primitive->userObjectId)
+				// Type guard: light nodes reuse the objectId space (light number), so only
+				// real primitive nodes may be mapped onto this primitive's objectData entry.
+				if (node.userObjectId == primitive->userObjectId && node.type == enumNodeType::primitive)
 				{
 					if (objectData)
 					{
@@ -249,8 +251,8 @@ void cPrimitives::Set(const std::shared_ptr<cParameterContainer> par,
 			}
 			if (objectTreeNodes)
 			{
-				cObjectsTree::WriteInternalNodeID(
-					primitive->userObjectId, primitive->objectId, primitiveIdx, objectTreeNodes);
+				cObjectsTree::WriteInternalNodeID(primitive->userObjectId, primitive->objectId,
+					primitiveIdx, enumNodeType::primitive, objectTreeNodes);
 			}
 		}
 

@@ -23,6 +23,12 @@ public:
 	cFractalCalculationParameters(QWidget *parent = nullptr);
 	~cFractalCalculationParameters() override;
 
+private slots:
+	// Activates the "Get Julia constant" mouse click function; the next click on the
+	// rendered image writes the picked point to the node_NNNN_julia_c parameter of the
+	// currently selected objects-tree node (handled by cManipulations::SetByMouse).
+	void onGetJuliaConstantClicked();
+
 private:
 	Ui::cFractalCalculationParameters *ui;
 };

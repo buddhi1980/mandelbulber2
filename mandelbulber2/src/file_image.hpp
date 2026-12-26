@@ -116,7 +116,9 @@ public:
 		IMAGE_CONTENT_NOT_DENOISED = 10,
 
 		// colour image from before the DOF effect
-		IMAGE_CONTENT_WITHOUT_DOF = 11
+		IMAGE_CONTENT_WITHOUT_DOF = 11,
+
+		IMAGE_CONTENT_AMBIENT_OCCLUSION = 12
 	};
 
 	enum enumImageChannelQualityType

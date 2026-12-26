@@ -34,6 +34,8 @@
 
 #include "lights.hpp"
 
+#include <QSet>
+
 #include "calculate_distance.hpp"
 #include "common_math.h"
 #include "fractal_container.hpp"
@@ -88,6 +90,33 @@ void cLights::Set(const std::shared_ptr<cParameterContainer> _params,
 	numberOfLights = 0;
 	isAnyLight = false;
 
+	// Map light number -> light node in the objects tree. A light node's objectId is
+	// the light number N used in the lightN_* parameter keys; disabled nodes (and
+	// nodes of disabled ancestors) are already absent from the rendering list, so
+	// the tree Enable checkbox is the master switch for the light.
+	QHash<int, const cObjectsTree::sNodeDataForRendering *> lightNodes;
+	for (const auto &node : nodes)
+	{
+		if (node.type == enumNodeType::light)
+		{
+			lightNodes.insert(node.userObjectId, &node);
+		}
+	}
+
+	// Light numbers that have a light node anywhere in the tree, including disabled
+	// nodes and nodes under disabled ancestors (nodeDataMap holds all nodes, while
+	// the rendering list keeps only the effective-enabled ones). Used to tell a
+	// deliberately switched-off light (no warning) apart from a broken scene with a
+	// defined light that has no node at all (warn).
+	QSet<int> lightsWithNodes;
+	for (const auto &node : objectsTree.GetNodeDataMap())
+	{
+		if (node.type == enumNodeType::light)
+		{
+			lightsWithNodes.insert(node.objectId);
+		}
+	}
+
 	QList<QString> listOfParameters = _params->GetListOfParameters();
 	for (auto &parameterName : listOfParameters)
 	{
@@ -98,7 +127,30 @@ void cLights::Set(const std::shared_ptr<cParameterContainer> _params,
 			int lightIndex = parameterName.mid(lengthOfPrefix, positionOfDash - lengthOfPrefix).toInt();
 			if (parameterName.mid(positionOfDash + 1) == "is_defined")
 			{
-				lights.push_back(cLight(lightIndex, _params, loadTextures, quiet, useNetRender));
+				// Every defined light must have a light node in the objects tree: the tree
+				// holds its world placement (position/rotation inheritance through groups).
+				// Without a node the light is ignored (pre-tree scene files are migrated
+				// at load time, so this only flags broken scenes). A light whose node
+				// exists but is disabled in the tree is intentionally off and must not
+				// produce a warning.
+				auto nodeIt = lightNodes.constFind(lightIndex);
+				if (nodeIt == lightNodes.constEnd())
+				{
+					if (!quiet && !lightsWithNodes.contains(lightIndex))
+					{
+						qWarning() << "Light" << lightIndex
+											 << "is defined but has no light node in the objects tree; ignored";
+					}
+					continue;
+				}
+				const cObjectsTree::sNodeDataForRendering *lightNode = *nodeIt;
+
+				cLight light(lightIndex, _params, loadTextures, quiet, useNetRender);
+				// Bake the node's accumulated world transform into the light geometry so
+				// that shaders and the OpenCL upload receive final world-space vectors.
+				light.ApplyNodeTransform(
+					lightNode->worldToLocalMatrix.InverseAffine(), lightNode->rotationMatrix);
+				lights.push_back(light);
 				isAnyLight = true;
 				numberOfLights++;
 			}

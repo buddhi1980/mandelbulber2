@@ -179,6 +179,15 @@ is selected.
 2. `InitFrameRanges()` reads `keyframe_first_to_render` / `keyframe_last_to_render`;
    `CheckWhichFramesAreAlreadyRendered()` marks existing files so a re-run **resumes** (skips done
    frames).
+   - The two range spin boxes are linked by `UpdateLimitsForFrameRange()`
+     (`src/animation_keyframes.cpp:1788-1802`), which raises `maximum` to the new frame total and
+     only then, **if the flag `lastToRenderMax` is set**, also raises the value to the new total.
+     The flag is meant to mean "the user wants to render everything" and is written only by the
+     `editingFinished` handler `slotMovedSliderLastFrame()` (despite the name it is wired to the
+     *spin box*, `src/animation_keyframes.cpp:143-144`), and it starts as `false`
+     (`src/animation_keyframes.hpp:201`). Because loading a `.fract` fills the spin box
+     programmatically, the flag stays false and adding a keyframe moves the maximum but not the
+     value - the known defect tracked as issue #1186.
 3. For each global `frameIndex`:
    - `params->Set("frame_no", frameIndex)` (this feeds procedural per-frame effects — see the
      flights article);
@@ -204,13 +213,20 @@ morph cache wrap around; `keyframe_constant_target_distance` keeps the camera→
 
 Keyframes are serialised by `cSettings::CreateAnimationString()` into a dedicated
 **`[keyframes]` section** as CSV (full/condensed formats only), and read back by
-`DecodeFramesHeader` / `DecodeFramesLine`
-([`settings.cpp`](../../mandelbulber2/src/settings.cpp)):
+`cSettings::DecodeAnimationSection()`
+([`settings.cpp`](../../mandelbulber2/src/settings.cpp)) — the section lines are buffered during
+the `Decode()` line loop and decoded only **after** `Compatibility2()` has migrated the
+containers (see [Compatibility and import](../02-parameters-and-files/03-compatibility-and-import.md)):
 
 - A header row: `frame;framesPerKeyframe;<parameter columns...>`. Vector/RGB parameters are expanded
   to `_x;_y;_z` / `_R;_G;_B` columns; each column is prefixed by its container
   (`main_camera`, `fractal0_...`).
 - One row per keyframe; the 2nd column is `numberOfSubFrames`. Empty cells (`;;`) mark unset values.
+  A row is accepted only with exactly as many cells as the header has columns ("Wrong number of
+  columns" otherwise); widths come from the header, never from the parameter's container type. A
+  scalar column feeding a Vector3/Vector4 track broadcasts its value onto the components, while a
+  scalar colour column (RGB track with no `_R/_G/_B` group) is left empty - no decoder path reads
+  past the last cell of the row (verified by `Test::settingsFramesColumns`).
 - A trailing row starting with `interpolation;` records the morph type name per column
   (`morphNone`, `morphLinear`, `morphCatMullRom`, `morphAkima`, `morphCubic`, `morphSteffen`, plus
   `...Angle`).
@@ -218,6 +234,23 @@ Keyframes are serialised by `cSettings::CreateAnimationString()` into a dedicate
 Because the file is **section-based**, animation parameters must be edited within the `[keyframes]`
 section (see the `.fract` article). When a file has a `[keyframes]` section but no animated
 parameters, the loader adds `camera`, `target`, and `camera_top` by default.
+
+### Import from pre-2.35 (legacy flat) files
+
+Files older than 2.35 animated the FLAT parameter names (`main_formula_position_N`,
+`main_julia_mode_N`, `main_primitive_box_1_position_*`, `main_N`, …) which no longer exist after the
+objects-tree migration. The deferred decoder maps every header column group through the
+migration journal onto its live destination — typically `main_node_NNNN_<param>` in the main
+container or `fractal{N-1}_<param>` — converting cell values with the same converters the plain
+parameter import uses (fov degrees, light rescales, palette offset/speed; `main_light1_alpha` +
+`_beta` fan into one `main_light1_rotation` track; merged `primitive_*_scale_x/y/z` groups collapse
+onto the scalar node `scale` via their .x). Fan-out columns (`main_N` in non-boolean files) register
+several tracks from one keyframe column, concrete columns winning over the fan-out. Columns with no
+successor (`main_boolean_operator_N`, `main_formula_N`, `*_calculation_order/_object_id`, the
+≤2.06 DE-function tracks) are dropped with a summary warning and the file still loads; a track whose
+old name is unknown is rejected per-column, never aborting the file. Audio-modulation keys
+(`animsound_*_<container>_<param>`) are rewritten with the same rename map. After re-saving, the
+file carries only new-format column names (round-trip stable).
 
 ## Tips derived from the code
 
@@ -232,6 +265,37 @@ parameters, the loader adds `camera`, `target`, and `camera_top` by default.
 - For camera animations run **auto-validate** (`keyframe_auto_validate`) with a small
   `keyframe_collision_thresh` (default `1e-6`) — `CheckForCollisions` warns about frames where the
   camera intersects the fractal.
+
+## Exporting the camera path (PR #1159)
+
+In the keyframe animation dock, under the **Export to Flight** button, there is a new
+**Export camera path...** button (`pushButton_export_camera_path`). It writes the interpolated
+camera of every animation frame to a Nuke `.chan` file or a `.csv` file. The export is
+implemented in [`camera_path_export.hpp` / `camera_path_export.cpp`](../../mandelbulber2/src/camera_path_export.hpp):
+
+- `CalculateCameraPath()` walks every frame through the same steps as rendering:
+  `GetInterpolatedFrameAndConsolidate` + `cScripts::EvaluateAll()`, then computes the camera
+  orientation via `cCameraTarget` (same as `cRenderWorker::PrepareMainVectors`).
+- `ExportCameraPath()` writes the result in one of two formats:
+  - `.chan` (Nuke camera channels): `frame x y z yaw pitch roll vfov`, one row per frame, no
+    header, pure numbers with dot decimal separator (even for comma-locale scenes).
+  - `.csv`: same 8 columns with `#` comment lines describing the conventions.
+- Coordinate system: Mandelbulber's native right-handed system (Z up, zero rotation looks along
+  +Y, +X is right). Angles in degrees. Frame 0 = first image.
+- Rotation convention: `R = Rz(yaw) * Rx(pitch) * Ry(roll)`. The `cCameraTarget` model uses
+  `forward = target - camera`, `yaw = atan2(forward.y, forward.x) - π/2`,
+  `pitch = asin(forward.z)`, `roll = _roll` (from `camera_rotation` or `camera_top`).
+- Vertical FOV (`vfov`): for three-point and fish-eye perspectives it equals the `fov` parameter;
+  for equirectangular it is `fov / 2`.
+- **Nuke import**: Nuke uses Y-up with look axis −Z and default `rot_order ZXY`. The required
+  conversion is exact and simple:
+  - translate `(x, y, z) → (x, z, -y)`
+  - `rx = -pitch`, `ry = yaw`, `rz = -roll`
+  - horizontal FOV = `2·atan(tan(vfov/2)·aspect)` (aspect = image_width / image_height).
+- The export does not include stereo or sweet-spot parameters.
+- The slot (`slotExportCameraPath`) uses a private copy of the parameter containers so the
+  original scene is not modified; it also calls `UpdateFramesIndexesTable()` and
+  `ClearMorphCache()` so morphes are applied correctly.
 
 ## See also
 

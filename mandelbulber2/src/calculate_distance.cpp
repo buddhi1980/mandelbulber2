@@ -317,6 +317,13 @@ double CalculateDistanceFromObjectsTree(const sParamRender &params,
 			{
 				continue;
 			}
+			// Light leaf nodes carry no geometry: they only provide inherited position
+			// and rotation for the lightN_* parameters (baked by cLights::Set()).
+			// Skip them entirely in the distance estimation.
+			if (node.type == enumNodeType::light)
+			{
+				continue;
+			}
 			double distance = 1e20;
 			int objectId = -1;
 			int sequenceIndex = -1;

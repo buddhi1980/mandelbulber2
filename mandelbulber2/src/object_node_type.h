@@ -12,6 +12,10 @@ enum class enumNodeType
 {
 	fractal = 1,
 	primitive = 2,
+	// Light source leaf node. Carries no geometry: skipped by distance estimation.
+	// Its objectId is the light number N linking it to the lightN_* parameters;
+	// the node transform is baked into the light vectors by cLights::Set().
+	light = 3,
 	hybrid = 10,
 	booleanAdd = 11,
 	booleanMul = 12,
