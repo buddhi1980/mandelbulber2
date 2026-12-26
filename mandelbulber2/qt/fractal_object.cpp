@@ -180,6 +180,7 @@ void cFractalObject::slotChangedComboFractal(int indexInComboBox)
 				// open failure surfaces as a nullptr from loader.load()
 				Q_UNUSED(uiFile.open(QFile::ReadOnly));
 				fractalWidget.reset(loader.load(&uiFile));
+				MyUiLoader::SetTabOrderFromLayout(fractalWidget.get());
 
 				uiFile.close();
 				widgetLoaded = true;

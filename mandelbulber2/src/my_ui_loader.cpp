@@ -34,6 +34,10 @@
 
 #include "my_ui_loader.h"
 
+#include <algorithm>
+
+#include <QGridLayout>
+
 #include "qt/file_select_widget.h"
 #include "qt/material_selector.h"
 #include "qt/my_check_box.h"
@@ -100,4 +104,48 @@ QWidget *MyUiLoader::createWidget(const QString &className, QWidget *parent, con
 		widget = QUiLoader::createWidget(className, parent, name);
 	}
 	return widget;
+}
+
+void MyUiLoader::CollectWidgetsInLayoutOrder(const QLayout *layout, QList<QWidget *> *widgets)
+{
+	QList<int> order;
+	for (int i = 0; i < layout->count(); i++)
+		order.append(i);
+
+	// items of a grid are stored in the order in which they were added
+	if (const QGridLayout *grid = qobject_cast<const QGridLayout *>(layout))
+	{
+		auto position = [grid](int index)
+		{
+			int row, column, rowSpan, columnSpan;
+			grid->getItemPosition(index, &row, &column, &rowSpan, &columnSpan);
+			return std::make_pair(row, column);
+		};
+		std::stable_sort(
+			order.begin(), order.end(), [&position](int a, int b) { return position(a) < position(b); });
+	}
+
+	for (const int i : order)
+	{
+		QLayoutItem *item = layout->itemAt(i);
+		if (QWidget *widget = item->widget())
+		{
+			if (widget->focusPolicy() & Qt::TabFocus) widgets->append(widget);
+			if (widget->layout()) CollectWidgetsInLayoutOrder(widget->layout(), widgets);
+		}
+		else if (item->layout())
+		{
+			CollectWidgetsInLayoutOrder(item->layout(), widgets);
+		}
+	}
+}
+
+void MyUiLoader::SetTabOrderFromLayout(const QWidget *panel)
+{
+	if (!panel || !panel->layout()) return;
+
+	QList<QWidget *> widgets;
+	CollectWidgetsInLayoutOrder(panel->layout(), &widgets);
+	for (int i = 1; i < widgets.size(); i++)
+		QWidget::setTabOrder(widgets.at(i - 1), widgets.at(i));
 }

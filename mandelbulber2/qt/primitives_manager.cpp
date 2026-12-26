@@ -150,6 +150,7 @@ void cPrimitivesManager::AddPrimitive(bool init, const sPrimitiveItem &primitive
 		// open failure surfaces as a nullptr from loader.load()
 		Q_UNUSED(uiFile.open(QFile::ReadOnly));
 		QWidget *newEditor = loader.load(&uiFile);
+		MyUiLoader::SetTabOrderFromLayout(newEditor);
 		uiFile.close();
 		int newTabIndex = ui->tabWidget_primitives->count() + 1;
 

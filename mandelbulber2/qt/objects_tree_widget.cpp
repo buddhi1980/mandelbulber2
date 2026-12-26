@@ -2195,6 +2195,7 @@ QWidget *cObjectsTreeWidget::buildPrimitiveEditor(QTreeWidgetItem *item, int obj
 	Q_UNUSED(uiFile.open(QFile::ReadOnly));
 	MyUiLoader loader;
 	QWidget *primWidget = loader.load(&uiFile);
+	MyUiLoader::SetTabOrderFromLayout(primWidget);
 	uiFile.close();
 
 	if (!primWidget) return nullptr;
