@@ -328,6 +328,7 @@ enum enumFractalFormula
 	pseudoKleinianTrig = 283,
 	pseudoKleinianTrigV2 = 284, // todo
 	pseudoKleinianTrigV3 = 285, // todo
+	escapeTimeSine = 291, // 2.36
 	aboxMod1V2 = 286,
 	dualPowerMandelbox = 287,
 	chebyshevBulb = 288,
