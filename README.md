@@ -129,6 +129,8 @@ Requirements: Qt >= 6.4, a C++17 compiler; optional OpenCL SDK for GPU rendering
 3. Linux shortcuts: environment-preparation scripts in
    [mandelbulber2/tools](mandelbulber2/tools/prepare_for_dev_debian_testing.sh)
 4. Windows: an MSVC solution is provided in the `msvc` directory
+5. macOS: build scripts are in [mandelbulber2/mac](mandelbulber2/mac), see
+   [mandelbulber2/deploy/README-osx.txt](mandelbulber2/deploy/README-osx.txt)
 
 The canonical Qt Creator project file is
 [mandelbulber2/qmake/mandelbulber-opencl.pro](mandelbulber2/qmake/mandelbulber-opencl.pro).
