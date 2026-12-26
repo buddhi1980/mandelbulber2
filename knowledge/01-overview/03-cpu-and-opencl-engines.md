@@ -264,11 +264,17 @@ two-phase GPU post-effect interleaved with CPU work, driven from
    the image. Source composition is minimal: `opencl_typedefs.h` + `dof_cl.h` (`sParamsDOF`,
    `sSortedZBufferCl`) + the engine file.
 2. **CPU between phases**: the z-buffer is packed into `cPostRenderingDOF::sSortZ<float>`, sorted
-   with `cPostRenderingDOF::QuickSortZBuffer()`, then *randomized* per pass (a CPU-parallel shuffle
-   that spreads blur splats), and uploaded for each of `DOFNumberOfPasses` iterations.
-3. **Phase 2** (`cOpenClEngineRenderDOFPhase2`, `dof_phase2.cl`, kernel `DOFPhase2`): iterates the
-   sorted z-buffer backwards and splats each pixel's blur disk onto the output image
-   (`inputBuffers`: z-buffer + input image; `inputAndOutputBuffers`: result image).
+   with `cPostRenderingDOF::QuickSortZBuffer()`, then *randomized* per pass — a sequential shuffle
+   (PR #1151; the former OpenMP-parallel version raced on shared entries and the seed) drawing from
+   the caller-owned seed overload `Random(max, seed&)` with a fixed seed, and uploaded for each of
+   `DOFNumberOfPasses` iterations. The shuffle order is therefore repeatable.
+3. **Phase 2** (`cOpenClEngineRenderDOFPhase2`, `dof_phase2.cl`, kernel `DOFPhase2`): since PR
+   #1151 a **per-pixel** kernel over per-tile entry lists — the host builds batches of
+   `sDOFEntryCl` blur entries plus `tileStart`/`tileList` index buffers (16x16 tiles), the kernel
+   reads a pixel once, applies its tile's entries in sorted order and writes once, so no two
+   work-items blend the same pixel (`inputBuffers`: entries, tile starts, tile lists;
+   `inputAndOutputBuffers`: result image). Same blend order as the CPU renderer, and faster than
+   the old unsynchronized scatter.
 4. If either phase fails or needs more memory than `opencl_memory_limit`, the whole DoF falls
    back to the CPU post-renderer `cPostRenderingDOF` (`src/dof.cpp`).
 

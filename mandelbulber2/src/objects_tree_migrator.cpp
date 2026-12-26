@@ -599,6 +599,124 @@ void cObjectsTreeMigrator::SetNodeParent(
 	par->Set(defParam, parts.join(","));
 }
 
+void cObjectsTreeMigrator::CreateLightNodesForLegacyLights(std::shared_ptr<cParameterContainer> par)
+{
+	// Collect the light numbers that are actually defined (lightN_is_defined == true).
+	QSet<int> lightNumbers;
+	for (const QString &name : par->GetListOfParameters())
+	{
+		if (name.startsWith("light") && name.endsWith("_is_defined")
+				&& name.length() > QString("light_is_defined").length())
+		{
+			const int dashPos = name.indexOf('_');
+			bool ok = false;
+			const int n = name.mid(5, dashPos - 5).toInt(&ok);
+			if (ok && n > 0 && par->Get<bool>(name))
+			{
+				lightNumbers.insert(n);
+			}
+		}
+	}
+	if (lightNumbers.isEmpty())
+	{
+		return;
+	}
+
+	// Scan the existing tree: used node ids, node ids already bound to each light number,
+	// and the maximum root displayOrder so the appended light nodes appear last.
+	QSet<int> usedNodeIds;
+	QSet<int> boundLightNumbers;
+	int maxRootDisplayOrder = 0;
+	for (const QString &name : par->GetListOfParameters())
+	{
+		if (name.startsWith("node_") && name.endsWith("_definition"))
+		{
+			const QStringList parts = par->Get<QString>(name).split(',');
+			if (parts.size() >= 5)
+			{
+				const int nodeId = parts[1].toInt();
+				usedNodeIds.insert(nodeId);
+				if (parts[2].toInt() == static_cast<int>(enumNodeType::light))
+				{
+					boundLightNumbers.insert(parts[4].toInt());
+				}
+				if (parts[3].toInt() == 0)
+				{
+					maxRootDisplayOrder = qMax(maxRootDisplayOrder, parts.size() >= 6 ? parts[5].toInt() : 0);
+				}
+			}
+		}
+	}
+
+	QList<int> sortedLights = lightNumbers.values();
+	std::sort(sortedLights.begin(), sortedLights.end());
+
+	int nextNodeId = 1;
+	for (const int lightNumber : sortedLights)
+	{
+		if (boundLightNumbers.contains(lightNumber))
+		{
+			continue; // the scene already has a node for this light (idempotence guard)
+		}
+		while (usedNodeIds.contains(nextNodeId))
+		{
+			nextNodeId++;
+		}
+		usedNodeIds.insert(nextNodeId);
+
+		// Register the full node parameter set with defaults, then override the fields
+		// that matter for a light leaf: legacy position, no material, World parent.
+		InitNodeParams(nextNodeId, par);
+		const QString prefix = NodePrefix(nextNodeId);
+
+		const QString nameParam = QString("light%1_name").arg(lightNumber);
+		QString lightName = par->IfExists(nameParam) ? par->Get<QString>(nameParam) : QString();
+		// sanitize: the definition format is comma-separated, the name occupies the first field
+		lightName.replace(',', ' ').replace('\n', ' ');
+		if (lightName.trimmed().isEmpty())
+		{
+			lightName = QString("light %1").arg(lightNumber);
+		}
+
+		par->Set(NodeDefinitionParam(nextNodeId),
+			MakeNodeDefinition(
+				lightName, nextNodeId, enumNodeType::light, 0, lightNumber, ++maxRootDisplayOrder));
+		// Absolute tree placement: cLight::ApplyNodeTransform uses the node position as
+		// the light position and ignores lightN_position, so seed the node with the
+		// legacy lightN_position to keep the pre-2.36 world position. Camera-relative
+		// lights ignore the tree entirely, so their node stays at the origin.
+		CVector3 legacyLightPosition(0.0, 0.0, 0.0);
+		const QString relativeParam = QString("light%1_relative_position").arg(lightNumber);
+		const QString positionParam = QString("light%1_position").arg(lightNumber);
+		if ((!par->IfExists(relativeParam) || !par->Get<bool>(relativeParam))
+				&& par->IfExists(positionParam))
+		{
+			legacyLightPosition = par->Get<CVector3>(positionParam);
+		}
+		par->Set(prefix + "position", legacyLightPosition);
+		par->Set(prefix + "rotation", CVector3(0.0, 0.0, 0.0));
+		par->Set(prefix + "scale", 1.0);
+		par->Set(prefix + "material", -1);
+
+		// Normalize the enable state: the tree checkbox becomes the master switch, the
+		// legacy lightN_enabled parameter stays true so old UI-less flows keep working.
+		const QString enabledParam = QString("light%1_enabled").arg(lightNumber);
+		if (par->IfExists(enabledParam))
+		{
+			par->Set(prefix + "enabled", par->Get<bool>(enabledParam));
+			par->Set(enabledParam, true);
+		}
+		else
+		{
+			par->Set(prefix + "enabled", true);
+		}
+	}
+
+	WriteLog(QString("Created light nodes in objects tree for %1 legacy light source(s)")
+						 .arg(sortedLights.size()),
+		2);
+}
+
 void cObjectsTreeMigrator::CopyFormulaTransform(std::shared_ptr<cParameterContainer> par,
 	const QString &prefix, std::shared_ptr<cParameterContainer> fracPar, int legacySlot, int nodeId)
 {

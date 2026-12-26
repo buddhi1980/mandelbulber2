@@ -84,6 +84,13 @@ skipped; if a *group* itself is picked it is enabled and one child is randomized
 `RandomizeOneParameter` draws within the parameter's min/max/step from `cOneParameter` defaults.
 Quality knobs: `randomizer_preview_size` / `randomizer_preview_quality` app parameters.
 
+Dialog sizing (PR #1168, merged): the grid of 13 fixed-size `cThumbnailWidget` previews sets
+the dialog's ~1032x963 minimum, which overflows small laptop screens. `cRandomizerDialog::FitPreviewsToScreen()`
+runs once before the previews are created and shrinks the preview size (4:3 kept, >= 32 px tall) until
+the dialog's minimum fits the available screen area minus the title bar; on large screens nothing changes.
+An earlier fix (#1123) was reverted (#1165) because it only capped the window - previews grew back after
+move/resize.
+
 After each preview renders (`slotPreviewRendered`), the version is compared with the original,
 with the "empty sky" reference and with the other versions, using `cImage::VisualCompare` against
 the measured reference noise; if too similar (or the camera ended inside geometry -
@@ -104,7 +111,7 @@ Options in the panel (each widget is an automated widget bound to a parameter):
 
 | Group | Widgets |
 | --- | --- |
-| Optional channels | enable checkboxes + quality combos + filename postfixes for: color, alpha, zbuffer, normal, normalWorld, specular, diffuse, world, shadow, GI, not-denoised, without-DOF (`ImageFileSave::ImageChannelNames()`); "save channels in separate folders"; quality = 8/16/32 bit (`enumImageChannelQualityType`) |
+| Optional channels | enable checkboxes + quality combos + filename postfixes for: color, alpha, zbuffer, normal, normalWorld, specular, diffuse, world, shadow, GI, not-denoised, without-DOF, AO (`ImageFileSave::ImageChannelNames()`); "save channels in separate folders"; quality = 8/16/32 bit (`enumImageChannelQualityType`) |
 | Z-buffer | invert, logarithmic, constant-range with min/max depth |
 | Extra | append alpha PNG/JXL, linear color space, alpha enabled |
 | JPEG | quality (`jpeg_quality`) |
@@ -160,15 +167,16 @@ colors, random colors+positions, brightness ±, saturation ±, invert (icons
 `gradient_color_N` style parameters (see
 [../06-visual-effects/01-coloring.md](../06-visual-effects/01-coloring.md)).
 
-## Light sources manager — `qt/light_sources_manager.*` (`cLightSourcesManager`)
+## Light sources — managed as objects-tree nodes (since 2.36)
 
-Widget used in the Effects dock area: a `MyTabWidgetWithCheckboxes` with one tab per light
-(each tab hosts a `cLightWidget`/`light_editor` panel), plus New / Duplicate / Delete / Place
-buttons and a "show wireframe lights" checkbox (`show_wireframe_lights`). "Place" just selects
-the matching "Place light #N" entry in the mouse-click-function combo, switching the main image
-into click-to-place mode (`slotButtonPlaceLight`, L291; drag placement handled in
-`cManipulations::LightDragLeftButton`, see [../07-camera/02-navigation.md](../07-camera/02-navigation.md)).
-Random lights configuration lives in `cDockEffects`. Cross-link:
+The former `cLightSourcesManager` widget (`qt/light_sources_manager.*`) is **removed**. Each light
+source is now a `light` node in the objects tree (`cObjectsTreeWidget`, see
+[../04-objects/01-object-tree.md](../04-objects/01-object-tree.md)); the Effects dock keeps only the
+global / random-lights / fake-lights controls. Selecting a light node shows a `cLightEditor`
+(`SetPlacementMode(true)` - node owns the placement unless the restored camera-relative or
+absolute-target-point switches are set) below the tree; the "Place light #N" click mode and the wireframe overlay
+(`show_wireframe_lights`, now driven by the tree's combined wire-frame checkbox) still work.
+Random lights configuration remains in `cDockEffects`. Cross-link:
 [../06-visual-effects/02-lights.md](../06-visual-effects/02-lights.md).
 
 ## Material manager and editor — `qt/material_manager_view.*`, `qt/material_editor.*`

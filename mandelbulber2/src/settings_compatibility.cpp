@@ -806,6 +806,18 @@ void cSettings::Compatibility2(
 		cObjectsTreeMigrator::DeleteTemporaryLegacyPrimitiveNodeParams(par);
 	}
 
+	// === v2.36: light sources become objects-tree nodes ===
+	// Files <= 2.35 keep lights only in lightN_* parameters; create the corresponding
+	// light nodes (identity transform, objectId = light number) for every defined light
+	// that does not have one yet. Runs after the <2.35 tree migration and before the
+	// deferred [keyframes]/[frames] decode. Files written by the current dev tree
+	// (>= 2.36) already carry the nodes; dev-stage files without them are unsupported
+	// by design (lights without nodes are ignored by cLights::Set).
+	if (fileVersion < 2.36)
+	{
+		cObjectsTreeMigrator::CreateLightNodesForLegacyLights(par);
+	}
+
 	// === animation journal: value-conversion self-mappings (checklist F3.5/F4.3) ===
 	// Parameters which keep their container but whose VALUES were converted in the
 	// branches above get a mapping record with the converter id, so the deferred

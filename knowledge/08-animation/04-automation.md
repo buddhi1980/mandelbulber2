@@ -70,7 +70,7 @@ flag** — the real animation/automation options are:
 | `-O`, `--override K=V[#K2=V2]` | override settings (`fractalN_KEY=V` for fractal params) |
 | `-L`, `--list` | print every valid parameter key + default (then exit) |
 | `settings_file` (positional) | one or many scenes; a list is possible (`--help-input`); `-` reads from stdin |
-| `-n`, `--nogui` | run without GUI (implied by `-K/-F/-q/-L/-t/-b`) |
+| `-n`, `--nogui` | run without GUI (implied by `-K/-F/-q/-L/-t/-b` and by the extended-help options `--help-input/--help-examples/--help-opencl`, so they work over SSH without a display; PR #1188) |
 | `-g`/`-G` | use first / all OpenCL GPU devices |
 | `-T`, `--touch` | re-save a settings file (format migration) |
 | `-V`, `--voxel slice|ply` | voxel-volume export |

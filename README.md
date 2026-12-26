@@ -138,7 +138,7 @@ The canonical Qt Creator project file is
 - **[Facebook group](https://www.facebook.com/groups/mandelbulbers)** — the
   main gathering place: share renders, ask questions, get feedback
 - [Official website](https://mandelbulber.com) — news, galleries, examples
-- [Image gallery](http://krzysztofmarczak.deviantart.com/gallery/) by the author
+- [Image gallery](https://www.deviantart.com/krzysztofmarczak/gallery) by the author
 
 ## Support the project
 

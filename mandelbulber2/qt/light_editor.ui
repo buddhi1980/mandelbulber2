@@ -358,7 +358,7 @@
           <item row="0" column="0" colspan="3">
            <widget class="MyCheckBox" name="checkBox_use_target_point">
             <property name="toolTip">
-             <string>&lt;p&gt;Defines the light direction by aiming from the position at the target point instead of using the rotation angles. When enabled, the rotation fields are replaced by the target coordinates.&lt;/p&gt;</string>
+             <string>&lt;p&gt;Defines the light direction by aiming from the position at the target point instead of using the rotation angles. The target point is an absolute position in world space, independent from the objects tree. When enabled, the rotation fields are replaced by the target coordinates.&lt;/p&gt;</string>
             </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
@@ -554,7 +554,7 @@
          </sizepolicy>
         </property>
         <property name="toolTip">
-         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enabling this option makes coordinates and rotation of the light relative to the camera. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enabling this option makes coordinates and rotation of the light relative to the camera. &lt;/p&gt;&lt;p&gt;The objects-tree transform of the light node is then ignored.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
         </property>
         <property name="text">
          <string>Position and rotation relative to camera</string>

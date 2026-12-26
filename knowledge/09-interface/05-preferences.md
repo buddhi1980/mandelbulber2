@@ -127,7 +127,8 @@ Controls how `Save as …` (all formats from the Image menu) behaves; all parame
 - *Z-buffer options*: `zbuffer_invert`, `zbuffer_logarithmic`, constant depth range
   (`zbuffer_constant_range` with `zbuffer_min_depth`/`zbuffer_max_depth`).
 - *Optional Image Channels*: additional AOVs rendered on demand — diffuse, world positions, world
-  normals, surface normals, specular, shadow channel, global illumination, non-denoised,
+  normals, surface normals, specular, shadow channel, global illumination, ambient occlusion
+  (raw AO factor before intensity/colour; PR #1162), non-denoised,
   without-DOF (color image from before the DoF effect; requires DoF on, not Monte-Carlo DoF,
   not two-pass red-cyan stereo) — (`*_enabled`, `*_quality`, `*_postfix`); a note explains they
   appear only when requested.

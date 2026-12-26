@@ -151,6 +151,19 @@ gated by checkboxes (`src/shader_global_illumination.cpp`, GPU `shader_global_il
   `render_worker.cpp` L366-368, L517) and can be exported with `gi_channel_enabled`
   (+ `gi_channel_quality`, `gi_channel_postfix "_gi"`, `src/initparameters.cpp` L585-617;
   content type `IMAGE_CONTENT_GLOBAL_ILLUMINATION` in the image savers).
+- **AO output channel (PR #1162, merged 2026-12-25 as 1b76ffa4e).** The PR adds
+  `ao_channel_enabled/quality/postfix` and content type `IMAGE_CONTENT_AMBIENT_OCCLUSION`,
+  capturing the raw AO factor before the `ambient_occlusion` intensity and
+  `ambient_occlusion_color` multipliers: taken in `ObjectShader` for fast/multi-ray modes
+  (CPU `shader_object.cpp`, GPU `shader_object.cl`), written by the SSAO post pass in
+  screen-space mode (`ssao_worker.cpp`, `opencl_engine_render_ssao.cpp`; background pixels
+  forced to 1.0), averaged over AA/MC repeats like the GI channel. Note when inspecting
+  the result: in multiple-rays mode the "raw" AO is already **tinted by the light map**
+  (`AOVectorsAround[].color` sampled from `file_lightmap`, default `textures/lightmap.jpg`
+  - see `PrepareAOVectors`), so the channel is colored, not grayscale; fast and
+  screen-space modes produce neutral channels. Verified on Linux CPU and OpenCL: the main
+  image is unchanged within run-to-run noise, the GPU channel matches the CPU one
+  (correlation ~1.0), all-1.0 when AO is disabled.
 
 ## GI-adjacent approximations
 

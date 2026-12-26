@@ -328,6 +328,9 @@ cCommandLineInterface::cCommandLineInterface(QCoreApplication *_qApplication)
 #endif /* WINDOWS */
 
 	if (cliData.listParameters) cliData.nogui = true;
+	if (cliData.showInputHelp) cliData.nogui = true;
+	if (cliData.showExampleHelp) cliData.nogui = true;
+	if (cliData.showOpenCLHelp) cliData.nogui = true;
 	if (cliData.queue) cliData.nogui = true;
 	if (cliData.test) cliData.nogui = true;
 	if (cliData.benchmark) cliData.nogui = true;

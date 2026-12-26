@@ -103,7 +103,7 @@ public:
 	std::vector<cObjectsTree::sNodeDataForRendering> GetNodeDataListForRendering();
 
 	static void WriteInternalNodeID(int userObjectID, int internalObjectID, int primitiveIdx,
-		std::vector<cObjectsTree::sNodeDataForRendering> *nodes);
+		enumNodeType nodeType, std::vector<cObjectsTree::sNodeDataForRendering> *nodes);
 
 	static void DebugPrintNodes(const std::vector<cObjectsTree::sNodeDataForRendering> &nodes);
 

@@ -268,7 +268,10 @@ sParamRender::sParamRender(const std::shared_ptr<cParameterContainer> container,
 		{
 			for (auto &node : *objectTreeNodes)
 			{
-				if (node.userObjectId == i + 1)
+				// Only actual fractal nodes may borrow a fractal slot's objectData. Light nodes
+				// reuse the same integer space for their objectId (the light number), so without
+				// this type guard a light numbered N would hijack fractal slot N and get geometry.
+				if (node.userObjectId == i + 1 && node.type == enumNodeType::fractal)
 				{
 					cObjectData nodeObjectData = baseObjectData;
 					nodeObjectData.materialId = node.material;
@@ -290,7 +293,8 @@ sParamRender::sParamRender(const std::shared_ptr<cParameterContainer> container,
 			objectData->push_back(baseObjectData);
 			const int internalObjectId = int(objectData->size()) - 1;
 			if (objectTreeNodes)
-				cObjectsTree::WriteInternalNodeID(i + 1, internalObjectId, -1, objectTreeNodes);
+				cObjectsTree::WriteInternalNodeID(
+					i + 1, internalObjectId, -1, enumNodeType::fractal, objectTreeNodes);
 		}
 	}
 

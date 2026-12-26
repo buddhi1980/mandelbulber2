@@ -42,9 +42,10 @@
 #include "animation_frames.hpp"
 #include "animation_keyframes.hpp"
 #include "audio_track.h"
-#include "cimage.hpp"
 #include "camera_path_export.hpp"
 #include "camera_target.hpp"
+#include "cimage.hpp"
+#include "color_gradient.h"
 #include "files.h"
 #include "headless.h"
 #include "initparameters.hpp"
@@ -63,6 +64,7 @@
 #include "render_image.hpp"
 #include "render_job.hpp"
 #include "rendering_configuration.hpp"
+#include "scheduler.hpp"
 #include "settings.hpp"
 #include "system.hpp"
 #include "system_directories.hpp"
@@ -468,6 +470,38 @@ void Test::netRenderLineDataSize() const
 	QCOMPARE(image->GetPixelImage(0, 1).R, 0.0f);
 }
 
+void Test::netRenderFileNameTraversal() const
+{
+	if (IsBenchmarking()) return;
+	// a file name sent by a NetRender client must not be able to place the frame outside the
+	// destination folder
+	const QString destinationDir =
+		testFolder() + QDir::separator() + "netrenderTraversal" + QDir::separator();
+	CreateFolder(destinationDir);
+	const QString oldKeyframeDir = gPar->Get<QString>("anim_keyframe_dir");
+	gPar->Set("anim_keyframe_dir", destinationDir);
+
+	const QByteArray data("frame data");
+	cNetRenderFileReceiver receiver;
+	auto receive = [&receiver, &data](int clientIndex, const QString &name)
+	{
+		receiver.ReceiveHeader(clientIndex, data.size(), name);
+		receiver.ReceiveChunk(clientIndex, 1, data);
+	};
+
+	const QString escaped = testFolder() + QDir::separator() + "escaped.png";
+	receive(0, "1_.." + QString(QDir::separator()) + "escaped.png");
+	receive(1, "DIR[..]2_escaped.png");
+	// a plain name is still accepted
+	receive(2, "3_accepted.png");
+
+	gPar->Set("anim_keyframe_dir", oldKeyframeDir);
+
+	QVERIFY(!QFile::exists(escaped));
+	QVERIFY(QFile::exists(destinationDir + "accepted.png"));
+	QVERIFY(!receiver.IsReceiving());
+}
+
 void Test::testFlightWrapper() const
 {
 	if (IsBenchmarking())
@@ -765,6 +799,58 @@ void Test::settingsAuthorText() const
 	const QString cc = cSettings::AddAuthorTextToDescription("scene", "[CC BY 4.0]", first);
 	QCOMPARE(cc, QString("scene\n[CC BY 4.0] "));
 	QCOMPARE(cSettings::AddAuthorTextToDescription(cc, "[CC BY 4.0]", second), cc);
+}
+
+void Test::settingsFramesColumns() const
+{
+	// the [keyframes] decoder must never read a row past its last column: column widths come
+	// from the header and rows whose cell count does not match the header are rejected.
+	// These cases used to run past the end of the cell list in the old DecodeFramesLine
+	auto decodedKeyframes = [](const QString &csv)
+	{
+		std::shared_ptr<cParameterContainer> testPar(new cParameterContainer);
+		std::shared_ptr<cFractalContainer> testParFractal(new cFractalContainer);
+		std::shared_ptr<cKeyframes> testKeyframes(new cKeyframes());
+
+		testPar->SetContainerName("main");
+		InitParams(testPar);
+		InitNodeParams(1, testPar);
+		InitMaterialParams(1, testPar);
+		for (int i = 0; i < testParFractal->size(); i++)
+		{
+			testParFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+			InitFractalParams(testParFractal->at(i));
+		}
+
+		// the header parser takes a plain number, so use MANDELBULBER_VERSION here,
+		// not MANDELBULBER_VERSION_STRING which carries the -dev suffix
+		const QString settings = QString(
+			"# Mandelbulber settings file\n# version %1\n"
+			"# all parameters\n[keyframes]\n%2")
+															 .arg(QString::number(MANDELBULBER_VERSION), csv);
+
+		cSettings parSettings(cSettings::formatFullText);
+		parSettings.BeQuiet(true);
+		parSettings.LoadFromString(settings);
+		parSettings.Decode(testPar, testParFractal, nullptr, testKeyframes);
+		return testKeyframes->GetNumberOfFrames();
+	};
+
+	// main_camera is a CVector3 declared in a single column: the decoder must not read past
+	// the row, it broadcasts the scalar cell onto the vector track instead
+	const int n1 = decodedKeyframes("frame;framesPerKeyframe;main_camera\n0;1;3\n");
+	QCOMPARE(n1, 1);
+
+	// the same parameter in the three columns the writer emits for it
+	const QString wellFormed =
+		"frame;framesPerKeyframe;main_camera_x;main_camera_y;main_camera_z\n0;1;3;-6;2\n";
+	const int n2 = decodedKeyframes(wellFormed);
+	QCOMPARE(n2, 1);
+
+	// a header row with only the "frame" column lacks framesPerKeyframe and is rejected:
+	// the old DecodeFramesHeader compared lineSplit[1] before establishing it exists
+	const int n3 = decodedKeyframes("frame\n");
+	QCOMPARE(n3, 0);
 }
 
 void Test::renderSimpleWrapper() const
@@ -1381,4 +1467,68 @@ void Test::textureBlend() const
 	same.Blend(first, 0.5f, cTexture::useMipmaps);
 	QCOMPARE(same.GetFileName(), firstName);
 	QCOMPARE(same.FastPixel(1, 1).R, first.FastPixel(1, 1).R);
+}
+
+void Test::schedulerLineNumberBounds() const
+{
+	// netrender peers exchange raw line numbers (RENDER, DATA and SETUP messages) which end up
+	// as indexes of the line arrays of the local scheduler
+	cScheduler scheduler(cRegion<int>(0, 0, 320, 240), 1);
+	const QList<int> lines = {0, 240, -1, 1000000, 239};
+
+	scheduler.UpdateDoneLines(lines);
+	scheduler.MarkReceivedLines(lines);
+
+	QVERIFY(scheduler.IsLineDoneByServer(0));
+	QVERIFY(scheduler.IsLineDoneByServer(239));
+	QVERIFY(!scheduler.IsLineDoneByServer(1));
+	QVERIFY(!scheduler.AllLinesDone());
+	QCOMPARE(scheduler.PercentDone(), 2.0 / 240.0);
+
+	// the line a client starts at is the one the server sent it
+	scheduler.InitFirstLine(1, 238);
+	QVERIFY(!scheduler.ShouldIBreak(1, 238));
+	QVERIFY(scheduler.ShouldIBreak(2, 238));
+
+	scheduler.InitFirstLine(1, 240);
+	scheduler.InitFirstLine(1, 1000000);
+	QVERIFY(!scheduler.ShouldIBreak(1, 238));
+	QCOMPARE(scheduler.PercentDone(), 2.0 / 240.0);
+}
+
+void Test::colorGradientFromString() const
+{
+	// Interpolate() and GetColorByIndex() address the gradient as a pair of neighboring colors,
+	// so a gradient string which does not yield two of them has to fall back to the default
+	// instead of leaving a list those functions read outside of
+	const QString incompleteGradients[] = {
+		QString(),					// no value
+		"0 ",								// the color field is empty
+		"0  ffffff",				// the color lands on an even field, so it is read as a position
+		"0  ffffff ffffff", // one color only
+		"0  0 ffffff",
+	};
+	for (const QString &value : incompleteGradients)
+	{
+		cColorGradient gradient;
+		gradient.SetColorsFromString(value);
+		const QString colorCount =
+			QString("gradient \"%1\" has %2 colors").arg(value).arg(gradient.GetNumberOfColors());
+		QVERIFY2(gradient.GetNumberOfColors() >= 2, qPrintable(colorCount));
+		const sRGB color = gradient.GetColor(0.5f, false);
+		QCOMPARE(color.R, 255);
+		QCOMPARE(color.G, 255);
+		QCOMPARE(color.B, 255);
+		const sRGBFloat colorFloat = gradient.GetColorFloat(0.5f, false);
+		QVERIFY(colorFloat.R > 0.9f && colorFloat.R <= 1.0f);
+	}
+
+	// a gradient as written by GetColorsAsString() keeps every color
+	cColorGradient gradient;
+	gradient.SetColorsFromString("0 db8f34 4213 183522 8241 74d384 9445 45ac84");
+	QCOMPARE(gradient.GetNumberOfColors(), 5); // the first color is repeated at position 1.0
+	const sRGB first = gradient.GetColor(0.0f, false);
+	QCOMPARE(first.R, 0xdb);
+	QCOMPARE(first.G, 0x8f);
+	QCOMPARE(first.B, 0x34);
 }

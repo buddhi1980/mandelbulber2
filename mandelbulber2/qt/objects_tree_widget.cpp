@@ -9,6 +9,8 @@
 #include "objects_tree_widget.h"
 
 #include <memory>
+#include <functional>
+#include <QLabel>
 #include <QSet>
 #include <QStack>
 #include <QComboBox>
@@ -45,6 +47,11 @@
 #include "general_object_parameters.h"
 #include "fractal_calculation_parameters.h"
 #include "material_widget.h"
+#include "light_editor.h"
+#include "my_color_button.h"
+#include "src/light.h"
+#include "src/lights.hpp"
+#include <QColorDialog>
 #include "material_manager_view.h"
 #include "src/material_item_model.h"
 #include "src/synchronize_interface.hpp"
@@ -81,6 +88,7 @@ cObjectsTreeWidget::cObjectsTreeWidget(QWidget *parent)
 		ui->pushButton_add_fractal, &QPushButton::clicked, this, &cObjectsTreeWidget::slotAddFractal);
 	connect(ui->pushButton_add_primitive, &QPushButton::clicked, this,
 		&cObjectsTreeWidget::slotAddPrimitive);
+	connect(ui->pushButton_add_light, &QPushButton::clicked, this, &cObjectsTreeWidget::slotAddLight);
 	connect(ui->pushButton_delete_object, &QPushButton::clicked, this,
 		&cObjectsTreeWidget::slotDeleteObject);
 	connect(ui->pushButton_duplicate, &QPushButton::clicked, this,
@@ -131,6 +139,21 @@ void cObjectsTreeWidget::AssignParameterContainers(
 	std::shared_ptr<cParameterContainer> _params, std::shared_ptr<cFractalContainer> _fractalParams)
 {
 	cMyWidgetWithParams::AssignParameterContainers(_params, _fractalParams);
+
+	// The light overlay visibility switch lived in the (now removed) light sources
+	// manager as a parameter-bound checkbox. Restore its persisted state onto the tree's
+	// combined wire-frame preview checkbox so the overlay setting survives restarts.
+	ui->checkBox_displayWireFramePreviews->blockSignals(true);
+	bool lightsVisible = _params && _params->IfExists("show_wireframe_lights")
+												 ? _params->Get<bool>("show_wireframe_lights")
+												 : false;
+	ui->checkBox_displayWireFramePreviews->setChecked(lightsVisible);
+	ui->checkBox_displayWireFramePreviews->blockSignals(false);
+	if (renderedImageWidget)
+	{
+		renderedImageWidget->SetLightsVisibility(lightsVisible);
+		renderedImageWidget->SetPrimitivesVisibility(lightsVisible);
+	}
 }
 
 void cObjectsTreeWidget::AssignSpecialWidgets(
@@ -149,6 +172,29 @@ static const QSet<QString> s_commonGeneralObjectWidgetNames = {"vect3_position_x
 	"materialselector_material_id", "logedit_scale", "groupBox_smooth_de_combine",
 	"checkBox_smooth_de_combine_enable", "label_smooth_de_combine_distance",
 	"spinbox_smooth_de_combine_distance"};
+
+// Minimal clickable QLabel used for the light color swatch in the tree's material column.
+// Deliberately plain (no Q_OBJECT) so it can live in the .cpp without moc; the click is
+// delivered through a std::function set by the creator.
+namespace
+{
+class ClickableLabel : public QLabel
+{
+public:
+	std::function<void()> onClick;
+	explicit ClickableLabel(QWidget *parent = nullptr) : QLabel(parent) {}
+
+protected:
+	void mousePressEvent(QMouseEvent *event) override
+	{
+		// The base handler runs first: onClick opens a modal color dialog and may
+		// refresh (and schedule deletion of) this very label, so no member access
+		// must happen after the callback returns.
+		QLabel::mousePressEvent(event);
+		if (event->button() == Qt::LeftButton && onClick) onClick();
+	}
+};
+} // namespace
 
 struct sPrimitiveSelectorItem
 {
@@ -252,6 +298,22 @@ QWidget *cObjectsTreeWidget::buildTypeLabel(int currentType)
 	QLabel *label = new QLabel(nodeTypeToString(enumNodeType(currentType)));
 	label->setAlignment(Qt::AlignCenter);
 	return label;
+}
+
+// Returns the resource path of the icon representing a light source type
+// (cLight::enumLightType value). Used for the Icon column of light nodes and for
+// the light type selection dialog.
+QString cObjectsTreeWidget::lightIconPathForType(int lightType)
+{
+	switch (lightType)
+	{
+		case 0: return ":/navigation/icons/light_directional.svg";
+		case 1: return ":/navigation/icons/light_point.svg";
+		case 2: return ":/navigation/icons/light_spot.svg";
+		case 3: return ":/navigation/icons/light_projection.svg";
+		case 4: return ":/navigation/icons/light_beam.svg";
+		default: return ":/navigation/icons/light_point.svg";
+	}
 }
 
 // Returns the appropriate QIcon for a node based on its type and, for primitives,
@@ -406,6 +468,30 @@ int cObjectsTreeWidget::findNextAvailablePrimitiveObjectId() const
 	while (usedObjectIds.contains(newObjectId))
 		++newObjectId;
 	return newObjectId;
+}
+
+int cObjectsTreeWidget::findNextAvailableLightNumber() const
+{
+	// The light node objectId is the light number N in the lightN_* parameter keys;
+	// uniqueness is required only among light nodes (other node types match objectId
+	// filtered by their own type, see cLights::Set and the objectData mapping guards).
+	QSet<int> usedNumbers;
+	for (QTreeWidgetItem *item : collectAllTreeItems())
+	{
+		if (enumNodeType(getNodeType(item)) != enumNodeType::light) continue;
+		int objectId = item->data(treeData::objectId, Qt::UserRole).toInt();
+		if (objectId > 0) usedNumbers.insert(objectId);
+	}
+
+	// Light parameter sets that exist without a node (legacy dev-tree scenes) are also
+	// reserved so a new light never silently redefines them.
+	for (int index : cLights::GetListOfLights(params))
+		usedNumbers.insert(index);
+
+	int newNumber = 1;
+	while (usedNumbers.contains(newNumber))
+		++newNumber;
+	return newNumber;
 }
 
 bool cObjectsTreeWidget::isGroupType(enumNodeType type)
@@ -603,6 +689,117 @@ QString cObjectsTreeWidget::showPrimitiveSelectionDialog(bool *ok)
 	return selectedPrimitiveType;
 }
 
+// Dialog to pick the light source type. Returns the cLight::enumLightType value (as int)
+// for the chosen type; *ok is true only when the user made a selection.
+int cObjectsTreeWidget::showLightSelectionDialog(bool *ok)
+{
+	if (ok) *ok = false;
+
+	QDialog dialog(this);
+	dialog.setWindowTitle(tr("Select light type"));
+	QGridLayout *layout = new QGridLayout(&dialog);
+
+	const QStringList names = {
+		tr("Directional"), tr("Point"), tr("Spot"), tr("Projection"), tr("Beam")};
+	const QList<QString> descriptions = {tr("Sun-like light with parallel rays; aimed by its "
+																					"rotation. Typically placed relative to the camera."),
+		tr("Emits light equally in all directions from a single point."),
+		tr("Emits light through a cone (spotlight) around its aim direction."),
+		tr("Projects a texture through a cone, like a gobo slide projector."),
+		tr("Line light stretched between the source position and its target point.")};
+
+	int selectedType = -1;
+	const int columns = 3;
+	QFontMetrics fm(font());
+	QSize iconSize(int(fm.height() * 2.5), int(fm.height() * 2.5));
+
+	for (int i = 0; i < names.size(); ++i)
+	{
+		QToolButton *button = new QToolButton(&dialog);
+		button->setText(names[i]);
+		button->setIcon(QIcon(lightIconPathForType(i)));
+		button->setToolTip(descriptions[i]);
+		button->setIconSize(iconSize);
+		button->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
+		button->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+		layout->addWidget(button, i / columns, i % columns);
+		connect(button, &QToolButton::clicked, &dialog,
+			[&dialog, &selectedType, i]()
+			{
+				selectedType = i;
+				dialog.accept();
+			});
+	}
+
+	if (dialog.exec() == QDialog::Accepted && selectedType >= 0)
+	{
+		if (ok) *ok = true;
+	}
+	return qMax(0, selectedType);
+}
+
+// Creates a new light source: an objects-tree node of type light whose objectId is the
+// freshly allocated light number, plus the matching lightN_* parameter set.
+void cObjectsTreeWidget::slotAddLight()
+{
+	bool ok = false;
+	int lightType = showLightSelectionDialog(&ok);
+	if (!ok) return;
+
+	// Lights are leaves; reject adding one directly into a hybrid group (parity with
+	// primitives, whose distance semantics do not apply to hybrid sequences either).
+	QTreeWidgetItem *targetGroup = selectedGroupTarget();
+	if (targetGroup && enumNodeType(getNodeType(targetGroup)) == enumNodeType::hybrid) return;
+
+	int lightNumber = findNextAvailableLightNumber();
+	InitLightParams(lightNumber, params);
+	params->Set(cLight::Name("is_defined", lightNumber), true);
+	params->Set(cLight::Name("enabled", lightNumber), true);
+	params->Set(cLight::Name("type", lightNumber), lightType);
+	// Tree-placed lights are positioned by their node, not relative to the camera.
+	params->Set(cLight::Name("relative_position", lightNumber), false);
+	params->Set(cLight::Name("name", lightNumber), QString("Light #%1").arg(lightNumber));
+
+	int newNodeId = findNextAvailableNodeId();
+	ensureNodeParamsExist(newNodeId);
+
+	// Light nodes carry no material
+	QString prefix = QString("node_%1").arg(newNodeId, 4, 10, QChar('0'));
+	params->Set(prefix + "_material", -1);
+	// Seed the node with the same default position InitLightParams() wrote into
+	// lightN_position. In absolute mode the node position IS the light position
+	// (lightN_position is ignored there), while in camera-relative mode
+	// lightN_position acts as the camera-frame offset; keeping both in sync means a
+	// freshly added light lands where the legacy presets expect it.
+	params->Set(prefix + "_position", params->Get<CVector3>(cLight::Name("position", lightNumber)));
+
+	QTreeWidgetItem *newItem = createNodeItem(
+		newNodeId, enumNodeType::light, lightNumber, QString("Light #%1").arg(lightNumber), QString());
+	addNodeToSelectedGroup(newItem);
+
+	ui->treeWidget_objects->setItemWidget(
+		newItem, treeCol::type, buildTypeLabel(int(enumNodeType::light)));
+	attachLightColorWidget(newItem, newNodeId, params);
+	attachEnableCheckbox(newItem, newNodeId, true);
+
+	QIcon icon = QIcon(lightIconPathForType(lightType));
+	QPixmap pixmap = icon.pixmap(QSize(128, 128));
+	if (!pixmap.isNull())
+	{
+		int miniSize = systemData.GetPreferredThumbnailSize() / 4;
+		QPixmap scaled =
+			pixmap.scaled(miniSize, miniSize, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+		newItem->setIcon(treeCol::icon, QIcon(scaled));
+	}
+
+	ui->treeWidget_objects->expandAll();
+	ui->treeWidget_objects->setCurrentItem(newItem);
+	lastSelectedNodeId = newNodeId;
+
+	StoreTreeToParams(params, fractalParams);
+	refreshMouseClickCombo();
+}
+
 QTreeWidgetItem *cObjectsTreeWidget::createNodeItem(
 	int nodeId, enumNodeType nodeType, int objectId, const QString &name, const QString &primTypeName)
 {
@@ -693,6 +890,7 @@ QString cObjectsTreeWidget::nodeTypeToString(enumNodeType type)
 	{
 		case enumNodeType::fractal: return "fractal";
 		case enumNodeType::primitive: return "primitive";
+		case enumNodeType::light: return "light";
 		case enumNodeType::hybrid: return "hybrid";
 		case enumNodeType::booleanAdd: return "boolean Add";
 		case enumNodeType::booleanMul: return "boolean Mul";
@@ -787,6 +985,19 @@ void cObjectsTreeWidget::UpdateTree(std::shared_ptr<cParameterContainer> paramCo
 					}
 				}
 			}
+			else if (nodeData.type == enumNodeType::light)
+			{
+				// Light icon reflects the lightN_type parameter of the bound light number
+				const int lightType =
+					paramContainer->Get<int>(QString("light%1_type").arg(nodeData.objectId));
+				QIcon icon = QIcon(lightIconPathForType(lightType));
+				QPixmap pixmap = icon.pixmap(QSize(128, 128));
+				if (!pixmap.isNull())
+				{
+					scaledPixmap =
+						pixmap.scaled(miniSize, miniSize, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+				}
+			}
 			else if (isGroupType(nodeData.type))
 			{
 				QIcon icon = getIconForNode(nodeData.type);
@@ -875,7 +1086,11 @@ void cObjectsTreeWidget::UpdateTree(std::shared_ptr<cParameterContainer> paramCo
 		int nodeId = item->data(treeData::nodeId, Qt::UserRole).toInt();
 		int currentType = item->data(treeData::nodeType, Qt::UserRole).toInt();
 		ui->treeWidget_objects->setItemWidget(item, treeCol::type, buildTypeLabel(currentType));
-		attachMaterialWidget(item, nodeId, paramContainer);
+		// Light nodes show the light color swatch instead of a material miniature
+		if (enumNodeType(currentType) == enumNodeType::light)
+			attachLightColorWidget(item, nodeId, paramContainer);
+		else
+			attachMaterialWidget(item, nodeId, paramContainer);
 		QString enabledParam = QString("node_%1_enabled").arg(nodeId, 4, 10, QChar('0'));
 		bool isChecked = paramContainer->Get<bool>(enabledParam);
 		attachEnableCheckbox(item, nodeId, isChecked);
@@ -1049,7 +1264,9 @@ void cObjectsTreeWidget::openMaterialManagerForNode(int nodeId)
 					if (existing)
 					{
 						ui->treeWidget_objects->removeItemWidget(item, treeCol::material);
-						delete existing;
+						// removeItemWidget already schedules deleteLater; do not
+						// delete synchronously here (could run inside widget's own event)
+						existing->deleteLater();
 					}
 				}
 				else
@@ -1078,6 +1295,79 @@ QTreeWidgetItem *cObjectsTreeWidget::findItemByNodeId(int nodeId) const
 		if (item->data(treeData::nodeId, Qt::UserRole).toInt() == nodeId) return item;
 	}
 	return nullptr;
+}
+
+// Fills the material column of a light node with a rectangular swatch of the light color
+// (lightN_color, N = node objectId). Left click opens the standard color dialog and writes
+// the chosen color back to the parameter.
+void cObjectsTreeWidget::attachLightColorWidget(
+	QTreeWidgetItem *item, int nodeId, std::shared_ptr<cParameterContainer> paramContainer)
+{
+	const int lightNumber = item->data(treeData::objectId, Qt::UserRole).toInt();
+	if (lightNumber <= 0) return;
+	Q_UNUSED(nodeId); // kept for signature symmetry with attachMaterialWidget
+
+	const sRGB lightColor = paramContainer->Get<sRGB>(QString("light%1_color").arg(lightNumber));
+
+	const int miniSize = systemData.GetPreferredThumbnailSize() / 4;
+	ClickableLabel *swatch = new ClickableLabel();
+	swatch->setFixedSize(miniSize, miniSize);
+	const QColor color(
+		lightColor.R * 255 / 65535, lightColor.G * 255 / 65535, lightColor.B * 255 / 65535);
+	swatch->setStyleSheet(
+		QString("background-color: %1; border: 1px solid palette(mid);").arg(color.name()));
+	swatch->setToolTip(QObject::tr("Light color; click to change"));
+	swatch->setAlignment(Qt::AlignCenter);
+	swatch->setCursor(Qt::PointingHandCursor);
+
+	ui->treeWidget_objects->setItemWidget(item, treeCol::material, swatch);
+
+	// The callback looks the item up fresh at click time (the tree may have been rebuilt
+	// since the widget was attached).
+	swatch->onClick = [this, lightNumber]()
+	{
+		const QString paramName = QString("light%1_color").arg(lightNumber);
+		const sRGB current = params->Get<sRGB>(paramName);
+		QColor initial(current.R * 255 / 65535, current.G * 255 / 65535, current.B * 255 / 65535);
+		const QColor chosen = QColorDialog::getColor(
+			initial, this, QObject::tr("Choose light color"), QColorDialog::DontUseNativeDialog);
+		if (!chosen.isValid()) return;
+
+		params->Set(paramName,
+			sRGB(chosen.red() * 65535 / 255, chosen.green() * 65535 / 255, chosen.blue() * 65535 / 255));
+
+		// Update the swatch in place and push the new value into the open editor panel
+		QTreeWidgetItem *nodeItem = itemForLightNumber(lightNumber);
+		if (nodeItem) refreshLightColorWidget(nodeItem);
+		SynchronizeEditorWidget(currentEditorWidget, qInterface::write);
+	};
+}
+
+// Finds the tree item of the light node bound to the given light number.
+QTreeWidgetItem *cObjectsTreeWidget::itemForLightNumber(int lightNumber) const
+{
+	for (QTreeWidgetItem *item : collectAllTreeItems())
+	{
+		if (enumNodeType(getNodeType(item)) != enumNodeType::light) continue;
+		if (item->data(treeData::objectId, Qt::UserRole).toInt() == lightNumber) return item;
+	}
+	return nullptr;
+}
+
+// Replaces the color swatch of an existing light node (after lightN_color changed).
+void cObjectsTreeWidget::refreshLightColorWidget(QTreeWidgetItem *item)
+{
+	const int nodeId = item->data(treeData::nodeId, Qt::UserRole).toInt();
+	QWidget *existing = ui->treeWidget_objects->itemWidget(item, treeCol::material);
+	if (existing)
+	{
+		ui->treeWidget_objects->removeItemWidget(item, treeCol::material);
+		// Deferred deletion is mandatory: this function runs inside the old swatch's
+		// own mousePressEvent (through its onClick callback), so a synchronous
+		// delete would leave a dangling this for the rest of that handler (SIGSEGV).
+		existing->deleteLater();
+	}
+	attachLightColorWidget(item, nodeId, params);
 }
 
 void cObjectsTreeWidget::attachEnableCheckbox(QTreeWidgetItem *item, int nodeId, bool checked)
@@ -1118,10 +1408,14 @@ void cObjectsTreeWidget::attachEnableCheckbox(QTreeWidgetItem *item, int nodeId,
 void cObjectsTreeWidget::slotWireframeVisibilityChanged(bool enabled)
 {
 	// The preview overlay is drawn by the RenderedImage widget; forward the toggle and request a
-	// repaint so the wire-frame grid appears/disappears immediately.
+	// repaint so the wire-frame grid appears/disappears immediately. Lights are objects-tree
+	// nodes now, so the same switch controls their overlay markers too (the legacy
+	// per-light-manager checkbox was removed with the manager).
 	if (renderedImageWidget)
 	{
 		renderedImageWidget->SetPrimitivesVisibility(enabled);
+		renderedImageWidget->SetLightsVisibility(enabled);
+		params->Set("show_wireframe_lights", enabled);
 		renderedImageWidget->update();
 	}
 }
@@ -1340,6 +1634,16 @@ void cObjectsTreeWidget::slotDeleteObject()
 		}
 	}
 
+	// Full synchronization: deleting a light node removes its lightN_* parameter set too,
+	// so no orphaned light definition survives without a placement in the tree.
+	if (deletedType == enumNodeType::light && deletedObjectId > 0)
+	{
+		for (const QString &parameterName : cLight::paramsList)
+		{
+			params->DeleteParameter(QString("light%1_%2").arg(deletedObjectId).arg(parameterName));
+		}
+	}
+
 	// Remove stale node parameters of the deleted node, write the new tree structure
 	// to params and refresh the mouse click function combo
 	StoreTreeToParams(params, fractalParams);
@@ -1420,6 +1724,11 @@ int cObjectsTreeWidget::DuplicateNodesInParams(const QList<sDuplicateNodeInfo> &
 	QSet<int> usedFractalObjectIds;
 	QSet<int> usedGroupObjectIds;
 	QSet<int> usedPrimitiveObjectIds;
+	// Light numbers double as the objectId of light nodes and the prefix of lightN_*
+	// parameters; collect both bindings so duplicates get a truly free number.
+	QSet<int> usedLightNumbers;
+	for (int definedLight : cLights::GetListOfLights(params))
+		usedLightNumbers.insert(definedLight);
 	// Also collect primitive object IDs that belong to primitives IN the subtree
 	// (separate from the next available primitive ID counter)
 	QSet<int> subtreePrimitiveObjectIds;
@@ -1435,6 +1744,8 @@ int cObjectsTreeWidget::DuplicateNodesInParams(const QList<sDuplicateNodeInfo> &
 			usedPrimitiveObjectIds.insert(info.objectId);
 			subtreePrimitiveObjectIds.insert(info.objectId);
 		}
+		if (info.nodeType == int(enumNodeType::light) && info.objectId > 0)
+			usedLightNumbers.insert(info.objectId);
 	}
 
 	// Also scan existing params for node IDs and object IDs
@@ -1462,6 +1773,8 @@ int cObjectsTreeWidget::DuplicateNodesInParams(const QList<sDuplicateNodeInfo> &
 						usedGroupObjectIds.insert(objId);
 					else if (type == int(enumNodeType::primitive))
 						usedPrimitiveObjectIds.insert(objId);
+					else if (type == int(enumNodeType::light))
+						usedLightNumbers.insert(objId);
 				}
 			}
 		}
@@ -1472,6 +1785,7 @@ int cObjectsTreeWidget::DuplicateNodesInParams(const QList<sDuplicateNodeInfo> &
 	QMap<int, int> fractalObjectIdMap;
 	QMap<int, int> groupObjectIdMap;
 	QMap<int, int> primitiveObjectIdMap;
+	QMap<int, int> lightObjectIdMap;
 
 	// Find next available node ID that doesn't conflict with ANY existing node
 	int nextNodeId = 1;
@@ -1492,6 +1806,11 @@ int cObjectsTreeWidget::DuplicateNodesInParams(const QList<sDuplicateNodeInfo> &
 	int nextPrimitiveId = 1000;
 	while (usedPrimitiveObjectIds.contains(nextPrimitiveId))
 		++nextPrimitiveId;
+
+	// Find next available light number (objectId of light nodes == lightN_ prefix number)
+	int nextLightNumber = 1;
+	while (usedLightNumbers.contains(nextLightNumber))
+		++nextLightNumber;
 
 	for (const sDuplicateNodeInfo &info : nodes)
 	{
@@ -1514,6 +1833,10 @@ int cObjectsTreeWidget::DuplicateNodesInParams(const QList<sDuplicateNodeInfo> &
 		else if (info.nodeType == int(enumNodeType::primitive) && info.objectId > 0)
 		{
 			primitiveObjectIdMap[info.objectId] = nextPrimitiveId++;
+		}
+		else if (info.nodeType == int(enumNodeType::light) && info.objectId > 0)
+		{
+			lightObjectIdMap[info.objectId] = nextLightNumber++;
 		}
 	}
 
@@ -1549,6 +1872,10 @@ int cObjectsTreeWidget::DuplicateNodesInParams(const QList<sDuplicateNodeInfo> &
 			else if (type == int(enumNodeType::primitive) && primitiveObjectIdMap.contains(oldObjId))
 			{
 				newObjIdStr = QString::number(primitiveObjectIdMap[oldObjId]);
+			}
+			else if (type == int(enumNodeType::light) && lightObjectIdMap.contains(oldObjId))
+			{
+				newObjIdStr = QString::number(lightObjectIdMap[oldObjId]);
 			}
 
 			QString newParentIdStr = nodeIdMap.contains(oldParentId)
@@ -1669,6 +1996,29 @@ int cObjectsTreeWidget::DuplicateNodesInParams(const QList<sDuplicateNodeInfo> &
 
 			// Update object_id
 			params->Set(newPrimitive.Name("object_id"), newObjId);
+		}
+
+		// Duplicate the lightN_* parameter set for light nodes (full sync, no orphans)
+		if (type == int(enumNodeType::light))
+		{
+			int oldObjId = info.objectId;
+			if (!lightObjectIdMap.contains(oldObjId)) continue;
+			int newObjId = lightObjectIdMap[oldObjId];
+
+			// Create the default set, then overwrite with the source light values.
+			InitLightParams(newObjId, params);
+			for (const QString &paramName : cLight::paramsList)
+			{
+				if (paramName == "name") continue;
+				QString oldParam = QString("light%1_%2").arg(oldObjId).arg(paramName);
+				if (!params->IfExists(oldParam)) continue;
+				params->SetFromOneParameter(
+					QString("light%1_%2").arg(newObjId).arg(paramName), params->GetAsOneParameter(oldParam));
+			}
+			// The duplicate is a live, independent light source
+			params->Set(cLight::Name("is_defined", newObjId), true);
+			params->Set(cLight::Name("enabled", newObjId), true);
+			params->Set(cLight::Name("name", newObjId), QString("Light #%1").arg(newObjId));
 		}
 	}
 
@@ -1904,6 +2254,67 @@ QWidget *cObjectsTreeWidget::buildPrimitiveEditor(QTreeWidgetItem *item, int obj
 	return container;
 }
 
+// Builds the editor for a light node: the light parameters panel (cLightEditor in tree
+// placement mode: the light-local position inputs are hidden while the node owns the
+// world placement; the relative-position and target-point checkboxes override this, see
+// cLight::ApplyNodeTransform) plus the general object parameters (node position/rotation/
+// scale).
+QWidget *cObjectsTreeWidget::buildLightEditor(QTreeWidgetItem *item, int lightNumber)
+{
+	cLightEditor *lightEditor = new cLightEditor();
+	lightEditor->AssignLight(params, lightNumber);
+	lightEditor->SetPlacementMode(true);
+
+	QWidget *generalParams = buildGeneralObjectParametersEditor(item);
+
+	editorSyncTargets.clear();
+	editorSyncTargets.append({lightEditor, params});
+	editorSyncTargets.append({generalParams, params});
+
+	QWidget *container = new QWidget();
+	QVBoxLayout *layout = new QVBoxLayout(container);
+	layout->setContentsMargins(0, 0, 0, 0);
+	layout->addWidget(lightEditor);
+	layout->addWidget(generalParams);
+
+	// Keep the tree icon in sync with the light type combo of the editor. The combo is
+	// renamed by AssignLight (comboBox_lightN_type); its currentIndexChanged reaches the
+	// same slot the legacy manager used, so hook an additional listener for the icon.
+	for (QComboBox *combo : lightEditor->findChildren<QComboBox *>())
+	{
+		if (!combo->objectName().contains("comboBox") || !combo->objectName().contains("_type"))
+			continue;
+		connect(combo, QOverload<int>::of(&QComboBox::currentIndexChanged), this,
+			[this, lightNumber](int newType)
+			{
+				QTreeWidgetItem *nodeItem = itemForLightNumber(lightNumber);
+				if (!nodeItem) return;
+				QIcon icon = QIcon(lightIconPathForType(newType));
+				QPixmap pixmap = icon.pixmap(QSize(128, 128));
+				if (pixmap.isNull()) return;
+				int miniSize = systemData.GetPreferredThumbnailSize() / 4;
+				nodeItem->setIcon(treeCol::icon,
+					QIcon(pixmap.scaled(miniSize, miniSize, Qt::KeepAspectRatio, Qt::SmoothTransformation)));
+			});
+	}
+
+	// Keep the tree color swatch in sync when the color button is used inside the panel.
+	for (MyColorButton *colorButton : lightEditor->findChildren<MyColorButton *>())
+	{
+		if (!colorButton->objectName().contains("colorButton")
+				|| !colorButton->objectName().contains("_color"))
+			continue;
+		connect(colorButton, &MyColorButton::valueChanged, this,
+			[this, lightNumber]()
+			{
+				QTreeWidgetItem *nodeItem = itemForLightNumber(lightNumber);
+				if (nodeItem) refreshLightColorWidget(nodeItem);
+			});
+	}
+
+	return container;
+}
+
 QWidget *cObjectsTreeWidget::buildGeneralObjectParametersEditor(QTreeWidgetItem *item)
 {
 	cGeneralObjectParameters *generalParams = new cGeneralObjectParameters();
@@ -1927,6 +2338,23 @@ QWidget *cObjectsTreeWidget::buildGeneralObjectParametersEditor(QTreeWidgetItem 
 	}
 
 	hideRepeatFieldsForBooleanGroups(generalParams, getNodeType(item));
+
+	// Light nodes carry no geometry: the repeat tiling, the detail level multiplier and
+	// the smooth DE combine pair have no meaning for them, so hide those controls (the
+	// whole smooth-de groupBox is hidden, which covers both its widgets).
+	if (enumNodeType(getNodeType(item)) == enumNodeType::light)
+	{
+		for (QWidget *child : generalParams->findChildren<QWidget *>())
+		{
+			const QString name = child->objectName();
+			if (name.contains("repeat", Qt::CaseInsensitive)
+					|| name.contains("detail_level_multiplier", Qt::CaseInsensitive)
+					|| name.contains("smooth_de_combine", Qt::CaseInsensitive))
+			{
+				child->setVisible(false);
+			}
+		}
+	}
 
 	return generalParams;
 }
@@ -2131,6 +2559,14 @@ void cObjectsTreeWidget::slotItemSelectionChanged()
 		else
 			return; // No matching .ui file – leave the editor area empty
 	}
+	else if (type == enumNodeType::light)
+	{
+		// The light parameters come from the lightN_* set bound through the node objectId;
+		// placement (position/direction in the world) is inherited from the node transform.
+		currentFractalIndex = -1;
+		QWidget *lightEditor = buildLightEditor(item, objectId);
+		if (lightEditor) containerLayout->addWidget(lightEditor);
+	}
 	else if (type == enumNodeType::hybrid || type == enumNodeType::booleanAdd
 					 || type == enumNodeType::booleanMul || type == enumNodeType::booleanSub)
 	{
@@ -2205,6 +2641,9 @@ void cObjectsTreeWidget::slotItemSelectionChanged()
 	if (renderedImageWidget)
 	{
 		renderedImageWidget->SetCurrentObjectNodeId(lastSelectedNodeId);
+		// Selecting a light node makes it the "current light" for the mouse-wheel move
+		// and the bold overlay highlight (replaces the legacy manager tab switching).
+		if (type == enumNodeType::light) renderedImageWidget->SetCurrentLightIndex(objectId);
 		renderedImageWidget->update();
 	}
 }
@@ -2327,9 +2766,10 @@ void cObjectsTreeWidget::onDragMoveOverItem(
 			return;
 		}
 
-		// Check if dropping a primitive into a hybrid group (not allowed)
+		// Check if dropping a primitive or a light into a hybrid group (not allowed)
 		enumNodeType sourceType = enumNodeType(getNodeType(sourceItem));
-		if (sourceType == enumNodeType::primitive && targetType == enumNodeType::hybrid)
+		if ((sourceType == enumNodeType::primitive || sourceType == enumNodeType::light)
+				&& targetType == enumNodeType::hybrid)
 		{
 			qobject_cast<cDragDropTreeWidget *>(ui->treeWidget_objects)->setDropValid(false);
 			return;
@@ -2360,7 +2800,7 @@ void cObjectsTreeWidget::onDragMoveOverItem(
 			effectiveParent = worldItem;
 		}
 		enumNodeType sourceType = enumNodeType(getNodeType(sourceItem));
-		if (sourceType == enumNodeType::primitive)
+		if (sourceType == enumNodeType::primitive || sourceType == enumNodeType::light)
 		{
 			enumNodeType parentType = enumNodeType(getNodeType(effectiveParent));
 			if (parentType == enumNodeType::hybrid)
@@ -2424,8 +2864,9 @@ void cObjectsTreeWidget::onDropCompleted(
 		if (!isGroupType(targetType)) return;
 	}
 
-	// Mirror of the drag validation: a primitive must not be moved into a hybrid group
-	if (newParent && enumNodeType(getNodeType(sourceItem)) == enumNodeType::primitive
+	// Mirror of the drag validation: a primitive or light must not be moved into a hybrid group
+	enumNodeType movedType = enumNodeType(getNodeType(sourceItem));
+	if (newParent && (movedType == enumNodeType::primitive || movedType == enumNodeType::light)
 			&& enumNodeType(getNodeType(newParent)) == enumNodeType::hybrid)
 	{
 		return;

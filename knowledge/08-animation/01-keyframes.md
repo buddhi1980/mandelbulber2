@@ -222,6 +222,11 @@ containers (see [Compatibility and import](../02-parameters-and-files/03-compati
   to `_x;_y;_z` / `_R;_G;_B` columns; each column is prefixed by its container
   (`main_camera`, `fractal0_...`).
 - One row per keyframe; the 2nd column is `numberOfSubFrames`. Empty cells (`;;`) mark unset values.
+  A row is accepted only with exactly as many cells as the header has columns ("Wrong number of
+  columns" otherwise); widths come from the header, never from the parameter's container type. A
+  scalar column feeding a Vector3/Vector4 track broadcasts its value onto the components, while a
+  scalar colour column (RGB track with no `_R/_G/_B` group) is left empty - no decoder path reads
+  past the last cell of the row (verified by `Test::settingsFramesColumns`).
 - A trailing row starting with `interpolation;` records the morph type name per column
   (`morphNone`, `morphLinear`, `morphCatMullRom`, `morphAkima`, `morphCubic`, `morphSteffen`, plus
   `...Angle`).
