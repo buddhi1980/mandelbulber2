@@ -132,9 +132,17 @@ kernel void fractal3D(__global float *outDistances, __global float *outColor,
 	//--------- end of data file ----------------------------------
 
 	float3 point;
-	point.x = meshConfig->limitMin.x + meshConfig->sliceIndex * delta.x;
 	point.y = meshConfig->limitMin.y + imageY * delta.y;
-	point.z = meshConfig->limitMin.z + imageX * delta.z;
+	if (meshConfig->slicesAlongZ)
+	{
+		point.x = meshConfig->limitMin.x + imageX * delta.x;
+		point.z = meshConfig->limitMin.z + meshConfig->sliceIndex * delta.z;
+	}
+	else
+	{
+		point.x = meshConfig->limitMin.x + meshConfig->sliceIndex * delta.x;
+		point.z = meshConfig->limitMin.z + imageX * delta.z;
+	}
 
 	sClCalcParams calcParam;
 	calcParam.N = meshConfig->maxiter;
