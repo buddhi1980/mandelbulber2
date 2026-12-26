@@ -440,6 +440,10 @@ void CNetRenderClient::ProcessRequestSetup(sMessage *inMsg)
 
 	stream >> actualId;
 
+	// the server doesn't acknowledge files of the previous job anymore, so the sender would wait
+	// for it forever and hold back all files of the new job
+	fileSender->ClearState();
+
 	qint32 startingPositionsSize;
 	stream >> startingPositionsSize;
 	startingPositions.clear();

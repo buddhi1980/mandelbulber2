@@ -250,6 +250,7 @@ public slots:
 
 private:
 	QString settingsText;
+	int job;
 
 signals:
 	void renderingFinished();

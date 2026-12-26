@@ -35,6 +35,9 @@
 #ifndef MANDELBULBER2_SRC_NETRENDER_HPP_
 #define MANDELBULBER2_SRC_NETRENDER_HPP_
 
+#include <atomic>
+
+#include <QMutex>
 #include <QTcpServer>
 #include <QTcpSocket>
 
@@ -132,6 +135,14 @@ public:
 	}
 	// wait until all rendered images were sent to the server; returns false on stop or timeout
 	bool WaitForFilesSent(const bool *stopRequest, int timeoutMs = 60000);
+	// A client renders one animation job at a time. A new job can arrive while the previous one is
+	// still being stopped, so every job gets a number and waits for its turn.
+	// register a job received from the server; all jobs before it are outdated
+	int NewAnimationJob() { return ++lastAnimationJob; }
+	// wait for the end of the previous job; returns false when the job became outdated or was
+	// stopped by the server in the meantime (then EndAnimationJob() must not be called)
+	bool BeginAnimationJob(int job);
+	void EndAnimationJob() { animationJobMutex.unlock(); }
 
 	// setting status test
 	static QString GetStatusText(netRenderStatus displayStatus);
@@ -146,6 +157,8 @@ private:
 	typeOfDevice deviceType;
 	bool isUsed;
 	bool isAnimation;
+	QMutex animationJobMutex;
+	std::atomic<int> lastAnimationJob{0};
 
 	//------------------- public slots -------------------
 public slots:

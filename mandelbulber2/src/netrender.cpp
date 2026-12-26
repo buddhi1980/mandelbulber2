@@ -81,6 +81,9 @@ cNetRender::cNetRender(QObject *parent) : QObject(parent)
 		netRenderClient, &CNetRenderClient::UpdateFramesToDo, this, &cNetRender::UpdateFramesToDo);
 	connect(netRenderClient, &CNetRenderClient::animationStopRequest, this,
 		&cNetRender::animationStopRequest);
+	// a job which still waits for its turn must not start after it was stopped
+	connect(netRenderClient, &CNetRenderClient::animationStopRequest, this,
+		[this]() { NewAnimationJob(); });
 	connect(this, &cNetRender::AddFileToSender, netRenderClient, &CNetRenderClient::AddFileToSender);
 
 	// server signals
@@ -299,6 +302,21 @@ bool cNetRender::WaitForFilesSent(const bool *stopRequest, int timeoutMs)
 		Wait(50);
 	}
 	return true;
+}
+
+bool cNetRender::BeginAnimationJob(int job)
+{
+	animationJobMutex.lock();
+	const bool isCurrent = (job == lastAnimationJob);
+	// the end of the previous job has set the status to READY
+	SetStatus(isCurrent ? netRenderSts_WORKING : netRenderSts_READY);
+	QMetaObject::invokeMethod(this, &cNetRender::NotifyStatus);
+	if (!isCurrent)
+	{
+		WriteLog("NetRender - animation job was stopped before it started", 2);
+		animationJobMutex.unlock();
+	}
+	return isCurrent;
 }
 
 // send rendered lines

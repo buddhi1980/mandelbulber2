@@ -54,6 +54,7 @@ cNetRenderFileSender::cNetRenderFileSender(QObject *parent) : QObject(parent)
 void cNetRenderFileSender::ClearState()
 {
 	fileQueue.clear();
+	if (actualFile.isOpen()) actualFile.close();
 	actualFileName.clear();
 	actualFileSize = 0;
 	actualNumberOfChunks = 0;

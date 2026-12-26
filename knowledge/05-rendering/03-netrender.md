@@ -123,6 +123,12 @@ the same cache folder, `GetFileFromNetRender`). `WaitForClientsFinished` /
 `WaitForFilesSent` (60 s progress-reset timeouts) and `IsReceivingFiles()` ensure
 nothing is lost before the server exits (used in headless mode).
 
+**Stopping and restarting an animation while clients are connected**: a stop also reaches the
+clients when the server is only waiting for them in `WaitForClientsFinished`. `SETUP` with the
+new render id clears the file queue of the client, because files of the previous job are not
+acknowledged anymore. A new job waits in `cNetRender::BeginAnimationJob()` until the previous
+one has ended, and is dropped when it was stopped or replaced meanwhile.
+
 ### Client startup and modes
 
 - GUI: connect via the **Rendering engine dock** (`qt/dock_rendering_engine.cpp`):

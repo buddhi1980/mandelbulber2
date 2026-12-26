@@ -933,26 +933,16 @@ void cKeyframeAnimation::InitJobsForClients(const sFrameRanges &frameRanges)
 		for (int j = 0; j < numberOfFramesForNetRender; j++)
 		{
 			// looking for next unrendered frame
-			bool notFound = false;
-			while (alreadyRenderedFrames[frameIndex])
+			while (frameIndex < frameRanges.totalFrames && alreadyRenderedFrames[frameIndex])
 			{
 				frameIndex++;
-				if (frameIndex >= frameRanges.totalFrames)
-				{
-					notFound = true;
-					break;
-				}
 			}
-			if (notFound)
-			{
-				break;
-			}
-			else
-			{
-				startingFrames.append(frameIndex);
-				reservedFrames[frameIndex] = true;
-				frameIndex++;
-			}
+			// there can be less frames left than the clients can take
+			if (frameIndex >= frameRanges.totalFrames) break;
+
+			startingFrames.append(frameIndex);
+			reservedFrames[frameIndex] = true;
+			frameIndex++;
 		}
 		if (startingFrames.size() > 0)
 		{
@@ -1231,6 +1221,8 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 		if (gNetRender->IsServer())
 		{
 			gNetRender->WaitForClientsFinished(alreadyRenderedFrames, stopRequest);
+			// stopped while waiting: the clients have to be stopped too
+			if (*stopRequest) throw false;
 		}
 
 		emit updateProgressAndStatus(QObject::tr("Animation finished"), progressText.getText(1.0), 1.0,
@@ -2748,12 +2740,20 @@ void cKeyframeAnimation::slotClearKeyframe(int key, int _tableRow)
 cKeyframeRenderThread::cKeyframeRenderThread(QString &_settingsText) : QThread()
 {
 	settingsText = _settingsText;
+	job = gNetRender->NewAnimationJob();
 	// name the thread for easier debugging
 	setObjectName("KeyframesRender");
 }
 
 void cKeyframeRenderThread::startAnimationRender()
 {
+	// the previous job of this client can still be on the way to its end
+	if (!gNetRender->BeginAnimationJob(job))
+	{
+		emit renderingFinished();
+		return;
+	}
+
 	cSettings parSettings(cSettings::formatFullText);
 	parSettings.BeQuiet(true);
 	parSettings.LoadFromString(settingsText);
@@ -2765,6 +2765,7 @@ void cKeyframeRenderThread::startAnimationRender()
 	}
 	gNetRender->SetAnimation(true);
 	gKeyframeAnimation->RenderKeyframes(&gMainInterface->stopRequest);
+	gNetRender->EndAnimationJob();
 	emit renderingFinished();
 }
 
