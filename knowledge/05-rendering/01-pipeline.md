@@ -56,6 +56,13 @@ task (still image or one animation frame):
   spread `startLine` (or the netrender-assigned position). `NextLine()` walks lines
   sequentially, but when a line was already claimed (`ShouldIBreak`) the thread jumps
   to the middle of the biggest free gap (`FindBiggestGap`).
+  Line numbers arriving from netrender peers (RENDER/DATA/SETUP messages) are raw
+  indexes into the scheduler's per-line arrays, so since PR #1185 all three entry
+  points (`UpdateDoneLines`, `MarkReceivedLines`, `InitFirstLine`) first validate them
+  with `cScheduler::IsLineInRange` (`startLine <= line < endLine`, out-of-range
+  numbers are logged via `qCritical` and dropped), and `cRenderWorker::doWork` treats
+  `screenRegion.y2` as the exclusive bound it is (`ys >= y2` skips). Covered by the
+  `Test::schedulerLineNumberBounds()` testcase.
 - **Progressive rendering**: `cRenderer::InitProgresiveSteps()` derives a step
   (power of two, max 16) from the image size; each worker samples every `progressive`-th
   line/pixel in a staggered pattern, then `cScheduler::ProgressiveNextStep()` halves the

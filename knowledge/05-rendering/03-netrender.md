@@ -159,9 +159,11 @@ nothing is lost before the server exits (used in headless mode).
 - **No authentication or encryption**: any host that can reach port 5555 can
   register as a client or connect as a server peer; a malicious server can make a
   client quit (`KICK_AND_KILL`) or overwrite its scene settings via `JOB`. Use it
-  on trusted networks only. The one hardened spot: received animation file names
+  on trusted networks only. Hardened spots: received animation file names
   are checked so they cannot escape the destination folder (PR #1174, see
-  Animations above); scene settings and textures sent by a malicious *server* are
+  Animations above), and the client-side scheduler range-checks every line number
+  pushed by a peer before using it as an array index (PR #1185, `IsLineInRange` in
+  `src/scheduler.cpp`); scene settings and textures sent by a malicious *server* are
   still trusted as-is.
 - Integrity is limited to a 16-bit checksum per message and the major-version
   gate; mismatched builds refuse to work together.
