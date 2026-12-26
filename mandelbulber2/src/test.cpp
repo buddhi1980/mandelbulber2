@@ -939,8 +939,8 @@ void Test::minkowskiCubeFormula() const
 
 	// after one step there is a notch with size 1/3 in every face of a cube with size 1
 	const double bottom = 0.5 - 1.0 / 3.0;
-	QVERIFY(fabs(distance(CVector3(0.0, 0.0, 1.0), 1) - (1.0 - bottom)) < 1e-9);
-	QVERIFY(fabs(distance(CVector3(0.0, -1.0, 0.0), 1) - (1.0 - bottom)) < 1e-9);
+	QVERIFY(fabs(distance(CVector3(0.0, 0.0, bottom + 0.05), 1) - 0.05) < 1e-9);
+	QVERIFY(fabs(distance(CVector3(0.0, -bottom - 0.05, 0.0), 1) - 0.05) < 1e-9);
 	QVERIFY(fabs(distance(CVector3(0.3, 0.3, 0.7), 1) - 0.2) < 1e-9);
 	QVERIFY(fabs(distance(CVector3(0.1, 0.0, 0.4), 1) - (1.0 / 6.0 - 0.1)) < 1e-9);
 
