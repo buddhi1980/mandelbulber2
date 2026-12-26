@@ -114,9 +114,16 @@ enumVarType cMultiVal::Store(const QString &val)
 			}
 			break;
 		}
+		case typeBool:
+		{
+			// settings files contain "true" and "false", so they are also used with --override
+			const bool isTrue = val.trimmed().compare("true", Qt::CaseInsensitive) == 0;
+			iVal[0] = isTrue ? 1 : val.toInt();
+			dVal[0] = iVal[0];
+			break;
+		}
 		case typeInt:
 		case typeDouble:
-		case typeBool:
 			dVal[0] = QLocale().toDouble(val);
 			iVal[0] = val.toInt();
 			break;

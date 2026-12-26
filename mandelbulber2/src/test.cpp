@@ -1303,6 +1303,21 @@ void Test::animatedFileName() const
 		folder + QDir::separator() + "none07.png");
 }
 
+void Test::boolFromText() const
+{
+	std::shared_ptr<cParameterContainer> testPar(new cParameterContainer);
+	testPar->SetContainerName("main");
+	InitParams(testPar);
+	const QList<QPair<QString, bool>> values = {{"true", true}, {"false", false}, {"1", true},
+		{"0", false}, {"True", true}, {"FALSE", false}, {" true ", true}};
+	for (const auto &value : values)
+	{
+		testPar->Set("DOF_enabled", !value.second);
+		testPar->Set("DOF_enabled", value.first);
+		QVERIFY2(testPar->Get<bool>("DOF_enabled") == value.second, qPrintable(value.first));
+	}
+}
+
 void Test::numberLocale() const
 {
 	// when the decimal point is the same as the group separator (possible with user overrides in
