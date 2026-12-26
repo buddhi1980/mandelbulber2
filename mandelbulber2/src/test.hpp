@@ -87,6 +87,7 @@ private slots:
 	void settingsFramesColumns() const;
 	void renderSimpleWrapper() const;
 	void randomLightsDistributionShape() const;
+	void minkowskiCubeFormula() const;
 	void testImageSaveWrapper() const;
 	void audioBufferToMono() const;
 	void regressionScenesWrapper() const;
