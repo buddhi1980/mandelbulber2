@@ -117,6 +117,15 @@ in.detailSize / absScale / detailMult`), giving per-object LOD control. `sParamR
 box (`params.limitsEnabled`) early-outs outside the bounding box, mirroring the OpenCL
 `LIMITS_ENABLED` path.
 
+### Lock to camera
+
+`node_XXXX_lock_to_camera` makes the matrix of the camera (`CameraToWorldMatrix()`: x right, y forward,
+z up) take the place of the parent's matrix, so the node and everything inside it keep their place in
+the view while the camera moves. The matrix is built from the camera of the current parameters, so it
+follows animations. `GetParentWorldMatrix()` uses the same rule, which keeps placing objects with the
+mouse correct. `SetLockToCamera()` converts position, rotation and scale when the option is switched in
+the objects tree, so the object doesn't jump.
+
 ## Boolean composition via stack frames
 
 The tree is flattened for evaluation with a stack of `ObjectTreeStackFrame`

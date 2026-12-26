@@ -7,6 +7,7 @@
 
 #include "objects_tree.h"
 
+#include "src/camera_target.hpp"
 #include "src/parameters.hpp"
 #include "src/fractal_container.hpp"
 #include <QHash>
@@ -123,6 +124,72 @@ CMatrix44 cObjectsTree::NodeLocalToWorldMatrix(const sNodeData &nodeData)
 	return localToWorld;
 }
 
+CMatrix44 cObjectsTree::CameraToWorldMatrix(std::shared_ptr<const cParameterContainer> params)
+{
+	cCameraTarget cameraTarget;
+	cameraTarget.SetCameraTargetTop(params->Get<CVector3>("camera"), params->Get<CVector3>("target"),
+		params->Get<CVector3>("camera_top"));
+	const CVector3 camera = cameraTarget.GetCamera();
+	const CVector3 right = cameraTarget.GetRightVector();
+	const CVector3 forward = cameraTarget.GetForwardVector();
+	const CVector3 top = cameraTarget.GetTopVector();
+
+	CMatrix44 matrix;
+	matrix.m11 = right.x;
+	matrix.m21 = right.y;
+	matrix.m31 = right.z;
+	matrix.m12 = forward.x;
+	matrix.m22 = forward.y;
+	matrix.m32 = forward.z;
+	matrix.m13 = top.x;
+	matrix.m23 = top.y;
+	matrix.m33 = top.z;
+	matrix.m14 = camera.x;
+	matrix.m24 = camera.y;
+	matrix.m34 = camera.z;
+	matrix.m41 = 0.0;
+	matrix.m42 = 0.0;
+	matrix.m43 = 0.0;
+	matrix.m44 = 1.0;
+	return matrix;
+}
+
+void cObjectsTree::SetLockToCamera(
+	std::shared_ptr<cParameterContainer> params, int nodeId, bool lock)
+{
+	const QString prefix = QString("node_%1_").arg(nodeId, 4, 10, QChar('0'));
+	if (params->Get<bool>(prefix + "lock_to_camera") == lock) return;
+
+	cObjectsTree oldTree;
+	oldTree.CreateNodeDataFromParameters(params);
+	params->Set(prefix + "lock_to_camera", lock);
+	cObjectsTree newTree;
+	newTree.CreateNodeDataFromParameters(params);
+	if (!newTree.nodeDataMap.contains(nodeId)) return;
+
+	const CMatrix44 matrix = newTree.GetParentWorldMatrix(nodeId).InverseAffine()
+													 * oldTree.GetParentWorldMatrix(nodeId)
+													 * NodeLocalToWorldMatrix(newTree.nodeDataMap.value(nodeId));
+
+	// parts of the matrix, the same way as in GetNodeDataListForRendering()
+	const double scale =
+		sqrt(matrix.m11 * matrix.m11 + matrix.m12 * matrix.m12 + matrix.m13 * matrix.m13);
+	if (scale < 1e-300) return;
+	CMatrix33 rotation;
+	rotation.m11 = matrix.m11 / scale;
+	rotation.m12 = matrix.m12 / scale;
+	rotation.m13 = matrix.m13 / scale;
+	rotation.m21 = matrix.m21 / scale;
+	rotation.m22 = matrix.m22 / scale;
+	rotation.m23 = matrix.m23 / scale;
+	rotation.m31 = matrix.m31 / scale;
+	rotation.m32 = matrix.m32 / scale;
+	rotation.m33 = matrix.m33 / scale;
+	params->Set(prefix + "position", CVector3(matrix.m14, matrix.m24, matrix.m34));
+	params->Set(prefix + "rotation", CRotationMatrix(rotation).GetRotation2() * (180.0 / M_PI));
+	params->Set(prefix + "scale", scale);
+}
+
 CMatrix44 cObjectsTree::GetParentWorldMatrix(int nodeId) const
 {
 	// Identity matrix: root-level nodes express their position directly in world space
@@ -133,6 +200,7 @@ CMatrix44 cObjectsTree::GetParentWorldMatrix(int nodeId) const
 	worldMatrix.m44 = 1.0;
 
 	if (!nodeDataMap.contains(nodeId)) return worldMatrix;
+	if (nodeDataMap.value(nodeId).lockToCamera) return cameraToWorldMatrix;
 
 	// Collect the chain of ancestors from the node's parent up to the root.
 	// The chain size limit guards against infinite loops in corrupted parent references.
@@ -141,6 +209,11 @@ CMatrix44 cObjectsTree::GetParentWorldMatrix(int nodeId) const
 	while (currentId != 0 && nodeDataMap.contains(currentId) && ancestorChain.size() < 1000)
 	{
 		ancestorChain.append(currentId);
+		if (nodeDataMap.value(currentId).lockToCamera)
+		{
+			worldMatrix = cameraToWorldMatrix;
+			break;
+		}
 		currentId = nodeDataMap.value(currentId).parentId;
 	}
 
@@ -165,6 +238,8 @@ void cObjectsTree::CreateNodeDataFromParameters(std::shared_ptr<const cParameter
 	// - parent_id: Parent node ID (int)
 	// - object_id: Associated object ID (int, or -1 if not applicable)
 	// - displayOrder: Tree display order (int, 0 = default/legacy)
+
+	cameraToWorldMatrix = CameraToWorldMatrix(params);
 
 	QStringList allParams = params->GetListOfParameters();
 	for (const QString &paramName : allParams)
@@ -195,6 +270,7 @@ void cObjectsTree::CreateNodeDataFromParameters(std::shared_ptr<const cParameter
 				nodeData.scale = params->Get<double>("node" + suffix + "_scale");
 				nodeData.material = params->Get<int>("node" + suffix + "_material");
 				nodeData.enabled = params->Get<bool>("node" + suffix + "_enabled");
+				nodeData.lockToCamera = params->Get<bool>("node" + suffix + "_lock_to_camera");
 				nodeData.detailLevelMultiplier =
 					params->Get<double>("node" + suffix + "_detail_level_multiplier");
 
@@ -408,6 +484,8 @@ std::vector<cObjectsTree::sNodeDataForRendering> cObjectsTree::GetNodeDataListFo
 		{
 			parentTransform = accumulatedTransforms[nodeData.parentId];
 		}
+		// a node locked to the camera ignores the transform of its parents
+		if (nodeData.lockToCamera) parentTransform.matrix = cameraToWorldMatrix;
 
 		// Build the local-to-world 4x4 matrix for this node from its local transform parameters.
 		// Forward transform: p_world = R * (s * p_local) + t

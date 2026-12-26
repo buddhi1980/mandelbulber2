@@ -2152,6 +2152,7 @@ void InitNodeParams(int nodeId, std::shared_ptr<cParameterContainer> par)
 	par->addParam(prefix + "repeat", CVector3(0.0, 0.0, 0.0), morphAkima, paramStandard);
 	par->addParam(prefix + "material", 1, morphNone, paramStandard);
 	par->addParam(prefix + "enabled", true, morphNone, paramStandard);
+	par->addParam(prefix + "lock_to_camera", false, morphNone, paramStandard);
 	par->addParam(prefix + "detail_level_multiplier", 1.0, 1e-8, 1e8, morphLinear, paramStandard);
 
 	// Common fractal parameters shared by all node types (including boolean groups)

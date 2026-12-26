@@ -36,6 +36,7 @@ public:
 		double scale;
 		int material;
 		bool enabled = true;
+		bool lockToCamera = false; // the transform is relative to the camera, not to the parent
 		double detailLevelMultiplier = 1.0;
 		// Common fractal parameters shared by all node types (including boolean groups)
 		bool juliaMode = false;
@@ -120,8 +121,17 @@ public:
 	// position/rotation/scale parameters: p_parent = R * (s * p_local) + t
 	static CMatrix44 NodeLocalToWorldMatrix(const sNodeData &nodeData);
 
+	// Local-to-world matrix of the camera: X axis to the right, Y forward, Z to the top.
+	// It takes the place of the parent's matrix for nodes which are locked to the camera.
+	static CMatrix44 CameraToWorldMatrix(std::shared_ptr<const cParameterContainer> params);
+
+	// Changes "lock_to_camera" of the node and converts its position, rotation and scale
+	// to the new coordinate system, so the object doesn't move
+	static void SetLockToCamera(std::shared_ptr<cParameterContainer> params, int nodeId, bool lock);
+
 	// Returns the accumulated local-to-world transform matrix of the parent of the node
-	// with the given ID (identity matrix for root-level nodes). The node's own "position"
+	// with the given ID (identity matrix for root-level nodes, matrix of the camera for nodes
+	// locked to the camera). The node's own "position"
 	// parameter is expressed in this coordinate system, so a world point must be converted
 	// by the inverse of this matrix before writing it to node_XXXX_position.
 	// Requires CreateNodeDataFromParameters() to be called first.
@@ -129,6 +139,7 @@ public:
 
 private:
 	nodeData_t nodeDataMap;
+	CMatrix44 cameraToWorldMatrix;
 };
 
 #endif /* MANDELBULBER2_SRC_OBJECTS_TREE_H_ */

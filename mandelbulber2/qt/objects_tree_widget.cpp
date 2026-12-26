@@ -1889,9 +1889,9 @@ int cObjectsTreeWidget::DuplicateNodesInParams(const QList<sDuplicateNodeInfo> &
 
 		// Copy all node parameters
 		QStringList nodeParams = {"position", "rotation", "repeat", "scale", "material", "enabled",
-			"detail_level_multiplier", "julia_mode", "julia_c", "fractal_constant_factor",
-			"initial_waxis", "smooth_de_combine_enable", "smooth_de_combine_distance", "formula_maxiter",
-			"formula_stop_iteration"};
+			"lock_to_camera", "detail_level_multiplier", "julia_mode", "julia_c",
+			"fractal_constant_factor", "initial_waxis", "smooth_de_combine_enable",
+			"smooth_de_combine_distance", "formula_maxiter", "formula_stop_iteration"};
 
 		for (const QString &paramName : nodeParams)
 		{
@@ -2635,6 +2635,24 @@ void cObjectsTreeWidget::slotItemSelectionChanged()
 	cGeneralObjectParameters *generalParams =
 		currentEditorWidget->findChild<cGeneralObjectParameters *>();
 	if (generalParams) generalParams->setPlaceObjectNodeId(lastSelectedNodeId);
+
+	// The object stays at its place when it is locked to the camera or released. clicked() is only
+	// sent for changes made by the user, not when the widgets are filled with the parameters
+	QCheckBox *lockToCamera = currentEditorWidget->findChild<QCheckBox *>(
+		QString("checkBox_node_%1_lock_to_camera").arg(nodeId, 4, 10, QChar('0')));
+	if (lockToCamera)
+	{
+		if (type == enumNodeType::fractal && isFractalInHybridGroup(item)) lockToCamera->hide();
+		connect(lockToCamera, &QCheckBox::clicked, this,
+			[this, nodeId](bool checked)
+			{
+				SynchronizeEditorWidget(currentEditorWidget, qInterface::read);
+				params->Set(QString("node_%1_lock_to_camera").arg(nodeId, 4, 10, QChar('0')), !checked);
+				cObjectsTree::SetLockToCamera(params, nodeId, checked);
+				SynchronizeEditorWidget(currentEditorWidget, qInterface::write);
+				if (renderedImageWidget) renderedImageWidget->update();
+			});
+	}
 
 	// Highlight the newly selected object in the preview overlay (origin crosses for
 	// fractals/hybrids/groups, thicker wireframe for primitives) and repaint

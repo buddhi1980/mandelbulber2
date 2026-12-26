@@ -435,6 +435,16 @@
           </property>
          </widget>
         </item>
+        <item row="12" column="0" colspan="3">
+         <widget class="MyCheckBox" name="checkBox_lock_to_camera">
+          <property name="toolTip">
+           <string>&lt;p&gt;The object moves and rotates together with the camera, also in animations. Position and rotation are then relative to the camera: x to the right, y forward and z up. Transforms of parent groups are ignored.&lt;/p&gt;&lt;p&gt;Lock a group to move everything inside it with the camera, including lights.&lt;/p&gt;</string>
+          </property>
+          <property name="text">
+           <string>Lock to camera</string>
+          </property>
+         </widget>
+        </item>
        </layout>
       </item>
       <item>
