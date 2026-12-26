@@ -271,8 +271,18 @@ void cHybridFractalSequences::CollectSequenceData(
 			seq.formulaMaxiter = node.formulaMaxiter;
 		}
 
-		if (fractalObject->getDeFunctionType() == fractal::pseudoKleinianDEFunction
-				|| fractalObject->getDeFunctionType() == fractal::josKleinianDEFunction)
+		fractal::enumDEFunctionType deFunctionType = fractalObject->getDeFunctionType();
+		if (formula == fractal::custom)
+		{
+			// the DE function of a custom formula is only known when it is selected in the settings
+			// (issue #1193)
+			const auto selectedDEFunction =
+				fractal::enumDEFunctionType(generalPar->Get<int>("delta_DE_function"));
+			if (selectedDEFunction != fractal::preferredDEFunction) deFunctionType = selectedDEFunction;
+		}
+
+		if (deFunctionType == fractal::pseudoKleinianDEFunction
+				|| deFunctionType == fractal::josKleinianDEFunction)
 		{
 			seq.fractData[i].useAdditionalBailoutCond = true;
 		}
