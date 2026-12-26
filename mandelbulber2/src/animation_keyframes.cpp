@@ -1843,13 +1843,14 @@ void cKeyframeAnimation::slotExportCameraPath()
  */
 void cKeyframeAnimation::SetLimitsForFrameRange() const
 {
-	int noOfFrames = (keyframes->GetTotalNumberOfFrames() - 1);
-	if (noOfFrames < 0) noOfFrames = 0;
+	const int noOfFrames = keyframes->GetTotalNumberOfFrames();
+	const int lastFrameIndex = qMax(noOfFrames - 1, 0);
 
-	ui->spinboxInt_keyframe_first_to_render->setMaximum(noOfFrames);
+	ui->spinboxInt_keyframe_first_to_render->setMaximum(lastFrameIndex);
+	ui->horizontalSlider_actualFrame->setMaximum(lastFrameIndex);
 
+	// the end of the range is the first frame which is not rendered
 	ui->spinboxInt_keyframe_last_to_render->setMaximum(noOfFrames);
-	ui->horizontalSlider_actualFrame->setMaximum(noOfFrames);
 }
 
 /**
