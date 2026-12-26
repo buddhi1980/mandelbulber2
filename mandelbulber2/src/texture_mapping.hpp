@@ -48,4 +48,11 @@ CVector2<float> TextureMapping(CVector3 inPoint, CVector3 normalVector,
 	const cObjectData &objectData, const cMaterial *material, CVector3 *textureVectorX = nullptr,
 	CVector3 *textureVectorY = nullptr);
 
+// Triplanar basis for cubic mapping when the surface normal is not known (displacement
+// inside the distance function). Uses the normalized object-local position as the face
+// selection direction and returns the 3 axis-planar texture coordinates plus smooth
+// blend weights (sum to 1). Returns false for degenerate points at the projection origin.
+bool CubicTriplanarBasis(const CVector3 &inPoint, const cObjectData &objectData,
+	const cMaterial *material, CVector2<float> uvs[3], double weights[3]);
+
 #endif /* MANDELBULBER2_SRC_TEXTURE_MAPPING_HPP_ */

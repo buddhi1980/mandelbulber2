@@ -269,4 +269,62 @@ float2 TextureMapping(float3 inPoint, float3 normalVector, __global sObjectDataC
 	}
 	return textureCoordinates;
 }
+
+#ifdef USE_CUBIC_MAPPING
+// Triplanar basis for cubic mapping when the surface normal is not known (displacement
+// inside the distance function). Uses the normalized object-local position as the face
+// selection direction and returns the 3 axis-planar texture coordinates plus smooth
+// blend weights (sum to 1). Returns false for degenerate points at the projection origin.
+// Mirrors CubicTriplanarBasis() in src/texture_mapping.cpp
+bool CubicTriplanarBasis(float3 inPoint, __global sObjectDataCl *objectData,
+	__global sMaterialCl *material, float2 uvs[3], float weights[3])
+{
+	float3 point = inPoint;
+	if (!material->textureFractalize)
+	{
+		// Same preprocessing as TextureMapping(): object local space, repeat, size
+		point = Matrix44TransformPoint(objectData->worldToLocalMatrix, point);
+		point = modRepeat(point, objectData->repeat / objectData->absScale);
+		point /= objectData->size;
+	}
+	point = Matrix33MulFloat3(material->rotMatrixTexture, point);
+
+	// Direction from position: continuous, needs no normal (which would require the
+	// displacement to be evaluated first - circular dependency, issue #824)
+	float len = length(point);
+	if (!isfinite(len) || len < 1e-9f) return false;
+	float3 dir = point / len;
+
+	// Same uv conventions as the mappingCubic case of TextureMapping()
+	float3 q = point / material->textureScale;
+	q -= material->textureCenter;
+	if (dir.x > 0.0f)
+		uvs[0] = (float2){q.y, -q.z};
+	else
+		uvs[0] = (float2){-q.y, -q.z};
+	if (dir.y > 0.0f)
+		uvs[1] = (float2){-q.x, -q.z};
+	else
+		uvs[1] = (float2){q.x, -q.z};
+	if (dir.z > 0.0f)
+		uvs[2] = (float2){-q.x, q.y};
+	else
+		uvs[2] = (float2){q.x, q.y};
+
+	// 4th-power axis weights: smooth blend (continuous distance field), the +/- face
+	// switch is hidden under a vanishing weight at zero crossing
+	float ax = dir.x * dir.x;
+	ax *= ax;
+	float ay = dir.y * dir.y;
+	ay *= ay;
+	float az = dir.z * dir.z;
+	az *= az;
+	float sum = ax + ay + az;
+	weights[0] = ax / sum;
+	weights[1] = ay / sum;
+	weights[2] = az / sum;
+	return true;
+}
+#endif // USE_CUBIC_MAPPING
+
 #endif // USE_TEXTURES

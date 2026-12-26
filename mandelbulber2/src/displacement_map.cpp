@@ -40,6 +40,7 @@
 #include "fractparams.hpp"
 #include "hybrid_fractal_sequences.h"
 #include "render_data.hpp"
+#include "texture_enums.hpp"
 #include "texture_mapping.hpp"
 
 double DisplacementMap(
@@ -57,21 +58,58 @@ double DisplacementMap(
 
 		if (mat->displacementTexture.IsLoaded())
 		{
-			CVector2<float> textureCoordinates;
-			textureCoordinates =
-				TextureMapping(point, CVector3(0.0, 0.0, 1.0), data->objectData[objectId], mat)
-				+ CVector2<float>(0.5f, 0.5f);
-			// clamp inf/nan to valid range
 			const float clampLimit = 1e6f;
-			if (textureCoordinates.x > clampLimit || textureCoordinates.x < -clampLimit
-					|| textureCoordinates.y > clampLimit || textureCoordinates.y < -clampLimit)
+			double bump = 0.0;
+			bool sampled = false;
+
+			if (mat->textureMappingType == texture::mappingCubic)
 			{
-				return distance;
+				// Cubic mapping normally selects the texture face from the surface normal,
+				// which is not known inside the distance function; use the position-based
+				// triplanar blend instead (issue #824)
+				CVector2<float> uvs[3];
+				double weights[3];
+				if (CubicTriplanarBasis(point, data->objectData[objectId], mat, uvs, weights))
+				{
+					double weightSum = 0.0;
+					for (int i = 0; i < 3; i++)
+					{
+						const CVector2<float> uv = uvs[i] + CVector2<float>(0.5f, 0.5f);
+						if (std::isfinite(uv.x) && std::isfinite(uv.y) && std::fabs(uv.x) < clampLimit
+								&& std::fabs(uv.y) < clampLimit)
+						{
+							bump += weights[i] * double(mat->displacementTexture.Pixel(uv).R);
+							weightSum += weights[i];
+						}
+					}
+					if (weightSum > 0.0)
+					{
+						bump /= weightSum;
+						sampled = true;
+					}
+				}
 			}
-			sRGBFloat bump3 = mat->displacementTexture.Pixel(textureCoordinates);
-			double bump = double(bump3.R);
-			distance -= bump * mat->displacementTextureHeight / reduce;
-			if (distance < 0.0) distance = 0.0;
+			else
+			{
+				CVector2<float> textureCoordinates;
+				textureCoordinates =
+					TextureMapping(point, CVector3(0.0, 0.0, 1.0), data->objectData[objectId], mat)
+					+ CVector2<float>(0.5f, 0.5f);
+				// clamp inf/nan to valid range
+				if (textureCoordinates.x > -clampLimit && textureCoordinates.x < clampLimit
+						&& textureCoordinates.y > -clampLimit && textureCoordinates.y < clampLimit)
+				{
+					sRGBFloat bump3 = mat->displacementTexture.Pixel(textureCoordinates);
+					bump = double(bump3.R);
+					sampled = true;
+				}
+			}
+
+			if (sampled)
+			{
+				distance -= bump * mat->displacementTextureHeight / reduce;
+				if (distance < 0.0) distance = 0.0;
+			}
 		}
 	}
 	return distance;

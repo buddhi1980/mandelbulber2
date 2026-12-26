@@ -37,6 +37,8 @@
 
 #include "texture_mapping.hpp"
 
+#include <cmath>
+
 #include "material.h"
 #include "object_data.hpp"
 #include "texture_enums.hpp"
@@ -254,4 +256,48 @@ CVector2<float> TextureMapping(CVector3 inPoint, CVector3 normalVector,
 		}
 	}
 	return textureCoordinates;
+}
+
+bool CubicTriplanarBasis(const CVector3 &inPoint, const cObjectData &objectData,
+	const cMaterial *material, CVector2<float> uvs[3], double weights[3])
+{
+	CVector3 point = inPoint;
+	if (!material->textureFractalize)
+	{
+		// Same preprocessing as TextureMapping(): object local space, repeat, size
+		point = objectData.worldToLocalMatrix.TransformPoint(point);
+		point = point.repeatMod(objectData.repeat / objectData.absScale);
+		point /= objectData.size;
+	}
+	point = material->rotMatrixTexture.RotateVector(point);
+
+	// Face selection direction: the surface normal is not available inside the distance
+	// function (computing it would require the displacement first - circular dependency),
+	// so the normalized local position is used. It is continuous without any prior
+	// knowledge of the shape, and matches the normal for convex, centered objects.
+	const double len = point.Length();
+	if (!std::isfinite(len) || len < 1e-9) return false;
+	const CVector3 dir = point / len;
+
+	// Texture coordinates use the same conventions as the mappingCubic case above,
+	// so the displacement pattern stays consistent in scale with the color mapping
+	const CVector3 q = point / material->textureScale - material->textureCenter;
+	uvs[0] = dir.x > 0.0 ? CVector2<float>(q.y, -q.z) : CVector2<float>(-q.y, -q.z);
+	uvs[1] = dir.y > 0.0 ? CVector2<float>(-q.x, -q.z) : CVector2<float>(q.x, -q.z);
+	uvs[2] = dir.z > 0.0 ? CVector2<float>(-q.x, q.y) : CVector2<float>(q.x, q.y);
+
+	// 4th-power axis weights: smooth (continuous distance field, no ray-marching cracks)
+	// yet sharp enough to keep the look of distinct cube faces. Where a component crosses
+	// zero the weight vanishes, so the +/- face switch stays invisible
+	double ax = dir.x * dir.x;
+	ax *= ax;
+	double ay = dir.y * dir.y;
+	ay *= ay;
+	double az = dir.z * dir.z;
+	az *= az;
+	const double sum = ax + ay + az;
+	weights[0] = ax / sum;
+	weights[1] = ay / sum;
+	weights[2] = az / sum;
+	return true;
 }

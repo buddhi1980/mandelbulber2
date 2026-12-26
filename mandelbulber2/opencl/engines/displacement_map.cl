@@ -46,24 +46,60 @@ float DisplacementMap(
 
 	if (textureIndex >= 0)
 	{
-		float2 texturePoint = TextureMapping(point, (float3){0.0f, 0.0f, 1.0f}, objectData, mat, 0, 0);
-
-		texturePoint += (float2){0.5f, 0.5f};
-
-		if (!isfinite(texturePoint.x) || !isfinite(texturePoint.y))
-		{
-			return distance;
-		}
-
-		int2 textureSize = renderData->textureSizes[textureIndex];
+		int2 texSize = renderData->textureSizes[textureIndex];
 		__global uchar4 *texture = renderData->textures[textureIndex];
 
-		float pixel = BicubicInterpolationGrey16(
-			texturePoint.x, texturePoint.y, texture, textureSize.x, textureSize.y);
+		float bump = 0.0f;
+		bool sampled = false;
 
-		float bump = pixel;
-		distance -= bump * mat->displacementTextureHeight / reduce;
-		if (distance < 0.0f) distance = 0.0f;
+#ifdef USE_CUBIC_MAPPING
+		if (mat->textureMappingType == mappingCubic)
+		{
+			// The surface normal is not known inside the distance function, so the
+			// cubic face cannot be selected from it; use the position-based triplanar
+			// blend instead (issue #824)
+			float2 uvs[3];
+			float weights[3];
+			if (CubicTriplanarBasis(point, objectData, mat, uvs, weights))
+			{
+				float weightSum = 0.0f;
+				for (int i = 0; i < 3; i++)
+				{
+					float2 tp = uvs[i] + (float2){0.5f, 0.5f};
+					if (isfinite(tp.x) && isfinite(tp.y))
+					{
+						bump +=
+							weights[i] * BicubicInterpolationGrey16(tp.x, tp.y, texture, texSize.x, texSize.y);
+						weightSum += weights[i];
+					}
+				}
+				if (weightSum > 0.0f)
+				{
+					bump /= weightSum;
+					sampled = true;
+				}
+			}
+		}
+#endif // USE_CUBIC_MAPPING
+
+		if (!sampled && mat->textureMappingType != mappingCubic)
+		{
+			float2 texturePoint =
+				TextureMapping(point, (float3){0.0f, 0.0f, 1.0f}, objectData, mat, 0, 0);
+			texturePoint += (float2){0.5f, 0.5f};
+			if (isfinite(texturePoint.x) && isfinite(texturePoint.y))
+			{
+				bump =
+					BicubicInterpolationGrey16(texturePoint.x, texturePoint.y, texture, texSize.x, texSize.y);
+				sampled = true;
+			}
+		}
+
+		if (sampled)
+		{
+			distance -= bump * mat->displacementTextureHeight / reduce;
+			if (distance < 0.0f) distance = 0.0f;
+		}
 	}
 
 	return distance;

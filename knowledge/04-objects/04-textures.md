@@ -99,7 +99,7 @@ per-face like plane XY/XZ/YZ variants; there are no object-based/UV-mesh modes i
 | Value | Mode | UV derivation (from `src/texture_mapping.cpp::TextureMapping()`) |
 | --- | --- | --- |
 | 0 | `mappingSpherical` | longitude `alpha/2pi`, latitude `-beta/pi` of the local point |
-| 1 | `mappingCubic` | selects the dominant axis of the (object-rotated) **normal vector**, 6 cases pick the (u,v) plane and sign |
+| 1 | `mappingCubic` | selects the dominant axis of the (object-rotated) **normal vector**, 6 cases pick the (u,v) plane and sign; for *displacement* (normal unknown) a position-based triplanar blend is used instead, see below |
 | 2 | `mappingCylindrical` | `alpha/2pi` around, `-z` along the axis |
 | 3 | `mappingPlanar` | `(x, y)` of the local point (XY projection; `-x` scaling keeps handedness) |
 
@@ -163,6 +163,25 @@ the distance field it changes the true silhouette and is sampled during normal c
 unlike normal mapping — but large values break the DE Lipschitz assumption and can cause artifacts
 (the same caveat as noise perturbation, see
 [distance estimator](../03-fractal-core/01-distance-estimator.md)).
+
+### Cubic mapping + displacement (issue #824)
+
+For shading-time channels cubic mapping selects the cube face from the surface normal, but inside
+the distance function the normal is not yet known (computing it would require evaluating the
+displacement first - circular dependency). The direction is also *not* needed for the push itself:
+adding the bump to the DE displaces the surface along its gradient automatically. Only the
+**face/UV selection** needs a direction. Solution: `CubicTriplanarBasis()` (`src/texture_mapping.cpp`,
+GPU twin in `opencl/engines/texture_mapping.cl`, both mirroring each other) uses the normalized
+object-local *position* as the direction proxy and blends the three axis-planar projections (same
+uv conventions as the normal-based cubic case) with 4th-power axis weights
+(`wi = |di|^4`, normalized). The blend is continuous, so the distance field has no cracks; the
++/- face switch at zero crossings is hidden under a vanishing weight. Cost: 3 texture fetches per
+sample (CPU `displacement_map.cpp`, GPU `displacement_map.cl`; each fetch is skipped when its uv
+is non-finite, weights renormalized over the valid ones). For convex, origin-centered shapes the
+position matches the normal, so the result resembles classic cube mapping. This applies to the
+displacement slot only - color/diffuse/etc. still use the normal-based selection in
+`TextureMapping()`. Note the fast OpenCL engine (`clRenderEngineTypeFast`) does not compile the
+texture/displacement path at all, so GPU tests of this feature must use the full/limited engines.
 
 ## Perlin noise (procedural channel modulator)
 
