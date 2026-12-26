@@ -54,6 +54,7 @@ class cAutomatedWidgets;
 class cAudioTrack;
 class cAnimationFrames;
 class cParameterContainer;
+struct sAudioSyncSettings;
 
 namespace Ui
 {
@@ -87,6 +88,7 @@ private slots:
 private:
 	void audioSetup();
 	void ConnectSignals() const;
+	void UpdateBeatInfo(const sAudioSyncSettings &sync);
 	void RenameWidget(QWidget *widget) const;
 	void SetStartStopButtonsPlayingStatus(QAudio::State state) const;
 	QString FullParameterName(const QString &parameterName) const;

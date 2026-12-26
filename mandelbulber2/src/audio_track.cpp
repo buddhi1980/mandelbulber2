@@ -90,6 +90,9 @@ void cAudioTrack::Clear()
 
 	animation.clear();
 	maxFftArray = cAudioFFTData();
+	beats = sBeats();
+	beatsDetected = false;
+	accumulated = false;
 }
 
 void cAudioTrack::LoadAudio(const QString &_filename)
@@ -563,25 +566,49 @@ void cAudioTrack::calculateAnimation(double midFreq, double bandwidth, bool pitc
 	}
 }
 
-void cAudioTrack::calculateBeatAnimation(double bpm, double firstBeat, int everyNthBeat)
+const sBeats &cAudioTrack::getBeats()
 {
-	animation.fill(0.0f, numberOfFrames);
-	if (bpm <= 0.0) return;
-
-	const double period = 60.0 / bpm * qMax(everyNthBeat, 1);
-	for (qint64 beat = 0;; beat++)
+	if (loaded && !beatsDetected)
 	{
-		// calculated from the number of the beat to avoid a growing rounding error
-		const double frame = (firstBeat + beat * period) * framesPerSecond;
-		if (frame >= numberOfFrames) break;
-		if (frame >= 0.0) animation[int(frame)] = 1.0f;
+		beats = DetectBeats(rawAudio, sampleRate);
+		beatsDetected = true;
 	}
+	return beats;
 }
 
-sTempo cAudioTrack::detectTempo() const
+void cAudioTrack::applySyncSource(const sAudioSyncSettings &settings)
 {
-	if (!loaded) return sTempo();
-	return DetectTempo(rawAudio, sampleRate);
+	std::vector<float> values;
+	if (settings.useBeats)
+	{
+		const bool detect = settings.beatSource == sAudioSyncSettings::beatsOfMusic;
+		const std::vector<double> times =
+			SelectBeats(settings, detect ? getBeats() : sBeats(), double(length) / sampleRate);
+		values = BeatCurve(settings, times, numberOfFrames, framesPerSecond);
+	}
+	else if (settings.useMotion && settings.relativeLevel)
+	{
+		values.assign(animation.begin(), animation.end());
+		MakeLevelRelative(values, framesPerSecond);
+	}
+	else
+	{
+		return;
+	}
+	animation = QVector<float>(values.begin(), values.end());
+}
+
+void cAudioTrack::applySyncMotion(const sAudioSyncSettings &settings)
+{
+	accumulated = settings.useMotion && settings.accumulate;
+	if (!settings.useMotion) return;
+
+	std::vector<float> values(animation.begin(), animation.end());
+	// the curve of the beats already has attack and release
+	if (!settings.useBeats)
+		ApplyAttackAndRelease(values, framesPerSecond, settings.attack, settings.release);
+	if (settings.accumulate) Accumulate(values, framesPerSecond);
+	animation = QVector<float>(values.begin(), values.end());
 }
 
 void cAudioTrack::decayFilter(double strength)

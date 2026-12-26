@@ -34,6 +34,7 @@
 
 #include "test.hpp"
 
+#include <algorithm>
 #include <memory>
 
 #include <QTextStream>
@@ -1158,18 +1159,25 @@ void Test::renderImageSave() const
 	}
 }
 
-void Test::tempoDetection() const
+void Test::beatDetection() const
 {
 	if (IsBenchmarking()) return;
-	// kick drum at every beat, quieter hi-hat between the beats and some noise (issue #629)
+	// bass drum at the first beat of every bar, snare drum at the others, quieter hi-hat between the
+	// beats and some noise (issue #629)
 	const int sampleRate = 22050;
-	const double lengthInSeconds = 60.0;
+	const double lengthInSeconds = 40.0;
 	struct sCase
 	{
-		double bpm;
+		double bpmAtStart;
+		double bpmAtEnd;
 		double firstBeat;
+		int beatsPerBar;
+		double pauseFrom; // there is no sound in the pause
+		double pauseTo;
 	};
-	for (const sCase &testCase : {sCase{145.0, 0.31}, sCase{90.0, 0.0}, sCase{127.3, 0.12}})
+	for (const sCase &testCase :
+		{sCase{145.0, 145.0, 0.31, 4, 0.0, 0.0}, sCase{90.0, 90.0, 0.1, 3, 0.0, 0.0},
+			sCase{85.0, 135.0, 0.2, 4, 0.0, 0.0}, sCase{120.0, 120.0, 0.25, 4, 16.0, 24.0}})
 	{
 		std::vector<float> samples(size_t(sampleRate * lengthInSeconds));
 		unsigned int random = 1;
@@ -1178,37 +1186,171 @@ void Test::tempoDetection() const
 			random = random * 1103515245u + 12345u;
 			return float((random >> 16) & 0x7fff) / 16384.0f - 1.0f;
 		};
-		for (float &sample : samples)
-			sample = 0.02f * noise();
-		const double period = 60.0 / testCase.bpm;
-		for (int halfBeat = 0; testCase.firstBeat + halfBeat * period / 2 < lengthInSeconds; halfBeat++)
+		auto inPause = [&testCase](double time)
+		{ return time >= testCase.pauseFrom && time < testCase.pauseTo; };
+		for (size_t i = 0; i < samples.size(); i++)
 		{
-			const size_t start = size_t((testCase.firstBeat + halfBeat * period / 2) * sampleRate);
-			const bool isBeat = halfBeat % 2 == 0;
-			for (size_t i = 0; i < size_t(sampleRate / 10) && start + i < samples.size(); i++)
+			if (!inPause(double(i) / sampleRate)) samples[i] = 0.01f * noise();
+		}
+		auto addSound = [&](double time, bool bass, double volume, double decay)
+		{
+			if (inPause(time)) return;
+			const size_t start = size_t(time * sampleRate);
+			for (size_t i = 0; i < size_t(sampleRate / 7) && start + i < samples.size(); i++)
 			{
 				const double t = double(i) / sampleRate;
-				samples[start + i] += isBeat ? float(0.8 * exp(-30.0 * t) * sin(2.0 * M_PI * 80.0 * t))
-																		 : float(0.1 * exp(-80.0 * t)) * noise();
+				samples[start + i] +=
+					float(volume * exp(-decay * t) * (bass ? sin(2.0 * M_PI * 60.0 * t) : double(noise())));
 			}
+		};
+		std::vector<double> expected;
+		std::vector<double> expectedBars;
+		double time = testCase.firstBeat;
+		for (int beat = 0; time < lengthInSeconds - 0.3; beat++)
+		{
+			const double period =
+				60.0
+				/ (testCase.bpmAtStart
+					 + (testCase.bpmAtEnd - testCase.bpmAtStart) * time / lengthInSeconds);
+			const bool firstOfBar = beat % testCase.beatsPerBar == 0;
+			addSound(time, firstOfBar, firstOfBar ? 0.8 : 0.4, firstOfBar ? 25.0 : 30.0);
+			addSound(time + period / 2.0, false, 0.1, 90.0);
+			if (!inPause(time)) expected.push_back(time);
+			if (!inPause(time) && firstOfBar) expectedBars.push_back(time);
+			time += period;
 		}
 
-		const sTempo tempo = DetectTempo(samples, sampleRate);
-		// distance to the nearest beat
-		const double beats = (tempo.firstBeat - testCase.firstBeat) / period;
-		const double offsetError = qAbs(beats - floor(beats + 0.5)) * period;
-		QVERIFY2(qAbs(tempo.bpm - testCase.bpm) < 0.1 && offsetError < 0.02,
-			qPrintable(QString("%1 bpm, first beat %2 s: detected %3 bpm, %4 s")
-					.arg(testCase.bpm)
-					.arg(testCase.firstBeat)
-					.arg(tempo.bpm)
-					.arg(tempo.firstBeat)));
+		const sBeats beats = DetectBeats(samples, sampleRate);
+		std::vector<double> bars;
+		for (size_t i = 0; i < beats.times.size(); i++)
+		{
+			if (beats.positionInBar[i] == 0) bars.push_back(beats.times[i]);
+		}
+		// number of times which have a partner closer than 30 ms
+		auto matches = [](const std::vector<double> &times, const std::vector<double> &partners)
+		{
+			int count = 0;
+			for (double a : times)
+			{
+				count += std::any_of(
+					partners.begin(), partners.end(), [a](double b) { return qAbs(a - b) < 0.03; });
+			}
+			return count;
+		};
+		const QString name = QString("%1-%2 bpm: ").arg(testCase.bpmAtStart).arg(testCase.bpmAtEnd);
+		QVERIFY2(matches(expected, beats.times) >= int(expected.size()) - 1
+							 && matches(beats.times, expected) >= int(beats.times.size()) - 2,
+			qPrintable(name
+								 + QString("%1 of %2 beats found, %3 detected")
+									 .arg(matches(expected, beats.times))
+									 .arg(expected.size())
+									 .arg(beats.times.size())));
+		QCOMPARE(beats.beatsPerBar, testCase.beatsPerBar);
+		QVERIFY2(matches(expectedBars, bars) >= int(expectedBars.size()) - 1
+							 && matches(bars, expectedBars) >= int(bars.size()) - 2,
+			qPrintable(name + "wrong first beats of the bars"));
+
+		const sConstantTempo tempo = FitConstantTempo(beats);
+		if (testCase.bpmAtStart == testCase.bpmAtEnd)
+		{
+			QVERIFY2(qAbs(tempo.bpm - testCase.bpmAtStart) < 0.1
+								 && qAbs(tempo.firstBeat - testCase.firstBeat) < 0.02 && tempo.accuracy > 0.9,
+				qPrintable(name + QString("%1 bpm, %2 s").arg(tempo.bpm).arg(tempo.firstBeat)));
+		}
+		else
+		{
+			QVERIFY(tempo.accuracy < 0.8);
+		}
 	}
 
-	// silence and very short tracks have no tempo
-	QCOMPARE(DetectTempo(std::vector<float>(size_t(sampleRate) * 10, 0.0f), sampleRate).bpm, 0.0);
-	QCOMPARE(DetectTempo(std::vector<float>(100, 0.5f), sampleRate).bpm, 0.0);
-	QCOMPARE(DetectTempo(std::vector<float>(), sampleRate).bpm, 0.0);
+	// silence, noise and very short tracks have no beats
+	std::vector<float> noise(size_t(sampleRate) * 20);
+	unsigned int random = 1;
+	for (float &sample : noise)
+	{
+		random = random * 1103515245u + 12345u;
+		sample = float((random >> 16) & 0x7fff) / 32768.0f - 0.5f;
+	}
+	QVERIFY(DetectBeats(noise, sampleRate).times.empty());
+	QVERIFY(DetectBeats(std::vector<float>(size_t(sampleRate) * 10, 0.0f), sampleRate).times.empty());
+	QVERIFY(DetectBeats(std::vector<float>(100, 0.5f), sampleRate).times.empty());
+	QVERIFY(DetectBeats(std::vector<float>(), sampleRate).times.empty());
+}
+
+void Test::audioSync() const
+{
+	if (IsBenchmarking()) return;
+	auto near = [](double a, double b) { return qAbs(a - b) < 1e-4; };
+
+	sBeats beats;
+	beats.beatsPerBar = 4;
+	beats.bpm = 120.0;
+	for (int i = 0; i < 9; i++)
+	{
+		beats.times.push_back(0.5 + 0.5 * i);
+		beats.positionInBar.push_back((i + 3) % 4); // the bars start at 1.0 and 3.0 seconds
+	}
+
+	// selection of the beats
+	sAudioSyncSettings settings;
+	settings.useBeats = true;
+	QCOMPARE(SelectBeats(settings, beats, 5.0).size(), size_t(9));
+	settings.firstBeatsOfBars = true;
+	QCOMPARE(SelectBeats(settings, beats, 5.0), std::vector<double>({1.0, 3.0}));
+	settings.beatLevel = sAudioSyncSettings::halfTempo;
+	QCOMPARE(SelectBeats(settings, beats, 5.0), std::vector<double>({1.0, 3.0}));
+	settings.firstBeatsOfBars = false;
+	QCOMPARE(SelectBeats(settings, beats, 5.0), std::vector<double>({1.0, 2.0, 3.0, 4.0}));
+	settings.beatLevel = sAudioSyncSettings::doubleTempo;
+	QCOMPARE(SelectBeats(settings, beats, 5.0).size(), size_t(17));
+	settings.beatSource = sAudioSyncSettings::constantTempo;
+	settings.bpm = 60.0;
+	settings.firstBeat = -1.5;
+	settings.everyNthBeat = 2;
+	QCOMPARE(SelectBeats(settings, beats, 5.0), std::vector<double>({0.5, 2.5, 4.5}));
+
+	// a beat without release is one frame long
+	const std::vector<float> impulses = BeatCurve(settings, {0.5, 2.5}, 100, 25.0);
+	QCOMPARE(std::count(impulses.begin(), impulses.end(), 1.0f), std::ptrdiff_t(2));
+	QCOMPARE(std::count(impulses.begin(), impulses.end(), 0.0f), std::ptrdiff_t(98));
+	QCOMPARE(impulses[13], 1.0f);
+
+	// attack and release have the same times with every frame rate
+	settings.useMotion = true;
+	settings.attack = 0.1;
+	settings.release = 0.4;
+	const std::vector<float> slow = BeatCurve(settings, {1.0}, 50, 10.0);
+	const std::vector<float> fast = BeatCurve(settings, {1.0}, 200, 40.0);
+	QVERIFY(near(slow[10], 1.0) && near(slow[9], exp(-1.0)) && near(slow[14], exp(-1.0)));
+	for (int i = 0; i < 50; i++)
+		QVERIFY(near(slow[i], fast[4 * i]));
+
+	settings.beatShape = sAudioSyncSettings::beatSwing;
+	const std::vector<float> swing = BeatCurve(settings, {1.0, 2.0, 3.0, 8.0}, 90, 10.0);
+	QVERIFY(near(swing[10], 1.0) && near(swing[15], 0.0) && near(swing[12], swing[18]));
+	// no jump at the start and nothing in the pause
+	QVERIFY(near(swing[4], 0.0) && near(swing[8], swing[12]));
+	QVERIFY(near(swing[36], 0.0) && near(swing[50], 0.0) && near(swing[74], 0.0));
+
+	std::vector<float> level(21, 0.0f);
+	level[10] = 1.0f;
+	ApplyAttackAndRelease(level, 10.0, 0.1, 0.4);
+	QVERIFY(near(level[10], 1.0) && near(level[9], exp(-1.0)) && near(level[14], exp(-1.0)));
+
+	// quiet and loud parts give the same motion, silence stays silent
+	std::vector<float> music(6000, 0.0f);
+	for (int i = 0; i < 4000; i++)
+		music[i] = (i < 2000 ? 0.1f : 1.0f) * float(0.5 + 0.5 * sin(0.3 * i));
+	MakeLevelRelative(music, 30.0);
+	const float quietPeak = *std::max_element(music.begin() + 500, music.begin() + 1500);
+	const float loudPeak = *std::max_element(music.begin() + 2500, music.begin() + 3500);
+	QVERIFY(quietPeak > 0.8f && loudPeak > 0.9f && loudPeak <= 1.0f);
+	QCOMPARE(music[5000], 0.0f);
+
+	// one second with the value 1 gives 1
+	std::vector<float> constant(60, 1.0f);
+	Accumulate(constant, 30.0);
+	QVERIFY(near(constant[29], 1.0) && near(constant[59], 2.0));
 }
 
 void Test::audioBufferToMono() const

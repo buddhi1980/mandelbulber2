@@ -63,15 +63,45 @@ averaging adjacent frames. Post-filters reshape it: `decayFilter(strength)` (fas
 `smoothFilter(strength)` (one-pole low-pass), `binaryFilter(thresh, length)` (gate on/off with a
 minimum hold). `getAnimation(frame)` returns the value (clamped to the last frame past the end).
 
-**Beats from tempo** (`beatmode`): `calculateBeatAnimation(bpm, firstBeat, everyNthBeat)` replaces the
-curve of the frequency band by a pulse of one frame (value 1) at every n-th beat of a constant tempo;
-the post-filters work on it as usual, for example the decay filter lets every beat fade out. The
-*Detect beat* button of the dialog fills `beatbpm` and `beatoffset` from the audio with
-`DetectTempo()` ([`tempo_detection.cpp`](../../mandelbulber2/src/tempo_detection.cpp)): onset envelope
-(increase of the logarithmic spectrum, bass weighted more), autocorrelation between 60 and 200 BPM,
-then an exact search of the period over the whole track. The result is stored in the settings, so a
-render never depends on the detection. Changing tempos are not followed, and music which doesn't mark
-its beat can give a multiple or a wrong tempo.
+### Synchronization with the music
+
+Two optional steps make the curve follow the music instead of only the level of one band. The settings
+are read by `cAudioTrackCollection::ReadSyncSettings()` into `sAudioSyncSettings`, so the dialog and the
+render path always do the same. `cAudioTrack::applySyncSource()` runs before the post-filters and
+`cAudioTrack::applySyncMotion()` after them; the calculations are free functions in
+[`audio_sync.cpp`](../../mandelbulber2/src/audio_sync.cpp).
+
+**Beats** (`beatmode`) replace the curve of the frequency band. `beatsource` selects the beats of the
+music or a constant tempo (`beatbpm`, `beatoffset`; *Detect tempo* fills them with
+`FitConstantTempo()`). `beatlevel` counts in half or double tempo, `beatbars` keeps only the first beats
+of the bars, `beatdivider` every n-th beat. `beatshape` is an impulse at the beat or a smooth swing
+between the beats. `BeatCurve()` uses the exact times, not the nearest frame, so beats between two
+frames don't jitter.
+
+`DetectBeats()` ([`beat_detection.cpp`](../../mandelbulber2/src/beat_detection.cpp)) analyzes the whole
+track once per loaded file (`cAudioTrack::getBeats()`), always with the same result for the same audio:
+
+1. Onset strength 100 times per second: increase of the logarithmic power in 24 bands, each related to
+   its own level in the seconds around it, with a short window for the time and a long one for soft notes.
+2. Tempo over the time: autocorrelation in windows of 8 s between 40 and 240 BPM, preferring tempi near
+   120 BPM. The path with the best sum is taken, in which changes of the tempo have a price.
+3. Chain of beats by dynamic programming (Ellis 2007) with the local period, separately for the parts
+   between long silences.
+4. Bars of 3 or 4 beats from the bass, changes of the harmony and accents.
+
+`confidence` is low for music without a clear beat; below 0.3 no beats are returned. The usual limits of
+such an analysis: half or double of the felt tempo can be found (therefore `beatlevel`), and bars other
+than 3 or 4 beats aren't recognized.
+
+**Motion** (`motion`):
+
+- `motionrelative` divides the level by the average of about 8 s around and scales it to the 95th
+  percentile of the track, so quiet and loud parts give the same motion. Not used with beats.
+- `motionattack` / `motionrelease` are times in seconds, so the look doesn't depend on the frame rate.
+  The whole track is known: the attack rises *before* the peak and the peak isn't delayed.
+- `motionaccumulate` adds up the value over the time. The sound then controls the speed of a parameter
+  instead of its position, which gives calm movement for rotations and camera paths. The value can be
+  higher than 1 and stays after the end of the track (`ApplyAudioAnimationOneComponent`).
 
 ## How a parameter gets modulated
 
@@ -118,7 +148,11 @@ of dropped tracks are discarded with a log entry). Settings:
 | `decayfilter` / `decaystrength` | bool/double | false/5 | decay envelope |
 | `smoothfilter` / `smoothstrength` | bool/double | false/5 | smoothing |
 | `binaryfilter` / `binarythresh` / `binarylength` | bool/double/int | false/0.5/1 | gate |
-| `beatmode` / `beatbpm` / `beatoffset` / `beatdivider` | bool/double/double/int | false/120/0/1 | beats from tempo: BPM, first beat in seconds, every n-th beat |
+| `beatmode` / `beatsource` / `beatlevel` | bool/int/int | false/0/1 | beats: of the music or constant tempo; half, found or double tempo |
+| `beatbars` / `beatdivider` / `beatshape` | bool/int/int | false/1/0 | only first beats of bars; every n-th beat; impulse or swing |
+| `beatbpm` / `beatoffset` | double/double | 120/0 | constant tempo: BPM, first beat in seconds |
+| `motion` / `motionrelative` / `motionaccumulate` | bool/bool/bool | false/true/false | relative level; sum over the time |
+| `motionattack` / `motionrelease` | double/double | 0.04/0.25 | seconds |
 | `sounddelay` | int | 0 | frame offset |
 
 Because these are ordinary `paramStandard` parameters they are saved in the `[main_parameters]`

@@ -29,22 +29,25 @@
  *
  * Authors: Krzysztof Marczak (buddhi1980@gmail.com)
  *
- * Detection of the tempo (beats per minute) of an audio track
+ * Detection of the beats and bars of an audio track
  */
 
-#ifndef MANDELBULBER2_SRC_TEMPO_DETECTION_H_
-#define MANDELBULBER2_SRC_TEMPO_DETECTION_H_
+#ifndef MANDELBULBER2_SRC_BEAT_DETECTION_H_
+#define MANDELBULBER2_SRC_BEAT_DETECTION_H_
 
 #include <vector>
 
-struct sTempo
+struct sBeats
 {
-	double bpm = 0.0;				// beats per minute, 0 when no tempo was found
-	double firstBeat = 0.0; // time of the first beat in seconds, less than one beat
+	std::vector<double> times;			// time of every beat in seconds
+	std::vector<int> positionInBar; // for every beat, 0 - first beat of a bar
+	int beatsPerBar = 0;
+	double bpm = 0.0;						// typical tempo, 0 when no beats were found
+	double confidence = 0.0;		// 0 - no beats, 1 - every beat is clearly marked
+	double barConfidence = 0.0; // the same for the first beats of the bars
 };
 
-// Finds the constant tempo which fits best to the whole track. The tempo is searched between 60
-// and 200 beats per minute; for music outside of this range a multiple or a fraction is found.
-sTempo DetectTempo(const std::vector<float> &samples, int sampleRate);
+// Finds the beats of a whole track. The tempo may change, and there are no beats in long pauses.
+sBeats DetectBeats(const std::vector<float> &samples, int sampleRate);
 
-#endif /* MANDELBULBER2_SRC_TEMPO_DETECTION_H_ */
+#endif /* MANDELBULBER2_SRC_BEAT_DETECTION_H_ */

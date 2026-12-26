@@ -43,7 +43,7 @@
 #include <QObject>
 
 #include "audio_fft_data.h"
-#include "tempo_detection.h"
+#include "audio_sync.h"
 
 class cAudioTrack : public QObject
 {
@@ -73,10 +73,14 @@ public:
 	int freq2FftPos(double freq) const;
 	void calculateAnimation(double midFreq, double bandwidth, bool pitchMode);
 	float getAnimation(int frame) const;
-	// sound value is 1 at every n-th beat of a constant tempo and 0 between the beats
-	void calculateBeatAnimation(double bpm, double firstBeat, int everyNthBeat);
-	// finds the tempo of the whole track
-	sTempo detectTempo() const;
+	// first step of the synchronization: beats instead of the level of the sound, relative level
+	void applySyncSource(const sAudioSyncSettings &settings);
+	// last step of the synchronization: attack, release and accumulation
+	void applySyncMotion(const sAudioSyncSettings &settings);
+	// beats of the whole track, calculated only once
+	const sBeats &getBeats();
+	// the sound value goes on growing, so its last value has to stay after the end of the track
+	bool isAccumulated() const { return accumulated; }
 	void decayFilter(double strength);
 	void smoothFilter(double strength);
 	void binaryFilter(double thresh, int length);
@@ -95,6 +99,9 @@ private:
 	std::vector<float> rawAudio;
 	std::vector<cAudioFFTData> fftAudio;
 	QVector<float> animation;
+	sBeats beats;
+	bool beatsDetected = false;
+	bool accumulated = false;
 	bool memoryReserved;
 	quint64 length;
 	int sampleRate;

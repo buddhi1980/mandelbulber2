@@ -554,9 +554,12 @@ T cAnimationFrames::ApplyAudioAnimationOneComponent(int frame, T oldVal,
 
 		int soundFrame = frame - soundDelay;
 
+		// an accumulated value stays after the end of the track, otherwise the parameter would jump
+		// back
 		if (soundFrame >= 0
-				&& soundFrame
-						 < audioTracks.GetAudioTrackPtr(fullParameterNameWithSuffix)->getNumberOfFrames())
+				&& (soundFrame
+							< audioTracks.GetAudioTrackPtr(fullParameterNameWithSuffix)->getNumberOfFrames()
+						|| audioTracks.GetAudioTrackPtr(fullParameterNameWithSuffix)->isAccumulated()))
 		{
 			const double animSound =
 				double(audioTracks.GetAudioTrackPtr(fullParameterNameWithSuffix)->getAnimation(soundFrame));
