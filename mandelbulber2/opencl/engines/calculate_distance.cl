@@ -167,6 +167,11 @@ formulaOut CalculateDistanceSimple(__constant sClInConstants *consts, float3 poi
 			}
 		}
 
+		// Numbers in single precision overflow in the first iteration when the point is very far from
+		// the fractal (in local units, so earlier for small objects). It is not a hit.
+		if ((isnan(out.distance) || isinf(out.distance)) && out.iters <= 1)
+			out.distance = 0.5f * length(point);
+
 		if (isnan(out.distance)) out.distance = 0.0f;
 		if (isinf(out.distance)) out.distance = 0.0f;
 		if (out.distance < 0.0f) out.distance = 0.0f;
