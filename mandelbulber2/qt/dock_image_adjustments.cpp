@@ -243,7 +243,8 @@ void cDockImageAdjustments::slotImageHeightChanged(int value) const
 	const int index = ui->comboBox_image_proportion->currentIndex();
 	slotChangedComboImageProportion(index);
 
-	if (ui->checkBox_connect_detail_level->isChecked())
+	// loaded settings already contain the right detail level
+	if (gInterfaceReadyForSynchronization && ui->checkBox_connect_detail_level->isChecked())
 	{
 		SynchronizeInterfaceWindow(ui->groupBox_imageResolution, gPar, qInterface::read);
 		const double sizeRatio =
