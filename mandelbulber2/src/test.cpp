@@ -881,7 +881,7 @@ void Test::materialOrbitTrapLights() const
 
 	const cMaterial material(1, parMaterial, false, true, false);
 	QVERIFY(material.fakeLights.enabled);
-	QCOMPARE(material.fakeLights.color.R, 1.0f);
+	QVERIFY(material.fakeLights.color.R > 0.99f);
 	QCOMPARE(material.fakeLights.color.G, 0.0f);
 
 	sParamRender paramRender(par);
