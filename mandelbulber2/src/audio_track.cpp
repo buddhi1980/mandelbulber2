@@ -49,6 +49,7 @@
 // #include <QAudioRecorder>
 #endif
 
+#include <QFile>
 #include <QFileInfo>
 #include <QtCore/QtGlobal>
 
@@ -87,6 +88,7 @@ void cAudioTrack::Clear()
 	rawAudio.clear();
 
 	fftAudio.clear();
+	midiNotes.clear();
 
 	animation.clear();
 	maxFftArray = cAudioFFTData();
@@ -113,6 +115,8 @@ void cAudioTrack::LoadAudio(const QString &_filename)
 
 	// QString suffix = QFileInfo(filename).suffix();
 	loaded = false;
+
+	if (LoadMidi(filename)) return;
 
 #ifdef USE_SNDFILE
 
@@ -236,6 +240,36 @@ void cAudioTrack::LoadAudio(const QString &_filename)
 		emit loadingFailed();
 		return;
 	}
+}
+
+// returns false when it is not a MIDI file
+bool cAudioTrack::LoadMidi(const QString &filename)
+{
+	QFile file(filename);
+	if (!file.open(QIODevice::ReadOnly) || !IsMidiFile(file.peek(4))) return false;
+
+	emit loadingProgress(tr("Loading MIDI file"));
+	QApplication::processEvents();
+
+	if (ReadMidiNotes(file.readAll(), midiNotes))
+	{
+		sampleRate = 44100;
+		rawAudio = SynthesizeMidiNotes(midiNotes, sampleRate);
+		length = rawAudio.size();
+		for (float sample : rawAudio)
+		{
+			maxVolume = qMax(sample, maxVolume);
+		}
+		loaded = true;
+		WriteLog("Loading MIDI file finished", 2);
+		emit loadingFinished();
+	}
+	else
+	{
+		qCritical() << "cAudioTrack::LoadMidi(): no notes found in" << filename;
+		emit loadingFailed();
+	}
+	return true;
 }
 
 void cAudioTrack::slotReadBuffer()
@@ -545,8 +579,44 @@ void cAudioTrack::setFramesPerSecond(double _framesPerSecond)
 	numberOfFrames = int(length * framesPerSecond / sampleRate);
 }
 
+void cAudioTrack::setMidiMode(enumMidiMode mode, int channel)
+{
+	midiMode = mode;
+	midiChannel = channel;
+}
+
+void cAudioTrack::calculateMidiAnimation()
+{
+	animation.fill(0.0f, numberOfFrames);
+	for (const sMidiNote &note : midiNotes)
+	{
+		// the notes of percussion are numbers of instruments
+		if (midiChannel == 0 ? note.channel == midiPercussionChannel : note.channel != midiChannel)
+			continue;
+
+		const float value =
+			(midiMode == midiNoteLinear)
+				? note.note / 127.0f
+				: float(pow(2.0, (note.note - 127) / 12.0)); // relative to the highest note
+
+		// all frames in which the note is played, at least one; the highest note counts
+		const int first = int(note.start * framesPerSecond);
+		const int last = qMax(int(ceil(note.end * framesPerSecond)) - 1, first);
+		for (int frame = first; frame <= last && frame < numberOfFrames; frame++)
+		{
+			animation[frame] = qMax(animation[frame], value);
+		}
+	}
+}
+
 void cAudioTrack::calculateAnimation(double midFreq, double bandwidth, bool pitchMode)
 {
+	if (isMidi() && midiMode != midiSound)
+	{
+		calculateMidiAnimation();
+		return;
+	}
+
 	animation.clear();
 	animation.reserve(numberOfFrames);
 	for (int i = 0; i < numberOfFrames; i++)

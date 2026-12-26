@@ -43,6 +43,7 @@
 #include <QObject>
 
 #include "audio_fft_data.h"
+#include "midi_file.h"
 
 class cAudioTrack : public QObject
 {
@@ -69,6 +70,16 @@ public:
 	float getMaxVolume() const { return maxVolume; }
 	int getSoundDelay() const { return soundDelay; }
 	void setSoundDelay(int delay) { this->soundDelay = delay; }
+	// what calculateAnimation() uses when the loaded file is a MIDI file
+	enum enumMidiMode
+	{
+		midiSound = 0,					 // synthesized sound, like for all other audio files
+		midiNoteLinear = 1,			 // number of the played note
+		midiNoteExponential = 2, // frequency of the played note
+	};
+	// channel 0 - all channels except percussion
+	void setMidiMode(enumMidiMode mode, int channel);
+	bool isMidi() const { return !midiNotes.empty(); }
 	int freq2FftPos(double freq) const;
 	void calculateAnimation(double midFreq, double bandwidth, bool pitchMode);
 	float getAnimation(int frame) const;
@@ -86,9 +97,15 @@ private slots:
 	void slotError(QAudioDecoder::Error error);
 
 private:
+	bool LoadMidi(const QString &filename);
+	void calculateMidiAnimation();
+
 	std::unique_ptr<QAudioDecoder> decoder;
 	std::vector<float> rawAudio;
 	std::vector<cAudioFFTData> fftAudio;
+	std::vector<sMidiNote> midiNotes;
+	enumMidiMode midiMode = midiNoteLinear;
+	int midiChannel = 0;
 	QVector<float> animation;
 	bool memoryReserved;
 	quint64 length;

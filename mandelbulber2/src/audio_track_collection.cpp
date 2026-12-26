@@ -139,6 +139,10 @@ void cAudioTrackCollection::AddParameters(
 		params->addParam(FullParameterName("negative", parameterName), false, morphNone, paramStandard);
 		params->addParam(
 			FullParameterName("pitchmode", parameterName), false, morphNone, paramStandard);
+		params->addParam(FullParameterName("midimode", parameterName), int(cAudioTrack::midiNoteLinear),
+			morphNone, paramStandard);
+		params->addParam(
+			FullParameterName("midichannel", parameterName), 0, 0, 16, morphNone, paramStandard);
 		params->addParam(
 			FullParameterName("decayfilter", parameterName), false, morphNone, paramStandard);
 		params->addParam(
@@ -176,6 +180,8 @@ void cAudioTrackCollection::RemoveParameters(
 		params->DeleteParameter(FullParameterName("soundfile", parameterName));
 		params->DeleteParameter(FullParameterName("negative", parameterName));
 		params->DeleteParameter(FullParameterName("pitchmode", parameterName));
+		params->DeleteParameter(FullParameterName("midimode", parameterName));
+		params->DeleteParameter(FullParameterName("midichannel", parameterName));
 		params->DeleteParameter(FullParameterName("decayfilter", parameterName));
 		params->DeleteParameter(FullParameterName("smoothfilter", parameterName));
 		params->DeleteParameter(FullParameterName("decaystrength", parameterName));
@@ -248,6 +254,9 @@ void cAudioTrackCollection::RefreshAllAudioTracks(std::shared_ptr<cParameterCont
 				params->Get<double>("keyframe_frames_per_second"));
 			audioTracks[parameterName]->setSoundDelay(
 				params->Get<int>(FullParameterName("sounddelay", parameterName)));
+			audioTracks[parameterName]->setMidiMode(
+				cAudioTrack::enumMidiMode(params->Get<int>(FullParameterName("midimode", parameterName))),
+				params->Get<int>(FullParameterName("midichannel", parameterName)));
 
 			audioTracks[parameterName]->calculateFFT();
 
