@@ -113,7 +113,9 @@ is used by the nebula auto-brightness buttons, not by the tonemap itself.
 `cHistogram` (`src/histogram.hpp`) is a generic weighted counter used by render statistics:
 `src/statistics.h` holds `histogramIterations` (iteration count per pixel) and
 `histogramStepCount` (DE steps per pixel); the OpenCL engine samples them per tile and
-merges with `AddWeighted` (histogram.hpp L60-75 comment). `qt/my_histogram_label.*` is a
+merges with `AddWeighted` (histogram.hpp L60-75 comment). On the CPU every `cRenderWorker`
+counts into its own `workerStatistics` and adds them to `sRenderData::statistics` under a mutex
+after each line; read them with `GetStatisticsSnapshot()` while a render is running. `qt/my_histogram_label.*` is a
 promoted `QLabel` painting the bars (`SetBarColor`, max-value marker) in the Statistics
 dock (`qt/dock_statistics.cpp` L66-68, widgets `label_histogram_de`,
 `label_histogram_iter`). They are **diagnostics for render cost**, not image-luma levels

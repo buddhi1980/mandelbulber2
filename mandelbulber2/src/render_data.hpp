@@ -36,6 +36,7 @@
 #define MANDELBULBER2_SRC_RENDER_DATA_HPP_
 
 #include <memory>
+#include <mutex>
 #include <vector>
 
 #include <QDebug>
@@ -90,6 +91,23 @@ struct sRenderData
 	std::vector<cObjectsTree::sNodeDataForRendering> nodesDataForRendering;
 	cHybridFractalSequences hybridFractalSequences;
 	QString settingsFile;
+
+	// protects 'statistics' while the CPU render threads are running
+	std::mutex statisticsMutex;
+
+	// adds the counters of one render thread to the common statistics and clears them
+	void MergeStatistics(cStatistics *workerStatistics)
+	{
+		std::lock_guard<std::mutex> lock(statisticsMutex);
+		statistics.Merge(*workerStatistics);
+		workerStatistics->Reset();
+	}
+
+	cStatistics GetStatisticsSnapshot()
+	{
+		std::lock_guard<std::mutex> lock(statisticsMutex);
+		return statistics;
+	}
 
 	void ValidateObjects()
 	{

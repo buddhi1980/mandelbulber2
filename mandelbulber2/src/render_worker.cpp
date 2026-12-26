@@ -123,6 +123,10 @@ void cRenderWorker::doWork()
 
 	bool lastLineWasBroken = false;
 
+	workerStatistics.histogramIterations.Resize(data->statistics.histogramIterations.GetSize());
+	workerStatistics.histogramStepCount.Resize(data->statistics.histogramStepCount.GetSize());
+	workerStatistics.Reset();
+
 	// main loop for y — rows are distributed across threads by the scheduler
 	for (int ys = threadData->startLine; scheduler->ThereIsStillSomethingToDo(threadData->id);
 		ys = scheduler->NextLine(threadData->id, ys, lastLineWasBroken))
@@ -482,8 +486,8 @@ void cRenderWorker::doWork()
 					aoChannel.G = aoChannel.G / repeats;
 					aoChannel.B = aoChannel.B / repeats;
 				}
-				data->statistics.totalNumberOfDOFRepeats += repeats;
-				data->statistics.totalNoise += monteCarloNoise;
+				workerStatistics.totalNumberOfDOFRepeats += repeats;
+				workerStatistics.totalNoise += monteCarloNoise;
 			}
 			else if (data->stereo.isEnabled() && data->stereo.GetMode() == cStereo::stereoRedCyan)
 			{
@@ -529,9 +533,11 @@ void cRenderWorker::doWork()
 				}
 			}
 
-			data->statistics.numberOfRenderedPixels++;
+			workerStatistics.numberOfRenderedPixels++;
 
 		} // next xs
+
+		data->MergeStatistics(&workerStatistics);
 	} // next ys
 
 	// emit signal to main thread when finished
@@ -831,14 +837,14 @@ void cRenderWorker::RayMarching(
 		inOut->stepBuff[i].iters = distanceOut.iters;
 		inOut->stepBuff[i].distThresh = distThresh;
 
-		data->statistics.histogramIterations.Add(distanceOut.iters);
-		data->statistics.totalNumberOfIterations += distanceOut.totalIters;
+		workerStatistics.histogramIterations.Add(distanceOut.iters);
+		workerStatistics.totalNumberOfIterations += distanceOut.totalIters;
 
 		// Surface hit: the SDF distance is less than the threshold.
 		if (dist < distThresh)
 		{
 			// Track how often the DE underestimates significantly (potential artifacts).
-			if (dist < 0.1 * distThresh) data->statistics.missedDE++;
+			if (dist < 0.1 * distThresh) workerStatistics.missedDE++;
 			found = true;
 			break;
 		}
@@ -945,8 +951,8 @@ void cRenderWorker::RayMarching(
 			// steps may sample points where no object was resolved.
 			UpdateHitObject(distanceOut, out);
 
-			data->statistics.histogramIterations.Add(distanceOut.iters);
-			data->statistics.totalNumberOfIterations += distanceOut.totalIters;
+			workerStatistics.histogramIterations.Add(distanceOut.iters);
+			workerStatistics.totalNumberOfIterations += distanceOut.totalIters;
 
 			step *= 0.5;
 		}
@@ -980,14 +986,14 @@ void cRenderWorker::RayMarching(
 
 	//---------- 7.19605us for binary searching ---------------
 
-	data->statistics.histogramStepCount.Add(counter);
+	workerStatistics.histogramStepCount.Add(counter);
 
 	out->found = found;
 	out->lastDist = dist;
 	out->depth = scan;
 	out->distThresh = distThresh;
 	out->point = point;
-	data->statistics.numberOfRaymarchings++;
+	workerStatistics.numberOfRaymarchings++;
 }
 
 // Trace a pixel's primary ray and all reflection/refraction bounces.

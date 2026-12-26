@@ -50,6 +50,8 @@ namespace
 // compress the histogram (the real maximum is still shown as "max")
 const double LOW_PERCENTILE = 0.003;
 const double HIGH_PERCENTILE = 0.997;
+// the tail is not cut off below this range: with only a few different values nothing is squashed
+const int MIN_AXIS_RANGE = 10;
 } // namespace
 
 MyHistogramLabel::MyHistogramLabel(QWidget *parent) : QLabel(parent)
@@ -130,7 +132,7 @@ int MyHistogramLabel::GetAxisMaxIndex() const
 	{
 		return size;
 	}
-	return max(1, percentileIndex);
+	return min(GetVisibleMaxIndex(), max(MIN_AXIS_RANGE, percentileIndex));
 }
 
 void MyHistogramLabel::RedrawHistogram(QPainter &painter) const

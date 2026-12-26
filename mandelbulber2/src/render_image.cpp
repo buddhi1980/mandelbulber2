@@ -165,7 +165,7 @@ double cRenderer::PeriodicUpdateStatusAndProgressBar(QString &statusText, QStrin
 	if (timerProgressRefresh.elapsed() > 1000)
 	{
 		updateProgressAndStatus(statusText, progressTxt, percentDone);
-		updateStatistics(data->statistics);
+		updateStatistics(data->GetStatisticsSnapshot());
 		timerProgressRefresh.restart();
 	}
 	return percentDone;
@@ -467,7 +467,7 @@ bool cRenderer::RenderImage()
 						timerRefresh.restart();
 
 						emit updateProgressAndStatus(statusText, progressTxt, percentDone);
-						emit updateStatistics(data->statistics);
+						emit updateStatistics(data->GetStatisticsSnapshot());
 
 						QSet<int> set_listToRefresh = UpdateImageDuringRendering(listToRefresh, listToSend);
 
@@ -587,7 +587,7 @@ bool cRenderer::RenderImage()
 
 		// update histograms
 		data->statistics.time = progressText.getTime();
-		emit updateStatistics(data->statistics);
+		emit updateStatistics(data->GetStatisticsSnapshot());
 		emit updateProgressAndStatus(statusText, progressTxt, percentDone);
 		emit signalTotalRenderTime(progressText.getTime());
 

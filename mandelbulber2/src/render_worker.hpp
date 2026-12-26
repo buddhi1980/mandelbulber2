@@ -43,6 +43,7 @@
 #include "algebra.hpp"
 #include "calculate_distance.hpp"
 #include "color_structures.hpp"
+#include "statistics.h"
 #include "texture_enums.hpp"
 
 // forward declarations
@@ -308,6 +309,9 @@ private:
 	float actualHue;
 	int AOVectorsCount;
 	int reflectionsMax;
+	// Counters of this thread only. They are added to data->statistics after every line, because
+	// the common counters can't be changed by many threads at the same time.
+	mutable cStatistics workerStatistics;
 	bool stopRequest;
 
 	// allocated objects

@@ -69,6 +69,8 @@ public:
 	}
 	double GetAverageDOFNoise() const { return totalNoise / numberOfRenderedPixels; }
 	void Reset();
+	// adds the counters collected by one render thread
+	void Merge(const cStatistics &other);
 
 	double getMaskedPixels() const { return maskedPixels; }
 	double getTilesDone() const { return tilesDone; }
