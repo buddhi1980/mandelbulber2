@@ -75,8 +75,12 @@ void RenderWindow::slotResizedScrolledAreaImage(int width, int height) const
 			double scale = CalcMainImageScale(0.0, width, height, gMainInterface->mainImage);
 			gMainInterface->mainImage->CreatePreview(scale, width, height, gMainInterface->renderedImage);
 			gMainInterface->mainImage->UpdatePreview();
-			gMainInterface->renderedImage->setMinimumSize(gMainInterface->mainImage->GetPreviewWidth(),
-				gMainInterface->mainImage->GetPreviewHeight());
+
+			// preview size is in physical pixels, widget size is in logical pixels
+			double dpiScale = devicePixelRatioF();
+			gMainInterface->renderedImage->setMinimumSize(
+				gMainInterface->mainImage->GetPreviewWidth() / dpiScale,
+				gMainInterface->mainImage->GetPreviewHeight() / dpiScale);
 		}
 	}
 }
