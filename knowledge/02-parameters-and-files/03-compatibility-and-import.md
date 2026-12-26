@@ -128,7 +128,8 @@ importing `[keyframes]`/`[frames]` from old files works as follows:
 Unchanged related knowledge: the per-slot enable flag resolves through `GetFractalEnableFlag()`:
 the **top-level** `fractal_enable_N` (in `[main_parameters]`) wins over `fractal_enable` inside
 `[fractal_N]`; absent both the slot is enabled. A disabled slot in hybrid/boolean mode becomes a
-node with `node_NNNN_enabled false`. For files < 2.29 the missing `boolean_operators` flag is
+node with `node_NNNN_enabled false`. Without hybrid and boolean mode only slot 1 was rendered: the
+formulas in the other slots become disabled nodes next to it, whatever their enable flag says. For files < 2.29 the missing `boolean_operators` flag is
 inferred from any primitive with a non-OR `primitive_*_boolean_operator`.
 `tools/find_disabled_formula_slots.py` re-implements these rules read-only to audit the example
 collection for formulas stranded in non-rendered slots (issue #957).
