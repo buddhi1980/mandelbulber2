@@ -52,7 +52,7 @@ void cFractalEscapeTimeSine::FormulaCode(CVector4 &z, const sFractal *fractal, s
 	double log3 = log(fractal->transformCommon.scale3);
 	double expRe = 0.5 * log3 * (1.0 - cosRe);
 	double expIm = -0.5 * log3 * cosIm;
-	if (expRe > 40.0) expRe = 40.0;
+	if (expRe > 30.0) expRe = 30.0;
 	double mag = exp(expRe) * fractal->transformCommon.scale05;
 	double gRe = mag * cos(expIm);
 	double gIm = mag * sin(expIm);

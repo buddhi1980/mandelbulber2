@@ -36,6 +36,8 @@
 
 #include <memory>
 
+#include <complex>
+
 #include <QTextStream>
 
 #include "animation_flight.hpp"
@@ -70,6 +72,7 @@
 #include "system_directories.hpp"
 #include "texture.hpp"
 #include "write_log.hpp"
+#include "formula/definition/all_fractal_definitions.h"
 
 QString Test::testFolder()
 {

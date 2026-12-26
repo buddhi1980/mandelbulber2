@@ -41,7 +41,7 @@ REAL4 EscapeTimeSineIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAu
 	REAL log3 = log(fractal->transformCommon.scale3);
 	REAL expRe = 0.5f * log3 * (1.0f - cosRe);
 	REAL expIm = -0.5f * log3 * cosIm;
-	if (expRe > 40.0f) expRe = 40.0f;
+	if (expRe > 30.0f) expRe = 30.0f;
 	REAL mag = exp(expRe) * fractal->transformCommon.scale05;
 	REAL gRe = mag * native_cos(expIm);
 	REAL gIm = mag * native_sin(expIm);
