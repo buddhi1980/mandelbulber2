@@ -187,15 +187,11 @@ is selected.
 2. `InitFrameRanges()` reads `keyframe_first_to_render` / `keyframe_last_to_render`;
    `CheckWhichFramesAreAlreadyRendered()` marks existing files so a re-run **resumes** (skips done
    frames).
-   - The two range spin boxes are linked by `UpdateLimitsForFrameRange()`
-     (`src/animation_keyframes.cpp:1788-1802`), which raises `maximum` to the new frame total and
-     only then, **if the flag `lastToRenderMax` is set**, also raises the value to the new total.
-     The flag is meant to mean "the user wants to render everything" and is written only by the
-     `editingFinished` handler `slotMovedSliderLastFrame()` (despite the name it is wired to the
-     *spin box*, `src/animation_keyframes.cpp:143-144`), and it starts as `false`
-     (`src/animation_keyframes.hpp:201`). Because loading a `.fract` fills the spin box
-     programmatically, the flag stays false and adding a keyframe moves the maximum but not the
-     value - the known defect tracked as issue #1186.
+   - After every edit that changes the number of frames, `UpdateLimitsForFrameRange()` sets the new
+     limits of the two range spin boxes. If the last frame was equal to the old limit ("render
+     everything"), it follows the new limit; a smaller range chosen by the user is only clamped.
+   - `RefreshTable()` also runs right after loading settings, when the old limits still belong to the
+     previous animation. It uses `SetLimitsForFrameRange()`, which only clamps the loaded range.
 3. For each global `frameIndex`:
    - `params->Set("frame_no", frameIndex)` (this feeds procedural per-frame effects — see the
      flights article);

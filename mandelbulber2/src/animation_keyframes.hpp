@@ -145,7 +145,7 @@ private slots:
 	void slotExportKeyframesToFlight();
 	void slotExportCameraPath();
 	void slotMovedSliderFirstFrame() const;
-	void slotMovedSliderLastFrame();
+	void slotMovedSliderLastFrame() const;
 	void slotValidate();
 	void slotCellDoubleClicked(int row, int column);
 	void slotCellClicked(int row, int column) const;
@@ -191,6 +191,9 @@ private:
 		const cAnimationFrames::sAnimationFrame &previousFrame);
 	void updateFrameIndexLabel(int frameIndex);
 
+	void SetLimitsForFrameRange() const;
+	void UpdateLoopAndFramesIndexes() const;
+
 	cInterface *mainInterface;
 	Ui::cDockAnimation *ui;
 	std::shared_ptr<cKeyframes> keyframes;
@@ -202,7 +205,6 @@ private:
 	QVector<int> parameterRows; // position of parameter in table
 	QVector<int> rowParameter;	// index of parameter in row
 	MyTableWidgetKeyframes *table;
-	bool lastToRenderMax = false;
 	QSize previewSize;
 	CVector3 actualCameraPosition;
 	QList<int> netRenderListOfFramesToRender;
