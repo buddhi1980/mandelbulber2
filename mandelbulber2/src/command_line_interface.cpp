@@ -219,7 +219,8 @@ cCommandLineInterface::cCommandLineInterface(QCoreApplication *_qApplication)
 		QCoreApplication::translate("main",
 			"Renders the voxel volume. Output formats are:\n"
 			"  slice - stack of PNG images into one folder (default)\n"
-			"  ply   - Polygon File Format (single 3d file)\n"),
+			"  ply   - Polygon File Format (single 3d file)\n"
+			"With --keyframe, every frame of the animation gets its own file or folder.\n"),
 		QCoreApplication::translate("main", "FORMAT"));
 
 	const QCommandLineOption statsOption(QStringList({"stats"}),
@@ -494,7 +495,10 @@ void cCommandLineInterface::ProcessCLI() const
 		case modeVoxel:
 		{
 			gMainInterface->headless = new cHeadless(gMainInterface);
-			gMainInterface->headless->RenderVoxel(cliData.voxelFormat);
+			if (cliData.keyframe)
+				gMainInterface->headless->RenderVoxelKeyframeAnimation(cliData.voxelFormat);
+			else
+				gMainInterface->headless->RenderVoxel(cliData.voxelFormat);
 			break;
 		}
 		case modeBootOnly:
@@ -551,6 +555,18 @@ void cCommandLineInterface::printExampleHelpAndExit()
 		"Renders the voxel volume in the bounding box of [x(-1 - 1); y(-1 - 1); z(-1 - 1)] "
 		"with a resolution of 200x200x200 in the ply format "
 		"and saves as working folder/slices/output.ply.")
+			<< "\n\n";
+
+	out << cHeadless::colorize(QObject::tr("Mesh sequence of an animation"), cHeadless::ansiBlue)
+			<< "\n";
+	out << cHeadless::colorize(
+		"mandelbulber2 --voxel ply -n -K -s 0 -e 100 path/to/keyframe_fractal.fract"
+		" -O 'mesh_output_filename=path/to/mesh.ply'",
+		cHeadless::ansiYellow)
+			<< "\n";
+	out << QObject::tr(
+		"Saves one mesh for each frame from 0 to 99 of the keyframe animation, as "
+		"mesh_00000.ply, mesh_00001.ply and so on.")
 			<< "\n\n";
 
 	out << cHeadless::colorize(QObject::tr("Queue render"), cHeadless::ansiBlue) << "\n";

@@ -73,7 +73,7 @@ flag** — the real animation/automation options are:
 | `-n`, `--nogui` | run without GUI (implied by `-K/-F/-q/-L/-t/-b` and by the extended-help options `--help-input/--help-examples/--help-opencl`, so they work over SSH without a display; PR #1188) |
 | `-g`/`-G` | use first / all OpenCL GPU devices |
 | `-T`, `--touch` | re-save a settings file (format migration) |
-| `-V`, `--voxel slice|ply` | voxel-volume export |
+| `-V`, `--voxel slice|ply` | voxel-volume export; together with `-K` one mesh (`<name>_00000.ply`) or one slice folder (`frame_00000`) for each frame, `-s`/`-e` select the frames |
 
 Example (from the built-in help):
 

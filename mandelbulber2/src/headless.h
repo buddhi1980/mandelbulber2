@@ -64,6 +64,8 @@ public:
 	void RenderStillImage(QString filename, QString imageFileFormat);
 	[[noreturn]] static void RenderQueue();
 	void RenderVoxel(QString voxelFormat);
+	// exports one mesh or one folder with slices for each frame of the keyframe animation
+	void RenderVoxelKeyframeAnimation(const QString &voxelFormat);
 	void RenderFlightAnimation();
 	void RenderKeyframeAnimation();
 	static void RenderingProgressOutput(
@@ -74,6 +76,10 @@ public:
 	static bool ConfirmMessage(QString message);
 	static void MoveCursor(int leftRight, int downUp);
 	static void EraseLine();
+
+private:
+	void ExportVolume(
+		const QString &voxelFormat, const QString &meshFileName, const QString &slicesFolder);
 
 public slots:
 	void slotNetRender();

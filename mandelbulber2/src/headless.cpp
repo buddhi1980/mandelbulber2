@@ -46,6 +46,7 @@
 #include "global_data.hpp"
 #include "initparameters.hpp"
 #include "interface.hpp"
+#include "keyframes.hpp"
 #include "mesh_export.hpp"
 #include "opencl_engine_render_fractal.h"
 #include "opencl_engine_render_ssao.h"
@@ -53,6 +54,7 @@
 #include "queue.hpp"
 #include "render_job.hpp"
 #include "rendering_configuration.hpp"
+#include "scripts.h"
 #include "write_log.hpp"
 #include "system_data.hpp"
 #include "voxel_export.hpp"
@@ -180,6 +182,52 @@ void cHeadless::RenderQueue()
 
 void cHeadless::RenderVoxel(QString voxelFormat)
 {
+	ExportVolume(voxelFormat, gPar->Get<QString>("mesh_output_filename"),
+		gPar->Get<QString>("voxel_image_path"));
+	emit finished();
+}
+
+void cHeadless::RenderVoxelKeyframeAnimation(const QString &voxelFormat)
+{
+	const QFileInfo meshFile(EnsureFileExtension(gPar->Get<QString>("mesh_output_filename"), "ply"));
+	const QDir slicesFolder(gPar->Get<QString>("voxel_image_path"));
+
+	gKeyframes->UpdateFramesIndexesTable();
+	gKeyframes->RefreshAllAudioTracks(gPar);
+	gKeyframes->ClearMorphCache();
+
+	const int firstFrame = gPar->Get<int>("keyframe_first_to_render");
+	const int totalFrames = gKeyframes->GetTotalNumberOfFrames();
+	int lastFrame = gPar->Get<int>("keyframe_last_to_render");
+	if (lastFrame == 0 || lastFrame > totalFrames) lastFrame = totalFrames;
+
+	for (int frame = firstFrame; frame < lastFrame; frame++)
+	{
+		if (systemData.globalStopRequest) break;
+
+		gPar->Set("frame_no", frame);
+		gKeyframes->GetInterpolatedFrameAndConsolidate(frame, gPar, gParFractal);
+		cScripts::EvaluateAll(gPar, gParFractal);
+
+		const QString frameNumber = QString("%1").arg(frame, 5, 10, QChar('0'));
+		const QString frameMeshFile =
+			meshFile.dir().filePath(meshFile.completeBaseName() + "_" + frameNumber + ".ply");
+		const QString frameFolder = slicesFolder.filePath("frame_" + frameNumber);
+		if (voxelFormat == "slice" && !slicesFolder.mkpath(frameFolder))
+		{
+			cErrorMessage::showMessage(
+				QObject::tr("Cannot create folder %1").arg(frameFolder), cErrorMessage::errorMessage);
+			break;
+		}
+
+		ExportVolume(voxelFormat, frameMeshFile, frameFolder);
+	}
+	emit finished();
+}
+
+void cHeadless::ExportVolume(
+	const QString &voxelFormat, const QString &meshFileName, const QString &slicesFolder)
+{
 	CVector3 limitMin;
 	CVector3 limitMax;
 	if (gPar->Get<bool>("voxel_custom_limit_enabled"))
@@ -203,8 +251,7 @@ void cHeadless::RenderVoxel(QString voxelFormat)
 
 		if (voxelFormat == "slice")
 		{
-			QString folderString = gPar->Get<QString>("voxel_image_path");
-			QDir folder(folderString);
+			QDir folder(slicesFolder);
 			std::unique_ptr<cVoxelExport> voxelExport(new cVoxelExport(
 				samplesX, samplesY, samplesZ, limitMin, limitMax, folder, maxIter, greyscale));
 			QObject::connect(voxelExport.get(),
@@ -215,7 +262,7 @@ void cHeadless::RenderVoxel(QString voxelFormat)
 		else if (voxelFormat == "ply")
 		{
 			// the mesh is always written in PLY format (issue #906)
-			QString fileString = EnsureFileExtension(gPar->Get<QString>("mesh_output_filename"), "ply");
+			QString fileString = EnsureFileExtension(meshFileName, "ply");
 			QList<MeshFileSave::enumMeshContentType> meshContent({MeshFileSave::MESH_CONTENT_GEOMETRY});
 			if (gPar->Get<bool>("mesh_color")) meshContent << MeshFileSave::MESH_CONTENT_COLOR;
 			MeshFileSave::structSaveMeshConfig meshConfig(MeshFileSave::MESH_FILE_TYPE_PLY, meshContent,
@@ -229,7 +276,6 @@ void cHeadless::RenderVoxel(QString voxelFormat)
 			meshExport->ProcessVolume();
 		}
 	}
-	emit finished();
 }
 
 void cHeadless::RenderFlightAnimation()

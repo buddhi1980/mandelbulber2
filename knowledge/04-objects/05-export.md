@@ -131,6 +131,13 @@ buttons, a **Show Layers** button that opens the built-in `PlayerWidget` image-s
 (`gMainInterface->imageSequencePlayer`), and an info panel describing the intended workflow
 (Mandelbulber layers -> FIJI -> Meshlab -> 3D print).
 
+## Mesh sequence of an animation
+
+`mandelbulber2 -n --voxel ply -K -s 0 -e 100 scene.fract` exports one mesh for each frame of the
+keyframe animation (`cHeadless::RenderVoxelKeyframeAnimation()`). The frame number is added to
+`mesh_output_filename`. With `--voxel slice` every frame gets its own folder in `voxel_image_path`.
+All frames use the limits of the scene, so set custom limits which contain the whole animation.
+
 ## Mesh import?
 
 No. `src/file_mesh.*` is **export-only** (`MeshFileSave` / `MeshFileSavePLY`); a repository-wide
