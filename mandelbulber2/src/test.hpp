@@ -86,6 +86,7 @@ private slots:
 	void settingsAuthorText() const;
 	void settingsFramesColumns() const;
 	void renderSimpleWrapper() const;
+	void renderSceneWithoutObjects() const;
 	void randomLightsDistributionShape() const;
 	void testImageSaveWrapper() const;
 	void audioBufferToMono() const;
