@@ -44,9 +44,9 @@
 #include <QLineEdit>
 #include <QMenu>
 #include <QStandardItemModel>
+#include <QWidget>
 #include <QStyle>
 #include <QStyleFactory>
-#include <QWidget>
 
 #include "src/common_math.h"
 #include "src/initparameters.hpp"
