@@ -29,6 +29,14 @@ Effects cell lists flags like SSAO, DoF, clouds, `sss`, `perlin`, `flight`, `key
   parent-folder button goes up; thumbnails are deleted on close (they are cache files keyed by
   the settings hash, see [04-assets-help.md](04-assets-help.md)).
 
+## Changed parameters — `qt/changed_parameters_dialog.*` (`cChangedParametersDialog`)
+
+Edit → *Changed parameters…* lists all parameters of the scene which differ from their default, with
+the current and the default value. It is not modal and reads the settings again when its window gets
+active. A value can be changed by double-click, reset, copied or added to an animation (context
+menu). Every change can be undone. Definitions of objects, lights and materials,
+`formula_code` and the calculated `camera_rotation` / `camera_distance_to_target` are read-only.
+
 ## Settings cleaner — `qt/settings_cleaner.*` (`cSettingsCleaner`)
 
 Invoked via **Edit → Clean up settings** → `cInterface::CleanSettings()` (asks for confirmation,

@@ -57,6 +57,7 @@
 #include "system_data.hpp"
 #include "system_directories.hpp"
 
+#include "qt/changed_parameters_dialog.h"
 #include "qt/image_save_dialog.h"
 #include "qt/preview_file_dialog.h"
 #include "qt/settings_browser.h"
@@ -1055,6 +1056,19 @@ void RenderWindow::slotMenuRandomizeAll()
 void RenderWindow::slotCleanSettings()
 {
 	gMainInterface->CleanSettings();
+}
+
+void RenderWindow::slotShowChangedParameters()
+{
+	cChangedParametersDialog *dialog = findChild<cChangedParametersDialog *>();
+	if (!dialog)
+	{
+		dialog = new cChangedParametersDialog(this);
+		dialog->setAttribute(Qt::WA_DeleteOnClose);
+	}
+	dialog->show();
+	dialog->raise();
+	dialog->activateWindow();
 }
 
 void RenderWindow::slotSaveSettingsAsDefaut()
