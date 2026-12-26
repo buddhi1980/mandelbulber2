@@ -48,6 +48,16 @@
 
 #include "formula/definition/all_fractal_list.hpp"
 
+// filter for the search in the list of formulas, which leaves out hidden formulas
+class cFormulaFilterModel : public QSortFilterProxyModel
+{
+public:
+	using QSortFilterProxyModel::QSortFilterProxyModel;
+
+protected:
+	bool filterAcceptsRow(int sourceRow, const QModelIndex &sourceParent) const override;
+};
+
 class cFormulaComboBox : public QComboBox, public CommonMyWidgetWrapper
 {
 	Q_OBJECT
@@ -68,6 +78,13 @@ public:
 	static QStringList GetFavourites();
 	static void SetFavourites(const QStringList &favourites);
 
+	// Hidden formulas are only left out of the list which is shown to the user. They stay in the
+	// model, so settings which use them still work.
+	static QStringList GetHiddenFormulas();
+	static void SetHiddenFormulas(const QStringList &hiddenFormulas);
+
+	static constexpr int hiddenRole = Qt::UserRole + 1;
+
 protected:
 	void paintEvent(QPaintEvent *event) override;
 	void contextMenuEvent(QContextMenuEvent *event) override;
@@ -75,12 +92,14 @@ protected:
 private slots:
 	void onCompleterActivated(QString text);
 	void slotToggleFavourite();
+	void slotChooseVisibleFormulas();
 
 private:
 	QIcon GetIconFromCache(const QString &filename);
 	int GetDefault();
 	QString GetCurrentInternalName() const;
 	void InsertFavourites();
+	void ApplyHiddenFormulas();
 	void RefreshItems();
 
 	QSortFilterProxyModel *pFilterModel;

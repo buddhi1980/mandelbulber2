@@ -248,6 +248,12 @@ subject of [Fusions and sequences](03-fusions-and-sequences.md); user-written GP
    without emitting a change signal, and `resetToDefault()` maps the default formula id to a
    row via `findData()` so it is index-proof against the inserted section. With no favourites
    the list is identical to the plain layout.
+5. **Hidden formulas:** *Choose formulas shown in the list...* in the same context menu opens a
+   list with tick boxes and a search. The unticked formulas are stored in the app-scoped parameter
+   `hidden_formulas`, in the same format as the favourites. `ApplyHiddenFormulas()` keeps their
+   items in the model, so `findData()` still finds the formula of a loaded scene, but hides the rows
+   in the popup and disables them, so the keyboard and the mouse wheel skip them. The search leaves
+   them out with `cFormulaFilterModel`.
 
 ## See also
 

@@ -40,9 +40,16 @@
 #include "formula_combo_box.h"
 
 #include <QDebug>
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QLabel>
 #include <QLineEdit>
+#include <QListView>
+#include <QListWidget>
 #include <QMenu>
+#include <QPushButton>
 #include <QStandardItemModel>
+#include <QVBoxLayout>
 #include <QWidget>
 
 #include "src/common_math.h"
@@ -53,6 +60,13 @@
 
 QMap<QString, QIcon> cFormulaComboBox::iconCache;
 QList<cFormulaComboBox *> cFormulaComboBox::instances;
+
+bool cFormulaFilterModel::filterAcceptsRow(int sourceRow, const QModelIndex &sourceParent) const
+{
+	const QModelIndex index = sourceModel()->index(sourceRow, 0, sourceParent);
+	if (index.data(cFormulaComboBox::hiddenRole).toBool()) return false;
+	return QSortFilterProxyModel::filterAcceptsRow(sourceRow, sourceParent);
+}
 
 cFormulaComboBox::cFormulaComboBox(QWidget *parent) : QComboBox(parent), CommonMyWidgetWrapper(this)
 {
@@ -69,7 +83,7 @@ cFormulaComboBox::cFormulaComboBox(QWidget *parent) : QComboBox(parent), CommonM
 	setEditable(true);
 
 	// add a filter model to filter matching items
-	pFilterModel = new QSortFilterProxyModel(this);
+	pFilterModel = new cFormulaFilterModel(this);
 	pFilterModel->setFilterCaseSensitivity(Qt::CaseInsensitive);
 	pFilterModel->setSourceModel(model());
 
@@ -207,6 +221,7 @@ void cFormulaComboBox::populateItemsFromFractalList(QList<cAbstractFractal *> fr
 	}
 
 	InsertFavourites();
+	ApplyHiddenFormulas();
 }
 
 void cFormulaComboBox::InsertFavourites()
@@ -255,6 +270,27 @@ void cFormulaComboBox::InsertFavourites()
 	}
 }
 
+void cFormulaComboBox::ApplyHiddenFormulas()
+{
+	const QStringList hiddenFormulas = GetHiddenFormulas();
+	if (hiddenFormulas.isEmpty()) return;
+
+	auto *itemModel = qobject_cast<QStandardItemModel *>(model());
+	auto *listView = qobject_cast<QListView *>(view());
+	for (int i = 0; i < count(); i++)
+	{
+		if (!itemData(i).isValid()) continue; // header or separator
+		const int fIndex = itemData(i).toInt();
+		if (fIndex < 0 || fIndex >= fractalList.size()) continue;
+		if (!hiddenFormulas.contains(QString::fromStdString(fractalList.at(fIndex)->getInternalName())))
+			continue;
+
+		setItemData(i, true, hiddenRole);
+		itemModel->item(i)->setEnabled(false); // to be skipped by the keyboard and the mouse wheel
+		if (listView) listView->setRowHidden(i, true);
+	}
+}
+
 void cFormulaComboBox::RefreshItems()
 {
 	// rebuild the list and keep the selected formula without emitting a change
@@ -281,6 +317,87 @@ void cFormulaComboBox::SetFavourites(const QStringList &favourites)
 	gPar->Set("favourite_formulas", favourites.join(','));
 	for (cFormulaComboBox *comboBox : instances)
 		comboBox->RefreshItems();
+}
+
+QStringList cFormulaComboBox::GetHiddenFormulas()
+{
+	if (!gPar || !gPar->IfExists("hidden_formulas")) return QStringList();
+	return gPar->Get<QString>("hidden_formulas").split(',', Qt::SkipEmptyParts);
+}
+
+void cFormulaComboBox::SetHiddenFormulas(const QStringList &hiddenFormulas)
+{
+	if (!gPar) return;
+	gPar->Set("hidden_formulas", hiddenFormulas.join(','));
+	for (cFormulaComboBox *comboBox : instances)
+		comboBox->RefreshItems();
+}
+
+void cFormulaComboBox::slotChooseVisibleFormulas()
+{
+	QDialog dialog(this);
+	dialog.setWindowTitle(tr("Formulas shown in the list"));
+	dialog.resize(500, 700);
+
+	auto *layout = new QVBoxLayout(&dialog);
+	auto *label = new QLabel(
+		tr("Unticked formulas are not shown in the list. Settings which use them still work."),
+		&dialog);
+	label->setWordWrap(true);
+	auto *filter = new QLineEdit(&dialog);
+	filter->setPlaceholderText(tr("Search"));
+	filter->setClearButtonEnabled(true);
+	auto *list = new QListWidget(&dialog);
+	auto *buttons =
+		new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, Qt::Horizontal, &dialog);
+	QPushButton *buttonTick = buttons->addButton(tr("Tick all"), QDialogButtonBox::ActionRole);
+	QPushButton *buttonUntick = buttons->addButton(tr("Untick all"), QDialogButtonBox::ActionRole);
+	const QString toolTip = tr("Changes only the formulas which match the search");
+	buttonTick->setToolTip(toolTip);
+	buttonUntick->setToolTip(toolTip);
+	layout->addWidget(label);
+	layout->addWidget(filter);
+	layout->addWidget(list);
+	layout->addWidget(buttons);
+
+	const QStringList hiddenFormulas = GetHiddenFormulas();
+	for (cAbstractFractal *fractal : fractalList)
+	{
+		if (fractal->getInternalId() == fractal::none) continue; // always needed to clear a slot
+		const QString name = QString::fromStdString(fractal->getInternalName());
+		auto *item =
+			new QListWidgetItem(GetIconFromCache(QString::fromStdString(fractal->getIconName())),
+				QString::fromStdString(fractal->getNameInComboBox()), list);
+		item->setData(Qt::UserRole, name);
+		item->setFlags(item->flags() | Qt::ItemIsUserCheckable);
+		item->setCheckState(hiddenFormulas.contains(name) ? Qt::Unchecked : Qt::Checked);
+	}
+
+	auto setAll = [list](Qt::CheckState state)
+	{
+		for (int i = 0; i < list->count(); i++)
+			if (!list->item(i)->isHidden()) list->item(i)->setCheckState(state);
+	};
+	connect(buttonTick, &QPushButton::clicked, &dialog, [setAll]() { setAll(Qt::Checked); });
+	connect(buttonUntick, &QPushButton::clicked, &dialog, [setAll]() { setAll(Qt::Unchecked); });
+	connect(filter, &QLineEdit::textChanged, &dialog,
+		[list](const QString &text)
+		{
+			for (int i = 0; i < list->count(); i++)
+				list->item(i)->setHidden(!list->item(i)->text().contains(text, Qt::CaseInsensitive));
+		});
+	connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+	connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+
+	if (dialog.exec() != QDialog::Accepted) return;
+
+	QStringList newHiddenFormulas;
+	for (int i = 0; i < list->count(); i++)
+	{
+		if (list->item(i)->checkState() == Qt::Unchecked)
+			newHiddenFormulas.append(list->item(i)->data(Qt::UserRole).toString());
+	}
+	SetHiddenFormulas(newHiddenFormulas);
 }
 
 QString cFormulaComboBox::GetCurrentInternalName() const
@@ -332,6 +449,8 @@ void cFormulaComboBox::contextMenuEvent(QContextMenuEvent *event)
 			GetFavourites().contains(name) ? tr("Remove from favourites") : tr("Add to favourites"));
 		connect(actionFavourite, SIGNAL(triggered()), this, SLOT(slotToggleFavourite()));
 	}
+	QAction *actionVisible = menu->addAction(tr("Choose formulas shown in the list..."));
+	connect(actionVisible, SIGNAL(triggered()), this, SLOT(slotChooseVisibleFormulas()));
 	// the menu is deleted by CommonMyWidgetWrapper::contextMenuEvent()
 	CommonMyWidgetWrapper::contextMenuEvent(event, menu);
 }
