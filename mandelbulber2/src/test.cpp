@@ -34,8 +34,8 @@
 
 #include "test.hpp"
 
-#include <complex>
 #include <memory>
+#include <complex>
 
 #include <QTextStream>
 
