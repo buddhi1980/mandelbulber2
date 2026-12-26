@@ -316,7 +316,7 @@ float3 AuxShadow(constant sClInConstants *consts, sRenderData *renderData,
 			if (input->material->useTransparencyAlphaTexture)
 			{
 				float3 tex = TextureShader(consts, calcParam, &input2, renderData, objectData,
-					input2.material->transparencyAlphaTextureIndex, 1.0f);
+					input2.material->transparencyAlphaTextureIndex, 1.0f, false);
 				texOpacity =
 					(1.0f - tex.s0) * input2.material->transparencyAlphaTextureIntensityVol + 1e-6f;
 				opacityCollected = opacityCollected * (1.0 - texOpacity) + texOpacity;

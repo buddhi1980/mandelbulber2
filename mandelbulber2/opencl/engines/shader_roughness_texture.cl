@@ -43,7 +43,7 @@ float RoughnessTexture(sShaderInputDataCl *input, sRenderData *renderData,
 		float3 textureVectorY = 0.0f;
 		float3 shaderPoint = input->point;
 		float2 texturePoint = TextureMapping(
-			shaderPoint, input->normal, objectData, input->material, &textureVectorX, &textureVectorY);
+			shaderPoint, input->normal, objectData, input->material, &textureVectorX, &textureVectorY, false);
 
 		texturePoint += (float2){0.5f, 0.5f};
 

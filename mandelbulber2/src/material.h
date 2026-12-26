@@ -138,10 +138,13 @@ public:
 
 	CVector3 textureCenter;
 	CVector3 textureScale;
+	CVector3 colorTextureCenter;
+	CVector3 colorTextureScale;
 	CVector3 perlinNoisePeriod;
 	CVector3 perlinNoisePositionOffset;
 
 	CRotationMatrix rotMatrixTexture;
+	CRotationMatrix rotMatrixColorTexture;
 	CRotationMatrix rotMatrixPerlinNoise;
 
 	texture::enumTextureMapping textureMappingType;
@@ -167,6 +170,7 @@ public:
 	bool perlinNoiseTransparencyAlphaInvert;
 
 	bool useColorTexture;
+	bool colorTextureOwnMapping;
 	bool useDiffusionTexture;
 	bool useLuminosityTexture;
 	bool luminosityTextureMultiply;

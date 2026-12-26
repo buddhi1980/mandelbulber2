@@ -823,32 +823,32 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 #ifdef USE_TEXTURES
 #ifdef USE_COLOR_TEXTURE
 				shaderInputData.texColor = TextureShader(consts, &calcParam, &shaderInputData, renderData,
-					objectData, shaderInputData.material->colorTextureIndex, 1.0f);
+					objectData, shaderInputData.material->colorTextureIndex, 1.0f, true);
 #endif
 
 #ifdef USE_DIFFUSION_TEXTURE
 				shaderInputData.texDiffuse = TextureShader(consts, &calcParam, &shaderInputData, renderData,
-					objectData, shaderInputData.material->diffusionTextureIndex, 1.0f);
+					objectData, shaderInputData.material->diffusionTextureIndex, 1.0f, false);
 #endif
 
 #ifdef USE_LUMINOSITY_TEXTURE
 				shaderInputData.texLuminosity = TextureShader(consts, &calcParam, &shaderInputData,
-					renderData, objectData, shaderInputData.material->luminosityTextureIndex, 0.0f);
+					renderData, objectData, shaderInputData.material->luminosityTextureIndex, 0.0f, false);
 #endif
 
 #ifdef USE_REFLECTANCE_TEXTURE
 				shaderInputData.texReflectance = TextureShader(consts, &calcParam, &shaderInputData,
-					renderData, objectData, shaderInputData.material->reflectanceTextureIndex, 1.0f);
+					renderData, objectData, shaderInputData.material->reflectanceTextureIndex, 1.0f, false);
 #endif
 
 #ifdef USE_TRANSPARENCY_TEXTURE
 				shaderInputData.texTransparency = TextureShader(consts, &calcParam, &shaderInputData,
-					renderData, objectData, shaderInputData.material->transparencyTextureIndex, 1.0f);
+					renderData, objectData, shaderInputData.material->transparencyTextureIndex, 1.0f, false);
 #endif
 
 #ifdef USE_TRANSPARENCY_ALPHA_TEXTURE
 				shaderInputData.texTransparencyAlpha = TextureShader(consts, &calcParam, &shaderInputData,
-					renderData, objectData, shaderInputData.material->transparencyAlphaTextureIndex, 1.0f);
+					renderData, objectData, shaderInputData.material->transparencyAlphaTextureIndex, 1.0f, false);
 #endif
 #endif
 
@@ -1118,7 +1118,7 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 					if (shaderInputData.material->useTransparencyTexture)
 					{
 						float3 tex = TextureShader(consts, &calcParam, &input2, renderData, objectData,
-							shaderInputData.material->transparencyTextureIndex, 1.0f);
+							shaderInputData.material->transparencyTextureIndex, 1.0f, false);
 						float intensN = 1.0f - shaderInputData.material->transparencyTextureIntensityVol;
 						transparentColor.xyz *=
 							tex * shaderInputData.material->transparencyTextureIntensityVol + intensN;
@@ -1130,7 +1130,7 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 					if (shaderInputData.material->useTransparencyAlphaTexture)
 					{
 						float3 tex = TextureShader(consts, &calcParam, &input2, renderData, objectData,
-							shaderInputData.material->transparencyAlphaTextureIndex, 1.0f);
+							shaderInputData.material->transparencyAlphaTextureIndex, 1.0f, false);
 						texOpacity =
 							(1.0f - tex.s0) * shaderInputData.material->transparencyAlphaTextureIntensityVol
 							+ 1e-6f;

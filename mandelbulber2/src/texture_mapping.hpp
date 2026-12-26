@@ -44,9 +44,11 @@
 class cMaterial;
 class cObjectData;
 
+// colorTexture selects the mapping of the color texture, which can have its own center,
+// rotation and scale
 CVector2<float> TextureMapping(CVector3 inPoint, CVector3 normalVector,
 	const cObjectData &objectData, const cMaterial *material, CVector3 *textureVectorX = nullptr,
-	CVector3 *textureVectorY = nullptr);
+	CVector3 *textureVectorY = nullptr, bool colorTexture = false);
 
 // Triplanar basis for cubic mapping when the surface normal is not known (displacement
 // inside the distance function). Uses the normalized object-local position as the face

@@ -96,6 +96,7 @@ private slots:
 	void ensureFileExtension() const;
 	void animatedTextureFrames() const;
 	void textureBlend() const;
+	void colorTextureMapping() const;
 	void schedulerLineNumberBounds() const;
 	void colorGradientFromString() const;
 };

@@ -38,7 +38,7 @@
 	|| defined(USE_TRANSPARENCY_TEXTURE) || defined(USE_TRANSPARENCY_ALPHA_TEXTURE)
 float3 TextureShader(__constant sClInConstants *consts, sClCalcParams *calcParams,
 	sShaderInputDataCl *input, sRenderData *renderData, __global sObjectDataCl *objectData,
-	int textureIndex, float3 substituteColor)
+	int textureIndex, float3 substituteColor, bool colorTexture)
 {
 	float3 texOut = substituteColor;
 
@@ -71,7 +71,7 @@ float3 TextureShader(__constant sClInConstants *consts, sClCalcParams *calcParam
 		}
 
 		float2 texturePoint = TextureMapping(
-			pointModified, input->normal, objectData, input->material, &textureVectorX, &textureVectorY);
+			pointModified, input->normal, objectData, input->material, &textureVectorX, &textureVectorY, colorTexture);
 
 		texturePoint += (float2){0.5f, 0.5f};
 

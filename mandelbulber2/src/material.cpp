@@ -139,7 +139,11 @@ cMaterial::cMaterial(int _id, const std::shared_ptr<cParameterContainer> materia
 
 // this static list will be use to optimize usage of material parameters
 QStringList cMaterial::paramsList = {
+	"color_texture_center",
 	"color_texture_intensity",
+	"color_texture_own_mapping",
+	"color_texture_rotation",
+	"color_texture_scale",
 	"coloring_palette_offset",
 	"coloring_palette_size",
 	"coloring_random_seed",
@@ -388,6 +392,13 @@ void cMaterial::setParameters(int _id, const std::shared_ptr<cParameterContainer
 	if (textureScale.x < 1e-20) textureScale.x = 1e-20;
 	if (textureScale.y < 1e-20) textureScale.y = 1e-20;
 	if (textureScale.z < 1e-20) textureScale.z = 1e-20;
+
+	colorTextureOwnMapping = materialParam->Get<bool>(Name("color_texture_own_mapping", id));
+	colorTextureCenter = materialParam->Get<CVector3>(Name("color_texture_center", id));
+	colorTextureScale = materialParam->Get<CVector3>(Name("color_texture_scale", id));
+	if (colorTextureScale.x < 1e-20) colorTextureScale.x = 1e-20;
+	if (colorTextureScale.y < 1e-20) colorTextureScale.y = 1e-20;
+	if (colorTextureScale.z < 1e-20) colorTextureScale.z = 1e-20;
 
 	textureMappingType =
 		texture::enumTextureMapping(materialParam->Get<int>(Name("texture_mapping_type", id)));
@@ -716,6 +727,8 @@ void cMaterial::setParameters(int _id, const std::shared_ptr<cParameterContainer
 
 	rotMatrixTexture.SetRotation2(
 		materialParam->Get<CVector3>(Name("texture_rotation", id)) / 180.0 * M_PI);
+	rotMatrixColorTexture.SetRotation2(
+		materialParam->Get<CVector3>(Name("color_texture_rotation", id)) / 180.0 * M_PI);
 	rotMatrixPerlinNoise.SetRotation2(
 		materialParam->Get<CVector3>(Name("perlin_noise_rotation", id)) / 180.0 * M_PI);
 }

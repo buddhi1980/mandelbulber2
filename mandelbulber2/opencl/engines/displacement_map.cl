@@ -85,7 +85,7 @@ float DisplacementMap(
 		if (!sampled && mat->textureMappingType != mappingCubic)
 		{
 			float2 texturePoint =
-				TextureMapping(point, (float3){0.0f, 0.0f, 1.0f}, objectData, mat, 0, 0);
+				TextureMapping(point, (float3){0.0f, 0.0f, 1.0f}, objectData, mat, 0, 0, false);
 			texturePoint += (float2){0.5f, 0.5f};
 			if (isfinite(texturePoint.x) && isfinite(texturePoint.y))
 			{

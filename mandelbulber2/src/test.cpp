@@ -53,9 +53,11 @@
 #include "keyframes.hpp"
 #include "lights.hpp"
 #include "image_comparison.hpp"
+#include "material.h"
 #include "multi_val.hpp"
 #include "netrender.hpp"
 #include "netrender_file_receiver.hpp"
+#include "object_data.hpp"
 #include "opencl_global.h"
 #include "opencl_hardware.h"
 #include "random.hpp"
@@ -69,6 +71,7 @@
 #include "system.hpp"
 #include "system_directories.hpp"
 #include "texture.hpp"
+#include "texture_mapping.hpp"
 #include "write_log.hpp"
 
 QString Test::testFolder()
@@ -1467,6 +1470,52 @@ void Test::textureBlend() const
 	same.Blend(first, 0.5f, cTexture::useMipmaps);
 	QCOMPARE(same.GetFileName(), firstName);
 	QCOMPARE(same.FastPixel(1, 1).R, first.FastPixel(1, 1).R);
+}
+
+void Test::colorTextureMapping() const
+{
+	// the color texture can have its own center, rotation and scale (issue #1191)
+	std::shared_ptr<cParameterContainer> par(new cParameterContainer());
+	par->SetContainerName("material");
+	InitMaterialParams(1, par);
+	par->Set("mat1_texture_center", CVector3(0.1, 0.2, 0.3));
+	par->Set("mat1_texture_scale", CVector3(2.0, 3.0, 4.0));
+	par->Set("mat1_texture_rotation", CVector3(10.0, 20.0, 30.0));
+	par->Set("mat1_color_texture_center", CVector3(-0.4, 0.5, 0.6));
+	par->Set("mat1_color_texture_scale", CVector3(0.5, 0.7, 0.9));
+	par->Set("mat1_color_texture_rotation", CVector3(-15.0, 25.0, 40.0));
+
+	const cObjectData object;
+	const CVector3 point(0.3, -0.7, 0.5);
+	const CVector3 normal(0.6, 0.0, 0.8);
+
+	for (int type : {texture::mappingSpherical, texture::mappingCubic, texture::mappingCylindrical,
+				 texture::mappingPlanar})
+	{
+		auto map = [&](bool ownMapping, bool colorTexture)
+		{
+			par->Set("mat1_texture_mapping_type", type);
+			par->Set("mat1_color_texture_own_mapping", ownMapping);
+			const cMaterial material(1, par, false, true, false);
+			return TextureMapping(point, normal, object, &material, nullptr, nullptr, colorTexture);
+		};
+		auto distance = [](const CVector2<float> &a, const CVector2<float> &b)
+		{ return fabs(a.x - b.x) + fabs(a.y - b.y); };
+
+		// without own mapping all textures use the common one, other textures always do
+		const CVector2<float> common = map(false, false);
+		QVERIFY(distance(map(false, true), common) < 1e-6);
+		QVERIFY(distance(map(true, false), common) < 1e-6);
+
+		// the own mapping gives the same as common parameters with the same values
+		const CVector2<float> own = map(true, true);
+		QVERIFY(distance(own, common) > 1e-3);
+		std::shared_ptr<cParameterContainer> parCommon(new cParameterContainer(*par));
+		for (const QString &name : {QString("center"), QString("scale"), QString("rotation")})
+			parCommon->Set("mat1_texture_" + name, par->Get<CVector3>("mat1_color_texture_" + name));
+		const cMaterial material(1, parCommon, false, true, false);
+		QVERIFY(distance(own, TextureMapping(point, normal, object, &material)) < 1e-6);
+	}
 }
 
 void Test::schedulerLineNumberBounds() const

@@ -1488,8 +1488,16 @@ void InitMaterialParams(int materialId, std::shared_ptr<cParameterContainer> par
 	//*********** NOTE: every material parameter have to be listed in QStringList
 	// cMaterial::paramsList in material.cpp file
 
+	par->addParam(cMaterial::Name("color_texture_center", materialId), CVector3(0.0, 0.0, 0.0),
+		morphAkima, paramStandard);
 	par->addParam(cMaterial::Name("color_texture_intensity", materialId), 1.0, 0.0, 1e10, morphAkima,
 		paramStandard);
+	par->addParam(cMaterial::Name("color_texture_own_mapping", materialId), false, morphNone,
+		paramStandard);
+	par->addParam(cMaterial::Name("color_texture_rotation", materialId), CVector3(0.0, 0.0, 0.0),
+		morphAkimaAngle, paramStandard);
+	par->addParam(cMaterial::Name("color_texture_scale", materialId), CVector3(1.0, 1.0, 1.0),
+		morphAkima, paramStandard);
 	par->addParam(cMaterial::Name("coloring_palette_offset", materialId), 0.0, 0.0, 256.0,
 		morphLinear, paramStandard);
 	par->addParam(

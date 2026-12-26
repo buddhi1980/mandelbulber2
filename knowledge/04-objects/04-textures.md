@@ -110,6 +110,11 @@ convention as the geometry pipeline — [object tree](01-object-tree.md)), divid
 `textureCenter`. `TextureMapping()` can also return the tangent basis vectors (`textureVectorX/Y`)
 needed for normal mapping; the OpenCL twin is `opencl/engines/texture_mapping.cl`.
 
+The color texture can have a mapping of its own: with `mat1_color_texture_own_mapping` it uses
+`mat1_color_texture_center/_scale/_rotation` instead of the common `mat1_texture_*` values, so a color
+pattern can be animated without moving displacement or normal maps. `TextureMapping()` takes a
+`colorTexture` flag for this; the mapping mode stays common to all textures.
+
 ## Texture fractalization
 
 Per material: `textureFractalize` (bool), `textureFractalizeStartIteration`,
