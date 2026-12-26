@@ -291,6 +291,9 @@ void cChangedParametersDialog::slotContextMenu(const QPoint &position)
 	actionReset->setEnabled(editable || treeWidget->selectedItems().size() > 1);
 	menu.addSeparator();
 	QAction *actionCopyValue = menu.addAction(tr("Copy value"));
+	const QString clipboardText = QApplication::clipboard()->text().section('\n', 0, 0).trimmed();
+	QAction *actionPasteValue = menu.addAction(tr("Paste value"));
+	actionPasteValue->setEnabled(editable && !clipboardText.isEmpty());
 	QAction *actionCopyName = menu.addAction(tr("Copy parameter name"));
 	menu.addSeparator();
 	QAction *actionKeyframe = menu.addAction(tr("Add to keyframe animation"));
@@ -307,6 +310,8 @@ void cChangedParametersDialog::slotContextMenu(const QPoint &position)
 		slotResetSelected();
 	else if (selectedAction == actionCopyValue)
 		QApplication::clipboard()->setText(item->text(columnValue));
+	else if (selectedAction == actionPasteValue)
+		item->setText(columnValue, clipboardText); // handled like an edited cell
 	else if (selectedAction == actionCopyName)
 		QApplication::clipboard()->setText(name);
 	else if (selectedAction == actionKeyframe)
