@@ -90,6 +90,7 @@ private slots:
 	void testImageSaveWrapper() const;
 	void audioBufferToMono() const;
 	void regressionScenesWrapper() const;
+	void imageBlackWhitePoint() const;
 	void netRenderCacheCleanup() const;
 	void animatedFileName() const;
 	void numberLocale() const;

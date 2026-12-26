@@ -125,6 +125,10 @@ void cDockImageAdjustments::ConnectSignals() const
 		ui->spinbox_brightness, SIGNAL(valueChanged(double)), this, SLOT(slotDisableAutoRefresh()));
 	connect(ui->spinbox_contrast, SIGNAL(valueChanged(double)), this, SLOT(slotDisableAutoRefresh()));
 	connect(ui->spinbox_gamma, SIGNAL(valueChanged(double)), this, SLOT(slotDisableAutoRefresh()));
+	connect(
+		ui->spinbox_black_point, SIGNAL(valueChanged(double)), this, SLOT(slotDisableAutoRefresh()));
+	connect(
+		ui->spinbox_white_point, SIGNAL(valueChanged(double)), this, SLOT(slotDisableAutoRefresh()));
 	connect(ui->checkBox_hdr, SIGNAL(stateChanged(int)), this, SLOT(slotDisableAutoRefresh()));
 }
 

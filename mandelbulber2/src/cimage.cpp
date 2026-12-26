@@ -34,6 +34,8 @@
 
 #include "cimage.hpp"
 
+#include <algorithm>
+
 #include <qpainter.h>
 
 #include "common_math.h"
@@ -333,12 +335,23 @@ void cImage::FreeRGB(
 	rgb8.clear();
 }
 
+sRGBFloat cImage::ApplyBlackWhitePoint(const sRGBFloat &pixel) const
+{
+	if (adj.blackPoint == 0.0f && adj.whitePoint == 1.0f) return pixel;
+
+	// a white point at or below the black point gives a hard threshold instead of a negative image
+	const float range = std::max(adj.whitePoint - adj.blackPoint, 1e-6f);
+	return sRGBFloat((pixel.R - adj.blackPoint) / range, (pixel.G - adj.blackPoint) / range,
+		(pixel.B - adj.blackPoint) / range);
+}
+
 sRGB16 cImage::CalculatePixel(sRGBFloat pixel)
 {
 	CalculateGammaTable();
-	float R = pixel.R * adj.brightness;
-	float G = pixel.G * adj.brightness;
-	float B = pixel.B * adj.brightness;
+	const sRGBFloat level = ApplyBlackWhitePoint(pixel);
+	float R = level.R * adj.brightness;
+	float G = level.G * adj.brightness;
+	float B = level.B * adj.brightness;
 
 	R = (R - 0.5f) * adj.contrast + 0.5f;
 	G = (G - 0.5f) * adj.contrast + 0.5f;
@@ -398,9 +411,10 @@ sRGBFloat cImage::CalculatePixelFloat(const sRGBFloat &pixel, bool applyUserGamm
 {
 	// keep the same operation order and constants as CalculatePixel so the float
 	// savers produce the same look as the screen, but with HDR headroom
-	float R = pixel.R * adj.brightness;
-	float G = pixel.G * adj.brightness;
-	float B = pixel.B * adj.brightness;
+	const sRGBFloat level = ApplyBlackWhitePoint(pixel);
+	float R = level.R * adj.brightness;
+	float G = level.G * adj.brightness;
+	float B = level.B * adj.brightness;
 
 	R = (R - 0.5f) * adj.contrast + 0.5f;
 	G = (G - 0.5f) * adj.contrast + 0.5f;

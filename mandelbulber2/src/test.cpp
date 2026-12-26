@@ -1200,6 +1200,36 @@ void Test::audioBufferToMono() const
 #endif
 }
 
+void Test::imageBlackWhitePoint() const
+{
+	// the range between the black and the white point is spread to 0..1 (issue #787)
+	cImage image(4, 4);
+	const sRGBFloat pixel(0.25f, 0.5f, 3.0f);
+	sImageAdjustments adjustments;
+
+	// the defaults change nothing, also above the white of the screen
+	image.SetImageParameters(adjustments);
+	QCOMPARE(image.ApplyBlackWhitePoint(pixel).R, pixel.R);
+	QCOMPARE(image.CalculatePixelFloat(pixel).B, pixel.B);
+
+	adjustments.blackPoint = 0.25f;
+	adjustments.whitePoint = 0.75f;
+	image.SetImageParameters(adjustments);
+	QCOMPARE(image.CalculatePixelFloat(pixel).R, 0.0f);
+	QCOMPARE(image.CalculatePixelFloat(pixel).G, 0.5f);
+	QCOMPARE(image.CalculatePixelFloat(pixel).B, 5.5f); // float files keep the highlights
+	QCOMPARE(int(image.CalculatePixel(pixel).R), 0);
+	QVERIFY(qAbs(int(image.CalculatePixel(pixel).G) - 32767) <= 1);
+	QVERIFY(image.CalculatePixel(pixel).B >= 65534);
+
+	// a wrong order of the points gives a threshold, not a negative image
+	adjustments.blackPoint = 0.4f;
+	adjustments.whitePoint = 0.1f;
+	image.SetImageParameters(adjustments);
+	QCOMPARE(int(image.CalculatePixel(pixel).R), 0);
+	QVERIFY(image.CalculatePixel(pixel).G >= 65534);
+}
+
 void Test::regressionScenesWrapper() const
 {
 	if (IsBenchmarking()) return; // comparing renders is not a benchmark

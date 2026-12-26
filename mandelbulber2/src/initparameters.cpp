@@ -215,6 +215,8 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam("gamma", 1.0, 0.0, 1e15, morphLinear, paramStandard);
 	par->addParam("hdr", false, morphLinear, paramStandard);
 	par->addParam("saturation", 1.0, 0.0, 1e15, morphLinear, paramStandard);
+	par->addParam("black_point", 0.0, 0.0, 1e15, morphLinear, paramStandard);
+	par->addParam("white_point", 1.0, 0.0, 1e15, morphLinear, paramStandard);
 	par->addParam("ambient_occlusion", 1.0, 0.0, 1e15, morphLinear, paramStandard);
 	par->addParam("ambient_occlusion_quality", 4, 1, 10, morphLinear, paramStandard);
 	par->addParam("ambient_occlusion_fast_tune", 1.0, 1e-5, 1e5, morphLinear, paramStandard);

@@ -153,11 +153,13 @@ sParamRender::sParamRender(const std::shared_ptr<cParameterContainer> container,
 	hdrBlurRadius = container->Get<double>("hdr_blur_radius");
 	hdrBlurIntensity = container->Get<double>("hdr_blur_intensity");
 	hybridFractalEnable = container->Get<bool>("hybrid_fractal_enable");
+	imageAdjustments.blackPoint = container->Get<float>("black_point");
 	imageAdjustments.brightness = container->Get<float>("brightness");
 	imageAdjustments.contrast = container->Get<float>("contrast");
 	imageAdjustments.hdrEnabled = container->Get<bool>("hdr");
 	imageAdjustments.imageGamma = container->Get<float>("gamma");
 	imageAdjustments.saturation = container->Get<float>("saturation");
+	imageAdjustments.whitePoint = container->Get<float>("white_point");
 	imageHeight = container->Get<int>("image_height");
 	imageWidth = container->Get<int>("image_width");
 	interiorMode = container->Get<bool>("interior_mode");

@@ -3,9 +3,9 @@
 "Post-processing" in Mandelbulber 2.x spans two distinct layers. First, full-frame **post
 effects** that rewrite the float *post-image* channel after the ray render finished (SSAO,
 classic DoF, HDR blur, chromatic aberration). Second, the **image adjustments** - a small,
-fixed set of tone/color operations (brightness, contrast, gamma, saturation, HDR tonemap)
+fixed set of tone/color operations (black/white point, brightness, contrast, gamma, saturation, HDR tonemap)
 held in `sImageAdjustments` and applied *on the fly* whenever the float buffer is converted
-for display or baked when a file is written. There is no general "curves/levels/histogram"
+for display or baked when a file is written. There is no general "curves/histogram"
 retouching suite in the renderer; the histogram code that exists is render statistics.
 Everything below was verified against `src/`, `qt/`, `opencl/`.
 
@@ -46,26 +46,28 @@ L1271+) redo the whole chain from the stored raw buffers without re-rendering.
 
 ## Image adjustments - the real list
 
-`sImageAdjustments` (`src/image_adjustments.h` L38-47) contains exactly five fields, all
+`sImageAdjustments` (`src/image_adjustments.h` L38-47) contains exactly seven fields, all
 loaded from main parameters in `src/fractparams.cpp` L156-160 and registered in
 `src/initparameters.cpp` L212-216 (all `morphLinear`, i.e. keyframable - see
 [Parameter system](../02-parameters-and-files/01-parameter-system.md)):
 
 | .fract key | Default | Range | Struct field | Operation (from `cImage::CalculatePixel`, cimage.cpp L317-362) |
 | --- | --- | --- | --- | --- |
+| `black_point` | 0.0 | 0..1e15 | `blackPoint` | with the white point: `rgb = (rgb - black) / (white - black)` (`ApplyBlackWhitePoint`), before all other steps; a white point at or below the black point gives a threshold |
+| `white_point` | 1.0 | 0..1e15 | `whitePoint` | see `black_point` |
 | `brightness` | 1.0 | 0..1e15 | `brightness` | `rgb *= brightness` |
 | `contrast` | 1.0 | 0..1e15 | `contrast` | `rgb = (rgb - 0.5) * contrast + 0.5`, then clamp >= 0 |
 | `hdr` | false | - | `hdrEnabled` | `rgb = tanhf(rgb)` per channel - a filmic soft-clip of overbright values |
 | `saturation` | 1.0 | 0..1e15 | `saturation` | luminance-preserving: `V = sqrt(0.299 R^2 + 0.587 G^2 + 0.114 B^2)`; `rgb = V + (rgb - V) * saturation` |
 | `gamma` | 1.0 | 0..1e15 | `imageGamma` | final `pow(rgb, 1/gamma)`; screen path uses a 65536-entry LUT (`CalculateGammaTable`), float path applies `powf` directly |
 
-The fixed order is **brightness -> contrast -> clamp -> hdr(tanh) -> saturation -> clamp ->
+The fixed order is **black/white point -> brightness -> contrast -> clamp -> hdr(tanh) -> saturation -> clamp ->
 gamma**; `CalculatePixelFloat` (used for float exports) repeats the identical chain minus
 the final clamp, so files match the screen while keeping headroom above white
 (`cimage.hpp` L358-370 comment, `cimage.cpp`).
 
 **Not present** (verified by grep over src/qt/opencl): color balance, white balance,
-curves (the only "Curves" hit is the `Cpara_enabledCurves` fractal folding), levels,
+curves (the only "Curves" hit is the `Cpara_enabledCurves` fractal folding),
 posterization, film grain, sharpening, sepia, negative, solarization, vibrance, vignette,
 blur-as-adjustment, hue shift. Hue manipulation only exists inside specific shaders
 (iridescence, perlin color, gradients), not as a post filter.
@@ -73,12 +75,13 @@ blur-as-adjustment, hue shift. Hue manipulation only exists inside specific shad
 ## How adjustments are applied: floating, then baked at write time
 
 The dock `qt/dock_image_adjustments.ui` hosts them (`spinbox_brightness`,
-`spinbox_contrast`, `spinbox_gamma`, `spinbox_saturation`, `checkBox_hdr`) next to image
+`spinbox_contrast`, `spinbox_gamma`, `spinbox_saturation`, `spinbox_black_point`,
+`spinbox_white_point`, `checkBox_hdr`) next to image
 size/perspective/anti-aliasing/stereo/quality presets. Changing a value does **not**
 re-render (it calls `slotDisableAutoRefresh`); the user presses **Apply**
 (`pushButton_apply_image_changes`) -> `cInterface::RefreshImageAdjustments()`
 (`src/interface.cpp` L2246-2253) -> `cRenderJob::RefreshImageAdjustments()`
-(`src/render_job.cpp` L1458-1478): reads the five parameters, `image->SetImageParameters()`,
+(`src/render_job.cpp` L1458-1478): reads the seven parameters, `image->SetImageParameters()`,
 `CompileImage()`, `ConvertTo8bitChar()`, `UpdatePreview()` - i.e. the float source stays
 pristine and only the display conversion changes, which is instant. During a live render a
 warning is shown instead ("You cannot apply changes during rendering...").

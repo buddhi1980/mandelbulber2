@@ -43,6 +43,8 @@ struct sImageAdjustments
 	float contrast{1.0};
 	float imageGamma{1.0};
 	float saturation{1.0};
+	float blackPoint{0.0};
+	float whitePoint{1.0};
 	bool hdrEnabled{false};
 };
 
