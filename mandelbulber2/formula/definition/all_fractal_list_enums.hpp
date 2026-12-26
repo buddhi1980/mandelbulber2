@@ -332,6 +332,7 @@ enum enumFractalFormula
 	dualPowerMandelbox = 287,
 	chebyshevBulb = 288,
 	eiffieCarV2 = 289,
+	minkowskiCube = 290, // 2.36
 
 
 
