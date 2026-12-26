@@ -80,6 +80,7 @@ private:
 
 private:
 	QStringList CreateListOfParametersInCode();
+	QMap<QString, QString> CreateListOfLabels();
 	QList<sParameterDesctiption> ConvertListOfParameters(const QStringList &list);
 	void BuildUI(const QList<sParameterDesctiption> &listOfParameters);
 	void CreateConversionTable();
@@ -92,6 +93,7 @@ private:
 	QMap<QString, QString> parameterTypes;
 	QString actualFormulaFileName;
 	QStringList lastListOfParametersInTheCode;
+	QMap<QString, QString> lastLabels;
 };
 
 #endif /* MANDELBULBER2_QT_CUSTOM_FORMULA_EDITOR_H_ */

@@ -71,6 +71,103 @@
     </layout>
    </item>
    <item>
+    <widget class="QGroupBox" name="groupBox_custom_formula_DE">
+     <property name="title">
+      <string>Distance estimation of this formula</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout_custom_formula_DE" columnstretch="0,1">
+      <property name="leftMargin">
+       <number>2</number>
+      </property>
+      <property name="topMargin">
+       <number>2</number>
+      </property>
+      <property name="rightMargin">
+       <number>2</number>
+      </property>
+      <property name="bottomMargin">
+       <number>2</number>
+      </property>
+      <property name="spacing">
+       <number>2</number>
+      </property>
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_custom_formula_DE_type">
+        <property name="text">
+         <string>Method:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="MyComboBox" name="comboBox_custom_formula_DE_type">
+        <property name="toolTip">
+         <string>&lt;p&gt;Analytic DE is faster, but the code has to calculate &lt;i&gt;aux-&amp;gt;DE&lt;/i&gt;. Delta DE works with every formula.&lt;/p&gt;&lt;p&gt;Every custom formula has its own setting, so they can be mixed in one scene.&lt;/p&gt;</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>Analytic DE</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Delta DE</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_custom_formula_DE_function">
+        <property name="text">
+         <string>Function:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="MyComboBox" name="comboBox_custom_formula_DE_function">
+        <property name="toolTip">
+         <string>&lt;p&gt;Function which gives the distance from the result of the iterations. Logarithmic is for formulas with exponential growth (like Mandelbulb), linear for formulas with linear growth (like Mandelbox or IFS). For &lt;i&gt;Custom&lt;/i&gt; the code writes the distance to &lt;i&gt;aux-&amp;gt;dist&lt;/i&gt;.&lt;/p&gt;&lt;p&gt;It is not used when a function is chosen in the settings of the rendering engine.&lt;/p&gt;</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>Automatic (linear)</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Linear</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Logarithmic</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Pseudo Kleinian</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>JosKleinian</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Custom</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>MaxAxis</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
     <widget class="QGroupBox" name="groupBox_parameters">
      <property name="title">
       <string>Formula parameters</string>
@@ -122,7 +219,7 @@
      <item>
       <widget class="QPushButton" name="pushButton_insert_parameter">
        <property name="toolTip">
-        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Inserts parameter from the list of available parameter names.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Inserts parameter from the list of available parameter names, or a field of &lt;i&gt;aux&lt;/i&gt;.&lt;/p&gt;&lt;p&gt;A comment gives a parameter its own name in the user interface:&lt;br/&gt;//@name fractal-&amp;gt;transformCommon.scale1 = My scale&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
        </property>
        <property name="text">
         <string>Insert parameter</string>
@@ -171,6 +268,11 @@
   </layout>
  </widget>
  <customwidgets>
+  <customwidget>
+   <class>MyComboBox</class>
+   <extends>QComboBox</extends>
+   <header>my_combo_box.h</header>
+  </customwidget>
   <customwidget>
    <class>cMyTextEdit</class>
    <extends>QTextEdit</extends>

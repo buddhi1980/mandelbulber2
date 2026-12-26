@@ -88,6 +88,17 @@ which `SynchronizeInterfaceWindow()` then binds to the per-fractal container of
 `slotIndex` — so new parameters appear in the dock exactly like built-in formula options.
 Unmapped members only produce a `qWarning` and no control.
 
+### Names and distance estimation of a custom formula
+
+A comment gives a parameter its own label in the generated panel; it travels with the code:
+`//@name fractal->transformCommon.scale1 = My scale` (`CreateListOfLabels()`). The insert dialog also
+lists the fields of `aux`, and whole numbers without a defined range accept -1000 to 1000.
+
+`custom_formula_DE_type` and `custom_formula_DE_function` (per-fractal container) choose the distance
+estimation of each custom formula, so several of them can be mixed in boolean mode.
+`cHybridFractalSequences::GetFormulaDE()` reads them; the common `delta_DE_method` and
+`delta_DE_function` have priority when they are not automatic.
+
 ## Storage: `.fract`, not files
 
 The code lives in the **`formula_code` parameter** of the per-fractal container

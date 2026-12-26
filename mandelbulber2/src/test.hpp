@@ -79,6 +79,7 @@ private slots:
 	void netrender();
 	void netRenderFileDestination() const;
 	void netRenderFileNameTraversal() const;
+	void customFormulaDistanceEstimation() const;
 	void netRenderLineDataSize() const;
 	void testFlightWrapper() const;
 	void testMorphSplineEnds() const;
