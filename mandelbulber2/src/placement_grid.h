@@ -27,7 +27,7 @@
  *
  * ###########################################################################
  *
- * Authors: Krzysztof Marczak (buddhi1980@gmail.com)
+ * Authors: Robert Pancoast (rpancoast77@gmail.com)
  *
  * 3D grid shown over the image, which helps to place objects
  */
