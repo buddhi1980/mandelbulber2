@@ -1142,6 +1142,14 @@ void cCommandLineInterface::handleFpk()
 		parser.showHelp(cliErrorFPKInvalid);
 	}
 	gPar->Set("frames_per_keyframe", fpk);
+
+	// every keyframe has its own number of frames, which is used for rendering
+	for (int i = 0; i < gKeyframes->GetNumberOfFrames(); i++)
+	{
+		cAnimationFrames::sAnimationFrame frame = gKeyframes->GetFrame(i);
+		frame.numberOfSubFrames = fpk;
+		gKeyframes->ModifyFrame(i, frame);
+	}
 }
 
 void cCommandLineInterface::handleImageFileFormat()
@@ -1228,9 +1236,9 @@ void cCommandLineInterface::handleStartFrame()
 
 	if (cliOperationalMode == modeKeyframe)
 	{
-		int numberOfFrames =
-			(gKeyframes->GetNumberOfFrames() - 1) * gPar->Get<int>("frames_per_keyframe");
-		if (numberOfFrames < 0) numberOfFrames = 0;
+		// keyframes can have different numbers of frames
+		gKeyframes->UpdateFramesIndexesTable();
+		const int numberOfFrames = gKeyframes->GetTotalNumberOfFrames();
 
 		if (startFrame <= numberOfFrames)
 		{
@@ -1277,9 +1285,9 @@ void cCommandLineInterface::handleEndFrame()
 
 	if (cliOperationalMode == modeKeyframe)
 	{
-		int numberOfFrames =
-			(gKeyframes->GetNumberOfFrames() - 1) * gPar->Get<int>("frames_per_keyframe");
-		if (numberOfFrames < 0) numberOfFrames = 0;
+		// keyframes can have different numbers of frames
+		gKeyframes->UpdateFramesIndexesTable();
+		const int numberOfFrames = gKeyframes->GetTotalNumberOfFrames();
 
 		if (endFrame <= numberOfFrames)
 		{
