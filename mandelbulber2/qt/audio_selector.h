@@ -80,6 +80,7 @@ private slots:
 	void slotPlayPositionChanged(bool updateSlider = true);
 	void slotTimerTimeout();
 	void slotPlaybackStateChanged(QAudio::State state) const;
+	void slotDetectBeat();
 	void slotChangedFrequencyBand(double midFreq, double bandWidth) const;
 	void slotUpdateSoundDelay(int delay);
 

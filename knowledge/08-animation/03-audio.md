@@ -63,6 +63,16 @@ averaging adjacent frames. Post-filters reshape it: `decayFilter(strength)` (fas
 `smoothFilter(strength)` (one-pole low-pass), `binaryFilter(thresh, length)` (gate on/off with a
 minimum hold). `getAnimation(frame)` returns the value (clamped to the last frame past the end).
 
+**Beats from tempo** (`beatmode`): `calculateBeatAnimation(bpm, firstBeat, everyNthBeat)` replaces the
+curve of the frequency band by a pulse of one frame (value 1) at every n-th beat of a constant tempo;
+the post-filters work on it as usual, for example the decay filter lets every beat fade out. The
+*Detect beat* button of the dialog fills `beatbpm` and `beatoffset` from the audio with
+`DetectTempo()` ([`tempo_detection.cpp`](../../mandelbulber2/src/tempo_detection.cpp)): onset envelope
+(increase of the logarithmic spectrum, bass weighted more), autocorrelation between 60 and 200 BPM,
+then an exact search of the period over the whole track. The result is stored in the settings, so a
+render never depends on the detection. Changing tempos are not followed, and music which doesn't mark
+its beat can give a multiple or a wrong tempo.
+
 ## How a parameter gets modulated
 
 Every animated parameter owns one `cAudioTrack` (vectors/RGB split into per-component tracks `_x/_y/_z/_w`
@@ -108,6 +118,7 @@ of dropped tracks are discarded with a log entry). Settings:
 | `decayfilter` / `decaystrength` | bool/double | false/5 | decay envelope |
 | `smoothfilter` / `smoothstrength` | bool/double | false/5 | smoothing |
 | `binaryfilter` / `binarythresh` / `binarylength` | bool/double/int | false/0.5/1 | gate |
+| `beatmode` / `beatbpm` / `beatoffset` / `beatdivider` | bool/double/double/int | false/120/0/1 | beats from tempo: BPM, first beat in seconds, every n-th beat |
 | `sounddelay` | int | 0 | frame offset |
 
 Because these are ordinary `paramStandard` parameters they are saved in the `[main_parameters]`

@@ -153,6 +153,13 @@ void cAudioTrackCollection::AddParameters(
 			FullParameterName("binarythresh", parameterName), 0.5, 0.0, 1.0, morphNone, paramStandard);
 		params->addParam(
 			FullParameterName("binarylength", parameterName), 1, 1, 1000, morphNone, paramStandard);
+		params->addParam(FullParameterName("beatmode", parameterName), false, morphNone, paramStandard);
+		params->addParam(
+			FullParameterName("beatbpm", parameterName), 120.0, 1.0, 1000.0, morphNone, paramStandard);
+		params->addParam(FullParameterName("beatoffset", parameterName), 0.0, -1000.0, 1000.0,
+			morphNone, paramStandard);
+		params->addParam(
+			FullParameterName("beatdivider", parameterName), 1, 1, 1000, morphNone, paramStandard);
 
 		params->addParam(FullParameterName("sounddelay", parameterName), 0, -1000000, 1000000,
 			morphNone, paramStandard);
@@ -183,6 +190,10 @@ void cAudioTrackCollection::RemoveParameters(
 		params->DeleteParameter(FullParameterName("binaryfilter", parameterName));
 		params->DeleteParameter(FullParameterName("binarythresh", parameterName));
 		params->DeleteParameter(FullParameterName("binarylength", parameterName));
+		params->DeleteParameter(FullParameterName("beatmode", parameterName));
+		params->DeleteParameter(FullParameterName("beatbpm", parameterName));
+		params->DeleteParameter(FullParameterName("beatoffset", parameterName));
+		params->DeleteParameter(FullParameterName("beatdivider", parameterName));
 		params->DeleteParameter(FullParameterName("sounddelay", parameterName));
 	}
 }
@@ -255,6 +266,13 @@ void cAudioTrackCollection::RefreshAllAudioTracks(std::shared_ptr<cParameterCont
 			const double bandwidth = params->Get<double>(FullParameterName("bandwidth", parameterName));
 			const bool pitchmode = params->Get<bool>(FullParameterName("pitchmode", parameterName));
 			audioTracks[parameterName]->calculateAnimation(midFreq, bandwidth, pitchmode);
+			if (params->Get<bool>(FullParameterName("beatmode", parameterName)))
+			{
+				audioTracks[parameterName]->calculateBeatAnimation(
+					params->Get<double>(FullParameterName("beatbpm", parameterName)),
+					params->Get<double>(FullParameterName("beatoffset", parameterName)),
+					params->Get<int>(FullParameterName("beatdivider", parameterName)));
+			}
 
 			if (params->Get<bool>(FullParameterName("binaryfilter", parameterName)))
 			{

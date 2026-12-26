@@ -42,6 +42,7 @@
 #include "src/animation_frames.hpp"
 #include "src/audio_track.h"
 #include "src/automated_widgets.hpp"
+#include "src/error_message.hpp"
 #include "src/initparameters.hpp"
 #include "src/keyframes.hpp"
 #include "src/synchronize_interface.hpp"
@@ -178,6 +179,14 @@ void cAudioSelector::ConnectSignals() const
 		ui->groupCheck_animsound_smoothfilter, SIGNAL(toggled(bool)), this, SLOT(slotFreqChanged()));
 	connect(
 		ui->groupCheck_animsound_binaryfilter, SIGNAL(toggled(bool)), this, SLOT(slotFreqChanged()));
+	connect(ui->pushButton_detect_beat, &QPushButton::clicked, this, &cAudioSelector::slotDetectBeat);
+	connect(ui->groupCheck_animsound_beatmode, SIGNAL(toggled(bool)), this, SLOT(slotFreqChanged()));
+	connect(
+		ui->spinbox_animsound_beatbpm, SIGNAL(valueChanged(double)), this, SLOT(slotFreqChanged()));
+	connect(
+		ui->spinbox_animsound_beatoffset, SIGNAL(valueChanged(double)), this, SLOT(slotFreqChanged()));
+	connect(
+		ui->spinboxInt_animsound_beatdivider, SIGNAL(valueChanged(int)), this, SLOT(slotFreqChanged()));
 	connect(ui->spinbox_animsound_decaystrength, SIGNAL(valueChanged(double)), this,
 		SLOT(slotFreqChanged()));
 	connect(ui->spinbox_animsound_smoothstrength, SIGNAL(valueChanged(double)), this,
@@ -216,6 +225,12 @@ void cAudioSelector::slotFreqChanged()
 		const double bandwidth = gPar->Get<double>(FullParameterName("bandwidth"));
 		const bool pitchMode = gPar->Get<bool>(FullParameterName("pitchmode"));
 		audio->calculateAnimation(midFreq, bandwidth, pitchMode);
+		if (gPar->Get<bool>(FullParameterName("beatmode")))
+		{
+			audio->calculateBeatAnimation(gPar->Get<double>(FullParameterName("beatbpm")),
+				gPar->Get<double>(FullParameterName("beatoffset")),
+				gPar->Get<int>(FullParameterName("beatdivider")));
+		}
 		if (gPar->Get<bool>(FullParameterName("binaryfilter")))
 		{
 			audio->binaryFilter(gPar->Get<double>(FullParameterName("binarythresh")),
@@ -232,6 +247,26 @@ void cAudioSelector::slotFreqChanged()
 
 		ui->animAudioView->UpdateChart(audio);
 		emit frequencyChanged(midFreq, bandwidth);
+	}
+}
+
+void cAudioSelector::slotDetectBeat()
+{
+	if (!audio || !audio->isLoaded()) return;
+
+	QApplication::setOverrideCursor(Qt::WaitCursor);
+	const sTempo tempo = audio->detectTempo();
+	QApplication::restoreOverrideCursor();
+
+	if (tempo.bpm > 0.0)
+	{
+		ui->spinbox_animsound_beatbpm->setValue(tempo.bpm);
+		ui->spinbox_animsound_beatoffset->setValue(tempo.firstBeat);
+	}
+	else
+	{
+		cErrorMessage::showMessage(
+			tr("No regular beat was found in this audio file."), cErrorMessage::warningMessage, this);
 	}
 }
 

@@ -563,6 +563,27 @@ void cAudioTrack::calculateAnimation(double midFreq, double bandwidth, bool pitc
 	}
 }
 
+void cAudioTrack::calculateBeatAnimation(double bpm, double firstBeat, int everyNthBeat)
+{
+	animation.fill(0.0f, numberOfFrames);
+	if (bpm <= 0.0) return;
+
+	const double period = 60.0 / bpm * qMax(everyNthBeat, 1);
+	for (qint64 beat = 0;; beat++)
+	{
+		// calculated from the number of the beat to avoid a growing rounding error
+		const double frame = (firstBeat + beat * period) * framesPerSecond;
+		if (frame >= numberOfFrames) break;
+		if (frame >= 0.0) animation[int(frame)] = 1.0f;
+	}
+}
+
+sTempo cAudioTrack::detectTempo() const
+{
+	if (!loaded) return sTempo();
+	return DetectTempo(rawAudio, sampleRate);
+}
+
 void cAudioTrack::decayFilter(double strength)
 {
 	float value = 0.0f;

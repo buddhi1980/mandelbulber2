@@ -1158,6 +1158,59 @@ void Test::renderImageSave() const
 	}
 }
 
+void Test::tempoDetection() const
+{
+	if (IsBenchmarking()) return;
+	// kick drum at every beat, quieter hi-hat between the beats and some noise (issue #629)
+	const int sampleRate = 22050;
+	const double lengthInSeconds = 60.0;
+	struct sCase
+	{
+		double bpm;
+		double firstBeat;
+	};
+	for (const sCase &testCase : {sCase{145.0, 0.31}, sCase{90.0, 0.0}, sCase{127.3, 0.12}})
+	{
+		std::vector<float> samples(size_t(sampleRate * lengthInSeconds));
+		unsigned int random = 1;
+		auto noise = [&random]()
+		{
+			random = random * 1103515245u + 12345u;
+			return float((random >> 16) & 0x7fff) / 16384.0f - 1.0f;
+		};
+		for (float &sample : samples)
+			sample = 0.02f * noise();
+		const double period = 60.0 / testCase.bpm;
+		for (int halfBeat = 0; testCase.firstBeat + halfBeat * period / 2 < lengthInSeconds; halfBeat++)
+		{
+			const size_t start = size_t((testCase.firstBeat + halfBeat * period / 2) * sampleRate);
+			const bool isBeat = halfBeat % 2 == 0;
+			for (size_t i = 0; i < size_t(sampleRate / 10) && start + i < samples.size(); i++)
+			{
+				const double t = double(i) / sampleRate;
+				samples[start + i] += isBeat ? float(0.8 * exp(-30.0 * t) * sin(2.0 * M_PI * 80.0 * t))
+																		 : float(0.1 * exp(-80.0 * t)) * noise();
+			}
+		}
+
+		const sTempo tempo = DetectTempo(samples, sampleRate);
+		// distance to the nearest beat
+		const double beats = (tempo.firstBeat - testCase.firstBeat) / period;
+		const double offsetError = qAbs(beats - floor(beats + 0.5)) * period;
+		QVERIFY2(qAbs(tempo.bpm - testCase.bpm) < 0.1 && offsetError < 0.02,
+			qPrintable(QString("%1 bpm, first beat %2 s: detected %3 bpm, %4 s")
+					.arg(testCase.bpm)
+					.arg(testCase.firstBeat)
+					.arg(tempo.bpm)
+					.arg(tempo.firstBeat)));
+	}
+
+	// silence and very short tracks have no tempo
+	QCOMPARE(DetectTempo(std::vector<float>(size_t(sampleRate) * 10, 0.0f), sampleRate).bpm, 0.0);
+	QCOMPARE(DetectTempo(std::vector<float>(100, 0.5f), sampleRate).bpm, 0.0);
+	QCOMPARE(DetectTempo(std::vector<float>(), sampleRate).bpm, 0.0);
+}
+
 void Test::audioBufferToMono() const
 {
 	// cAudioTrack reads QAudioDecoder buffers in whatever format the decoder delivers

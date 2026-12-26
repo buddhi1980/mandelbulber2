@@ -43,6 +43,7 @@
 #include <QObject>
 
 #include "audio_fft_data.h"
+#include "tempo_detection.h"
 
 class cAudioTrack : public QObject
 {
@@ -72,6 +73,10 @@ public:
 	int freq2FftPos(double freq) const;
 	void calculateAnimation(double midFreq, double bandwidth, bool pitchMode);
 	float getAnimation(int frame) const;
+	// sound value is 1 at every n-th beat of a constant tempo and 0 between the beats
+	void calculateBeatAnimation(double bpm, double firstBeat, int everyNthBeat);
+	// finds the tempo of the whole track
+	sTempo detectTempo() const;
 	void decayFilter(double strength);
 	void smoothFilter(double strength);
 	void binaryFilter(double thresh, int length);
