@@ -903,8 +903,8 @@ void Test::materialOrbitTrapLights() const
 	parCommon->Set("fake_lights_orbit_trap_shape", int(params::fakeLightsShapeSphere));
 	const sParamRender expected(parCommon);
 	const CVector4 point(0.4, -0.6, 0.9, 0.0);
-	QCOMPARE(
-		OrbitTrapShapeDistance(point, &paramRender.common), OrbitTrapShapeDistance(point, &expected.common));
+	QCOMPARE(OrbitTrapShapeDistance(point, &paramRender.common),
+		OrbitTrapShapeDistance(point, &expected.common));
 }
 
 void Test::renderSimpleWrapper() const
