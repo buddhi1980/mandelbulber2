@@ -27,7 +27,7 @@
  *
  * ###########################################################################
  *
- * Authors: Krzysztof Marczak (buddhi1980@gmail.com)
+ * Authors: Robert Pancoast (rpancoast77@gmail.com)
  *
  * Conversion of beats and sound levels to curves which move with the music
  */

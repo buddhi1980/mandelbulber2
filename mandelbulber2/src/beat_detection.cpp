@@ -27,7 +27,7 @@
  *
  * ###########################################################################
  *
- * Authors: Krzysztof Marczak (buddhi1980@gmail.com)
+ * Authors: Robert Pancoast (rpancoast77@gmail.com)
  *
  * Detection of the beats and bars of an audio track
  */
