@@ -132,7 +132,8 @@ nothing is lost before the server exits (used in headless mode).
   `KickAndKillClient`. `gNetRender` status changes update the labels via signals.
 - CLI (`src/command_line_interface.*`): `--server [-p port]` starts a headless
   server (`gNetRender->SetServer`, waits for clients, then renders queued jobs);
-  `--client HOST[:port]` / `-H` connects a headless client; `gPar` netrender
+  `--client HOST[:port]` / `-H` connects a headless client (with `-g` / `-G`
+  it renders animation frames on its GPUs); `gPar` netrender
   parameters are honoured so `--nogui` clients work unattended
   (`cHeadless::slotNetRender`).
 - There is **no** role gate for the renderer: nothing forces `opencl_enabled=false` on a
