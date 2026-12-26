@@ -535,8 +535,37 @@ void UpdateDefaultPaths()
 		gPar->Get<QString>("default_textures_path") + QDir::separator() + "lightmap.jpg");
 }
 
+#ifdef Q_OS_MACOS
+// The macOS style tells the layouts that buttons, combo boxes and other controls are smaller than
+// their widgets, and expects the big default spacing of macOS. All layouts of this program have a
+// spacing of 2 pixels, so the controls touched or overlapped. With this attribute the layouts use
+// the real widget size. Other styles do not make this difference.
+class cLayoutUsesWidgetRectFilter : public QObject
+{
+public:
+	using QObject::QObject;
+
+protected:
+	bool eventFilter(QObject *object, QEvent *event) override
+	{
+		if (event->type() == QEvent::Polish && object->isWidgetType())
+			static_cast<QWidget *>(object)->setAttribute(Qt::WA_LayoutUsesWidgetRect);
+		return QObject::eventFilter(object, event);
+	}
+};
+#endif
+
 void UpdateUIStyle()
 {
+#ifdef Q_OS_MACOS
+	static cLayoutUsesWidgetRectFilter *layoutFilter = nullptr;
+	if (!layoutFilter)
+	{
+		layoutFilter = new cLayoutUsesWidgetRectFilter(qApp);
+		qApp->installEventFilter(layoutFilter);
+	}
+#endif
+
 	QStringList listOfAvailableStyles = QStyleFactory::keys();
 
 	// Selecting default Fusion UI style in case if wrong style is selected
