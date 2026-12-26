@@ -631,7 +631,7 @@ void cRenderer::CreateLineData(int y, QByteArray *lineData) const
 			if (image->GetImageOptional()->optionalNormal)
 				lineOfImage[x].normalFloat = image->GetPixelNormal(x, y);
 			if (image->GetImageOptional()->optionalNormalWorld)
-				lineOfImage[x].normalFloat = image->GetPixelNormalWorld(x, y);
+				lineOfImage[x].normalFloatWorld = image->GetPixelNormalWorld(x, y);
 			if (image->GetImageOptional()->optionalSpecular)
 				lineOfImage[x].normalSpecular = image->GetPixelSpecular(x, y);
 			if (image->GetImageOptional()->optionalWorld)
