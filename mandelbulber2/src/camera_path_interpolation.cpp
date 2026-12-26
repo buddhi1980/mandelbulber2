@@ -27,7 +27,7 @@
  *
  * ###########################################################################
  *
- * Authors: Krzysztof Marczak (buddhi1980@gmail.com)
+ * Authors: Robert Pancoast (rpancoast77@gmail.com)
  *
  * camera path with a constant apparent speed of the image, also for extreme zooms
  *
