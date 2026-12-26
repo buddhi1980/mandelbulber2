@@ -161,6 +161,9 @@ public:
 	bool stopRequest;
 	bool repeatRequest; // request to repeat start loop
 
+private:
+	bool quitInProgress; // question about quitting is displayed or the application is being closed
+
 private slots:
 	void slotAutoSaveImage(double timeSeconds);
 	void slotDisablePeriodicRefresh();

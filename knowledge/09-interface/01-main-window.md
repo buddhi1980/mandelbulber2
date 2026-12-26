@@ -132,7 +132,11 @@ dialogs (`light_sources_manager.ui`, `primitives_manager.ui`), not in the main w
   (`cImage::CreatePreview(scale, …)` + `UpdatePreview`), never the saved file.
 - On close (`RenderWindow::closeEvent` → `cInterface::QuitApplicationDialog`) the app asks for
   confirmation (suppressible with `quit_do_not_ask_again`), saves application settings to the INI
-  file, deletes the autosave file and stores the detached-window geometry.
+  file, deletes the autosave file and stores the detached-window geometry. A timer then calls
+  `QCoreApplication::exit()` as soon as no render job is running. Two things do not work here:
+  `quit()`, which in Qt 6 closes all windows and so calls the function again from `closeEvent`
+  (issue #991), and waiting for the render jobs in place, because animations are rendered in the
+  main thread, below this function on the stack.
 
 ## Keyboard shortcuts system
 

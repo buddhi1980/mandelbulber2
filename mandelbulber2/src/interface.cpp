@@ -120,6 +120,7 @@ cInterface::cInterface(QObject *parent) : QObject(parent)
 	systemTray = nullptr;
 	stopRequest = false;
 	repeatRequest = false;
+	quitInProgress = false;
 	autoRefreshLastState = false;
 	lockedDetailLevel = 1.0;
 	lastSelectedMaterial = 1;
@@ -1399,6 +1400,11 @@ void cInterface::ComboMouseClickUpdate(
 
 bool cInterface::QuitApplicationDialog()
 {
+	// closing the window or quitting again, while the question is displayed or the application is
+	// already being closed, must not open the dialog again
+	if (quitInProgress) return false;
+	quitInProgress = true;
+
 	bool quit = false;
 	int closeResult;
 	bool quitDoNotAskAgain = gPar->Get<bool>("quit_do_not_ask_again");
@@ -1427,7 +1433,7 @@ bool cInterface::QuitApplicationDialog()
 	{
 		case QMessageBox::Cancel:
 		{
-			// nothing
+			quitInProgress = false;
 			break;
 		}
 		case QMessageBox::Yes:
@@ -1446,11 +1452,6 @@ bool cInterface::QuitApplicationDialog()
 			parSettings.CreateText(gPar, gParFractal, gAnimFrames, gKeyframes);
 			parSettings.SaveToFile(systemData.GetIniFile());
 
-			while (cRenderJob::GetRunningJobCount() > 0)
-			{
-				gApplication->processEvents();
-			}
-
 			QFile::remove(systemDirectories.GetAutosaveFile());
 
 			if (detachedWindow)
@@ -1460,8 +1461,22 @@ bool cInterface::QuitApplicationDialog()
 
 			ClearNetRenderCache();
 
-			gApplication->quit();
-			quit = true;
+			// Leave the main event loop when all render jobs are stopped. Waiting for them here would
+			// never end if an animation is being rendered, because it runs in the main thread and
+			// continues only when this function returns. An exit() called inside of its
+			// processEvents() may not stop the main loop on macOS, so it is repeated.
+			// quit() is not used, because Qt 6 closes all windows then, which would call this function
+			// again from RenderWindow::closeEvent()
+			QTimer *quitTimer = new QTimer(gApplication);
+			connect(quitTimer, &QTimer::timeout, gApplication,
+				[]()
+				{
+					if (cRenderJob::GetRunningJobCount() == 0) QCoreApplication::exit();
+				});
+			quitTimer->start(10);
+
+			// the window cannot be closed yet if something is still being rendered
+			quit = (cRenderJob::GetRunningJobCount() == 0);
 			break;
 		}
 	}
