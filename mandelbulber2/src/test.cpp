@@ -65,11 +65,11 @@
 #include "render_job.hpp"
 #include "rendering_configuration.hpp"
 #include "scheduler.hpp"
+#include "texture_mapping.hpp"
 #include "settings.hpp"
 #include "system.hpp"
 #include "system_directories.hpp"
 #include "texture.hpp"
-#include "texture_mapping.hpp"
 #include "write_log.hpp"
 
 QString Test::testFolder()
