@@ -120,9 +120,10 @@ silicon). The project offers three build systems:
     `CFBundleIdentifier` (`com.mandelbulber.mandelbulber2`), which is how the old complaint about
     missing version numbers in the macOS bundle (issue #887) got resolved; the code reads the data
     back from the bundle through the `SHARED_DIR_IS_APP_DIR` path (`src/system.cpp`).
-    **Not** covered by this: code signing and notarization - no `codesign` / `notarytool` /
-    `spctl` / `productbuild` step exists in `mac/*.sh` or `.github/workflows/macos.yml`, which is
-    what still keeps #796 open and is the build-side cause of #970 (ad-hoc signing).
+    `mac/build_package.sh` signs the packed bundle ad hoc (`macdeployqt -codesign=-`) and checks it
+    with `codesign --verify`; everything has to be inside `Contents` for that. **Not** covered:
+    signing with a Developer ID and notarization, so Gatekeeper still asks the user to confirm the
+    first start of a downloaded copy.
   - `debug.pro` / `debug-opencl.pro` — debug configurations.
   A typical Linux build: `qmake ../qmake/mandelbulber-opencl.pro && make -j`.
 - **CMake** — `cmake/CMakeLists.txt` requires Qt6 (C++17) and PNG/GSL/LZO; optional

@@ -90,9 +90,9 @@ built="$(lipo -archs "$binary")"
 step "Packing $PACK"
 RESOURCES="$PACK/Contents/Resources"
 mkdir -p "$RESOURCES"
-# copying source files
-cp -R "$SUPPORT/src" "$PACK/"
-cp -R "$SUPPORT/qt" "$PACK/"
+# copying source files; nothing may be next to Contents, or the bundle cannot be signed
+cp -R "$SUPPORT/src" "$RESOURCES/"
+cp -R "$SUPPORT/qt" "$RESOURCES/"
 # copying makefiles into Apple standard Resources subfolders
 mkdir -p "$RESOURCES/makefiles"
 cp "$SUPPORT/qmake/mandelbulber.pro" "$RESOURCES/makefiles/"
@@ -106,7 +106,9 @@ cp "$SUPPORT/deploy/NEWS" "$RESOURCES/doc/"
 # silently shipped no manual) and the automatic release build is no longer used.
 cp "$SUPPORT/deploy/doc/Mandelbulber_Manual.pdf" "$RESOURCES/doc/"
 
-macdeployqt mandelbulber2.app -dmg -verbose=2
+# "-" is an ad-hoc signature, which needs no certificate. Without it only the program has a
+# signature, made by the linker, and that one is not valid for the whole bundle
+macdeployqt mandelbulber2.app -dmg -codesign=- -verbose=2
 # macdeployqt reports an hdiutil error ("create failed - Resource busy", seen on CI runners)
 # but still exits 0 and leaves no disk image; then make the image with hdiutil, a few tries
 for attempt in 1 2 3; do
@@ -141,6 +143,8 @@ while IFS= read -r file; do
 	fi
 done < <(find "$PACK/Contents" -type f \( -perm -u+x -o -name '*.dylib' \))
 [ "$failed" -eq 0 ] || exit 1
+codesign --verify --deep --strict "$PACK" || { echo "FAIL the bundle has no valid signature"; exit 1; }
+echo "The signature of the bundle is valid"
 echo "All programs and libraries in the bundle start on macOS $MACOSX_DEPLOYMENT_TARGET and load nothing from outside it"
 echo "mandelbulber2: $(lipo -archs "$binary"), $(vtool -show-build "$binary" | awk '/minos/ {print "macOS " $2 " and newer"; exit}')"
 
