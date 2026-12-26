@@ -27,7 +27,7 @@
  *
  * ###########################################################################
  *
- * Authors: Krzysztof Marczak (buddhi1980@gmail.com)
+ * Authors: Robert Pancoast (rpancoast77@gmail.com)
  *
  * table with all parameters which are different from their default values
  */
