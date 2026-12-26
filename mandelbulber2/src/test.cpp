@@ -869,6 +869,38 @@ void Test::renderSimpleWrapper() const
 	}
 }
 
+void Test::minkowskiCubeFormula() const
+{
+	// the first steps of the structure from issue #785
+	std::shared_ptr<cParameterContainer> par(new cParameterContainer());
+	par->SetContainerName("fractal0");
+	InitFractalParams(par);
+	const sFractal fractal(par);
+	cFractalMinkowskiCube formula;
+
+	auto distance = [&](CVector3 point, int iterations)
+	{
+		CVector4 z(point, 0.0);
+		sExtendedAux aux = {};
+		aux.DE = 1.0;
+		for (aux.i = 0; aux.i < iterations; aux.i++)
+			formula.FormulaCode(z, &fractal, aux);
+		return aux.dist;
+	};
+
+	// after one step there is a notch with size 1/3 in every face of a cube with size 1
+	const double bottom = 0.5 - 1.0 / 3.0;
+	QVERIFY(fabs(distance(CVector3(0.0, 0.0, bottom + 0.05), 1) - 0.05) < 1e-9);
+	QVERIFY(fabs(distance(CVector3(0.0, -bottom - 0.05, 0.0), 1) - 0.05) < 1e-9);
+	QVERIFY(fabs(distance(CVector3(0.3, 0.3, 0.7), 1) - 0.2) < 1e-9);
+	QVERIFY(fabs(distance(CVector3(0.1, 0.0, 0.4), 1) - (1.0 / 6.0 - 0.1)) < 1e-9);
+
+	// every next step is 3 times smaller
+	QVERIFY(distance(CVector3(0.0, 0.0, bottom), 1) < 1e-9);
+	QVERIFY(fabs(distance(CVector3(0.0, 0.0, bottom), 2) - 1.0 / 18.0) < 1e-9);
+	QVERIFY(distance(CVector3(0.0, 0.0, bottom - 1.0 / 9.0), 2) < 1e-9);
+}
+
 void Test::renderSimple() const
 {
 	// this renders an example file in an "usual" resolution of 100x100 px
@@ -916,38 +948,6 @@ void Test::renderSimple() const
 		renderJob->Execute();
 	else
 		QVERIFY2(renderJob->Execute(), "example render failed.");
-}
-
-void Test::minkowskiCubeFormula() const
-{
-	// the first steps of the structure from issue #785
-	std::shared_ptr<cParameterContainer> par(new cParameterContainer());
-	par->SetContainerName("fractal0");
-	InitFractalParams(par);
-	const sFractal fractal(par);
-	cFractalMinkowskiCube formula;
-
-	auto distance = [&](CVector3 point, int iterations)
-	{
-		CVector4 z(point, 0.0);
-		sExtendedAux aux = {};
-		aux.DE = 1.0;
-		for (aux.i = 0; aux.i < iterations; aux.i++)
-			formula.FormulaCode(z, &fractal, aux);
-		return aux.dist;
-	};
-
-	// after one step there is a notch with size 1/3 in every face of a cube with size 1
-	const double bottom = 0.5 - 1.0 / 3.0;
-	QVERIFY(fabs(distance(CVector3(0.0, 0.0, bottom + 0.05), 1) - 0.05) < 1e-9);
-	QVERIFY(fabs(distance(CVector3(0.0, -bottom - 0.05, 0.0), 1) - 0.05) < 1e-9);
-	QVERIFY(fabs(distance(CVector3(0.3, 0.3, 0.7), 1) - 0.2) < 1e-9);
-	QVERIFY(fabs(distance(CVector3(0.1, 0.0, 0.4), 1) - (1.0 / 6.0 - 0.1)) < 1e-9);
-
-	// every next step is 3 times smaller
-	QVERIFY(distance(CVector3(0.0, 0.0, bottom), 1) < 1e-9);
-	QVERIFY(fabs(distance(CVector3(0.0, 0.0, bottom), 2) - 1.0 / 18.0) < 1e-9);
-	QVERIFY(distance(CVector3(0.0, 0.0, bottom - 1.0 / 9.0), 2) < 1e-9);
 }
 
 void Test::randomLightsDistributionShape() const
