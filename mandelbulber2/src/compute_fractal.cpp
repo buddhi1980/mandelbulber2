@@ -233,6 +233,9 @@ void Compute(const cHybridFractalSequences::sSequence *seq, const sFractalIn &in
 		// so the ray-marcher treats the point as a hit, identical to the old behavior)
 		if (sequence < 0)
 		{
+			// the color is calculated from the orbit up to this point (issue #1092)
+			if (Mode == calcModeColouring && i > 0) break;
+
 			double high = seq->fractData[0].bailout * 10.0;
 			z = CVector4(high, high, high, high);
 			out->distance = 10.0;

@@ -198,6 +198,10 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 			// old cNineFractals 'none' slot in the sequence table: terminate the orbit
 			// like the DummyIteration fallback (maxiter stays true -> ray marcher
 			// treats the point as a hit, identical to the old CPU and OpenCL behavior)
+
+			// the color is calculated from the orbit up to this point (issue #1092)
+			if (mode == calcModeColouring && i > 0) break;
+
 			float high = fractDataArray[0].bailout * 10.0f;
 			z = high;
 			out.distance = 10.0f;
