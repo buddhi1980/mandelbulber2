@@ -81,6 +81,7 @@ private slots:
 	void netRenderFileNameTraversal() const;
 	void netRenderLineDataSize() const;
 	void testFlightWrapper() const;
+	void escapeTimeSineFormula() const;
 	void testMorphSplineEnds() const;
 	void testKeyframeWrapper() const;
 	void settingsAuthorText() const;

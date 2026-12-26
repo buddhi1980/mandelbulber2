@@ -34,9 +34,8 @@
 
 #include "test.hpp"
 
-#include <memory>
-
 #include <complex>
+#include <memory>
 
 #include <QTextStream>
 
@@ -566,6 +565,51 @@ void Test::testFlight() const
 		flightAnimation->slotRenderFlight();
 	else
 		QVERIFY2(flightAnimation->slotRenderFlight(), "flight render failed.");
+}
+
+void Test::escapeTimeSineFormula() const
+{
+	// 1/2 * z * 3 ^ (sin^2(pi * z / 2)) from issue #435
+	std::shared_ptr<cParameterContainer> par(new cParameterContainer());
+	par->SetContainerName("fractal0");
+	InitFractalParams(par);
+	const sFractal fractal(par);
+	cFractalEscapeTimeSine formula;
+
+	auto iterate = [&](CVector4 z, double *derivative)
+	{
+		sExtendedAux aux = {};
+		aux.DE = 1.0;
+		formula.FormulaCode(z, &fractal, aux);
+		*derivative = aux.DE;
+		return z;
+	};
+	auto function = [](std::complex<double> z)
+	{
+		const std::complex<double> s = std::sin(M_PI * z / 2.0);
+		return 0.5 * z * std::exp(s * s * std::log(3.0));
+	};
+
+	double derivative;
+	// whole numbers: a half of even ones and 3/2 of odd ones
+	QVERIFY(fabs(iterate(CVector4(4.0, 0.0, 0.0, 0.0), &derivative).x - 2.0) < 1e-9);
+	QVERIFY(fabs(iterate(CVector4(3.0, 0.0, 0.0, 0.0), &derivative).x - 4.5) < 1e-9);
+
+	for (const std::complex<double> &point : {std::complex<double>(0.3, 0.2),
+				 std::complex<double>(1.4, 0.1), std::complex<double>(-0.8, 0.35)})
+	{
+		// the section with the plane xy is the 2D fractal
+		const CVector4 z = iterate(CVector4(point.real(), point.imag(), 0.0, 0.0), &derivative);
+		const std::complex<double> expected = function(point);
+		QVERIFY(fabs(z.x - expected.real()) < 1e-9);
+		QVERIFY(fabs(z.y - expected.imag()) < 1e-9);
+		QVERIFY(fabs(z.z) < 1e-9);
+
+		// the derivative used for the distance isn't smaller than the real one
+		const double step = 1e-6;
+		const double real = std::abs(function(point + step) - function(point - step)) / (2.0 * step);
+		QVERIFY(derivative > real - 1e-5);
+	}
 }
 
 // keyframe interpolation with linearly extrapolated end points (issue #695)
