@@ -104,11 +104,17 @@ size_t cSettings::CreateText(std::shared_ptr<const cParameterContainer> par,
 	}
 	settingsText += "[main_parameters]\n";
 
+	// Settings of the animation by sound belong to animated parameters, which are listed only in the
+	// section with keyframes. Without this section they couldn't be loaded.
+	const bool saveSoundParameters =
+		listOfParametersToProcess.isEmpty() && keyframes && keyframes->GetNumberOfFrames() > 0;
+
 	// Iterate over all main parameters and serialize them
 	QList<QString> parameterList = par->GetListOfParameters();
 	for (auto &parameterNameFromList : parameterList)
 	{
 		if (parameterNameFromList == "description") continue;
+		if (!saveSoundParameters && parameterNameFromList.startsWith("animsound_")) continue;
 
 		// Selective saving: only include parameters in the allowlist
 		if (!listOfParametersToProcess.isEmpty())
@@ -965,8 +971,10 @@ bool cSettings::Decode(std::shared_ptr<cParameterContainer> par,
 					QStringList rewritten = rewriteAnimSoundLine(linesWithSoundParameter);
 					for (const QString &oneRewritten : rewritten)
 					{
-						if (fileVersion < 2.35)
+						if (fileVersion < 2.35 || pendingKeyframeLines.isEmpty())
 						{
+							// files saved after deleting all keyframes can have settings of sounds for
+							// parameters which are not animated anymore;
 							// skip keys of dropped/unmapped tracks (their parameters were
 							// never registered, so decoding them would only raise errors)
 							const QString keyName = oneRewritten.trimmed().section(' ', 0, 0);
