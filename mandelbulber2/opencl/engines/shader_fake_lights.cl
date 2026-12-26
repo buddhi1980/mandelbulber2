@@ -32,16 +32,49 @@
  * calculation light sources based on fractal orbit traps
  */
 
-#ifdef FAKE_LIGHTS
+#ifdef ORBIT_TRAP_LIGHTS
 float3 FakeLightsShader(__constant sClInConstants *consts, sShaderInputDataCl *input,
 	sClCalcParams *calcParams, float3 surfaceColor, sClGradientsCollection *gradients,
 	float3 *specularOut, sRenderData *renderData)
 {
 	float3 fakeLights = 0.0f;
 
+	*specularOut = 0.0f; // TODO to check why in CPU code it's zero
+
+	bool color2Enabled = consts->params.common.fakeLightsColor2Enabled;
+	bool color3Enabled = consts->params.common.fakeLightsColor3Enabled;
+	float intensity = consts->params.fakeLightsIntensity;
+	float3 color1 = consts->params.fakeLightsColor;
+	float3 color2 = consts->params.fakeLightsColor2;
+	float3 color3 = consts->params.fakeLightsColor3;
+	__global sMaterialCl *trapMaterial = NULL;
+	int sequenceIndex = 0;
+
+#ifdef FAKE_LIGHTS_PER_MATERIAL
+	// a material can have its own orbit trap lights, they are used instead of the common ones
+	// and follow only the fractal which was hit
+	if (input->material->fakeLights.enabled)
+	{
+		trapMaterial = input->material;
+		sequenceIndex = max(input->sequenceIndex, 0);
+		color2Enabled = trapMaterial->fakeLights.color2Enabled;
+		color3Enabled = trapMaterial->fakeLights.color3Enabled;
+		intensity = trapMaterial->fakeLights.intensity;
+		color1 = trapMaterial->fakeLights.color;
+		color2 = trapMaterial->fakeLights.color2;
+		color3 = trapMaterial->fakeLights.color3;
+	}
+#ifndef FAKE_LIGHTS
+	else
+	{
+		return fakeLights;
+	}
+#endif
+#endif
+
 	int fakeLightMaxLoop = 1;
-	if (consts->params.common.fakeLightsColor2Enabled) fakeLightMaxLoop = 2;
-	if (consts->params.common.fakeLightsColor3Enabled) fakeLightMaxLoop = 3;
+	if (color2Enabled) fakeLightMaxLoop = 2;
+	if (color3Enabled) fakeLightMaxLoop = 3;
 
 	// The orbit trap is evaluated in the object local space (the space in which the
 	// distance calculation iterates the fractal orbit). Using the world space point
@@ -67,30 +100,30 @@ float3 FakeLightsShader(__constant sClInConstants *consts, sShaderInputDataCl *i
 	{
 		calcParams->orbitTrapIndex = fakeLightLoop;
 		formulaOut outF;
-		outF = Fractal(consts, lightPoint, calcParams, calcModeOrbitTrap, NULL, -1, renderData, 0,
-			input->transformedPoint, input->hasTransformedPoint);
+		outF = Fractal(consts, lightPoint, calcParams, calcModeOrbitTrap, trapMaterial, -1, renderData,
+			sequenceIndex, input->transformedPoint, input->hasTransformedPoint);
 		float rr = outF.orbitTrapR;
 		float r = 1.0f / (rr + 1e-20f);
 
-		float fakeLight = consts->params.fakeLightsIntensity / r;
+		float fakeLight = intensity / r;
 
 		float3 out;
 		calcParams->distThresh = input->distThresh;
 		calcParams->detailSize = input->delta;
 
-		outF =
-			Fractal(consts, lightPoint + (float3){delta, 0.0f, 0.0f}, calcParams, calcModeOrbitTrap,
-				NULL, -1, renderData, 0, input->transformedPoint, input->hasTransformedPoint);
+		outF = Fractal(consts, lightPoint + (float3){delta, 0.0f, 0.0f}, calcParams, calcModeOrbitTrap,
+			trapMaterial, -1, renderData, sequenceIndex, input->transformedPoint,
+			input->hasTransformedPoint);
 		float rx = 1.0f / (outF.orbitTrapR + 1e-30f);
 
-		outF =
-			Fractal(consts, lightPoint + (float3){0.0f, delta, 0.0f}, calcParams, calcModeOrbitTrap,
-				NULL, -1, renderData, 0, input->transformedPoint, input->hasTransformedPoint);
+		outF = Fractal(consts, lightPoint + (float3){0.0f, delta, 0.0f}, calcParams, calcModeOrbitTrap,
+			trapMaterial, -1, renderData, sequenceIndex, input->transformedPoint,
+			input->hasTransformedPoint);
 		float ry = 1.0f / (outF.orbitTrapR + 1e-30f);
 
-		outF =
-			Fractal(consts, lightPoint + (float3){0.0f, 0.0f, delta}, calcParams, calcModeOrbitTrap,
-				NULL, -1, renderData, 0, input->transformedPoint, input->hasTransformedPoint);
+		outF = Fractal(consts, lightPoint + (float3){0.0f, 0.0f, delta}, calcParams, calcModeOrbitTrap,
+			trapMaterial, -1, renderData, sequenceIndex, input->transformedPoint,
+			input->hasTransformedPoint);
 		float rz = 1.0f / (outF.orbitTrapR + 1e-30f);
 
 		float3 fakeLightNormal;
@@ -103,14 +136,7 @@ float3 FakeLightsShader(__constant sClInConstants *consts, sShaderInputDataCl *i
 		float fakeLight2 = fakeLight * dot(shadingNormal, fakeLightNormal);
 		if (fakeLight2 < 0.0f) fakeLight2 = 0.0f;
 
-		float3 color;
-		switch (fakeLightLoop)
-		{
-			case 0: color = consts->params.fakeLightsColor; break;
-			case 1: color = consts->params.fakeLightsColor2; break;
-			case 2: color = consts->params.fakeLightsColor3; break;
-			default: color = consts->params.fakeLightsColor; break;
-		}
+		float3 color = (fakeLightLoop == 0) ? color1 : ((fakeLightLoop == 1) ? color2 : color3);
 
 		fakeLights += fakeLight2 * color;
 
@@ -118,8 +144,6 @@ float3 FakeLightsShader(__constant sClInConstants *consts, sShaderInputDataCl *i
 		//		SpecularHighlightCombined(input, calcParams, fakeLightNormal, surfaceColor, gradients);
 		//	fakeSpec = fakeSpec * consts->params.fakeLightsColor / r;
 	}
-	float3 fakeSpec = 0.0f; // TODO to check why in CPU code it's zero
-	*specularOut = fakeSpec;
 	return fakeLights;
 }
-#endif // FAKE_LIGTS
+#endif // ORBIT_TRAP_LIGHTS

@@ -58,6 +58,7 @@
 #include "netrender_file_receiver.hpp"
 #include "opencl_global.h"
 #include "opencl_hardware.h"
+#include "orbit_trap_shape.hpp"
 #include "random.hpp"
 #include "regression_test.hpp"
 #include "render_data.hpp"
@@ -851,6 +852,58 @@ void Test::settingsFramesColumns() const
 	// the old DecodeFramesHeader compared lineSplit[1] before establishing it exists
 	const int n3 = decodedKeyframes("frame\n");
 	QCOMPARE(n3, 0);
+}
+
+void Test::materialOrbitTrapLights() const
+{
+	// orbit trap lights of a material replace the common ones (issue #942)
+	std::shared_ptr<cParameterContainer> par(new cParameterContainer());
+	par->SetContainerName("main");
+	InitParams(par);
+	std::shared_ptr<cParameterContainer> parMaterial(new cParameterContainer());
+	parMaterial->SetContainerName("material");
+	InitMaterialParams(1, parMaterial);
+
+	QVERIFY(!cMaterial(1, parMaterial, false, true, false).fakeLights.enabled);
+
+	parMaterial->Set("mat1_fake_lights_enabled", true);
+	parMaterial->Set("mat1_fake_lights_orbit_trap", CVector3(0.1, 0.2, 0.3));
+	parMaterial->Set("mat1_fake_lights_orbit_trap_shape", int(params::fakeLightsShapeSphere));
+	parMaterial->Set("mat1_fake_lights_orbit_trap_size", 0.7);
+	parMaterial->Set("mat1_fake_lights_orbit_rotation", CVector3(10.0, 20.0, 30.0));
+	parMaterial->Set("mat1_fake_lights_thickness", 2.0);
+	parMaterial->Set("mat1_fake_lights_min_iter", 3);
+	parMaterial->Set("mat1_fake_lights_max_iter", 8);
+	parMaterial->Set("mat1_fake_lights_color_2_enabled", true);
+	parMaterial->Set("mat1_fake_lights_relative_center", true);
+	parMaterial->Set("mat1_fake_lights_color", sRGB(65535, 0, 0));
+
+	const cMaterial material(1, parMaterial, false, true, false);
+	QVERIFY(material.fakeLights.enabled);
+	QCOMPARE(material.fakeLights.color.R, 1.0f);
+	QCOMPARE(material.fakeLights.color.G, 0.0f);
+
+	sParamRender params(par);
+	params.common.linearDEOffset = 0.5;
+	material.fakeLights.ApplyTo(&params.common);
+	QCOMPARE(params.common.fakeLightsMinIter, 3);
+	QCOMPARE(params.common.fakeLightsMaxIter, 8);
+	QVERIFY(params.common.fakeLightsColor2Enabled);
+	QVERIFY(!params.common.fakeLightsColor3Enabled);
+	QVERIFY(params.common.fakeLightsRelativeCenter);
+	QCOMPARE(params.common.linearDEOffset, 0.5); // not a parameter of the lights
+
+	// the same distance as with the same common parameters
+	std::shared_ptr<cParameterContainer> parCommon(new cParameterContainer(*par));
+	for (const QString &name : {QString("orbit_trap"), QString("orbit_rotation")})
+		parCommon->Set("fake_lights_" + name, parMaterial->Get<CVector3>("mat1_fake_lights_" + name));
+	for (const QString &name : {QString("orbit_trap_size"), QString("thickness")})
+		parCommon->Set("fake_lights_" + name, parMaterial->Get<double>("mat1_fake_lights_" + name));
+	parCommon->Set("fake_lights_orbit_trap_shape", int(params::fakeLightsShapeSphere));
+	const sParamRender expected(parCommon);
+	const CVector4 point(0.4, -0.6, 0.9, 0.0);
+	QCOMPARE(
+		OrbitTrapShapeDistance(point, &params.common), OrbitTrapShapeDistance(point, &expected.common));
 }
 
 void Test::renderSimpleWrapper() const

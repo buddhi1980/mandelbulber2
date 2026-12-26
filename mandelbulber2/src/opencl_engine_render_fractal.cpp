@@ -212,12 +212,9 @@ void cOpenClEngineRenderFractal::CreateListOfIncludes(const QStringList &clHeade
 		programEngine.append(LoadUtf8TextFromFile(openclEnginePath + "fractal_coloring.cl"));
 		programEngine.append("\n");
 	}
-	if (params->Get<bool>("fake_lights_enabled"))
-	{
-		// fake lights based on orbit traps - shapes
-		programEngine.append(LoadUtf8TextFromFile(openclEnginePath + "orbit_trap_shape.cl"));
-		programEngine.append("\n");
-	}
+	// fake lights based on orbit traps - shapes (empty when no orbit trap lights are used)
+	programEngine.append(LoadUtf8TextFromFile(openclEnginePath + "orbit_trap_shape.cl"));
+	programEngine.append("\n");
 	// compute fractal
 	programEngine.append(LoadUtf8TextFromFile(openclEnginePath + "compute_fractal.cl"));
 	programEngine.append("\n");
@@ -826,16 +823,8 @@ void cOpenClEngineRenderFractal::SetParametersForShaders(
 	{
 		definesCollector += " -DFAKE_LIGHTS";
 		anyVolumetricShaderUsed = true;
-		switch (paramRender->common.fakeLightsOrbitTrapShape)
-		{
-			case params::fakeLightsShapePoint: definesCollector += " -DFAKE_LIGHTS_POINT"; break;
-			case params::fakeLightsShapeLine: definesCollector += " -DFAKE_LIGHTS_LINE"; break;
-			case params::fakeLightsShapeCircle: definesCollector += " -DFAKE_LIGHTS_CIRCLE"; break;
-			case params::fakeLightsShapeSquare: definesCollector += " -DFAKE_LIGHTS_SQUARE"; break;
-			case params::fakeLightsShapeSphere: definesCollector += " -DFAKE_LIGHTS_SPHERE"; break;
-			case params::fakeLightsShapeCube: definesCollector += " -DFAKE_LIGHTS_CUBE"; break;
-			default: definesCollector += " -DFAKE_LIGHTS_POINT"; break;
-		}
+		definesCollector +=
+			" -DFAKE_LIGHTS_SHAPE=" + QString::number(int(paramRender->common.fakeLightsOrbitTrapShape));
 	}
 
 	if (paramRender->cloudsEnable)
@@ -995,6 +984,7 @@ void cOpenClEngineRenderFractal::SetParametersAndDataForMaterials(
 	bool anyMaterialHasPerlinTransparencyAlpha = false;
 	bool anyMaterialHasPerlinTransparencyColor = false;
 	bool anyMaterialHasPerlinDisplacement = false;
+	bool anyMaterialHasFakeLights = false;
 
 	for (auto const &material : renderData->materials) // for each material from materials
 	{
@@ -1003,6 +993,7 @@ void cOpenClEngineRenderFractal::SetParametersAndDataForMaterials(
 		if (material.fractalColoring.coloringAlgorithm != fractalColoring_Standard)
 			anyMaterialHasSpecialColoring = true;
 		if (material.iridescenceEnabled) anyMaterialHasIridescence = true;
+		if (material.fakeLights.enabled) anyMaterialHasFakeLights = true;
 		if (material.useColorsFromPalette) anyMaterialHasColoringEnabled = true;
 		if (material.fractalColoring.extraColorEnabledFalse) anyMaterialHasExtraColoringEnabled = true;
 		if (material.textureFractalize) anyMaterialHasTextureFractalize = true;
@@ -1032,6 +1023,8 @@ void cOpenClEngineRenderFractal::SetParametersAndDataForMaterials(
 	if (anyMaterialHasSpecialColoring) definesCollector += " -DUSE_COLORING_MODES";
 
 	if (anyMaterialHasIridescence) definesCollector += " -DUSE_IRIDESCENCE";
+
+	if (anyMaterialHasFakeLights) definesCollector += " -DFAKE_LIGHTS_PER_MATERIAL";
 
 	if (renderEngineMode != clRenderEngineTypeFast && anyMaterialHasColoringEnabled)
 		definesCollector += " -DUSE_FRACTAL_COLORING";

@@ -302,6 +302,18 @@ fake lights are still global `[main_parameters]` settings and nothing about them
 nodes). This is also the reason `GetFractalPoint()` must never be used for texture mapping
 (double transformation) - see [pipeline](../05-rendering/01-pipeline.md).
 
+### Own orbit trap lights of a material
+
+`matN_fake_lights_enabled` ("Own orbit trap lights" in the material editor) gives a material its own
+set of these parameters (`matN_fake_lights_*`, struct `sMaterialFakeLights`). On surfaces with that
+material they replace the common lights, so in boolean mode every object can be lit differently. They
+follow only the fractal which was hit. The volumetric glow has no material, so it always uses the
+common parameters.
+
+- CPU: `FakeLights()` copies `sCommonParams` and calls `sMaterialFakeLights::ApplyTo()`.
+- OpenCL: `FAKE_LIGHTS_PER_MATERIAL` is defined when at least one material uses it. The kernel gives
+  the material to `Fractal()` in the mode `calcModeOrbitTrap`; `NULL` means the common parameters.
+
 ## Fresnel and reflectance
 
 `src/common_math.cpp: Reflectance(normal, incident, n1, n2)` and

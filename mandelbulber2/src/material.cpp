@@ -146,6 +146,22 @@ QStringList cMaterial::paramsList = {
 	"coloring_speed",
 	"diffusion_texture_intensity",
 	"displacement_texture_height",
+	"fake_lights_color",
+	"fake_lights_color_2",
+	"fake_lights_color_2_enabled",
+	"fake_lights_color_3",
+	"fake_lights_color_3_enabled",
+	"fake_lights_enabled",
+	"fake_lights_intensity",
+	"fake_lights_max_iter",
+	"fake_lights_min_iter",
+	"fake_lights_orbit_rotation",
+	"fake_lights_orbit_trap",
+	"fake_lights_orbit_trap_line_length",
+	"fake_lights_orbit_trap_shape",
+	"fake_lights_orbit_trap_size",
+	"fake_lights_relative_center",
+	"fake_lights_thickness",
 	"file_color_texture",
 	"file_diffusion_texture",
 	"file_displacement_texture",
@@ -430,6 +446,26 @@ void cMaterial::setParameters(int _id, const std::shared_ptr<cParameterContainer
 
 	iridescenceEnabled = materialParam->Get<bool>(Name("iridescence_enabled", id));
 	iridescenceIntensity = materialParam->Get<double>(Name("iridescence_intensity", id));
+
+	fakeLights.enabled = materialParam->Get<bool>(Name("fake_lights_enabled", id));
+	fakeLights.intensity = materialParam->Get<double>(Name("fake_lights_intensity", id));
+	fakeLights.color = toRGBFloat(materialParam->Get<sRGB>(Name("fake_lights_color", id)));
+	fakeLights.color2 = toRGBFloat(materialParam->Get<sRGB>(Name("fake_lights_color_2", id)));
+	fakeLights.color3 = toRGBFloat(materialParam->Get<sRGB>(Name("fake_lights_color_3", id)));
+	fakeLights.color2Enabled = materialParam->Get<bool>(Name("fake_lights_color_2_enabled", id));
+	fakeLights.color3Enabled = materialParam->Get<bool>(Name("fake_lights_color_3_enabled", id));
+	fakeLights.minIter = materialParam->Get<int>(Name("fake_lights_min_iter", id));
+	fakeLights.maxIter = materialParam->Get<int>(Name("fake_lights_max_iter", id));
+	fakeLights.relativeCenter = materialParam->Get<bool>(Name("fake_lights_relative_center", id));
+	fakeLights.orbitTrap = materialParam->Get<CVector3>(Name("fake_lights_orbit_trap", id));
+	fakeLights.mRotRotation.SetRotation2(
+		materialParam->Get<CVector3>(Name("fake_lights_orbit_rotation", id)) * M_PI / 180.0);
+	fakeLights.shape =
+		params::enumFakeLightsShape(materialParam->Get<int>(Name("fake_lights_orbit_trap_shape", id)));
+	fakeLights.size = materialParam->Get<double>(Name("fake_lights_orbit_trap_size", id));
+	fakeLights.lineLength =
+		materialParam->Get<double>(Name("fake_lights_orbit_trap_line_length", id));
+	fakeLights.thickness = materialParam->Get<double>(Name("fake_lights_thickness", id));
 	iridescenceSubsurfaceThickness =
 		materialParam->Get<double>(Name("iridescence_subsurface_thickness", id));
 

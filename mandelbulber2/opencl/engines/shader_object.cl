@@ -126,7 +126,7 @@ float3 ObjectShader(__constant sClInConstants *consts, sRenderData *renderData,
 
 	float3 fakeLights = 0.0f;
 	float3 fakeLightsSpecular = 0.0f;
-#ifdef FAKE_LIGHTS
+#ifdef ORBIT_TRAP_LIGHTS
 	fakeLights =
 		FakeLightsShader(consts, input, calcParam, surfaceColor, gradients, &fakeLightsSpecular,
 			renderData);
