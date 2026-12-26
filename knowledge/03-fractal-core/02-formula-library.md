@@ -62,7 +62,7 @@ comments `// V2.08 … // 2.35`). Reserved numeric ranges:
 
 | Range | Content |
 | --- | --- |
-| 1–289 | fractal formulas and inline transforms (`none = 0`, `mandelbulb = 2`, `mandelbox = 8`, …) |
+| 1–290 | fractal formulas and inline transforms (`none = 0`, `mandelbulb = 2`, `mandelbox = 8`, …) |
 | 600–613 | dIFS fractals (`dIFSBoxV1` … `dIFSGreekIfs`, 14) |
 | 800 | `mandelbulbEye` |
 | 1001–1158 | transformation "formulas" (`transf*`, 159) |
@@ -178,6 +178,7 @@ plus 159 standalone transforms, 47 dIFS transforms, 14 dIFS fractals, 5 testing 
 | Mandelbox | mandelbox | linear | 100 | scale, foldingLimit, foldingValue, spherical folds |
 | Mandelbox - Vary Scale 4D | mandelbox_vary_scale4d | linear | 100 | scale, wadd, rPower, vary params |
 | Menger sponge | menger_sponge | IFS | 10 | IFS_scale, rotations, directions |
+| Minkowski cube | minkowski_cube | custom | — | 3D generator of the Minkowski sausage: notch (default) or outward cubes |
 | Kaleidoscopic IFS | kaleidoscopic_ifs | IFS | 100 | IFS vectors ×9 (distance/intensity) |
 | Abox - Mod 1 | abox_mod1 | linear | 100 | folding limits, rotations |
 | Amazing Surf | amazing_surf | linear | 100 | fold order combos |
