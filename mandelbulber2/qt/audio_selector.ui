@@ -920,10 +920,10 @@
   <tabstop>spinbox_animsound_bandwidth</tabstop>
   <tabstop>logedit_animsound_additionfactor</tabstop>
   <tabstop>logedit_animsound_multfactor</tabstop>
-  <tabstop>checkBox_animsound_negative</tabstop>
-  <tabstop>checkBox_animsound_pitchmode</tabstop>
   <tabstop>comboBox_animsound_midimode</tabstop>
   <tabstop>spinboxInt_animsound_midichannel</tabstop>
+  <tabstop>checkBox_animsound_negative</tabstop>
+  <tabstop>checkBox_animsound_pitchmode</tabstop>
   <tabstop>groupCheck_animsound_binaryfilter</tabstop>
   <tabstop>spinbox_animsound_binarythresh</tabstop>
   <tabstop>spinbox_animsound_binarylength</tabstop>

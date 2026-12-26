@@ -35,6 +35,8 @@
 #ifndef MANDELBULBER2_SRC_AUDIO_TRACK_H_
 #define MANDELBULBER2_SRC_AUDIO_TRACK_H_
 
+#include "midi_file.h"
+
 #include <memory>
 #include <vector>
 
@@ -43,7 +45,6 @@
 #include <QObject>
 
 #include "audio_fft_data.h"
-#include "midi_file.h"
 
 class cAudioTrack : public QObject
 {
