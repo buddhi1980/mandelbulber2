@@ -1013,10 +1013,7 @@ void Test::keyframeLoopFrames() const
 	auto addKeyframe = [&](double value, int numberOfSubFrames)
 	{
 		par->Set("DE_factor", value);
-		keyframes.AddFrame(par, parFractal);
-		cAnimationFrames::sAnimationFrame frame = keyframes.GetFrame(keyframes.GetNumberOfFrames() - 1);
-		frame.numberOfSubFrames = numberOfSubFrames;
-		keyframes.ModifyFrame(keyframes.GetNumberOfFrames() - 1, frame);
+		keyframes.AddFrame(par, parFractal, numberOfSubFrames);
 	};
 	auto numberOfFrames = [&](bool loop)
 	{
