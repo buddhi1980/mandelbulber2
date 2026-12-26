@@ -56,8 +56,6 @@
 #include "multi_val.hpp"
 #include "netrender.hpp"
 #include "netrender_file_receiver.hpp"
-#include "object_node_type.h"
-#include "objects_tree.h"
 #include "opencl_global.h"
 #include "opencl_hardware.h"
 #include "random.hpp"
