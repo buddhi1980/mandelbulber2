@@ -399,6 +399,44 @@ void cManipulations::CameraDistanceEdited()
 	SynchronizeInterfaceWindow(navigationWidget, par, qInterface::write);
 }
 
+cManipulations::sCameraView cManipulations::GetCameraView() const
+{
+	sCameraView view;
+	view.camera = par->Get<CVector3>("camera");
+	view.target = par->Get<CVector3>("target");
+	view.rotation = par->Get<CVector3>("camera_rotation");
+	view.distance = par->Get<double>("camera_distance_to_target");
+	return view;
+}
+
+void cManipulations::ApplyEditedCameraView(const sCameraView &previousView)
+{
+	// The camera rotation and the distance to the target are calculated from the camera and target
+	// position at every start of rendering. When one of them was edited, but the edit field still
+	// has the focus, then the new value has to be applied before it's overwritten (issue #1170).
+	const sCameraView view = GetCameraView();
+
+	// values read from the edit fields can be rounded
+	auto isChanged = [](double a, double b)
+	{ return fabs(a - b) > 1e-8 * qMax(fabs(a), fabs(b)) + 1e-14; };
+	auto isVectorChanged = [&isChanged](const CVector3 &a, const CVector3 &b)
+	{ return isChanged(a.x, b.x) || isChanged(a.y, b.y) || isChanged(a.z, b.z); };
+
+	// a new position of the camera or the target decides about rotation and distance
+	if (isVectorChanged(view.camera, previousView.camera)
+			|| isVectorChanged(view.target, previousView.target))
+		return;
+
+	if (isVectorChanged(view.rotation, previousView.rotation))
+	{
+		RotationEdited();
+	}
+	else if (view.distance > 0.0 && isChanged(view.distance, previousView.distance))
+	{
+		CameraDistanceEdited();
+	}
+}
+
 void cManipulations::MovementStepModeChanged(int mode)
 {
 	using namespace cameraMovementEnums;
