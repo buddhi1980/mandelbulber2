@@ -802,39 +802,6 @@ void Test::settingsAuthorText() const
 	QCOMPARE(cSettings::AddAuthorTextToDescription(cc, "[CC BY 4.0]", second), cc);
 }
 
-void Test::unusedFormulaParameters() const
-{
-	if (IsBenchmarking()) return;
-	// parameters of a formula which was replaced by another one (issue #939)
-	auto par = std::make_shared<cParameterContainer>();
-	auto fractal = std::make_shared<cFractalContainer>();
-	auto frames = std::make_shared<cAnimationFrames>();
-	par->SetContainerName("main");
-	InitParams(par);
-	fractal->ensureCapacity(1);
-	for (int i = 0; i < fractal->size(); i++)
-	{
-		fractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
-		InitFractalParams(fractal->at(i));
-	}
-	fractal->at(0)->Set("formula", int(fractal::mandelbulb));
-	fractal->at(1)->Set("formula", int(fractal::kaleidoscopicIfs));
-	for (const char *name : {"main_camera", "fractal0_power", "fractal0_alpha_angle_offset",
-				 "fractal1_IFS_scale", "fractal1_IFS_offset"})
-	{
-		QVERIFY2(frames->AddAnimatedParameter(name, par, fractal), name);
-	}
-
-	QCOMPARE(FindUnusedFormulaParameters(*frames, fractal), QStringList());
-	fractal->at(0)->Set("formula", int(fractal::boxFoldBulbPow2));
-	QCOMPARE(FindUnusedFormulaParameters(*frames, fractal),
-		QStringList({"fractal0_power", "fractal0_alpha_angle_offset"}));
-	fractal->at(0)->Set("formula", int(fractal::custom));
-	fractal->at(1)->Set("formula", int(fractal::none));
-	QCOMPARE(FindUnusedFormulaParameters(*frames, fractal),
-		QStringList({"fractal1_IFS_scale", "fractal1_IFS_offset"}));
-}
-
 void Test::settingsFramesColumns() const
 {
 	// the [keyframes] decoder must never read a row past its last column: column widths come
@@ -1398,6 +1365,39 @@ void Test::ensureFileExtension() const
 	QCOMPARE(EnsureFileExtension("my.ply.d/mesh", "ply"), QString("my.ply.d/mesh.ply"));
 	QCOMPARE(EnsureFileExtension("mesh_ply", "ply"), QString("mesh_ply.ply"));
 	QCOMPARE(EnsureFileExtension("", "ply"), QString(""));
+}
+
+void Test::unusedFormulaParameters() const
+{
+	if (IsBenchmarking()) return;
+	// parameters of a formula which was replaced by another one (issue #939)
+	auto par = std::make_shared<cParameterContainer>();
+	auto fractal = std::make_shared<cFractalContainer>();
+	auto frames = std::make_shared<cAnimationFrames>();
+	par->SetContainerName("main");
+	InitParams(par);
+	fractal->ensureCapacity(1);
+	for (int i = 0; i < fractal->size(); i++)
+	{
+		fractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+		InitFractalParams(fractal->at(i));
+	}
+	fractal->at(0)->Set("formula", int(fractal::mandelbulb));
+	fractal->at(1)->Set("formula", int(fractal::kaleidoscopicIfs));
+	for (const char *name : {"main_camera", "fractal0_power", "fractal0_alpha_angle_offset",
+				 "fractal1_IFS_scale", "fractal1_IFS_offset"})
+	{
+		QVERIFY2(frames->AddAnimatedParameter(name, par, fractal), name);
+	}
+
+	QCOMPARE(FindUnusedFormulaParameters(*frames, fractal), QStringList());
+	fractal->at(0)->Set("formula", int(fractal::boxFoldBulbPow2));
+	QCOMPARE(FindUnusedFormulaParameters(*frames, fractal),
+		QStringList({"fractal0_power", "fractal0_alpha_angle_offset"}));
+	fractal->at(0)->Set("formula", int(fractal::custom));
+	fractal->at(1)->Set("formula", int(fractal::none));
+	QCOMPARE(FindUnusedFormulaParameters(*frames, fractal),
+		QStringList({"fractal1_IFS_scale", "fractal1_IFS_offset"}));
 }
 
 void Test::animatedTextureFrames() const

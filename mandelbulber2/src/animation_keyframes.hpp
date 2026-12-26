@@ -141,6 +141,7 @@ private slots:
 	void slotDeleteAllImages() const;
 	void slotShowAnimation() const;
 	void slotRefreshTable();
+	void slotRefreshTableButton();
 	void slotAudioSelectorClosed(bool animationChanged);
 	void slotExportKeyframesToFlight();
 	void slotExportCameraPath();

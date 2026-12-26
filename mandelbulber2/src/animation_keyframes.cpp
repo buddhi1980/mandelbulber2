@@ -118,7 +118,7 @@ cKeyframeAnimation::cKeyframeAnimation(cInterface *_interface, std::shared_ptr<c
 		connect(ui->pushButton_show_keyframe_animation, &QPushButton::clicked, this,
 			&cKeyframeAnimation::slotShowAnimation);
 		connect(ui->pushButton_refresh_keyframe_table, &QPushButton::clicked, this,
-			&cKeyframeAnimation::slotRefreshTable);
+			&cKeyframeAnimation::slotRefreshTableButton);
 		connect(ui->pushButton_keyframe_to_flight_export, &QPushButton::clicked, this,
 			&cKeyframeAnimation::slotExportKeyframesToFlight);
 		connect(ui->pushButton_export_camera_path, &QPushButton::clicked, this,
@@ -1685,6 +1685,15 @@ void cKeyframeAnimation::InterpolateForward(int row, int column)
 	}
 }
 
+void cKeyframeAnimation::slotRefreshTableButton()
+{
+	mainInterface->SynchronizeInterface(params, fractalParams, qInterface::read);
+	if (AskToRemoveUnusedFormulaParameters(
+				keyframes, fractalParams, mainInterface->mainWindow->GetCentralWidget()))
+		gUndo->Store(params, fractalParams, nullptr, keyframes);
+	slotRefreshTable();
+}
+
 void cKeyframeAnimation::CopyToAllKeyframes(int row, int column)
 {
 	QTableWidgetItem *cell = table->item(row, column);
@@ -1698,13 +1707,6 @@ void cKeyframeAnimation::CopyToAllKeyframes(int row, int column)
 
 void cKeyframeAnimation::slotRefreshTable()
 {
-	if (sender() == ui->pushButton_refresh_keyframe_table)
-	{
-		mainInterface->SynchronizeInterface(params, fractalParams, qInterface::read);
-		if (AskToRemoveUnusedFormulaParameters(
-					keyframes, fractalParams, mainInterface->mainWindow->GetCentralWidget()))
-			gUndo->Store(params, fractalParams, nullptr, keyframes);
-	}
 	RefreshTable();
 }
 
