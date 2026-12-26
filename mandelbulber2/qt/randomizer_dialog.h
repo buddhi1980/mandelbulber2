@@ -107,6 +107,10 @@ private:
 	void RefreshReferenceImage();
 	void RefreshReferenceSkyImage();
 	void CalcReferenceNoise();
+	void RenderAndWait(cThumbnailWidget *previewWidget);
+	void FinishPreparation();
+	void StorePreviousVersion(int index);
+	void RestorePreviousVersion(int index);
 
 	void CreateParametersTreeInWidget(
 		cTreeStringList *tree, const QWidget *widget, int &level, int parentId);
@@ -155,6 +159,7 @@ private:
 	Ui::cRandomizerDialog *ui;
 	cTreeStringList parametersTree;
 	QList<sParameterVersion> listOfVersions;
+	QList<sParameterVersion> listOfPreviousVersions; // to restore versions canceled before rendering
 	QList<int> numbersOfRepeats;
 	QList<bool> versionsDone;
 	QList<bool> keep;
@@ -166,6 +171,7 @@ private:
 	std::unique_ptr<cThumbnailWidget> referenceNoisePreview;
 	cProgressText progressText;
 	QList<QMap<QString, QString>> listsOfChangedParameters;
+	QList<QMap<QString, QString>> previousListsOfChangedParameters;
 	QMap<QString, QString> actualListOfChangedParameters;		// updated after selection
 	QMap<QString, QString> previousListOfChangedParameters; // updated after every randomize
 
@@ -179,6 +185,7 @@ private:
 	bool blockClose;
 	bool keyframeMode;
 	bool stopRequest;
+	bool preparing; // rendering of reference images or cleaning up in progress
 	int numberOfRunningJobs;
 };
 

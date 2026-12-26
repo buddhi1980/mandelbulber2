@@ -80,6 +80,7 @@ void cThumbnailWidget::Init(QWidget *parent)
 	progressBar = nullptr;
 	stopRequest = false;
 	isRendered = false;
+	isRenderPending = false;
 	isFullyRendered = false;
 	hasParameters = false;
 	disableTimer = false;
@@ -207,6 +208,7 @@ void cThumbnailWidget::AssignParameters(std::shared_ptr<const cParameterContaine
 				if (distance < 1e-5 && useForrandomizer)
 				{
 					isRendered = true;
+					isRenderPending = false;
 					isFullyRendered = true;
 					params.reset();
 					fractal.reset();
@@ -236,6 +238,7 @@ void cThumbnailWidget::AssignParameters(std::shared_ptr<const cParameterContaine
 			emit settingsChanged();
 
 			isRendered = false;
+			isRenderPending = true;
 			hasParameters = true;
 
 			QString thumbnailFileName = GetThumbnailFileName();
@@ -244,6 +247,7 @@ void cThumbnailWidget::AssignParameters(std::shared_ptr<const cParameterContaine
 				fileTouch(thumbnailFileName);
 				stopRequest = true;
 				isRendered = true;
+				isRenderPending = false;
 				isFullyRendered = true;
 				while (image->IsUsed())
 				{
@@ -336,6 +340,7 @@ void cThumbnailWidget::slotRender()
 		}
 
 		stopRequest = false;
+		isRenderPending = false;
 
 		cRenderJob *renderJob =
 			new cRenderJob(params, fractal, image, 1, &stopRequest, static_cast<QWidget *>(this));
@@ -376,6 +381,19 @@ void cThumbnailWidget::slotRender()
 	{
 		qCritical() << "Parameters or image not yet allocated!";
 	}
+}
+
+bool cThumbnailWidget::CancelRender()
+{
+	stopRequest = true;
+	if (!isRenderPending) return false;
+
+	timer->stop();
+	isRenderPending = false;
+	isRendered = true; // to not start rendering on paint event
+	hash.clear();			 // the same parameters can be assigned again
+	emit signalFinished();
+	return true;
 }
 
 void cThumbnailWidget::slotFullyRendered()

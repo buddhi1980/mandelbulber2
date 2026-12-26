@@ -77,6 +77,9 @@ public:
 	std::shared_ptr<cImage> GetImage() { return image; };
 	QString GetThumbnailFileName() const;
 	void StopRequest() { stopRequest = true; }
+	// Stops the rendering. A rendering which didn't start yet is canceled, so it won't start later.
+	// Returns true if it was canceled (the widget still shows the previous image).
+	bool CancelRender();
 
 	static int instanceCount;
 	int instanceIndex;
@@ -104,6 +107,7 @@ private:
 	QProgressBar *progressBar;
 	bool stopRequest;
 	bool isRendered;
+	bool isRenderPending; // assigned parameters are waiting for start of rendering
 	bool isFullyRendered;
 	bool hasParameters;
 	bool useOneCPUCore;
