@@ -278,6 +278,16 @@ void cKeyframes::setAudioParameterPrefix()
 	audioTracks.SetPrefix("animsound");
 }
 
+void cKeyframes::UpdateLoopAndFramesIndexes(
+	const std::shared_ptr<const cParameterContainer> &params)
+{
+	const bool newLooped = params->Get<bool>("keyframe_animation_loop") && GetNumberOfFrames() >= 3;
+	// interpolation is prepared separately for looped and not looped animations
+	if (newLooped != looped) ClearMorphCache();
+	looped = newLooped;
+	UpdateFramesIndexesTable();
+}
+
 void cKeyframes::UpdateFramesIndexesTable()
 {
 	int globalFrameCounter = 0;

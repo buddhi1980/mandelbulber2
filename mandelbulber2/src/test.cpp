@@ -1001,6 +1001,43 @@ void Test::randomLightsDistributionShape() const
 	}
 }
 
+void Test::keyframeLoopFrames() const
+{
+	std::shared_ptr<cParameterContainer> par(new cParameterContainer());
+	par->SetContainerName("main");
+	InitParams(par);
+	std::shared_ptr<cFractalContainer> parFractal(new cFractalContainer());
+
+	cKeyframes keyframes;
+	keyframes.AddAnimatedParameter("main_DE_factor", par, parFractal);
+	auto addKeyframe = [&](double value, int numberOfSubFrames)
+	{
+		par->Set("DE_factor", value);
+		keyframes.AddFrame(par, parFractal);
+		cAnimationFrames::sAnimationFrame frame = keyframes.GetFrame(keyframes.GetNumberOfFrames() - 1);
+		frame.numberOfSubFrames = numberOfSubFrames;
+		keyframes.ModifyFrame(keyframes.GetNumberOfFrames() - 1, frame);
+	};
+	auto numberOfFrames = [&](bool loop)
+	{
+		par->Set("keyframe_animation_loop", loop);
+		keyframes.UpdateLoopAndFramesIndexes(par);
+		return keyframes.GetTotalNumberOfFrames();
+	};
+
+	// the last keyframe is a single frame, an animation can be looped with at least 3 keyframes
+	addKeyframe(1.0, 2);
+	addKeyframe(2.0, 3);
+	QCOMPARE(numberOfFrames(false), 3);
+	QCOMPARE(numberOfFrames(true), 3);
+
+	// in a loop the last keyframe is followed by the frames on the way to the first one
+	addKeyframe(3.0, 4);
+	QCOMPARE(numberOfFrames(false), 6);
+	QCOMPARE(numberOfFrames(true), 9);
+	QCOMPARE(numberOfFrames(false), 6);
+}
+
 void Test::testImageSaveWrapper() const
 {
 	if (IsBenchmarking())

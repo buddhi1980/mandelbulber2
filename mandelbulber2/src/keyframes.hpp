@@ -72,6 +72,8 @@ public:
 	void RemoveAnimatedParameter(const QString &fullParameterName) override;
 	void setAudioParameterPrefix() override;
 	void UpdateFramesIndexesTable();
+	// sets the loop from the settings (it needs at least 3 keyframes) and updates the table of frames
+	void UpdateLoopAndFramesIndexes(const std::shared_ptr<const cParameterContainer> &params);
 	int GetTotalNumberOfFrames() const;
 	int GetKeyframeIndex(int frameIndex) const;
 	std::vector<int> GetKeyframesIndexesTable() const { return keyframesIndexesTable; }

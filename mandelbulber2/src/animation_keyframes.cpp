@@ -1046,7 +1046,8 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 	cProgressText progressText;
 	progressText.ResetTimer();
 
-	keyframes->UpdateFramesIndexesTable();
+	// without the window the loop option is not set anywhere else
+	keyframes->UpdateLoopAndFramesIndexes(params);
 
 	// range of keyframes to render
 	sFrameRanges frameRanges;

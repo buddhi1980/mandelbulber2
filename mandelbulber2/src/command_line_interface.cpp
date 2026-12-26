@@ -1237,7 +1237,7 @@ void cCommandLineInterface::handleStartFrame()
 	if (cliOperationalMode == modeKeyframe)
 	{
 		// keyframes can have different numbers of frames
-		gKeyframes->UpdateFramesIndexesTable();
+		gKeyframes->UpdateLoopAndFramesIndexes(gPar);
 		const int numberOfFrames = gKeyframes->GetTotalNumberOfFrames();
 
 		if (startFrame <= numberOfFrames)
@@ -1286,7 +1286,7 @@ void cCommandLineInterface::handleEndFrame()
 	if (cliOperationalMode == modeKeyframe)
 	{
 		// keyframes can have different numbers of frames
-		gKeyframes->UpdateFramesIndexesTable();
+		gKeyframes->UpdateLoopAndFramesIndexes(gPar);
 		const int numberOfFrames = gKeyframes->GetTotalNumberOfFrames();
 
 		if (endFrame <= numberOfFrames)
