@@ -70,8 +70,8 @@ float3 TextureShader(__constant sClInConstants *consts, sClCalcParams *calcParam
 			pointModified = Matrix33MulFloat3(consts->params.common.mRotFractalRotation, pointModified);
 		}
 
-		float2 texturePoint = TextureMapping(
-			pointModified, input->normal, objectData, input->material, &textureVectorX, &textureVectorY, colorTexture);
+		float2 texturePoint = TextureMapping(pointModified, input->normal, objectData, input->material,
+			&textureVectorX, &textureVectorY, colorTexture);
 
 		texturePoint += (float2){0.5f, 0.5f};
 

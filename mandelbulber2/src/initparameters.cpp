@@ -1492,8 +1492,8 @@ void InitMaterialParams(int materialId, std::shared_ptr<cParameterContainer> par
 		morphAkima, paramStandard);
 	par->addParam(cMaterial::Name("color_texture_intensity", materialId), 1.0, 0.0, 1e10, morphAkima,
 		paramStandard);
-	par->addParam(cMaterial::Name("color_texture_own_mapping", materialId), false, morphNone,
-		paramStandard);
+	par->addParam(
+		cMaterial::Name("color_texture_own_mapping", materialId), false, morphNone, paramStandard);
 	par->addParam(cMaterial::Name("color_texture_rotation", materialId), CVector3(0.0, 0.0, 0.0),
 		morphAkimaAngle, paramStandard);
 	par->addParam(cMaterial::Name("color_texture_scale", materialId), CVector3(1.0, 1.0, 1.0),
