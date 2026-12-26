@@ -847,8 +847,9 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 #endif
 
 #ifdef USE_TRANSPARENCY_ALPHA_TEXTURE
-				shaderInputData.texTransparencyAlpha = TextureShader(consts, &calcParam, &shaderInputData,
-					renderData, objectData, shaderInputData.material->transparencyAlphaTextureIndex, 1.0f, false);
+				shaderInputData.texTransparencyAlpha =
+					TextureShader(consts, &calcParam, &shaderInputData, renderData, objectData,
+						shaderInputData.material->transparencyAlphaTextureIndex, 1.0f, false);
 #endif
 #endif
 
