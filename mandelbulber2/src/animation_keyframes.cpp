@@ -1861,7 +1861,8 @@ void cKeyframeAnimation::SetLimitsForFrameRange() const
 void cKeyframeAnimation::UpdateLimitsForFrameRange() const
 {
 	QSpinBox *lastToRender = ui->spinboxInt_keyframe_last_to_render;
-	const bool renderToLastFrame = (lastToRender->value() == lastToRender->maximum());
+	// older versions offered one frame less, so their complete range ends at maximum - 1
+	const bool renderToLastFrame = (lastToRender->value() >= lastToRender->maximum() - 1);
 
 	SetLimitsForFrameRange();
 
