@@ -47,6 +47,7 @@
 #include "cimage.hpp"
 #include "color_gradient.h"
 #include "files.h"
+#include "fractparams.hpp"
 #include "headless.h"
 #include "initparameters.hpp"
 #include "interface.hpp"
@@ -883,15 +884,15 @@ void Test::materialOrbitTrapLights() const
 	QCOMPARE(material.fakeLights.color.R, 1.0f);
 	QCOMPARE(material.fakeLights.color.G, 0.0f);
 
-	sParamRender params(par);
-	params.common.linearDEOffset = 0.5;
-	material.fakeLights.ApplyTo(&params.common);
-	QCOMPARE(params.common.fakeLightsMinIter, 3);
-	QCOMPARE(params.common.fakeLightsMaxIter, 8);
-	QVERIFY(params.common.fakeLightsColor2Enabled);
-	QVERIFY(!params.common.fakeLightsColor3Enabled);
-	QVERIFY(params.common.fakeLightsRelativeCenter);
-	QCOMPARE(params.common.linearDEOffset, 0.5); // not a parameter of the lights
+	sParamRender paramRender(par);
+	paramRender.common.linearDEOffset = 0.5;
+	material.fakeLights.ApplyTo(&paramRender.common);
+	QCOMPARE(paramRender.common.fakeLightsMinIter, 3);
+	QCOMPARE(paramRender.common.fakeLightsMaxIter, 8);
+	QVERIFY(paramRender.common.fakeLightsColor2Enabled);
+	QVERIFY(!paramRender.common.fakeLightsColor3Enabled);
+	QVERIFY(paramRender.common.fakeLightsRelativeCenter);
+	QCOMPARE(paramRender.common.linearDEOffset, 0.5); // not a parameter of the lights
 
 	// the same distance as with the same common parameters
 	std::shared_ptr<cParameterContainer> parCommon(new cParameterContainer(*par));
@@ -903,7 +904,7 @@ void Test::materialOrbitTrapLights() const
 	const sParamRender expected(parCommon);
 	const CVector4 point(0.4, -0.6, 0.9, 0.0);
 	QCOMPARE(
-		OrbitTrapShapeDistance(point, &params.common), OrbitTrapShapeDistance(point, &expected.common));
+		OrbitTrapShapeDistance(point, &paramRender.common), OrbitTrapShapeDistance(point, &expected.common));
 }
 
 void Test::renderSimpleWrapper() const
