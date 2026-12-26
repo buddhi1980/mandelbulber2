@@ -663,7 +663,10 @@ void cNetRenderServer::ProcessRequestFile(sMessage *inMsg, int index, QTcpSocket
 		{
 			fileName = AnimatedFileName(fileName, frameIndex);
 		}
-		fileName = FilePathHelperTextures(fileName);
+		const QString requestedFileName = fileName;
+		fileName = FilePathHelperTextures(requestedFileName);
+		// sound files are searched in other folders than textures
+		if (!QFile::exists(fileName)) fileName = FilePathHelperSounds(requestedFileName);
 
 		bool failure = false;
 		if (QFile::exists(fileName))
