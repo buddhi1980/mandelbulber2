@@ -1194,6 +1194,23 @@ void cInterface::BoundingBoxMove(char dimension, double moveLower, double moveUp
 	SynchronizeInterface(gPar, gParFractal, qInterface::write);
 }
 
+void cInterface::SetExportLimitsFromView(std::shared_ptr<cParameterContainer> par)
+{
+	const CVector3 target = par->Get<CVector3>("target");
+	const double distance = (target - par->Get<CVector3>("camera")).Length();
+	const double fov = CalcFOV(
+		par->Get<double>("fov"), params::enumPerspectiveType(par->Get<int>("perspective_type")));
+	const double aspectRatio =
+		double(par->Get<int>("image_width")) / qMax(1, par->Get<int>("image_height"));
+
+	// size of the view at the distance of the target; the camera has to stay outside of the cube
+	const double halfSize = 0.5 * distance * qMin(fov * qMax(1.0, aspectRatio), 1.0);
+	const CVector3 halfDiagonal(halfSize, halfSize, halfSize);
+	par->Set("voxel_custom_limit_enabled", true);
+	par->Set("voxel_limit_min", target - halfDiagonal);
+	par->Set("voxel_limit_max", target + halfDiagonal);
+}
+
 void cInterface::SetBoundingBoxAsLimitsTotal()
 {
 	double outerBounding = gPar->Get<double>("limit_outer_bounding");

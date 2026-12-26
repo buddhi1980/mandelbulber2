@@ -42,6 +42,7 @@
 #include "src/error_message.hpp"
 #include "src/file_mesh.hpp"
 #include "src/files.h"
+#include "src/fractal_container.hpp"
 #include "src/initparameters.hpp"
 #include "src/interface.hpp"
 #include "src/mesh_export.hpp"
@@ -157,6 +158,15 @@ void cMeshExportDialog::on_pushButton_select_image_path_clicked()
 	{
 		ui->text_mesh_output_filename->setText(EnsureFileExtension(outputFileName, "ply"));
 	}
+}
+
+void cMeshExportDialog::on_pushButton_set_limits_from_view_clicked()
+{
+	// the camera could be edited in the main window
+	gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::read);
+	SynchronizeInterfaceWindow(this, gPar, qInterface::read);
+	cInterface::SetExportLimitsFromView(gPar);
+	SynchronizeInterfaceWindow(this, gPar, qInterface::write);
 }
 
 void cMeshExportDialog::slotSlicerFinished()

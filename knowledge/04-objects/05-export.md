@@ -77,6 +77,7 @@ sync (`voxel_*`/`mesh_*` parameters):
 | MaxIter | `voxel_max_iter` | iteration cap for sampling |
 | Sample count: Resolution | `voxel_samples_x/y/z` | grid counts per axis (three spin boxes; the .ui shows them under "Sample count") |
 | Custom limits | `voxel_custom_limit_enabled`, `voxel_limit_min/max` | when off, scene `limit_min/limit_max` (global bounding box) are used |
+| Set custom limits from the current view | same parameters | button in the mesh and voxel dialogs (`cInterface::SetExportLimitsFromView()`): cube around the camera target, as big as the view at that distance, but never including the camera |
 
 Scaling of the exported mesh is implicit: the bounding box in scene coordinates maps to the mesh
 coordinates (no separate "scale" option exists); there is no material/texturing export beyond the

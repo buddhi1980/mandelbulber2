@@ -93,6 +93,8 @@ public:
 		std::shared_ptr<cFractalContainer> parFractal);
 	void BoundingBoxMove(char dimension, double moveLower, double moveUpper);
 	void SetBoundingBoxAsLimitsTotal();
+	// sets the limits of voxel and mesh export to a cube around the camera target, as big as the view
+	static void SetExportLimitsFromView(std::shared_ptr<cParameterContainer> par);
 	void SetBoundingBoxAsLimits(CVector3 outerBoundingMin, CVector3 outerBoundingMax,
 		std::shared_ptr<cParameterContainer> params, std::shared_ptr<cFractalContainer> parFractal);
 	void ComboMouseClickUpdate();

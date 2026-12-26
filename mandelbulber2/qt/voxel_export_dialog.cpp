@@ -40,6 +40,7 @@
 
 #include "src/automated_widgets.hpp"
 #include "src/error_message.hpp"
+#include "src/fractal_container.hpp"
 #include "src/initparameters.hpp"
 #include "src/interface.hpp"
 #include "src/voxel_export.hpp"
@@ -161,6 +162,15 @@ void cVoxelExportDialog::on_pushButton_show_layers_clicked()
 	gMainInterface->imageSequencePlayer->show();
 	gMainInterface->imageSequencePlayer->raise();
 	gMainInterface->imageSequencePlayer->activateWindow();
+}
+
+void cVoxelExportDialog::on_pushButton_set_limits_from_view_clicked()
+{
+	// the camera could be edited in the main window
+	gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::read);
+	SynchronizeInterfaceWindow(this, gPar, qInterface::read);
+	cInterface::SetExportLimitsFromView(gPar);
+	SynchronizeInterfaceWindow(this, gPar, qInterface::write);
 }
 
 void cVoxelExportDialog::slotSlicerFinished()
