@@ -1159,6 +1159,114 @@ void Test::renderImageSave() const
 	}
 }
 
+void Test::audioBufferToMono() const
+{
+	// cAudioTrack reads QAudioDecoder buffers in whatever format the decoder delivers
+	if (IsBenchmarking()) return;
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+	QSKIP("needs Qt 6 sample formats");
+#else
+	auto makeBuffer = [](QAudioFormat::SampleFormat sampleFormat, int channels, const auto &values)
+	{
+		QAudioFormat format;
+		format.setSampleFormat(sampleFormat);
+		format.setChannelCount(channels);
+		format.setSampleRate(48000);
+		const QByteArray data(
+			reinterpret_cast<const char *>(values.data()), int(values.size() * sizeof(values[0])));
+		return QAudioBuffer(data, format);
+	};
+
+	// two frames per buffer, expected mono values 0.5 and -0.25
+	const std::vector<float> expected = {0.5f, -0.25f};
+	const std::vector<qint16> int16Stereo = {16384, 16384, 0, -16384};
+	const std::vector<float> floatStereo = {1.0f, 0.0f, -0.25f, -0.25f};
+	const std::vector<quint8> uint8Mono = {192, 96};
+	const std::vector<qint32> int32Mono = {1073741824, -536870912};
+	const std::vector<QAudioBuffer> buffers = {makeBuffer(QAudioFormat::Int16, 2, int16Stereo),
+		makeBuffer(QAudioFormat::Float, 2, floatStereo), makeBuffer(QAudioFormat::UInt8, 1, uint8Mono),
+		makeBuffer(QAudioFormat::Int32, 1, int32Mono)};
+
+	std::vector<float> samples;
+	for (const QAudioBuffer &buffer : buffers)
+	{
+		cAudioTrack::AppendMonoSamples(buffer, samples);
+	}
+	QCOMPARE(samples.size(), buffers.size() * expected.size());
+	for (size_t i = 0; i < samples.size(); i++)
+	{
+		QVERIFY2(qAbs(samples[i] - expected[i % expected.size()]) < 1e-3f,
+			qPrintable(QString("sample %1 is %2").arg(i).arg(samples[i])));
+	}
+#endif
+}
+
+void Test::regressionScenesWrapper() const
+{
+	if (IsBenchmarking()) return; // comparing renders is not a benchmark
+	regressionScenes();
+}
+
+void Test::regressionScenes() const
+{
+	// this renders the regression scenes and checks that every image is a valid render.
+	// To compare them with the renders of another build use --regression-render
+	// and --regression-compare
+	const QList<sRegressionScene> scenes = cRegressionTest::CoreScenes();
+	for (const sRegressionScene &scene : scenes)
+	{
+		WriteLogCout("regression scene: " + scene.name + "\n", 1);
+		QImage image;
+		QString error;
+		const bool rendered = cRegressionTest::RenderScene(scene, &image, &error);
+		QVERIFY2(rendered, qPrintable(QString("regression scene %1: %2").arg(scene.name, error)));
+
+		const sImageValidity validity = imageComparison::Validate(image, scene.fillsFrame);
+		QVERIFY2(validity.valid,
+			qPrintable(
+				QString("regression scene %1 is not a valid render: %2").arg(scene.name, validity.reason)));
+
+		image.save(testFolder() + QDir::separator() + scene.name + ".png", "PNG");
+	}
+}
+
+void Test::netRenderCacheCleanup() const
+{
+	// NetRender cache files not used for more than one hour are deleted (issue #766)
+	QString dir = testFolder() + QDir::separator() + "netrender_cache_cleanup";
+	QDir(dir).removeRecursively();
+	QVERIFY(QDir().mkpath(dir));
+	QString oldFile = dir + QDir::separator() + "old.png";
+	QString newFile = dir + QDir::separator() + "new.png";
+	QString reusedFile = dir + QDir::separator() + "reused.png";
+	for (const QString &name : {oldFile, newFile, reusedFile})
+	{
+		QFile file(name);
+		QVERIFY(file.open(QIODevice::WriteOnly));
+		file.write("data");
+		file.close();
+	}
+	QDateTime twoHoursAgo = QDateTime::currentDateTime().addSecs(-7200);
+	for (const QString &name : {oldFile, reusedFile})
+	{
+		QFile file(name);
+		QVERIFY(file.open(QIODevice::ReadWrite));
+		QVERIFY(file.setFileTime(twoHoursAgo, QFileDevice::FileModificationTime));
+		file.close();
+	}
+
+	// reusing a cached file marks it as recently used
+	MarkFileAsUsed(reusedFile);
+	QVERIFY(QFileInfo(reusedFile).lastModified() > QDateTime::currentDateTime().addSecs(-60));
+
+	QCOMPARE(DeleteFilesNotUsedFor(dir, 3600), 1);
+	QVERIFY(!QFile::exists(oldFile));
+	QVERIFY(QFile::exists(newFile));
+	QVERIFY(QFile::exists(reusedFile));
+	QCOMPARE(DeleteFilesNotUsedFor(dir, 3600), 0);
+	QDir(dir).removeRecursively();
+}
+
 void Test::beatDetection() const
 {
 	if (IsBenchmarking()) return;
@@ -1351,114 +1459,6 @@ void Test::audioSync() const
 	std::vector<float> constant(60, 1.0f);
 	Accumulate(constant, 30.0);
 	QVERIFY(near(constant[29], 1.0) && near(constant[59], 2.0));
-}
-
-void Test::audioBufferToMono() const
-{
-	// cAudioTrack reads QAudioDecoder buffers in whatever format the decoder delivers
-	if (IsBenchmarking()) return;
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-	QSKIP("needs Qt 6 sample formats");
-#else
-	auto makeBuffer = [](QAudioFormat::SampleFormat sampleFormat, int channels, const auto &values)
-	{
-		QAudioFormat format;
-		format.setSampleFormat(sampleFormat);
-		format.setChannelCount(channels);
-		format.setSampleRate(48000);
-		const QByteArray data(
-			reinterpret_cast<const char *>(values.data()), int(values.size() * sizeof(values[0])));
-		return QAudioBuffer(data, format);
-	};
-
-	// two frames per buffer, expected mono values 0.5 and -0.25
-	const std::vector<float> expected = {0.5f, -0.25f};
-	const std::vector<qint16> int16Stereo = {16384, 16384, 0, -16384};
-	const std::vector<float> floatStereo = {1.0f, 0.0f, -0.25f, -0.25f};
-	const std::vector<quint8> uint8Mono = {192, 96};
-	const std::vector<qint32> int32Mono = {1073741824, -536870912};
-	const std::vector<QAudioBuffer> buffers = {makeBuffer(QAudioFormat::Int16, 2, int16Stereo),
-		makeBuffer(QAudioFormat::Float, 2, floatStereo), makeBuffer(QAudioFormat::UInt8, 1, uint8Mono),
-		makeBuffer(QAudioFormat::Int32, 1, int32Mono)};
-
-	std::vector<float> samples;
-	for (const QAudioBuffer &buffer : buffers)
-	{
-		cAudioTrack::AppendMonoSamples(buffer, samples);
-	}
-	QCOMPARE(samples.size(), buffers.size() * expected.size());
-	for (size_t i = 0; i < samples.size(); i++)
-	{
-		QVERIFY2(qAbs(samples[i] - expected[i % expected.size()]) < 1e-3f,
-			qPrintable(QString("sample %1 is %2").arg(i).arg(samples[i])));
-	}
-#endif
-}
-
-void Test::regressionScenesWrapper() const
-{
-	if (IsBenchmarking()) return; // comparing renders is not a benchmark
-	regressionScenes();
-}
-
-void Test::regressionScenes() const
-{
-	// this renders the regression scenes and checks that every image is a valid render.
-	// To compare them with the renders of another build use --regression-render
-	// and --regression-compare
-	const QList<sRegressionScene> scenes = cRegressionTest::CoreScenes();
-	for (const sRegressionScene &scene : scenes)
-	{
-		WriteLogCout("regression scene: " + scene.name + "\n", 1);
-		QImage image;
-		QString error;
-		const bool rendered = cRegressionTest::RenderScene(scene, &image, &error);
-		QVERIFY2(rendered, qPrintable(QString("regression scene %1: %2").arg(scene.name, error)));
-
-		const sImageValidity validity = imageComparison::Validate(image, scene.fillsFrame);
-		QVERIFY2(validity.valid,
-			qPrintable(
-				QString("regression scene %1 is not a valid render: %2").arg(scene.name, validity.reason)));
-
-		image.save(testFolder() + QDir::separator() + scene.name + ".png", "PNG");
-	}
-}
-
-void Test::netRenderCacheCleanup() const
-{
-	// NetRender cache files not used for more than one hour are deleted (issue #766)
-	QString dir = testFolder() + QDir::separator() + "netrender_cache_cleanup";
-	QDir(dir).removeRecursively();
-	QVERIFY(QDir().mkpath(dir));
-	QString oldFile = dir + QDir::separator() + "old.png";
-	QString newFile = dir + QDir::separator() + "new.png";
-	QString reusedFile = dir + QDir::separator() + "reused.png";
-	for (const QString &name : {oldFile, newFile, reusedFile})
-	{
-		QFile file(name);
-		QVERIFY(file.open(QIODevice::WriteOnly));
-		file.write("data");
-		file.close();
-	}
-	QDateTime twoHoursAgo = QDateTime::currentDateTime().addSecs(-7200);
-	for (const QString &name : {oldFile, reusedFile})
-	{
-		QFile file(name);
-		QVERIFY(file.open(QIODevice::ReadWrite));
-		QVERIFY(file.setFileTime(twoHoursAgo, QFileDevice::FileModificationTime));
-		file.close();
-	}
-
-	// reusing a cached file marks it as recently used
-	MarkFileAsUsed(reusedFile);
-	QVERIFY(QFileInfo(reusedFile).lastModified() > QDateTime::currentDateTime().addSecs(-60));
-
-	QCOMPARE(DeleteFilesNotUsedFor(dir, 3600), 1);
-	QVERIFY(!QFile::exists(oldFile));
-	QVERIFY(QFile::exists(newFile));
-	QVERIFY(QFile::exists(reusedFile));
-	QCOMPARE(DeleteFilesNotUsedFor(dir, 3600), 0);
-	QDir(dir).removeRecursively();
 }
 
 void Test::animatedFileName() const
