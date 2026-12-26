@@ -36,7 +36,12 @@
 
 #include <memory>
 
+#include <QTemporaryDir>
 #include <QTextStream>
+
+#ifndef NO_QT_MULTIMEDIA_AUDIO
+#include <QAudioDecoder>
+#endif
 
 #include "animation_flight.hpp"
 #include "animation_frames.hpp"
@@ -68,6 +73,7 @@
 #include "settings.hpp"
 #include "system.hpp"
 #include "system_directories.hpp"
+#include "test_audio_samples.h"
 #include "texture.hpp"
 #include "write_log.hpp"
 
@@ -468,6 +474,57 @@ void Test::netRenderLineDataSize() const
 	// a line number without its line data
 	renderer.NewLinesArrived(QList<int>({1}), QList<QByteArray>());
 	QCOMPARE(image->GetPixelImage(0, 1).R, 0.0f);
+}
+
+void Test::loadAudioFormats_data() const
+{
+	QTest::addColumn<QString>("suffix");
+	QTest::addColumn<QByteArray>("base64");
+	QTest::newRow("ogg") << "ogg" << QByteArray(testAudioSamples::toneOgg);
+	QTest::newRow("mp3") << "mp3" << QByteArray(testAudioSamples::toneMp3);
+	QTest::newRow("m4a") << "m4a" << QByteArray(testAudioSamples::toneM4a);
+}
+
+void Test::loadAudioFormats() const
+{
+	// every format needs a decoder, which can be missing in a package of the program (issue #765)
+	QFETCH(QString, suffix);
+	QFETCH(QByteArray, base64);
+
+	// libsndfile doesn't read m4a
+#ifdef NO_QT_MULTIMEDIA_AUDIO
+	if (suffix == "m4a") QSKIP("built without the audio decoder of Qt Multimedia");
+#elif QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+	if (suffix == "m4a" && !QAudioDecoder().isSupported())
+		QSKIP("no backend of Qt Multimedia is installed");
+#endif
+
+	const QTemporaryDir folder;
+	QVERIFY(folder.isValid());
+	QFile file(folder.filePath("tone." + suffix));
+	QVERIFY(file.open(QIODevice::WriteOnly));
+	file.write(QByteArray::fromBase64(base64));
+	file.close();
+
+	cAudioTrack track;
+	track.LoadAudio(file.fileName());
+	QVERIFY2(track.isLoaded(), "sound file not loaded");
+	QVERIFY(track.getSampleRate() > 0);
+
+	// half a second of a tone; coders add some silence
+	const double seconds = double(track.getLength()) / track.getSampleRate();
+	QVERIFY2(seconds > 0.45 && seconds < 0.75, qPrintable(QString::number(seconds)));
+
+	// the middle of the sound has the right frequency
+	const quint64 first = track.getLength() * 3 / 10;
+	const quint64 last = track.getLength() * 6 / 10;
+	int crossings = 0;
+	for (quint64 i = first + 1; i < last; i++)
+	{
+		if ((track.getSample(i - 1) < 0.0f) != (track.getSample(i) < 0.0f)) crossings++;
+	}
+	const double frequency = 0.5 * crossings * track.getSampleRate() / double(last - first);
+	QVERIFY2(fabs(frequency - 500.0) < 20.0, qPrintable(QString::number(frequency)));
 }
 
 void Test::netRenderFileNameTraversal() const
