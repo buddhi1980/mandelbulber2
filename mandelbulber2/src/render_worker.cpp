@@ -129,7 +129,7 @@ void cRenderWorker::doWork()
 	{
 		// skip if line is out of region
 		if (ys < 0) break;
-		if (ys < data->screenRegion.y1 || ys > data->screenRegion.y2) continue;
+		if (ys < data->screenRegion.y1 || ys >= data->screenRegion.y2) continue;
 
 		// main loop for x — stepped by scheduler.GetProgressiveStep() for progressive rendering
 		for (int xs = 0; xs < width; xs += scheduler->GetProgressiveStep())
