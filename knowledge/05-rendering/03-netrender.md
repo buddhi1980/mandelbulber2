@@ -161,10 +161,17 @@ nothing is lost before the server exits (used in headless mode).
   client quit (`KICK_AND_KILL`) or overwrite its scene settings via `JOB`. Use it
   on trusted networks only. Hardened spots: received animation file names
   are checked so they cannot escape the destination folder (PR #1174, see
-  Animations above), and the client-side scheduler range-checks every line number
+  Animations above), the client-side scheduler range-checks every line number
   pushed by a peer before using it as an array index (PR #1185, `IsLineInRange` in
-  `src/scheduler.cpp`); scene settings and textures sent by a malicious *server* are
-  still trusted as-is.
+  `src/scheduler.cpp`), and the length of each received line blob is validated
+  before it is copied into the image (PR #1192: `cNetRenderServer::ProcessRequestData()`
+  stops parsing a `DATA` message when a declared `lineLength` does not fit in the rest
+  of the payload, and `cRenderer::NewLinesArrived()` drops a message whose blob list
+  differs from the line-number list or whose any blob is shorter than
+  `width * sizeof(sAllImageData)`; covered by `Test::netRenderLineDataSize`;
+  without these checks a one-pixel blob was read as a whole scanline, leaking server
+  heap memory into the rendered image) - scene settings and textures sent by a
+  malicious *server* are still trusted as-is.
 - Integrity is limited to a 16-bit checksum per message and the major-version
   gate; mismatched builds refuse to work together.
 - Still-image distribution is CPU/line-based only; OpenCL clients render whole
