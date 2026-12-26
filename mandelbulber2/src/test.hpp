@@ -84,9 +84,9 @@ private slots:
 	void testMorphSplineEnds() const;
 	void testKeyframeWrapper() const;
 	void settingsAuthorText() const;
+	void migrateUnusedFormulaSlots() const;
 	void settingsFramesColumns() const;
 	void renderSimpleWrapper() const;
-	void migrateUnusedFormulaSlots() const;
 	void randomLightsDistributionShape() const;
 	void testImageSaveWrapper() const;
 	void audioBufferToMono() const;

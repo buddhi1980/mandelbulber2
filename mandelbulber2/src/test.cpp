@@ -802,6 +802,70 @@ void Test::settingsAuthorText() const
 	QCOMPARE(cSettings::AddAuthorTextToDescription(cc, "[CC BY 4.0]", second), cc);
 }
 
+void Test::migrateUnusedFormulaSlots() const
+{
+	// without hybrid and boolean mode only the first slot was rendered, but the settings of the
+	// other slots must not be lost (issue #1043)
+	std::shared_ptr<cParameterContainer> testPar(new cParameterContainer());
+	std::shared_ptr<cFractalContainer> testParFractal(new cFractalContainer());
+	testPar->SetContainerName("main");
+	InitParams(testPar);
+	InitMaterialParams(1, testPar);
+	for (int i = 0; i < testParFractal->size(); i++)
+	{
+		testParFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+		InitFractalParams(testParFractal->at(i));
+	}
+
+	cSettings settings(cSettings::formatCondensedText);
+	settings.BeQuiet(true);
+	settings.LoadFromString(
+		"# Mandelbulber settings file\n"
+		"# version 2.34\n"
+		"# only modified parameters\n"
+		"[main_parameters]\n"
+		"formula_1 2;\n"
+		"formula_2 8;\n"
+		"formula_3 10;\n"
+		"formula_position_2 1 2 3;\n"
+		"fractal_enable_2 false;\n"
+		"primitive_box_1_enabled true;\n"
+		"[fractal_2]\n"
+		"power 5;\n");
+	QVERIFY(settings.Decode(testPar, testParFractal));
+
+	QMap<int, int> nodeOfSlot;
+	for (int nodeId : cObjectsTree::GetDefinedNodeIds(testPar))
+	{
+		const QStringList definition =
+			testPar->Get<QString>(QString("node_%1_definition").arg(nodeId, 4, 10, QChar('0')))
+				.split(',');
+		QVERIFY(definition.size() >= 5);
+		if (definition.at(2).toInt() == int(enumNodeType::fractal))
+			nodeOfSlot.insert(definition.at(4).toInt(), nodeId);
+	}
+	QCOMPARE(nodeOfSlot.keys(), QList<int>({1, 2, 3}));
+
+	auto nodeName = [&nodeOfSlot](int slot, const char *parameter)
+	{ return QString("node_%1_%2").arg(nodeOfSlot[slot], 4, 10, QChar('0')).arg(parameter); };
+	QVERIFY(testPar->Get<bool>(nodeName(1, "enabled")));
+	QVERIFY(!testPar->Get<bool>(nodeName(2, "enabled")));
+	QVERIFY(!testPar->Get<bool>(nodeName(3, "enabled")));
+	QCOMPARE(testPar->Get<CVector3>(nodeName(2, "position")).z, 3.0);
+	QCOMPARE(testParFractal->at(1)->Get<double>("power"), 5.0);
+
+	// only the first formula and the primitive are rendered
+	cObjectsTree objectsTree;
+	objectsTree.CreateNodeDataFromParameters(testPar);
+	int leaves = 0;
+	for (const cObjectsTree::sNodeDataForRendering &node : objectsTree.GetNodeDataListForRendering())
+	{
+		if (node.type == enumNodeType::fractal) QCOMPARE(node.userObjectId, 1);
+		if (node.type == enumNodeType::fractal || node.type == enumNodeType::primitive) leaves++;
+	}
+	QCOMPARE(leaves, 2);
+}
+
 void Test::settingsFramesColumns() const
 {
 	// the [keyframes] decoder must never read a row past its last column: column widths come
@@ -916,70 +980,6 @@ void Test::renderSimple() const
 		renderJob->Execute();
 	else
 		QVERIFY2(renderJob->Execute(), "example render failed.");
-}
-
-void Test::migrateUnusedFormulaSlots() const
-{
-	// without hybrid and boolean mode only the first slot was rendered, but the settings of the
-	// other slots must not be lost (issue #1043)
-	std::shared_ptr<cParameterContainer> testPar(new cParameterContainer());
-	std::shared_ptr<cFractalContainer> testParFractal(new cFractalContainer());
-	testPar->SetContainerName("main");
-	InitParams(testPar);
-	InitMaterialParams(1, testPar);
-	for (int i = 0; i < testParFractal->size(); i++)
-	{
-		testParFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
-		InitFractalParams(testParFractal->at(i));
-	}
-
-	cSettings settings(cSettings::formatCondensedText);
-	settings.BeQuiet(true);
-	settings.LoadFromString(
-		"# Mandelbulber settings file\n"
-		"# version 2.34\n"
-		"# only modified parameters\n"
-		"[main_parameters]\n"
-		"formula_1 2;\n"
-		"formula_2 8;\n"
-		"formula_3 10;\n"
-		"formula_position_2 1 2 3;\n"
-		"fractal_enable_2 false;\n"
-		"primitive_box_1_enabled true;\n"
-		"[fractal_2]\n"
-		"power 5;\n");
-	QVERIFY(settings.Decode(testPar, testParFractal));
-
-	QMap<int, int> nodeOfSlot;
-	for (int nodeId : cObjectsTree::GetDefinedNodeIds(testPar))
-	{
-		const QStringList definition =
-			testPar->Get<QString>(QString("node_%1_definition").arg(nodeId, 4, 10, QChar('0')))
-				.split(',');
-		QVERIFY(definition.size() >= 5);
-		if (definition.at(2).toInt() == int(enumNodeType::fractal))
-			nodeOfSlot.insert(definition.at(4).toInt(), nodeId);
-	}
-	QCOMPARE(nodeOfSlot.keys(), QList<int>({1, 2, 3}));
-
-	auto nodeName = [&nodeOfSlot](int slot, const char *parameter)
-	{ return QString("node_%1_%2").arg(nodeOfSlot[slot], 4, 10, QChar('0')).arg(parameter); };
-	QVERIFY(testPar->Get<bool>(nodeName(1, "enabled")));
-	QVERIFY(!testPar->Get<bool>(nodeName(2, "enabled")));
-	QVERIFY(!testPar->Get<bool>(nodeName(3, "enabled")));
-	QCOMPARE(testPar->Get<CVector3>(nodeName(2, "position")).z, 3.0);
-	QCOMPARE(testParFractal->at(1)->Get<double>("power"), 5.0);
-
-	// only the first formula and the primitive are rendered
-	cObjectsTree objectsTree;
-	objectsTree.CreateNodeDataFromParameters(testPar);
-	int leaves = 0;
-	for (const cObjectsTree::sNodeDataForRendering &node : objectsTree.GetNodeDataListForRendering())
-	{
-		if (node.type == enumNodeType::fractal) QCOMPARE(node.userObjectId, 1);
-		if (node.type == enumNodeType::fractal || node.type == enumNodeType::primitive) leaves++;
-	}
-	QCOMPARE(leaves, 2);
 }
 
 void Test::randomLightsDistributionShape() const
