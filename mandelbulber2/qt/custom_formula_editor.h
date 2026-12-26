@@ -57,6 +57,9 @@ public:
 	~cCustomFormulaEditor();
 	void AssignSlot(int slot) { slotIndex = slot; }
 
+protected:
+	void resizeEvent(QResizeEvent *event) override;
+
 private slots:
 	void slotNewFormula();
 	void slotTextChanged();
@@ -84,6 +87,7 @@ private:
 	void BuildUI(const QList<sParameterDesctiption> &listOfParameters);
 	void CreateConversionTable();
 	void RemoveVectorComponent(QString &sourceName);
+	void AdjustEditorHeight();
 
 	Ui::cCustomFormulaEditor *ui;
 
