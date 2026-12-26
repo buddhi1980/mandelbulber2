@@ -60,6 +60,8 @@
 #include "opencl_hardware.h"
 #include "random.hpp"
 #include "regression_test.hpp"
+#include "render_data.hpp"
+#include "render_image.hpp"
 #include "render_job.hpp"
 #include "rendering_configuration.hpp"
 #include "scheduler.hpp"
@@ -443,6 +445,29 @@ void Test::netRenderFileDestination() const
 	QVERIFY(!QFile::exists(keyframeDir + "flight00001.png"));
 	QVERIFY(QFile::exists(flightDir + "alpha" + QDir::separator() + "flight00002.png"));
 	QVERIFY(!receiver.IsReceiving());
+}
+
+void Test::netRenderLineDataSize() const
+{
+	// a NetRender client declares the length of every rendered line it sends, and the server
+	// reads one whole image line of sAllImageData out of it, so a shorter line has to be
+	// rejected instead of being read past its end
+	const int width = 32;
+	const int height = 8;
+	std::shared_ptr<cImage> image(new cImage(width, height));
+	QVERIFY(image->IsAllocated());
+	std::shared_ptr<sRenderData> renderData(new sRenderData());
+	// NewLinesArrived() reads the image and the received lines only
+	const cRenderer renderer(nullptr, nullptr, renderData, image);
+
+	// one pixel where the image line is 32 pixels wide
+	const QByteArray shortLine(qsizetype(sizeof(sAllImageData)), char(0xff));
+	renderer.NewLinesArrived(QList<int>({0}), QList<QByteArray>({shortLine}));
+	QCOMPARE(image->GetPixelImage(0, 0).R, 0.0f);
+
+	// a line number without its line data
+	renderer.NewLinesArrived(QList<int>({1}), QList<QByteArray>());
+	QCOMPARE(image->GetPixelImage(0, 1).R, 0.0f);
 }
 
 void Test::netRenderFileNameTraversal() const
