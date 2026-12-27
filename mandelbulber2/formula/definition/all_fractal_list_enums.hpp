@@ -359,6 +359,7 @@ enum enumFractalFormula
 	lattesBulb = 302,
 	mcmullenBulb = 303,
 	blaschkeBulb = 304,
+	cyclicQuadratic = 305,
 
 	transfAddConstant = 1001,
 	transfRotation = 1002,
