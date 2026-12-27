@@ -1024,6 +1024,7 @@ void cInterface::ResetView(QWidget *navigationWidget,
 	*parTemp = *paramsContainer;
 	parTemp->Set("limits_enabled", false);
 	parTemp->Set("interior_mode", false);
+	parTemp->Set("view_distance_min", 0.0); // size of the fractal doesn't depend on the camera
 
 	QStringList listOfParameters = parTemp->GetListOfParameters();
 	for (const QString &parameterName : listOfParameters)
@@ -1214,6 +1215,7 @@ void cInterface::SetBoundingBoxAsLimits(CVector3 outerBoundingMin, CVector3 oute
 
 	parTemp->Set("limits_enabled", false);
 	parTemp->Set("interior_mode", false);
+	parTemp->Set("view_distance_min", 0.0); // size of the fractal doesn't depend on the camera
 
 	sRenderData renderData;
 
