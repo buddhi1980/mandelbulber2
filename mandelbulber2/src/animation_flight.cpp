@@ -1017,7 +1017,7 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 		emit showErrorMessage(
 			QObject::tr("Rendering engine is busy. Stop unfinished rendering before starting new one"),
 			cErrorMessage::errorMessage);
-		if (!systemData.noGui && image->IsMainImage() && !gNetRender->IsClient())
+		if (mainInterface && !systemData.noGui && image->IsMainImage() && !gNetRender->IsClient())
 			mainInterface->ReEnablePeriodicRefresh();
 		return false;
 	}
@@ -1053,7 +1053,7 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 	sFrameRanges frameRanges;
 	if (!InitFrameRanges(&frameRanges))
 	{
-		if (!systemData.noGui && image->IsMainImage() && !gNetRender->IsClient())
+		if (mainInterface && !systemData.noGui && image->IsMainImage() && !gNetRender->IsClient())
 			mainInterface->ReEnablePeriodicRefresh();
 		return false;
 	}

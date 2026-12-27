@@ -1021,7 +1021,7 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 			QObject::tr(
 				"Rendering engine is busy. Stop unfinished rendering before starting rendering animation"),
 			cErrorMessage::errorMessage);
-		if (!systemData.noGui && image->IsMainImage() && !gNetRender->IsClient())
+		if (mainInterface && !systemData.noGui && image->IsMainImage() && !gNetRender->IsClient())
 			mainInterface->ReEnablePeriodicRefresh();
 		return false;
 	}
@@ -1054,7 +1054,7 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 	sFrameRanges frameRanges;
 	if (!InitFrameRanges(&frameRanges))
 	{
-		if (!systemData.noGui && image->IsMainImage() && !gNetRender->IsClient())
+		if (mainInterface && !systemData.noGui && image->IsMainImage() && !gNetRender->IsClient())
 			mainInterface->ReEnablePeriodicRefresh();
 		return false;
 	}
