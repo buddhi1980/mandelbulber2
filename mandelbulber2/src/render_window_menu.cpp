@@ -1077,13 +1077,32 @@ void RenderWindow::slotResetToDefault()
 	}
 	else
 	{
+		gMainInterface->DisablePeriodicRefresh();
+		gInterfaceReadyForSynchronization = false;
+
 		gPar->ResetAllToDefault();
 		for (int i = 0; i < gParFractal->size(); i++)
 		{
 			gParFractal->at(i)->ResetAllToDefault();
-			gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::write);
-			gMainInterface->StartupDefaultSettings();
 		}
+
+		// Primitives, materials, lights and nodes of the old scene still exist at this point, but with
+		// default values, which means that no light and no material is defined. Build the same scene as
+		// at the start of the program instead.
+		DeleteAllPrimitiveParams(gPar);
+		DeleteAllMaterialParams(gPar);
+		DeleteAllLightParams(gPar);
+		DeleteAllNodeParams(gPar);
+		InitNodeParams(1, gPar);
+		InitDefaultSceneLight(gPar);
+		InitMaterialParams(1, gPar);
+		gPar->Set("mat1_is_defined", true);
+		gMainInterface->StartupDefaultSettings();
+
+		gMainInterface->materialListModel->Regenerate();
+		gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::write);
+		gInterfaceReadyForSynchronization = true;
+		gMainInterface->ReEnablePeriodicRefresh();
 	}
 }
 void RenderWindow::slotDeleteDefaultSettings()
