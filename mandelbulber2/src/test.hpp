@@ -67,6 +67,11 @@ private:
 	void renderExamples() const;
 	void testFlight() const;
 	void testKeyframe() const;
+
+private slots:
+	void customFormulaCodeOfOwnScene() const;
+
+private:
 	void renderSimple() const;
 	void renderImageSave() const;
 	void regressionScenes() const;

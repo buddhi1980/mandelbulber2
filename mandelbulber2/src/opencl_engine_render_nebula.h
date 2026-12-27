@@ -67,7 +67,8 @@ private:
 	static QString toCamelCase(const QString &s);
 
 private:
-	QStringList customFormulaCodes;
+	QMap<QString, QString> customFormulaCodes; //<name of the formula, code>
+	bool customFormulasValid = true;
 	QStringList listOfUsedFormulas;
 	QStringList allFormulasPreDedup;
 	bool isHybrid = false;
