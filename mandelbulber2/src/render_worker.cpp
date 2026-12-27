@@ -40,6 +40,7 @@
 #include "cimage.hpp"
 #include "common_math.h"
 #include "compute_fractal.hpp"
+#include "depth_of_samples.hpp"
 #include "fractparams.hpp"
 #include "hsv2rgb.h"
 #include "material.h"
@@ -197,6 +198,7 @@ void cRenderWorker::doWork()
 			unsigned int finalAlphaDOF = 0;
 			unsigned int finalOpacityDOF = 0;
 			sRGB finalColourDOF;
+			cDepthOfSamples depthOfSamples;
 
 			sRGBFloat monteCarloDOFStdDevSum;
 			double monteCarloNoise = 0.0;
@@ -435,6 +437,7 @@ void cRenderWorker::doWork()
 				finalPixelDOF.B += finalPixel.B;
 				finalAlphaDOF += alpha;
 				finalOpacityDOF += opacity16;
+				depthOfSamples.Add(depth);
 				finalColourDOF.R += colour.R;
 				finalColourDOF.G += colour.G;
 				finalColourDOF.B += colour.B;
@@ -458,6 +461,8 @@ void cRenderWorker::doWork()
 			// Average accumulated samples. For red-cyan anaglyph, mix left/right eye colors first.
 			if (monteCarlo || antiAliasing)
 			{
+				depth = depthOfSamples.Average();
+
 				if (data->stereo.isEnabled() && data->stereo.GetMode() == cStereo::stereoRedCyan)
 				{
 					finalPixel = data->stereo.MixColorsRedCyan(pixelLeftEye, pixelRightEye);

@@ -870,6 +870,12 @@ void Test::renderSimpleWrapper() const
 
 void Test::renderSimple() const
 {
+	if (!IsBenchmarking())
+	{
+		extern void TestAntialiasingDepth(); // in test_antialiasing_depth.cpp
+		TestAntialiasingDepth();
+	}
+
 	// this renders an example file in an "usual" resolution of 100x100 px
 	// and benchmarks the runtime
 	const QString simpleExampleFileName =
