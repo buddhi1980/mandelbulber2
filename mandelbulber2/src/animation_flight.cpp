@@ -257,11 +257,8 @@ bool cFlightAnimation::slotRenderFlight()
 
 void cFlightAnimation::RecordFlight(bool continueRecording)
 {
-	mainInterface->DisablePeriodicRefresh();
-
 	// get latest values of all parameters
 	mainInterface->SynchronizeInterface(params, fractalParams, qInterface::read);
-	gUndo->Store(params, fractalParams, frames, nullptr);
 
 	const bool followKeyframes = params->Get<bool>("flight_follow_keyframes");
 	const cFlightKeyframeValues keyframeValues(gKeyframes, frames);
@@ -272,6 +269,9 @@ void cFlightAnimation::RecordFlight(bool continueRecording)
 			cErrorMessage::errorMessage, mainInterface->mainWindow->GetCentralWidget());
 		return;
 	}
+
+	mainInterface->DisablePeriodicRefresh();
+	gUndo->Store(params, fractalParams, frames, nullptr);
 
 	if (!continueRecording)
 	{
