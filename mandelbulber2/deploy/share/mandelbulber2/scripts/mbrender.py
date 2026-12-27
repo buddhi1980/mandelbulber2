@@ -26,6 +26,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 
 __all__ = ['RenderError', 'find_program', 'render']
 
@@ -58,7 +59,7 @@ def find_program():
 
 def _value_to_text(value):
 	if isinstance(value, bool):
-		return 'true' if value else 'false'
+		return '1' if value else '0'  # older versions don't know true and false
 	if isinstance(value, (list, tuple)):
 		return ' '.join(_value_to_text(component) for component in value)
 	return str(value)
@@ -93,27 +94,34 @@ def render(settings, image, width=None, height=None, parameters=None, gpu=False,
 	texts = []
 	for name, value in overrides.items():
 		text = _value_to_text(value)
-		if '#' in text or '=' in name:
+		if '#' in text or '=' in text or '=' in name:
 			raise RenderError('parameter %s can not be given on the command line' % name)
 		texts.append('%s=%s' % (name, text))
 
 	program = os.path.abspath(program or find_program())
-	command = [program, '--nogui', '--format', FORMATS[extension], '--output', image]
+	command = [program, '--nogui', '--format', FORMATS[extension]]
 	if gpu:
 		command.append('--gpu')
 	if texts:
 		command += ['--override', '#'.join(texts)]
-	command.append(settings)
 
-	# an old image must not look like the result of this call
-	if os.path.exists(image):
-		os.remove(image)
-	# the Windows version looks for its data in the current folder
-	result = subprocess.run(command, cwd=os.path.dirname(program), stdin=subprocess.DEVNULL,
-		stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout)
-	if result.returncode != 0 or not os.path.isfile(image):
-		raise RenderError('no image, exit code %d\n%s'
-			% (result.returncode, result.stdout.decode('utf-8', 'replace')[-2000:]))
+	# The image is rendered to a folder of its own, so that an existing image stays as it is until the
+	# new one is complete. There can be more files, for example with other image channels.
+	folder, name = os.path.split(image)
+	name = os.path.splitext(name)[0] + extension
+	with tempfile.TemporaryDirectory(prefix='.mbrender_', dir=folder) as temporary:
+		rendered = os.path.join(temporary, name)
+		# the Windows version looks for its data in the current folder
+		result = subprocess.run(command + ['--output', rendered, settings],
+			cwd=os.path.dirname(program), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+			stderr=subprocess.STDOUT, timeout=timeout)
+		if result.returncode != 0 or not os.path.isfile(rendered) or not os.path.getsize(rendered):
+			raise RenderError('no image, exit code %d\n%s'
+				% (result.returncode, result.stdout.decode('utf-8', 'replace')[-2000:]))
+		for other in os.listdir(temporary):
+			if other != name:
+				os.replace(os.path.join(temporary, other), os.path.join(folder, other))
+		os.replace(rendered, image)
 	return image
 
 
