@@ -373,6 +373,7 @@ enum enumFractalFormula
 	twindragonSolid = 316,
 	hilbertFilament = 317,
 	porousReef = 318,
+	borromeanGalleries = 319,
 
 	transfAddConstant = 1001,
 	transfRotation = 1002,

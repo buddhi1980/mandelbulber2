@@ -209,6 +209,7 @@ plus 159 standalone transforms, 47 dIFS transforms, 14 dIFS fractals, 5 testing 
 | Twindragon Solid | twindragon_solid | CustomDE | 100 | depth |
 | Hilbert Filament | hilbert_filament | CustomDE | 100 | order, radius |
 | Porous Reef | porous_reef | CustomDE | 100 | size and bias of the pores |
+| Borromean Galleries | borromean_galleries | CustomDE | 100 | levels, thickness |
 
 ## The classic Mandelbulb math
 

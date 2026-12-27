@@ -497,5 +497,6 @@ FRACTAL_CLASS(cFractalLayeredCube)
 FRACTAL_CLASS(cFractalTwindragonSolid)
 FRACTAL_CLASS(cFractalHilbertFilament)
 FRACTAL_CLASS(cFractalPorousReef)
+FRACTAL_CLASS(cFractalBorromeanGalleries)
 
 #endif /* MANDELBULBER2_FORMULA_DEFINITION_ALL_FRACTAL_DEFINITIONS_H_ */
