@@ -627,7 +627,7 @@ void Test::escapeTimeSineFormula() const
 
 	par->Set("transf_scale_05", 0.5);
 	par->Set("transf_addCpixel_enabled_false", true);
-	par->Set("transf_constant_multiplier_111", CVector3(3.0, -4.0, 1.0));
+	par->Set("transf_constant_multiplierA_111", CVector3(3.0, -4.0, 1.0));
 	const sFractal multiplierOfC(par);
 	aux.DE = 1.0;
 	z = CVector4(4.0, 0.0, 0.0, 0.0);
