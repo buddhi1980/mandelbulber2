@@ -1017,7 +1017,7 @@ no ambient occlusion)</string>
         <item row="4" column="1">
          <widget class="MyLineEdit" name="edit_black_point">
           <property name="toolTip">
-           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Brightness of the rendered image which becomes black. It is applied before brightness and contrast.&lt;/p&gt;&lt;p&gt;Use &lt;span style=&quot; font-style:italic;&quot;&gt;apply changes&lt;/span&gt; button to update image&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Brightness of the rendered image which becomes black. It is applied before brightness and contrast.&lt;/p&gt;&lt;p&gt;When the white point is less than 0.001 above the black point, the image becomes only black and white (a hard threshold).&lt;/p&gt;&lt;p&gt;Use &lt;span style=&quot; font-style:italic;&quot;&gt;apply changes&lt;/span&gt; button to update image&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
           </property>
          </widget>
         </item>
@@ -1031,7 +1031,7 @@ no ambient occlusion)</string>
         <item row="5" column="1">
          <widget class="MyLineEdit" name="edit_white_point">
           <property name="toolTip">
-           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Brightness of the rendered image which becomes white. Values above 1 bring back details of overexposed areas, values below 1 make the image brighter. It is applied before brightness and contrast.&lt;/p&gt;&lt;p&gt;Use &lt;span style=&quot; font-style:italic;&quot;&gt;apply changes&lt;/span&gt; button to update image&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Brightness of the rendered image which becomes white. Values above 1 bring back details of overexposed areas, values below 1 make the image brighter. It is applied before brightness and contrast.&lt;/p&gt;&lt;p&gt;When the white point is less than 0.001 above the black point, the image becomes only black and white (a hard threshold).&lt;/p&gt;&lt;p&gt;Use &lt;span style=&quot; font-style:italic;&quot;&gt;apply changes&lt;/span&gt; button to update image&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
           </property>
          </widget>
         </item>
