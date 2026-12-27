@@ -2864,7 +2864,9 @@ void cKeyframeRenderThread::startAnimationRender()
 	gNetRender->SetAnimation(true);
 	// not earlier, the previous job has used the list until its end
 	gKeyframeAnimation->SetNetRenderStartingFrames(startingFrames);
-	gKeyframeAnimation->RenderKeyframes(&gMainInterface->stopRequest);
+	// it can also end before the first frame, and the server waits as long as this client is working
+	if (!gKeyframeAnimation->RenderKeyframes(&gMainInterface->stopRequest))
+		gNetRender->ReportAnimationJobFinished();
 	gNetRender->EndAnimationJob();
 	emit renderingFinished();
 }

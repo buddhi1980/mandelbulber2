@@ -1833,7 +1833,9 @@ void cFligtAnimRenderThread::startAnimationRender()
 	gNetRender->SetAnimation(true);
 	// not earlier, the previous job has used the list until its end
 	gFlightAnimation->SetNetRenderStartingFrames(startingFrames);
-	gFlightAnimation->RenderFlight(&gMainInterface->stopRequest);
+	// it can also end before the first frame, and the server waits as long as this client is working
+	if (!gFlightAnimation->RenderFlight(&gMainInterface->stopRequest))
+		gNetRender->ReportAnimationJobFinished();
 	gNetRender->EndAnimationJob();
 	emit renderingFinished();
 }
