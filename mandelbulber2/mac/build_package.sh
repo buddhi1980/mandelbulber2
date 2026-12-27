@@ -122,7 +122,9 @@ done
 # Checks: every program and library in the bundle
 # --------------------------------------------------------------------------
 step "Checking the bundle"
-target_major="${MACOSX_DEPLOYMENT_TARGET%%.*}"
+# a version as one number, so that 11.6 is newer than 11.0 and 11.10 is newer than 11.6
+version_number() { awk -v version="$1" 'BEGIN {split(version, v, "."); print v[1] * 1000000 + v[2] * 1000 + v[3]}'; }
+target_number="$(version_number "$MACOSX_DEPLOYMENT_TARGET")"
 failed=0
 while IFS= read -r file; do
 	file -b "$file" | grep -q 'Mach-O' || continue
@@ -134,11 +136,12 @@ while IFS= read -r file; do
 		failed=1
 	fi
 	# must start on the deployment target
-	newest="$(vtool -show-build "$file" 2>/dev/null | awk '/minos/ {split($2, v, "."); if (v[1] + 0 > max) max = v[1] + 0} END {print max + 0}')"
-	if [ "$newest" -gt "$target_major" ]; then
-		echo "FAIL $short needs macOS $newest"
-		failed=1
-	fi
+	for version in $(vtool -show-build "$file" 2>/dev/null | awk '/minos/ {print $2}'); do
+		if [ "$(version_number "$version")" -gt "$target_number" ]; then
+			echo "FAIL $short needs macOS $version"
+			failed=1
+		fi
+	done
 done < <(find "$PACK/Contents" -type f \( -perm -u+x -o -name '*.dylib' \))
 [ "$failed" -eq 0 ] || exit 1
 echo "All programs and libraries in the bundle start on macOS $MACOSX_DEPLOYMENT_TARGET and load nothing from outside it"
