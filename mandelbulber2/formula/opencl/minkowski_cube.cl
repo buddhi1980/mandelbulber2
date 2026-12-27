@@ -23,8 +23,12 @@ REAL4 MinkowskiCubeIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAux
 	REAL temp;
 	REAL col = 0.0f;
 
+	// aux->temp1000 is 1000 until this formula is calculated for the first time (in a hybrid it can
+	// be a later iteration), then it is the smallest distance to the squares which were left out
+	bool firstIteration = aux->temp1000 >= 1000.0f;
+
 	// faces of the cube: the nearest one becomes a square with size 1 in the plane z = 0
-	if (aux->i == 0 && fractal->transformCommon.functionEnabledx)
+	if (firstIteration && fractal->transformCommon.functionEnabledx)
 	{
 		z.x = fabs(z.x);
 		z.y = fabs(z.y);
@@ -45,7 +49,7 @@ REAL4 MinkowskiCubeIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAux
 	}
 
 	// direction of the first notch
-	if (aux->i == 0 && fractal->transformCommon.functionEnabledFalse) z.z = -z.z;
+	if (firstIteration && fractal->transformCommon.functionEnabledFalse) z.z = -z.z;
 
 	z.x = fabs(z.x);
 	z.y = fabs(z.y);
@@ -58,61 +62,79 @@ REAL4 MinkowskiCubeIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAux
 	z *= 3.0f;
 	aux->DE *= 3.0f;
 
-	// distances to the four kinds of squares, z.y >= 0
-	REAL dy = z.y - 0.5f;
-	if (dy < 0.0f) dy = 0.0f;
-
-	// bottom of the notch
-	REAL dx = z.x - 0.5f;
-	if (dx < 0.0f) dx = 0.0f;
-	REAL dz = z.z + 1.0f;
-	REAL distBottom = dx * dx + dy * dy + dz * dz;
-
-	// wall of the notch
-	dx = z.x - 0.5f;
-	dz = fabs(z.z + 0.5f) - 0.5f;
-	if (dz < 0.0f) dz = 0.0f;
-	REAL distWall = dx * dx + dy * dy + dz * dz;
-
-	// square next to the notch
-	dx = fabs(z.x - 1.0f) - 0.5f;
-	if (dx < 0.0f) dx = 0.0f;
-	REAL distSide = dx * dx + dy * dy + z.z * z.z;
-
-	// square at the corner
-	dy = fabs(z.y - 1.0f) - 0.5f;
-	if (dy < 0.0f) dy = 0.0f;
-	REAL distCorner = dx * dx + dy * dy + z.z * z.z;
-
-	// the nearest square is the one to divide in the next iteration
-	REAL dist = distBottom;
-	if (distWall < dist) dist = distWall;
-	if (distSide < dist) dist = distSide;
-	if (distCorner < dist) dist = distCorner;
-
-	if (dist == distBottom)
+	// Squares with a common edge are mirror images of each other, including everything that grows
+	// from them. So the one on the same side of the mirror plane as the point is the nearer one.
+	REAL4 zs = z; // position relative to the square
+	REAL side = z.x + z.z;
+	if (side > 0.5f)
 	{
-		z.z += 1.0f;
-		col = fractal->foldColor.difs0000.x;
+		zs.x -= 1.0f;
+		col = fractal->foldColor.difs0000.z; // square next to the notch
+		if (z.y > 0.5f)
+		{
+			zs.y -= 1.0f;
+			col = fractal->foldColor.difs0000.w; // square at the corner
+		}
 	}
-	else if (dist == distWall)
+	else if (side > -0.5f)
 	{
-		temp = z.x;
-		z.x = z.z + 0.5f;
-		z.z = 0.5f - temp;
-		col = fractal->foldColor.difs0000.y;
-	}
-	else if (dist == distSide)
-	{
-		z.x -= 1.0f;
-		col = fractal->foldColor.difs0000.z;
+		zs.x = z.z + 0.5f;
+		zs.z = 0.5f - z.x;
+		col = fractal->foldColor.difs0000.y; // wall of the notch
 	}
 	else
 	{
+		zs.z += 1.0f;
+		col = fractal->foldColor.difs0000.x; // bottom of the notch
+	}
+
+	REAL dx = fabs(zs.x) - 0.5f;
+	if (dx < 0.0f) dx = 0.0f;
+	REAL dy = fabs(zs.y) - 0.5f;
+	if (dy < 0.0f) dy = 0.0f;
+	REAL dist = dx * dx + dy * dy + zs.z * zs.z;
+	REAL leftOut = -1.0f; // distance to the square which is left out
+
+	// Only here the square at the corner can also be the nearest one, and it has no common edge with
+	// the other square. The one which is left out still limits the distance. Everything that grows
+	// from a square is inside of a pyramid with height 0.5f, so the distance to the pyramid is used.
+	if (z.y > 0.5f && side <= 0.5f)
+	{
+		REAL dz = zs.z;
+		if (dz < 0.0f) dz = -zs.z - 0.5f;
+		if (dz < 0.0f) dz = 0.0f;
+		REAL pyramid1 = native_sqrt(dx * dx + dy * dy + dz * dz);
+		temp = (max(fabs(zs.x), fabs(zs.y)) - zs.z - 0.5f) * SQRT_1_2_F;
+		if (temp > pyramid1) pyramid1 = temp;
+
 		z.x -= 1.0f;
 		z.y -= 1.0f;
-		col = fractal->foldColor.difs0000.w;
+		dx = fabs(z.x) - 0.5f;
+		if (dx < 0.0f) dx = 0.0f;
+		dy = fabs(z.y) - 0.5f;
+		if (dy < 0.0f) dy = 0.0f;
+		dz = z.z;
+		if (dz < 0.0f) dz = -z.z - 0.5f;
+		if (dz < 0.0f) dz = 0.0f;
+		REAL pyramid2 = native_sqrt(dx * dx + dy * dy + dz * dz);
+		temp = (max(fabs(z.x), fabs(z.y)) - z.z - 0.5f) * SQRT_1_2_F;
+		if (temp > pyramid2) pyramid2 = temp;
+
+		temp = dx * dx + dy * dy + z.z * z.z;
+		if (temp < dist) dist = temp;
+
+		leftOut = pyramid1;
+		if (pyramid2 < pyramid1)
+		{
+			zs = z;
+			col = fractal->foldColor.difs0000.w;
+		}
+		else
+		{
+			leftOut = pyramid2;
+		}
 	}
+	z = zs;
 
 	// rotation
 	if (fractal->transformCommon.functionEnabledRFalse
@@ -122,7 +144,17 @@ REAL4 MinkowskiCubeIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAux
 		z = Matrix33MulFloat4(fractal->transformCommon.rotationMatrix, z);
 	}
 
-	aux->dist = (native_sqrt(dist) - fractal->transformCommon.offset0) / aux->DE;
+	// a preceding transform with the scale 0 gives a zero derivative
+	REAL derivative = aux->DE;
+	if (derivative < 1e-20f) derivative = 1e-20f;
+
+	REAL distance = native_sqrt(dist) / derivative;
+	if (aux->temp1000 < distance) distance = aux->temp1000;
+	aux->dist = distance - fractal->transformCommon.offset0 / derivative;
+
+	if (firstIteration) aux->temp1000 = 999.0f;
+	leftOut /= derivative;
+	if (leftOut >= 0.0f && leftOut < aux->temp1000) aux->temp1000 = leftOut;
 
 	if (fractal->foldColor.auxColorEnabledFalse && aux->i >= fractal->foldColor.startIterationsA
 			&& aux->i < fractal->foldColor.stopIterationsA)

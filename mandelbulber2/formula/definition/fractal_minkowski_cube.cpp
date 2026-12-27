@@ -35,8 +35,12 @@ void cFractalMinkowskiCube::FormulaCode(CVector4 &z, const sFractal *fractal, sE
 	double temp;
 	double col = 0.0;
 
+	// aux.temp1000 is 1000 until this formula is calculated for the first time (in a hybrid it can
+	// be a later iteration), then it is the smallest distance to the squares which were left out
+	bool firstIteration = aux.temp1000 >= 1000.0;
+
 	// faces of the cube: the nearest one becomes a square with size 1 in the plane z = 0
-	if (aux.i == 0 && fractal->transformCommon.functionEnabledx)
+	if (firstIteration && fractal->transformCommon.functionEnabledx)
 	{
 		z.x = fabs(z.x);
 		z.y = fabs(z.y);
@@ -57,7 +61,7 @@ void cFractalMinkowskiCube::FormulaCode(CVector4 &z, const sFractal *fractal, sE
 	}
 
 	// direction of the first notch
-	if (aux.i == 0 && fractal->transformCommon.functionEnabledFalse) z.z = -z.z;
+	if (firstIteration && fractal->transformCommon.functionEnabledFalse) z.z = -z.z;
 
 	z.x = fabs(z.x);
 	z.y = fabs(z.y);
@@ -70,61 +74,79 @@ void cFractalMinkowskiCube::FormulaCode(CVector4 &z, const sFractal *fractal, sE
 	z *= 3.0;
 	aux.DE *= 3.0;
 
-	// distances to the four kinds of squares, z.y >= 0
-	double dy = z.y - 0.5;
-	if (dy < 0.0) dy = 0.0;
-
-	// bottom of the notch
-	double dx = z.x - 0.5;
-	if (dx < 0.0) dx = 0.0;
-	double dz = z.z + 1.0;
-	double distBottom = dx * dx + dy * dy + dz * dz;
-
-	// wall of the notch
-	dx = z.x - 0.5;
-	dz = fabs(z.z + 0.5) - 0.5;
-	if (dz < 0.0) dz = 0.0;
-	double distWall = dx * dx + dy * dy + dz * dz;
-
-	// square next to the notch
-	dx = fabs(z.x - 1.0) - 0.5;
-	if (dx < 0.0) dx = 0.0;
-	double distSide = dx * dx + dy * dy + z.z * z.z;
-
-	// square at the corner
-	dy = fabs(z.y - 1.0) - 0.5;
-	if (dy < 0.0) dy = 0.0;
-	double distCorner = dx * dx + dy * dy + z.z * z.z;
-
-	// the nearest square is the one to divide in the next iteration
-	double dist = distBottom;
-	if (distWall < dist) dist = distWall;
-	if (distSide < dist) dist = distSide;
-	if (distCorner < dist) dist = distCorner;
-
-	if (dist == distBottom)
+	// Squares with a common edge are mirror images of each other, including everything that grows
+	// from them. So the one on the same side of the mirror plane as the point is the nearer one.
+	CVector4 zs = z; // position relative to the square
+	double side = z.x + z.z;
+	if (side > 0.5)
 	{
-		z.z += 1.0;
-		col = fractal->foldColor.difs0000.x;
+		zs.x -= 1.0;
+		col = fractal->foldColor.difs0000.z; // square next to the notch
+		if (z.y > 0.5)
+		{
+			zs.y -= 1.0;
+			col = fractal->foldColor.difs0000.w; // square at the corner
+		}
 	}
-	else if (dist == distWall)
+	else if (side > -0.5)
 	{
-		temp = z.x;
-		z.x = z.z + 0.5;
-		z.z = 0.5 - temp;
-		col = fractal->foldColor.difs0000.y;
-	}
-	else if (dist == distSide)
-	{
-		z.x -= 1.0;
-		col = fractal->foldColor.difs0000.z;
+		zs.x = z.z + 0.5;
+		zs.z = 0.5 - z.x;
+		col = fractal->foldColor.difs0000.y; // wall of the notch
 	}
 	else
 	{
+		zs.z += 1.0;
+		col = fractal->foldColor.difs0000.x; // bottom of the notch
+	}
+
+	double dx = fabs(zs.x) - 0.5;
+	if (dx < 0.0) dx = 0.0;
+	double dy = fabs(zs.y) - 0.5;
+	if (dy < 0.0) dy = 0.0;
+	double dist = dx * dx + dy * dy + zs.z * zs.z;
+	double leftOut = -1.0; // distance to the square which is left out
+
+	// Only here the square at the corner can also be the nearest one, and it has no common edge with
+	// the other square. The one which is left out still limits the distance. Everything that grows
+	// from a square is inside of a pyramid with height 0.5, so the distance to the pyramid is used.
+	if (z.y > 0.5 && side <= 0.5)
+	{
+		double dz = zs.z;
+		if (dz < 0.0) dz = -zs.z - 0.5;
+		if (dz < 0.0) dz = 0.0;
+		double pyramid1 = sqrt(dx * dx + dy * dy + dz * dz);
+		temp = (max(fabs(zs.x), fabs(zs.y)) - zs.z - 0.5) * SQRT_1_2;
+		if (temp > pyramid1) pyramid1 = temp;
+
 		z.x -= 1.0;
 		z.y -= 1.0;
-		col = fractal->foldColor.difs0000.w;
+		dx = fabs(z.x) - 0.5;
+		if (dx < 0.0) dx = 0.0;
+		dy = fabs(z.y) - 0.5;
+		if (dy < 0.0) dy = 0.0;
+		dz = z.z;
+		if (dz < 0.0) dz = -z.z - 0.5;
+		if (dz < 0.0) dz = 0.0;
+		double pyramid2 = sqrt(dx * dx + dy * dy + dz * dz);
+		temp = (max(fabs(z.x), fabs(z.y)) - z.z - 0.5) * SQRT_1_2;
+		if (temp > pyramid2) pyramid2 = temp;
+
+		temp = dx * dx + dy * dy + z.z * z.z;
+		if (temp < dist) dist = temp;
+
+		leftOut = pyramid1;
+		if (pyramid2 < pyramid1)
+		{
+			zs = z;
+			col = fractal->foldColor.difs0000.w;
+		}
+		else
+		{
+			leftOut = pyramid2;
+		}
 	}
+	z = zs;
 
 	// rotation
 	if (fractal->transformCommon.functionEnabledRFalse
@@ -134,7 +156,17 @@ void cFractalMinkowskiCube::FormulaCode(CVector4 &z, const sFractal *fractal, sE
 		z = fractal->transformCommon.rotationMatrix.RotateVector(z);
 	}
 
-	aux.dist = (sqrt(dist) - fractal->transformCommon.offset0) / aux.DE;
+	// a preceding transform with the scale 0 gives a zero derivative
+	double derivative = aux.DE;
+	if (derivative < 1e-20) derivative = 1e-20;
+
+	double distance = sqrt(dist) / derivative;
+	if (aux.temp1000 < distance) distance = aux.temp1000;
+	aux.dist = distance - fractal->transformCommon.offset0 / derivative;
+
+	if (firstIteration) aux.temp1000 = 999.0;
+	leftOut /= derivative;
+	if (leftOut >= 0.0 && leftOut < aux.temp1000) aux.temp1000 = leftOut;
 
 	if (fractal->foldColor.auxColorEnabledFalse && aux.i >= fractal->foldColor.startIterationsA
 			&& aux.i < fractal->foldColor.stopIterationsA)

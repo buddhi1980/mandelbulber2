@@ -883,6 +883,7 @@ void Test::minkowskiCubeFormula() const
 		CVector4 z(point, 0.0);
 		sExtendedAux aux = {};
 		aux.DE = 1.0;
+		aux.temp1000 = 1000.0;
 		for (aux.i = 0; aux.i < iterations; aux.i++)
 			formula.FormulaCode(z, &fractal, aux);
 		return aux.dist;
@@ -899,6 +900,24 @@ void Test::minkowskiCubeFormula() const
 	QVERIFY(distance(CVector3(0.0, 0.0, bottom), 1) < 1e-9);
 	QVERIFY(fabs(distance(CVector3(0.0, 0.0, bottom), 2) - 1.0 / 18.0) < 1e-9);
 	QVERIFY(distance(CVector3(0.0, 0.0, bottom - 1.0 / 9.0), 2) < 1e-9);
+
+	// The surface nearest to these points doesn't belong to the nearest square of the first step.
+	QVERIFY(distance(CVector3(7.0 / 18.0, 0.3, 0.3), 2) < 1e-9);
+	QVERIFY(fabs(distance(CVector3(0.3, 0.3, 0.3), 2) - 4.0 / 45.0) < 1e-9);
+	QVERIFY(fabs(distance(CVector3(0.380759805, 0.251953125, 0.25), 2) - 0.0387891689) < 1e-8);
+
+	// a hybrid can start the formula later, and a transform before it can give a zero derivative
+	for (double derivative : {1.0, 0.0})
+	{
+		CVector4 z(0.3, 0.3, 0.7, 0.0);
+		sExtendedAux aux = {};
+		aux.DE = derivative;
+		aux.temp1000 = 1000.0;
+		aux.i = 5;
+		formula.FormulaCode(z, &fractal, aux);
+		QVERIFY(std::isfinite(aux.dist));
+		if (derivative > 0.0) QVERIFY(fabs(aux.dist - 0.2) < 1e-9);
+	}
 }
 
 void Test::renderSimple() const
