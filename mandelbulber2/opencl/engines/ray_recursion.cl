@@ -209,6 +209,8 @@ void RayMarching(sRayMarchingIn in, sRayMarchingOut *out, __constant sClInConsta
 			distThresh *= out->detailLevelMultiplier;
 		}
 
+		distance = SkipCameraPoint(distance, point, distThresh, consts);
+
 #ifdef USE_REFRACTION
 		if (in.invertMode)
 		{

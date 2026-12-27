@@ -87,6 +87,18 @@ float CalcDistThresh(float3 point, __constant sClInConstants *consts)
 	return distThresh;
 }
 
+// When the camera lies exactly on the surface, all rays would stop at the camera and the image
+// would have only one color. The default minimum view distance (1e-15) should prevent this, but it
+// is too small for float, so the ray leaves the camera with a step which float can represent.
+float SkipCameraPoint(
+	float distance, float3 point, float distThresh, __constant sClInConstants *consts)
+{
+	const float minimum = max(1e-5f, length(consts->params.camera) * 2e-6f);
+	if (distance < distThresh && length(point - consts->params.camera) < 0.01f * minimum)
+		return max(distance, minimum);
+	return distance;
+}
+
 // calculation of "voxel" size
 float CalcDelta(float3 point, __constant sClInConstants *consts)
 {

@@ -431,6 +431,8 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff,
 					distThresh *= renderData.objectsData[outF.objectId].detailLevelMultiplier;
 				}
 
+				distance = SkipCameraPoint(distance, point, distThresh, consts);
+
 				if (distance < distThresh)
 				{
 					found = true;
