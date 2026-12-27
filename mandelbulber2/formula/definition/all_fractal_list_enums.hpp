@@ -371,6 +371,7 @@ enum enumFractalFormula
 	coilOfCoils = 314,
 	layeredCube = 315,
 	twindragonSolid = 316,
+	hilbertFilament = 317,
 
 	transfAddConstant = 1001,
 	transfRotation = 1002,
