@@ -91,7 +91,8 @@ cCommandLineInterface::cCommandLineInterface(QCoreApplication *_qApplication)
 		QCoreApplication::translate("main", "N"));
 
 	const QCommandLineOption endOption(QStringList({"e", "end"}),
-		QCoreApplication::translate("main", "Stops rendering on frame number <N>."),
+		QCoreApplication::translate("main",
+			"Last frame to render, frame number <N> is included. 0 renders to the end of the animation."),
 		QCoreApplication::translate("main", "N"));
 
 	const QCommandLineOption overrideOption(QStringList({"O", "override"}),
@@ -1271,18 +1272,29 @@ void cCommandLineInterface::handleEndFrame()
 {
 	bool checkParse = true;
 	const int endFrame = cliData.endFrameText.toInt(&checkParse);
+	const bool isAnimation = cliOperationalMode == modeFlight || cliOperationalMode == modeKeyframe;
+	if (isAnimation && (!checkParse || endFrame < 0))
+	{
+		cErrorMessage::showMessage(QObject::tr("End frame is not valid: %1").arg(cliData.endFrameText),
+			cErrorMessage::errorMessage);
+		parser.showHelp(cliOperationalMode == modeFlight ? cliErrorFlightEndFrameOutOfRange
+																										 : cliErrorKeyframeEndFrameOutOfRange);
+	}
+
+	// The end frame is the index of the last rendered frame, 0 means all frames. The number of frames
+	// is still accepted for the whole animation, because it was the end in older versions.
 	if (cliOperationalMode == modeFlight)
 	{
 		if (endFrame <= gAnimFrames->GetNumberOfFrames())
 		{
-			if (endFrame > gPar->Get<int>("flight_first_to_render"))
+			if (endFrame == 0 || endFrame >= gPar->Get<int>("flight_first_to_render"))
 			{
 				gPar->Set("flight_last_to_render", endFrame);
 			}
 			else
 			{
 				cErrorMessage::showMessage(
-					QObject::tr("End frame has to be greater than start frame which is %1")
+					QObject::tr("End frame can't be smaller than start frame which is %1")
 						.arg(gPar->Get<int>("flight_first_to_render")),
 					cErrorMessage::errorMessage);
 				parser.showHelp(cliErrorFlightEndFrameSmallerStartFrame);
@@ -1305,7 +1317,7 @@ void cCommandLineInterface::handleEndFrame()
 
 		if (endFrame <= numberOfFrames)
 		{
-			if (endFrame > gPar->Get<int>("keyframe_first_to_render"))
+			if (endFrame == 0 || endFrame >= gPar->Get<int>("keyframe_first_to_render"))
 			{
 				gPar->Set("keyframe_last_to_render", endFrame);
 				// a very long animation can have more frames than the parameter can store
@@ -1320,7 +1332,7 @@ void cCommandLineInterface::handleEndFrame()
 			else
 			{
 				cErrorMessage::showMessage(
-					QObject::tr("End frame has to be greater than start frame which is %1")
+					QObject::tr("End frame can't be smaller than start frame which is %1")
 						.arg(gPar->Get<int>("keyframe_first_to_render")),
 					cErrorMessage::errorMessage);
 				parser.showHelp(cliErrorKeyframeEndFrameSmallerStartFrame);

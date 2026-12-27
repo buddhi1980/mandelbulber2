@@ -333,7 +333,11 @@ void Test::keyframeLoopFrames() const
 	QVERIFY(!keyframes.CheckFrameRange(6, 0).isEmpty());
 	QVERIFY(!keyframes.CheckFrameRange(-1, 3).isEmpty());
 	QVERIFY(!keyframes.CheckFrameRange(4, 3).isEmpty());
-	QVERIFY(!keyframes.CheckFrameRange(3, 3).isEmpty());
+	QVERIFY(!keyframes.CheckFrameRange(6, 6).isEmpty());
+	// the last frame is included
+	QVERIFY(keyframes.CheckFrameRange(3, 3).isEmpty());
+	QVERIFY(keyframes.CheckFrameRange(5, 5).isEmpty());
+	QVERIFY(keyframes.CheckFrameRange(3, 0).isEmpty());
 
 	// in a loop, an empty cell is between the defined ones, also over the end of the animation
 	const auto valuesInLoop = [&](const std::vector<double> &values)

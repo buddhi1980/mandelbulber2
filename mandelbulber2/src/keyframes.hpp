@@ -77,9 +77,10 @@ public:
 	// sets the loop from the settings (it needs at least 3 keyframes) and updates the table of frames
 	void UpdateLoopAndFramesIndexes(const std::shared_ptr<const cParameterContainer> &params);
 	int GetTotalNumberOfFrames() const;
-	// Returns a message for the user when no frame can be rendered, otherwise an empty text. The last
-	// frame is not included, 0 means the end of the animation.
-	QString CheckFrameRange(int firstFrame, int lastFrame) const;
+	// Returns a message for the user when no frame can be rendered, otherwise an empty text. Takes
+	// the values of keyframe_first_to_render and keyframe_last_to_render: indexes of the first and of
+	// the last rendered frame, last 0 means all frames.
+	QString CheckFrameRange(int firstToRender, int lastToRender) const;
 	int GetKeyframeIndex(int frameIndex) const;
 	std::vector<int> GetKeyframesIndexesTable() const { return keyframesIndexesTable; }
 	int GetFrameIndexForKeyframe(int keyframeIndex) const;

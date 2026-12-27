@@ -62,7 +62,7 @@ flag** — the real animation/automation options are:
 | `-F`, `--flight` | render the flight animation (`handleFlight`) |
 | `-q`, `--queue` | render every item in the common queue (`handleQueue` → `gQueue->slotQueueRender()`) |
 | `-s`, `--start N` | first frame to render (`keyframe_first_to_render` / `flight_first_to_render`) |
-| `-e`, `--end N` | last frame to render (`..._last_to_render`) |
+| `-e`, `--end N` | index of the last frame to render, this frame is included (`..._last_to_render`); 0 = to the end of the animation |
 | `--fpk N` | override `frames_per_keyframe` and the number of frames of every keyframe (1 - 99999); frames which are already in the folder are not rendered again |
 | `-o`, `--output <file/dir>` | image / animation-frame target (folder must already exist) |
 | `-f`, `--format FMT` | jpg/png/exr/tiff/jxl/hdr (plus `png16`, `png16alpha` legacy) |

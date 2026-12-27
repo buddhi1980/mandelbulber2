@@ -310,16 +310,16 @@ void cKeyframes::UpdateLoopAndFramesIndexes(
 	UpdateFramesIndexesTable();
 }
 
-QString cKeyframes::CheckFrameRange(int firstFrame, int lastFrame) const
+QString cKeyframes::CheckFrameRange(int firstToRender, int lastToRender) const
 {
 	const int numberOfFrames = GetTotalNumberOfFrames();
-	if (lastFrame == 0 || lastFrame > numberOfFrames) lastFrame = numberOfFrames;
-	if (firstFrame < 0 || firstFrame >= lastFrame)
+	const int end = EndOfRange(lastToRender, numberOfFrames);
+	if (firstToRender < 0 || firstToRender >= end)
 	{
 		return QObject::tr(
 			"There is no frame to render in the range from %1 to %2. The animation has %3 frames.")
-			.arg(firstFrame)
-			.arg(lastFrame)
+			.arg(firstToRender)
+			.arg(qMax(end - 1, 0))
 			.arg(numberOfFrames);
 	}
 	return QString();
