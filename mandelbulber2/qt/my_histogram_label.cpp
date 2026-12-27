@@ -138,7 +138,7 @@ int MyHistogramLabel::GetAxisMaxIndex() const
 void MyHistogramLabel::RedrawHistogram(QPainter &painter) const
 {
 	// get max Element
-	long maxH = 1; // 1 to prevent division by zero
+	long long maxH = 1; // 1 to prevent division by zero
 	int extremeIndex = 0;
 	int minIndex = 0;
 
@@ -197,7 +197,7 @@ void MyHistogramLabel::RedrawHistogram(QPainter &painter) const
 			int barSpan = max(1, drawWidth - barWidth);
 			for (int i = 0; i < size && i <= axisRange; i++)
 			{
-				int height = int(double(drawHeight) * max(0L, histData.GetHist(i)) / maxH);
+				int height = int(double(drawHeight) * max(0LL, histData.GetHist(i)) / maxH);
 				int x = legendWidthP1 + int(round(double(i) * barSpan / axisRange));
 
 				painter.drawRect(QRect(x, drawHeight - height, barWidth, height));

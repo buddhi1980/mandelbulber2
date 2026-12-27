@@ -68,7 +68,7 @@ void cHistogram::Alloc(int size)
 	}
 }
 
-long cHistogram::GetHist(int index) const
+long long cHistogram::GetHist(int index) const
 {
 	if (index >= 0 && index <= histSize)
 	{

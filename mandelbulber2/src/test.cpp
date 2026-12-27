@@ -1065,6 +1065,9 @@ void Test::renderImageSave() const
 	else
 		QVERIFY2(renderJob->Execute(), "example render failed.");
 
+	void TestLargeStatistics(); // in test_large_statistics.cpp
+	TestLargeStatistics();
+
 	QList<ImageFileSave::enumImageFileType> fileTypes = {
 		ImageFileSave::IMAGE_FILE_TYPE_PNG, ImageFileSave::IMAGE_FILE_TYPE_JPG};
 #ifdef USE_TIFF

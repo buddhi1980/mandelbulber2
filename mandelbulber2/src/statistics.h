@@ -47,8 +47,8 @@ public:
 	cHistogram histogramIterations;
 	cHistogram histogramStepCount;
 	long long totalNumberOfIterations;
-	int missedDE;
-	int numberOfRaymarchings;
+	long long missedDE;
+	long long numberOfRaymarchings;
 	size_t numberOfRenderedPixels;
 	double maskedPixels;
 	double tilesDone;
