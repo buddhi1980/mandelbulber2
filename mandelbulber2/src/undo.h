@@ -92,6 +92,8 @@ private:
 		bool isLoaded = false;
 	};
 
+	bool IsLastStateRepeated() const;
+
 	QTimer *timer;
 	sUndoRecord tempRecord;
 	QList<sUndoRecord> undoBuffer;

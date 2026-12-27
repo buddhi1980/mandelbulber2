@@ -231,9 +231,46 @@ bool cUndo::Redo(std::shared_ptr<cParameterContainer> par,
 	}
 }
 
+bool cUndo::IsLastStateRepeated() const
+{
+	if (level < 1 || level > undoBuffer.size()) return false;
+	const sUndoRecord &last = undoBuffer.at(level - 1);
+	if (!last.isLoaded || last.hasFrames != tempRecord.hasFrames
+			|| last.hasKeyframes != tempRecord.hasKeyframes)
+		return false;
+
+	const auto stateAsText = [](const sUndoRecord &record)
+	{
+		cSettings settings(cSettings::formatCondensedText);
+		settings.CreateText(
+			record.mainParams, record.fractParams, record.animationFrames, record.animationKeyframes);
+		QString text = settings.GetHashCode();
+		// animated parameters are not in the settings when there are no frames
+		for (const cAnimationFrames *frames : {record.animationFrames.get(),
+					 static_cast<cAnimationFrames *>(record.animationKeyframes.get())})
+		{
+			for (const auto &parameter : frames->GetListOfParameters())
+				text += " " + parameter.containerName + "_" + parameter.parameterName;
+			text += ";";
+		}
+		return text;
+	};
+	return stateAsText(last) == stateAsText(tempRecord);
+}
+
 void cUndo::slotDelayedStore()
 {
 	WriteLog("Autosave delayed store started", 2);
+
+	// it would be a step of Undo which changes nothing
+	if (IsLastStateRepeated())
+	{
+		tempRecord.hasFrames = false;
+		tempRecord.animationFrames.reset(new cAnimationFrames());
+		tempRecord.hasKeyframes = false;
+		tempRecord.animationKeyframes.reset(new cKeyframes());
+		return;
+	}
 
 	cSettings parSettings(cSettings::formatCondensedText);
 	parSettings.CreateText(tempRecord.mainParams, tempRecord.fractParams, tempRecord.animationFrames,
