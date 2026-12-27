@@ -123,6 +123,15 @@ whose DE needs a higher escape value (Kleinians). The check itself:
 interior points are recognized. The coloring pass has its own pre-v2.15/v2.15 bailout
 variants (tracked by `colorPreV215False`).
 
+The flag was historically taken only from the DE function built into the formula
+(`getDeFunctionType()`). Since PR #1200 (issue #1193) a **custom formula** — which has no
+built-in DE — also gets `useAdditionalBailoutCond` when the DE function selected in the
+settings (`delta_DE_function` = `pseudoKleinian`/`josKleinian`) is kleinian, provided the
+custom formula is the only real formula of its object (alone, or the only one in a hybrid
+node; `fractal::custom` with all other sequence entries `none`). In a hybrid with several
+formulas the setting cannot be attributed to a specific formula, so nothing changes there,
+and `delta_DE_function = preferred` never triggers the override.
+
 ## DE functions and the scaling factor (dr)
 
 Analytic DE formulas track the growth of `|dz/dn|` in `aux.DE`. Each formula updates it

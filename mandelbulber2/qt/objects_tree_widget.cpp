@@ -160,6 +160,17 @@ void cObjectsTreeWidget::AssignSpecialWidgets(
 	RenderedImage *_renderedImage, QComboBox *_mouseFunctionCombo)
 {
 	cMyWidgetWithParams::AssignSpecialWidgets(_renderedImage, _mouseFunctionCombo);
+
+	// The persisted wire-frame preview state was restored in AssignParameterContainers, which
+	// runs before this widget pointer is available; re-apply the checkbox state now so the
+	// overlay is active at startup when the saved parameter says it should be.
+	if (renderedImageWidget)
+	{
+		bool enabled = ui->checkBox_displayWireFramePreviews->isChecked();
+		renderedImageWidget->SetPrimitivesVisibility(enabled);
+		renderedImageWidget->SetLightsVisibility(enabled);
+		renderedImageWidget->update();
+	}
 }
 
 // Widget names from cGeneralObjectParameters that represent the common object parameters

@@ -1733,6 +1733,7 @@ void cInterface::PeriodicRefresh()
 		{
 			// check if something was changed in settings
 			SynchronizeInterface(gPar, gParFractal, qInterface::read);
+			mainWindow->manipulations->ApplyEditedCameraView();
 			cSettings tempSettings(cSettings::formatCondensedText);
 			tempSettings.CreateText(gPar, gParFractal);
 			QString newHash = tempSettings.GetHashCode();

@@ -696,8 +696,12 @@ bool cSettings::Decode(std::shared_ptr<cParameterContainer> par,
 	QString section;
 	if (textPrepared)
 	{
-		// Reset all parameters to defaults if not doing selective loading
-		if (listOfParametersToProcess.isEmpty())
+		// Reset all parameters to defaults if not doing selective loading. Application-settings
+		// files (the startup .ini and the resolution presets) store only paramApp parameters,
+		// so they must never touch the scene: resetting/wiping the dynamic groups (primitives,
+		// materials, lights, object-tree nodes) would destroy the default scene that was just
+		// built in main() (its default light and nodes) and is not restored by such a file.
+		if (listOfParametersToProcess.isEmpty() && format != formatAppSettings)
 		{
 			par->ResetAllToDefault();
 			if (fractPar)

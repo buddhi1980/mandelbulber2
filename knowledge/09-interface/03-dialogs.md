@@ -175,7 +175,9 @@ source is now a `light` node in the objects tree (`cObjectsTreeWidget`, see
 global / random-lights / fake-lights controls. Selecting a light node shows a `cLightEditor`
 (`SetPlacementMode(true)` - node owns the placement unless the restored camera-relative or
 absolute-target-point switches are set) below the tree; the "Place light #N" click mode and the wireframe overlay
-(`show_wireframe_lights`, now driven by the tree's combined wire-frame checkbox) still work.
+(`show_wireframe_lights`, now driven by the tree's combined wire-frame checkbox, which is restored
+on startup in `cObjectsTreeWidget::AssignSpecialWidgets`) still work. Lights are drawn only by the
+dedicated overlay (`DisplayAllLights`); the generic primitive/origin-cross pass skips light nodes.
 Random lights configuration remains in `cDockEffects`. Cross-link:
 [../06-visual-effects/02-lights.md](../06-visual-effects/02-lights.md).
 
