@@ -375,6 +375,7 @@ enum enumFractalFormula
 	porousReef = 318,
 	borromeanGalleries = 319,
 	wedgeCrystal = 320,
+	hyperbolicBeadwork = 321,
 
 	transfAddConstant = 1001,
 	transfRotation = 1002,
