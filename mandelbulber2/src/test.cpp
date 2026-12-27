@@ -1422,6 +1422,18 @@ void Test::animatedTextureFrames() const
 	frames = AnimatedTextureFrames(5, 0.0, true);
 	QCOMPARE(frames.first, 0);
 	QCOMPARE(frames.weight, 0.0);
+
+	// every frame which can be selected for rendering has its own number
+	{
+		cParameterContainer testPar;
+		testPar.SetContainerName("main");
+		InitParams(std::shared_ptr<cParameterContainer>(&testPar, [](cParameterContainer *) {}));
+		for (const int frame : {99999, 100000, 150000, 9999999})
+		{
+			testPar.Set("frame_no", frame);
+			QCOMPARE(testPar.Get<int>("frame_no"), frame);
+		}
+	}
 }
 
 void Test::textureBlend() const
