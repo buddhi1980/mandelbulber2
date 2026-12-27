@@ -503,5 +503,6 @@ FRACTAL_CLASS(cFractalHyperbolicBeadwork)
 FRACTAL_CLASS(cFractalSixMirrors)
 FRACTAL_CLASS(cFractalCarvedShells)
 FRACTAL_CLASS(cFractalBicomplexNewton)
+FRACTAL_CLASS(cFractalHopfIris)
 
 #endif /* MANDELBULBER2_FORMULA_DEFINITION_ALL_FRACTAL_DEFINITIONS_H_ */

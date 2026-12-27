@@ -379,6 +379,7 @@ enum enumFractalFormula
 	sixMirrors = 322,
 	carvedShells = 323,
 	bicomplexNewton = 324,
+	hopfIris = 325,
 
 	transfAddConstant = 1001,
 	transfRotation = 1002,
