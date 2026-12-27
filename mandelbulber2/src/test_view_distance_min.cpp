@@ -50,9 +50,10 @@ void TestViewDistanceMin();
 
 void TestViewDistanceMin()
 {
-	// a point inside of the default Mandelbulb, 0.75 from the camera
-	const CVector3 camera(0.0, -0.75, 0.0);
-	const CVector3 point(0.0, 0.0, 0.0);
+	// a point inside of the default Mandelbulb, 0.75 from the camera, but not its center, where the
+	// distance can't be calculated in every build
+	const CVector3 camera(0.1, -0.55, 0.3);
+	const CVector3 point(0.1, 0.2, 0.3);
 	const double minimumDistances[] = {1e-15, 0.5, 1.0};
 	double distances[3];
 	for (int i = 0; i < 3; i++)
