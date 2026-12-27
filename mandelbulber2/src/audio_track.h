@@ -80,6 +80,8 @@ public:
 	};
 	// channel 0 - all channels except percussion
 	void setMidiMode(enumMidiMode mode, int channel);
+	// why a MIDI file was not or not completely read, empty when everything is fine
+	QString getMidiProblem() const { return midiProblem; }
 	bool isMidi() const { return !midiNotes.empty(); }
 	int freq2FftPos(double freq) const;
 	void calculateAnimation(double midFreq, double bandwidth, bool pitchMode);
@@ -105,6 +107,7 @@ private:
 	std::vector<float> rawAudio;
 	std::vector<cAudioFFTData> fftAudio;
 	std::vector<sMidiNote> midiNotes;
+	QString midiProblem;
 	enumMidiMode midiMode = midiNoteLinear;
 	int midiChannel = 0;
 	QVector<float> animation;

@@ -48,8 +48,13 @@ for playback, wave form and spectrum. `calculateAnimation()` then depends on `mi
 - `1` linear (default): number of the highest playing note / 127
 - `2` exponential: frequency of the highest playing note relative to the highest MIDI note
 
-`midichannel` selects one channel; `0` means all except percussion (channel 10). The value is 0 when
-no note is played. Only the first 30 minutes are used.
+`midichannel` selects one channel; `0` means all except percussion (channel 10). The synthesized
+sound always contains all channels. The value is 0 when no note is played. Only the first 30 minutes
+are used.
+
+Notes and frames meet at exact boundaries (`MidiFramePosition()` removes rounding errors). A damaged
+file keeps the notes before the damage, files of format 2 are refused; `getMidiProblem()` gives the
+text for the user.
 
 ## FFT analysis and band extraction
 

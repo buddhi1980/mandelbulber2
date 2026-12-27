@@ -1530,7 +1530,7 @@ void Test::midiNotes() const
 	const QByteArray file = header + chunk("MTrk", tempoTrack) + chunk("MTrk", noteTrack);
 
 	std::vector<sMidiNote> notes;
-	QVERIFY(ReadMidiNotes(file, notes));
+	QCOMPARE(ReadMidiNotes(file, notes), midiReadOk);
 	QCOMPARE(int(notes.size()), 3);
 	QCOMPARE(notes[0].note, 69);
 	QCOMPARE(notes[0].start, 0.0);
@@ -1542,14 +1542,73 @@ void Test::midiNotes() const
 	QCOMPARE(notes[2].end, 3.0);
 
 	// damaged files must not be read past the end
-	QVERIFY(!ReadMidiNotes(QByteArray(), notes));
-	QVERIFY(!ReadMidiNotes("RIFF1234", notes));
+	QCOMPARE(ReadMidiNotes(QByteArray(), notes), midiReadNoNotes);
+	QCOMPARE(ReadMidiNotes("RIFF1234", notes), midiReadNoNotes);
 	for (int size = 0; size < file.size(); size++)
 	{
-		ReadMidiNotes(file.left(size), notes);
+		const enumMidiReadResult result = ReadMidiNotes(file.left(size), notes);
+		QCOMPARE(result, notes.empty() ? midiReadNoNotes : midiReadDamaged);
 		for (const sMidiNote &note : notes)
 			QVERIFY(note.end >= note.start);
 	}
+
+	QVERIFY(!notes.empty()); // the notes before the damage are kept
+
+	// single track with the given time division, format and events
+	auto read = [&](const char *formatAndDivision, const char *events)
+	{
+		return ReadMidiNotes(chunk("MThd", QByteArray::fromHex(formatAndDivision))
+													 + chunk("MTrk", QByteArray::fromHex(events)),
+			notes);
+	};
+	// independent patterns have no common time
+	QCOMPARE(read("000200010060", "0090456460450000ff2f00"), midiReadUnsupported);
+	// a pulse: on and off at the same tick, and another note later
+	QCOMPARE(read("000000010060", "0090456400450060516460510000ff2f00"), midiReadOk);
+	QCOMPARE(int(notes.size()), 2);
+	QCOMPARE(notes[0].end, notes[0].start);
+	// off and on at the same tick: the note is played again
+	QCOMPARE(read("000000010060", "0090456460450000456460450000ff2f00"), midiReadOk);
+	QCOMPARE(int(notes.size()), 2);
+	QCOMPARE(notes[0].end, 0.5);
+	QCOMPARE(notes[1].end, 1.0);
+	// drop frame time code with 30000 / 1001 frames per second, 80 ticks per frame
+	QCOMPARE(read("00000001e350", "82fe5f90456400450000ff2f00"), midiReadOk);
+	QVERIFY(qAbs(notes[0].start * 30.0 - 612.9998875) < 1e-6);
+
+	// the end of a note in one track does not end the same note started by another track
+	QCOMPARE(ReadMidiNotes(chunk("MThd", QByteArray::fromHex("000100020060"))
+													 + chunk("MTrk", QByteArray::fromHex("6090456460450000ff2f00"))
+													 + chunk("MTrk", QByteArray::fromHex("0090456460450000ff2f00")),
+						 notes),
+		midiReadOk);
+	QCOMPARE(int(notes.size()), 2);
+	QCOMPARE(notes[1].end, 1.0);
+
+	auto save = [](const QString &name, const QByteArray &data)
+	{
+		QFile out(name);
+		return out.open(QIODevice::WriteOnly) && out.write(data) == data.size();
+	};
+	// a note at ticks 992 - 4000, 480 per quarter, uses the frames 31 - 124 at 30 frames per second
+	const QString boundaryName = testFolder() + QDir::separator() + "boundary.mid";
+	QVERIFY(save(boundaryName,
+		chunk("MThd", QByteArray::fromHex("0000000101e0"))
+			+ chunk("MTrk", QByteArray::fromHex("8760904564974045008740516400510000ff2f00"))));
+	cAudioTrack boundaryTrack;
+	boundaryTrack.LoadAudio(boundaryName);
+	QVERIFY(boundaryTrack.isLoaded() && boundaryTrack.getMidiProblem().isEmpty());
+	boundaryTrack.setFramesPerSecond(30.0);
+	boundaryTrack.calculateFFT();
+	boundaryTrack.calculateAnimation(1000.0, 200.0, false);
+	QCOMPARE(boundaryTrack.getAnimation(30), 0.0f);
+	QCOMPARE(boundaryTrack.getAnimation(31), 69.0f / 127.0f);
+	QCOMPARE(boundaryTrack.getAnimation(124), 69.0f / 127.0f);
+	QCOMPARE(boundaryTrack.getAnimation(125), 0.0f);
+	// a damaged file is used, but there is a text for the user
+	QVERIFY(save(boundaryName, file.left(file.size() - 6)));
+	boundaryTrack.LoadAudio(boundaryName);
+	QVERIFY(boundaryTrack.isLoaded() && !boundaryTrack.getMidiProblem().isEmpty());
 
 	// the whole way through the audio track, at 10 frames per second
 	const QString fileName = testFolder() + QDir::separator() + "notes.mid";

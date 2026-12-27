@@ -103,6 +103,7 @@ private:
 struct sNoteEvent
 {
 	qint64 tick;
+	int track;
 	int channel;
 	int note;
 	int velocity; // 0 - end of the note
@@ -115,8 +116,8 @@ struct sTempoEvent
 };
 
 // returns false when the track is damaged; the events read before the damage are kept
-bool ReadTrack(
-	cMidiReader &reader, std::vector<sNoteEvent> &noteEvents, std::vector<sTempoEvent> &tempoEvents)
+bool ReadTrack(cMidiReader &reader, int trackNumber, std::vector<sNoteEvent> &noteEvents,
+	std::vector<sTempoEvent> &tempoEvents)
 {
 	qint64 tick = 0;
 	quint32 status = 0;
@@ -170,7 +171,8 @@ bool ReadTrack(
 					const int note = int(reader.Read(1) & 0x7f);
 					const int velocity = int(reader.Read(1) & 0x7f);
 					if (reader.Error()) return false;
-					noteEvents.push_back({tick, channel, note, (status & 0xf0) == 0x90 ? velocity : 0});
+					noteEvents.push_back(
+						{tick, trackNumber, channel, note, (status & 0xf0) == 0x90 ? velocity : 0});
 					break;
 				}
 				case 0xa0: // polyphonic pressure
@@ -201,20 +203,23 @@ bool IsMidiFile(const QByteArray &data)
 	return data.startsWith("MThd");
 }
 
-bool ReadMidiNotes(const QByteArray &data, std::vector<sMidiNote> &notes)
+enumMidiReadResult ReadMidiNotes(const QByteArray &data, std::vector<sMidiNote> &notes)
 {
 	notes.clear();
-	if (!IsMidiFile(data)) return false;
+	if (!IsMidiFile(data)) return midiReadNoNotes;
 
 	cMidiReader header(data, 4, data.size());
 	const quint32 headerLength = header.Read(4);
-	header.Read(2); // format
-	header.Read(2); // number of tracks, the real number is counted
+	const quint32 format = header.Read(2);
+	const int expectedTracks = int(header.Read(2));
 	const quint32 division = header.Read(2);
-	if (header.Error() || headerLength < 6 || division == 0) return false;
+	if (header.Error() || headerLength < 6 || division == 0) return midiReadNoNotes;
+	if (format == 2) return midiReadUnsupported;
 
 	std::vector<sNoteEvent> noteEvents;
 	std::vector<sTempoEvent> tempoEvents;
+	int tracks = 0;
+	bool damaged = false;
 	qint64 position = 8 + qint64(headerLength);
 	while (position + 8 <= data.size())
 	{
@@ -225,18 +230,17 @@ bool ReadMidiNotes(const QByteArray &data, std::vector<sMidiNote> &notes)
 		if (isTrack)
 		{
 			cMidiReader track(data, position, position + length);
-			ReadTrack(track, noteEvents, tempoEvents);
+			if (!ReadTrack(track, tracks, noteEvents, tempoEvents)) damaged = true;
+			if (position + length > data.size()) damaged = true;
+			tracks++;
 		}
 		position += length;
 	}
+	if (tracks < expectedTracks) damaged = true; // the end of the file is missing
 
-	// events of all tracks in the order of time; at the same time notes end before others start
+	// events of all tracks in the order of time; at the same time they stay in the order of the file
 	std::stable_sort(noteEvents.begin(), noteEvents.end(),
-		[](const sNoteEvent &a, const sNoteEvent &b)
-		{
-			if (a.tick != b.tick) return a.tick < b.tick;
-			return a.velocity == 0 && b.velocity != 0;
-		});
+		[](const sNoteEvent &a, const sNoteEvent &b) { return a.tick < b.tick; });
 	std::stable_sort(tempoEvents.begin(), tempoEvents.end(),
 		[](const sTempoEvent &a, const sTempoEvent &b) { return a.tick < b.tick; });
 
@@ -247,8 +251,10 @@ bool ReadMidiNotes(const QByteArray &data, std::vector<sMidiNote> &notes)
 	{
 		const int framesPerSecond = 256 - int(division >> 8); // stored as a negative number
 		const int ticksPerFrame = int(division & 0xff);
-		if (ticksPerFrame == 0) return false;
-		secondsPerTick = 1.0 / (framesPerSecond == 29 ? 29.97 : framesPerSecond) / ticksPerFrame;
+		if (ticksPerFrame == 0) return midiReadNoNotes;
+		// 29 means the drop frame time code with 30000 / 1001 frames per second
+		secondsPerTick =
+			(framesPerSecond == 29 ? 1001.0 / 30000.0 : 1.0 / framesPerSecond) / ticksPerFrame;
 	}
 	else
 	{
@@ -270,22 +276,29 @@ bool ReadMidiNotes(const QByteArray &data, std::vector<sMidiNote> &notes)
 		return lastTime + (tick - lastTick) * secondsPerTick;
 	};
 
-	// index of the playing note increased by one, for every channel and note
-	std::vector<size_t> playing(17 * 128, 0);
+	struct sPlaying
+	{
+		size_t index = 0; // index of the note increased by one
+		qint64 tick = 0;
+		int track = 0;
+	};
+	std::vector<sPlaying> playing(17 * 128); // for every channel and note
 	double time = 0.0;
 	for (const sNoteEvent &event : noteEvents)
 	{
 		time = timeOfTick(event.tick);
-		size_t &index = playing[event.channel * 128 + event.note];
-		if (index > 0)
+		sPlaying &current = playing[event.channel * 128 + event.note];
+		// a note which another track starts right now is not the one that ends here
+		if (event.velocity == 0 && current.tick == event.tick && current.track != event.track) continue;
+		if (current.index > 0)
 		{
-			notes[index - 1].end = time;
-			index = 0;
+			notes[current.index - 1].end = time;
+			current.index = 0;
 		}
 		if (event.velocity > 0)
 		{
 			notes.push_back({time, -1.0, event.note, event.velocity, event.channel});
-			index = notes.size();
+			current = {notes.size(), event.tick, event.track};
 		}
 	}
 	for (sMidiNote &note : notes)
@@ -296,7 +309,15 @@ bool ReadMidiNotes(const QByteArray &data, std::vector<sMidiNote> &notes)
 	notes.erase(std::remove_if(notes.begin(), notes.end(),
 								[](const sMidiNote &note) { return note.start >= maxLengthInSeconds; }),
 		notes.end());
-	return !notes.empty();
+	if (notes.empty()) return midiReadNoNotes;
+	return damaged ? midiReadDamaged : midiReadOk;
+}
+
+double MidiFramePosition(double time, double framesPerSecond)
+{
+	const double position = time * framesPerSecond;
+	const double nearest = round(position);
+	return fabs(position - nearest) < 1e-6 ? nearest : position;
 }
 
 std::vector<float> SynthesizeMidiNotes(const std::vector<sMidiNote> &notes, int sampleRate)

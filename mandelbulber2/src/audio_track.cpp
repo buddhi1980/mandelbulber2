@@ -89,6 +89,7 @@ void cAudioTrack::Clear()
 
 	fftAudio.clear();
 	midiNotes.clear();
+	midiProblem.clear();
 
 	animation.clear();
 	maxFftArray = cAudioFFTData();
@@ -251,7 +252,21 @@ bool cAudioTrack::LoadMidi(const QString &filename)
 	emit loadingProgress(tr("Loading MIDI file"));
 	QApplication::processEvents();
 
-	if (ReadMidiNotes(file.readAll(), midiNotes))
+	const enumMidiReadResult result = ReadMidiNotes(file.readAll(), midiNotes);
+	switch (result)
+	{
+		case midiReadOk: break;
+		case midiReadDamaged:
+			midiProblem = tr("The MIDI file is damaged. Only the notes before the damage are used.");
+			break;
+		case midiReadNoNotes: midiProblem = tr("There are no notes in the MIDI file."); break;
+		case midiReadUnsupported:
+			midiProblem = tr("MIDI files of format 2 (independent patterns) are not supported.");
+			break;
+	}
+	if (!midiProblem.isEmpty()) WriteLogString(midiProblem, filename, 1);
+
+	if (!midiNotes.empty())
 	{
 		sampleRate = 44100;
 		rawAudio = SynthesizeMidiNotes(midiNotes, sampleRate);
@@ -266,7 +281,6 @@ bool cAudioTrack::LoadMidi(const QString &filename)
 	}
 	else
 	{
-		qCritical() << "cAudioTrack::LoadMidi(): no notes found in" << filename;
 		emit loadingFailed();
 	}
 	return true;
@@ -600,8 +614,8 @@ void cAudioTrack::calculateMidiAnimation()
 				: float(pow(2.0, (note.note - 127) / 12.0)); // relative to the highest note
 
 		// all frames in which the note is played, at least one; the highest note counts
-		const int first = int(note.start * framesPerSecond);
-		const int last = qMax(int(ceil(note.end * framesPerSecond)) - 1, first);
+		const int first = int(MidiFramePosition(note.start, framesPerSecond));
+		const int last = qMax(int(ceil(MidiFramePosition(note.end, framesPerSecond))) - 1, first);
 		for (int frame = first; frame <= last && frame < numberOfFrames; frame++)
 		{
 			animation[frame] = qMax(animation[frame], value);

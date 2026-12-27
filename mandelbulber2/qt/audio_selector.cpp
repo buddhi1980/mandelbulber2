@@ -42,6 +42,7 @@
 #include "src/animation_frames.hpp"
 #include "src/audio_track.h"
 #include "src/automated_widgets.hpp"
+#include "src/error_message.hpp"
 #include "src/initparameters.hpp"
 #include "src/keyframes.hpp"
 #include "src/synchronize_interface.hpp"
@@ -106,6 +107,11 @@ void cAudioSelector::slotLoadAudioFile()
 
 		connect(audio.get(), SIGNAL(loadingFinished()), this, SLOT(slotAudioLoaded()));
 		audio->LoadAudio(filename);
+		if (!audio->getMidiProblem().isEmpty())
+		{
+			cErrorMessage::showMessage(
+				filename + "\n" + audio->getMidiProblem(), cErrorMessage::warningMessage, this);
+		}
 	}
 }
 

@@ -204,6 +204,7 @@ void cAudioTrackCollection::LoadAllAudioFiles(
 {
 	QStringList listOfAllParameters = audioTracks.keys();
 	QStringList notLoadedFiles;
+	QStringList damagedFiles;
 
 	for (int i = 0; i < listOfAllParameters.length(); i++)
 	{
@@ -221,12 +222,19 @@ void cAudioTrackCollection::LoadAllAudioFiles(
 				params->Get<double>("keyframe_frames_per_second"));
 			audioTracks[listOfAllParameters[i]]->calculateFFT();
 
+			const QString midiProblem = audioTracks[listOfAllParameters[i]]->getMidiProblem();
 			// an enabled sound animation without its audio file would render without any effect
 			if (!audioTracks[listOfAllParameters[i]]->isLoaded()
 					&& params->Get<bool>(FullParameterName("enable", listOfAllParameters.at(i))))
 			{
 				notLoadedFiles.append(
 					params->Get<QString>(FullParameterName("soundfile", listOfAllParameters.at(i))));
+				if (!midiProblem.isEmpty()) notLoadedFiles.last().append("\n" + midiProblem);
+			}
+			else if (!midiProblem.isEmpty()
+							 && params->Get<bool>(FullParameterName("enable", listOfAllParameters.at(i))))
+			{
+				damagedFiles.append(filename + "\n" + midiProblem);
 			}
 		}
 	}
@@ -238,6 +246,11 @@ void cAudioTrackCollection::LoadAllAudioFiles(
 		cErrorMessage::showMessage(
 			QObject::tr("Can't load audio file for animation by sound!\n") + notLoadedFiles.join("\n"),
 			cErrorMessage::errorMessage);
+	}
+	if (reportMissingFiles && !damagedFiles.isEmpty() && !gNetRender->IsClient())
+	{
+		damagedFiles.removeDuplicates();
+		cErrorMessage::showMessage(damagedFiles.join("\n"), cErrorMessage::warningMessage);
 	}
 }
 

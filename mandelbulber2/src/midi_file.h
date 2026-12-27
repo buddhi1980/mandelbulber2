@@ -52,11 +52,23 @@ const int midiPercussionChannel = 10;
 
 bool IsMidiFile(const QByteArray &data);
 
-// Reads all notes sorted by the start time. Returns false when the data is not a valid MIDI file.
-bool ReadMidiNotes(const QByteArray &data, std::vector<sMidiNote> &notes);
+enum enumMidiReadResult
+{
+	midiReadOk,
+	midiReadDamaged,		 // the notes before the damage were read
+	midiReadNoNotes,		 // not a valid MIDI file or there are no notes
+	midiReadUnsupported, // format 2: independent patterns without a common time
+};
+
+// Reads all notes sorted by the start time.
+enumMidiReadResult ReadMidiNotes(const QByteArray &data, std::vector<sMidiNote> &notes);
 
 // Simple synthesizer (decaying sine waves, noise for percussion), which gives sound for the
 // playback, for the wave form and for the frequency spectrum
 std::vector<float> SynthesizeMidiNotes(const std::vector<sMidiNote> &notes, int sampleRate);
+
+// Position of a time on the axis of animation frames. Rounding errors are removed, so that a time
+// exactly at the start of a frame is not taken as a part of the previous frame.
+double MidiFramePosition(double time, double framesPerSecond);
 
 #endif /* MANDELBULBER2_SRC_MIDI_FILE_H_ */

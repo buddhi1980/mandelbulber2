@@ -186,7 +186,7 @@
             <item row="8" column="1">
              <widget class="MySpinBox" name="spinboxInt_animsound_midichannel">
               <property name="toolTip">
-               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;MIDI channel with the notes to use. With 0 all channels are used except the percussion (channel 10).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;MIDI channel with the notes to use. With 0 all channels are used except the percussion (channel 10). It has no effect for the synthesized sound.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
               </property>
               <property name="maximum">
                <number>16</number>
