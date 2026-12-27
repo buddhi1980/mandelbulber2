@@ -1399,6 +1399,15 @@ void Test::unusedFormulaParameters() const
 	fractal->at(1)->Set("formula", int(fractal::none));
 	QCOMPARE(FindUnusedFormulaParameters(*frames, par, fractal),
 		QStringList({"fractal1_IFS_scale", "fractal1_IFS_offset"}));
+
+	// a parameter used by a script is needed
+	par->SetScript("DE_factor", "fractal1_IFS_scale / 2");
+	QCOMPARE(
+		FindUnusedFormulaParameters(*frames, par, fractal), QStringList({"fractal1_IFS_offset"}));
+
+	// a formula which is animated can need them in another frame
+	QVERIFY(frames->AddAnimatedParameter("fractal1_formula", par, fractal));
+	QCOMPARE(FindUnusedFormulaParameters(*frames, par, fractal), QStringList());
 }
 
 void Test::animatedTextureFrames() const

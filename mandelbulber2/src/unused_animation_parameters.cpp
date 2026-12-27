@@ -34,6 +34,8 @@
 
 #include "unused_animation_parameters.h"
 
+#include <algorithm>
+
 #include <QFile>
 #include <QMessageBox>
 #include <QXmlStreamReader>
@@ -123,6 +125,13 @@ QStringList FindUnusedFormulaParameters(const cAnimationFrames &frames,
 	for (int slot = 0; slot < fractalParams->size(); slot++)
 	{
 		const QString containerName = QString("fractal%1").arg(slot);
+		// when the formula changes during the animation, another formula can need the parameters
+		if (std::any_of(parameters.begin(), parameters.end(),
+					[&containerName](const cAnimationFrames::sParameterDescription &parameter)
+					{
+						return parameter.containerName == containerName && parameter.parameterName == "formula";
+					}))
+			continue;
 		QStringList names;
 		bool namesRead = false;
 		for (const cAnimationFrames::sParameterDescription &parameter : parameters)
