@@ -107,10 +107,14 @@ private:
 	void RefreshReferenceImage();
 	void RefreshReferenceSkyImage();
 	void CalcReferenceNoise();
-	void RenderAndWait(cThumbnailWidget *previewWidget);
+	bool RenderAndWait(cThumbnailWidget *previewWidget);
 	void FinishPreparation();
 	void StorePreviousVersion(int index);
 	void RestorePreviousVersion(int index);
+	void StorePreviousActualVersion();
+	void RestorePreviousActualVersion();
+	void RenderNewVersion(int index);
+	void UpdateVersionsProgress();
 
 	void CreateParametersTreeInWidget(
 		cTreeStringList *tree, const QWidget *widget, int &level, int parentId);
@@ -160,6 +164,8 @@ private:
 	cTreeStringList parametersTree;
 	QList<sParameterVersion> listOfVersions;
 	QList<sParameterVersion> listOfPreviousVersions; // to restore versions canceled before rendering
+	sParameterVersion previousActualVersion;
+	QMap<QString, QString> previousActualListOfChangedParameters;
 	QList<int> numbersOfRepeats;
 	QList<bool> versionsDone;
 	QList<bool> keep;

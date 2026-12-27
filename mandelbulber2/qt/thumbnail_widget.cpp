@@ -152,7 +152,7 @@ void cThumbnailWidget::paintEvent(QPaintEvent *event)
 	}
 }
 
-void cThumbnailWidget::AssignParameters(std::shared_ptr<const cParameterContainer> _params,
+bool cThumbnailWidget::AssignParameters(std::shared_ptr<const cParameterContainer> _params,
 	std::shared_ptr<const cFractalContainer> _fractal, bool respectThumbnailsPreference)
 {
 	isFullyRendered = false;
@@ -215,9 +215,10 @@ void cThumbnailWidget::AssignParameters(std::shared_ptr<const cParameterContaine
 					// alloc image in case if samething wnat read it
 					image->ChangeSize(tWidth * oversample, tHeight * oversample, sImageOptional());
 					image->ClearImage();
+					hash.clear(); // the image doesn't belong to the previous parameters any more
 					emit signalZeroDistance();
 					emit signalFinished();
-					return;
+					return true;
 				}
 			}
 		}
@@ -298,12 +299,14 @@ void cThumbnailWidget::AssignParameters(std::shared_ptr<const cParameterContaine
 					timer->start(Random(360000) + 3000);
 				}
 			}
+			return true;
 		}
 	}
 	else
 	{
 		qCritical() << "Image not yet allocated!";
 	}
+	return false;
 }
 
 void cThumbnailWidget::slotRender()
@@ -375,7 +378,13 @@ void cThumbnailWidget::slotRender()
 		QObject::connect(renderJob, SIGNAL(fullyRendered(const QString &, const QString &)), this,
 			SLOT(slotFullyRendered()));
 		QObject::connect(thread, SIGNAL(finished()), thread, SLOT(deleteLater()));
-		connect(thread, &QThread::finished, this, &cThumbnailWidget::signalFinished);
+		const int jobId = ++lastJobId;
+		connect(thread, &QThread::finished, this,
+			[this, jobId]()
+			{
+				finishedJobId = jobId;
+				emit signalFinished();
+			});
 	}
 	else
 	{
@@ -386,14 +395,24 @@ void cThumbnailWidget::slotRender()
 bool cThumbnailWidget::CancelRender()
 {
 	stopRequest = true;
+	timer->stop();
+	isRendered = true;									// to not start rendering on paint event
+	if (!isFullyRendered) hash.clear(); // the same parameters can be assigned again
+	if (IsRenderJobRunning()) StopRenderJob(lastJobId);
 	if (!isRenderPending) return false;
 
-	timer->stop();
 	isRenderPending = false;
-	isRendered = true; // to not start rendering on paint event
-	hash.clear();			 // the same parameters can be assigned again
 	emit signalFinished();
 	return true;
+}
+
+void cThumbnailWidget::StopRenderJob(int jobId)
+{
+	// a later job must not be stopped by a repeated request
+	if (jobId != lastJobId || !IsRenderJobRunning()) return;
+	stopRequest = true;
+	// a render job which is just starting clears the stop request, so it has to be repeated
+	QTimer::singleShot(50, this, [this, jobId]() { StopRenderJob(jobId); });
 }
 
 void cThumbnailWidget::slotFullyRendered()
@@ -412,8 +431,9 @@ void cThumbnailWidget::slotFullyRendered()
 	lastRenderTime = renderingTimeTimer.nsecsElapsed() / 1e9;
 	params.reset();
 	fractal.reset();
-	emit thumbnailRendered();
+	// has to be set before the signal, because the receiver can assign new parameters
 	isFullyRendered = true;
+	emit thumbnailRendered();
 	// qDebug() << "fullyRendered";
 }
 

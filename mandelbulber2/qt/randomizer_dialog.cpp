@@ -38,7 +38,6 @@
 
 #include <QScreen>
 #include <QStyle>
-#include <QTimer>
 
 #include "ui_randomizer_dialog.h"
 
@@ -137,6 +136,7 @@ cRandomizerDialog::cRandomizerDialog(QWidget *parent)
 	gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::read);
 	*actualParams = *gPar;
 	*actualFractParams = *gParFractal;
+	StorePreviousActualVersion();
 
 	ui->previewwidget_actual->SetSize(previewWidth, previewHeight, qualityMultiplier);
 	ui->previewwidget_actual->DisableThumbnailCache();
@@ -262,6 +262,9 @@ void cRandomizerDialog::InitParameterContainers()
 	// initialize parameter containers
 	for (int i = 0; i < numberOfVersions; i++)
 	{
+		numbersOfRepeats[i] = 0;
+		versionsDone[i] = false;
+
 		if (!keep[i])
 		{
 			StorePreviousVersion(i);
@@ -285,8 +288,28 @@ void cRandomizerDialog::RestorePreviousVersion(int index)
 	listsOfChangedParameters[index] = previousListsOfChangedParameters[index];
 }
 
-void cRandomizerDialog::RenderAndWait(cThumbnailWidget *previewWidget)
+void cRandomizerDialog::StorePreviousActualVersion()
 {
+	// a preview which still waits for rendering shows an older version, which is already stored
+	if (ui->previewwidget_actual->IsRenderPending()) return;
+	*previousActualVersion.params = *actualParams;
+	*previousActualVersion.fractParams = *actualFractParams;
+	previousActualListOfChangedParameters = actualListOfChangedParameters;
+}
+
+void cRandomizerDialog::RestorePreviousActualVersion()
+{
+	*actualParams = *previousActualVersion.params;
+	*actualFractParams = *previousActualVersion.fractParams;
+	actualListOfChangedParameters = previousActualListOfChangedParameters;
+	ui->previewwidget_actual->setToolTip(CreateTooltipText(actualListOfChangedParameters));
+}
+
+// Returns false if the rendering was canceled before it started, so the widget still shows the
+// previous image.
+bool cRandomizerDialog::RenderAndWait(cThumbnailWidget *previewWidget)
+{
+	bool canceled = false;
 	blockClose = true;
 	if (!previewWidget->IsRendered() && !stopRequest)
 	{
@@ -297,9 +320,19 @@ void cRandomizerDialog::RenderAndWait(cThumbnailWidget *previewWidget)
 			QApplication::processEvents();
 			Wait(10);
 		}
-		if (stopRequest) previewWidget->CancelRender();
+	}
+	if (stopRequest)
+	{
+		// also needed when nothing was started above, because assigned parameters are rendered later
+		canceled = previewWidget->CancelRender();
+		while (previewWidget->IsRenderJobRunning())
+		{
+			QApplication::processEvents();
+			Wait(10);
+		}
 	}
 	blockClose = false;
+	return !canceled;
 }
 
 void cRandomizerDialog::FinishPreparation()
@@ -316,7 +349,7 @@ void cRandomizerDialog::RefreshReferenceImage()
 {
 	// refresh actual reference image
 	ui->previewwidget_actual->AssignParameters(actualParams, actualFractParams);
-	RenderAndWait(ui->previewwidget_actual);
+	if (!RenderAndWait(ui->previewwidget_actual)) RestorePreviousActualVersion();
 	ui->previewwidget_actual->update();
 }
 
@@ -358,7 +391,6 @@ void cRandomizerDialog::Randomize(enimRandomizeStrength strength)
 	if (numberOfRunningJobs > 0) return;
 
 	actualStrength = strength;
-	previousListOfChangedParameters = actualListOfChangedParameters;
 
 	gPar->Set("randomizer_only_floats", ui->checkBox_dont_randomize_booleans->isChecked());
 	gPar->Set("randomizer_dont_randomize_camera", ui->checkBox_dont_randomize_camera->isChecked());
@@ -384,6 +416,10 @@ void cRandomizerDialog::Randomize(enimRandomizeStrength strength)
 	FinishPreparation();
 	if (stopped) return;
 
+	// the versions below are based on the actual one. It can't be set earlier, because the versions
+	// from the previous randomizing stay when the preparation is stopped
+	previousListOfChangedParameters = actualListOfChangedParameters;
+
 	// update list of version which will be excluded from randomizing
 	UpdateKeepList();
 
@@ -394,27 +430,41 @@ void cRandomizerDialog::Randomize(enimRandomizeStrength strength)
 	for (int i = 0; i < numberOfVersions; i++)
 	{
 		// qDebug() << "Version " << i;
-
-		numbersOfRepeats[i] = 0;
-		versionsDone[i] = false;
-
-		if (!keep[i])
-		{
-			RandomizeParameters(strength, listOfVersions[i].params, listOfVersions[i].fractParams, i);
-
-			QString widgetName = QString("previewwidget_%1").arg(i + 1, 2, 10, QChar('0'));
-			// qDebug() << widgetName;
-			cThumbnailWidget *previewWidget = this->findChild<cThumbnailWidget *>(widgetName);
-			// qDebug() << previewWidget;
-
-			numberOfRunningJobs++;
-			// qDebug() << numberOfRunningJobs;
-			previewWidget->AssignParameters(
-				listOfVersions.at(i).params, listOfVersions.at(i).fractParams);
-			previewWidget->setToolTip(CreateTooltipText(listsOfChangedParameters[i]));
-			previewWidget->update();
-		}
+		if (!keep[i]) RenderNewVersion(i);
 	}
+}
+
+void cRandomizerDialog::RenderNewVersion(int index)
+{
+	QString widgetName = QString("previewwidget_%1").arg(index + 1, 2, 10, QChar('0'));
+	cThumbnailWidget *previewWidget = this->findChild<cThumbnailWidget *>(widgetName);
+
+	while (true)
+	{
+		*listOfVersions[index].params = *actualParams;
+		*listOfVersions[index].fractParams = *actualFractParams;
+		RandomizeParameters(
+			actualStrength, listOfVersions[index].params, listOfVersions[index].fractParams, index);
+
+		numberOfRunningJobs++;
+		if (previewWidget->AssignParameters(
+					listOfVersions.at(index).params, listOfVersions.at(index).fractParams))
+			break;
+
+		// Randomizing gave the parameters which are already shown. Nothing is rendered, so there will
+		// be no signal about the end of the job.
+		numberOfRunningJobs--;
+		if (numbersOfRepeats[index] >= 10)
+		{
+			versionsDone[index] = true;
+			UpdateVersionsProgress();
+			break;
+		}
+		numbersOfRepeats[index]++;
+	}
+
+	previewWidget->setToolTip(CreateTooltipText(listsOfChangedParameters[index]));
+	previewWidget->update();
 }
 
 void cRandomizerDialog::UpdateKeepList()
@@ -1022,10 +1072,14 @@ void cRandomizerDialog::slotClickedSelectButton()
 	QString numberString = buttonName.right(2);
 	int buttonNumber = numberString.toInt();
 
+	// the actual version is used by the reference images and by the clean up
+	if (preparing) return;
+
 	if (listOfVersions.count() > 0)
 	{
 		if (listOfVersions[buttonNumber - 1].params->GetCount() > 0)
 		{
+			StorePreviousActualVersion();
 			*actualParams = *listOfVersions.at(buttonNumber - 1).params;
 			*actualFractParams = *listOfVersions.at(buttonNumber - 1).fractParams;
 
@@ -1154,18 +1208,7 @@ void cRandomizerDialog::slotPreviewRendered()
 				numbersOfRepeats[previewNumber - 1] = numberOfRepeats;
 
 				StorePreviousVersion(previewNumber - 1);
-				*listOfVersions[previewNumber - 1].params = *actualParams;
-				*listOfVersions[previewNumber - 1].fractParams = *actualFractParams;
-
-				RandomizeParameters(actualStrength, listOfVersions[previewNumber - 1].params,
-					listOfVersions[previewNumber - 1].fractParams, previewNumber - 1);
-
-				numberOfRunningJobs++;
-
-				widget->AssignParameters(listOfVersions.at(previewNumber - 1).params,
-					listOfVersions.at(previewNumber - 1).fractParams);
-				widget->setToolTip(CreateTooltipText(listsOfChangedParameters[previewNumber - 1]));
-				widget->update();
+				RenderNewVersion(previewNumber - 1);
 			}
 			else
 			{
@@ -1178,6 +1221,11 @@ void cRandomizerDialog::slotPreviewRendered()
 		}
 	}
 
+	UpdateVersionsProgress();
+}
+
+void cRandomizerDialog::UpdateVersionsProgress()
+{
 	int doneCount = versionsDone.count(true);
 	double progress = double(doneCount) / (numberOfVersions - keepCount);
 	UpdateProgressBar(progress);
@@ -1197,19 +1245,14 @@ void cRandomizerDialog::slotDetectedZeroDistance()
 		numberOfRepeats++;
 		numbersOfRepeats[previewNumber - 1] = numberOfRepeats;
 
-		StorePreviousVersion(previewNumber - 1);
-		*listOfVersions[previewNumber - 1].params = *actualParams;
-		*listOfVersions[previewNumber - 1].fractParams = *actualFractParams;
-
-		RandomizeParameters(actualStrength, listOfVersions[previewNumber - 1].params,
-			listOfVersions[previewNumber - 1].fractParams, previewNumber - 1);
-
-		numberOfRunningJobs++;
-
-		widget->AssignParameters(listOfVersions.at(previewNumber - 1).params,
-			listOfVersions.at(previewNumber - 1).fractParams);
+		// the rejected version was not rendered, so it is not stored as the previous one
+		RenderNewVersion(previewNumber - 1);
+	}
+	else
+	{
+		// no usable version was found, the widget still shows the previous one
+		RestorePreviousVersion(previewNumber - 1);
 		widget->setToolTip(CreateTooltipText(listsOfChangedParameters[previewNumber - 1]));
-		widget->update();
 	}
 }
 
@@ -1250,10 +1293,11 @@ void cRandomizerDialog::slotClickedResetButton()
 {
 	if (stopRequest || preparing) return;
 	preparing = true;
+	StorePreviousActualVersion();
 	*actualParams = *gPar;
 	*actualFractParams = *gParFractal;
-	RefreshReferenceImage();
 	actualListOfChangedParameters.clear();
+	RefreshReferenceImage();
 	FinishPreparation();
 }
 
@@ -1372,6 +1416,8 @@ void cRandomizerDialog::slotCleanUp()
 
 	*actualParams = *actualParamsCleaned;
 	*actualFractParams = *actualFractParamsCleaned;
+	// the cleaned version looks the same, so it is kept also when its rendering is stopped
+	StorePreviousActualVersion();
 
 	// refresh actual reference image
 	RefreshReferenceImage();
@@ -1430,7 +1476,8 @@ void cRandomizerDialog::slotClickedStopButton()
 void cRandomizerDialog::slotPreviewFinished()
 {
 	numberOfRunningJobs--;
-	if (numberOfRunningJobs == 0)
+	// the preparation has to see the stop request, so it is cleared by FinishPreparation()
+	if (numberOfRunningJobs == 0 && !preparing)
 	{
 		if (stopRequest)
 		{
@@ -1442,7 +1489,11 @@ void cRandomizerDialog::slotPreviewFinished()
 
 void cRandomizerDialog::StopAll()
 {
-	if (numberOfRunningJobs == 0 && !preparing) return; // nothing to stop
+	// The preview of the selected version isn't counted as a running job. During the preparation it
+	// is stopped by RenderAndWait().
+	if (!preparing && ui->previewwidget_actual->CancelRender()) RestorePreviousActualVersion();
+
+	if (numberOfRunningJobs == 0 && !preparing) return; // nothing more to stop
 
 	stopRequest = true;
 
@@ -1459,7 +1510,4 @@ void cRandomizerDialog::StopAll()
 			previewWidget->setToolTip(CreateTooltipText(listsOfChangedParameters[i]));
 		}
 	}
-
-	// a render job which is just starting clears the stop request, so it has to be repeated
-	if (numberOfRunningJobs > 0) QTimer::singleShot(50, this, &cRandomizerDialog::StopAll);
 }

@@ -100,9 +100,12 @@ changed parameters (`CreateTooltipText`), which is how the clean-up step knows w
 **Stop** (`StopAll`): previews wait for their turn (`cThumbnailWidget::slotRender` tries again later when
 the GPU or the CPU is busy), so stopping the running jobs is not enough. `cThumbnailWidget::CancelRender()`
 also drops a rendering that didn't start yet, and the dialog puts back the parameters which belong to
-the image that is still shown (`RestorePreviousVersion`). The reference images and the clean-up render in
-`RenderAndWait`, which ends on a stop, because a stopped preview never becomes `IsRendered()`. The stop
-request is repeated until all jobs end, because a starting render job clears it.
+the image that is still shown (`RestorePreviousVersion`, for the large preview
+`RestorePreviousActualVersion`). The reference images and the clean-up render in
+`RenderAndWait`, which ends on a stop, because a stopped preview never becomes `IsRendered()`. The
+widget repeats the stop request until its render job ends, because a starting job clears it. The
+request belongs to the id of the job, so it never stops a later one. `AssignParameters()` returns
+false for unchanged parameters: they are not rendered, so they don't count as a running job.
 
 ## Image save dialog — `qt/image_save_dialog.*` (`cImageSaveDialog`)
 
