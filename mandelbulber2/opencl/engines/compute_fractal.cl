@@ -340,7 +340,9 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 				{
 					out.maxiter = false;
 					if (length(z - lastZ) / aux.r < 0.1f / fractDataArray[sequence].bailout) break;
-					if (length(z - lastLastZ) / aux.r < 0.1f / fractDataArray[sequence].bailout) break;
+					// lastLastZ has no value of the orbit before the second iteration
+					if (i > 0 && length(z - lastLastZ) / aux.r < 0.1f / fractDataArray[sequence].bailout)
+						break;
 				}
 			}
 			else if (mode == calcModeDeltaDE2)
