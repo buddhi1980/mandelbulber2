@@ -235,6 +235,7 @@ riemannSphereMsltoe,"Riemann - Sphere Msltoe",deltaDEType,logarithmicDEFunction,
 riemannSphereMsltoeM3d,"Riemann - Sphere Msltoe M3D",deltaDEType,logarithmicDEFunction,cpixelDisabledByDefault,1.5,analyticFunctionNone,coloringFunctionDefault
 riemannSphereMsltoeV1,"Riemann - Sphere Msltoe V1",analyticDEType,logarithmicDEFunction,cpixelDisabledByDefault,10.0,analyticFunctionLogarithmic,coloringFunctionDefault
 riemannSphereMsltoeV2,"Riemann - Sphere Msltoe V2",analyticDEType,logarithmicDEFunction,cpixelDisabledByDefault,10.0,analyticFunctionLogarithmic,coloringFunctionDefault
+romanesco,"Romanesco",analyticDEType,customDEFunction,cpixelDisabledByDefault,100.0,analyticFunctionCustomDE,coloringFunctionABox
 scatorPower2,"Scator Power 2",analyticDEType,customDEFunction,cpixelEnabledByDefault,100.0,analyticFunctionCustomDE,coloringFunctionDefault
 scatorPower2Imaginary,"Scator Power 2 Imaginary: Ix",deltaDEType,logarithmicDEFunction,cpixelEnabledByDefault,10.0,analyticFunctionNone,coloringFunctionDefault
 scatorPower2Real,"Scator Power 2 Real: Hun",deltaDEType,logarithmicDEFunction,cpixelEnabledByDefault,10.0,analyticFunctionNone,coloringFunctionDefault

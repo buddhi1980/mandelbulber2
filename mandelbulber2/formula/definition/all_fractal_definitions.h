@@ -488,5 +488,6 @@ FRACTAL_CLASS(cFractalChiralSeedPod)
 FRACTAL_CLASS(cFractalQuasicrystalChambers)
 FRACTAL_CLASS(cFractalChebyshevChambers)
 FRACTAL_CLASS(cFractalCapsuleRelief)
+FRACTAL_CLASS(cFractalRomanesco)
 
 #endif /* MANDELBULBER2_FORMULA_DEFINITION_ALL_FRACTAL_DEFINITIONS_H_ */
