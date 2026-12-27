@@ -485,6 +485,22 @@ cHybridFractalSequences::sSequence cHybridFractalSequences::CreateSequence(sSequ
 	{
 		seq.DEType = fractal::analyticDEType;
 
+		// A formula which gets no turn has no influence on the distance estimation. The rest of the
+		// table is needed for the distance only in the iteration threshold mode.
+		const int usedLength = generalPar->Get<bool>("iteration_threshold_mode")
+														 ? seq.tableLength
+														 : qBound(1, seq.formulaMaxiter, seq.tableLength);
+		std::vector<bool> isUsed(numberOfFormulas, false);
+		bool anyUsed = false;
+		for (int i = 0; i < usedLength; i++)
+		{
+			const int f = seq.seqence[i];
+			if (f < 0 || fractalsMap[formulaIndices[f]].formula == fractal::none) continue;
+			isUsed[f] = true;
+			anyUsed = true;
+		}
+		if (!anyUsed) isUsed.assign(numberOfFormulas, true);
+
 		if (fractal::enumDEFunctionType(generalPar->Get<int>("delta_DE_function"))
 				== fractal::preferredDEFunction)
 		{
@@ -497,6 +513,8 @@ cHybridFractalSequences::sSequence cHybridFractalSequences::CreateSequence(sSequ
 
 			for (int f = 0; f < numberOfFormulas; f++)
 			{
+				if (!isUsed[f]) continue;
+
 				fractal::enumFractalFormula formula = fractalsMap[formulaIndices[f]].formula;
 				int index = GetIndexOnFractalList(formula);
 
@@ -550,6 +568,8 @@ cHybridFractalSequences::sSequence cHybridFractalSequences::CreateSequence(sSequ
 			// if any fractal is delta DE type, then whole sequence is delta DE
 			for (int f = 0; f < numberOfFormulas; f++)
 			{
+				if (!isUsed[f]) continue;
+
 				if (formulaDEMap[formulaIndices[f]].type == fractal::deltaDEType)
 				{
 					seq.DEType = fractal::deltaDEType;

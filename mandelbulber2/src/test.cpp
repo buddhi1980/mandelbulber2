@@ -504,6 +504,11 @@ void Test::netRenderFileNameTraversal() const
 
 void Test::customFormulaDistanceEstimation() const
 {
+	// hybrid with a formula which is never used, see test_unused_formula.cpp
+	void TestUnusedFormula();
+	TestUnusedFormula();
+	if (QTest::currentTestFailed()) return;
+
 #ifndef USE_OPENCL
 	QSKIP("Custom formulas need OpenCL.");
 #endif
