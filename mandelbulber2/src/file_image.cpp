@@ -59,6 +59,7 @@
 #include <QMap>
 #include <QStringList>
 #include <QVector>
+#include <exception>
 #include <limits>
 #include <memory>
 #include "common_math.h"
@@ -2503,14 +2504,24 @@ void ImageFileSaveEXR::SaveEXR(QString filename, std::shared_ptr<cImage> image,
 			i.key().toStdString().c_str(), Imf::StringAttribute(i.value().toStdString().c_str()));
 	}
 
-	Imf::OutputFile file(filename.toStdString().c_str(), header);
-	file.setFrameBuffer(frameBuffer);
-
-	for (uint64_t r = 0; r < height; r += SAVE_CHUNK_SIZE)
+	// the library reports errors as exceptions, for example when the folder does not exist
+	try
 	{
-		uint64_t currentChunkSize = std::min(height - r, SAVE_CHUNK_SIZE);
-		file.writePixels(currentChunkSize);
-		emit updateProgressAndStatus(getJobName(), QString("Saving all channels"), 1.0 * r / height);
+		Imf::OutputFile file(filename.toStdString().c_str(), header);
+		file.setFrameBuffer(frameBuffer);
+
+		for (uint64_t r = 0; r < height; r += SAVE_CHUNK_SIZE)
+		{
+			uint64_t currentChunkSize = std::min(height - r, SAVE_CHUNK_SIZE);
+			file.writePixels(currentChunkSize);
+			emit updateProgressAndStatus(getJobName(), QString("Saving all channels"), 1.0 * r / height);
+		}
+	}
+	catch (const std::exception &e)
+	{
+		cErrorMessage::showMessage(QObject::tr("Can't save image to EXR file!\n") + filename + "\n"
+																 + QString::fromLocal8Bit(e.what()),
+			cErrorMessage::errorMessage);
 	}
 }
 
@@ -2605,6 +2616,8 @@ bool ImageFileSaveTIFF::SaveTIFF(QString filenameInput, std::shared_ptr<cImage> 
 	if (!tiff)
 	{
 		qCritical() << "SaveTiff() cannot open file";
+		cErrorMessage::showMessage(
+			QObject::tr("Can't save image to TIFF file!\n") + filenameInput, cErrorMessage::errorMessage);
 		return false;
 	}
 
