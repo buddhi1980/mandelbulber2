@@ -36,7 +36,6 @@
 
 #include <memory>
 
-#include <QTemporaryDir>
 #include <QTextStream>
 
 #include "animation_flight.hpp"
@@ -72,6 +71,8 @@
 #include "texture.hpp"
 #include "unused_animation_parameters.h"
 #include "write_log.hpp"
+
+#include <QTemporaryDir>
 
 QString Test::testFolder()
 {
@@ -714,6 +715,100 @@ void Test::testKeyframeWrapper() const
 	{
 		testKeyframe();
 	}
+}
+
+void Test::unusedFormulaParameters() const
+{
+	if (IsBenchmarking()) return;
+	// parameters of a formula which was replaced by another one (issue #939)
+	auto par = std::make_shared<cParameterContainer>();
+	auto fractal = std::make_shared<cFractalContainer>();
+	auto frames = std::make_shared<cAnimationFrames>();
+	par->SetContainerName("main");
+	InitParams(par);
+	fractal->ensureCapacity(1);
+	for (int i = 0; i < fractal->size(); i++)
+	{
+		fractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+		InitFractalParams(fractal->at(i));
+	}
+	fractal->at(0)->Set("formula", int(fractal::mandelbulb));
+	fractal->at(1)->Set("formula", int(fractal::kaleidoscopicIfs));
+	for (const char *name :
+		{"main_camera", "fractal0_power", "fractal0_alpha_angle_offset", "fractal1_IFS_scale",
+			"fractal1_IFS_offset", "fractal0_formula_weight", "fractal1_formula_stop_iteration"})
+	{
+		QVERIFY2(frames->AddAnimatedParameter(name, par, fractal), name);
+	}
+
+	QCOMPARE(FindUnusedFormulaParameters(*frames, par, fractal), QStringList());
+	fractal->at(0)->Set("formula", int(fractal::boxFoldBulbPow2));
+	QCOMPARE(FindUnusedFormulaParameters(*frames, par, fractal),
+		QStringList({"fractal0_power", "fractal0_alpha_angle_offset"}));
+	fractal->at(0)->Set("formula", int(fractal::custom));
+	fractal->at(1)->Set("formula", int(fractal::none));
+	QCOMPARE(FindUnusedFormulaParameters(*frames, par, fractal),
+		QStringList({"fractal1_IFS_scale", "fractal1_IFS_offset"}));
+
+	// a parameter used by a script is needed
+	par->SetScript("DE_factor", "fractal1_IFS_scale / 2");
+	QCOMPARE(
+		FindUnusedFormulaParameters(*frames, par, fractal), QStringList({"fractal1_IFS_offset"}));
+
+	// a missing, damaged or empty file of a formula doesn't tell which parameters are unused
+	QTemporaryDir folder;
+	const QString panel = folder.filePath("formula.ui");
+	const QString code = folder.filePath("formula.cl");
+	const auto write = [](const QString &fileName, const QByteArray &text)
+	{
+		QFile file(fileName);
+		if (file.open(QIODevice::WriteOnly)) file.write(text);
+	};
+	QStringList names;
+	const auto isKnown = [&]() { return FindUsedParameters(panel, code, fractal->at(0), names); };
+	const QByteArray normalPanel = "<ui><widget name=\"spinbox_power\"/></ui>";
+	write(code, "z *= fractal->transformCommon.scaleA1;");
+	QVERIFY(!isKnown());
+	for (const char *text :
+		{"", "<ui/>", "<ui><widget name=\"label_2\"/></ui>", "<ui><widget name=\"spinbox_power\">"})
+	{
+		write(panel, text);
+		QVERIFY2(!isKnown(), text);
+	}
+	write(panel, normalPanel);
+	QVERIFY(isKnown());
+	names.sort();
+	QCOMPARE(names, QStringList({"power", "transf_scaleA_1"}));
+	write(code, "");
+	QVERIFY(!isKnown());
+
+	// the files of the program are understood, two formulas have no OpenCL code
+	QStringList unknown;
+	for (const cAbstractFractal *item : newFractalList)
+	{
+		if (item->getInternalId() == fractal::none || item->getInternalId() == fractal::custom)
+			continue;
+		if (!FindUsedParameters(QString::fromStdString(item->getUiFilename()),
+					QString::fromStdString(item->getOpenCLFilename()), fractal->at(0), names))
+			unknown.append(QString::fromStdString(item->getInternalName()));
+	}
+	unknown.sort();
+	QCOMPARE(unknown, QStringList({"chebyshev_bulb", "dual_power_mandelbox"}));
+
+	// ABox Smooth uses this parameter, although it isn't in its panel
+	fractal->at(1)->Set("formula", int(fractal::aboxSmooth));
+	QVERIFY(frames->AddAnimatedParameter("fractal1_transf_scaleA_1", par, fractal));
+	QCOMPARE(
+		FindUnusedFormulaParameters(*frames, par, fractal), QStringList({"fractal1_IFS_offset"}));
+
+	// a formula which is animated or has a script can need them in another frame
+	fractal->at(1)->SetScript("formula", "1 + 1");
+	QCOMPARE(FindUnusedFormulaParameters(*frames, par, fractal), QStringList());
+	fractal->at(1)->SetScript("formula", "");
+	QCOMPARE(
+		FindUnusedFormulaParameters(*frames, par, fractal), QStringList({"fractal1_IFS_offset"}));
+	QVERIFY(frames->AddAnimatedParameter("fractal1_formula", par, fractal));
+	QCOMPARE(FindUnusedFormulaParameters(*frames, par, fractal), QStringList());
 }
 
 void Test::testKeyframe() const
@@ -1366,100 +1461,6 @@ void Test::ensureFileExtension() const
 	QCOMPARE(EnsureFileExtension("my.ply.d/mesh", "ply"), QString("my.ply.d/mesh.ply"));
 	QCOMPARE(EnsureFileExtension("mesh_ply", "ply"), QString("mesh_ply.ply"));
 	QCOMPARE(EnsureFileExtension("", "ply"), QString(""));
-}
-
-void Test::unusedFormulaParameters() const
-{
-	if (IsBenchmarking()) return;
-	// parameters of a formula which was replaced by another one (issue #939)
-	auto par = std::make_shared<cParameterContainer>();
-	auto fractal = std::make_shared<cFractalContainer>();
-	auto frames = std::make_shared<cAnimationFrames>();
-	par->SetContainerName("main");
-	InitParams(par);
-	fractal->ensureCapacity(1);
-	for (int i = 0; i < fractal->size(); i++)
-	{
-		fractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
-		InitFractalParams(fractal->at(i));
-	}
-	fractal->at(0)->Set("formula", int(fractal::mandelbulb));
-	fractal->at(1)->Set("formula", int(fractal::kaleidoscopicIfs));
-	for (const char *name :
-		{"main_camera", "fractal0_power", "fractal0_alpha_angle_offset", "fractal1_IFS_scale",
-			"fractal1_IFS_offset", "fractal0_formula_weight", "fractal1_formula_stop_iteration"})
-	{
-		QVERIFY2(frames->AddAnimatedParameter(name, par, fractal), name);
-	}
-
-	QCOMPARE(FindUnusedFormulaParameters(*frames, par, fractal), QStringList());
-	fractal->at(0)->Set("formula", int(fractal::boxFoldBulbPow2));
-	QCOMPARE(FindUnusedFormulaParameters(*frames, par, fractal),
-		QStringList({"fractal0_power", "fractal0_alpha_angle_offset"}));
-	fractal->at(0)->Set("formula", int(fractal::custom));
-	fractal->at(1)->Set("formula", int(fractal::none));
-	QCOMPARE(FindUnusedFormulaParameters(*frames, par, fractal),
-		QStringList({"fractal1_IFS_scale", "fractal1_IFS_offset"}));
-
-	// a parameter used by a script is needed
-	par->SetScript("DE_factor", "fractal1_IFS_scale / 2");
-	QCOMPARE(
-		FindUnusedFormulaParameters(*frames, par, fractal), QStringList({"fractal1_IFS_offset"}));
-
-	// a missing, damaged or empty file of a formula doesn't tell which parameters are unused
-	QTemporaryDir folder;
-	const QString panel = folder.filePath("formula.ui");
-	const QString code = folder.filePath("formula.cl");
-	const auto write = [](const QString &fileName, const QByteArray &text)
-	{
-		QFile file(fileName);
-		if (file.open(QIODevice::WriteOnly)) file.write(text);
-	};
-	QStringList names;
-	const auto isKnown = [&]() { return FindUsedParameters(panel, code, fractal->at(0), names); };
-	const QByteArray normalPanel = "<ui><widget name=\"spinbox_power\"/></ui>";
-	write(code, "z *= fractal->transformCommon.scaleA1;");
-	QVERIFY(!isKnown());
-	for (const char *text :
-		{"", "<ui/>", "<ui><widget name=\"label_2\"/></ui>", "<ui><widget name=\"spinbox_power\">"})
-	{
-		write(panel, text);
-		QVERIFY2(!isKnown(), text);
-	}
-	write(panel, normalPanel);
-	QVERIFY(isKnown());
-	names.sort();
-	QCOMPARE(names, QStringList({"power", "transf_scaleA_1"}));
-	write(code, "");
-	QVERIFY(!isKnown());
-
-	// the files of the program are understood, two formulas have no OpenCL code
-	QStringList unknown;
-	for (const cAbstractFractal *item : newFractalList)
-	{
-		if (item->getInternalId() == fractal::none || item->getInternalId() == fractal::custom)
-			continue;
-		if (!FindUsedParameters(QString::fromStdString(item->getUiFilename()),
-					QString::fromStdString(item->getOpenCLFilename()), fractal->at(0), names))
-			unknown.append(QString::fromStdString(item->getInternalName()));
-	}
-	unknown.sort();
-	QCOMPARE(unknown, QStringList({"chebyshev_bulb", "dual_power_mandelbox"}));
-
-	// ABox Smooth uses this parameter, although it isn't in its panel
-	fractal->at(1)->Set("formula", int(fractal::aboxSmooth));
-	QVERIFY(frames->AddAnimatedParameter("fractal1_transf_scaleA_1", par, fractal));
-	QCOMPARE(
-		FindUnusedFormulaParameters(*frames, par, fractal), QStringList({"fractal1_IFS_offset"}));
-
-	// a formula which is animated or has a script can need them in another frame
-	fractal->at(1)->SetScript("formula", "1 + 1");
-	QCOMPARE(FindUnusedFormulaParameters(*frames, par, fractal), QStringList());
-	fractal->at(1)->SetScript("formula", "");
-	QCOMPARE(
-		FindUnusedFormulaParameters(*frames, par, fractal), QStringList({"fractal1_IFS_offset"}));
-	QVERIFY(frames->AddAnimatedParameter("fractal1_formula", par, fractal));
-	QCOMPARE(FindUnusedFormulaParameters(*frames, par, fractal), QStringList());
 }
 
 void Test::animatedTextureFrames() const
