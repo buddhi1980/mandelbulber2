@@ -513,6 +513,8 @@ void Test::testFlightWrapper() const
 	}
 	else
 	{
+		extern void TestFlightKeyframeValues(); // in test_flight_keyframe_values.cpp
+		TestFlightKeyframeValues();
 		testFlight();
 	}
 }
