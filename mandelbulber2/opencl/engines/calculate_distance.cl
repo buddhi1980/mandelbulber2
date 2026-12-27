@@ -89,12 +89,14 @@ float CalcDistThresh(float3 point, __constant sClInConstants *consts)
 
 // When the camera lies exactly on the surface, all rays would stop at the camera and the image
 // would have only one color. The default minimum view distance (1e-15) should prevent this, but it
-// is too small for float, so the ray leaves the camera with a step which float can represent.
+// is too small for float, so the ray leaves the camera with a step which float can represent. The
+// step is 100 times the smallest distance threshold (1e-6). With a shorter one, rays at a flat angle
+// to the surface would still be closer to it than the threshold.
 float SkipCameraPoint(
 	float distance, float3 point, float distThresh, __constant sClInConstants *consts)
 {
-	const float minimum = max(1e-5f, length(consts->params.camera) * 2e-6f);
-	if (distance < distThresh && length(point - consts->params.camera) < 0.01f * minimum)
+	const float minimum = max(1e-4f, length(consts->params.camera) * 2e-5f);
+	if (distance < distThresh && length(point - consts->params.camera) < 0.001f * minimum)
 		return max(distance, minimum);
 	return distance;
 }
