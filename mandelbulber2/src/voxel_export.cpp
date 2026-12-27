@@ -178,8 +178,8 @@ void cVoxelExport::ProcessVolume()
 
 #endif // USE_OPENCL
 
-	bool layerFailed = false;
-	for (long long z = 0; z < l; z++)
+	bool layerFailed = !PrepareFolder();
+	for (long long z = 0; z < l && !layerFailed; z++)
 	{
 		const QString statusText =
 			" - " + tr("Processing layer %1 of %2").arg(QString::number(z + 1), QString::number(l));
@@ -277,11 +277,7 @@ void cVoxelExport::ProcessVolume()
 		} // if not openClEnabled
 
 		if (stop) break;
-		if (!StoreLayer(z))
-		{
-			layerFailed = true;
-			break;
-		}
+		layerFailed = !StoreLayer(z);
 	}
 
 #ifdef USE_OPENCL
@@ -292,7 +288,9 @@ void cVoxelExport::ProcessVolume()
 	}
 #endif // USE_OPENCL
 
+	if (!stop && !layerFailed) layerFailed = !MoveLayersFromTemporaryFolder();
 	completed = !stop && !layerFailed;
+
 	QString statusText;
 	if (stop)
 		statusText = tr("Voxel Export finished - Cancelled export");
@@ -302,6 +300,44 @@ void cVoxelExport::ProcessVolume()
 		statusText = tr("Voxel Export finished - Processed %1 layers").arg(QString::number(l));
 	emit updateProgressAndStatus(statusText, progressText.getText(1.0), 1.0);
 	emit finished();
+}
+
+QStringList cVoxelExport::FindLayers(const QDir &folder)
+{
+	return folder.entryList({"layer_?????.png"}, QDir::Files, QDir::Name);
+}
+
+// Older slices stay untouched until all new ones are ready, because a stopped export would leave a
+// mixture of two different volumes in the folder
+bool cVoxelExport::PrepareFolder()
+{
+	finalFolder = folder;
+	if (FindLayers(folder).isEmpty()) return true;
+	temporaryFolder.reset(new QTemporaryDir(folder.absoluteFilePath("unfinished_XXXXXX")));
+	if (!temporaryFolder->isValid()) return false;
+	folder = QDir(temporaryFolder->path());
+	return true;
+}
+
+bool cVoxelExport::MoveLayersFromTemporaryFolder()
+{
+	if (!temporaryFolder) return true;
+	const QStringList newLayers = FindLayers(folder);
+	const QStringList oldLayers = FindLayers(finalFolder);
+	for (const QString &name : newLayers)
+	{
+		const QString destination = finalFolder.absoluteFilePath(name);
+		if ((QFile::exists(destination) && !QFile::remove(destination))
+				|| !QFile::rename(folder.absoluteFilePath(name), destination))
+		{
+			qCritical() << "Cannot write to file " << destination;
+			temporaryFolder->setAutoRemove(false); // the rest of the new slices is still there
+			return false;
+		}
+	}
+	if (oldLayers.size() > newLayers.size())
+		qWarning() << "The folder has older slices with higher numbers:" << finalFolder.absolutePath();
+	return true;
 }
 
 bool cVoxelExport::StoreLayer(int z) const
