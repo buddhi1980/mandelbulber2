@@ -273,9 +273,10 @@ void cHybridFractalSequences::CollectSequenceData(
 		}
 
 		fractal::enumDEFunctionType deFunctionType = formulaDEMap[objectId].functionType;
-		if (formula == fractal::custom)
+		if (formula == fractal::custom && !isHybrid)
 		{
-			// the function selected in the settings of the rendering engine has priority (issue #1193)
+			// the function selected in the settings of the rendering engine has priority (issue #1193),
+			// in a hybrid it doesn't tell which formula it belongs to
 			const auto selectedDEFunction =
 				fractal::enumDEFunctionType(generalPar->Get<int>("delta_DE_function"));
 			if (selectedDEFunction != fractal::preferredDEFunction) deFunctionType = selectedDEFunction;

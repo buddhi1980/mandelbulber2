@@ -80,6 +80,7 @@ private slots:
 	void netRenderFileDestination() const;
 	void netRenderFileNameTraversal() const;
 	void customFormulaDistanceEstimation() const;
+	void customFormulaKleinianBailout() const;
 	void netRenderLineDataSize() const;
 	void testFlightWrapper() const;
 	void testMorphSplineEnds() const;

@@ -1433,6 +1433,51 @@ void Test::ensureFileExtension() const
 	QCOMPARE(EnsureFileExtension("", "ply"), QString(""));
 }
 
+void Test::customFormulaKleinianBailout() const
+{
+#ifndef USE_OPENCL
+	QSKIP("Custom formulas need OpenCL.");
+#endif
+	// the selected DE function belongs to a custom formula, but not to one in a hybrid (issue #1193)
+	std::shared_ptr<cParameterContainer> par(new cParameterContainer());
+	par->SetContainerName("main");
+	InitParams(par);
+	par->Set("delta_DE_function", int(fractal::pseudoKleinianDEFunction));
+	std::shared_ptr<cFractalContainer> parFractal(new cFractalContainer());
+	parFractal->ensureCapacity(2);
+	for (int i = 0; i < 2; i++)
+	{
+		parFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+		InitFractalParams(parFractal->at(i));
+	}
+	parFractal->at(0)->Set("formula", int(fractal::custom));
+	parFractal->at(1)->Set("formula", int(fractal::pseudoKleinian));
+	for (int i = 1; i <= 3; i++)
+		InitNodeParams(i, par);
+
+	for (bool hybrid : {false, true})
+	{
+		const QString node("node %1,%1,%2,%3,%4,%1");
+		par->Set("node_0001_definition", node.arg(1).arg(int(enumNodeType::fractal)).arg(0).arg(1));
+		if (hybrid)
+		{
+			par->Set("node_0001_definition", node.arg(1).arg(int(enumNodeType::hybrid)).arg(0).arg(-1));
+			par->Set("node_0002_definition", node.arg(2).arg(int(enumNodeType::fractal)).arg(1).arg(1));
+			par->Set("node_0003_definition", node.arg(3).arg(int(enumNodeType::fractal)).arg(1).arg(2));
+		}
+		cObjectsTree tree;
+		tree.CreateNodeDataFromParameters(par);
+		std::vector<cObjectsTree::sNodeDataForRendering> nodes = tree.GetNodeDataListForRendering();
+		cHybridFractalSequences sequences;
+		sequences.CreateSequences(par, parFractal, nodes);
+		QCOMPARE(sequences.GetNumberOfSequences(), 1);
+		const cHybridFractalSequences::sSequence *sequence = sequences.GetSequence(0);
+		QCOMPARE(sequence->isHybrid, hybrid);
+		QCOMPARE(sequence->fractData[0].useAdditionalBailoutCond, !hybrid);
+		if (hybrid) QVERIFY(sequence->fractData[1].useAdditionalBailoutCond);
+	}
+}
+
 void Test::animatedTextureFrames() const
 {
 	// speed of animated textures (issue #704): 1.0 keeps the animation frame number, with or
