@@ -152,10 +152,12 @@ void MeshFileSavePLY::SavePLY()
 		}
 		else
 		{
+			// as many digits as needed to read the same value back, like in the binary format
+			const int digits = QLocale::FloatingPointShortest;
 			oT << QString("%1 %2 %3")
-							.arg(meshData.vertices->at(i * 3))
-							.arg(meshData.vertices->at(i * 3 + 1))
-							.arg(meshData.vertices->at(i * 3 + 2))
+							.arg(meshData.vertices->at(i * 3), 0, 'g', digits)
+							.arg(meshData.vertices->at(i * 3 + 1), 0, 'g', digits)
+							.arg(meshData.vertices->at(i * 3 + 2), 0, 'g', digits)
 							.toLatin1();
 			oT << QString(" %1 %2").arg(meshData.colorIndices->at(i).R).arg(alpha).toLatin1();
 		}
