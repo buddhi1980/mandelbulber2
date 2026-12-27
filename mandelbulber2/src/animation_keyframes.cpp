@@ -759,11 +759,11 @@ std::shared_ptr<cRenderJob> cKeyframeAnimation::PrepareRenderJob(bool *stopReque
 		SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)));
 	connect(renderJob.get(), SIGNAL(updateStatistics(cStatistics)), this,
 		SIGNAL(updateStatistics(cStatistics)));
-	if (!systemData.noGui)
+	if (!systemData.noGui && imageWidget)
 	{
-		connect(renderJob.get(), SIGNAL(updateImage()), mainInterface->renderedImage, SLOT(update()));
-		connect(renderJob.get(), SIGNAL(sendRenderedTilesList(QList<sRenderedTileData>)),
-			mainInterface->renderedImage, SLOT(showRenderedTilesList(QList<sRenderedTileData>)));
+		connect(renderJob.get(), SIGNAL(updateImage()), imageWidget, SLOT(update()));
+		connect(renderJob.get(), SIGNAL(sendRenderedTilesList(QList<sRenderedTileData>)), imageWidget,
+			SLOT(showRenderedTilesList(QList<sRenderedTileData>)));
 	}
 	return renderJob;
 }
@@ -801,7 +801,7 @@ void cKeyframeAnimation::InitFrameMarkers(const sFrameRanges &frameRanges)
 void cKeyframeAnimation::VerifyAnimation(bool *stopRequest)
 {
 	// checking for collisions
-	if (!systemData.noGui && image->IsMainImage() && !gNetRender->IsClient())
+	if (mainInterface && !systemData.noGui && image->IsMainImage() && !gNetRender->IsClient())
 	{
 		if (params->Get<bool>("keyframe_auto_validate"))
 		{
@@ -889,7 +889,7 @@ bool cKeyframeAnimation::AllFramesAlreadyRendered(
 			if (deletePreviousRender)
 			{
 				cAnimationFrames::WipeFramesFromFolder(params->Get<QString>("anim_keyframe_dir"));
-				if (!systemData.noGui && image->IsMainImage())
+				if (mainInterface && !systemData.noGui && image->IsMainImage())
 				{
 					mainInterface->mainWindow->GetWidgetDockNavigation()->UnlockAllFunctions();
 					imageWidget->SetEnableClickModes(true);
@@ -972,7 +972,7 @@ void cKeyframeAnimation::UpdateCameraAndTarget()
 	params->Set("camera_rotation", cameraTarget.GetRotation() * 180.0 / M_PI);
 	params->Set("camera_distance_to_target", cameraTarget.GetDistance());
 
-	if (!systemData.noGui && image->IsMainImage() && !gNetRender->IsClient())
+	if (mainInterface && !systemData.noGui && image->IsMainImage() && !gNetRender->IsClient())
 	{
 		mainInterface->SynchronizeInterface(params, fractalParams, qInterface::write);
 
@@ -1013,9 +1013,11 @@ void cKeyframeAnimation::UpadeProgressInformation(
 
 bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 {
-	mainInterface->DisablePeriodicRefresh();
+	// The render queue has no interface: it works in its own thread and has already reserved the
+	// image
+	if (mainInterface) mainInterface->DisablePeriodicRefresh();
 
-	if (image->IsUsed())
+	if (mainInterface && image->IsUsed())
 	{
 		emit showErrorMessage(
 			QObject::tr(
@@ -1052,7 +1054,7 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 	sFrameRanges frameRanges;
 	if (!InitFrameRanges(&frameRanges)) return false;
 
-	if (!systemData.noGui && image->IsMainImage() && !gNetRender->IsClient())
+	if (mainInterface && !systemData.noGui && image->IsMainImage() && !gNetRender->IsClient())
 	{
 		mainInterface->mainWindow->GetWidgetDockNavigation()->LockAllFunctions();
 		imageWidget->SetEnableClickModes(false);
@@ -1063,7 +1065,7 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 	try
 	{
 		// updating parameters
-		if (!systemData.noGui && image->IsMainImage() && !gNetRender->IsClient())
+		if (mainInterface && !systemData.noGui && image->IsMainImage() && !gNetRender->IsClient())
 		{
 			mainInterface->SynchronizeInterface(params, fractalParams, qInterface::read);
 			gUndo->Store(params, fractalParams, nullptr, keyframes);
@@ -1261,7 +1263,7 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 			resultStatus, progressText.getText(1.0), cProgressText::progress_ANIMATION);
 		emit updateProgressHide();
 
-		if (!systemData.noGui && image->IsMainImage())
+		if (mainInterface && !systemData.noGui && image->IsMainImage())
 		{
 			mainInterface->mainWindow->GetWidgetDockNavigation()->UnlockAllFunctions();
 			imageWidget->SetEnableClickModes(true);
@@ -1270,7 +1272,7 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 		return false;
 	}
 
-	if (!systemData.noGui && image->IsMainImage() && !gNetRender->IsClient())
+	if (mainInterface && !systemData.noGui && image->IsMainImage() && !gNetRender->IsClient())
 	{
 		mainInterface->mainWindow->GetWidgetDockNavigation()->UnlockAllFunctions();
 		imageWidget->SetEnableClickModes(true);

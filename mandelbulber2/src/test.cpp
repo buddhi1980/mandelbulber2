@@ -525,6 +525,12 @@ void Test::testFlight() const
 		QDir::toNativeSeparators(systemDirectories.sharedDir + QDir::separator() + "examples"
 														 + QDir::separator() + "flight_anim_menger sponge_3.fract");
 
+	if (!IsBenchmarking())
+	{
+		void TestQueueAnimation(const QString &folder); // in test_queue_animation.cpp
+		TestQueueAnimation(testFolder());
+	}
+
 	std::shared_ptr<cParameterContainer> testPar(new cParameterContainer());
 	std::shared_ptr<cFractalContainer> testParFractal(new cFractalContainer());
 	std::shared_ptr<cAnimationFrames> testAnimFrames(new cAnimationFrames());

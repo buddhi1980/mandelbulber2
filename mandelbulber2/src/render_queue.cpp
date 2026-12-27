@@ -50,6 +50,7 @@
 #include "progress_text.hpp"
 #include "queue.hpp"
 #include "render_job.hpp"
+#include "render_window.hpp"
 #include "rendered_image_widget.hpp"
 #include "rendering_configuration.hpp"
 #include "settings.hpp"
@@ -60,6 +61,11 @@
 cRenderQueue::cRenderQueue(std::shared_ptr<cImage> _image, RenderedImage *widget) : QObject()
 {
 	image = _image;
+	if (!image)
+	{
+		// without GUI there is no main image; the animations below need the same image as the queue
+		image.reset(new cImage(gPar->Get<int>("image_width"), gPar->Get<int>("image_height")));
+	}
 	imageWidget = widget;
 	queuePar.reset(new cParameterContainer());
 	queueParFractal.reset(new cFractalContainer());
@@ -106,6 +112,15 @@ cRenderQueue::cRenderQueue(std::shared_ptr<cImage> _image, RenderedImage *widget
 		SIGNAL(updateProgressHide(cProgressText::enumProgressType)));
 	QObject::connect(queueKeyframeAnimation.get(), SIGNAL(updateStatistics(cStatistics)), this,
 		SIGNAL(updateStatistics(cStatistics)));
+
+	if (gMainInterface->mainWindow)
+	{
+		// the queue works in another thread, so it waits here until the question is answered
+		connect(queueFlightAnimation.get(), &cFlightAnimation::QuestionMessage,
+			gMainInterface->mainWindow, &RenderWindow::slotQuestionMessage, Qt::BlockingQueuedConnection);
+		connect(queueKeyframeAnimation.get(), &cKeyframeAnimation::QuestionMessage,
+			gMainInterface->mainWindow, &RenderWindow::slotQuestionMessage, Qt::BlockingQueuedConnection);
+	}
 }
 
 cRenderQueue::~cRenderQueue()
@@ -115,11 +130,6 @@ cRenderQueue::~cRenderQueue()
 
 void cRenderQueue::slotRenderQueue()
 {
-	if (!image)
-	{
-		image.reset(new cImage(gPar->Get<int>("image_width"), gPar->Get<int>("image_height")));
-	}
-
 	while (image->IsUsed())
 	{
 		Wait(10);
@@ -166,6 +176,13 @@ void cRenderQueue::slotRenderQueue()
 				gQueue->RemoveQueueItem(queueItem);
 				queueFinished++;
 			}
+			else if (queueItem.renderType != cQueue::queue_STILL && !gQueue->stopRequest
+							 && !systemData.globalStopRequest)
+			{
+				// the animation could not be rendered, which was already reported: go on with the next
+				// entry, but don't delete the settings file
+				gQueue->RemoveFromList(queueItem);
+			}
 			else
 			{
 				break;
@@ -186,11 +203,30 @@ void cRenderQueue::slotRenderQueue()
 	emit finished();
 }
 
+static bool CanRenderAnimation(const QString &fileName, int numberOfFrames, const QString &folder)
+{
+	QString error;
+	if (numberOfFrames == 0)
+		error = QObject::tr("No frames to render");
+	else if (!QDir(folder).exists())
+		error =
+			QObject::tr("The folder %1 does not exist. Please specify a valid location.").arg(folder);
+	if (error.isEmpty()) return true;
+
+	gErrorMessage->showMessageFromOtherThread(
+		QFileInfo(fileName).fileName() + "\n" + error, cErrorMessage::errorMessage);
+	return false;
+}
+
 bool cRenderQueue::RenderFlight(const cQueue::structQueueItem &queueItem) const
 {
 	bool result;
 
-	QString fullSaveFilename = gPar->Get<QString>("anim_keyframe_dir") + QDir::separator()
+	if (!CanRenderAnimation(queueItem.filename, queueAnimFrames->GetNumberOfFrames(),
+				queuePar->Get<QString>("anim_flight_dir")))
+		return false;
+
+	QString fullSaveFilename = gPar->Get<QString>("anim_flight_dir") + QDir::separator()
 														 + QFileInfo(queueItem.filename).baseName() + ".fract";
 	cSettings parSettings(cSettings::formatCondensedText);
 	parSettings.CreateText(queuePar, queueParFractal);
@@ -211,6 +247,10 @@ bool cRenderQueue::RenderFlight(const cQueue::structQueueItem &queueItem) const
 bool cRenderQueue::RenderKeyframe(const cQueue::structQueueItem &queueItem) const
 {
 	bool result;
+
+	if (!CanRenderAnimation(queueItem.filename, queueKeyframes->GetNumberOfFrames(),
+				queuePar->Get<QString>("anim_keyframe_dir")))
+		return false;
 
 	QString fullSaveFilename = gPar->Get<QString>("anim_keyframe_dir") + QDir::separator()
 														 + QFileInfo(queueItem.filename).baseName() + ".fract";
