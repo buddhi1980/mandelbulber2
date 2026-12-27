@@ -63,6 +63,25 @@
 
 #include "formula/definition/all_fractal_list.hpp"
 
+// A semicolon or a line end inside a text would end the value in the settings file. Only such
+// texts are encoded, so all others are written as before.
+static const QString encodedTextPrefix("encoded:");
+
+static QString EncodeText(const QString &text)
+{
+	if (!text.contains(';') && !text.contains('\n') && !text.contains('\r')
+			&& !text.startsWith(encodedTextPrefix))
+		return text;
+	return encodedTextPrefix + QString::fromLatin1(text.toUtf8().toPercentEncoding());
+}
+
+static QString DecodeText(const QString &text)
+{
+	if (!text.startsWith(encodedTextPrefix)) return text;
+	return QString::fromUtf8(
+		QByteArray::fromPercentEncoding(text.mid(encodedTextPrefix.length()).toLatin1()));
+}
+
 /**
  * Construct cSettings with the specified output format.
  * Initializes all member variables to their default values.
@@ -279,8 +298,8 @@ void cSettings::CreateAnimationString(
 					}
 					else
 					{
-						text += frames->GetFrame(f).parameters.Get<QString>(
-							parameterList[i].containerName + "_" + parameterList[i].parameterName);
+						text += EncodeText(frames->GetFrame(f).parameters.Get<QString>(
+							parameterList[i].containerName + "_" + parameterList[i].parameterName));
 					}
 				}
 				if (i != parameterList.size() - 1)
@@ -440,8 +459,12 @@ QString cSettings::CreateOneLine(std::shared_ptr<const cParameterContainer> par,
 			{
 				value = CompressAndCode(value);
 			}
+			else if (type == typeString)
+			{
+				value = EncodeText(value);
+			}
 
-			QString script = parameter.GetScript();
+			QString script = EncodeText(parameter.GetScript());
 
 			if (script.isEmpty())
 			{
@@ -449,7 +472,8 @@ QString cSettings::CreateOneLine(std::shared_ptr<const cParameterContainer> par,
 			}
 			else
 			{
-				text = QString("%1 %2;%3;\n").arg(name).arg(value).arg(script);
+				// in one step, otherwise the script replaces a %2 or %3 inside the value
+				text = QString("%1 %2;%3;\n").arg(name, value, script);
 			}
 		}
 	}
@@ -1090,8 +1114,9 @@ bool cSettings::DecodeOneLine(std::shared_ptr<cParameterContainer> par, QString 
 	if (semicolon < line.length() - 2)
 	{
 		int semicolon2 = line.indexOf(';', semicolon + 1);
-		script = line.mid(semicolon + 1, semicolon2 - semicolon - 1);
+		script = DecodeText(line.mid(semicolon + 1, semicolon2 - semicolon - 1));
 	}
+	value = DecodeText(value);
 
 	// Apply version-specific name/value transformations
 	Compatibility(parameterName, value);
@@ -1929,8 +1954,8 @@ bool cSettings::DecodeAnimationSection(const QList<sPendingAnimLine> &lines,
 						default:
 						{
 							// int / string / bool cells: converted text written raw (Set parses)
-							const QString conv =
-								ApplyLegacyAnimValue(t.valueConv, cells[g.firstCol], t, *parSaved, rowValues);
+							const QString conv = ApplyLegacyAnimValue(
+								t.valueConv, DecodeText(cells[g.firstCol]), t, *parSaved, rowValues);
 							cont->Set(pname, conv);
 							if (dst.varType == parameterContainer::typeInt)
 							{

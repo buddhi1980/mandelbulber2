@@ -54,6 +54,10 @@ public:
 		exampleOutputPath = _exampleOutputPath;
 	}
 	bool IsBenchmarking() const { return testMode == enumTestMode::benchmarkTestMode; }
+private slots:
+	void settingsTextValues() const;
+	void settingsAnimatedText() const;
+public:
 
 private:
 	static QString testFolder();
