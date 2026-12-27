@@ -178,6 +178,7 @@ void cVoxelExport::ProcessVolume()
 
 #endif // USE_OPENCL
 
+	bool layerFailed = false;
 	for (long long z = 0; z < l; z++)
 	{
 		const QString statusText =
@@ -275,8 +276,10 @@ void cVoxelExport::ProcessVolume()
 			} // for x
 		} // if not openClEnabled
 
-		if (stop || !StoreLayer(z))
+		if (stop) break;
+		if (!StoreLayer(z))
 		{
+			layerFailed = true;
 			break;
 		}
 	}
@@ -289,9 +292,12 @@ void cVoxelExport::ProcessVolume()
 	}
 #endif // USE_OPENCL
 
+	completed = !stop && !layerFailed;
 	QString statusText;
 	if (stop)
 		statusText = tr("Voxel Export finished - Cancelled export");
+	else if (layerFailed)
+		statusText = tr("Voxel Export - Failed to write output file!");
 	else
 		statusText = tr("Voxel Export finished - Processed %1 layers").arg(QString::number(l));
 	emit updateProgressAndStatus(statusText, progressText.getText(1.0), 1.0);

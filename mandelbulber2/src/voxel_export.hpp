@@ -53,6 +53,7 @@ public:
 	cVoxelExport(int w, int h, int l, CVector3 limitMin, CVector3 limitMax, QDir folder, int maxIter,
 		bool greyscale);
 	~cVoxelExport() override;
+	bool IsCompleted() const { return completed; } // all slices were written
 
 signals:
 	void updateProgressAndStatus(const QString &text, const QString &progressText, double progress);
@@ -73,6 +74,7 @@ private:
 	int maxIter;
 	bool greyscale;
 	bool stop;
+	bool completed = false;
 };
 
 #endif /* MANDELBULBER2_SRC_VOXEL_EXPORT_HPP_ */

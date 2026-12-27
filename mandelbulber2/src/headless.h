@@ -78,7 +78,7 @@ public:
 	static void EraseLine();
 
 private:
-	void ExportVolume(
+	bool ExportVolume( // returns false when the export is not complete
 		const QString &voxelFormat, const QString &meshFileName, const QString &slicesFolder);
 
 public slots:

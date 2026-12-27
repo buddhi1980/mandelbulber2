@@ -190,7 +190,7 @@ void cHeadless::RenderVoxel(QString voxelFormat)
 void cHeadless::RenderVoxelKeyframeAnimation(const QString &voxelFormat)
 {
 	const QFileInfo meshFile(EnsureFileExtension(gPar->Get<QString>("mesh_output_filename"), "ply"));
-	const QDir slicesFolder(gPar->Get<QString>("voxel_image_path"));
+	const QDir slicesFolder(QDir(gPar->Get<QString>("voxel_image_path")).absolutePath());
 
 	gKeyframes->UpdateFramesIndexesTable();
 	gKeyframes->RefreshAllAudioTracks(gPar);
@@ -220,12 +220,18 @@ void cHeadless::RenderVoxelKeyframeAnimation(const QString &voxelFormat)
 			break;
 		}
 
-		ExportVolume(voxelFormat, frameMeshFile, frameFolder);
+		if (!ExportVolume(voxelFormat, frameMeshFile, frameFolder))
+		{
+			cErrorMessage::showMessage(
+				QObject::tr("Export of frame %1 failed, the following frames are not exported").arg(frame),
+				cErrorMessage::errorMessage);
+			break;
+		}
 	}
 	emit finished();
 }
 
-void cHeadless::ExportVolume(
+bool cHeadless::ExportVolume(
 	const QString &voxelFormat, const QString &meshFileName, const QString &slicesFolder)
 {
 	CVector3 limitMin;
@@ -258,6 +264,7 @@ void cHeadless::ExportVolume(
 				SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)), this,
 				SLOT(slotUpdateProgressAndStatus(const QString &, const QString &, double)));
 			voxelExport->ProcessVolume();
+			return voxelExport->IsCompleted();
 		}
 		else if (voxelFormat == "ply")
 		{
@@ -274,8 +281,10 @@ void cHeadless::ExportVolume(
 				SIGNAL(signalUpdateProgressAndStatus(const QString &, const QString &, double)), this,
 				SLOT(slotUpdateProgressAndStatus(const QString &, const QString &, double)));
 			meshExport->ProcessVolume();
+			return meshExport->IsCompleted();
 		}
 	}
+	return false;
 }
 
 void cHeadless::RenderFlightAnimation()
