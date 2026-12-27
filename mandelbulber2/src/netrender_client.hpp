@@ -63,6 +63,8 @@ public:
 	void SendRenderedLines(const QList<int> &lineNumbers, const QList<QByteArray> &lines);
 	// get name of the connected server
 	QString GetServerName() const { return serverName; }
+	// get the number which the server gave to the current job
+	qint32 GetActualId() const { return actualId; }
 	// notify server that frame was just rendered
 	void ConfirmRenderedFrame(int frameIndex, int sizeOfToDoList);
 	// request for file from server

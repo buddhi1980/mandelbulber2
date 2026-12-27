@@ -148,6 +148,7 @@ private:
 	int height;
 	int resolutionReduceFactor;
 	int totalNumberOfCPUs;
+	qint32 netRenderJobId = 0;
 	int width;
 	QWidget *imageWidget;
 	std::shared_ptr<sRenderData> renderData;

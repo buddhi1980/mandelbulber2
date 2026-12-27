@@ -277,6 +277,17 @@ void cRenderer::SendRenderedLinesToNetRenderAfterRendering(QList<int> listToSend
 	if (data->configuration.UseNetRender() && gNetRender->IsClient()
 			&& gNetRender->GetStatus() == netRenderSts_WORKING && !gNetRender->IsAnimation())
 	{
+		// The server can still be busy with the previous lines. Without waiting for its answer, it
+		// would have to render the last lines again.
+		QElapsedTimer timerAck;
+		timerAck.start();
+		while (!netRenderAckReceived && !*data->stopRequest && !systemData.globalStopRequest
+					 && gNetRender->GetStatus() == netRenderSts_WORKING && timerAck.elapsed() < 30000)
+		{
+			gApplication->processEvents();
+			Wait(10);
+		}
+
 		if (netRenderAckReceived)
 		{
 			QList<QByteArray> renderedLinesData;
@@ -521,8 +532,9 @@ bool cRenderer::RenderImage()
 
 		} while (scheduler->ProgressiveNextStep());
 
-		// send last rendered lines
-		SendRenderedLinesToNetRenderAfterRendering(listToSend);
+		// send last rendered lines, also the ones finished after the last refresh
+		SendRenderedLinesToNetRenderAfterRendering(
+			listToSend + listToRefresh + scheduler->GetLastRenderedLines());
 
 		if (data->configuration.UseNetRender())
 		{

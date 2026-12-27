@@ -125,6 +125,8 @@ public:
 	QString GetServerName() const { return netRenderClient->GetServerName(); }
 	// get line numbers which should be rendered first
 	QVector<int> GetStartingPositions() const { return netRenderClient->GetStartingPositions(); }
+	// get the number which the server gave to the current job
+	qint32 GetClientJobId() const { return netRenderClient->GetActualId(); }
 	// get received textures
 	QByteArray *GetTexture(const QString &textureName, int frameNo)
 	{
