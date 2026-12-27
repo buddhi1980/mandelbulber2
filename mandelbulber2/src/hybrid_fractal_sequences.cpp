@@ -219,6 +219,11 @@ void cHybridFractalSequences::CollectSequenceData(
 	double maxBailout = 0.0;
 	bool useDefaultBailout = generalPar->Get<bool>("use_default_bailout");
 	double commonBailout = generalPar->Get<double>("bailout");
+	int numberOfRealFormulas = 0;
+	for (int objectId : formulaIndices)
+	{
+		if (fractalsMap[objectId].formula != fractal::none) numberOfRealFormulas++;
+	}
 	// collecting data for fractals within the sequence
 	for (size_t i = 0; i < formulaIndices.size(); i++)
 	{
@@ -273,10 +278,10 @@ void cHybridFractalSequences::CollectSequenceData(
 		}
 
 		fractal::enumDEFunctionType deFunctionType = formulaDEMap[objectId].functionType;
-		if (formula == fractal::custom && !isHybrid)
+		if (formula == fractal::custom && numberOfRealFormulas == 1)
 		{
 			// the function selected in the settings of the rendering engine has priority (issue #1193),
-			// in a hybrid it doesn't tell which formula it belongs to
+			// with more formulas it doesn't tell which one it belongs to
 			const auto selectedDEFunction =
 				fractal::enumDEFunctionType(generalPar->Get<int>("delta_DE_function"));
 			if (selectedDEFunction != fractal::preferredDEFunction) deFunctionType = selectedDEFunction;
