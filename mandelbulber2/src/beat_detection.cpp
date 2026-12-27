@@ -187,7 +187,8 @@ sOnsets DetectOnsets(const std::vector<float> &samples, int sampleRate, double w
 		tSeries data;
 		tSeries power;
 		// an onset gives the highest increase when it is in the last third of the window
-		const std::int64_t start = std::int64_t(i * sampleRate / frameRate) - size * 2 / 3;
+		const std::int64_t start =
+			std::int64_t(std::int64_t(i) * sampleRate / frameRate) - size * 2 / 3;
 		PowerSpectrum(samples, start, window, data, power);
 		levels[i].resize(bands);
 		double total = 0.0;

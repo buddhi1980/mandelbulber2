@@ -34,7 +34,6 @@
 
 #include "test.hpp"
 
-#include <algorithm>
 #include <memory>
 
 #include <QTextStream>
@@ -42,6 +41,8 @@
 #include "animation_flight.hpp"
 #include "animation_frames.hpp"
 #include "animation_keyframes.hpp"
+#include <algorithm>
+#include "audio_fft_data.h"
 #include "audio_track.h"
 #include "camera_path_export.hpp"
 #include "camera_target.hpp"
@@ -1383,6 +1384,20 @@ void Test::beatDetection() const
 	QVERIFY(DetectBeats(std::vector<float>(size_t(sampleRate) * 10, 0.0f), sampleRate).times.empty());
 	QVERIFY(DetectBeats(std::vector<float>(100, 0.5f), sampleRate).times.empty());
 	QVERIFY(DetectBeats(std::vector<float>(), sampleRate).times.empty());
+
+	// the end of a long recording with a high sample rate, more than 2^31 / 100 samples
+	const int highRate = 96000;
+	std::vector<float> longTrack(size_t(highRate) * 240, 0.0f);
+	for (int beat = 0; beat < 480; beat++)
+	{
+		for (int i = 0; i < highRate / 20; i++)
+			longTrack[size_t(beat) * highRate / 2 + i] =
+				float(0.8 * exp(-25.0 * i / highRate) * sin(2.0 * M_PI * 60.0 * i / highRate));
+	}
+	const sBeats longBeats = DetectBeats(longTrack, highRate);
+	const auto lateBeats = std::count_if(longBeats.times.begin(), longBeats.times.end(),
+		[](double time) { return time > 225.0 && qAbs(time * 2.0 - round(time * 2.0)) < 0.06; });
+	QVERIFY2(lateBeats >= 27, qPrintable(QString("%1 beats after 225 s").arg(lateBeats)));
 }
 
 void Test::audioSync() const
@@ -1433,6 +1448,22 @@ void Test::audioSync() const
 	for (int i = 0; i < 50; i++)
 		QVERIFY(near(slow[i], fast[4 * i]));
 
+	// beats exactly at the start of frames, their times have rounding errors: 3 * 0.4 > 36 / 30.0
+	sAudioSyncSettings exact;
+	exact.useBeats = true;
+	exact.useMotion = true;
+	exact.beatSource = sAudioSyncSettings::constantTempo;
+	exact.bpm = 150.0;
+	exact.release = 0.04;
+	const std::vector<float> exactCurve =
+		BeatCurve(exact, SelectBeats(exact, sBeats(), 60.0), 1800, 30.0);
+	for (int i = 0; i < 1800; i++)
+	{
+		const double expected = exp(-(i % 12) / 30.0 / 0.04);
+		QVERIFY2(near(exactCurve[i], expected),
+			qPrintable(QString("frame %1: %2, expected %3").arg(i).arg(exactCurve[i]).arg(expected)));
+	}
+
 	settings.beatShape = sAudioSyncSettings::beatSwing;
 	const std::vector<float> swing = BeatCurve(settings, {1.0, 2.0, 3.0, 8.0}, 90, 10.0);
 	QVERIFY(near(swing[10], 1.0) && near(swing[15], 0.0) && near(swing[12], swing[18]));
@@ -1459,6 +1490,40 @@ void Test::audioSync() const
 	std::vector<float> constant(60, 1.0f);
 	Accumulate(constant, 30.0);
 	QVERIFY(near(constant[29], 1.0) && near(constant[59], 2.0));
+
+#ifdef USE_SNDFILE
+	// tracks around the length of one FFT window (2048 samples)
+	for (const int samples : {1, 2000, 2048, 2049, 4000})
+	{
+		QByteArray wave;
+		QDataStream stream(&wave, QIODevice::WriteOnly);
+		stream.setByteOrder(QDataStream::LittleEndian);
+		stream.writeRawData("RIFF", 4);
+		stream << quint32(36 + samples * 2);
+		stream.writeRawData("WAVEfmt ", 8);
+		stream << quint32(16) << quint16(1) << quint16(1) << quint32(44100) << quint32(88200)
+					 << quint16(2) << quint16(16);
+		stream.writeRawData("data", 4);
+		stream << quint32(samples * 2);
+		for (int i = 0; i < samples; i++)
+			stream << qint16(10000.0 * sin(0.1 * i));
+		const QString fileName = testFolder() + QDir::separator() + QString("short%1.wav").arg(samples);
+		QFile file(fileName);
+		QVERIFY(file.open(QIODevice::WriteOnly));
+		file.write(wave);
+		file.close();
+
+		cAudioTrack track;
+		track.LoadAudio(fileName);
+		QVERIFY(track.isLoaded());
+		track.setFramesPerSecond(30.0);
+		track.calculateFFT();
+		track.calculateAnimation(700.0, 200.0, false);
+		track.getFFTSample(0);
+		QCOMPARE(track.getNumberOfFrames(), samples * 30 / 44100);
+		if (track.getNumberOfFrames() > 0) QCOMPARE(track.getAnimation(0) > 0.0f, samples > 2048);
+	}
+#endif
 }
 
 void Test::animatedFileName() const

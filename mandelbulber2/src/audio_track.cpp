@@ -477,7 +477,8 @@ void cAudioTrack::calculateFFT()
 
 cAudioFFTData cAudioTrack::getFFTSample(int frame) const
 {
-	if (isLoaded() && frame < numberOfFrames)
+	// there is no FFT data when the track is shorter than one FFT window
+	if (isLoaded() && frame < numberOfFrames && frame < int(fftAudio.size()))
 	{
 		return fftAudio[frame];
 	}
@@ -489,7 +490,7 @@ cAudioFFTData cAudioTrack::getFFTSample(int frame) const
 
 float cAudioTrack::getBand(int frame, double midFreq, double bandwidth, bool pitchMode) const
 {
-	if (isLoaded() && frame < numberOfFrames)
+	if (isLoaded() && frame < numberOfFrames && frame < int(fftAudio.size()))
 	{
 		const cAudioFFTData fft = fftAudio[frame];
 

@@ -97,7 +97,8 @@ std::vector<double> SelectBeats(
 			// calculated from the number of the beat to avoid a growing rounding error
 			const double time = settings.firstBeat + number * period;
 			if (time >= lengthOfTrack) break;
-			if (time >= 0.0) times.push_back(time);
+			// also a beat which is only a rounding error before the start of the track
+			if (time >= -1e-9) times.push_back(std::max(time, 0.0));
 		}
 		return times;
 	}
@@ -170,18 +171,21 @@ std::vector<float> BeatCurve(const sAudioSyncSettings &settings, const std::vect
 		period = distances[distances.size() / 2];
 	}
 
+	// a beat exactly at the start of a frame belongs to this frame, also with rounding errors
+	const double tolerance = 1e-6 / framesPerSecond;
 	size_t next = 0; // first beat after the frame
 	for (int frame = 0; frame < numberOfFrames; frame++)
 	{
 		const double time = frame / framesPerSecond;
-		while (next < beats.size() && beats[next] <= time)
+		while (next < beats.size() && beats[next] <= time + tolerance)
 			next++;
 		const bool hasPrevious = next > 0;
 		const bool hasNext = next < beats.size();
+		const double sincePrevious = hasPrevious ? std::max(time - beats[next - 1], 0.0) : 1e10;
 
 		if (swing)
 		{
-			const double before = hasPrevious ? time - beats[next - 1] : 1e10;
+			const double before = sincePrevious;
 			const double after = hasNext ? beats[next] - time : 1e10;
 			if (before + after <= 2.5 * period)
 			{
@@ -197,8 +201,7 @@ std::vector<float> BeatCurve(const sAudioSyncSettings &settings, const std::vect
 		}
 
 		double value = 0.0;
-		if (hasPrevious && release > 0.0)
-			value = std::max(value, exp(-(time - beats[next - 1]) / release));
+		if (hasPrevious && release > 0.0) value = std::max(value, exp(-sincePrevious / release));
 		if (hasNext && attack > 0.0) value = std::max(value, exp(-(beats[next] - time) / attack));
 		curve[frame] = float(value);
 	}
