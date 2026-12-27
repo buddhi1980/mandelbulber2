@@ -52,9 +52,22 @@
 
 #include "src/animation_flight.hpp"
 #include "src/animation_keyframes.hpp"
+#include "src/initparameters.hpp"
+#include "src/interface.hpp"
+#include "src/undo.h"
 
 namespace
 {
+// Called before and after a change of the list of animated parameters, so that Undo takes back this
+// change only. The state after it has to be stored too, because Undo goes to the previous state.
+void StoreAnimationForUndo()
+{
+	gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::read);
+	if (gUndo->IsLastState(gPar, gParFractal, gAnimFrames, gKeyframes)) return;
+	gUndo->Store(gPar, gParFractal, gAnimFrames, gKeyframes);
+	gUndo->FinishStore();
+}
+
 // The camera rotation and the distance to the target are calculated from camera, target and
 // camera_top before every frame is rendered, so animating them has no effect. Animate the
 // parameters that define them instead.
@@ -155,6 +168,7 @@ const QAction *CommonMyWidgetWrapper::contextMenuEvent(
 			}
 			else if (selectedItem == actionAddToFlightAnimation)
 			{
+				StoreAnimationForUndo();
 				const QString containerName = parameterContainer->GetContainerName();
 				for (const QString &name : ParametersToAnimate(getFullParameterName(), containerName))
 				{
@@ -162,15 +176,19 @@ const QAction *CommonMyWidgetWrapper::contextMenuEvent(
 						gAnimFrames->AddAnimatedParameter(name, parameterContainer->GetAsOneParameter(name));
 				}
 				gFlightAnimation->RefreshTable();
+				StoreAnimationForUndo();
 			}
 			else if (selectedItem == actionRemoveFromFlightAnimation)
 			{
+				StoreAnimationForUndo();
 				gAnimFrames->RemoveAnimatedParameter(
 					parameterContainer->GetContainerName() + "_" + getFullParameterName());
 				gFlightAnimation->RefreshTable();
+				StoreAnimationForUndo();
 			}
 			else if (selectedItem == actionAddToKeyframeAnimation)
 			{
+				StoreAnimationForUndo();
 				const QString containerName = parameterContainer->GetContainerName();
 				for (const QString &name : ParametersToAnimate(getFullParameterName(), containerName))
 				{
@@ -178,12 +196,15 @@ const QAction *CommonMyWidgetWrapper::contextMenuEvent(
 						gKeyframeAnimation->AddAnimatedParameter(name, parameterContainer);
 				}
 				gKeyframeAnimation->RefreshTable();
+				StoreAnimationForUndo();
 			}
 			else if (selectedItem == actionRemoveFromKeyframeAnimation)
 			{
+				StoreAnimationForUndo();
 				gKeyframes->RemoveAnimatedParameter(
 					parameterContainer->GetContainerName() + "_" + getFullParameterName());
 				gKeyframeAnimation->RefreshTable();
+				StoreAnimationForUndo();
 			}
 			else if (selectedItem == actionEditScript)
 			{
