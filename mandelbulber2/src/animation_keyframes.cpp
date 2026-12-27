@@ -778,12 +778,10 @@ bool cKeyframeAnimation::InitFrameRanges(sFrameRanges *frameRanges)
 
 	if (frameRanges->endFrame == 0) frameRanges->endFrame = frameRanges->totalFrames;
 
-	if (frameRanges->startFrame == frameRanges->endFrame)
+	const QString error = keyframes->CheckFrameRange(frameRanges->startFrame, frameRanges->endFrame);
+	if (!error.isEmpty())
 	{
-		emit showErrorMessage(
-			QObject::tr(
-				"There is no frame to render: first frame to render and last frame to render are equals."),
-			cErrorMessage::warningMessage);
+		emit showErrorMessage(error, cErrorMessage::warningMessage);
 		return false;
 	}
 	return true;

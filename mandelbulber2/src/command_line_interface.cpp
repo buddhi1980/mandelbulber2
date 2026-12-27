@@ -411,6 +411,7 @@ void cCommandLineInterface::ReadCLI()
 
 	// end frame of animation
 	if (cliData.endFrameText != "") handleEndFrame();
+	if (cliOperationalMode == modeKeyframe) checkKeyframeRange();
 
 	// voxel export
 	if (cliData.voxel) handleVoxel();
@@ -424,6 +425,7 @@ void cCommandLineInterface::ReadCLI()
 	{
 		gPar->Set("anim_keyframe_dir", cliData.outputText);
 	}
+	if (cliOperationalMode == modeKeyframe) warnAboutOldFrames();
 
 	// gpu
 	if (cliData.gpu) handleGpu();
@@ -1134,10 +1136,12 @@ void cCommandLineInterface::handleFpk()
 {
 	bool checkParse = true;
 	const int fpk = cliData.fpkText.toInt(&checkParse);
-	if (!checkParse || fpk <= 0)
+	const int highestFpk = 99999; // limit of frames_per_keyframe
+	if (!checkParse || fpk <= 0 || fpk > highestFpk)
 	{
 		cErrorMessage::showMessage(QObject::tr("Specified frames per key not valid\n"
-																					 "need to be > 0"),
+																					 "need to be > 0")
+																 + QString(", <= %1").arg(highestFpk),
 			cErrorMessage::errorMessage);
 		parser.showHelp(cliErrorFPKInvalid);
 	}
@@ -1147,6 +1151,7 @@ void cCommandLineInterface::handleFpk()
 	for (int i = 0; i < gKeyframes->GetNumberOfFrames(); i++)
 	{
 		cAnimationFrames::sAnimationFrame frame = gKeyframes->GetFrame(i);
+		if (frame.numberOfSubFrames != fpk) framesPerKeyframeChanged = true;
 		frame.numberOfSubFrames = fpk;
 		gKeyframes->ModifyFrame(i, frame);
 	}
@@ -1219,9 +1224,18 @@ void cCommandLineInterface::handleStartFrame()
 {
 	bool checkParse = true;
 	const int startFrame = cliData.startFrameText.toInt(&checkParse);
+	const bool isAnimation = cliOperationalMode == modeFlight || cliOperationalMode == modeKeyframe;
+	if (isAnimation && (!checkParse || startFrame < 0))
+	{
+		cErrorMessage::showMessage(
+			QObject::tr("Start frame is not valid: %1").arg(cliData.startFrameText),
+			cErrorMessage::errorMessage);
+		parser.showHelp(cliOperationalMode == modeFlight ? cliErrorFlightStartFrameOutOfRange
+																										 : cliErrorKeyframeStartFrameOutOfRange);
+	}
 	if (cliOperationalMode == modeFlight)
 	{
-		if (startFrame <= gAnimFrames->GetNumberOfFrames())
+		if (startFrame < gAnimFrames->GetNumberOfFrames())
 		{
 			gPar->Set("flight_first_to_render", startFrame);
 		}
@@ -1240,7 +1254,7 @@ void cCommandLineInterface::handleStartFrame()
 		gKeyframes->UpdateLoopAndFramesIndexes(gPar);
 		const int numberOfFrames = gKeyframes->GetTotalNumberOfFrames();
 
-		if (startFrame <= numberOfFrames)
+		if (startFrame < numberOfFrames)
 		{
 			gPar->Set("keyframe_first_to_render", startFrame);
 		}
@@ -1294,6 +1308,14 @@ void cCommandLineInterface::handleEndFrame()
 			if (endFrame > gPar->Get<int>("keyframe_first_to_render"))
 			{
 				gPar->Set("keyframe_last_to_render", endFrame);
+				// a very long animation can have more frames than the parameter can store
+				const int highest = gPar->Get<int>("keyframe_last_to_render");
+				if (highest != endFrame)
+				{
+					cErrorMessage::showMessage(QObject::tr("End frame can't be greater than %1").arg(highest),
+						cErrorMessage::errorMessage);
+					parser.showHelp(cliErrorKeyframeEndFrameOutOfRange);
+				}
 			}
 			else
 			{
@@ -1311,6 +1333,32 @@ void cCommandLineInterface::handleEndFrame()
 			parser.showHelp(cliErrorKeyframeEndFrameOutOfRange);
 		}
 	}
+}
+
+void cCommandLineInterface::checkKeyframeRange()
+{
+	// also the range from the settings file can be outside of the animation
+	gKeyframes->UpdateLoopAndFramesIndexes(gPar);
+	const QString error = gKeyframes->CheckFrameRange(
+		gPar->Get<int>("keyframe_first_to_render"), gPar->Get<int>("keyframe_last_to_render"));
+	if (!error.isEmpty())
+	{
+		cErrorMessage::showMessage(error, cErrorMessage::errorMessage);
+		parser.showHelp(cliErrorKeyframeStartFrameOutOfRange);
+	}
+}
+
+void cCommandLineInterface::warnAboutOldFrames() const
+{
+	if (!framesPerKeyframeChanged) return;
+	const QDir folder(gPar->Get<QString>("anim_keyframe_dir"));
+	if (folder.entryList({"frame_*"}, QDir::Files).isEmpty()) return;
+	cErrorMessage::showMessage(
+		QObject::tr(
+			"The folder %1 already contains frames, which will not be rendered again. Delete them "
+			"if they were rendered with other numbers of frames per keyframe.")
+			.arg(folder.path()),
+		cErrorMessage::warningMessage);
 }
 
 void cCommandLineInterface::handleVoxel()

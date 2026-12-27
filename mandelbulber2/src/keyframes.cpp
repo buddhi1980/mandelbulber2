@@ -104,69 +104,37 @@ cOneParameter cKeyframes::InterpolateSingleParameter(int morphTableItemIndex, in
 		}
 
 		// Create morph cache (pre-indexed - counting of number of subframes)
-		int numberOfSubFrames = 0;
-		// Determine the first keyframe index (index for cAnimationFrames) based on whether the
-		// animation is looped
-		int firstFrameIndex = looped ? frames.size() - 2 : 0;
-		// Initialize keyframe index for looped or non-looped animation
-		int keyframeIndex = (looped) ? -2 : 0;
-		// Store the previous keyframe index
-		int previousKeyframeIndex = keyframeIndex;
-
-		// Get the parameter of the first frame
-		cOneParameter previousOnePar =
-			frames.at(firstFrameIndex).parameters.GetAsOneParameter(fullParameterName);
-		// Store the previous frame index (updated in the loop, currently not read back)
-		[[maybe_unused]] int previousK = firstFrameIndex;
-		// Add the number of subframes of the first frame
-		numberOfSubFrames += frames.at(firstFrameIndex).numberOfSubFrames;
-
-		// Determine the start and end frames for the loop (for cAnimationFrames)
-		int startFrame = looped ? frames.size() - 1 : 1;
-		int endFrame = looped ? frames.size() + frames.size() + 2 : frames.size();
-		// Increment keyframe index (first keyframe is already stored a s a previous one)
-		keyframeIndex++;
-
-		// Loop through the frames to build the morph cache
-		for (int k = startFrame; k < endFrame; k++)
-		{
-			// Calculate the modulo of the current frame index
-			int kMod = k % frames.size();
-			// Get the parameter of the current frame
-			cOneParameter onePar = frames.at(kMod).parameters.GetAsOneParameter(fullParameterName);
-			// If the parameter is not empty, add data to the morph object
-			if (!onePar.IsEmpty())
-			{
-				// add parameter from previous keyframe. This trick is needed for correct calculation of
-				// number of subframes
-				morph[morphTableItemIndex]->AddData(
-					previousKeyframeIndex, numberOfSubFrames, previousOnePar);
-				// Update the previous parameter and frame index
-				previousOnePar = onePar;
-				previousK = kMod;
-				previousKeyframeIndex = keyframeIndex;
-				// Reset the number of subframes
-				numberOfSubFrames = 0;
-			}
-			// Add the number of subframes of the current frame
-			numberOfSubFrames += frames.at(kMod).numberOfSubFrames;
-			// Increment keyframe index
-			keyframeIndex++;
-		}
-
-		// Handle the looped case
 		if (looped)
 		{
-			// Calculate the frame index offset for the loop
+			AddLoopedMorphData(morph[morphTableItemIndex], fullParameterName);
+			// frame #0 of the animation is after two keyframes
 			frameIndexOffsetForLoop = frames.at(frames.size() - 2).numberOfSubFrames
 																+ frames.at(frames.size() - 1).numberOfSubFrames;
-
-			// Add data for the last frame in the loop from frame #1
-			morph[morphTableItemIndex]->AddData(frames.size() + 1, frames.at(1).numberOfSubFrames,
-				frames.at(1).parameters.GetAsOneParameter(fullParameterName));
 		}
 		else
 		{
+			int numberOfSubFrames = frames.at(0).numberOfSubFrames;
+			int previousKeyframeIndex = 0;
+			cOneParameter previousOnePar = frames.at(0).parameters.GetAsOneParameter(fullParameterName);
+
+			// Loop through the frames to build the morph cache
+			for (int k = 1; k < frames.size(); k++)
+			{
+				cOneParameter onePar = frames.at(k).parameters.GetAsOneParameter(fullParameterName);
+				// If the parameter is not empty, add data to the morph object
+				if (!onePar.IsEmpty())
+				{
+					// add parameter from previous keyframe. This trick is needed for correct calculation of
+					// number of subframes
+					morph[morphTableItemIndex]->AddData(
+						previousKeyframeIndex, numberOfSubFrames, previousOnePar);
+					previousOnePar = onePar;
+					previousKeyframeIndex = k;
+					numberOfSubFrames = 0;
+				}
+				numberOfSubFrames += frames.at(k).numberOfSubFrames;
+			}
+
 			// Set the frame index offset for non-looped animation to 0
 			frameIndexOffsetForLoop = 0;
 			// Add data for the last frame
@@ -182,6 +150,60 @@ cOneParameter cKeyframes::InterpolateSingleParameter(int morphTableItemIndex, in
 	oneParameter = ApplyAudioAnimation(frameIndex, oneParameter, parameterName, params);
 	// Return the interpolated parameter
 	return oneParameter;
+}
+
+// Keyframes with a defined value for one period of the loop, and two more before and after it,
+// which are needed for the splines
+void cKeyframes::AddLoopedMorphData(cMorph *morphData, const QString &fullParameterName) const
+{
+	const int count = frames.size();
+	const auto frameAt = [&](int index) -> const sAnimationFrame &
+	{ return frames.at((index % count + count) % count); };
+
+	bool anyDefined = false;
+	for (const sAnimationFrame &frame : frames)
+	{
+		if (!frame.parameters.GetAsOneParameter(fullParameterName).IsEmpty()) anyDefined = true;
+	}
+	const auto isDefined = [&](int index)
+	{
+		return !anyDefined || !frameAt(index).parameters.GetAsOneParameter(fullParameterName).IsEmpty();
+	};
+
+	int first = 1;
+	int last = count;
+	for (int i = 0; i < 3; i++)
+	{
+		do
+			first--;
+		while (!isDefined(first));
+	}
+	do
+		last--;
+	while (!isDefined(last));
+	for (int i = 0; i < 2; i++)
+	{
+		do
+			last++;
+		while (!isDefined(last));
+	}
+
+	int framesBefore = 0;
+	for (int index = first; index <= last;)
+	{
+		const int keyframe = index;
+		int numberOfSubFrames = 0;
+		do
+		{
+			numberOfSubFrames += frameAt(index).numberOfSubFrames;
+			if (index < -2) framesBefore += frameAt(index).numberOfSubFrames;
+			index++;
+		} while (!isDefined(index));
+		morphData->AddData(keyframe, numberOfSubFrames,
+			frameAt(keyframe).parameters.GetAsOneParameter(fullParameterName));
+	}
+	// the table of frames starts two keyframes before the first one, the same for all parameters
+	morphData->RemoveFirstFrames(framesBefore);
 }
 
 cAnimationFrames::sAnimationFrame cKeyframes::GetInterpolatedFrame(int frameIndex,
@@ -286,6 +308,28 @@ void cKeyframes::UpdateLoopAndFramesIndexes(
 	if (newLooped != looped) ClearMorphCache();
 	looped = newLooped;
 	UpdateFramesIndexesTable();
+}
+
+QString cKeyframes::CheckFrameRange(int firstFrame, int lastFrame) const
+{
+	for (int i = 0; i < frames.size(); i++)
+	{
+		const bool isUsed = looped || i < frames.size() - 1; // the last keyframe is a single frame
+		if (isUsed && frames.at(i).numberOfSubFrames < 1)
+			return QObject::tr("The number of frames of keyframe %1 has to be greater than 0.").arg(i);
+	}
+
+	const int numberOfFrames = GetTotalNumberOfFrames();
+	if (lastFrame == 0 || lastFrame > numberOfFrames) lastFrame = numberOfFrames;
+	if (firstFrame < 0 || firstFrame >= lastFrame)
+	{
+		return QObject::tr(
+			"There is no frame to render in the range from %1 to %2. The animation has %3 frames.")
+			.arg(firstFrame)
+			.arg(lastFrame)
+			.arg(numberOfFrames);
+	}
+	return QString();
 }
 
 void cKeyframes::UpdateFramesIndexesTable()

@@ -74,6 +74,10 @@ public:
 	cMorph(const cMorph &source);
 	cMorph &operator=(const cMorph &source);
 	void AddData(const int keyframe, const int noOfSubFrames, const cOneParameter &val);
+	void RemoveFirstFrames(int count)
+	{
+		frameIndices.erase(frameIndices.begin(), frameIndices.begin() + count);
+	}
 	int findInMorph(const int keyframe);
 	void Clear() { dataSets.clear(); }
 	// use linearly extrapolated points beyond the first and last keyframe instead of repeating

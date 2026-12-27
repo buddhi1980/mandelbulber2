@@ -117,6 +117,8 @@ private:
 	void handleKeyframe();
 	void handleStartFrame();
 	void handleEndFrame();
+	void checkKeyframeRange();
+	void warnAboutOldFrames() const;
 	void handleVoxel();
 	void handleGpu();
 	void handleGpuAll();
@@ -162,6 +164,7 @@ private:
 	QStringList args;
 	cliOperationalMode cliOperationalMode;
 	bool settingsSpecified;
+	bool framesPerKeyframeChanged = false;
 	QCoreApplication *qApplication;
 };
 
