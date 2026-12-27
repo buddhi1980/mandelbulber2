@@ -79,7 +79,8 @@ void cDockRenderingEngine::ConnectSignals() const
 		SLOT(slotPressedButtonOptimizeForMQ()));
 	connect(ui->pushButton_optimization_HQ, SIGNAL(clicked()), this,
 		SLOT(slotPressedButtonOptimizeForHQ()));
-	connect(ui->logedit_detail_level, SIGNAL(returnPressed()), this, SLOT(slotDetailLevelChanged()));
+	connect(
+		ui->logedit_detail_level, SIGNAL(editingFinished()), this, SLOT(slotDetailLevelChanged()));
 	connect(ui->comboBox_delta_DE_method, SIGNAL(currentIndexChanged(int)), this,
 		SLOT(slotChangedComboDistanceEstimationMethod(int)));
 
