@@ -97,7 +97,7 @@ void TestHeadlessResult(const QString &testFolder)
 	QCOMPARE(headless.IsCompleted(), canStillWrite);
 
 	// two frames of a flight animation and of a keyframe animation
-	gPar->Set("frames_per_keyframe", 2);
+	gKeyframes->AddAnimatedParameter("main_fov", gPar, gParFractal);
 	for (int i = 0; i < 2; i++)
 	{
 		gAnimFrames->AddFrame(gPar, gParFractal, 1);
