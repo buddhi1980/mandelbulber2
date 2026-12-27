@@ -361,6 +361,7 @@ enum enumFractalFormula
 	blaschkeBulb = 304,
 	cyclicQuadratic = 305,
 	chiralSeedPod = 306,
+	quasicrystalChambers = 307,
 
 	transfAddConstant = 1001,
 	transfRotation = 1002,

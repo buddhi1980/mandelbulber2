@@ -387,6 +387,7 @@ void DefineFractalList(QList<cAbstractFractal *> *fractals)
 
 	// new formulas of 2.36
 	fractals->append(new cFractalChiralSeedPod());
+	fractals->append(new cFractalQuasicrystalChambers());
 
 	//------------------------ DELTA DE FORMULAS ------------------------
 
