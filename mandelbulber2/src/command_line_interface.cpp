@@ -1319,7 +1319,11 @@ void cCommandLineInterface::handleVoxel()
 		parser.showHelp(cliErrorVoxelOutputFormatInvalid);
 	}
 
-	const QString folderString = gPar->Get<QString>("voxel_image_path");
+	// a mesh is saved to its own file, it doesn't need the folder of the slices
+	const QString folderString =
+		cliData.voxelFormat == "ply"
+			? QFileInfo(gPar->Get<QString>("mesh_output_filename")).absolutePath()
+			: gPar->Get<QString>("voxel_image_path");
 	QDir folder(folderString);
 	if (!folder.exists())
 	{
