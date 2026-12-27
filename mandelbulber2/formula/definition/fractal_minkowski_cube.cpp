@@ -35,9 +35,9 @@ void cFractalMinkowskiCube::FormulaCode(CVector4 &z, const sFractal *fractal, sE
 	double temp;
 	double col = 0.0;
 
-	// aux.temp1000 is 1000 until this formula is calculated for the first time (in a hybrid it can
-	// be a later iteration), then it is the smallest distance to the squares which were left out
-	bool firstIteration = aux.temp1000 >= 1000.0;
+	// aux.leftOutDist is negative before the first iteration of this formula (in a hybrid it isn't
+	// always iteration 0), then it is the smallest distance to the squares which were left out
+	bool firstIteration = aux.leftOutDist < 0.0;
 
 	// faces of the cube: the nearest one becomes a square with size 1 in the plane z = 0
 	if (firstIteration && fractal->transformCommon.functionEnabledx)
@@ -161,12 +161,12 @@ void cFractalMinkowskiCube::FormulaCode(CVector4 &z, const sFractal *fractal, sE
 	if (derivative < 1e-20) derivative = 1e-20;
 
 	double distance = sqrt(dist) / derivative;
-	if (aux.temp1000 < distance) distance = aux.temp1000;
+	if (!firstIteration && aux.leftOutDist < distance) distance = aux.leftOutDist;
 	aux.dist = distance - fractal->transformCommon.offset0 / derivative;
 
-	if (firstIteration) aux.temp1000 = 999.0;
+	if (firstIteration) aux.leftOutDist = 1e20;
 	leftOut /= derivative;
-	if (leftOut >= 0.0 && leftOut < aux.temp1000) aux.temp1000 = leftOut;
+	if (leftOut >= 0.0 && leftOut < aux.leftOutDist) aux.leftOutDist = leftOut;
 
 	if (fractal->foldColor.auxColorEnabledFalse && aux.i >= fractal->foldColor.startIterationsA
 			&& aux.i < fractal->foldColor.stopIterationsA)

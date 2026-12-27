@@ -23,9 +23,9 @@ REAL4 MinkowskiCubeIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAux
 	REAL temp;
 	REAL col = 0.0f;
 
-	// aux->temp1000 is 1000 until this formula is calculated for the first time (in a hybrid it can
-	// be a later iteration), then it is the smallest distance to the squares which were left out
-	bool firstIteration = aux->temp1000 >= 1000.0f;
+	// aux->leftOutDist is negative before the first iteration of this formula (in a hybrid it isn't
+	// always iteration 0), then it is the smallest distance to the squares which were left out
+	bool firstIteration = aux->leftOutDist < 0.0f;
 
 	// faces of the cube: the nearest one becomes a square with size 1 in the plane z = 0
 	if (firstIteration && fractal->transformCommon.functionEnabledx)
@@ -149,12 +149,12 @@ REAL4 MinkowskiCubeIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAux
 	if (derivative < 1e-20f) derivative = 1e-20f;
 
 	REAL distance = native_sqrt(dist) / derivative;
-	if (aux->temp1000 < distance) distance = aux->temp1000;
+	if (!firstIteration && aux->leftOutDist < distance) distance = aux->leftOutDist;
 	aux->dist = distance - fractal->transformCommon.offset0 / derivative;
 
-	if (firstIteration) aux->temp1000 = 999.0f;
+	if (firstIteration) aux->leftOutDist = 1e20f;
 	leftOut /= derivative;
-	if (leftOut >= 0.0f && leftOut < aux->temp1000) aux->temp1000 = leftOut;
+	if (leftOut >= 0.0f && leftOut < aux->leftOutDist) aux->leftOutDist = leftOut;
 
 	if (fractal->foldColor.auxColorEnabledFalse && aux->i >= fractal->foldColor.startIterationsA
 			&& aux->i < fractal->foldColor.stopIterationsA)

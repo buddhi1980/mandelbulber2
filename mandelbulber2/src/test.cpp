@@ -883,7 +883,7 @@ void Test::minkowskiCubeFormula() const
 		CVector4 z(point, 0.0);
 		sExtendedAux aux = {};
 		aux.DE = 1.0;
-		aux.temp1000 = 1000.0;
+		aux.leftOutDist = -1.0;
 		for (aux.i = 0; aux.i < iterations; aux.i++)
 			formula.FormulaCode(z, &fractal, aux);
 		return aux.dist;
@@ -912,9 +912,11 @@ void Test::minkowskiCubeFormula() const
 		CVector4 z(0.3, 0.3, 0.7, 0.0);
 		sExtendedAux aux = {};
 		aux.DE = derivative;
-		aux.temp1000 = 1000.0;
+		aux.leftOutDist = -1.0;
+		aux.temp1000 = 0.01; // a value of another formula, which must not be used or changed
 		aux.i = 5;
 		formula.FormulaCode(z, &fractal, aux);
+		QCOMPARE(aux.temp1000, 0.01);
 		QVERIFY(std::isfinite(aux.dist));
 		if (derivative > 0.0) QVERIFY(fabs(aux.dist - 0.2) < 1e-9);
 	}

@@ -107,6 +107,7 @@ typedef struct ALIGN16
 	cl_float colorHybrid;
 
 	cl_float temp1000;
+	cl_float leftOutDist;
 
 	// Int (last, as in OpenCL)
 	cl_int i;
@@ -979,6 +980,7 @@ inline sExtendedAuxCl clCopySExtendedAuxCl(const sExtendedAux &source)
 	target.color = source.color;
 	target.colorHybrid = source.colorHybrid;
 	target.temp1000 = source.temp1000;
+	target.leftOutDist = source.leftOutDist;
 	target.i = source.i;
 	return target;
 }
