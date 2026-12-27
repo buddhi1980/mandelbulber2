@@ -650,6 +650,10 @@ void cNetRenderServer::ProcessRequestFile(sMessage *inMsg, int index, QTcpSocket
 			fileName = QString::fromUtf8(bufferForName);
 		}
 
+		// clients of older versions don't send it
+		bool isSoundFile = false;
+		if (!stream.atEnd()) stream >> isSoundFile;
+
 		WriteLog(QString("NetRender - ProcessRequestFileHeader(), command REQ_FILE, fileName %1")
 							 .arg(fileName),
 			2);
@@ -663,10 +667,9 @@ void cNetRenderServer::ProcessRequestFile(sMessage *inMsg, int index, QTcpSocket
 		{
 			fileName = AnimatedFileName(fileName, frameIndex);
 		}
-		const QString requestedFileName = fileName;
-		fileName = FilePathHelperTextures(requestedFileName);
-		// sound files are searched in other folders than textures
-		if (!QFile::exists(fileName)) fileName = FilePathHelperSounds(requestedFileName);
+		// the same search as in the program itself, so that the client gets the file which the server
+		// uses: sound files are in other folders than textures
+		fileName = isSoundFile ? FilePathHelperSounds(fileName) : FilePathHelperTextures(fileName);
 
 		bool failure = false;
 		if (QFile::exists(fileName))

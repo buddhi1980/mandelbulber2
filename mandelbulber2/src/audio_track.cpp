@@ -97,7 +97,7 @@ void cAudioTrack::LoadAudio(const QString &_filename)
 	QString filename;
 	if (gNetRender->IsClient())
 	{
-		filename = gNetRender->GetFileFromNetRender(_filename, -1);
+		filename = gNetRender->GetFileFromNetRender(_filename, -1, true);
 	}
 	else
 	{

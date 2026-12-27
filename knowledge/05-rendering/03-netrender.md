@@ -62,7 +62,7 @@ transfer for animations). All statements below were verified in these sources.
 | 12 | S->C | `ASK_STATUS` | poll; client replies with `STATUS`. |
 | 13/14 | S->C | `ANIM_KEY` / `ANIM_FLIGHT` | keyframe/flight animation job with settings, starts `cKeyframeAnimation`/`cFlightAnimation` (also in noGui via `cHeadless`). |
 | 15/16 | C->S | `SEND_FILE_HEADER` / `SEND_FILE_DATA` | rendered image file transfer (1 MB chunks). |
-| 17 | C->S | `REQ_FILE` | ask the server for a file (texture/animation frame); reply is `SEND_REQ_FILE`(18). |
+| 17 | C->S | `REQ_FILE` | ask the server for a file (texture/animation frame, or a sound file when the flag at the end is set, which selects the folders to search); reply is `SEND_REQ_FILE`(18). |
 | 18 | S->C | `SEND_REQ_FILE` | whole file content (or size -1 on failure). |
 | 19 | C->S | `FRAME_DONE` | animation frame confirmed done (frame index + todo list size). |
 | 20 | S->C | `FRAMES_TODO` | dynamic assignment of the next frame numbers. |

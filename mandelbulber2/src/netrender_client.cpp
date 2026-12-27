@@ -754,9 +754,9 @@ void CNetRenderClient::SendFileDataChunk(int chunkIndex, QByteArray data)
 	cNetRenderTransport::SendData(clientSocket, msg, actualId);
 }
 
-void CNetRenderClient::RequestFileFromServer(QString filename, int frameIndex)
+void CNetRenderClient::RequestFileFromServer(QString filename, int frameIndex, bool isSoundFile)
 {
-	emit SignalRequestFileFromServer(filename, frameIndex);
+	emit SignalRequestFileFromServer(filename, frameIndex, isSoundFile);
 	QElapsedTimer timerForTimeOut;
 	timerForTimeOut.start();
 	while (!fileReceived && !systemData.globalStopRequest && timerForTimeOut.elapsed() < 180000)
@@ -767,7 +767,7 @@ void CNetRenderClient::RequestFileFromServer(QString filename, int frameIndex)
 	fileReceived = false;
 }
 
-void CNetRenderClient::SlotRequestFileFromServer(QString filename, int frameIndex)
+void CNetRenderClient::SlotRequestFileFromServer(QString filename, int frameIndex, bool isSoundFile)
 {
 	sMessage msg;
 	msg.command = netRenderCmd_REQ_FILE;
@@ -776,6 +776,7 @@ void CNetRenderClient::SlotRequestFileFromServer(QString filename, int frameInde
 	stream << qint32(frameIndex);
 	stream << qint32(filename.toUtf8().size());
 	stream.writeRawData(filename.toUtf8().data(), filename.toUtf8().size());
+	stream << isSoundFile;
 
 	requestedFileName = filename;
 	frameIndexForRequestedFile = frameIndex;

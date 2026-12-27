@@ -400,7 +400,7 @@ void cNetRender::ResetDeviceType()
 	emit NotifyStatus();
 }
 
-QString cNetRender::GetFileFromNetRender(QString requiredFileName, int frameIndex)
+QString cNetRender::GetFileFromNetRender(QString requiredFileName, int frameIndex, bool isSoundFile)
 {
 	// this method need to be thread safe!
 
@@ -436,7 +436,7 @@ QString cNetRender::GetFileFromNetRender(QString requiredFileName, int frameInde
 		DeleteFilesNotUsedFor(systemDirectories.GetNetrenderFolder(), 3600);
 		locker.unlock();
 
-		netRenderClient->RequestFileFromServer(requiredFileName, frameIndex);
+		netRenderClient->RequestFileFromServer(requiredFileName, frameIndex, isSoundFile);
 		return fileInCache;
 	}
 }

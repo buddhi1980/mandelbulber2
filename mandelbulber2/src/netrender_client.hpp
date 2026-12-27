@@ -66,7 +66,7 @@ public:
 	// notify server that frame was just rendered
 	void ConfirmRenderedFrame(int frameIndex, int sizeOfToDoList);
 	// request for file from server
-	void RequestFileFromServer(QString filename, int frameIndex);
+	void RequestFileFromServer(QString filename, int frameIndex, bool isSoundFile);
 	// true while rendered images are still being sent to the server
 	bool IsSendingFiles() const;
 	// number of images that are still queued or being transferred to the server
@@ -84,7 +84,7 @@ private slots:
 	// send file data chunk
 	void SendFileDataChunk(int chunkIndex, QByteArray data);
 	// request for file from server
-	void SlotRequestFileFromServer(QString filename, int frameIndex);
+	void SlotRequestFileFromServer(QString filename, int frameIndex, bool isSoundFile);
 
 signals:
 	// The client has been deleted
@@ -102,7 +102,7 @@ signals:
 	// add file to file sender queue
 	void AddFileToSender(QString fileName);
 	// request for file from server
-	void SignalRequestFileFromServer(QString filename, int frameIndex);
+	void SignalRequestFileFromServer(QString filename, int frameIndex, bool isSoundFile);
 	// stop rendering animation;
 	void animationStopRequest();
 
