@@ -998,48 +998,49 @@ void cRenderJob::RenderSSAOWithOpenCl(std::shared_ptr<sParamRender> params,
 			gOpenCl->openClEngineRenderSSAO->Lock();
 			gOpenCl->openClEngineRenderSSAO->SetParameters(params.get(), region);
 			gOpenCl->openClEngineRenderSSAO->settingsFile = renderData->settingsFile;
-			if (gOpenCl->openClEngineRenderSSAO->LoadSourcesAndCompile(paramsContainer))
+			*result = false;
+			if (gOpenCl->openClEngineRenderSSAO->LoadSourcesAndCompile(paramsContainer)
+					&& gOpenCl->openClEngineRenderSSAO->CreateKernel4Program(paramsContainer))
 			{
-				gOpenCl->openClEngineRenderSSAO->CreateKernel4Program(paramsContainer);
 				qint64 neededMem = gOpenCl->openClEngineRenderSSAO->CalcNeededMemory();
 				WriteLogDouble("OpenCl render SSAO - needed mem:", neededMem / 1048576.0, 2);
 				if (neededMem / 1048576 < paramsContainer->Get<int>("opencl_memory_limit"))
 				{
-					gOpenCl->openClEngineRenderSSAO->PreAllocateBuffers(paramsContainer);
-					gOpenCl->openClEngineRenderSSAO->CreateCommandQueue();
-					*result = gOpenCl->openClEngineRenderSSAO->Render(image, renderData->stopRequest);
+					*result = gOpenCl->openClEngineRenderSSAO->PreAllocateBuffers(paramsContainer)
+										&& gOpenCl->openClEngineRenderSSAO->CreateCommandQueue()
+										&& gOpenCl->openClEngineRenderSSAO->Render(image, renderData->stopRequest);
 				}
 				else
 				{
 					qCritical() << "Not enough GPU mem!";
-					*result = false;
 				}
+			}
 
-				if (!*result)
+			// also when the program can't be compiled
+			if (!*result)
+			{
+				cRenderSSAO rendererSSAO(params, renderData, image);
+				connect(&rendererSSAO,
+					SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)), this,
+					SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)));
+				connect(&rendererSSAO, SIGNAL(updateImage()), this, SIGNAL(updateImage()));
+				rendererSSAO.SetRegion(region);
+				rendererSSAO.RenderSSAO();
+
+				// refresh image at end
+				WriteLog("image->CompileImage()", 2);
+				image->CompileImage();
+
+				if (image->IsPreview())
 				{
-					cRenderSSAO rendererSSAO(params, renderData, image);
-					connect(&rendererSSAO,
-						SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)), this,
-						SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)));
-					connect(&rendererSSAO, SIGNAL(updateImage()), this, SIGNAL(updateImage()));
-					rendererSSAO.SetRegion(region);
-					rendererSSAO.RenderSSAO();
-
-					// refresh image at end
-					WriteLog("image->CompileImage()", 2);
-					image->CompileImage();
-
-					if (image->IsPreview())
-					{
-						WriteLog("image->ConvertTo8bit()", 2);
-						image->ConvertTo8bitChar();
-						WriteLog("image->UpdatePreview()", 2);
-						image->UpdatePreview();
-						WriteLog("image->GetImageWidget()->update()", 2);
-						emit updateImage();
-					}
-					*result = true;
+					WriteLog("image->ConvertTo8bit()", 2);
+					image->ConvertTo8bitChar();
+					WriteLog("image->UpdatePreview()", 2);
+					image->UpdatePreview();
+					WriteLog("image->GetImageWidget()->update()", 2);
+					emit updateImage();
 				}
+				*result = true;
 			}
 			gOpenCl->openClEngineRenderSSAO->ReleaseMemory();
 			gOpenCl->openClEngineRenderSSAO->Unlock();
@@ -1090,30 +1091,62 @@ void cRenderJob::RenderPostFiltersWithOpenCl(std::shared_ptr<sParamRender> param
 				gOpenCl->openclEngineRenderPostFilter->SetParameters(
 					params.get(), region, cOpenClEngineRenderPostFilter::enumPostEffectType(i));
 				gOpenCl->openclEngineRenderPostFilter->settingsFile = renderData->settingsFile;
-				if (gOpenCl->openclEngineRenderPostFilter->LoadSourcesAndCompile(paramsContainer))
+				bool ready = false;
+				if (gOpenCl->openclEngineRenderPostFilter->LoadSourcesAndCompile(paramsContainer)
+						&& gOpenCl->openclEngineRenderPostFilter->CreateKernel4Program(paramsContainer))
 				{
-					gOpenCl->openclEngineRenderPostFilter->CreateKernel4Program(paramsContainer);
 					qint64 neededMem = gOpenCl->openclEngineRenderPostFilter->CalcNeededMemory();
 					WriteLogDouble("OpenCl render Post Filter - needed mem:", neededMem / 1048576.0, 2);
 					if (neededMem / 1048576 < paramsContainer->Get<int>("opencl_memory_limit"))
 					{
-						gOpenCl->openclEngineRenderPostFilter->PreAllocateBuffers(paramsContainer);
-						gOpenCl->openclEngineRenderPostFilter->CreateCommandQueue();
-						if (image->GetImageOptional()->optionalWithoutDof)
-						{
-							// the image without DOF gets the filter first, so the main image is shown at the end
-							image->SwapImageWithoutDof();
-							gOpenCl->openclEngineRenderPostFilter->Render(image, renderData->stopRequest);
-							image->SwapImageWithoutDof();
-						}
-						*result = gOpenCl->openclEngineRenderPostFilter->Render(image, renderData->stopRequest);
+						ready = gOpenCl->openclEngineRenderPostFilter->PreAllocateBuffers(paramsContainer)
+										&& gOpenCl->openclEngineRenderPostFilter->CreateCommandQueue();
 					}
 					else
 					{
 						qCritical() << "Not enough GPU mem!";
-						*result = false;
 					}
 				}
+
+				const auto applyFilter = [&]() -> bool
+				{
+					if (ready
+							&& gOpenCl->openclEngineRenderPostFilter->Render(image, renderData->stopRequest))
+						return true;
+
+					// HDR blur can be calculated without OpenCL, but only for the whole image
+					const bool wholeImage =
+						region.width == int(image->GetWidth()) && region.height == int(image->GetHeight());
+					if (i != cOpenClEngineRenderPostFilter::hdrBlur || !wholeImage
+							|| *renderData->stopRequest)
+						return false;
+
+					cPostEffectHdrBlur hdrBlur(image);
+					hdrBlur.SetParameters(params->hdrBlurRadius, params->hdrBlurIntensity);
+					connect(&hdrBlur, &cPostEffectHdrBlur::updateProgressAndStatus, this,
+						&cRenderJob::updateProgressAndStatus);
+					hdrBlur.Render(renderData->stopRequest);
+
+					// refresh image at end
+					image->CompileImage();
+					if (image->IsPreview())
+					{
+						image->ConvertTo8bitChar();
+						image->UpdatePreview();
+						emit updateImage();
+					}
+					return !*renderData->stopRequest;
+				};
+
+				if (image->GetImageOptional()->optionalWithoutDof)
+				{
+					// the image without DOF gets the filter first, so the main image is shown at the end
+					image->SwapImageWithoutDof();
+					const bool filterResult = applyFilter();
+					image->SwapImageWithoutDof();
+					if (!filterResult) *result = false;
+				}
+				if (!applyFilter()) *result = false;
 				gOpenCl->openclEngineRenderPostFilter->ReleaseMemory();
 				gOpenCl->openclEngineRenderPostFilter->Unlock();
 				busyOpenCl = false;
@@ -1313,16 +1346,18 @@ void cRenderJob::RefreshPostEffects()
 				gOpenCl->openClEngineRenderSSAO->Lock();
 				cRegion<int> region(0, 0, image->GetWidth(), image->GetHeight());
 				gOpenCl->openClEngineRenderSSAO->SetParameters(&params, region);
-				if (gOpenCl->openClEngineRenderSSAO->LoadSourcesAndCompile(paramsContainer))
+				if (gOpenCl->openClEngineRenderSSAO->LoadSourcesAndCompile(paramsContainer)
+						&& gOpenCl->openClEngineRenderSSAO->CreateKernel4Program(paramsContainer))
 				{
-					gOpenCl->openClEngineRenderSSAO->CreateKernel4Program(paramsContainer);
 					size_t neededMem = gOpenCl->openClEngineRenderSSAO->CalcNeededMemory();
 					WriteLogDouble("OpenCl render SSAO - needed mem:", neededMem / 1048576.0, 2);
 					if (neededMem / 1048576 < size_t(paramsContainer->Get<int>("opencl_memory_limit")))
 					{
-						gOpenCl->openClEngineRenderSSAO->PreAllocateBuffers(paramsContainer);
-						gOpenCl->openClEngineRenderSSAO->CreateCommandQueue();
-						gOpenCl->openClEngineRenderSSAO->Render(image, stopRequest);
+						if (gOpenCl->openClEngineRenderSSAO->PreAllocateBuffers(paramsContainer)
+								&& gOpenCl->openClEngineRenderSSAO->CreateCommandQueue())
+						{
+							gOpenCl->openClEngineRenderSSAO->Render(image, stopRequest);
+						}
 					}
 					else
 					{
@@ -1425,23 +1460,25 @@ void cRenderJob::RefreshPostEffects()
 				cRegion<int> region(0, 0, image->GetWidth(), image->GetHeight());
 				gOpenCl->openclEngineRenderPostFilter->SetParameters(
 					&params, region, cOpenClEngineRenderPostFilter::enumPostEffectType(i));
-				if (gOpenCl->openclEngineRenderPostFilter->LoadSourcesAndCompile(paramsContainer))
+				if (gOpenCl->openclEngineRenderPostFilter->LoadSourcesAndCompile(paramsContainer)
+						&& gOpenCl->openclEngineRenderPostFilter->CreateKernel4Program(paramsContainer))
 				{
-					gOpenCl->openclEngineRenderPostFilter->CreateKernel4Program(paramsContainer);
 					size_t neededMem = gOpenCl->openclEngineRenderPostFilter->CalcNeededMemory();
 					WriteLogDouble("OpenCl render Post Filter - needed mem:", neededMem / 1048576.0, 2);
 					if (neededMem / 1048576 < size_t(paramsContainer->Get<int>("opencl_memory_limit")))
 					{
-						gOpenCl->openclEngineRenderPostFilter->PreAllocateBuffers(paramsContainer);
-						gOpenCl->openclEngineRenderPostFilter->CreateCommandQueue();
-						if (image->GetImageOptional()->optionalWithoutDof)
+						if (gOpenCl->openclEngineRenderPostFilter->PreAllocateBuffers(paramsContainer)
+								&& gOpenCl->openclEngineRenderPostFilter->CreateCommandQueue())
 						{
-							// the image without DOF gets the filter first, so the main image is shown at the end
-							image->SwapImageWithoutDof();
+							if (image->GetImageOptional()->optionalWithoutDof)
+							{
+								// the image without DOF comes first, so the main image is shown at the end
+								image->SwapImageWithoutDof();
+								gOpenCl->openclEngineRenderPostFilter->Render(image, stopRequest);
+								image->SwapImageWithoutDof();
+							}
 							gOpenCl->openclEngineRenderPostFilter->Render(image, stopRequest);
-							image->SwapImageWithoutDof();
 						}
-						gOpenCl->openclEngineRenderPostFilter->Render(image, stopRequest);
 					}
 					else
 					{
