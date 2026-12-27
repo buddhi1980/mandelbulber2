@@ -376,13 +376,45 @@ void Test::keyframeLoopFrames() const
 	QVERIFY(verifyLoop({0.0, 7.0, 1.0}, {5.0, 6.0, 7.0, 5.0, 3.0, 1.0, 2.0, 3.0, 4.0}));
 	QVERIFY(verifyLoop({0.0, 5.0, 0.0, 0.0}, std::vector<double>(14, 5.0)));
 
-	// a keyframe without frames
-	QVERIFY(keyframes.CheckFrameRange(0, 0).isEmpty());
-	cAnimationFrames::sAnimationFrame noFrames = keyframes.GetFrame(1);
-	noFrames.numberOfSubFrames = 0;
-	keyframes.ModifyFrame(1, noFrames);
-	keyframes.UpdateLoopAndFramesIndexes(par);
-	QVERIFY(!keyframes.CheckFrameRange(0, 0).isEmpty());
+	// a keyframe with 0 frames is skipped, an animation without any frame is refused
+	const auto setNumberOfFrames = [](cKeyframes *frames, int index, int numberOfSubFrames)
+	{
+		cAnimationFrames::sAnimationFrame frame = frames->GetFrame(index);
+		frame.numberOfSubFrames = numberOfSubFrames;
+		frames->ModifyFrame(index, frame);
+	};
+	for (const bool loop : {false, true})
+	{
+		cKeyframes jump;
+		jump.AddAnimatedParameter("main_DE_factor", par, parFractal);
+		for (const double value : {1.0, 3.0, 6.0})
+		{
+			par->Set("DE_factor", value);
+			jump.AddFrame(par, parFractal, 4);
+		}
+		jump.ChangeMorphType(0, parameterContainer::morphLinear);
+		setNumberOfFrames(&jump, 0, 2);
+		setNumberOfFrames(&jump, 1, 0);
+		par->Set("keyframe_animation_loop", loop);
+		jump.UpdateLoopAndFramesIndexes(par);
+		QVERIFY(jump.CheckFrameRange(0, 0).isEmpty());
+		const std::vector<double> expected = loop ? std::vector<double>{1.0, 2.0, 6.0, 4.75, 3.5, 2.25}
+																							: std::vector<double>{1.0, 2.0, 6.0};
+		QCOMPARE(jump.GetTotalNumberOfFrames(), int(expected.size()));
+		for (int i = 0; i < jump.GetTotalNumberOfFrames(); i++)
+		{
+			const double value =
+				jump.GetInterpolatedFrame(i, par, parFractal).parameters.Get<double>("main_DE_factor");
+			QVERIFY2(qAbs(value - expected[i]) < 1e-9, qPrintable(QString("%1: %2").arg(i).arg(value)));
+		}
+		if (loop)
+		{
+			setNumberOfFrames(&jump, 0, 0);
+			setNumberOfFrames(&jump, 2, 0);
+			jump.UpdateLoopAndFramesIndexes(par);
+			QVERIFY(!jump.CheckFrameRange(0, 0).isEmpty());
+		}
+	}
 }
 
 void Test::exportCameraPath() const

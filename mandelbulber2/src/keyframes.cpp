@@ -312,13 +312,6 @@ void cKeyframes::UpdateLoopAndFramesIndexes(
 
 QString cKeyframes::CheckFrameRange(int firstFrame, int lastFrame) const
 {
-	for (int i = 0; i < frames.size(); i++)
-	{
-		const bool isUsed = looped || i < frames.size() - 1; // the last keyframe is a single frame
-		if (isUsed && frames.at(i).numberOfSubFrames < 1)
-			return QObject::tr("The number of frames of keyframe %1 has to be greater than 0.").arg(i);
-	}
-
 	const int numberOfFrames = GetTotalNumberOfFrames();
 	if (lastFrame == 0 || lastFrame > numberOfFrames) lastFrame = numberOfFrames;
 	if (firstFrame < 0 || firstFrame >= lastFrame)
