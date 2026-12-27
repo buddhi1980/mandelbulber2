@@ -209,6 +209,13 @@ bool cOneParameter::ParseUserText(QString *text) const
 		}
 	}
 
+	// a point and a comma are both the decimal point, as in cSettings::everyLocaleDouble()
+	if (valueType == typeDouble || valueType == typeVector3 || valueType == typeVector4)
+	{
+		const QString decimalPoint = QLocale().decimalPoint();
+		value.replace(decimalPoint == "," ? "." : ",", decimalPoint);
+	}
+
 	int maxComponents = 1;
 	if (valueType == typeVector3 || valueType == typeRgb) maxComponents = 3;
 	if (valueType == typeVector4) maxComponents = 4;

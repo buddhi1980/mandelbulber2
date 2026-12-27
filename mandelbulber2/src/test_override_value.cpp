@@ -39,6 +39,7 @@
 #include "fractal_container.hpp"
 #include "initparameters.hpp"
 #include "parameters.hpp"
+#include "system_data.hpp"
 
 void Test::overrideValueText() const
 {
@@ -86,7 +87,7 @@ void Test::overrideValueText() const
 		{"DE_factor", "1e-3", "1e-3"}, {"DE_factor", "-2", "-2"}, {"DE_factor", "one", ""},
 		{"DE_factor", "nan", ""}, {"DOF_enabled", "True", "1"}, {"DOF_enabled", "false", "0"},
 		{"DOF_enabled", "1", "1"}, {"DOF_enabled", "yes", ""}, {"camera", "1  -2 3", "1 -2 3"},
-		{"camera", "1 2", "1 2"}, {"camera", "1, 2, 3", ""}, {"camera", "1 x 3", ""},
+		{"camera", "1 2", "1 2"}, {"camera", "1,2,3", ""}, {"camera", "1 x 3", ""},
 		{"camera", "1 2 3 4", ""}, {"background_color_1", "ffff 0 80", "ffff 0 80"},
 		{"background_color_1", "red", ""}, {"file_background", "a  file.jpg", "a  file.jpg"},
 		{"file_background", "", ""}};
@@ -102,15 +103,40 @@ void Test::overrideValueText() const
 		QCOMPARE(text, c.result.isEmpty() ? c.text : c.result);
 	}
 
-	// numbers have the decimal point of the system, as in the settings files
+	// both decimal points are accepted in every language, as in the settings files; the program uses
+	// the decimal point of the default locale for both (see InitSystem())
+	QCOMPARE(systemData.decimalPoint, QString(QLocale().decimalPoint()));
 	struct sRestoreDefaultLocale
 	{
 		QLocale locale;
 		~sRestoreDefaultLocale() { QLocale::setDefault(locale); }
 	} restoreDefaultLocale;
-	QLocale::setDefault(QLocale(QLocale::German, QLocale::Germany));
-	QString text = "0,25";
-	QVERIFY(par->GetAsOneParameter("DE_factor").ParseUserText(&text));
-	text = "0.25";
-	QVERIFY(!par->GetAsOneParameter("DE_factor").ParseUserText(&text));
+	for (QLocale locale :
+		{QLocale(QLocale::German, QLocale::Germany), QLocale(QLocale::English, QLocale::UnitedStates)})
+	{
+		locale.setNumberOptions(QLocale::OmitGroupSeparator);
+		QLocale::setDefault(locale);
+		const auto stored = [&](const QString &name, QString text)
+		{
+			cOneParameter parameter = par->GetAsOneParameter(name);
+			if (!parameter.ParseUserText(&text)) return QString("refused");
+			parameter.Set(text, valueActual);
+			// with the point, so that the results are the same in every language
+			return parameter.GetValueType() == typeString
+							 ? parameter.Get<QString>(valueActual)
+							 : parameter.Get<QString>(valueActual).replace(',', '.');
+		};
+		for (const QString text : {"0.25", "0,25"})
+			QCOMPARE(stored("DE_factor", text), QString("0.25"));
+		for (const QString text : {"0.5 1 -2.25", "0,5 1 -2,25", "0.5 1 -2,25"})
+			QCOMPARE(stored("camera", text), QString("0.5 1 -2.25"));
+		// there are no separators of thousands
+		for (const QString text : {"1.000,5", "1,000.5", "1.000.000", "1,000,000"})
+			QCOMPARE(stored("DE_factor", text), QString("refused"));
+		for (const QString text : {"1.000", "1,000"})
+			QCOMPARE(stored("DE_factor", text), QString("1"));
+		for (const QString text : {"640.5", "640,5", "1.000"})
+			QCOMPARE(stored("image_width", text), QString("refused"));
+		QCOMPARE(stored("file_background", "a.b,c.jpg"), QString("a.b,c.jpg"));
+	}
 }
