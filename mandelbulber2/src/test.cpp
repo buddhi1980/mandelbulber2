@@ -1426,6 +1426,9 @@ void Test::animatedTextureFrames() const
 
 void Test::textureBlend() const
 {
+	void TestGreyscaleLayers(); // brightness of exported layers, in test_greyscale_layers.cpp
+	TestGreyscaleLayers();
+
 	// blending two images of an animated texture (issue #704)
 	QString dir = testFolder() + QDir::separator() + "texture_blend";
 	QDir(dir).removeRecursively();

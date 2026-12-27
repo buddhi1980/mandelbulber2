@@ -83,6 +83,13 @@ cVoxelExport::~cVoxelExport()
 	// nothing to delete
 }
 
+unsigned char cVoxelExport::GreyFromIterations(int iterations, int maxIter)
+{
+	// primitives have no iterations, and iterations of all objects are added together
+	const double grey = (iterations - 1.0) * 255.0 / maxIter;
+	return static_cast<unsigned char>(qBound(0.0, grey, 255.0));
+}
+
 void cVoxelExport::ProcessVolume()
 {
 	std::shared_ptr<sRenderData> renderData(new sRenderData);
@@ -205,8 +212,7 @@ void cVoxelExport::ProcessVolume()
 					long long address = x + y * w;
 					if (greyscale)
 					{
-						voxelLayer[address] =
-							static_cast<unsigned char>((voxelIterations[address] - 1) * 255 / maxIter);
+						voxelLayer[address] = GreyFromIterations(voxelIterations[address], maxIter);
 					}
 					else
 					{
@@ -262,8 +268,7 @@ void cVoxelExport::ProcessVolume()
 
 					if (greyscale)
 					{
-						voxelLayer[x + y * w] =
-							static_cast<unsigned char>((distanceOut.iters - 1) * 255 / maxIter);
+						voxelLayer[x + y * w] = GreyFromIterations(distanceOut.iters, maxIter);
 					}
 					else
 					{

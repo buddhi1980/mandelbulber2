@@ -50,6 +50,9 @@ class cVoxelExport : public QObject
 	Q_OBJECT
 
 public:
+	// brightness of a voxel for greyscale layers
+	static unsigned char GreyFromIterations(int iterations, int maxIter);
+
 	cVoxelExport(int w, int h, int l, CVector3 limitMin, CVector3 limitMax, QDir folder, int maxIter,
 		bool greyscale);
 	~cVoxelExport() override;
