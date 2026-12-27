@@ -966,6 +966,12 @@ void Test::renderSceneWithoutObjects() const
 	QVERIFY(renderJob.Init(cRenderJob::still, config));
 	QVERIFY2(renderJob.Execute(), "render of a scene without objects failed.");
 	QCOMPARE(fullyRendered.count(), 1);
+
+	if (!IsBenchmarking())
+	{
+		void TestQueueUnusableFiles(const QString &folder); // in test_queue_unusable_files.cpp
+		TestQueueUnusableFiles(testFolder());
+	}
 }
 
 void Test::randomLightsDistributionShape() const
