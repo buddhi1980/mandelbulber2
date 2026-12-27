@@ -588,6 +588,23 @@ void Test::netRenderFramesOfClient() const
 	frames.Assign({8});
 	frames.StartJob(2);
 	QCOMPARE(frames.TakeUnfinishedFrames(), QList<int>());
+
+	// a client reports the end of a job once, and never while the next job is already on its way
+	cNetRender netRender(nullptr);
+	QList<netRenderStatus> reports;
+	connect(&netRender, &cNetRender::NewStatusClient, &netRender,
+		[&]() { reports.append(netRender.GetStatus()); });
+	QVERIFY(netRender.BeginAnimationJob(netRender.NewAnimationJob()));
+	netRender.EndAnimationJob();
+	QCOMPARE(reports, QList<netRenderStatus>({netRenderSts_WORKING, netRenderSts_READY}));
+	reports.clear();
+	const int outdatedJob = netRender.NewAnimationJob();
+	const int lastJob = netRender.NewAnimationJob();
+	QVERIFY(!netRender.BeginAnimationJob(outdatedJob));
+	QCOMPARE(reports, QList<netRenderStatus>());
+	QVERIFY(netRender.BeginAnimationJob(lastJob));
+	netRender.EndAnimationJob();
+	QCOMPARE(reports, QList<netRenderStatus>({netRenderSts_WORKING, netRenderSts_READY}));
 }
 
 void Test::netRenderLineDataSize() const

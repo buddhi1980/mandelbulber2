@@ -843,8 +843,10 @@ void cKeyframeAnimation::CheckWhichFramesAreAlreadyRendered(const sFrameRanges &
 
 		const QString filename = GetKeyframeFilename(index, subIndex, false);
 
-		alreadyRenderedFrames[frameNo] = (QFile(filename).exists() || frameNo < frameRanges.startFrame
-																			|| frameNo >= frameRanges.endFrame);
+		// a client renders what the server asks for, its own folder can be a different one
+		const bool exists = !gNetRender->IsClient() && QFile(filename).exists();
+		alreadyRenderedFrames[frameNo] =
+			(exists || frameNo < frameRanges.startFrame || frameNo >= frameRanges.endFrame);
 		if (gNetRender->IsClient())
 		{
 			if (netRenderListOfFramesToRender.size() > 0)
@@ -1319,7 +1321,6 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 			// the server may exit as soon as all frames are done, so the pending images have to
 			// be transferred before announcing that this client is ready
 			gNetRender->WaitForFilesSent(stopRequest);
-			gNetRender->ReportAnimationJobFinished();
 		}
 
 		QString resultStatus = QObject::tr("Rendering terminated");
@@ -1348,7 +1349,6 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 		// the server may exit as soon as all frames are done, so the pending images have to be
 		// transferred before announcing that this client is ready
 		gNetRender->WaitForFilesSent(stopRequest);
-		gNetRender->ReportAnimationJobFinished();
 	}
 
 	animationIsRendered = false;
@@ -2856,7 +2856,6 @@ void cKeyframeRenderThread::startAnimationRender()
 	if (!parSettings.Decode(gPar, gParFractal, nullptr, gKeyframes))
 	{
 		WriteLog("NetRender - failed to decode animation settings received from the server", 1);
-		gNetRender->ReportAnimationJobFinished();
 		gNetRender->EndAnimationJob();
 		emit renderingFinished();
 		return;
@@ -2864,9 +2863,7 @@ void cKeyframeRenderThread::startAnimationRender()
 	gNetRender->SetAnimation(true);
 	// not earlier, the previous job has used the list until its end
 	gKeyframeAnimation->SetNetRenderStartingFrames(startingFrames);
-	// it can also end before the first frame, and the server waits as long as this client is working
-	if (!gKeyframeAnimation->RenderKeyframes(&gMainInterface->stopRequest))
-		gNetRender->ReportAnimationJobFinished();
+	gKeyframeAnimation->RenderKeyframes(&gMainInterface->stopRequest);
 	gNetRender->EndAnimationJob();
 	emit renderingFinished();
 }

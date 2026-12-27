@@ -143,13 +143,12 @@ public:
 	// wait for the end of the previous job; returns false when the job became outdated or was
 	// stopped by the server in the meantime (then EndAnimationJob() must not be called)
 	bool BeginAnimationJob(int job);
-	void EndAnimationJob() { animationJobMutex.unlock(); }
+	// tells the server once per job that this client is ready, also when nothing was rendered
+	void EndAnimationJob();
 	int GetRunningAnimationJob() const { return runningAnimationJob; }
 	// false when the server has stopped the running job or has started another one; unlike the stop
 	// flags it is not reset by the renderer
 	bool IsAnimationJobCurrent() const { return runningAnimationJob == lastAnimationJob; }
-	// tell the server that this client has rendered and sent everything
-	void ReportAnimationJobFinished();
 
 	// setting status test
 	static QString GetStatusText(netRenderStatus displayStatus);

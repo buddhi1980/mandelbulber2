@@ -328,19 +328,19 @@ bool cNetRender::BeginAnimationJob(int job)
 		[this, job, isCurrent]()
 		{
 			if (awaitedAnimationJob == job) awaitedAnimationJob = 0;
-			if (isCurrent) SetStatus(netRenderSts_WORKING);
+			if (!isCurrent) return;
+			SetStatus(netRenderSts_WORKING);
 			NotifyStatus();
 		});
 	if (!isCurrent)
 	{
 		WriteLog("NetRender - animation job was stopped before it started", 2);
-		ReportAnimationJobFinished();
-		animationJobMutex.unlock();
+		EndAnimationJob();
 	}
 	return isCurrent;
 }
 
-void cNetRender::ReportAnimationJobFinished()
+void cNetRender::EndAnimationJob()
 {
 	// in the main thread, which receives the messages of the server: with a new job already on its
 	// way the server would take this status for the end of the new job
@@ -351,6 +351,7 @@ void cNetRender::ReportAnimationJobFinished()
 			SetStatus(netRenderSts_READY);
 			NotifyStatus();
 		});
+	animationJobMutex.unlock();
 }
 
 // send rendered lines

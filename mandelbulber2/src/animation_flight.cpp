@@ -825,8 +825,10 @@ void cFlightAnimation::CheckWhichFramesAreAlreadyRendered(const sFrameRanges &fr
 	for (int index = 0; index < frames->GetNumberOfFrames(); ++index)
 	{
 		const QString filename = GetFlightFilename(index, false);
+		// a client renders what the server asks for, its own folder can be a different one
+		const bool exists = !gNetRender->IsClient() && QFile(filename).exists();
 		alreadyRenderedFrames[index] =
-			QFile(filename).exists() || index < frameRanges.startFrame || index >= frameRanges.endFrame;
+			exists || index < frameRanges.startFrame || index >= frameRanges.endFrame;
 
 		if (gNetRender->IsClient())
 		{
@@ -1216,7 +1218,6 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 			// the server may exit as soon as all frames are done, so the pending images have to
 			// be transferred before announcing that this client is ready
 			gNetRender->WaitForFilesSent(stopRequest);
-			gNetRender->ReportAnimationJobFinished();
 		}
 
 		QString resultStatus = QObject::tr("Rendering terminated");
@@ -1246,7 +1247,6 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 		// the server may exit as soon as all frames are done, so the pending images have to be
 		// transferred before announcing that this client is ready
 		gNetRender->WaitForFilesSent(stopRequest);
-		gNetRender->ReportAnimationJobFinished();
 	}
 
 	animationIsRendered = false;
@@ -1825,7 +1825,6 @@ void cFligtAnimRenderThread::startAnimationRender()
 	if (!parSettings.Decode(gPar, gParFractal, gAnimFrames, nullptr))
 	{
 		WriteLog("NetRender - failed to decode animation settings received from the server", 1);
-		gNetRender->ReportAnimationJobFinished();
 		gNetRender->EndAnimationJob();
 		emit renderingFinished();
 		return;
@@ -1833,9 +1832,7 @@ void cFligtAnimRenderThread::startAnimationRender()
 	gNetRender->SetAnimation(true);
 	// not earlier, the previous job has used the list until its end
 	gFlightAnimation->SetNetRenderStartingFrames(startingFrames);
-	// it can also end before the first frame, and the server waits as long as this client is working
-	if (!gFlightAnimation->RenderFlight(&gMainInterface->stopRequest))
-		gNetRender->ReportAnimationJobFinished();
+	gFlightAnimation->RenderFlight(&gMainInterface->stopRequest);
 	gNetRender->EndAnimationJob();
 	emit renderingFinished();
 }
