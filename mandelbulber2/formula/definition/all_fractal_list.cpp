@@ -385,6 +385,9 @@ void DefineFractalList(QList<cAbstractFractal *> *fractals)
 	fractals->append(new cFractalTransfDEControls());
 	fractals->append(new cFractalTransfDELinearCube());
 
+	// new formulas of 2.36
+	fractals->append(new cFractalChiralSeedPod());
+
 	//------------------------ DELTA DE FORMULAS ------------------------
 
 	// ----- Logarithmic -----

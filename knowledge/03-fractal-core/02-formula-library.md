@@ -196,6 +196,7 @@ plus 159 standalone transforms, 47 dIFS transforms, 14 dIFS fractals, 5 testing 
 | McMullen Bulb | mcmullen_bulb | Logarithmic | 10 | n, complex lambda, power |
 | Blaschke Bulb | blaschke_bulb | Logarithmic | 10 | n, q, power |
 | Cyclic Quadratic | cyclic_quadratic | Logarithmic | 10 | cyclic quadratic in x, y and z |
+| Chiral Seed Pod | chiral_seed_pod | CustomDE | 100 | direction of twist, bud size |
 
 ## The classic Mandelbulb math
 
