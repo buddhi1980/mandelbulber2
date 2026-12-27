@@ -168,9 +168,15 @@ formulaOut CalculateDistanceSimple(__constant sClInConstants *consts, float3 poi
 		}
 
 		// Numbers in single precision overflow in the first iteration when the point is very far from
-		// the fractal (in local units, so earlier for small objects). It is not a hit.
-		if ((isnan(out.distance) || isinf(out.distance)) && out.iters <= 1)
-			out.distance = 0.5f * length(point);
+		// the fractal (in local units, so earlier for small objects). It is not a hit. For a power
+		// formula which escaped after one iteration the estimate is r * log(r) / 2 for every power, so
+		// the step stays short near the surface.
+		if ((isnan(out.distance) || isinf(out.distance)) && out.iters <= 1 && !out.maxiter)
+		{
+			float pointRadius = length(point);
+			if (pointRadius > 1.0f)
+				out.distance = 0.5f * pointRadius * min(native_log(pointRadius), 1.0f);
+		}
 
 		if (isnan(out.distance)) out.distance = 0.0f;
 		if (isinf(out.distance)) out.distance = 0.0f;
