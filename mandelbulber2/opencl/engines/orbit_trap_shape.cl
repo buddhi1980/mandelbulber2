@@ -90,7 +90,7 @@ float OrbitTrapShapeDistance(float4 z4, int shape, float3 orbitTrap, matrix33 ro
 			float dx_z = max(fabs(fabs(delta.y) - size), fabs(delta.x) - size);
 			float deltaRectYZ = min(dy_x, dz_x);
 			float distYZ = length((float2){deltaRectYZ, fabs(fabs(delta.x) - size)});
-			float distXZ = length((float2){dx_z, fabs(fabs(z.z) - size)});
+			float distXZ = length((float2){dx_z, fabs(fabs(delta.z) - size)});
 
 			dist = min(distYZ, distXZ);
 			break;

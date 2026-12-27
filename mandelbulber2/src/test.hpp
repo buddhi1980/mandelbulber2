@@ -84,6 +84,7 @@ private slots:
 	void testMorphSplineEnds() const;
 	void testKeyframeWrapper() const;
 	void materialOrbitTrapLights() const;
+	void orbitTrapCube() const;
 	void settingsAuthorText() const;
 	void settingsFramesColumns() const;
 	void renderSimpleWrapper() const;
