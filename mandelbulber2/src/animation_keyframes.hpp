@@ -191,7 +191,6 @@ private:
 		const cAnimationFrames::sAnimationFrame &previousFrame);
 	void updateFrameIndexLabel(int frameIndex);
 
-	void SetLimitsForFrameRange() const;
 	void UpdateLoopAndFramesIndexes() const;
 
 	cInterface *mainInterface;

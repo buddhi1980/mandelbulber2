@@ -187,11 +187,12 @@ is selected.
 2. `InitFrameRanges()` reads `keyframe_first_to_render` / `keyframe_last_to_render`;
    `CheckWhichFramesAreAlreadyRendered()` marks existing files so a re-run **resumes** (skips done
    frames).
-   - After every edit that changes the number of frames, `UpdateLimitsForFrameRange()` sets the new
-     limits of the two range spin boxes. If the last frame was equal to the old limit ("render
-     everything"), it follows the new limit; a smaller range chosen by the user is only clamped.
-   - `RefreshTable()` also runs right after loading settings, when the old limits still belong to the
-     previous animation. It uses `SetLimitsForFrameRange()`, which only clamps the loaded range.
+   - The end is the first frame which is not rendered any more. 0 (shown as "all") means the actual
+     number of frames, so it follows added and removed keyframes. 9999999, the default of older
+     versions, means the same. `cAnimationFrames::EndOfRange()` gives the end used for rendering,
+     which is never above the number of frames.
+   - Loading, refreshing and edits of the length never change an entered range. The field shows how
+     many frames after the end are left out (`UpdateLimitsForFrameRange()`).
 3. For each global `frameIndex`:
    - `params->Set("frame_no", frameIndex)` (this feeds procedural per-frame effects — see the
      flights article);

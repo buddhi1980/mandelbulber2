@@ -772,13 +772,12 @@ bool cKeyframeAnimation::InitFrameRanges(sFrameRanges *frameRanges)
 {
 	// range of keyframes to render
 	frameRanges->startFrame = params->Get<int>("keyframe_first_to_render");
-	frameRanges->endFrame = params->Get<int>("keyframe_last_to_render");
 	frameRanges->totalFrames = keyframes->GetTotalNumberOfFrames();
 	if (frameRanges->totalFrames < 1) frameRanges->totalFrames = 1;
+	frameRanges->endFrame = cAnimationFrames::EndOfRange(
+		params->Get<int>("keyframe_last_to_render"), frameRanges->totalFrames);
 
-	if (frameRanges->endFrame == 0) frameRanges->endFrame = frameRanges->totalFrames;
-
-	if (frameRanges->startFrame == frameRanges->endFrame)
+	if (frameRanges->startFrame >= frameRanges->endFrame)
 	{
 		emit showErrorMessage(
 			QObject::tr(
@@ -1302,10 +1301,7 @@ void cKeyframeAnimation::RefreshTable()
 
 	mainInterface->SynchronizeInterface(params, fractalParams, qInterface::read);
 
-	// The frame range could be just loaded with new settings, so it is only limited to the actual
-	// number of frames.
-	UpdateLoopAndFramesIndexes();
-	SetLimitsForFrameRange();
+	UpdateLimitsForFrameRange();
 
 	keyframes->RefreshAllAudioTracks(params);
 
@@ -1695,10 +1691,6 @@ void cKeyframeAnimation::CopyToAllKeyframes(int row, int column)
 
 void cKeyframeAnimation::slotRefreshTable()
 {
-	// the loop option could be changed, which changes the number of frames
-	mainInterface->SynchronizeInterface(params, fractalParams, qInterface::read);
-	UpdateLoopAndFramesIndexes();
-	UpdateLimitsForFrameRange();
 	RefreshTable();
 }
 
@@ -1706,11 +1698,7 @@ void cKeyframeAnimation::slotAudioSelectorClosed(bool animationChanged)
 {
 	// opening and closing the audio selector without changes doesn't need the slow refresh of all
 	// keyframes and thumbnails
-	if (animationChanged)
-	{
-		UpdateLimitsForFrameRange();
-		RefreshTable();
-	}
+	if (animationChanged) RefreshTable();
 }
 
 QString cKeyframeAnimation::GetKeyframeFilename(int index, int subIndex, bool netRenderCache) const
@@ -1838,48 +1826,30 @@ void cKeyframeAnimation::slotExportCameraPath()
 		cProgressText::progress_ANIMATION);
 }
 
-/**
- * Limits the range of frames to render to the actual number of frames, without extending it.
- */
-void cKeyframeAnimation::SetLimitsForFrameRange() const
-{
-	const int noOfFrames = keyframes->GetTotalNumberOfFrames();
-	const int lastFrameIndex = qMax(noOfFrames - 1, 0);
-
-	ui->spinboxInt_keyframe_first_to_render->setMaximum(lastFrameIndex);
-	ui->horizontalSlider_actualFrame->setMaximum(lastFrameIndex);
-
-	// the end of the range is the first frame which is not rendered
-	ui->spinboxInt_keyframe_last_to_render->setMaximum(noOfFrames);
-}
-
-/**
- * Has to be called after an edit which changes the number of frames. When the range was reaching
- * the last frame before the edit, then it will reach the new last frame. Other ranges selected by
- * the user are not extended.
- */
 void cKeyframeAnimation::UpdateLimitsForFrameRange() const
 {
-	QSpinBox *lastToRender = ui->spinboxInt_keyframe_last_to_render;
-	// older versions offered one frame less, so their complete range ends at maximum - 1
-	const bool renderToLastFrame = (lastToRender->value() >= lastToRender->maximum() - 1);
+	UpdateLoopAndFramesIndexes();
+	const int noOfFrames = keyframes->GetTotalNumberOfFrames();
+	ui->horizontalSlider_actualFrame->setMaximum(qMax(noOfFrames - 1, 0));
 
-	SetLimitsForFrameRange();
-
-	if (renderToLastFrame) lastToRender->setValue(lastToRender->maximum());
+	// the entered range stays, also when it doesn't fit to the actual number of frames
+	cAnimationFrames::ShowEndOfRange(ui->spinboxInt_keyframe_last_to_render, noOfFrames);
 }
 
 void cKeyframeAnimation::slotMovedSliderFirstFrame() const
 {
-	int value = ui->spinboxInt_keyframe_first_to_render->value();
-	if (value > ui->spinboxInt_keyframe_last_to_render->value())
-		ui->spinboxInt_keyframe_last_to_render->setValue(value);
+	const int first = ui->spinboxInt_keyframe_first_to_render->value();
+	const int last = ui->spinboxInt_keyframe_last_to_render->value();
+	if (last != 0 && first > last) ui->spinboxInt_keyframe_last_to_render->setValue(first);
+	UpdateLimitsForFrameRange();
 }
+
 void cKeyframeAnimation::slotMovedSliderLastFrame() const
 {
-	int value = ui->spinboxInt_keyframe_last_to_render->value();
-	if (value < ui->spinboxInt_keyframe_first_to_render->value())
-		ui->spinboxInt_keyframe_first_to_render->setValue(value);
+	const int last = ui->spinboxInt_keyframe_last_to_render->value();
+	if (last != 0 && last < ui->spinboxInt_keyframe_first_to_render->value())
+		ui->spinboxInt_keyframe_first_to_render->setValue(last);
+	UpdateLimitsForFrameRange();
 }
 
 QList<int> cKeyframeAnimation::CheckForCollisions(double minDist, bool *stopRequest)
@@ -2589,8 +2559,6 @@ void cKeyframeAnimation::ModifyValueInCells(
 			keyframes->ModifyFrame(index, frame);
 		}
 	}
-	keyframes->UpdateFramesIndexesTable();
-	UpdateLimitsForFrameRange();
 	RefreshTable();
 }
 
@@ -2606,8 +2574,6 @@ void cKeyframeAnimation::slotSetFramesPerKeyframeToAllKeyframes(void)
 		frame.numberOfSubFrames = framesPerKeyframe;
 		keyframes->ModifyFrame(i, frame);
 	}
-	keyframes->UpdateFramesIndexesTable();
-	UpdateLimitsForFrameRange();
 	RefreshTable();
 }
 

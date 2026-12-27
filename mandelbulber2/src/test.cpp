@@ -1366,6 +1366,28 @@ void Test::ensureFileExtension() const
 	QCOMPARE(EnsureFileExtension("", "ply"), QString(""));
 }
 
+void Test::endOfAnimationRange() const
+{
+	for (const QString name : {"keyframe_last_to_render", "flight_last_to_render"})
+	{
+		// "all" follows the number of frames
+		auto testPar = std::make_shared<cParameterContainer>();
+		testPar->SetContainerName("main");
+		InitParams(testPar);
+		QCOMPARE(testPar->Get<int>(name), 0);
+		QCOMPARE(cAnimationFrames::EndOfRange(0, 10), 10);
+		QCOMPARE(cAnimationFrames::EndOfRange(0, 12), 12);
+		// the default of older versions, still written in settings
+		testPar->Set(name, 9999999);
+		QCOMPARE(cAnimationFrames::EndOfRange(testPar->Get<int>(name), 10), 10);
+	}
+
+	// an entered end stays the same when the animation gets shorter and longer again
+	QCOMPARE(cAnimationFrames::EndOfRange(8, 10), 8);
+	QCOMPARE(cAnimationFrames::EndOfRange(8, 7), 7);
+	QCOMPARE(cAnimationFrames::EndOfRange(9, 10), 9);
+}
+
 void Test::animatedTextureFrames() const
 {
 	// speed of animated textures (issue #704): 1.0 keeps the animation frame number, with or
