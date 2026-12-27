@@ -75,6 +75,8 @@ void Test::iterationCounter() const
 	cCountingFormula formula;
 
 	cHybridFractalSequences::sFractalData fractalData{};
+	// sFractal() sets nothing, and formula 'none' would not be calculated
+	fractalData.fractalParameters.formula = fractal::mandelbulb;
 	fractalData.formulaWeight = 1.0;
 	fractalData.bailout = 100.0;
 	fractalData.checkForBailout = true;
