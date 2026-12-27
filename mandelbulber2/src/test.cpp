@@ -477,6 +477,15 @@ void Test::exportLimitsFromView() const
 		QVERIFY(par->Get<CVector3>("voxel_limit_max") == oldMax);
 	}
 
+	// also when a coordinate isn't a finite number or is too big to calculate with
+	for (double coordinate : {qQNaN(), qInf(), 1e308})
+	{
+		par->Set("camera", CVector3(coordinate, 0.0, 0.0));
+		QVERIFY(!cInterface::SetExportLimitsFromView(par));
+		QVERIFY(par->Get<CVector3>("voxel_limit_min") == oldMin);
+		QVERIFY(par->Get<CVector3>("voxel_limit_max") == oldMax);
+	}
+
 	// as big as the view at the target
 	par->Set("perspective_type", int(params::perspThreePoint));
 	par->Set("fov", 30.0);

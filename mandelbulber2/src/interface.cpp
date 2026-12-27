@@ -1208,7 +1208,8 @@ bool cInterface::SetExportLimitsFromView(std::shared_ptr<cParameterContainer> pa
 
 	// the limits go through edit fields with 15 digits, a smaller cube would get lost there
 	const double maxCoordinate = qMax(fabs(target.x), qMax(fabs(target.y), fabs(target.z)));
-	if (!(halfSize > 1e-12 * maxCoordinate) || !std::isfinite(halfSize)) return false;
+	// not std::isfinite(): with -ffast-math the compiler may assume that it is always true
+	if (!qIsFinite(halfSize) || !(halfSize > 1e-12 * maxCoordinate)) return false;
 
 	const CVector3 halfDiagonal(halfSize, halfSize, halfSize);
 	par->Set("voxel_custom_limit_enabled", true);
