@@ -865,6 +865,8 @@ void Test::renderSimpleWrapper() const
 	else
 	{
 		renderSimple();
+		void TestOpenClDamagedCache(); // in test_opencl_damaged_cache.cpp
+		TestOpenClDamagedCache();
 	}
 }
 
