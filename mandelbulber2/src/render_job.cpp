@@ -115,7 +115,8 @@ cRenderJob::cRenderJob(const std::shared_ptr<cParameterContainer> _params,
 	// qDebug() << "Id" << id;
 }
 int cRenderJob::id = 0;
-int cRenderJob::runningJobs = 0;
+std::atomic<int> cRenderJob::runningJobs(0);
+std::atomic<int> cRenderJob::runningQueues(0);
 bool cRenderJob::busyOpenCl = false;
 
 cRenderJob::~cRenderJob()

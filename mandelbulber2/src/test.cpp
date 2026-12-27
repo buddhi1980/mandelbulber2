@@ -1156,6 +1156,12 @@ void Test::renderImageSave() const
 			}
 		}
 	}
+
+	if (!IsBenchmarking())
+	{
+		void TestRunningJobs(const QString &folder); // in test_running_jobs.cpp
+		TestRunningJobs(testFolder());
+	}
 }
 
 void Test::audioBufferToMono() const

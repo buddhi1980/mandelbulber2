@@ -39,6 +39,7 @@
 #define _USE_MATH_DEFINES
 #endif
 
+#include <atomic>
 #include <memory>
 
 #include <QObject>
@@ -94,7 +95,22 @@ public:
 	void UpdateParameters(const std::shared_ptr<cParameterContainer> _params,
 		const std::shared_ptr<cFractalContainer> _fractal);
 	void UpdateConfig(const cRenderingConfiguration &config) const;
-	static int GetRunningJobCount() { return runningJobs; }
+	// all work which has to end before the application can quit
+	static int GetRunningJobCount() { return runningJobs + runningQueues; }
+	// only renders, without a queue which prepares a render or saves its image
+	static int GetRunningRenderCount() { return runningJobs; }
+
+	// Counts as running work as long as it exists, so that the application doesn't quit before the
+	// images of a queue are saved.
+	class cRunningQueue
+	{
+	public:
+		cRunningQueue() { runningQueues++; }
+		~cRunningQueue() { runningQueues--; }
+		cRunningQueue(const cRunningQueue &) = delete;
+		cRunningQueue &operator=(const cRunningQueue &) = delete;
+	};
+
 	static bool IfOpenCLBusy() { return busyOpenCl; }
 	cStatistics GetStatistics() const;
 	void RefreshImageAdjustments();
@@ -155,7 +171,8 @@ private:
 	bool canUseNetRender;
 
 	static int id; // global identifier of actual rendering job
-	static int runningJobs;
+	static std::atomic<int> runningJobs; // jobs start and end in different threads
+	static std::atomic<int> runningQueues;
 	static bool busyOpenCl;
 
 signals:

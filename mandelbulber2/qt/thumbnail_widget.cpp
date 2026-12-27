@@ -319,8 +319,8 @@ void cThumbnailWidget::slotRender()
 		if ((!disableTimer)
 				&& ((!params->Get<bool>("opencl_enabled")
 							&& ((useOneCPUCore
-										&& cRenderJob::GetRunningJobCount() > systemData.numberOfThreads * 2)
-									|| (!useOneCPUCore && cRenderJob::GetRunningJobCount() > 2)))
+										&& cRenderJob::GetRunningRenderCount() > systemData.numberOfThreads * 2)
+									|| (!useOneCPUCore && cRenderJob::GetRunningRenderCount() > 2)))
 						|| (params->Get<bool>("opencl_enabled") && cRenderJob::IfOpenCLBusy())))
 		{
 			// try again after some random time
@@ -401,7 +401,7 @@ void cThumbnailWidget::slotFullyRendered()
 
 void cThumbnailWidget::slotRandomRender()
 {
-	if (cRenderJob::GetRunningJobCount() > systemData.numberOfThreads * 2)
+	if (cRenderJob::GetRunningRenderCount() > systemData.numberOfThreads * 2)
 	{
 		// if it's to busy, render later
 		timer->start(Random(1000) * 10 + 1);
