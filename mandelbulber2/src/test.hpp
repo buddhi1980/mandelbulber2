@@ -53,6 +53,11 @@ public:
 		difficulty = _difficulty;
 		exampleOutputPath = _exampleOutputPath;
 	}
+
+private slots:
+	void imageFormatSupport() const;
+
+public:
 	bool IsBenchmarking() const { return testMode == enumTestMode::benchmarkTestMode; }
 
 private:

@@ -220,6 +220,35 @@ ImageFileSave::enumImageFileType ImageFileSave::ImageFileType(QString imageFileE
 		return IMAGE_FILE_TYPE_JPG;
 }
 
+bool ImageFileSave::IsSupported(enumImageFileType fileType)
+{
+	switch (fileType)
+	{
+		case IMAGE_FILE_TYPE_PNG:
+		case IMAGE_FILE_TYPE_JPG:
+		case IMAGE_FILE_TYPE_HDR: return true;
+		case IMAGE_FILE_TYPE_TIFF:
+#ifdef USE_TIFF
+			return true;
+#else
+			return false;
+#endif
+		case IMAGE_FILE_TYPE_JXL:
+#ifdef USE_JXL
+			return true;
+#else
+			return false;
+#endif
+		case IMAGE_FILE_TYPE_EXR:
+#ifdef USE_EXR
+			return true;
+#else
+			return false;
+#endif
+	}
+	return false;
+}
+
 QString ImageFileSave::ImageNameWithoutExtension(QString path)
 {
 	QFileInfo fi(path);

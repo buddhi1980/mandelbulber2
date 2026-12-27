@@ -1148,6 +1148,12 @@ void cCommandLineInterface::handleImageFileFormat()
 {
 	QStringList allowedImageFileFormat(
 		{"jpg", "png", "png16", "png16alpha", "exr", "tiff", "jxl", "hdr"});
+	// only the formats which this build can save
+	for (const QString format : {"exr", "tiff", "jxl"})
+	{
+		if (!ImageFileSave::IsSupported(ImageFileSave::ImageFileType(format)))
+			allowedImageFileFormat.removeAll(format);
+	}
 	if (!allowedImageFileFormat.contains(cliData.imageFileFormat))
 	{
 		cErrorMessage::showMessage(QObject::tr("Specified imageFileFormat is not valid\n"
