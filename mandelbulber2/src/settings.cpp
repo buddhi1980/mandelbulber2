@@ -1228,6 +1228,9 @@ bool cSettings::DecodeOneLine(std::shared_ptr<cParameterContainer> par, QString 
 		}
 	}
 
+	// The hidden formulas are a preference of the user, which a scene must not change
+	if (parameterName == "hidden_formulas" && format != formatAppSettings) return true;
+
 	// Ignore flight animation audio parameters
 	if (parameterName.left(15) == "flightanimsound")
 	{

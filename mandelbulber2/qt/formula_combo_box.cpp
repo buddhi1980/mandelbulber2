@@ -282,6 +282,8 @@ void cFormulaComboBox::ApplyHiddenFormulas()
 		if (!itemData(i).isValid()) continue; // header or separator
 		const int fIndex = itemData(i).toInt();
 		if (fIndex < 0 || fIndex >= fractalList.size()) continue;
+		if (fractalList.at(fIndex)->getInternalId() == fractal::none)
+			continue; // needed to clear a slot
 		if (!hiddenFormulas.contains(QString::fromStdString(fractalList.at(fIndex)->getInternalName())))
 			continue;
 
@@ -331,6 +333,15 @@ void cFormulaComboBox::SetHiddenFormulas(const QStringList &hiddenFormulas)
 	gPar->Set("hidden_formulas", hiddenFormulas.join(','));
 	for (cFormulaComboBox *comboBox : instances)
 		comboBox->RefreshItems();
+}
+
+QStringList cFormulaComboBox::GetUnknownHiddenFormulas(
+	const QStringList &hiddenFormulas, const QList<cAbstractFractal *> &fractals)
+{
+	QStringList unknown = hiddenFormulas;
+	for (cAbstractFractal *fractal : fractals)
+		unknown.removeAll(QString::fromStdString(fractal->getInternalName()));
+	return unknown;
 }
 
 void cFormulaComboBox::slotChooseVisibleFormulas()
@@ -391,7 +402,7 @@ void cFormulaComboBox::slotChooseVisibleFormulas()
 
 	if (dialog.exec() != QDialog::Accepted) return;
 
-	QStringList newHiddenFormulas;
+	QStringList newHiddenFormulas = GetUnknownHiddenFormulas(hiddenFormulas, fractalList);
 	for (int i = 0; i < list->count(); i++)
 	{
 		if (list->item(i)->checkState() == Qt::Unchecked)

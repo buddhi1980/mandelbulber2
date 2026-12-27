@@ -45,6 +45,8 @@
 #include "camera_path_export.hpp"
 #include "camera_target.hpp"
 #include "cimage.hpp"
+#include "formula/definition/all_fractal_list.hpp"
+#include "qt/formula_combo_box.h"
 #include "color_gradient.h"
 #include "files.h"
 #include "headless.h"
@@ -101,6 +103,46 @@ void Test::renderExamplesWrapper() const
 	{
 		renderExamples();
 	}
+}
+
+void Test::hiddenFormulas() const
+{
+	std::shared_ptr<cParameterContainer> par(new cParameterContainer());
+	std::shared_ptr<cFractalContainer> parFractal(new cFractalContainer());
+	par->SetContainerName("main");
+	InitParams(par);
+	for (int i = 0; i < parFractal->size(); i++)
+	{
+		parFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+		InitFractalParams(parFractal->at(i));
+	}
+	par->Set("hidden_formulas", QString("menger_sponge"));
+	par->Set("image_width", 123);
+
+	const QString text =
+		"# Mandelbulber settings file\n# version 2.35\n# only modified parameters\n"
+		"[main_parameters]\nhidden_formulas none,mandelbulb;\nimage_width 321;\n";
+
+	// a scene doesn't change the preference of the user, but is loaded without errors
+	cSettings scene(cSettings::formatCondensedText);
+	scene.BeQuiet(true);
+	QVERIFY(scene.LoadFromString(text));
+	QVERIFY(scene.Decode(par, parFractal));
+	QCOMPARE(par->Get<int>("image_width"), 321);
+	QCOMPARE(par->Get<QString>("hidden_formulas"), QString("menger_sponge"));
+
+	// the settings of the program do
+	cSettings app(cSettings::formatAppSettings);
+	app.BeQuiet(true);
+	QVERIFY(
+		app.LoadFromString(QString(text).replace("only modified parameters", "application settings")));
+	QVERIFY(app.Decode(par, parFractal));
+	QCOMPARE(par->Get<QString>("hidden_formulas"), QString("none,mandelbulb"));
+
+	// only names which are not in the list of formulas are unknown
+	QCOMPARE(cFormulaComboBox::GetUnknownHiddenFormulas(
+						 {"other_build", "mandelbulb", "none"}, newFractalList),
+		QStringList({"other_build"}));
 }
 
 void Test::renderExamples() const

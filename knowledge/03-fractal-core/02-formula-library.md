@@ -250,10 +250,11 @@ subject of [Fusions and sequences](03-fusions-and-sequences.md); user-written GP
    the list is identical to the plain layout.
 5. **Hidden formulas:** *Choose formulas shown in the list...* in the same context menu opens a
    list with tick boxes and a search. The unticked formulas are stored in the app-scoped parameter
-   `hidden_formulas`, in the same format as the favourites. `ApplyHiddenFormulas()` keeps their
-   items in the model, so `findData()` still finds the formula of a loaded scene, but hides the rows
-   in the popup and disables them, so the keyboard and the mouse wheel skip them. The search leaves
-   them out with `cFormulaFilterModel`.
+   `hidden_formulas`, in the same format as the favourites. A scene can't change it
+   (`cSettings::DecodeOneLine()` skips it), and names which this build doesn't know are kept.
+   `ApplyHiddenFormulas()` keeps their items in the model, so `findData()` still finds the formula of
+   a loaded scene, but hides the rows in the popup and disables them, so the keyboard and the mouse
+   wheel skip them. The search leaves them out with `cFormulaFilterModel`.
 
 ## See also
 

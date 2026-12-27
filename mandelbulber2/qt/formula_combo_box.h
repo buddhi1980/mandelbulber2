@@ -82,6 +82,10 @@ public:
 	// model, so settings which use them still work.
 	static QStringList GetHiddenFormulas();
 	static void SetHiddenFormulas(const QStringList &hiddenFormulas);
+	// Names from the previous list which are not in the list of formulas of this build (for example
+	// the custom formula without OpenCL). They have to stay hidden in the other build.
+	static QStringList GetUnknownHiddenFormulas(
+		const QStringList &hiddenFormulas, const QList<cAbstractFractal *> &fractals);
 
 	static constexpr int hiddenRole = Qt::UserRole + 1;
 
