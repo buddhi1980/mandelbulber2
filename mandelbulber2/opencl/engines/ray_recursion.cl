@@ -210,6 +210,7 @@ void RayMarching(sRayMarchingIn in, sRayMarchingOut *out, __constant sClInConsta
 		}
 
 		distance = SkipCameraPoint(distance, point, distThresh, consts);
+		const bool leavesCamera = distance != outF.distance;
 
 #ifdef USE_REFRACTION
 		if (in.invertMode)
@@ -245,7 +246,8 @@ void RayMarching(sRayMarchingIn in, sRayMarchingOut *out, __constant sClInConsta
 #ifdef ADVANCED_QUALITY
 		step = clamp(step, consts->params.absMinMarchingStep, consts->params.absMaxMarchingStep);
 
-		if (distThresh > consts->params.absMinMarchingStep)
+		// at the camera this limit can be so short that the ray would never leave it
+		if (distThresh > consts->params.absMinMarchingStep && !leavesCamera)
 			step = clamp(step, consts->params.relMinMarchingStep * distThresh,
 				consts->params.relMaxMarchingStep * distThresh);
 #endif
