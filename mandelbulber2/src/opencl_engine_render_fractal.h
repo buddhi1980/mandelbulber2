@@ -259,7 +259,8 @@ private:
 	std::vector<bool> pixelMask;
 
 	QStringList listOfUsedFormulas;
-	QStringList customFormulaCodes;
+	QMap<QString, QString> customFormulaCodes; //<name of the formula, code>
+	bool customFormulasValid = true;
 	QStringList m_allFormulasPreDedup;
 
 	enumClRenderEngineMode renderEngineMode;
