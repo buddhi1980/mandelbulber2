@@ -88,15 +88,17 @@ struct sDistanceOut
 {
 	double distance;
 	double colorIndex;
-	int iters = 0;					 // iterations at this point for the shaders, limit + 1 if not escaped
-	int calculatedIters = 0; // really calculated iterations at this point, for the histogram
-	int totalIters = 0;			 // like calculatedIters, with the additional ones for delta DE
+	int iters = 0;			// iterations at this point; used by the histogram and the shaders
+	int totalIters = 0; // all calculated iterations, including the additional ones for delta DE
 	int objectId;
 	bool maxiter;
 	int seqIndex;
 	CVector3 transformedPoint;
 	bool hasTransformedPoint = false;
 	double detailLevelMultiplier = 1.0;
+	// really calculated iterations at this point, for the histogram: 'iters' is one more than the
+	// limit when the orbit didn't escape
+	int calculatedIters = 0;
 };
 
 // data: scene render data (object tree nodes); null disables the objects tree path.
