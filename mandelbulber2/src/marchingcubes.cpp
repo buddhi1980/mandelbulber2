@@ -234,7 +234,11 @@ void MarchingCubes::RunMarchingCube()
 		{
 			calculateEdges(i);
 		}
-		if (*stop || systemData.globalStopRequest) break;
+		if (*stop || systemData.globalStopRequest)
+		{
+			*stop = true; // the mesh is not complete
+			break;
+		}
 	}
 
 #ifdef USE_OPENCL

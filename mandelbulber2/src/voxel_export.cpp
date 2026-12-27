@@ -41,6 +41,7 @@
 
 #include <memory>
 
+#include <QThread>
 #include <QVector>
 
 #include "calculate_distance.hpp"
@@ -54,6 +55,8 @@
 #include "opencl_global.h"
 #include "progress_text.hpp"
 #include "render_data.hpp"
+#include "system.hpp"
+#include "system_data.hpp"
 #include "write_log.hpp"
 
 // needed for per-thread traversal stack buffer indexing in the
@@ -276,6 +279,7 @@ void cVoxelExport::ProcessVolume()
 			} // for x
 		} // if not openClEnabled
 
+		if (systemData.globalStopRequest) stop = true; // the set of slices is not complete
 		if (stop) break;
 		layerFailed = !StoreLayer(z);
 	}
@@ -314,51 +318,103 @@ bool cVoxelExport::PrepareFolder()
 	finalFolder = folder;
 	if (FindLayers(folder).isEmpty()) return true;
 	temporaryFolder.reset(new QTemporaryDir(folder.absoluteFilePath("unfinished_XXXXXX")));
-	if (!temporaryFolder->isValid()) return false;
+	if (!temporaryFolder->isValid())
+	{
+		ShowMessage(
+			tr("Cannot create a folder in %1").arg(QDir::toNativeSeparators(folder.absolutePath())),
+			cErrorMessage::errorMessage);
+		return false;
+	}
 	folder = QDir(temporaryFolder->path());
 	return true;
 }
 
+// Either all slices are replaced or none of them. Finished slices, old and new ones, are never
+// deleted before the new set is complete at its place.
 bool cVoxelExport::MoveLayersFromTemporaryFolder()
 {
 	if (!temporaryFolder) return true;
+	temporaryFolder->setAutoRemove(false);
+
 	const QStringList newLayers = FindLayers(folder);
-	const QStringList oldLayers = FindLayers(finalFolder);
+	QStringList otherOldLayers = FindLayers(finalFolder);
+	QStringList replacedLayers;
 	for (const QString &name : newLayers)
 	{
-		const QString destination = finalFolder.absoluteFilePath(name);
-		if ((QFile::exists(destination) && !QFile::remove(destination))
-				|| !QFile::rename(folder.absoluteFilePath(name), destination))
-		{
-			qCritical() << "Cannot write to file " << destination;
-			temporaryFolder->setAutoRemove(false); // the rest of the new slices is still there
-			return false;
-		}
+		if (otherOldLayers.removeOne(name)) replacedLayers.append(name);
 	}
-	if (oldLayers.size() > newLayers.size())
-		qWarning() << "The folder has older slices with higher numbers:" << finalFolder.absolutePath();
+
+	QTemporaryDir backupFolder(finalFolder.absoluteFilePath("replaced_XXXXXX"));
+	backupFolder.setAutoRemove(false);
+	const QDir backup(backupFolder.path());
+
+	// returns the names of the files which were moved, it stops at the first error
+	const auto moveFiles = [](const QStringList &names, const QDir &from, const QDir &to)
+	{
+		QStringList moved;
+		for (const QString &name : names)
+		{
+			if (!QFile::rename(from.absoluteFilePath(name), to.absoluteFilePath(name))) break;
+			moved.append(name);
+		}
+		return moved;
+	};
+
+	QStringList movedOld, movedNew;
+	if (backupFolder.isValid()) movedOld = moveFiles(replacedLayers, finalFolder, backup);
+	const bool oldMoved = backupFolder.isValid() && movedOld.size() == replacedLayers.size();
+	if (oldMoved) movedNew = moveFiles(newLayers, folder, finalFolder);
+
+	if (!oldMoved || movedNew.size() != newLayers.size())
+	{
+		const bool newBack = moveFiles(movedNew, finalFolder, folder).size() == movedNew.size();
+		const bool oldBack = moveFiles(movedOld, backup, finalFolder).size() == movedOld.size();
+		QString text = tr("Cannot replace the slices in %1. The new slices are in the folder %2")
+										 .arg(QDir::toNativeSeparators(finalFolder.absolutePath()),
+											 QDir::toNativeSeparators(folder.absolutePath()));
+		if (newBack && oldBack)
+			backupFolder.remove();
+		else
+			text += "\n"
+							+ tr("The old slices are in the folder %1")
+									.arg(QDir::toNativeSeparators(backup.absolutePath()));
+		ShowMessage(text, cErrorMessage::errorMessage);
+		return false;
+	}
+	backupFolder.remove();
+	temporaryFolder->remove();
+
+	if (!otherOldLayers.isEmpty())
+	{
+		ShowMessage(
+			tr("The folder %1 still has %2 older slices which don't belong to the new volume, from %3 on")
+				.arg(QDir::toNativeSeparators(finalFolder.absolutePath()),
+					QString::number(otherOldLayers.size()), otherOldLayers.first()),
+			cErrorMessage::warningMessage);
+	}
 	return true;
+}
+
+// the export runs in its own thread when it is started from the window
+void cVoxelExport::ShowMessage(const QString &text, cErrorMessage::enumMessageType type) const
+{
+	if (QThread::currentThread() == gErrorMessage->thread())
+		cErrorMessage::showMessage(text, type);
+	else
+		gErrorMessage->showMessageFromOtherThread(text, type);
 }
 
 bool cVoxelExport::StoreLayer(int z) const
 {
 	const QString filename =
 		folder.absolutePath() + QDir::separator() + QString("layer_%1.png").arg(z, 5, 10, QChar('0'));
-	if (greyscale)
+	const bool saved =
+		greyscale ? ImageFileSavePNG::SavePNGQtGreyscale(filename, voxelLayer.data(), w, h)
+							: ImageFileSavePNG::SavePNGQtBlackAndWhite(filename, voxelLayer.data(), w, h);
+	if (!saved)
 	{
-		if (!ImageFileSavePNG::SavePNGQtGreyscale(filename, voxelLayer.data(), w, h))
-		{
-			qCritical() << "Cannot write to file " << filename;
-			return false;
-		}
+		ShowMessage(
+			QObject::tr("Can't save image to PNG file!\n") + filename, cErrorMessage::errorMessage);
 	}
-	else
-	{
-		if (!ImageFileSavePNG::SavePNGQtBlackAndWhite(filename, voxelLayer.data(), w, h))
-		{
-			qCritical() << "Cannot write to file " << filename;
-			return false;
-		}
-	}
-	return true;
+	return saved;
 }

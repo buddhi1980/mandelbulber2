@@ -2237,13 +2237,8 @@ bool ImageFileSavePNG::SavePNGQtBlackAndWhite(
 	QFile file(filename);
 	// open() failure is detected by the save() result check below
 	Q_UNUSED(file.open(QIODevice::WriteOnly));
-	bool result = qImage->save(&file, "PNG");
-	if (!result)
-	{
-		cErrorMessage::showMessage(
-			QObject::tr("Can't save image to JPEG file!\n") + filename + "\n" + file.errorString(),
-			cErrorMessage::errorMessage);
-	}
+	// the caller reports errors, it can run in a thread which must not open a message box
+	const bool result = qImage->save(&file, "PNG") && file.flush();
 	file.close();
 	return result;
 }
@@ -2264,13 +2259,8 @@ bool ImageFileSavePNG::SavePNGQtGreyscale(
 	QFile file(filename);
 	// open() failure is detected by the save() result check below
 	Q_UNUSED(file.open(QIODevice::WriteOnly));
-	bool result = qImage->save(&file, "PNG");
-	if (!result)
-	{
-		cErrorMessage::showMessage(
-			QObject::tr("Can't save image to JPEG file!\n") + filename + "\n" + file.errorString(),
-			cErrorMessage::errorMessage);
-	}
+	// the caller reports errors, it can run in a thread which must not open a message box
+	const bool result = qImage->save(&file, "PNG") && file.flush();
 	file.close();
 
 	return result;
