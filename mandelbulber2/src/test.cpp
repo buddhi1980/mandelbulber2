@@ -528,55 +528,6 @@ void Test::testFlightWrapper() const
 	}
 }
 
-void Test::testFlight() const
-{
-	const QString exampleFlightFile =
-		QDir::toNativeSeparators(systemDirectories.sharedDir + QDir::separator() + "examples"
-														 + QDir::separator() + "flight_anim_menger sponge_3.fract");
-
-	std::shared_ptr<cParameterContainer> testPar(new cParameterContainer());
-	std::shared_ptr<cFractalContainer> testParFractal(new cFractalContainer());
-	std::shared_ptr<cAnimationFrames> testAnimFrames(new cAnimationFrames());
-	std::shared_ptr<cKeyframes> testKeyframes(new cKeyframes());
-
-	testPar->SetContainerName("main");
-	InitParams(testPar);
-	InitNodeParams(1, testPar);
-	/****************** TEMPORARY CODE FOR MATERIALS *******************/
-
-	InitMaterialParams(1, testPar);
-
-	/*******************************************************************/
-	for (int i = 0; i < testParFractal->size(); i++)
-	{
-		testParFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
-		InitFractalParams(testParFractal->at(i));
-	}
-	std::shared_ptr<cImage> image(
-		new cImage(testPar->Get<int>("image_width"), testPar->Get<int>("image_height")));
-	cRenderingConfiguration config;
-	config.DisableRefresh();
-	config.DisableProgressiveRender();
-
-	cSettings parSettings(cSettings::formatFullText);
-	parSettings.BeQuiet(true);
-	parSettings.LoadFromFile(exampleFlightFile);
-	parSettings.Decode(testPar, testParFractal, testAnimFrames, testKeyframes);
-	testPar->Set("image_width", IsBenchmarking() ? 4 * difficulty : 5);
-	testPar->Set("image_height", IsBenchmarking() ? 4 * difficulty : 5);
-	testPar->Set("flight_first_to_render", 50);
-	testPar->Set("flight_last_to_render", IsBenchmarking() ? 100 : 55);
-	testPar->Set("anim_flight_dir", testFolder() + QDir::separator());
-
-	std::unique_ptr<cFlightAnimation> flightAnimation(new cFlightAnimation(
-		gMainInterface, testAnimFrames, image, nullptr, testPar, testParFractal, nullptr));
-	if (IsBenchmarking())
-		flightAnimation->slotRenderFlight();
-	else
-		QVERIFY2(flightAnimation->slotRenderFlight(), "flight render failed.");
-}
-
-// keyframe interpolation with linearly extrapolated end points (issue #695)
 void Test::settingsSaveKeepsOldFile() const
 {
 	// saving which fails in the middle must not damage the file which was saved before
@@ -646,6 +597,55 @@ void Test::settingsSaveKeepsOldFile() const
 #endif
 }
 
+void Test::testFlight() const
+{
+	const QString exampleFlightFile =
+		QDir::toNativeSeparators(systemDirectories.sharedDir + QDir::separator() + "examples"
+														 + QDir::separator() + "flight_anim_menger sponge_3.fract");
+
+	std::shared_ptr<cParameterContainer> testPar(new cParameterContainer());
+	std::shared_ptr<cFractalContainer> testParFractal(new cFractalContainer());
+	std::shared_ptr<cAnimationFrames> testAnimFrames(new cAnimationFrames());
+	std::shared_ptr<cKeyframes> testKeyframes(new cKeyframes());
+
+	testPar->SetContainerName("main");
+	InitParams(testPar);
+	InitNodeParams(1, testPar);
+	/****************** TEMPORARY CODE FOR MATERIALS *******************/
+
+	InitMaterialParams(1, testPar);
+
+	/*******************************************************************/
+	for (int i = 0; i < testParFractal->size(); i++)
+	{
+		testParFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+		InitFractalParams(testParFractal->at(i));
+	}
+	std::shared_ptr<cImage> image(
+		new cImage(testPar->Get<int>("image_width"), testPar->Get<int>("image_height")));
+	cRenderingConfiguration config;
+	config.DisableRefresh();
+	config.DisableProgressiveRender();
+
+	cSettings parSettings(cSettings::formatFullText);
+	parSettings.BeQuiet(true);
+	parSettings.LoadFromFile(exampleFlightFile);
+	parSettings.Decode(testPar, testParFractal, testAnimFrames, testKeyframes);
+	testPar->Set("image_width", IsBenchmarking() ? 4 * difficulty : 5);
+	testPar->Set("image_height", IsBenchmarking() ? 4 * difficulty : 5);
+	testPar->Set("flight_first_to_render", 50);
+	testPar->Set("flight_last_to_render", IsBenchmarking() ? 100 : 55);
+	testPar->Set("anim_flight_dir", testFolder() + QDir::separator());
+
+	std::unique_ptr<cFlightAnimation> flightAnimation(new cFlightAnimation(
+		gMainInterface, testAnimFrames, image, nullptr, testPar, testParFractal, nullptr));
+	if (IsBenchmarking())
+		flightAnimation->slotRenderFlight();
+	else
+		QVERIFY2(flightAnimation->slotRenderFlight(), "flight render failed.");
+}
+
+// keyframe interpolation with linearly extrapolated end points (issue #695)
 void Test::testMorphSplineEnds() const
 {
 	using namespace parameterContainer;

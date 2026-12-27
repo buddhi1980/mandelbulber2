@@ -79,11 +79,11 @@ struct sAnimatedTextureFrames
 };
 sAnimatedTextureFrames AnimatedTextureFrames(int frameNo, double speed, bool blend);
 bool fileTouch(const QString &filePath);
-// file name with ".extension" appended unless it already ends with it (any letter case)
 // Writes a file. An existing file is replaced only when the new one was written completely.
 // textMode: QIODevice::Text for the line ends of the system
 bool WriteFileSafely(const QString &fileName, const QByteArray &data, QString *errorText,
 	QIODevice::OpenMode textMode = QIODevice::NotOpen);
+// file name with ".extension" appended unless it already ends with it (any letter case)
 QString EnsureFileExtension(const QString &fileName, const QString &extension);
 
 #endif /* MANDELBULBER2_SRC_FILES_H_ */
