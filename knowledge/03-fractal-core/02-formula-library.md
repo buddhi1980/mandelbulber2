@@ -216,6 +216,7 @@ plus 159 standalone transforms, 47 dIFS transforms, 14 dIFS fractals, 5 testing 
 | Carved Shells | carved_shells | CustomDE | 100 | complex lambda, thickness |
 | Bicomplex Newton Chambers | bicomplex_newton | CustomDE | 100 | cut, roots |
 | Hopf Iris | hopf_iris | CustomDE | 100 | layers, rings, thickness |
+| Spiral Bulb | spiral_bulb | Logarithmic | 10 | power, winding |
 
 ## The classic Mandelbulb math
 

@@ -380,6 +380,7 @@ enum enumFractalFormula
 	carvedShells = 323,
 	bicomplexNewton = 324,
 	hopfIris = 325,
+	spiralBulb = 326,
 
 	transfAddConstant = 1001,
 	transfRotation = 1002,
