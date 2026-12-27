@@ -133,17 +133,17 @@ nothing is lost before the server exits (used in headless mode).
 - CLI (`src/command_line_interface.*`): `--server [-p port]` starts a headless
   server (`gNetRender->SetServer`, waits for clients, then renders queued jobs);
   `--client HOST[:port]` / `-H` connects a headless client (with `-g` / `-G`
-  it renders animation frames on its GPUs); `gPar` netrender
+  it renders animation frames on its GPUs, see below); `gPar` netrender
   parameters are honoured so `--nogui` clients work unattended
   (`cHeadless::slotNetRender`).
-- There is **no** role gate for the renderer: nothing forces `opencl_enabled=false` on a
-  client. The only app setting that crosses the wire is `opencl_mode`
-  (`cNetRenderServer::listOfAppSettingToTransfer`, `src/netrender_server.hpp`), while
-  `opencl_enabled` is a `paramApp` (default `false`, `src/initparameters.cpp`) and stays
-  local to each machine. Clients therefore render distributed stills on CPU (see
-  [calculation modes](02-calculation-modes.md)) only *by default*: a client that happens
-  to have OpenCL switched on takes the GPU branch in `cRenderJob::RenderJobThreadFunction()`
-  and never registers the line-sharing signals - the unresolved failure of issue #531.
+- Clients always render distributed still images on CPU (see
+  [calculation modes](02-calculation-modes.md)), because only the CPU renderer shares single lines.
+  `cRenderJob::Init()` sets `gNetRender->SetAnimation()` for every job and switches
+  `opencl_enabled` off in the client's own copy of the parameters of a still image; the setting of
+  the client is not changed. `opencl_enabled` is a `paramApp` and never crosses the wire, only
+  `opencl_mode` does (`cNetRenderServer::listOfAppSettingToTransfer`, `src/netrender_server.hpp`).
+  Animation frames are rendered as whole images, so a client with OpenCL switched on renders them
+  on GPU, unless the server has `opencl_mode` none.
 
 ## Configuration parameters
 
