@@ -195,7 +195,9 @@ There is no separate "navigate" rendering code path: navigation always launches 
   feedback cheap at any resolution;
 - `auto_refresh` + `auto_refresh_period` app parameters: when checked (Navigation dock), a timer
   re-renders whenever the settings hash changes (`cInterface::StartRender`, hash comparison in
-  `src/interface.cpp` ~L654) - the alternative to explicit "render" clicks;
+  `src/interface.cpp` ~L654) - the alternative to explicit "render" clicks. The timer can fire while
+  a rotation or distance field still has the focus, so `cManipulations::ApplyEditedCameraView()`
+  first moves the camera or target accordingly; otherwise `StartRender()` would overwrite the edit;
 - Julia preview: the `julia_preview` / `julia_preview_distance` app parameters still exist
   (`src/initparameters.cpp` ~L532-533) but have **no consumers** in the 2.35+ code - the old
   2.34 preview-camera navigation was removed together with the objects-tree refactoring (the
