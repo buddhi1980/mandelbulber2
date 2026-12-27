@@ -81,6 +81,8 @@ cNetRender::cNetRender(QObject *parent) : QObject(parent)
 		netRenderClient, &CNetRenderClient::UpdateFramesToDo, this, &cNetRender::UpdateFramesToDo);
 	connect(netRenderClient, &CNetRenderClient::animationStopRequest, this,
 		&cNetRender::animationStopRequest);
+	// from now on the server expects results of the next job
+	connect(netRenderClient, &CNetRenderClient::SetupArrived, this, [this]() { NewAnimationJob(); });
 	// a job which still waits for its turn must not start after it was stopped
 	connect(netRenderClient, &CNetRenderClient::animationStopRequest, this,
 		[this]() { NewAnimationJob(); });
@@ -307,6 +309,7 @@ bool cNetRender::WaitForFilesSent(const bool *stopRequest, int timeoutMs)
 bool cNetRender::BeginAnimationJob(int job)
 {
 	animationJobMutex.lock();
+	runningAnimationJob = job;
 	const bool isCurrent = (job == lastAnimationJob);
 	// the end of the previous job has set the status to READY
 	SetStatus(isCurrent ? netRenderSts_WORKING : netRenderSts_READY);
@@ -331,8 +334,14 @@ void cNetRender::NotifyStatus()
 	netRenderClient->SendStatusToServer(status);
 }
 
-void cNetRender::ConfirmRenderedFrame(int frameIndex, int sizeOfToDoList)
+void cNetRender::SendRenderedFile(const QString &fileName, int job)
 {
+	if (job == lastAnimationJob) emit AddFileToSender(fileName);
+}
+
+void cNetRender::ConfirmRenderedFrame(int frameIndex, int sizeOfToDoList, int job)
+{
+	if (job != lastAnimationJob) return;
 	netRenderClient->ConfirmRenderedFrame(frameIndex, sizeOfToDoList);
 }
 

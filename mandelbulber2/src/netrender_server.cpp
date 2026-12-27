@@ -137,6 +137,7 @@ void cNetRenderServer::HandleNewConnection()
 		// push new socket to list
 		sClient client;
 		client.socket = server->nextPendingConnection();
+		client.connectionId = ++lastConnectionId;
 		clients.append(client);
 
 		connect(client.socket, &QTcpSocket::disconnected, this, &cNetRenderServer::ClientDisconnected);
@@ -158,6 +159,7 @@ void cNetRenderServer::ClientDisconnected()
 			2);
 		if (index > -1)
 		{
+			fileReceiver->ForgetClient(clients.at(index).connectionId);
 			clients.removeAt(index);
 		}
 		socket->close();
@@ -170,7 +172,8 @@ int cNetRenderServer::GetClientIndexFromSocket(const QTcpSocket *socket) const
 {
 	for (int i = 0; i < clients.size(); i++)
 	{
-		if (clients.at(i).socket->socketDescriptor() == socket->socketDescriptor())
+		// not by socketDescriptor(), which is the same for all disconnected sockets
+		if (clients.at(i).socket == socket)
 		{
 			return i;
 		}
@@ -383,6 +386,7 @@ void cNetRenderServer::SetCurrentAnimation(std::shared_ptr<const cParameterConta
 			msgCurrentJob.command = netRenderCmd_ANIM_KEY;
 
 		// frames rendered by the clients go to the output folder of this animation
+		fileReceiver->ForgetAll(); // unfinished files of the previous job
 		fileReceiver->SetDestinationDirParameter(isFlight ? "anim_flight_dir" : "anim_keyframe_dir");
 
 		QDataStream stream(&msgCurrentJob.payload, QIODevice::WriteOnly);
@@ -406,6 +410,7 @@ void cNetRenderServer::ProcessRequestBad(sMessage *inMsg, int index, QTcpSocket 
 	cErrorMessage::showMessage(QObject::tr("NetRender - Client version mismatch!\n Client address:")
 															 + socket->peerAddress().toString(),
 		cErrorMessage::errorMessage, gMainInterface->mainWindow);
+	fileReceiver->ForgetClient(clients.at(index).connectionId);
 	clients.removeAt(index);
 	emit ClientsChanged();
 	return; // to avoid resetting already deleted message buffer
@@ -574,7 +579,7 @@ void cNetRenderServer::ProcessRequestFrameFileHeader(sMessage *inMsg, int index,
 							 .arg(fileName),
 			2);
 
-		emit ReceivedFileHeader(index, fileSize, fileName);
+		emit ReceivedFileHeader(clients.at(index).connectionId, fileSize, fileName);
 
 		// send acknowledge
 		sMessage outMsg;
@@ -614,7 +619,7 @@ void cNetRenderServer::ProcessRequestFrameFileDataChunk(
 							 .arg(chunkSize),
 			2);
 
-		emit ReceivedFileData(index, chunkIndex, chunkData);
+		emit ReceivedFileData(clients.at(index).connectionId, chunkIndex, chunkData);
 
 		// send acknowledge
 		sMessage outMsg;

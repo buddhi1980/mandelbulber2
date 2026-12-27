@@ -161,7 +161,7 @@ cFlightAnimation::cFlightAnimation(cInterface *_interface,
 	connect(this, &cFlightAnimation::NetRenderConfirmRendered, gNetRender,
 		&cNetRender::ConfirmRenderedFrame);
 	connect(
-		this, &cFlightAnimation::NetRenderAddFileToSender, gNetRender, &cNetRender::AddFileToSender);
+		this, &cFlightAnimation::NetRenderAddFileToSender, gNetRender, &cNetRender::SendRenderedFile);
 	connect(
 		this, &cFlightAnimation::NetRenderNotifyClientStatus, gNetRender, &cNetRender::NotifyStatus);
 
@@ -985,12 +985,14 @@ void cFlightAnimation::UpdateCameraAndTarget()
 void cFlightAnimation::ConfirmAndSendRenderedFrames(
 	const int frameIndex, const QStringList &listOfSavedFiles)
 {
-	emit NetRenderConfirmRendered(frameIndex, netRenderListOfFramesToRender.size());
+	// the results are sent by another thread, which has to know the job they belong to
+	const int job = gNetRender->GetRunningAnimationJob();
+	emit NetRenderConfirmRendered(frameIndex, netRenderListOfFramesToRender.size(), job);
 	netRenderListOfFramesToRender.removeAll(frameIndex);
 	emit NetRenderNotifyClientStatus();
 	for (QString channelFileName : listOfSavedFiles)
 	{
-		emit NetRenderAddFileToSender(channelFileName);
+		emit NetRenderAddFileToSender(channelFileName, job);
 	}
 }
 
@@ -1768,6 +1770,11 @@ void cFligtAnimRenderThread::startAnimationRender()
 	if (!parSettings.Decode(gPar, gParFractal, gAnimFrames, nullptr))
 	{
 		WriteLog("NetRender - failed to decode animation settings received from the server", 1);
+		gNetRender->SetStatus(netRenderSts_READY);
+		gNetRender->EndAnimationJob();
+		QMetaObject::invokeMethod(gNetRender, &cNetRender::NotifyStatus);
+		emit renderingFinished();
+		return;
 	}
 	gNetRender->SetAnimation(true);
 	gFlightAnimation->RenderFlight(&gMainInterface->stopRequest);

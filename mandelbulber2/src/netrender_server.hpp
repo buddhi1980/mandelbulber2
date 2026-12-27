@@ -104,8 +104,8 @@ signals:
 	// send data of newly rendered lines to cRenderer
 	void NewLinesArrived(QList<int> lineNumbers, QList<QByteArray> lines);
 	void FinishedFrame(int clientIndex, int frameIndex, int sizeOfDoDoList);
-	void ReceivedFileHeader(int index, qint64 fileSize, QString fileName);
-	void ReceivedFileData(int index, int chunkIndex, QByteArray chunkData);
+	void ReceivedFileHeader(int connectionId, qint64 fileSize, QString fileName);
+	void ReceivedFileData(int connectionId, int chunkIndex, QByteArray chunkData);
 
 private:
 	// process received data and send response if needed
@@ -130,6 +130,7 @@ private:
 	sMessage msgCurrentJob;
 	qint32 actualId;
 	cNetRenderFileReceiver *fileReceiver;
+	int lastConnectionId = 0;
 
 public:
 	const QStringList listOfAppSettingToTransfer = {"opencl_mode", "color_enabled", "alpha_enabled",

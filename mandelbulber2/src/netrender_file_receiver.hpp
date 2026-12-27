@@ -51,6 +51,10 @@ public:
 	// true while a file sent by any client is still being received
 	bool IsReceiving() const;
 
+	// drops unfinished files, for example when the client has disconnected
+	void ForgetClient(int connectionId);
+	void ForgetAll();
+
 	// name of the parameter with the folder where the received frames are saved
 	// (anim_keyframe_dir or anim_flight_dir, depending on the animation being rendered)
 	void SetDestinationDirParameter(const QString &parameterName)
@@ -59,8 +63,8 @@ public:
 	}
 
 public slots:
-	void ReceiveHeader(int clientIndex, qint64 size, QString fileName);
-	void ReceiveChunk(int clientIndex, int chunkIndex, QByteArray data);
+	void ReceiveHeader(int connectionId, qint64 size, QString fileName);
+	void ReceiveChunk(int connectionId, int chunkIndex, QByteArray data);
 
 private:
 	struct sFileInfo

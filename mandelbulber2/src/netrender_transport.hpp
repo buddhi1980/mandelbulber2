@@ -109,6 +109,8 @@ struct sClient
 {
 	sClient() {}
 	QTcpSocket *socket{nullptr};
+	// the index of the client changes when another one disconnects, this number does not
+	int connectionId{0};
 	sMessage msg;
 	netRenderStatus status{netRenderSts_NEW};
 	qint32 itemsRendered{0};

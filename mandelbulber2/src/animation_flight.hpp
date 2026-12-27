@@ -191,9 +191,9 @@ signals:
 	void SendNetRenderSetup(int clientIndex, QList<int> startingPositions);
 	void NetRenderCurrentAnimation(std::shared_ptr<const cParameterContainer> settings,
 		std::shared_ptr<const cFractalContainer> fractal, bool isFlight);
-	void NetRenderConfirmRendered(int frameIndex, int toDoListLength);
+	void NetRenderConfirmRendered(int frameIndex, int toDoListLength, int job);
 	void NetRenderSendFramesToDoList(int clientIndex, QList<int> frameNumbers);
-	void NetRenderAddFileToSender(QString);
+	void NetRenderAddFileToSender(QString fileName, int job);
 	void NetRenderStopAllClients();
 	void NetRenderNotifyClientStatus();
 };

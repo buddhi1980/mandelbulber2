@@ -439,6 +439,7 @@ void CNetRenderClient::ProcessRequestSetup(sMessage *inMsg)
 	QDataStream stream(&inMsg->payload, QIODevice::ReadOnly);
 
 	stream >> actualId;
+	emit SetupArrived();
 
 	// the server doesn't acknowledge files of the previous job anymore, so the sender would wait
 	// for it forever and hold back all files of the new job
@@ -568,13 +569,12 @@ void CNetRenderClient::ProcessRequestRenderAnimation(sMessage *inMsg)
 					&cFligtAnimRenderThread::startAnimationRender);
 
 				thread->setObjectName("AnimFlightRender");
-				thread->start();
-
 				connect(flightRenderThread, &cFligtAnimRenderThread::renderingFinished, flightRenderThread,
 					&cFligtAnimRenderThread::deleteLater);
 				connect(
 					flightRenderThread, &cFligtAnimRenderThread::renderingFinished, thread, &QThread::quit);
 				connect(thread, &QThread::finished, thread, &QThread::deleteLater);
+				thread->start();
 			}
 			else if (inMsg->command == netRenderCmd_ANIM_KEY)
 			{
@@ -589,13 +589,12 @@ void CNetRenderClient::ProcessRequestRenderAnimation(sMessage *inMsg)
 					&cKeyframeRenderThread::startAnimationRender);
 
 				thread->setObjectName("KeyframesRender");
-				thread->start();
-
 				connect(keyframesRenderThread, &cKeyframeRenderThread::renderingFinished,
 					keyframesRenderThread, &cKeyframeRenderThread::deleteLater);
 				connect(
 					keyframesRenderThread, &cKeyframeRenderThread::renderingFinished, thread, &QThread::quit);
 				connect(thread, &QThread::finished, thread, &QThread::deleteLater);
+				thread->start();
 			}
 		}
 	}

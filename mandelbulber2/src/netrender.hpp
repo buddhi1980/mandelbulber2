@@ -143,6 +143,7 @@ public:
 	// stopped by the server in the meantime (then EndAnimationJob() must not be called)
 	bool BeginAnimationJob(int job);
 	void EndAnimationJob() { animationJobMutex.unlock(); }
+	int GetRunningAnimationJob() const { return runningAnimationJob; }
 
 	// setting status test
 	static QString GetStatusText(netRenderStatus displayStatus);
@@ -159,6 +160,7 @@ private:
 	bool isAnimation;
 	QMutex animationJobMutex;
 	std::atomic<int> lastAnimationJob{0};
+	std::atomic<int> runningAnimationJob{0};
 
 	//------------------- public slots -------------------
 public slots:
@@ -188,7 +190,10 @@ public slots:
 	// notify the server about client status change
 	void NotifyStatus();
 	// notify server that frame was just rendered
-	void ConfirmRenderedFrame(int frameIndex, int sizeOfToDoList);
+	// nothing is sent when the server has started another job in the meantime
+	void ConfirmRenderedFrame(int frameIndex, int sizeOfToDoList, int job);
+	// send the image of a rendered frame to the server
+	void SendRenderedFile(const QString &fileName, int job);
 	// get file from NetRender cache or from server (returns file path in cache)
 	QString GetFileFromNetRender(QString requiredFileName, int frameIndex);
 

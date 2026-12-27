@@ -445,6 +445,16 @@ void Test::netRenderFileDestination() const
 	QVERIFY(!QFile::exists(keyframeDir + "flight00001.png"));
 	QVERIFY(QFile::exists(flightDir + "alpha" + QDir::separator() + "flight00002.png"));
 	QVERIFY(!receiver.IsReceiving());
+
+	// a client which disconnects during a transfer does not block the end of the animation
+	receiver.ReceiveHeader(5, 100, "3_unfinished.png");
+	receiver.ReceiveChunk(5, 1, data);
+	receiver.ReceiveHeader(6, 100, "4_unfinished.png");
+	QVERIFY(receiver.IsReceiving());
+	receiver.ForgetClient(5);
+	QVERIFY(receiver.IsReceiving()); // the other client still sends its file
+	receiver.ForgetAll();
+	QVERIFY(!receiver.IsReceiving());
 }
 
 void Test::netRenderLineDataSize() const

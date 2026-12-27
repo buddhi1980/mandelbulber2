@@ -225,7 +225,7 @@ cKeyframeAnimation::cKeyframeAnimation(cInterface *_interface, std::shared_ptr<c
 	connect(this, &cKeyframeAnimation::NetRenderConfirmRendered, gNetRender,
 		&cNetRender::ConfirmRenderedFrame);
 	connect(
-		this, &cKeyframeAnimation::NetRenderAddFileToSender, gNetRender, &cNetRender::AddFileToSender);
+		this, &cKeyframeAnimation::NetRenderAddFileToSender, gNetRender, &cNetRender::SendRenderedFile);
 	connect(
 		this, &cKeyframeAnimation::NetRenderNotifyClientStatus, gNetRender, &cNetRender::NotifyStatus);
 
@@ -976,12 +976,14 @@ void cKeyframeAnimation::UpdateCameraAndTarget()
 void cKeyframeAnimation::ConfirmAndSendRenderedFrames(
 	const int frameIndex, const QStringList &listOfSavedFiles)
 {
-	emit NetRenderConfirmRendered(frameIndex, netRenderListOfFramesToRender.size());
+	// the results are sent by another thread, which has to know the job they belong to
+	const int job = gNetRender->GetRunningAnimationJob();
+	emit NetRenderConfirmRendered(frameIndex, netRenderListOfFramesToRender.size(), job);
 	netRenderListOfFramesToRender.removeAll(frameIndex);
 	emit NetRenderNotifyClientStatus();
 	for (QString channelFileName : listOfSavedFiles)
 	{
-		emit NetRenderAddFileToSender(channelFileName);
+		emit NetRenderAddFileToSender(channelFileName, job);
 	}
 }
 
@@ -2762,6 +2764,11 @@ void cKeyframeRenderThread::startAnimationRender()
 	if (!parSettings.Decode(gPar, gParFractal, nullptr, gKeyframes))
 	{
 		WriteLog("NetRender - failed to decode animation settings received from the server", 1);
+		gNetRender->SetStatus(netRenderSts_READY);
+		gNetRender->EndAnimationJob();
+		QMetaObject::invokeMethod(gNetRender, &cNetRender::NotifyStatus);
+		emit renderingFinished();
+		return;
 	}
 	gNetRender->SetAnimation(true);
 	gKeyframeAnimation->RenderKeyframes(&gMainInterface->stopRequest);

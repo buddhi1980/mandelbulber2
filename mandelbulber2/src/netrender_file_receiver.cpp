@@ -69,9 +69,26 @@ bool cNetRenderFileReceiver::IsReceiving() const
 	return false;
 }
 
-void cNetRenderFileReceiver::ReceiveHeader(int clientIndex, qint64 _size, QString _fileName)
+void cNetRenderFileReceiver::ForgetClient(int connectionId)
 {
-	if (!fileInfos.contains(clientIndex)) fileInfos.insert(clientIndex, sFileInfo());
+	const sFileInfo fileInfo = fileInfos.take(connectionId);
+	if (fileInfo.receivingStarted)
+	{
+		qCritical() << "NetRender - image was not received completely:" << fileInfo.fileName;
+		QFile::remove(fileInfo.fullFilePathInCache);
+	}
+}
+
+void cNetRenderFileReceiver::ForgetAll()
+{
+	const QList<int> connectionIds = fileInfos.keys();
+	for (int connectionId : connectionIds)
+		ForgetClient(connectionId);
+}
+
+void cNetRenderFileReceiver::ReceiveHeader(int connectionId, qint64 _size, QString _fileName)
+{
+	if (!fileInfos.contains(connectionId)) fileInfos.insert(connectionId, sFileInfo());
 
 	QString receivedFileName = _fileName;
 
@@ -92,6 +109,7 @@ void cNetRenderFileReceiver::ReceiveHeader(int clientIndex, qint64 _size, QStrin
 	if (!IsPlainPathComponent(fileName) || (!dirName.isEmpty() && !IsPlainPathComponent(dirName)))
 	{
 		qCritical() << "ReceiveHeader(): Rejected file name" << _fileName;
+		ForgetClient(connectionId); // the data which follow don't belong to the previous file
 		return;
 	}
 
@@ -110,7 +128,7 @@ void cNetRenderFileReceiver::ReceiveHeader(int clientIndex, qint64 _size, QStrin
 		fileInfo.fileName = fileName;
 		fileInfo.fullFilePathInCache = fullFilePath;
 
-		fileInfos[clientIndex] = fileInfo;
+		fileInfos[connectionId] = fileInfo;
 
 		file.close();
 	}
@@ -120,11 +138,11 @@ void cNetRenderFileReceiver::ReceiveHeader(int clientIndex, qint64 _size, QStrin
 	}
 }
 
-void cNetRenderFileReceiver::ReceiveChunk(int clientIndex, int chunkIndex, QByteArray data)
+void cNetRenderFileReceiver::ReceiveChunk(int connectionId, int chunkIndex, QByteArray data)
 {
-	if (fileInfos.contains(clientIndex))
+	if (fileInfos.contains(connectionId))
 	{
-		sFileInfo fileInfo = fileInfos[clientIndex];
+		sFileInfo fileInfo = fileInfos[connectionId];
 		if (chunkIndex == fileInfo.chunkIndex + 1)
 		{
 			qint64 bytesLeft =
@@ -186,10 +204,10 @@ void cNetRenderFileReceiver::ReceiveChunk(int clientIndex, int chunkIndex, QByte
 			qCritical() << "ReceiveChunk(): Wrong chunk index" << chunkIndex;
 		}
 
-		fileInfos[clientIndex] = fileInfo;
+		fileInfos[connectionId] = fileInfo;
 	}
 	else
 	{
-		qCritical() << "ReceiveChunk(): Unknown client index" << clientIndex;
+		qCritical() << "ReceiveChunk(): Unknown client" << connectionId;
 	}
 }
