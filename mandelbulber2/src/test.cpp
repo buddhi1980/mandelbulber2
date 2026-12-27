@@ -817,6 +817,13 @@ void Test::lockNodeToCamera() const
 		par->Set(group + "scale", 0.0);
 		QVERIFY(unchanged(lock));
 		par->Set(group + "scale", 2.0);
+		const CVector3 validPosition = par->Get<CVector3>(group + "position");
+		for (double coordinate : {qQNaN(), qInf()})
+		{
+			par->Set(group + "position", CVector3(1.0, coordinate, 2.0));
+			QVERIFY(unchanged(lock));
+		}
+		par->Set(group + "position", validPosition);
 		QVERIFY(cObjectsTree::SetLockToCamera(par, 1, lock));
 	}
 

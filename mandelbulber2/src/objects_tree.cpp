@@ -179,6 +179,13 @@ CVector3 NearestAngles(const CVector3 &angles, const CVector3 &previous)
 	const CVector3 second = nearest(CVector3(angles.x + 180.0, 180.0 - angles.y, angles.z + 180.0));
 	return (second - previous).Length() < (first - previous).Length() ? second : first;
 }
+
+// With -ffast-math the compiler may assume that std::isfinite() is always true. It's also used by
+// CVector3::IsNotANumber().
+bool IsFinite(const CVector3 &vector)
+{
+	return qIsFinite(vector.x) && qIsFinite(vector.y) && qIsFinite(vector.z);
+}
 } // namespace
 
 // Calculates position, rotation and scale for the other state of the lock. Returns false when the
@@ -204,7 +211,7 @@ bool cObjectsTree::ConvertForLock(
 														 + matrix.m13 * (matrix.m21 * matrix.m32 - matrix.m22 * matrix.m31);
 	const double scale = cbrt(determinant);
 	const CVector3 position(matrix.m14, matrix.m24, matrix.m34);
-	if (!std::isfinite(scale) || scale == 0.0 || position.IsNotANumber()) return false;
+	if (!qIsFinite(scale) || scale == 0.0 || !IsFinite(position)) return false;
 	for (const CVector3 &row :
 		{CVector3(matrix.m11, matrix.m12, matrix.m13), CVector3(matrix.m21, matrix.m22, matrix.m23),
 			CVector3(matrix.m31, matrix.m32, matrix.m33)})
@@ -226,7 +233,7 @@ bool cObjectsTree::ConvertForLock(
 	converted.position = position;
 	converted.rotation = CRotationMatrix(rotation).GetRotation2() * (180.0 / M_PI);
 	converted.scale = scale;
-	return !converted.rotation.IsNotANumber();
+	return IsFinite(converted.rotation);
 }
 
 bool cObjectsTree::SetLockToCamera(
