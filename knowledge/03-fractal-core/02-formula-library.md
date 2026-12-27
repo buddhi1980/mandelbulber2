@@ -199,6 +199,7 @@ plus 159 standalone transforms, 47 dIFS transforms, 14 dIFS fractals, 5 testing 
 | Chiral Seed Pod | chiral_seed_pod | CustomDE | 100 | direction of twist, bud size |
 | Quasicrystal Chambers | quasicrystal_chambers | CustomDE | 100 | phase, threshold |
 | Chebyshev Chambers | chebyshev_chambers | CustomDE | 100 | degree, aperture |
+| Capsule Relief | capsule_relief | CustomDE | 100 | strength, detail, grain angle, levels |
 
 ## The classic Mandelbulb math
 

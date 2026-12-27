@@ -389,6 +389,7 @@ void DefineFractalList(QList<cAbstractFractal *> *fractals)
 	fractals->append(new cFractalChiralSeedPod());
 	fractals->append(new cFractalQuasicrystalChambers());
 	fractals->append(new cFractalChebyshevChambers());
+	fractals->append(new cFractalCapsuleRelief());
 
 	//------------------------ DELTA DE FORMULAS ------------------------
 

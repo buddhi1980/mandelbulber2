@@ -363,6 +363,7 @@ enum enumFractalFormula
 	chiralSeedPod = 306,
 	quasicrystalChambers = 307,
 	chebyshevChambers = 308,
+	capsuleRelief = 309,
 
 	transfAddConstant = 1001,
 	transfRotation = 1002,
