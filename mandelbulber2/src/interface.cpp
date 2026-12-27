@@ -1732,9 +1732,8 @@ void cInterface::PeriodicRefresh()
 		if (mainWindow->ui->widgetDockNavigation->AutoRefreshIsChecked())
 		{
 			// check if something was changed in settings
-			const cManipulations::sCameraView previousView = mainWindow->manipulations->GetCameraView();
 			SynchronizeInterface(gPar, gParFractal, qInterface::read);
-			mainWindow->manipulations->ApplyEditedCameraView(previousView);
+			mainWindow->manipulations->ApplyEditedCameraView();
 			cSettings tempSettings(cSettings::formatCondensedText);
 			tempSettings.CreateText(gPar, gParFractal);
 			QString newHash = tempSettings.GetHashCode();

@@ -61,15 +61,6 @@ public:
 	explicit cManipulations(QObject *parent = nullptr);
 	~cManipulations();
 
-	// camera parameters which can be edited in the navigation dock
-	struct sCameraView
-	{
-		CVector3 camera;
-		CVector3 target;
-		CVector3 rotation;
-		double distance{0.0};
-	};
-
 private:
 	enum class enumDragMode
 	{
@@ -145,8 +136,7 @@ public:
 	void CameraOrTargetEdited();
 	void RotationEdited();
 	void CameraDistanceEdited();
-	sCameraView GetCameraView() const;
-	void ApplyEditedCameraView(const sCameraView &previousView);
+	void ApplyEditedCameraView();
 	void MovementStepModeChanged(int mode);
 
 	void SetByMouse(
