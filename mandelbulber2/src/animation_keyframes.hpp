@@ -43,6 +43,7 @@
 
 #include <qmessagebox.h>
 
+#include <atomic>
 #include <memory>
 
 #include <QThread>
@@ -132,6 +133,7 @@ public slots:
 	void slotIncreaseCurrentTableIndex();
 	void slotDecreaseCurrentTableIndex();
 	void slotModifyKeyframe();
+	void slotNetRenderClientNeedsFrames(int clientIndex);
 	void slotNetRenderFinishedFrame(int clientIndex, int frameIndex, int sizeOfToDoList);
 	void slotNetRenderUpdateFramesToDo(QList<int> listOfFrames);
 
@@ -185,6 +187,7 @@ private:
 	void InitJobsForClients(const sFrameRanges &frameRanges);
 	void UpdateCameraAndTarget();
 	void ConfirmAndSendRenderedFrames(const int frameIndex, const QStringList &listOfSavedFiles);
+	void WaitForFramesToDo(const bool *stopRequest) const;
 	void UpadeProgressInformation(
 		const sFrameRanges &frameRanges, cProgressText *progressText, const int frameIndex, int index);
 	double GetCameraSpeed(const cAnimationFrames::sAnimationFrame &frame,
@@ -213,6 +216,7 @@ private:
 	const int minFramesForNetRender = 10;
 	bool animationStopRequest = false;
 	bool animationIsRendered = false;
+	std::atomic<bool> waitingForFramesToDo{false}; // the client waits for new frames from the server
 
 signals:
 	void updateProgressAndStatus(const QString &text, const QString &progressText, double progress,

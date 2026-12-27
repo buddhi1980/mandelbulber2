@@ -94,6 +94,8 @@ cNetRender::cNetRender(QObject *parent) : QObject(parent)
 	connect(
 		netRenderServer, &cNetRenderServer::ClientsChangedCell, this, &cNetRender::ClientsChangedCell);
 	connect(netRenderServer, &cNetRenderServer::Deleted, this, &cNetRender::ResetDeviceType);
+	connect(
+		netRenderServer, &cNetRenderServer::ClientNeedsFrames, this, &cNetRender::ClientNeedsFrames);
 	connect(netRenderServer, &cNetRenderServer::NewLinesArrived, this, &cNetRender::NewLinesArrived);
 	connect(netRenderServer, &cNetRenderServer::FinishedFrame, this, &cNetRender::FinishedFrame);
 }
