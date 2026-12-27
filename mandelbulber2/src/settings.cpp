@@ -105,16 +105,20 @@ size_t cSettings::CreateText(std::shared_ptr<const cParameterContainer> par,
 	settingsText += "[main_parameters]\n";
 
 	// Settings of the animation by sound belong to animated parameters, which are listed only in the
-	// section with keyframes. Without this section they couldn't be loaded.
-	const bool saveSoundParameters =
-		listOfParametersToProcess.isEmpty() && keyframes && keyframes->GetNumberOfFrames() > 0;
+	// section with keyframes. Without this section only the default camera parameters are animated
+	// after loading, so settings of other parameters couldn't be loaded.
+	const bool saveAllSoundParameters = keyframes && keyframes->GetNumberOfFrames() > 0;
+	const QRegularExpression soundOfDefaultParameter(
+		"^animsound_.*_main_(camera|target|camera_top)_[xyz]$");
 
 	// Iterate over all main parameters and serialize them
 	QList<QString> parameterList = par->GetListOfParameters();
 	for (auto &parameterNameFromList : parameterList)
 	{
 		if (parameterNameFromList == "description") continue;
-		if (!saveSoundParameters && parameterNameFromList.startsWith("animsound_")) continue;
+		if (!saveAllSoundParameters && parameterNameFromList.startsWith("animsound_")
+				&& !soundOfDefaultParameter.match(parameterNameFromList).hasMatch())
+			continue;
 
 		// Selective saving: only include parameters in the allowlist
 		if (!listOfParametersToProcess.isEmpty())
