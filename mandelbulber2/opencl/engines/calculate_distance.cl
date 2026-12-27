@@ -727,6 +727,7 @@ formulaOut CalculateDistance(__constant sClInConstants *consts, float3 point,
 	}
 #endif
 
+#ifndef MESH_EXPORT // exported objects don't depend on the camera
 	float distFromCamera = length(point - consts->params.camera);
 	float distanceLimitMin = consts->params.viewDistanceMin - distFromCamera;
 	out.distance = max(out.distance, distanceLimitMin);
@@ -737,6 +738,7 @@ formulaOut CalculateDistance(__constant sClInConstants *consts, float3 point,
 		out.iters = 0;
 		totalIters = 0;
 	}
+#endif
 
 	out.transformedPoint = stack[0].transformedPoint;
 	out.hasTransformedPoint = stack[0].hasTransformedPoint;
