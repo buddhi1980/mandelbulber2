@@ -374,6 +374,7 @@ enum enumFractalFormula
 	hilbertFilament = 317,
 	porousReef = 318,
 	borromeanGalleries = 319,
+	wedgeCrystal = 320,
 
 	transfAddConstant = 1001,
 	transfRotation = 1002,

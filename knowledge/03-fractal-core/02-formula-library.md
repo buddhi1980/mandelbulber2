@@ -210,6 +210,7 @@ plus 159 standalone transforms, 47 dIFS transforms, 14 dIFS fractals, 5 testing 
 | Hilbert Filament | hilbert_filament | CustomDE | 100 | order, radius |
 | Porous Reef | porous_reef | CustomDE | 100 | size and bias of the pores |
 | Borromean Galleries | borromean_galleries | CustomDE | 100 | levels, thickness |
+| Wedge Crystal | wedge_crystal | CustomDE | 100 | depth, gap |
 
 ## The classic Mandelbulb math
 
