@@ -44,6 +44,26 @@
      <property name="topMargin">
       <number>7</number>
      </property>
+     <item row="0" column="2">
+      <widget class="QPushButton" name="pushButton_add_primitive">
+       <property name="toolTip">
+        <string>&lt;p&gt;Adds a geometric primitive object to the tree (into the currently selected group). Opens a dialog to choose the primitive type: rectangle, circle, box, cylinder, cone, sphere, torus, plane, water, prism or ellipsoid. Primitives have simple shape parameters (sizes, angles) and are fast to render.&lt;/p&gt;</string>
+       </property>
+       <property name="text">
+        <string>Add Primitive</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="3">
+      <widget class="QPushButton" name="pushButton_add_light">
+       <property name="toolTip">
+        <string>&lt;p&gt;Adds a light source object to the tree (into the currently selected group). Opens a dialog to choose the light type: directional, point, spot, projection or beam. The light inherits the position and rotation of its parent groups; its parameters are edited in the panel below. Use the Enable checkbox to switch the light off.&lt;/p&gt;</string>
+       </property>
+       <property name="text">
+        <string>Add Light</string>
+       </property>
+      </widget>
+     </item>
      <item row="1" column="0">
       <widget class="QPushButton" name="pushButton_delete_object">
        <property name="toolTip">
@@ -51,16 +71,6 @@
        </property>
        <property name="text">
         <string>Delete object</string>
-       </property>
-      </widget>
-     </item>
-     <item row="0" column="1">
-      <widget class="QPushButton" name="pushButton_add_fractal">
-       <property name="toolTip">
-        <string>&lt;p&gt;Adds a new fractal object to the tree (into the currently selected group). The fractal formula and its parameters are edited in the panel below. Every fractal object has its own, independent formula settings.&lt;/p&gt;</string>
-       </property>
-       <property name="text">
-        <string>Add Fractal</string>
        </property>
       </widget>
      </item>
@@ -74,37 +84,17 @@
        </property>
       </widget>
      </item>
-     <item row="0" column="2">
-      <widget class="QPushButton" name="pushButton_add_primitive">
+     <item row="0" column="1">
+      <widget class="QPushButton" name="pushButton_add_fractal">
        <property name="toolTip">
-        <string>&lt;p&gt;Adds a geometric primitive object to the tree (into the currently selected group). Opens a dialog to choose the primitive type: rectangle, circle, box, cylinder, cone, sphere, torus, plane, water, prism or ellipsoid. Primitives have simple shape parameters (sizes, angles) and are fast to render.&lt;/p&gt;</string>
+        <string>&lt;p&gt;Adds a new fractal object to the tree (into the currently selected group). The fractal formula and its parameters are edited in the panel below. Every fractal object has its own, independent formula settings.&lt;/p&gt;</string>
        </property>
        <property name="text">
-        <string>Add Primitive</string>
+        <string>Add Fractal</string>
        </property>
       </widget>
      </item>
-     <item row="0" column="3">
-      <widget class="QPushButton" name="pushButton_duplicate">
-       <property name="toolTip">
-        <string>&lt;p&gt;Creates a copy of the selected object together with its entire subtree, using new node and object ids, and adds it to the same group.&lt;/p&gt;</string>
-       </property>
-       <property name="text">
-        <string>Duplicate</string>
-       </property>
-      </widget>
-     </item>
-     <item row="0" column="4">
-      <widget class="QPushButton" name="pushButton_add_light">
-       <property name="toolTip">
-        <string>&lt;p&gt;Adds a light source object to the tree (into the currently selected group). Opens a dialog to choose the light type: directional, point, spot, projection or beam. The light inherits the position and rotation of its parent groups; its parameters are edited in the panel below. Use the Enable checkbox to switch the light off.&lt;/p&gt;</string>
-       </property>
-       <property name="text">
-        <string>Add Light</string>
-       </property>
-      </widget>
-     </item>
-     <item row="1" column="3">
+     <item row="1" column="1">
       <widget class="QPushButton" name="pushButton_refresh">
        <property name="toolTip">
         <string>&lt;p&gt;Rebuilds the object tree from the parameters. Useful when the scene was changed elsewhere and the list needs to be synchronized.&lt;/p&gt;</string>
@@ -114,7 +104,17 @@
        </property>
       </widget>
      </item>
-     <item row="1" column="1" colspan="2">
+     <item row="1" column="2">
+      <widget class="QPushButton" name="pushButton_duplicate">
+       <property name="toolTip">
+        <string>&lt;p&gt;Creates a copy of the selected object together with its entire subtree, using new node and object ids, and adds it to the same group.&lt;/p&gt;</string>
+       </property>
+       <property name="text">
+        <string>Duplicate</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="0" colspan="3">
       <widget class="QCheckBox" name="checkBox_displayWireFramePreviews">
        <property name="toolTip">
         <string>&lt;p&gt;Displays wire-frame previews of the primitives, origin crosses of the objects and light-source markers in the render window. The overlay follows the parameter edits while this option is enabled.&lt;/p&gt;</string>
