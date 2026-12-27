@@ -563,6 +563,10 @@ void Test::testFlight() const
 		flightAnimation->slotRenderFlight();
 	else
 		QVERIFY2(flightAnimation->slotRenderFlight(), "flight render failed.");
+
+	// a missing folder must not cause a crash, without GUI there is no main window for the message
+	testPar->Set("anim_flight_dir", testFolder() + QDir::separator() + "missing" + QDir::separator());
+	QVERIFY(!flightAnimation->slotRenderFlight());
 }
 
 // keyframe interpolation with linearly extrapolated end points (issue #695)
