@@ -772,11 +772,12 @@ bool cKeyframeAnimation::InitFrameRanges(sFrameRanges *frameRanges)
 {
 	// range of keyframes to render
 	frameRanges->startFrame = params->Get<int>("keyframe_first_to_render");
-	frameRanges->endFrame = params->Get<int>("keyframe_last_to_render");
 	frameRanges->totalFrames = keyframes->GetTotalNumberOfFrames();
 	if (frameRanges->totalFrames < 1) frameRanges->totalFrames = 1;
-
-	if (frameRanges->endFrame == 0) frameRanges->endFrame = frameRanges->totalFrames;
+	frameRanges->endFrame = cAnimationFrames::EndOfRange(
+		params->Get<int>("keyframe_last_to_render"), frameRanges->totalFrames);
+	// a range which starts after its end is empty
+	frameRanges->startFrame = qMin(frameRanges->startFrame, frameRanges->endFrame);
 
 	if (frameRanges->startFrame == frameRanges->endFrame)
 	{
@@ -1289,24 +1290,20 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 	return true;
 }
 
+void cKeyframeAnimation::UpdateLoopAndFramesIndexes() const
+{
+	const bool looped = params->Get<bool>("keyframe_animation_loop");
+	keyframes->SetLooped(looped && keyframes->GetNumberOfFrames() >= 3);
+	keyframes->UpdateFramesIndexesTable();
+}
+
 void cKeyframeAnimation::RefreshTable()
 {
 	keyframes->RemoveMissingParameters(params, fractalParams);
 
-	UpdateLimitsForFrameRange(); // it is needed to do it also here, because limits must be set just
-															 // after loading of settings
-
 	mainInterface->SynchronizeInterface(params, fractalParams, qInterface::read);
 
-	keyframes->SetLooped(params->Get<bool>("keyframe_animation_loop"));
-
-	if (keyframes->GetNumberOfFrames() < 3) keyframes->SetLooped(false);
-
-	keyframes->UpdateFramesIndexesTable();
-	UpdateLimitsForFrameRange(); // it is needed to do it also here, because limits must be set just
-															 // after loading of settings
-
-	keyframes->UpdateFramesIndexesTable();
+	UpdateLimitsForFrameRange();
 
 	keyframes->RefreshAllAudioTracks(params);
 
@@ -1349,8 +1346,6 @@ void cKeyframeAnimation::RefreshTable()
 	}
 
 	table->selectColumn(lastSelectedColumn);
-
-	UpdateLimitsForFrameRange();
 
 	UpdateAnimationPathCameraAndLights();
 	UpdateAnimationPathSingleParameter();
@@ -1537,6 +1532,7 @@ void cKeyframeAnimation::slotTableCellChanged(int row, int column)
 			keyframes->ModifyFrame(index, frame);
 
 			keyframes->UpdateFramesIndexesTable();
+			UpdateLimitsForFrameRange();
 		}
 	}
 
@@ -1834,32 +1830,28 @@ void cKeyframeAnimation::slotExportCameraPath()
 
 void cKeyframeAnimation::UpdateLimitsForFrameRange() const
 {
-	int noOfFrames = (keyframes->GetTotalNumberOfFrames() - 1);
-	if (noOfFrames < 0) noOfFrames = 0;
+	UpdateLoopAndFramesIndexes();
+	const int noOfFrames = keyframes->GetTotalNumberOfFrames();
+	ui->horizontalSlider_actualFrame->setMaximum(qMax(noOfFrames - 1, 0));
 
-	ui->spinboxInt_keyframe_first_to_render->setMaximum(noOfFrames);
-
-	ui->spinboxInt_keyframe_last_to_render->setMaximum(noOfFrames);
-	ui->horizontalSlider_actualFrame->setMaximum(noOfFrames);
-
-	if (lastToRenderMax)
-	{
-		ui->spinboxInt_keyframe_last_to_render->setValue(noOfFrames);
-	}
+	// the entered range stays, also when it doesn't fit to the actual number of frames
+	cAnimationFrames::ShowEndOfRange(ui->spinboxInt_keyframe_last_to_render, noOfFrames);
 }
 
 void cKeyframeAnimation::slotMovedSliderFirstFrame() const
 {
-	int value = ui->spinboxInt_keyframe_first_to_render->value();
-	if (value > ui->spinboxInt_keyframe_last_to_render->value())
-		ui->spinboxInt_keyframe_last_to_render->setValue(value);
+	const int first = ui->spinboxInt_keyframe_first_to_render->value();
+	const int last = ui->spinboxInt_keyframe_last_to_render->value();
+	if (last != 0 && first > last) ui->spinboxInt_keyframe_last_to_render->setValue(first);
+	UpdateLimitsForFrameRange();
 }
-void cKeyframeAnimation::slotMovedSliderLastFrame()
+
+void cKeyframeAnimation::slotMovedSliderLastFrame() const
 {
-	int value = ui->spinboxInt_keyframe_last_to_render->value();
-	lastToRenderMax = (value == ui->spinboxInt_keyframe_last_to_render->maximum());
-	if (value < ui->spinboxInt_keyframe_first_to_render->value())
-		ui->spinboxInt_keyframe_first_to_render->setValue(value);
+	const int last = ui->spinboxInt_keyframe_last_to_render->value();
+	if (last != 0 && last < ui->spinboxInt_keyframe_first_to_render->value())
+		ui->spinboxInt_keyframe_first_to_render->setValue(last);
+	UpdateLimitsForFrameRange();
 }
 
 QList<int> cKeyframeAnimation::CheckForCollisions(double minDist, bool *stopRequest)

@@ -41,6 +41,7 @@
 
 #include <QDir>
 #include <QDirIterator>
+#include <QSpinBox>
 
 #include "audio_track.h"
 #include "audio_track_collection.h"
@@ -606,6 +607,21 @@ void cAnimationFrames::SetListOfParametersAndClear(
 	frames.clear();
 	audioTracks.DeleteAllAudioTracks(params);
 	RegenerateAudioTracks(params);
+}
+
+static const int allFramesInOlderSettings = 9999999;
+
+int cAnimationFrames::EndOfRange(int lastToRender, int numberOfFrames)
+{
+	if (lastToRender == 0) return numberOfFrames;
+	return qMin(lastToRender, numberOfFrames);
+}
+
+void cAnimationFrames::ShowEndOfRange(QSpinBox *lastToRender, int numberOfFrames)
+{
+	if (lastToRender->value() >= allFramesInOlderSettings) lastToRender->setValue(0);
+	const int leftOut = numberOfFrames - EndOfRange(lastToRender->value(), numberOfFrames);
+	lastToRender->setSuffix(leftOut > 0 ? QObject::tr(" (%1 left out)").arg(leftOut) : QString());
 }
 
 void cAnimationFrames::WipeFramesFromFolder(QString folder)

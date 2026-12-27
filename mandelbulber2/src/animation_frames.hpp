@@ -47,6 +47,7 @@
 #include "parameters.hpp"
 
 // forward declarations
+class QSpinBox;
 class cFractalContainer;
 class cAudioTrack;
 
@@ -146,6 +147,12 @@ public:
 	virtual void setAudioParameterPrefix();
 	static void WipeFramesFromFolder(QString folder);
 	static void WipeFramesFromFolder(QString folder, int start, int end);
+
+	// first frame which is not rendered any more. The end of the range is 0 when all frames have to
+	// be rendered, also those added later. Older settings have 9999999 for this.
+	static int EndOfRange(int lastToRender, int numberOfFrames);
+	// shows next to the end of the range how many frames after it are left out
+	static void ShowEndOfRange(QSpinBox *lastToRender, int numberOfFrames);
 
 protected:
 	QList<sAnimationFrame> frames;
