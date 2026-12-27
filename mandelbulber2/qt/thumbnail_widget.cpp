@@ -212,10 +212,13 @@ bool cThumbnailWidget::AssignParameters(std::shared_ptr<const cParameterContaine
 					isFullyRendered = true;
 					params.reset();
 					fractal.reset();
-					// alloc image in case if samething wnat read it
-					image->ChangeSize(tWidth * oversample, tHeight * oversample, sImageOptional());
-					image->ClearImage();
-					hash.clear(); // the image doesn't belong to the previous parameters any more
+					if (!keepImageOnZeroDistance || !image->IsAllocated())
+					{
+						// alloc image in case if samething wnat read it
+						image->ChangeSize(tWidth * oversample, tHeight * oversample, sImageOptional());
+						image->ClearImage();
+						hash.clear(); // the image doesn't belong to the previous parameters any more
+					}
 					emit signalZeroDistance();
 					emit signalFinished();
 					return true;

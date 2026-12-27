@@ -164,6 +164,7 @@ cRandomizerDialog::cRandomizerDialog(QWidget *parent)
 		previewWidget->DisableThumbnailCache();
 		previewWidget->UseOneCPUCore(true);
 		previewWidget->UseForandomizer(true);
+		previewWidget->KeepImageOnZeroDistance();
 
 		connect(previewWidget, &cThumbnailWidget::thumbnailRendered, this,
 			&cRandomizerDialog::slotPreviewRendered);
@@ -1253,6 +1254,11 @@ void cRandomizerDialog::slotDetectedZeroDistance()
 		// no usable version was found, the widget still shows the previous one
 		RestorePreviousVersion(previewNumber - 1);
 		widget->setToolTip(CreateTooltipText(listsOfChangedParameters[previewNumber - 1]));
+		if (!stopRequest)
+		{
+			versionsDone[previewNumber - 1] = true;
+			UpdateVersionsProgress();
+		}
 	}
 }
 

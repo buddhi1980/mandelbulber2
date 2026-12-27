@@ -71,6 +71,8 @@ public:
 		std::shared_ptr<const cFractalContainer> _fractal, bool respectThumbnailsPreference = true);
 	void UseOneCPUCore(bool onlyOne) { useOneCPUCore = onlyOne; }
 	void UseForandomizer(bool _useForrandomizer) { useForrandomizer = _useForrandomizer; }
+	// a version rejected by signalZeroDistance() doesn't replace the picture of the previous one
+	void KeepImageOnZeroDistance() { keepImageOnZeroDistance = true; }
 	void DisableTimer() { disableTimer = true; }
 	void DisableRenderOnPaint() { disableRenderOnPaint = true; }
 	void DisableThumbnailCache() { disableThumbnailCache = true; }
@@ -121,6 +123,7 @@ private:
 	bool disableRenderOnPaint = false;
 	bool disableThumbnailCache;
 	bool useForrandomizer;
+	bool keepImageOnZeroDistance = false;
 	int lastJobId = 0; // number of the last started render job
 	int finishedJobId = 0;
 	QString settingsFile;
