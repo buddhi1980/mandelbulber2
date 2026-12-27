@@ -1466,6 +1466,12 @@ void Test::textureBlend() const
 	QImage replacement(8, 8, QImage::Format_RGB888);
 	replacement.fill(colors[1]);
 	QVERIFY(replacement.save(firstName));
+	// both images are saved within a few milliseconds and can have the same size, so the time is set
+	QFile replacedFile(firstName);
+	QVERIFY(replacedFile.open(QIODevice::ReadWrite));
+	QVERIFY(replacedFile.setFileTime(
+		QDateTime::currentDateTime().addSecs(10), QFileDevice::FileModificationTime));
+	replacedFile.close();
 	const cTexture replaced(pattern, cTexture::useMipmaps, 0, true, false);
 	QCOMPARE(replaced.Width(), 8);
 	QCOMPARE(replaced.FastPixel(1, 1).B, second.FastPixel(1, 1).B);
