@@ -378,6 +378,7 @@ enum enumFractalFormula
 	hyperbolicBeadwork = 321,
 	sixMirrors = 322,
 	carvedShells = 323,
+	bicomplexNewton = 324,
 
 	transfAddConstant = 1001,
 	transfRotation = 1002,

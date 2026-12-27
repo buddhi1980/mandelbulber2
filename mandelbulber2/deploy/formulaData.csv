@@ -40,6 +40,7 @@ benesiMagTransforms,"Benesi - Mag Transforms",analyticDEType,linearDEFunction,cp
 benesiPineTree,"Benesi - Pine Tree",analyticDEType,logarithmicDEFunction,cpixelAlreadyHas,10.0,analyticFunctionLogarithmic,coloringFunctionDefault
 benesiPwr2Mandelbulb,"Benesi - Pwr2 Mandelbulb",analyticDEType,logarithmicDEFunction,cpixelDisabledByDefault,10.0,analyticFunctionLogarithmic,coloringFunctionDefault
 benesiT1PineTree,"Benesi - T1 Pine Tree",analyticDEType,logarithmicDEFunction,cpixelAlreadyHas,10.0,analyticFunctionLogarithmic,coloringFunctionDefault
+bicomplexNewton,"Bicomplex Newton Chambers",analyticDEType,customDEFunction,cpixelDisabledByDefault,100.0,analyticFunctionCustomDE,coloringFunctionABox
 blaschkeBulb,"Blaschke Bulb",analyticDEType,logarithmicDEFunction,cpixelEnabledByDefault,10.0,analyticFunctionLogarithmic,coloringFunctionDefault
 borromeanGalleries,"Borromean Galleries",analyticDEType,customDEFunction,cpixelDisabledByDefault,100.0,analyticFunctionCustomDE,coloringFunctionABox
 boxFold4dBulbPow2,"Box Fold 4D Bulb Pow 2",analyticDEType,logarithmicDEFunction,cpixelEnabledByDefault,100.0,analyticFunctionLogarithmic,coloringFunctionDefault
