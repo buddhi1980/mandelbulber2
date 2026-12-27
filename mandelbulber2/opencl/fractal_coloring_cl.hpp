@@ -68,40 +68,40 @@ typedef enum
 	fractalColoringCl_Line = 4
 } enumFractalColoringCl;
 
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
 	// Vectors (as in OpenCL)
-	cl_float4 lineDirection;
-	cl_float3 xyz000;
-	cl_float3 xyzC111;
+	REAL4 lineDirection;
+	REAL3 xyz000;
+	REAL3 xyzC111;
 
 	// Doubles (as in OpenCL)
-	cl_float addMax;
-	cl_float addSpread;
-	cl_float addStartValue;
-	cl_float auxColorHybridWeight;
-	cl_float auxColorWeight;
-	cl_float cosAdd;
-	cl_float cosPeriod;
-	cl_float cosStartValue;
-	cl_float hybridAuxColorScale1;
-	cl_float hybridOrbitTrapScale1;
-	cl_float hybridRadDivDeScale1;
-	cl_float icRadWeight;
-	cl_float initialColorValue;
-	cl_float iterAddScale;
-	cl_float iterScale;
-	cl_float maxColorValue;
-	cl_float minColorValue;
-	cl_float orbitTrapWeight;
-	cl_float parabScale;
-	cl_float parabStartValue;
-	cl_float radDivDeWeight;
+	REAL addMax;
+	REAL addSpread;
+	REAL addStartValue;
+	REAL auxColorHybridWeight;
+	REAL auxColorWeight;
+	REAL cosAdd;
+	REAL cosPeriod;
+	REAL cosStartValue;
+	REAL hybridAuxColorScale1;
+	REAL hybridOrbitTrapScale1;
+	REAL hybridRadDivDeScale1;
+	REAL icRadWeight;
+	REAL initialColorValue;
+	REAL iterAddScale;
+	REAL iterScale;
+	REAL maxColorValue;
+	REAL minColorValue;
+	REAL orbitTrapWeight;
+	REAL parabScale;
+	REAL parabStartValue;
+	REAL radDivDeWeight;
 
-	cl_float radWeight;
-	cl_float roundScale;
-	cl_float sphereRadius;
-	cl_float xyzIterScale;
+	REAL radWeight;
+	REAL roundScale;
+	REAL sphereRadius;
+	REAL xyzIterScale;
 
 	// Bools (as in OpenCL)
 	cl_int addEnabledFalse;
@@ -146,6 +146,205 @@ typedef struct ALIGN16
 } sFractalColoringCl;
 
 #ifndef OPENCL_KERNEL_CODE
+typedef struct ALIGN_DOUBLE
+{
+	cl_double4 lineDirection;
+	cl_double3 xyz000;
+	cl_double3 xyzC111;
+	cl_double addMax;
+	cl_double addSpread;
+	cl_double addStartValue;
+	cl_double auxColorHybridWeight;
+	cl_double auxColorWeight;
+	cl_double cosAdd;
+	cl_double cosPeriod;
+	cl_double cosStartValue;
+	cl_double hybridAuxColorScale1;
+	cl_double hybridOrbitTrapScale1;
+	cl_double hybridRadDivDeScale1;
+	cl_double icRadWeight;
+	cl_double initialColorValue;
+	cl_double iterAddScale;
+	cl_double iterScale;
+	cl_double maxColorValue;
+	cl_double minColorValue;
+	cl_double orbitTrapWeight;
+	cl_double parabScale;
+	cl_double parabStartValue;
+	cl_double radDivDeWeight;
+	cl_double radWeight;
+	cl_double roundScale;
+	cl_double sphereRadius;
+	cl_double xyzIterScale;
+	cl_int addEnabledFalse;
+	cl_int auxColorFalse;
+	cl_int color4dEnabledFalse;
+	cl_int colorPreV215False;
+	cl_int cosEnabledFalse;
+	cl_int extraColorOptionsEnabledFalse;
+	cl_int extraColorEnabledFalse;
+	cl_int globalPaletteFalse;
+	cl_int icFabsFalse;
+	cl_int icRadFalse;
+	cl_int icXYZFalse;
+	cl_int initCondFalse;
+	cl_int iterAddScaleTrue;
+	cl_int iterGroupFalse;
+	cl_int iterScaleFalse;
+	cl_int orbitTrapTrue;
+	cl_int parabEnabledFalse;
+	cl_int radDiv1e13False;
+	cl_int radDivDE1e13False;
+	cl_int radDivDeFalse;
+	cl_int radDivDeSquaredFalse;
+	cl_int radFalse;
+	cl_int radSquaredFalse;
+	cl_int roundEnabledFalse;
+	cl_int xyzBiasEnabledFalse;
+	cl_int xyzDiv1e13False;
+	cl_int xyzFabsFalse;
+	cl_int xyzXSqrdFalse;
+	cl_int xyzYSqrdFalse;
+	cl_int xyzZSqrdFalse;
+	cl_int tempLimitFalse;
+	cl_int iStartValue;
+	enumFractalColoringCl coloringAlgorithm;
+} sFractalColoringClD;
+
+inline sFractalColoringClD clCopySFractalColoringClD(const sFractalColoring &source)
+{
+	sFractalColoringClD target;
+	target.lineDirection = toClDouble4(source.lineDirection);
+	target.xyz000 = toClDouble3(source.xyz000);
+	target.xyzC111 = toClDouble3(source.xyzC111);
+	target.addMax = source.addMax;
+	target.addSpread = source.addSpread;
+	target.addStartValue = source.addStartValue;
+	target.auxColorHybridWeight = source.auxColorHybridWeight;
+	target.auxColorWeight = source.auxColorWeight;
+	target.cosAdd = source.cosAdd;
+	target.cosPeriod = source.cosPeriod;
+	target.cosStartValue = source.cosStartValue;
+	target.hybridAuxColorScale1 = source.hybridAuxColorScale1;
+	target.hybridOrbitTrapScale1 = source.hybridOrbitTrapScale1;
+	target.hybridRadDivDeScale1 = source.hybridRadDivDeScale1;
+	target.icRadWeight = source.icRadWeight;
+	target.initialColorValue = source.initialColorValue;
+	target.iterAddScale = source.iterAddScale;
+	target.iterScale = source.iterScale;
+	target.maxColorValue = source.maxColorValue;
+	target.minColorValue = source.minColorValue;
+	target.orbitTrapWeight = source.orbitTrapWeight;
+	target.parabScale = source.parabScale;
+	target.parabStartValue = source.parabStartValue;
+	target.radDivDeWeight = source.radDivDeWeight;
+	target.radWeight = source.radWeight;
+	target.roundScale = source.roundScale;
+	target.sphereRadius = source.sphereRadius;
+	target.xyzIterScale = source.xyzIterScale;
+	target.addEnabledFalse = source.addEnabledFalse;
+	target.auxColorFalse = source.auxColorFalse;
+	target.color4dEnabledFalse = source.color4dEnabledFalse;
+	target.colorPreV215False = source.colorPreV215False;
+	target.cosEnabledFalse = source.cosEnabledFalse;
+	target.extraColorOptionsEnabledFalse = source.extraColorOptionsEnabledFalse;
+	target.extraColorEnabledFalse = source.extraColorEnabledFalse;
+	target.globalPaletteFalse = source.globalPaletteFalse;
+	target.icFabsFalse = source.icFabsFalse;
+	target.icRadFalse = source.icRadFalse;
+	target.icXYZFalse = source.icXYZFalse;
+	target.initCondFalse = source.initCondFalse;
+	target.iterAddScaleTrue = source.iterAddScaleTrue;
+	target.iterGroupFalse = source.iterGroupFalse;
+	target.iterScaleFalse = source.iterScaleFalse;
+	target.orbitTrapTrue = source.orbitTrapTrue;
+	target.parabEnabledFalse = source.parabEnabledFalse;
+	target.radDiv1e13False = source.radDiv1e13False;
+	target.radDivDE1e13False = source.radDivDE1e13False;
+	target.radDivDeFalse = source.radDivDeFalse;
+	target.radDivDeSquaredFalse = source.radDivDeSquaredFalse;
+	target.radFalse = source.radFalse;
+	target.radSquaredFalse = source.radSquaredFalse;
+	target.roundEnabledFalse = source.roundEnabledFalse;
+	target.xyzBiasEnabledFalse = source.xyzBiasEnabledFalse;
+	target.xyzDiv1e13False = source.xyzDiv1e13False;
+	target.xyzFabsFalse = source.xyzFabsFalse;
+	target.xyzXSqrdFalse = source.xyzXSqrdFalse;
+	target.xyzYSqrdFalse = source.xyzYSqrdFalse;
+	target.xyzZSqrdFalse = source.xyzZSqrdFalse;
+	target.tempLimitFalse = source.tempLimitFalse;
+	target.iStartValue = source.iStartValue;
+	target.coloringAlgorithm = static_cast<enumFractalColoringCl>(source.coloringAlgorithm);
+	return target;
+}
+
+inline sFractalColoringClD clPromoteSFractalColoringClD(const sFractalColoringCl &source)
+{
+	sFractalColoringClD target;
+	target.lineDirection = toClDouble4(source.lineDirection);
+	target.xyz000 = toClDouble3(source.xyz000);
+	target.xyzC111 = toClDouble3(source.xyzC111);
+	target.addMax = source.addMax;
+	target.addSpread = source.addSpread;
+	target.addStartValue = source.addStartValue;
+	target.auxColorHybridWeight = source.auxColorHybridWeight;
+	target.auxColorWeight = source.auxColorWeight;
+	target.cosAdd = source.cosAdd;
+	target.cosPeriod = source.cosPeriod;
+	target.cosStartValue = source.cosStartValue;
+	target.hybridAuxColorScale1 = source.hybridAuxColorScale1;
+	target.hybridOrbitTrapScale1 = source.hybridOrbitTrapScale1;
+	target.hybridRadDivDeScale1 = source.hybridRadDivDeScale1;
+	target.icRadWeight = source.icRadWeight;
+	target.initialColorValue = source.initialColorValue;
+	target.iterAddScale = source.iterAddScale;
+	target.iterScale = source.iterScale;
+	target.maxColorValue = source.maxColorValue;
+	target.minColorValue = source.minColorValue;
+	target.orbitTrapWeight = source.orbitTrapWeight;
+	target.parabScale = source.parabScale;
+	target.parabStartValue = source.parabStartValue;
+	target.radDivDeWeight = source.radDivDeWeight;
+	target.radWeight = source.radWeight;
+	target.roundScale = source.roundScale;
+	target.sphereRadius = source.sphereRadius;
+	target.xyzIterScale = source.xyzIterScale;
+	target.addEnabledFalse = source.addEnabledFalse;
+	target.auxColorFalse = source.auxColorFalse;
+	target.color4dEnabledFalse = source.color4dEnabledFalse;
+	target.colorPreV215False = source.colorPreV215False;
+	target.cosEnabledFalse = source.cosEnabledFalse;
+	target.extraColorOptionsEnabledFalse = source.extraColorOptionsEnabledFalse;
+	target.extraColorEnabledFalse = source.extraColorEnabledFalse;
+	target.globalPaletteFalse = source.globalPaletteFalse;
+	target.icFabsFalse = source.icFabsFalse;
+	target.icRadFalse = source.icRadFalse;
+	target.icXYZFalse = source.icXYZFalse;
+	target.initCondFalse = source.initCondFalse;
+	target.iterAddScaleTrue = source.iterAddScaleTrue;
+	target.iterGroupFalse = source.iterGroupFalse;
+	target.iterScaleFalse = source.iterScaleFalse;
+	target.orbitTrapTrue = source.orbitTrapTrue;
+	target.parabEnabledFalse = source.parabEnabledFalse;
+	target.radDiv1e13False = source.radDiv1e13False;
+	target.radDivDE1e13False = source.radDivDE1e13False;
+	target.radDivDeFalse = source.radDivDeFalse;
+	target.radDivDeSquaredFalse = source.radDivDeSquaredFalse;
+	target.radFalse = source.radFalse;
+	target.radSquaredFalse = source.radSquaredFalse;
+	target.roundEnabledFalse = source.roundEnabledFalse;
+	target.xyzBiasEnabledFalse = source.xyzBiasEnabledFalse;
+	target.xyzDiv1e13False = source.xyzDiv1e13False;
+	target.xyzFabsFalse = source.xyzFabsFalse;
+	target.xyzXSqrdFalse = source.xyzXSqrdFalse;
+	target.xyzYSqrdFalse = source.xyzYSqrdFalse;
+	target.xyzZSqrdFalse = source.xyzZSqrdFalse;
+	target.tempLimitFalse = source.tempLimitFalse;
+	target.iStartValue = source.iStartValue;
+	target.coloringAlgorithm = static_cast<enumFractalColoringCl>(source.coloringAlgorithm);
+	return target;
+}
+
 inline sFractalColoringCl clCopySFractalColoringCl(const sFractalColoring &source)
 {
 	sFractalColoringCl target;
@@ -209,7 +408,7 @@ inline sFractalColoringCl clCopySFractalColoringCl(const sFractalColoring &sourc
 	target.xyzZSqrdFalse = source.xyzZSqrdFalse;
 	target.tempLimitFalse = source.tempLimitFalse;
 	target.iStartValue = source.iStartValue;
-	target.coloringAlgorithm = enumFractalColoringCl(source.coloringAlgorithm);
+	target.coloringAlgorithm = static_cast<enumFractalColoringCl>(source.coloringAlgorithm);
 	return target;
 }
 #endif /* OPENCL_KERNEL_CODE */

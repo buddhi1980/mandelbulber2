@@ -154,17 +154,16 @@ def php_replacement(replacement):
 OPENCL_REPLACE_LOOKUP = [
 	(r'(\s)int(\s)', '$1cl_int$2'),
 	(r'(\s)bool(\s)', '$1cl_int$2'),
-	(r'(\s)double(\s)', '$1cl_float$2'),
+	(r'(\s)double(\s)', '$1REAL$2'),
 	(r'(\s)float(\s)', '$1cl_float$2'),
 	(r'(\s)sRGB(\s)', '$1cl_float3$2'),
 	(r'(\s)sRGBFloat(\s)', '$1cl_float3$2'),
-	(r'(\s)CVector3(\s)', '$1cl_float3$2'),
-	(r'(\s)CVector3', '$1cl_float3'),
-	(r'(\s)CVector4(\s)', '$1cl_float4$2'),
+	(r'(\s)CVector3(\s)', '$1REAL3$2'),
+	(r'(\s)CVector3', '$1REAL3'),
+	(r'(\s)CVector4(\s)', '$1REAL4$2'),
 	(r'(\s)[a-zA-Z0-9_]+::[a-zA-Z0-9_]+(\s)', '$1cl_int$2'),  # enums with outer scope (::) get cast to int
 	(r'cColorGradient[\s\S]*?;', ''),  # remove cColorGradient parameters
-	# ALIGN16 keeps float4 members 16-byte aligned on host and device
-	(r'struct\s([a-zA-Z0-9_]+)\n(\s*)({[\S\s]+?\n\2})', 'typedef struct ALIGN16\n$2$3 $1'),
+	(r'struct\s([a-zA-Z0-9_]+)\n(\s*)({[\S\s]+?\n\2})', 'typedef struct ALIGN_REAL\n$2$3 $1'),
 	(r'enum\s([a-zA-Z0-9_]+)\n(\s*)({[\S\s]+?\n\2})', 'typedef enum\n$2$3 $1'),
 	(r'const cl_int\s([a-zA-Z0-9_]+)\s=\s([a-zA-Z0-9_]+);', '#define $1 $2'),
 	(r'\n#include\s.*', ''),  # remove includes
@@ -182,13 +181,12 @@ OPENCL_REPLACE_LOOKUP = [
 	(r'sFractalCl\([\s\S]*?\);', ''),  # remove constructor
 	(r'sImageAdjustmentsCl\([\s\S]*?}', ''),  # remove constructor
 	(r'void RecalculateFractalParams\([\s\S]*?\);', ''),  # remove method
-	(r'cl_float CalculateColorIndex\([\s\S]*?\);', ''),  # remove method
+	(r'(?:cl_float|REAL|double) CalculateColorIndex\([\s\S]*?\);', ''),  # remove method
 	(r'[\s]*// Apply common fractal params[\s\S]*?void ApplyNodeData\([\s\S]*?\);', ''),  # remove method
 	(r'.*::.*', ''),  # no namespace scopes allowed?
 	(r'.*cPrimitives.*', ''),  # need to include file...
 	(r'sCommonParams ', 'sCommonParamsCl '),  # TODO autogen replace over all files
 	(r'sImageAdjustments ', 'sImageAdjustmentsCl '),  # TODO autogen replace over all files
-	(r'matrix44 ', '// matrix44 '),  # TODO
 	(r' &([a-zA-Z0-9_]+)', ' *$1'),  # no passing by reference
 	(r'const sExtendedAux \*extendedAux', 'const sExtendedAuxCl *extendedAux'),  # rewrite
 	(r'const sFractal \*defaultFractal', 'const sFractalCl *defaultFractal'),  # rewrite
@@ -208,43 +206,148 @@ def ucfirst(s):
 	return s[:1].upper() + s[1:]
 
 
-def get_copy_struct(struct_name, properties):
-	"""C++ function which copies a C++ struct into its OpenCL counterpart"""
-	out = ('inline ' + struct_name + ' clCopy' + ucfirst(struct_name) + '(const ' + struct_name[:-2]
-		+ '& source){' + NL)
-	out += '\t' + struct_name + ' target;' + NL
-	for prop in properties:
-		line = ''
-		# if the var is an array, prepend for loops for each dimension
-		for index, size in enumerate(prop.get('array', [])):
-			x = chr(105 + index)  # i, j, k, ...
-			line += 'for(int ' + x + ' = 0; ' + x + ' < ' + size + '; ' + x + '++){'
-		line += 'target.' + prop['name'] + ' = '
-		prop_type = prop['type']
-		if prop_type == 'struct':
-			# if the var is a struct, copy with the assumed clCopy* function
-			line += 'clCopy' + ucfirst(prop['typeName']) + '(source.' + prop['name'] + ');'
-		elif prop_type == 'enum':
-			# the value is an enum, so it has to be casted to target type
-			line += prop['typeName'] + '(source.' + prop['name'] + ');'
-		elif prop_type == 'cl_float3':
-			# the target type is a special opencl type, which has a copy method from opencl_algebra.h
-			line += 'toClFloat3(source.' + prop['name'] + ');'
-		elif prop_type == 'matrix33':
-			line += 'toClMatrix33(source.' + prop['name'] + ');'
-		elif prop_type == 'cl_int3':
-			line += 'toClInt3(source.' + prop['name'] + ');'
-		elif prop_type == 'cl_float4':
-			line += 'toClFloat4(source.' + prop['name'] + ');'
-		else:
-			# the value can simply be assigned
-			line += 'source.' + prop['name'] + ';'
-		# close open for loops
-		line += '}' * len(prop.get('array', []))
-		out += '\t' + line + NL
-	out += '\treturn target;' + NL
-	out += '}' + NL
-	return out
+def parse_opencl_structs(content):
+	result = []
+	pattern = re.compile(
+		r'typedef struct(?: ALIGN_REAL| ALIGN16)?\s*\n\{([\s\S]*?)\n\}\s*([A-Za-z0-9_]+);')
+	for m in pattern.finditer(content):
+		result.append((m.group(2), m.group(1)))
+	return result
+
+
+def parse_opencl_fields(body):
+	fields = []
+	for raw_line in body.split('\n'):
+		line = raw_line.strip()
+		if not line or line.startswith('//'):
+			continue
+		line = line.split('//')[0].strip()
+		if not line.endswith(';'):
+			continue
+		decl = line[:-1].strip()
+		if decl.startswith(('typedef ', 'struct ', 'enum ', 'union ')):
+			continue
+		m = re.match(r'^([A-Za-z0-9_]+)\s+([A-Za-z0-9_]+)(\[[^\]]*\]\s*)*$', decl)
+		if not m:
+			continue
+		type_name = m.group(1)
+		rest = decl[len(type_name):].strip()
+		name_match = re.match(r'([A-Za-z0-9_]+)', rest)
+		if not name_match:
+			continue
+		fields.append((type_name, name_match.group(1), re.findall(r'\[([^\]]*)\]', rest)))
+	return fields
+
+
+def source_struct_name(struct_name):
+	return struct_name[:-2] if struct_name.endswith('Cl') else struct_name
+
+
+def helper_name(struct_name, suffix=''):
+	base = struct_name[0].upper() + struct_name[1:]
+	return 'clCopy' + base + suffix
+
+
+def promote_helper_name(struct_name):
+	base = struct_name[0].upper() + struct_name[1:]
+	return 'clPromote' + base + 'D'
+
+
+def precision_copy_expression(type_name, dest, mode):
+	nested = re.match(r'^s[A-Za-z0-9_]+Cl$', type_name)
+	if nested:
+		if mode == 'single':
+			return helper_name(type_name) + '(source.' + dest + ');'
+		if mode == 'double':
+			return helper_name(type_name, 'D') + '(source.' + dest + ');'
+		return promote_helper_name(type_name) + '(source.' + dest + ');'
+	if type_name == 'matrix33':
+		return ('toClMatrix33(source.%s);' if mode == 'single' else 'toClMatrix33D(source.%s);') % dest
+	if type_name == 'matrix44':
+		return ('toClMatrix44(source.%s);' if mode == 'single' else 'toClMatrix44D(source.%s);') % dest
+	if type_name in ('REAL2', 'REAL3', 'REAL4'):
+		if mode == 'single':
+			return 'toClFloat' + type_name[-1] + '(source.' + dest + ');'
+		return 'toClDouble' + type_name[-1] + '(source.' + dest + ');'
+	if type_name in ('cl_float2', 'cl_float3', 'cl_float4'):
+		return 'toClFloat' + type_name[-1] + '(source.' + dest + ');'
+	if type_name in ('cl_double2', 'cl_double3', 'cl_double4'):
+		return 'toClDouble' + type_name[-1] + '(source.' + dest + ');'
+	if type_name == 'cl_int3':
+		return 'toClInt3(source.' + dest + ');'
+	if type_name.startswith('enum'):
+		return 'static_cast<' + type_name + '>(source.' + dest + ');'
+	return None
+
+
+def build_copy_helper(struct_name, fields, mode):
+	if mode == 'single':
+		helper = helper_name(struct_name)
+		source_type = source_struct_name(struct_name)
+		target_type = struct_name
+	elif mode == 'double':
+		helper = helper_name(struct_name, 'D')
+		source_type = source_struct_name(struct_name)
+		target_type = struct_name + 'D'
+	else:
+		helper = promote_helper_name(struct_name)
+		source_type = struct_name
+		target_type = struct_name + 'D'
+
+	out = ['inline ' + target_type + ' ' + helper + '(const ' + source_type + ' &source)']
+	out.append('{')
+	out.append('\t' + target_type + ' target;')
+	for type_name, field_name, arrays in fields:
+		prefix = ''
+		dest = field_name
+		if arrays:
+			for index, size in enumerate(arrays):
+				v = chr(ord('i') + index)
+				prefix += 'for(int ' + v + ' = 0; ' + v + ' < ' + size + '; ' + v + '++){'
+				dest += '[' + v + ']'
+		expr = precision_copy_expression(type_name, dest, mode)
+		if expr is None:
+			expr = 'source.' + dest + ';'
+		out.append('\t' + prefix + 'target.' + dest + ' = ' + expr + '}' * len(arrays))
+	out.append('\treturn target;')
+	out.append('}')
+	return '\n'.join(out)
+
+
+def transform_d_struct_text(s_text):
+	d_text = s_text.replace('typedef struct ALIGN_REAL', 'typedef struct ALIGN_DOUBLE')
+	d_text = d_text.replace('typedef struct ALIGN16', 'typedef struct ALIGN_DOUBLE')
+	d_text = re.sub(r'\bREAL4\b', 'cl_double4', d_text)
+	d_text = re.sub(r'\bREAL3\b', 'cl_double3', d_text)
+	d_text = re.sub(r'\bREAL2\b', 'cl_double2', d_text)
+	d_text = re.sub(r'\bREAL\b', 'cl_double', d_text)
+	d_text = re.sub(r'\bmatrix33\b', 'matrix33D', d_text)
+	d_text = re.sub(r'\bmatrix44\b', 'matrix44D', d_text)
+	d_text = re.sub(r'\bs([A-Za-z0-9_]+)Cl\b', r's\1ClD', d_text)
+	return d_text
+
+
+def generate_precision_helpers(content):
+	structs = parse_opencl_structs(content)
+	parts = []
+	for struct_name, body in structs:
+		fields = parse_opencl_fields(body)
+		d_lines = [line.split('//')[0].rstrip() for line in body.strip('\n').split('\n')]
+		d_lines = [line for line in d_lines if line.strip()]
+		s_text = 'typedef struct ALIGN_REAL\n{\n' + '\n'.join(d_lines) + '\n} ' + struct_name + ';'
+		parts.append(transform_d_struct_text(s_text))
+		parts.append(build_copy_helper(struct_name, fields, 'double'))
+		parts.append(build_copy_helper(struct_name, fields, 'promote'))
+	for struct_name, body in structs:
+		parts.append(build_copy_helper(struct_name, parse_opencl_fields(body), 'single'))
+	if not parts:
+		return content
+	helpers = '\n\n'.join(parts)
+	m = re.search(r'#endif\s*/\*\s*MANDELBULBER2_OPENCL.*', content)
+	if m:
+		insertion = '\n#ifndef OPENCL_KERNEL_CODE\n' + helpers + '\n#endif /* OPENCL_KERNEL_CODE */\n\n'
+		content = content[:m.start()] + insertion + content[m.start():]
+	return content
 
 
 def autogen_opencl_file(src_name, target_name, status):
@@ -322,32 +425,7 @@ def autogen_opencl_file(src_name, target_name, status):
 					+ m.group(1) + 'Cl;' + NL + NL)
 				content = re.sub(r'(} enumTextureMapTypeCl;)', lambda mm: mm.group(1) + enum_def, content)
 
-	# create copy methods for structs
-	copy_structs = []
-	for body, struct_name in re.findall(r'typedef struct(?: ALIGN16)?\n{([\s\S]*?\n)}\s([0-9a-zA-Z_]+);',
-			content):
-		props = []
-		for line in body.split(NL):
-			line_match = re.match(r'^\s*([a-zA-Z0-9_]+)\s([a-zA-Z0-9_\[\]\s\-\+]+);.*', line.strip())
-			if not line_match:
-				continue
-			prop = {'name': line_match.group(2), 'typeName': line_match.group(1), 'type': line_match.group(1)}
-			if prop['type'][:1] == 's':
-				prop['type'] = 'struct'
-			if prop['type'][:4] == 'enum':
-				prop['type'] = 'enum'
-			for index, e in enumerate(line_match.group(2).split('[')[1:]):
-				size = e[:e.index(']')]
-				prop.setdefault('array', []).append(size)
-				# the array will be inited in a loop, so the array index should be the run var in
-				# each dimension: i, j, k, ...
-				prop['name'] = prop['name'].replace('[' + size + ']', '[' + chr(105 + index) + ']')
-			props.append(prop)
-		copy_structs.append(get_copy_struct(struct_name.strip(), props))
-	if copy_structs:
-		content = re.sub(r'(#endif /\* MANDELBULBER2_OPENCL.*)',
-			lambda m: (NL + '#ifndef OPENCL_KERNEL_CODE' + NL + NL.join(copy_structs)
-				+ '#endif /* OPENCL_KERNEL_CODE */' + NL + NL + m.group(1)), content)
+	content = generate_precision_helpers(content)
 
 	# clang-format, with the .clang-format of the project (found from the folder of the temp file)
 	file_path_temp = os.path.join(PROJECT_PATH, 'tools', '.tmp.c')

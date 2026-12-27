@@ -67,20 +67,20 @@ typedef enum
 	fakeLightsShapeCube = 5
 } enumFakeLightsShapeCl;
 
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
 	// Doubles (as in OpenCL)
-	cl_float boxLimit; // parameters of TGlad's folding
-	cl_float boxValue;
-	cl_float sphericalOuter;
-	cl_float sphericalInner;
+	REAL boxLimit; // parameters of TGlad's folding
+	REAL boxValue;
+	REAL sphericalOuter;
+	REAL sphericalInner;
 
 	// Bools (as in OpenCL)
 	cl_int boxEnable;
 	cl_int sphericalEnable;
 } sFractalFoldingsCl;
 
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
 	// Nested struct (as in OpenCL)
 	sFractalFoldingsCl foldings;
@@ -90,17 +90,17 @@ typedef struct ALIGN16
 	matrix33 mRotFakeLightsRotation;
 
 	// Vectors (as in OpenCL)
-	cl_float3 fakeLightsOrbitTrap;
-	cl_float3 fakeLightsRotation;
-	cl_float3 fractalPosition;
-	cl_float3 fractalRotation;
-	cl_float3 repeat;
+	REAL3 fakeLightsOrbitTrap;
+	REAL3 fakeLightsRotation;
+	REAL3 fractalPosition;
+	REAL3 fractalRotation;
+	REAL3 repeat;
 
 	// Doubles (as in OpenCL)
-	cl_float fakeLightsOrbitTrapSize;
-	cl_float fakeLightsOrbitTrapLineLength;
-	cl_float fakeLightsThickness;
-	cl_float linearDEOffset;
+	REAL fakeLightsOrbitTrapSize;
+	REAL fakeLightsOrbitTrapLineLength;
+	REAL fakeLightsThickness;
+	REAL linearDEOffset;
 
 	// Bools (as in OpenCL)
 	cl_int iterThreshMode;
@@ -117,6 +117,113 @@ typedef struct ALIGN16
 } sCommonParamsCl;
 
 #ifndef OPENCL_KERNEL_CODE
+typedef struct ALIGN_DOUBLE
+{
+	cl_double boxLimit;
+	cl_double boxValue;
+	cl_double sphericalOuter;
+	cl_double sphericalInner;
+	cl_int boxEnable;
+	cl_int sphericalEnable;
+} sFractalFoldingsClD;
+
+inline sFractalFoldingsClD clCopySFractalFoldingsClD(const sFractalFoldings &source)
+{
+	sFractalFoldingsClD target;
+	target.boxLimit = source.boxLimit;
+	target.boxValue = source.boxValue;
+	target.sphericalOuter = source.sphericalOuter;
+	target.sphericalInner = source.sphericalInner;
+	target.boxEnable = source.boxEnable;
+	target.sphericalEnable = source.sphericalEnable;
+	return target;
+}
+
+inline sFractalFoldingsClD clPromoteSFractalFoldingsClD(const sFractalFoldingsCl &source)
+{
+	sFractalFoldingsClD target;
+	target.boxLimit = source.boxLimit;
+	target.boxValue = source.boxValue;
+	target.sphericalOuter = source.sphericalOuter;
+	target.sphericalInner = source.sphericalInner;
+	target.boxEnable = source.boxEnable;
+	target.sphericalEnable = source.sphericalEnable;
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	sFractalFoldingsClD foldings;
+	matrix33D mRotFractalRotation;
+	matrix33D mRotFakeLightsRotation;
+	cl_double3 fakeLightsOrbitTrap;
+	cl_double3 fakeLightsRotation;
+	cl_double3 fractalPosition;
+	cl_double3 fractalRotation;
+	cl_double3 repeat;
+	cl_double fakeLightsOrbitTrapSize;
+	cl_double fakeLightsOrbitTrapLineLength;
+	cl_double fakeLightsThickness;
+	cl_double linearDEOffset;
+	cl_int iterThreshMode;
+	cl_int fakeLightsRelativeCenter;
+	cl_int fakeLightsColor2Enabled;
+	cl_int fakeLightsColor3Enabled;
+	cl_int fakeLightsMaxIter;
+	cl_int fakeLightsMinIter;
+	cl_int fakeLightsOrbitTrapShape;
+} sCommonParamsClD;
+
+inline sCommonParamsClD clCopySCommonParamsClD(const sCommonParams &source)
+{
+	sCommonParamsClD target;
+	target.foldings = clCopySFractalFoldingsClD(source.foldings);
+	target.mRotFractalRotation = toClMatrix33D(source.mRotFractalRotation);
+	target.mRotFakeLightsRotation = toClMatrix33D(source.mRotFakeLightsRotation);
+	target.fakeLightsOrbitTrap = toClDouble3(source.fakeLightsOrbitTrap);
+	target.fakeLightsRotation = toClDouble3(source.fakeLightsRotation);
+	target.fractalPosition = toClDouble3(source.fractalPosition);
+	target.fractalRotation = toClDouble3(source.fractalRotation);
+	target.repeat = toClDouble3(source.repeat);
+	target.fakeLightsOrbitTrapSize = source.fakeLightsOrbitTrapSize;
+	target.fakeLightsOrbitTrapLineLength = source.fakeLightsOrbitTrapLineLength;
+	target.fakeLightsThickness = source.fakeLightsThickness;
+	target.linearDEOffset = source.linearDEOffset;
+	target.iterThreshMode = source.iterThreshMode;
+	target.fakeLightsRelativeCenter = source.fakeLightsRelativeCenter;
+	target.fakeLightsColor2Enabled = source.fakeLightsColor2Enabled;
+	target.fakeLightsColor3Enabled = source.fakeLightsColor3Enabled;
+	target.fakeLightsMaxIter = source.fakeLightsMaxIter;
+	target.fakeLightsMinIter = source.fakeLightsMinIter;
+	target.fakeLightsOrbitTrapShape = source.fakeLightsOrbitTrapShape;
+	return target;
+}
+
+inline sCommonParamsClD clPromoteSCommonParamsClD(const sCommonParamsCl &source)
+{
+	sCommonParamsClD target;
+	target.foldings = clPromoteSFractalFoldingsClD(source.foldings);
+	target.mRotFractalRotation = toClMatrix33D(source.mRotFractalRotation);
+	target.mRotFakeLightsRotation = toClMatrix33D(source.mRotFakeLightsRotation);
+	target.fakeLightsOrbitTrap = toClDouble3(source.fakeLightsOrbitTrap);
+	target.fakeLightsRotation = toClDouble3(source.fakeLightsRotation);
+	target.fractalPosition = toClDouble3(source.fractalPosition);
+	target.fractalRotation = toClDouble3(source.fractalRotation);
+	target.repeat = toClDouble3(source.repeat);
+	target.fakeLightsOrbitTrapSize = source.fakeLightsOrbitTrapSize;
+	target.fakeLightsOrbitTrapLineLength = source.fakeLightsOrbitTrapLineLength;
+	target.fakeLightsThickness = source.fakeLightsThickness;
+	target.linearDEOffset = source.linearDEOffset;
+	target.iterThreshMode = source.iterThreshMode;
+	target.fakeLightsRelativeCenter = source.fakeLightsRelativeCenter;
+	target.fakeLightsColor2Enabled = source.fakeLightsColor2Enabled;
+	target.fakeLightsColor3Enabled = source.fakeLightsColor3Enabled;
+	target.fakeLightsMaxIter = source.fakeLightsMaxIter;
+	target.fakeLightsMinIter = source.fakeLightsMinIter;
+	target.fakeLightsOrbitTrapShape = source.fakeLightsOrbitTrapShape;
+	return target;
+}
+
 inline sFractalFoldingsCl clCopySFractalFoldingsCl(const sFractalFoldings &source)
 {
 	sFractalFoldingsCl target;

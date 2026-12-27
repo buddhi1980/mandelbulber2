@@ -14,7 +14,10 @@ The project should be kept updated and clean with the following steps (when nece
 - 3. Updating the opencl files with autogeneration from cpp code
   - `mandelbulber2/tools/populate_opencl.py # this makes a dry run, check output`
   - `mandelbulber2/tools/populate_opencl.py nondry # this applies changes`
-  - needs Python 3.6+ and clang-format; set `CLANG_FORMAT` to its path when it isn't on `PATH`
+  - `mandelbulber2/tools/generate_opencl_precision_headers.py # this makes a dry run, check output`
+  - `mandelbulber2/tools/generate_opencl_precision_headers.py nondry # this applies changes`
+  - needs Python 3.6+ and clang-format for `populate_opencl.py`; set `CLANG_FORMAT` to its path when it isn't on `PATH`
+  - `populate_opencl.py` generates the kernel layout with `REAL` geometry fields and both the host single (`*Cl`) and double (`*ClD`) layouts. `generate_opencl_precision_headers.py` applies the same precision conversion to the hand-written OpenCL data headers. Both generators are idempotent; do not edit the generated headers by hand.
 - 4. `mandelbulber2/tools/dos2unix.sh # fix file formatting issues`
 - 5. Add new language snippets, see also "(3) language system"
 - 6. Add new formula images, see also "(4) formula images"

@@ -83,45 +83,45 @@ typedef enum
 	generalizedFoldBoxTypeCl_foldBox6 = 6,
 	generalizedFoldBoxTypeCl_foldBox5 = 7
 } enumGeneralizedFoldBoxTypeCl;
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
 	// Vectors (as in OpenCL)
-	cl_float4 c;
-	cl_float4 const_c;
-	cl_float4 old_z;
-	// cl_float4 sum_z;
+	REAL4 c;
+	REAL4 const_c;
+	REAL4 old_z;
+	// REAL4 sum_z;
 
 	// Doubles (as in OpenCL)
-	cl_float pos_neg;
+	REAL pos_neg;
 
-	cl_float r;
-	cl_float DE;
-	cl_float DE0;
-	cl_float dist;
-	cl_float pseudoKleinianDE;
+	REAL r;
+	REAL DE;
+	REAL DE0;
+	REAL dist;
+	REAL pseudoKleinianDE;
 
-	cl_float actualScale;
-	cl_float actualScaleA;
+	REAL actualScale;
+	REAL actualScaleA;
 
-	cl_float color;
-	cl_float colorHybrid;
+	REAL color;
+	REAL colorHybrid;
 
-	cl_float temp1000;
+	REAL temp1000;
 
 	// Int (last, as in OpenCL)
 	cl_int i;
 } sExtendedAuxCl;
 
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
-	cl_float3 factor;
-	cl_float4 factor4D;
-	cl_float4 difs0000;
-	cl_float factorR;
-	cl_float factorSp1;
-	cl_float factorSp2;
-	cl_float difs0;
-	cl_float difs1;
+	REAL3 factor;
+	REAL4 factor4D;
+	REAL4 difs0000;
+	REAL factorR;
+	REAL factorSp1;
+	REAL factorSp2;
+	REAL difs0;
+	REAL difs1;
 	cl_int auxColorEnabled;
 	cl_int auxColorEnabledA;
 	cl_int auxColorEnabledFalse;
@@ -135,17 +135,17 @@ typedef struct ALIGN16
 	cl_int int2;
 } sFoldColorCl;
 
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
 	// Vectors (as in OpenCL)
-	cl_float3 Nv_tet[4];
-	cl_float3 Nv_cube[6];
-	cl_float3 Nv_oct[8];
-	cl_float3 Nv_oct_cube[14];
-	cl_float3 Nv_dodeca[12];
-	cl_float3 Nv_icosa[20];
-	cl_float3 Nv_box6[8];
-	cl_float3 Nv_box5[7];
+	REAL3 Nv_tet[4];
+	REAL3 Nv_cube[6];
+	REAL3 Nv_oct[8];
+	REAL3 Nv_oct_cube[14];
+	REAL3 Nv_dodeca[12];
+	REAL3 Nv_icosa[20];
+	REAL3 Nv_box6[8];
+	REAL3 Nv_box5[7];
 
 	// Ints (as in OpenCL)
 	cl_int sides_tet;
@@ -161,22 +161,22 @@ typedef struct ALIGN16
 	enumGeneralizedFoldBoxTypeCl type;
 } sFractalGeneralizedFoldBoxCl;
 
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
 	// Matrices and vectors first (as in OpenCL): MSVC aligns cl_float3/cl_float4 to 4 bytes
 	// only, so they must start at a multiple of 16 for the host and device layouts to match
 	matrix33 mainRot;
 	matrix33 rot[IFS_VECTOR_COUNTCl];
-	cl_float4 direction[IFS_VECTOR_COUNTCl];
-	cl_float3 edge;
-	cl_float4 offset;
-	cl_float3 rotations[IFS_VECTOR_COUNTCl];
-	cl_float3 rotation;
+	REAL4 direction[IFS_VECTOR_COUNTCl];
+	REAL3 edge;
+	REAL4 offset;
+	REAL3 rotations[IFS_VECTOR_COUNTCl];
+	REAL3 rotation;
 
 	// Doubles (as in OpenCL)
-	cl_float distance[IFS_VECTOR_COUNTCl];
-	cl_float intensity[IFS_VECTOR_COUNTCl];
-	cl_float scale;
+	REAL distance[IFS_VECTOR_COUNTCl];
+	REAL intensity[IFS_VECTOR_COUNTCl];
+	REAL scale;
 
 	// Bools (as in OpenCL)
 	cl_int absX;
@@ -188,16 +188,16 @@ typedef struct ALIGN16
 	cl_int edgeEnabled;
 } sFractalIFSCl;
 
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
-	cl_float fold;
-	cl_float minR;
-	cl_float scaleVary;
-	cl_float wadd;
-	cl_float rPower;
+	REAL fold;
+	REAL minR;
+	REAL scaleVary;
+	REAL wadd;
+	REAL rPower;
 } sFractalMandelboxVary4DCl;
 
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
 	// Nested struct (as in OpenCL)
 	sFoldColorCl color;
@@ -208,52 +208,52 @@ typedef struct ALIGN16
 	matrix33 rotinv[MANDELBOX_FOLDSCl][3];
 
 	// Vectors (as in OpenCL)
-	cl_float3 rotationMain;
-	cl_float3 rotation[MANDELBOX_FOLDSCl][3];
+	REAL3 rotationMain;
+	REAL3 rotation[MANDELBOX_FOLDSCl][3];
 
 	// Vector (as in OpenCL)
-	cl_float4 offset;
+	REAL4 offset;
 
 	// Doubles (as in OpenCL)
-	cl_float scale;
-	cl_float foldingLimit;
-	cl_float foldingValue;
-	cl_float foldingSphericalMin;
-	cl_float foldingSphericalFixed;
-	cl_float sharpness;
-	cl_float solid;
-	cl_float melt;
+	REAL scale;
+	REAL foldingLimit;
+	REAL foldingValue;
+	REAL foldingSphericalMin;
+	REAL foldingSphericalFixed;
+	REAL sharpness;
+	REAL solid;
+	REAL melt;
 
-	cl_float fR2;
-	cl_float mR2;
-	cl_float mboxFactor1;
+	REAL fR2;
+	REAL mR2;
+	REAL mboxFactor1;
 
 	// Bools (as in OpenCL)
 	cl_int rotationsEnabled;
 	cl_int mainRotationEnabled;
 } sFractalMandelboxCl;
 
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
-	cl_float zFactor;
-	cl_float foldFactor;
+	REAL zFactor;
+	REAL foldFactor;
 } sFractalBoxFoldBulbPow2Cl;
 
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
-	cl_float power;
-	cl_float alphaAngleOffset;
-	cl_float betaAngleOffset;
-	cl_float gammaAngleOffset;
-	cl_float degree;
+	REAL power;
+	REAL alphaAngleOffset;
+	REAL betaAngleOffset;
+	REAL gammaAngleOffset;
+	REAL degree;
 } sFractalMandelbulbCl;
 
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
-	cl_float cadd;
+	REAL cadd;
 } sFractalAexionCl;
 
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
 	cl_int preabsx;
 	cl_int preabsy;
@@ -264,20 +264,20 @@ typedef struct ALIGN16
 	cl_int posz;
 } sFractalBuffaloCl;
 
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
-	cl_float ringRadius;
-	cl_float ringThickness;
-	cl_float factor;
-	cl_float number;
+	REAL ringRadius;
+	REAL ringThickness;
+	REAL factor;
+	REAL number;
 } sFractalDonutCl;
 
 //----------------------------------------------------------
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
-	cl_float frequency;
-	cl_float amplitude;
-	cl_float rhoMul;
+	REAL frequency;
+	REAL amplitude;
+	REAL rhoMul;
 } sFractalPlatonicSolidCl;
 
 // mandelbulb multi
@@ -302,7 +302,7 @@ typedef enum
 	multi_OrderOfXYZCl_zxy,
 	multi_OrderOfXYZCl_zyx
 } enumMulti_OrderOfXYZCl;
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
 	enumMulti_acosOrAsinCl acosOrAsin;
 	enumMulti_acosOrAsinCl acosOrAsinA;
@@ -336,7 +336,7 @@ typedef enum
 	multi_OrderOfZYXCl_xzy,
 	multi_OrderOfZYXCl_xyz
 } enumMulti_OrderOfZYXCl;
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
 	enumMulti_asinOrAcosCl asinOrAcos;
 	enumMulti_atan2OrAtanCl atan2OrAtan;
@@ -352,7 +352,7 @@ typedef enum
 	multi_orderOfFoldsCl_type4,
 	multi_orderOfFoldsCl_type5
 } enumMulti_orderOfFoldsCl;
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
 	enumMulti_orderOfFoldsCl orderOfFolds1;
 	enumMulti_orderOfFoldsCl orderOfFolds2;
@@ -368,7 +368,7 @@ typedef enum
 	multi_orderOf3FoldsCl_type2,
 	multi_orderOf3FoldsCl_type3
 } enumMulti_orderOf3FoldsCl;
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
 	enumMulti_orderOf3FoldsCl orderOf3Folds1;
 	enumMulti_orderOf3FoldsCl orderOf3Folds2;
@@ -385,7 +385,7 @@ typedef enum
 	multi_orderOfTransfCl_typeT4,
 	multi_orderOfTransfCl_typeT5b,
 } enumMulti_orderOfTransfCl;
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
 	enumMulti_orderOfTransfCl orderOfTransf1;
 	enumMulti_orderOfTransfCl orderOfTransf2;
@@ -401,7 +401,7 @@ typedef enum
 	multi_combo3Cl_type2,
 	multi_combo3Cl_type3,
 } enumMulti_combo3Cl;
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
 	enumMulti_combo3Cl combo3;
 } sFractalCombo3Cl;
@@ -414,7 +414,7 @@ typedef enum
 	multi_combo4Cl_type3,
 	multi_combo4Cl_type4,
 } enumMulti_combo4Cl;
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
 	enumMulti_combo4Cl combo4;
 } sFractalCombo4Cl;
@@ -428,7 +428,7 @@ typedef enum
 	multi_combo5Cl_type4,
 	multi_combo5Cl_type5,
 } enumMulti_combo5Cl;
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
 	enumMulti_combo5Cl combo5;
 } sFractalCombo5Cl;
@@ -443,7 +443,7 @@ typedef enum
 	multi_combo6Cl_type5,
 	multi_combo6Cl_type6,
 } enumMulti_combo6Cl;
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
 	enumMulti_combo6Cl combo6;
 } sFractalCombo6Cl;
@@ -460,7 +460,7 @@ typedef enum
 	comboCl_mode6,
 	comboCl_mode7,
 } enumComboCl;
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
 	enumComboCl modeA;
 	//		combo modeB;
@@ -468,20 +468,20 @@ typedef struct ALIGN16
 } sFractalComboCl;
 
 // for surfbox types
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
 	// Vectors first (as in OpenCL), see sFractalIFSCl
-	cl_float4 offset1A111;
-	cl_float4 offset1B111;
-	cl_float4 offset2A111;
-	cl_float4 offset2B111;
-	cl_float4 offset3A111;
-	cl_float4 offset3B111;
-	cl_float4 offset1A222;
-	cl_float4 offset1B222;
+	REAL4 offset1A111;
+	REAL4 offset1B111;
+	REAL4 offset2A111;
+	REAL4 offset2B111;
+	REAL4 offset3A111;
+	REAL4 offset3B111;
+	REAL4 offset1A222;
+	REAL4 offset1B222;
 
 	// Double (as in OpenCL)
-	cl_float scale1Z1;
+	REAL scale1Z1;
 
 	// Bools (as in OpenCL)
 	cl_int enabledX1;
@@ -502,21 +502,21 @@ typedef struct ALIGN16
 } sFractalSurfBoxCl;
 
 // for curvilinear
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
 	// Doubles (as in OpenCL)
-	cl_float para00;
-	cl_float paraA0;
-	cl_float paraB0;
-	cl_float paraC0;
-	cl_float parabOffset0;
-	cl_float para0;
-	cl_float paraA;
-	cl_float paraB;
-	cl_float paraC;
-	cl_float parabOffset;
-	cl_float parabSlope;
-	cl_float parabScale;
+	REAL para00;
+	REAL paraA0;
+	REAL paraB0;
+	REAL paraC0;
+	REAL parabOffset0;
+	REAL para0;
+	REAL paraA;
+	REAL paraB;
+	REAL paraC;
+	REAL parabOffset;
+	REAL parabSlope;
+	REAL parabScale;
 
 	// Bools (as in OpenCL)
 	cl_int enabledLinear;
@@ -530,112 +530,112 @@ typedef struct ALIGN16
 	cl_int iterC;
 } sFractalCparaCl;
 
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
 	cl_int enabled;
 	cl_int enabledFalse;
-	cl_float scale1;
-	cl_float tweak005;
-	cl_float offset0;
-	cl_float offset1;
-	cl_float offset2;
+	REAL scale1;
+	REAL tweak005;
+	REAL offset0;
+	REAL offset1;
+	REAL offset2;
 	cl_int startIterationsA;
 	cl_int stopIterationsA;
 } sFractalAnalyticDECl;
 
 // common parameters for transforming formulas
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
-	// cl_float4 (as in OpenCL)
-	cl_float4 additionConstant0555;
-	cl_float4 additionConstant0777;
-	cl_float4 additionConstant000;
-	cl_float4 additionConstantA000;
-	cl_float4 additionConstantP000;
-	cl_float4 additionConstant111;
-	cl_float4 additionConstantA111;
-	cl_float4 additionConstant222;
-	cl_float4 additionConstantNeg100;
+	// REAL4 (as in OpenCL)
+	REAL4 additionConstant0555;
+	REAL4 additionConstant0777;
+	REAL4 additionConstant000;
+	REAL4 additionConstantA000;
+	REAL4 additionConstantP000;
+	REAL4 additionConstant111;
+	REAL4 additionConstantA111;
+	REAL4 additionConstant222;
+	REAL4 additionConstantNeg100;
 
-	// cl_float4 (as in OpenCL)
-	cl_float4 constantMultiplier000;
-	cl_float4 constantMultiplier001;
-	cl_float4 constantMultiplier010;
-	cl_float4 constantMultiplier100;
-	cl_float4 constantMultiplierA100;
-	cl_float4 constantMultiplier111;
-	cl_float4 constantMultiplierA111;
-	cl_float4 constantMultiplierB111;
-	cl_float4 constantMultiplierC111;
-	cl_float4 constantMultiplier121;
-	cl_float4 constantMultiplier122;
-	cl_float4 constantMultiplier221;
-	cl_float4 constantMultiplier222;
-	cl_float4 constantMultiplier441;
+	// REAL4 (as in OpenCL)
+	REAL4 constantMultiplier000;
+	REAL4 constantMultiplier001;
+	REAL4 constantMultiplier010;
+	REAL4 constantMultiplier100;
+	REAL4 constantMultiplierA100;
+	REAL4 constantMultiplier111;
+	REAL4 constantMultiplierA111;
+	REAL4 constantMultiplierB111;
+	REAL4 constantMultiplierC111;
+	REAL4 constantMultiplier121;
+	REAL4 constantMultiplier122;
+	REAL4 constantMultiplier221;
+	REAL4 constantMultiplier222;
+	REAL4 constantMultiplier441;
 
-	// cl_float4 (as in OpenCL)
-	cl_float4 juliaC;
-	cl_float4 offset000;
-	cl_float4 offsetA000;
-	cl_float4 offsetF000;
-	cl_float4 offset001;
-	cl_float4 offset002;
-	cl_float4 offset010;
-	cl_float4 offset100;
-	cl_float4 offset101;
-	cl_float4 offset110;
-	cl_float4 offset1105;
-	cl_float4 offset111;
-	cl_float4 offsetA111;
-	cl_float4 offsetB111;
-	cl_float4 offsetC111;
-	cl_float4 offset200;
-	cl_float4 offsetA200;
-	cl_float4 offset222;
-	cl_float4 offsetA222;
-	cl_float4 offset333;
+	// REAL4 (as in OpenCL)
+	REAL4 juliaC;
+	REAL4 offset000;
+	REAL4 offsetA000;
+	REAL4 offsetF000;
+	REAL4 offset001;
+	REAL4 offset002;
+	REAL4 offset010;
+	REAL4 offset100;
+	REAL4 offset101;
+	REAL4 offset110;
+	REAL4 offset1105;
+	REAL4 offset111;
+	REAL4 offsetA111;
+	REAL4 offsetB111;
+	REAL4 offsetC111;
+	REAL4 offset200;
+	REAL4 offsetA200;
+	REAL4 offset222;
+	REAL4 offsetA222;
+	REAL4 offset333;
 
-	// cl_float4 (as in OpenCL)
-	cl_float4 power025;
-	cl_float4 power8;
-	cl_float4 vec111;
+	// REAL4 (as in OpenCL)
+	REAL4 power025;
+	REAL4 power8;
+	REAL4 vec111;
 
-	// cl_float3 (as in OpenCL)
-	cl_float3 rotation;
-	cl_float3 rotation2;
-	cl_float3 rotationXYZ;
-	cl_float3 rotation2XYZ;
-	cl_float3 rotationVary;
-	cl_float3 rotation44a;
-	cl_float3 rotation44b;
+	// REAL3 (as in OpenCL)
+	REAL3 rotation;
+	REAL3 rotation2;
+	REAL3 rotationXYZ;
+	REAL3 rotation2XYZ;
+	REAL3 rotationVary;
+	REAL3 rotation44a;
+	REAL3 rotation44b;
 
-	// cl_float4 (as in OpenCL)
-	cl_float4 scaleP222;
-	cl_float4 scale3D000;
-	cl_float4 scale3D111;
-	cl_float4 scale3D222;
-	cl_float4 scale3Da222;
-	cl_float4 scale3Db222;
-	cl_float4 scale3Dc222;
-	cl_float4 scale3Dd222;
-	cl_float4 scale3D333;
-	cl_float4 scale3D444;
+	// REAL4 (as in OpenCL)
+	REAL4 scaleP222;
+	REAL4 scale3D000;
+	REAL4 scale3D111;
+	REAL4 scale3D222;
+	REAL4 scale3Da222;
+	REAL4 scale3Db222;
+	REAL4 scale3Dc222;
+	REAL4 scale3Dd222;
+	REAL4 scale3D333;
+	REAL4 scale3D444;
 
-	// cl_float4 (as in OpenCL)
-	cl_float4 additionConstant0000;
-	cl_float4 offset0000;
-	cl_float4 offsetA0000;
-	cl_float4 offsetB0000;
-	cl_float4 offsetp5555;
-	cl_float4 offset1111;
-	cl_float4 offsetA1111;
-	cl_float4 offsetB1111;
-	cl_float4 offsetNeg1111;
-	cl_float4 offset2222;
-	cl_float4 additionConstant111d5;
-	cl_float4 constantMultiplier1220;
-	cl_float4 scale0000;
-	cl_float4 scale1111;
+	// REAL4 (as in OpenCL)
+	REAL4 additionConstant0000;
+	REAL4 offset0000;
+	REAL4 offsetA0000;
+	REAL4 offsetB0000;
+	REAL4 offsetp5555;
+	REAL4 offset1111;
+	REAL4 offsetA1111;
+	REAL4 offsetB1111;
+	REAL4 offsetNeg1111;
+	REAL4 offset2222;
+	REAL4 additionConstant111d5;
+	REAL4 constantMultiplier1220;
+	REAL4 scale0000;
+	REAL4 scale1111;
 
 	// matrix33 (as in OpenCL)
 	matrix33 rotationMatrix;
@@ -643,109 +643,109 @@ typedef struct ALIGN16
 	matrix33 rotationMatrixXYZ;
 	matrix33 rotationMatrix2XYZ;
 	matrix33 rotationMatrixVary;
-	// matrix44 rotationMatrix44;
+	matrix44 rotationMatrix44;
 
 	// Doubles (as in OpenCL)
-	cl_float angle0;
-	cl_float angleDegA;
-	cl_float angleDegB;
-	cl_float angleDegC;
-	cl_float cosA;
-	cl_float cosB;
-	cl_float cosC;
-	cl_float sinA;
-	cl_float sinB;
-	cl_float sinC;
-	cl_float angle45;
-	cl_float angle72;
-	cl_float alphaAngleOffset;
-	cl_float betaAngleOffset;
-	cl_float foldingValue;
-	cl_float foldingLimit;
-	cl_float invert0;
-	cl_float invert1;
-	cl_float offset;
-	cl_float offset0;
-	cl_float offsetA0;
-	cl_float offsetB0;
-	cl_float offsetC0;
-	cl_float offsetD0;
-	cl_float offsetE0;
-	cl_float offsetF0;
-	cl_float offsetR0;
-	cl_float offset0005;
-	cl_float offsetp01;
-	cl_float offsetAp01;
-	cl_float offsetBp01;
-	cl_float offsetp05;
-	cl_float offset01;
-	cl_float offsetp1;
-	cl_float offset02;
-	cl_float offset05;
-	cl_float offsetA05;
-	cl_float offsetB05;
-	cl_float offset1;
-	cl_float offsetA1;
-	cl_float offsetR1;
-	cl_float offsetT1;
-	cl_float offset105;
-	cl_float offset2;
-	cl_float offsetA2;
-	cl_float offsetE2;
-	cl_float offsetF2;
-	cl_float offsetR2;
-	cl_float offset3;
-	cl_float offset4;
-	cl_float multiplication;
-	cl_float minR0;
-	cl_float minR05;
-	cl_float minR06;
-	cl_float minR2p25;
-	cl_float maxR2d1;
-	cl_float maxMinR0factor;
-	cl_float maxMinR2factor;
-	cl_float radius1;
-	cl_float scaleNeg1;
-	cl_float scale;
-	cl_float scale0;
-	cl_float scaleA0;
-	cl_float scaleB0;
-	cl_float scaleC0;
-	cl_float scale025;
-	cl_float scale05;
-	cl_float scale08;
-	cl_float scale1;
-	cl_float scaleA1;
-	cl_float scaleB1;
-	cl_float scaleC1;
-	cl_float scaleD1;
-	cl_float scaleE1;
-	cl_float scaleF1;
-	cl_float scaleG1;
-	cl_float scale1p1;
-	cl_float scale015;
-	cl_float scale2;
-	cl_float scaleA2;
-	cl_float scale3;
-	cl_float scaleA3;
-	cl_float scaleB3;
-	cl_float scale4;
-	cl_float scale5;
-	cl_float scale6;
-	cl_float scale8;
-	cl_float scale16;
-	cl_float scale25;
-	cl_float scaleMain2;
-	cl_float scaleVary0;
+	REAL angle0;
+	REAL angleDegA;
+	REAL angleDegB;
+	REAL angleDegC;
+	REAL cosA;
+	REAL cosB;
+	REAL cosC;
+	REAL sinA;
+	REAL sinB;
+	REAL sinC;
+	REAL angle45;
+	REAL angle72;
+	REAL alphaAngleOffset;
+	REAL betaAngleOffset;
+	REAL foldingValue;
+	REAL foldingLimit;
+	REAL invert0;
+	REAL invert1;
+	REAL offset;
+	REAL offset0;
+	REAL offsetA0;
+	REAL offsetB0;
+	REAL offsetC0;
+	REAL offsetD0;
+	REAL offsetE0;
+	REAL offsetF0;
+	REAL offsetR0;
+	REAL offset0005;
+	REAL offsetp01;
+	REAL offsetAp01;
+	REAL offsetBp01;
+	REAL offsetp05;
+	REAL offset01;
+	REAL offsetp1;
+	REAL offset02;
+	REAL offset05;
+	REAL offsetA05;
+	REAL offsetB05;
+	REAL offset1;
+	REAL offsetA1;
+	REAL offsetR1;
+	REAL offsetT1;
+	REAL offset105;
+	REAL offset2;
+	REAL offsetA2;
+	REAL offsetE2;
+	REAL offsetF2;
+	REAL offsetR2;
+	REAL offset3;
+	REAL offset4;
+	REAL multiplication;
+	REAL minR0;
+	REAL minR05;
+	REAL minR06;
+	REAL minR2p25;
+	REAL maxR2d1;
+	REAL maxMinR0factor;
+	REAL maxMinR2factor;
+	REAL radius1;
+	REAL scaleNeg1;
+	REAL scale;
+	REAL scale0;
+	REAL scaleA0;
+	REAL scaleB0;
+	REAL scaleC0;
+	REAL scale025;
+	REAL scale05;
+	REAL scale08;
+	REAL scale1;
+	REAL scaleA1;
+	REAL scaleB1;
+	REAL scaleC1;
+	REAL scaleD1;
+	REAL scaleE1;
+	REAL scaleF1;
+	REAL scaleG1;
+	REAL scale1p1;
+	REAL scale015;
+	REAL scale2;
+	REAL scaleA2;
+	REAL scale3;
+	REAL scaleA3;
+	REAL scaleB3;
+	REAL scale4;
+	REAL scale5;
+	REAL scale6;
+	REAL scale8;
+	REAL scale16;
+	REAL scale25;
+	REAL scaleMain2;
+	REAL scaleVary0;
 
-	cl_float pwr05;
-	cl_float pwr4;
-	cl_float pwr8;
-	cl_float pwr8a;
-	cl_float sqtR;
-	cl_float mboxFactor1;
-	cl_float inv0;
-	cl_float inv1;
+	REAL pwr05;
+	REAL pwr4;
+	REAL pwr8;
+	REAL pwr8a;
+	REAL sqtR;
+	REAL mboxFactor1;
+	REAL inv0;
+	REAL inv1;
 
 	// Ints (as in OpenCL)
 	cl_int startIterations;
@@ -905,7 +905,7 @@ typedef struct ALIGN16
 	// cl_int functionEnabledTempFalse;
 } sFractalTransformCommonCl;
 
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
 
 	// Sub-structs (as in OpenCL)
@@ -936,12 +936,12 @@ typedef struct ALIGN16
 	sFractalCombo6Cl combo6;
 
 	// Vectors (as in OpenCL)
-	cl_float3 juliaConstant;
-	cl_float3 constantMultiplier;
+	REAL3 juliaConstant;
+	REAL3 constantMultiplier;
 
 	// Double (as in OpenCL)
-	cl_float formulaWeight;
-	cl_float initialWAxis;
+	REAL formulaWeight;
+	REAL initialWAxis;
 
 	// Ints (as in OpenCL)
 	cl_int formula;
@@ -954,14 +954,2272 @@ typedef struct ALIGN16
 	cl_int formulaMaxiter;
 
 #ifdef USE_OPENCL
-//	cl_float customParameters[15];
-//	cl_float deltaDEStep;
+//	REAL customParameters[15];
+//	REAL deltaDEStep;
 //	char customOCLFormulaName[100];
 //	cl_int customOCLFormulaDEMode;
 #endif
 } sFractalCl;
 
 #ifndef OPENCL_KERNEL_CODE
+typedef struct ALIGN_DOUBLE
+{
+	cl_double4 c;
+	cl_double4 const_c;
+	cl_double4 old_z;
+	cl_double pos_neg;
+	cl_double r;
+	cl_double DE;
+	cl_double DE0;
+	cl_double dist;
+	cl_double pseudoKleinianDE;
+	cl_double actualScale;
+	cl_double actualScaleA;
+	cl_double color;
+	cl_double colorHybrid;
+	cl_double temp1000;
+	cl_int i;
+} sExtendedAuxClD;
+
+inline sExtendedAuxClD clCopySExtendedAuxClD(const sExtendedAux &source)
+{
+	sExtendedAuxClD target;
+	target.c = toClDouble4(source.c);
+	target.const_c = toClDouble4(source.const_c);
+	target.old_z = toClDouble4(source.old_z);
+	target.pos_neg = source.pos_neg;
+	target.r = source.r;
+	target.DE = source.DE;
+	target.DE0 = source.DE0;
+	target.dist = source.dist;
+	target.pseudoKleinianDE = source.pseudoKleinianDE;
+	target.actualScale = source.actualScale;
+	target.actualScaleA = source.actualScaleA;
+	target.color = source.color;
+	target.colorHybrid = source.colorHybrid;
+	target.temp1000 = source.temp1000;
+	target.i = source.i;
+	return target;
+}
+
+inline sExtendedAuxClD clPromoteSExtendedAuxClD(const sExtendedAuxCl &source)
+{
+	sExtendedAuxClD target;
+	target.c = toClDouble4(source.c);
+	target.const_c = toClDouble4(source.const_c);
+	target.old_z = toClDouble4(source.old_z);
+	target.pos_neg = source.pos_neg;
+	target.r = source.r;
+	target.DE = source.DE;
+	target.DE0 = source.DE0;
+	target.dist = source.dist;
+	target.pseudoKleinianDE = source.pseudoKleinianDE;
+	target.actualScale = source.actualScale;
+	target.actualScaleA = source.actualScaleA;
+	target.color = source.color;
+	target.colorHybrid = source.colorHybrid;
+	target.temp1000 = source.temp1000;
+	target.i = source.i;
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	cl_double3 factor;
+	cl_double4 factor4D;
+	cl_double4 difs0000;
+	cl_double factorR;
+	cl_double factorSp1;
+	cl_double factorSp2;
+	cl_double difs0;
+	cl_double difs1;
+	cl_int auxColorEnabled;
+	cl_int auxColorEnabledA;
+	cl_int auxColorEnabledFalse;
+	cl_int auxColorEnabledAFalse;
+	cl_int auxColorEnabledBFalse;
+	cl_int startIterationsA;
+	cl_int stopIterationsA;
+	cl_int startIterationsB;
+	cl_int stopIterationsB;
+	cl_int int0;
+	cl_int int2;
+} sFoldColorClD;
+
+inline sFoldColorClD clCopySFoldColorClD(const sFoldColor &source)
+{
+	sFoldColorClD target;
+	target.factor = toClDouble3(source.factor);
+	target.factor4D = toClDouble4(source.factor4D);
+	target.difs0000 = toClDouble4(source.difs0000);
+	target.factorR = source.factorR;
+	target.factorSp1 = source.factorSp1;
+	target.factorSp2 = source.factorSp2;
+	target.difs0 = source.difs0;
+	target.difs1 = source.difs1;
+	target.auxColorEnabled = source.auxColorEnabled;
+	target.auxColorEnabledA = source.auxColorEnabledA;
+	target.auxColorEnabledFalse = source.auxColorEnabledFalse;
+	target.auxColorEnabledAFalse = source.auxColorEnabledAFalse;
+	target.auxColorEnabledBFalse = source.auxColorEnabledBFalse;
+	target.startIterationsA = source.startIterationsA;
+	target.stopIterationsA = source.stopIterationsA;
+	target.startIterationsB = source.startIterationsB;
+	target.stopIterationsB = source.stopIterationsB;
+	target.int0 = source.int0;
+	target.int2 = source.int2;
+	return target;
+}
+
+inline sFoldColorClD clPromoteSFoldColorClD(const sFoldColorCl &source)
+{
+	sFoldColorClD target;
+	target.factor = toClDouble3(source.factor);
+	target.factor4D = toClDouble4(source.factor4D);
+	target.difs0000 = toClDouble4(source.difs0000);
+	target.factorR = source.factorR;
+	target.factorSp1 = source.factorSp1;
+	target.factorSp2 = source.factorSp2;
+	target.difs0 = source.difs0;
+	target.difs1 = source.difs1;
+	target.auxColorEnabled = source.auxColorEnabled;
+	target.auxColorEnabledA = source.auxColorEnabledA;
+	target.auxColorEnabledFalse = source.auxColorEnabledFalse;
+	target.auxColorEnabledAFalse = source.auxColorEnabledAFalse;
+	target.auxColorEnabledBFalse = source.auxColorEnabledBFalse;
+	target.startIterationsA = source.startIterationsA;
+	target.stopIterationsA = source.stopIterationsA;
+	target.startIterationsB = source.startIterationsB;
+	target.stopIterationsB = source.stopIterationsB;
+	target.int0 = source.int0;
+	target.int2 = source.int2;
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	cl_double3 Nv_tet[4];
+	cl_double3 Nv_cube[6];
+	cl_double3 Nv_oct[8];
+	cl_double3 Nv_oct_cube[14];
+	cl_double3 Nv_dodeca[12];
+	cl_double3 Nv_icosa[20];
+	cl_double3 Nv_box6[8];
+	cl_double3 Nv_box5[7];
+	cl_int sides_tet;
+	cl_int sides_cube;
+	cl_int sides_oct;
+	cl_int sides_oct_cube;
+	cl_int sides_dodeca;
+	cl_int sides_icosa;
+	cl_int sides_box6;
+	cl_int sides_box5;
+	enumGeneralizedFoldBoxTypeCl type;
+} sFractalGeneralizedFoldBoxClD;
+
+inline sFractalGeneralizedFoldBoxClD clCopySFractalGeneralizedFoldBoxClD(
+	const sFractalGeneralizedFoldBox &source)
+{
+	sFractalGeneralizedFoldBoxClD target;
+	for (int i = 0; i < 4; i++)
+	{
+		target.Nv_tet[i] = toClDouble3(source.Nv_tet[i]);
+	}
+	for (int i = 0; i < 6; i++)
+	{
+		target.Nv_cube[i] = toClDouble3(source.Nv_cube[i]);
+	}
+	for (int i = 0; i < 8; i++)
+	{
+		target.Nv_oct[i] = toClDouble3(source.Nv_oct[i]);
+	}
+	for (int i = 0; i < 14; i++)
+	{
+		target.Nv_oct_cube[i] = toClDouble3(source.Nv_oct_cube[i]);
+	}
+	for (int i = 0; i < 12; i++)
+	{
+		target.Nv_dodeca[i] = toClDouble3(source.Nv_dodeca[i]);
+	}
+	for (int i = 0; i < 20; i++)
+	{
+		target.Nv_icosa[i] = toClDouble3(source.Nv_icosa[i]);
+	}
+	for (int i = 0; i < 8; i++)
+	{
+		target.Nv_box6[i] = toClDouble3(source.Nv_box6[i]);
+	}
+	for (int i = 0; i < 7; i++)
+	{
+		target.Nv_box5[i] = toClDouble3(source.Nv_box5[i]);
+	}
+	target.sides_tet = source.sides_tet;
+	target.sides_cube = source.sides_cube;
+	target.sides_oct = source.sides_oct;
+	target.sides_oct_cube = source.sides_oct_cube;
+	target.sides_dodeca = source.sides_dodeca;
+	target.sides_icosa = source.sides_icosa;
+	target.sides_box6 = source.sides_box6;
+	target.sides_box5 = source.sides_box5;
+	target.type = static_cast<enumGeneralizedFoldBoxTypeCl>(source.type);
+	return target;
+}
+
+inline sFractalGeneralizedFoldBoxClD clPromoteSFractalGeneralizedFoldBoxClD(
+	const sFractalGeneralizedFoldBoxCl &source)
+{
+	sFractalGeneralizedFoldBoxClD target;
+	for (int i = 0; i < 4; i++)
+	{
+		target.Nv_tet[i] = toClDouble3(source.Nv_tet[i]);
+	}
+	for (int i = 0; i < 6; i++)
+	{
+		target.Nv_cube[i] = toClDouble3(source.Nv_cube[i]);
+	}
+	for (int i = 0; i < 8; i++)
+	{
+		target.Nv_oct[i] = toClDouble3(source.Nv_oct[i]);
+	}
+	for (int i = 0; i < 14; i++)
+	{
+		target.Nv_oct_cube[i] = toClDouble3(source.Nv_oct_cube[i]);
+	}
+	for (int i = 0; i < 12; i++)
+	{
+		target.Nv_dodeca[i] = toClDouble3(source.Nv_dodeca[i]);
+	}
+	for (int i = 0; i < 20; i++)
+	{
+		target.Nv_icosa[i] = toClDouble3(source.Nv_icosa[i]);
+	}
+	for (int i = 0; i < 8; i++)
+	{
+		target.Nv_box6[i] = toClDouble3(source.Nv_box6[i]);
+	}
+	for (int i = 0; i < 7; i++)
+	{
+		target.Nv_box5[i] = toClDouble3(source.Nv_box5[i]);
+	}
+	target.sides_tet = source.sides_tet;
+	target.sides_cube = source.sides_cube;
+	target.sides_oct = source.sides_oct;
+	target.sides_oct_cube = source.sides_oct_cube;
+	target.sides_dodeca = source.sides_dodeca;
+	target.sides_icosa = source.sides_icosa;
+	target.sides_box6 = source.sides_box6;
+	target.sides_box5 = source.sides_box5;
+	target.type = static_cast<enumGeneralizedFoldBoxTypeCl>(source.type);
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	matrix33D mainRot;
+	matrix33D rot[IFS_VECTOR_COUNTCl];
+	cl_double4 direction[IFS_VECTOR_COUNTCl];
+	cl_double3 edge;
+	cl_double4 offset;
+	cl_double3 rotations[IFS_VECTOR_COUNTCl];
+	cl_double3 rotation;
+	cl_double distance[IFS_VECTOR_COUNTCl];
+	cl_double intensity[IFS_VECTOR_COUNTCl];
+	cl_double scale;
+	cl_int absX;
+	cl_int absY;
+	cl_int absZ;
+	cl_int enabled[IFS_VECTOR_COUNTCl];
+	cl_int mengerSpongeMode;
+	cl_int rotationEnabled;
+	cl_int edgeEnabled;
+} sFractalIFSClD;
+
+inline sFractalIFSClD clCopySFractalIFSClD(const sFractalIFS &source)
+{
+	sFractalIFSClD target;
+	target.mainRot = toClMatrix33D(source.mainRot);
+	for (int i = 0; i < IFS_VECTOR_COUNTCl; i++)
+	{
+		target.rot[i] = toClMatrix33D(source.rot[i]);
+	}
+	for (int i = 0; i < IFS_VECTOR_COUNTCl; i++)
+	{
+		target.direction[i] = toClDouble4(source.direction[i]);
+	}
+	target.edge = toClDouble3(source.edge);
+	target.offset = toClDouble4(source.offset);
+	for (int i = 0; i < IFS_VECTOR_COUNTCl; i++)
+	{
+		target.rotations[i] = toClDouble3(source.rotations[i]);
+	}
+	target.rotation = toClDouble3(source.rotation);
+	for (int i = 0; i < IFS_VECTOR_COUNTCl; i++)
+	{
+		target.distance[i] = source.distance[i];
+	}
+	for (int i = 0; i < IFS_VECTOR_COUNTCl; i++)
+	{
+		target.intensity[i] = source.intensity[i];
+	}
+	target.scale = source.scale;
+	target.absX = source.absX;
+	target.absY = source.absY;
+	target.absZ = source.absZ;
+	for (int i = 0; i < IFS_VECTOR_COUNTCl; i++)
+	{
+		target.enabled[i] = source.enabled[i];
+	}
+	target.mengerSpongeMode = source.mengerSpongeMode;
+	target.rotationEnabled = source.rotationEnabled;
+	target.edgeEnabled = source.edgeEnabled;
+	return target;
+}
+
+inline sFractalIFSClD clPromoteSFractalIFSClD(const sFractalIFSCl &source)
+{
+	sFractalIFSClD target;
+	target.mainRot = toClMatrix33D(source.mainRot);
+	for (int i = 0; i < IFS_VECTOR_COUNTCl; i++)
+	{
+		target.rot[i] = toClMatrix33D(source.rot[i]);
+	}
+	for (int i = 0; i < IFS_VECTOR_COUNTCl; i++)
+	{
+		target.direction[i] = toClDouble4(source.direction[i]);
+	}
+	target.edge = toClDouble3(source.edge);
+	target.offset = toClDouble4(source.offset);
+	for (int i = 0; i < IFS_VECTOR_COUNTCl; i++)
+	{
+		target.rotations[i] = toClDouble3(source.rotations[i]);
+	}
+	target.rotation = toClDouble3(source.rotation);
+	for (int i = 0; i < IFS_VECTOR_COUNTCl; i++)
+	{
+		target.distance[i] = source.distance[i];
+	}
+	for (int i = 0; i < IFS_VECTOR_COUNTCl; i++)
+	{
+		target.intensity[i] = source.intensity[i];
+	}
+	target.scale = source.scale;
+	target.absX = source.absX;
+	target.absY = source.absY;
+	target.absZ = source.absZ;
+	for (int i = 0; i < IFS_VECTOR_COUNTCl; i++)
+	{
+		target.enabled[i] = source.enabled[i];
+	}
+	target.mengerSpongeMode = source.mengerSpongeMode;
+	target.rotationEnabled = source.rotationEnabled;
+	target.edgeEnabled = source.edgeEnabled;
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	cl_double fold;
+	cl_double minR;
+	cl_double scaleVary;
+	cl_double wadd;
+	cl_double rPower;
+} sFractalMandelboxVary4DClD;
+
+inline sFractalMandelboxVary4DClD clCopySFractalMandelboxVary4DClD(
+	const sFractalMandelboxVary4D &source)
+{
+	sFractalMandelboxVary4DClD target;
+	target.fold = source.fold;
+	target.minR = source.minR;
+	target.scaleVary = source.scaleVary;
+	target.wadd = source.wadd;
+	target.rPower = source.rPower;
+	return target;
+}
+
+inline sFractalMandelboxVary4DClD clPromoteSFractalMandelboxVary4DClD(
+	const sFractalMandelboxVary4DCl &source)
+{
+	sFractalMandelboxVary4DClD target;
+	target.fold = source.fold;
+	target.minR = source.minR;
+	target.scaleVary = source.scaleVary;
+	target.wadd = source.wadd;
+	target.rPower = source.rPower;
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	sFoldColorClD color;
+	matrix33D mainRot;
+	matrix33D rot[MANDELBOX_FOLDSCl][3];
+	matrix33D rotinv[MANDELBOX_FOLDSCl][3];
+	cl_double3 rotationMain;
+	cl_double3 rotation[MANDELBOX_FOLDSCl][3];
+	cl_double4 offset;
+	cl_double scale;
+	cl_double foldingLimit;
+	cl_double foldingValue;
+	cl_double foldingSphericalMin;
+	cl_double foldingSphericalFixed;
+	cl_double sharpness;
+	cl_double solid;
+	cl_double melt;
+	cl_double fR2;
+	cl_double mR2;
+	cl_double mboxFactor1;
+	cl_int rotationsEnabled;
+	cl_int mainRotationEnabled;
+} sFractalMandelboxClD;
+
+inline sFractalMandelboxClD clCopySFractalMandelboxClD(const sFractalMandelbox &source)
+{
+	sFractalMandelboxClD target;
+	target.color = clCopySFoldColorClD(source.color);
+	target.mainRot = toClMatrix33D(source.mainRot);
+	for (int i = 0; i < MANDELBOX_FOLDSCl; i++)
+	{
+		for (int j = 0; j < 3; j++)
+		{
+			target.rot[i][j] = toClMatrix33D(source.rot[i][j]);
+		}
+	}
+	for (int i = 0; i < MANDELBOX_FOLDSCl; i++)
+	{
+		for (int j = 0; j < 3; j++)
+		{
+			target.rotinv[i][j] = toClMatrix33D(source.rotinv[i][j]);
+		}
+	}
+	target.rotationMain = toClDouble3(source.rotationMain);
+	for (int i = 0; i < MANDELBOX_FOLDSCl; i++)
+	{
+		for (int j = 0; j < 3; j++)
+		{
+			target.rotation[i][j] = toClDouble3(source.rotation[i][j]);
+		}
+	}
+	target.offset = toClDouble4(source.offset);
+	target.scale = source.scale;
+	target.foldingLimit = source.foldingLimit;
+	target.foldingValue = source.foldingValue;
+	target.foldingSphericalMin = source.foldingSphericalMin;
+	target.foldingSphericalFixed = source.foldingSphericalFixed;
+	target.sharpness = source.sharpness;
+	target.solid = source.solid;
+	target.melt = source.melt;
+	target.fR2 = source.fR2;
+	target.mR2 = source.mR2;
+	target.mboxFactor1 = source.mboxFactor1;
+	target.rotationsEnabled = source.rotationsEnabled;
+	target.mainRotationEnabled = source.mainRotationEnabled;
+	return target;
+}
+
+inline sFractalMandelboxClD clPromoteSFractalMandelboxClD(const sFractalMandelboxCl &source)
+{
+	sFractalMandelboxClD target;
+	target.color = clPromoteSFoldColorClD(source.color);
+	target.mainRot = toClMatrix33D(source.mainRot);
+	for (int i = 0; i < MANDELBOX_FOLDSCl; i++)
+	{
+		for (int j = 0; j < 3; j++)
+		{
+			target.rot[i][j] = toClMatrix33D(source.rot[i][j]);
+		}
+	}
+	for (int i = 0; i < MANDELBOX_FOLDSCl; i++)
+	{
+		for (int j = 0; j < 3; j++)
+		{
+			target.rotinv[i][j] = toClMatrix33D(source.rotinv[i][j]);
+		}
+	}
+	target.rotationMain = toClDouble3(source.rotationMain);
+	for (int i = 0; i < MANDELBOX_FOLDSCl; i++)
+	{
+		for (int j = 0; j < 3; j++)
+		{
+			target.rotation[i][j] = toClDouble3(source.rotation[i][j]);
+		}
+	}
+	target.offset = toClDouble4(source.offset);
+	target.scale = source.scale;
+	target.foldingLimit = source.foldingLimit;
+	target.foldingValue = source.foldingValue;
+	target.foldingSphericalMin = source.foldingSphericalMin;
+	target.foldingSphericalFixed = source.foldingSphericalFixed;
+	target.sharpness = source.sharpness;
+	target.solid = source.solid;
+	target.melt = source.melt;
+	target.fR2 = source.fR2;
+	target.mR2 = source.mR2;
+	target.mboxFactor1 = source.mboxFactor1;
+	target.rotationsEnabled = source.rotationsEnabled;
+	target.mainRotationEnabled = source.mainRotationEnabled;
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	cl_double zFactor;
+	cl_double foldFactor;
+} sFractalBoxFoldBulbPow2ClD;
+
+inline sFractalBoxFoldBulbPow2ClD clCopySFractalBoxFoldBulbPow2ClD(
+	const sFractalBoxFoldBulbPow2 &source)
+{
+	sFractalBoxFoldBulbPow2ClD target;
+	target.zFactor = source.zFactor;
+	target.foldFactor = source.foldFactor;
+	return target;
+}
+
+inline sFractalBoxFoldBulbPow2ClD clPromoteSFractalBoxFoldBulbPow2ClD(
+	const sFractalBoxFoldBulbPow2Cl &source)
+{
+	sFractalBoxFoldBulbPow2ClD target;
+	target.zFactor = source.zFactor;
+	target.foldFactor = source.foldFactor;
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	cl_double power;
+	cl_double alphaAngleOffset;
+	cl_double betaAngleOffset;
+	cl_double gammaAngleOffset;
+	cl_double degree;
+} sFractalMandelbulbClD;
+
+inline sFractalMandelbulbClD clCopySFractalMandelbulbClD(const sFractalMandelbulb &source)
+{
+	sFractalMandelbulbClD target;
+	target.power = source.power;
+	target.alphaAngleOffset = source.alphaAngleOffset;
+	target.betaAngleOffset = source.betaAngleOffset;
+	target.gammaAngleOffset = source.gammaAngleOffset;
+	target.degree = source.degree;
+	return target;
+}
+
+inline sFractalMandelbulbClD clPromoteSFractalMandelbulbClD(const sFractalMandelbulbCl &source)
+{
+	sFractalMandelbulbClD target;
+	target.power = source.power;
+	target.alphaAngleOffset = source.alphaAngleOffset;
+	target.betaAngleOffset = source.betaAngleOffset;
+	target.gammaAngleOffset = source.gammaAngleOffset;
+	target.degree = source.degree;
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	cl_double cadd;
+} sFractalAexionClD;
+
+inline sFractalAexionClD clCopySFractalAexionClD(const sFractalAexion &source)
+{
+	sFractalAexionClD target;
+	target.cadd = source.cadd;
+	return target;
+}
+
+inline sFractalAexionClD clPromoteSFractalAexionClD(const sFractalAexionCl &source)
+{
+	sFractalAexionClD target;
+	target.cadd = source.cadd;
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	cl_int preabsx;
+	cl_int preabsy;
+	cl_int preabsz;
+	cl_int absx;
+	cl_int absy;
+	cl_int absz;
+	cl_int posz;
+} sFractalBuffaloClD;
+
+inline sFractalBuffaloClD clCopySFractalBuffaloClD(const sFractalBuffalo &source)
+{
+	sFractalBuffaloClD target;
+	target.preabsx = source.preabsx;
+	target.preabsy = source.preabsy;
+	target.preabsz = source.preabsz;
+	target.absx = source.absx;
+	target.absy = source.absy;
+	target.absz = source.absz;
+	target.posz = source.posz;
+	return target;
+}
+
+inline sFractalBuffaloClD clPromoteSFractalBuffaloClD(const sFractalBuffaloCl &source)
+{
+	sFractalBuffaloClD target;
+	target.preabsx = source.preabsx;
+	target.preabsy = source.preabsy;
+	target.preabsz = source.preabsz;
+	target.absx = source.absx;
+	target.absy = source.absy;
+	target.absz = source.absz;
+	target.posz = source.posz;
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	cl_double ringRadius;
+	cl_double ringThickness;
+	cl_double factor;
+	cl_double number;
+} sFractalDonutClD;
+
+inline sFractalDonutClD clCopySFractalDonutClD(const sFractalDonut &source)
+{
+	sFractalDonutClD target;
+	target.ringRadius = source.ringRadius;
+	target.ringThickness = source.ringThickness;
+	target.factor = source.factor;
+	target.number = source.number;
+	return target;
+}
+
+inline sFractalDonutClD clPromoteSFractalDonutClD(const sFractalDonutCl &source)
+{
+	sFractalDonutClD target;
+	target.ringRadius = source.ringRadius;
+	target.ringThickness = source.ringThickness;
+	target.factor = source.factor;
+	target.number = source.number;
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	cl_double frequency;
+	cl_double amplitude;
+	cl_double rhoMul;
+} sFractalPlatonicSolidClD;
+
+inline sFractalPlatonicSolidClD clCopySFractalPlatonicSolidClD(const sFractalPlatonicSolid &source)
+{
+	sFractalPlatonicSolidClD target;
+	target.frequency = source.frequency;
+	target.amplitude = source.amplitude;
+	target.rhoMul = source.rhoMul;
+	return target;
+}
+
+inline sFractalPlatonicSolidClD clPromoteSFractalPlatonicSolidClD(
+	const sFractalPlatonicSolidCl &source)
+{
+	sFractalPlatonicSolidClD target;
+	target.frequency = source.frequency;
+	target.amplitude = source.amplitude;
+	target.rhoMul = source.rhoMul;
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	enumMulti_acosOrAsinCl acosOrAsin;
+	enumMulti_acosOrAsinCl acosOrAsinA;
+	enumMulti_atanOrAtan2Cl atanOrAtan2;
+	enumMulti_atanOrAtan2Cl atanOrAtan2A;
+	enumMulti_OrderOfXYZCl orderOfXYZ;
+	enumMulti_OrderOfXYZCl orderOfXYZ2;
+	enumMulti_OrderOfXYZCl orderOfXYZC;
+} sFractalMandelbulbMultiClD;
+
+inline sFractalMandelbulbMultiClD clCopySFractalMandelbulbMultiClD(
+	const sFractalMandelbulbMulti &source)
+{
+	sFractalMandelbulbMultiClD target;
+	target.acosOrAsin = static_cast<enumMulti_acosOrAsinCl>(source.acosOrAsin);
+	target.acosOrAsinA = static_cast<enumMulti_acosOrAsinCl>(source.acosOrAsinA);
+	target.atanOrAtan2 = static_cast<enumMulti_atanOrAtan2Cl>(source.atanOrAtan2);
+	target.atanOrAtan2A = static_cast<enumMulti_atanOrAtan2Cl>(source.atanOrAtan2A);
+	target.orderOfXYZ = static_cast<enumMulti_OrderOfXYZCl>(source.orderOfXYZ);
+	target.orderOfXYZ2 = static_cast<enumMulti_OrderOfXYZCl>(source.orderOfXYZ2);
+	target.orderOfXYZC = static_cast<enumMulti_OrderOfXYZCl>(source.orderOfXYZC);
+	return target;
+}
+
+inline sFractalMandelbulbMultiClD clPromoteSFractalMandelbulbMultiClD(
+	const sFractalMandelbulbMultiCl &source)
+{
+	sFractalMandelbulbMultiClD target;
+	target.acosOrAsin = static_cast<enumMulti_acosOrAsinCl>(source.acosOrAsin);
+	target.acosOrAsinA = static_cast<enumMulti_acosOrAsinCl>(source.acosOrAsinA);
+	target.atanOrAtan2 = static_cast<enumMulti_atanOrAtan2Cl>(source.atanOrAtan2);
+	target.atanOrAtan2A = static_cast<enumMulti_atanOrAtan2Cl>(source.atanOrAtan2A);
+	target.orderOfXYZ = static_cast<enumMulti_OrderOfXYZCl>(source.orderOfXYZ);
+	target.orderOfXYZ2 = static_cast<enumMulti_OrderOfXYZCl>(source.orderOfXYZ2);
+	target.orderOfXYZC = static_cast<enumMulti_OrderOfXYZCl>(source.orderOfXYZC);
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	enumMulti_asinOrAcosCl asinOrAcos;
+	enumMulti_atan2OrAtanCl atan2OrAtan;
+	enumMulti_OrderOfZYXCl orderOfZYX;
+} sFractalSinTan2TrigClD;
+
+inline sFractalSinTan2TrigClD clCopySFractalSinTan2TrigClD(const sFractalSinTan2Trig &source)
+{
+	sFractalSinTan2TrigClD target;
+	target.asinOrAcos = static_cast<enumMulti_asinOrAcosCl>(source.asinOrAcos);
+	target.atan2OrAtan = static_cast<enumMulti_atan2OrAtanCl>(source.atan2OrAtan);
+	target.orderOfZYX = static_cast<enumMulti_OrderOfZYXCl>(source.orderOfZYX);
+	return target;
+}
+
+inline sFractalSinTan2TrigClD clPromoteSFractalSinTan2TrigClD(const sFractalSinTan2TrigCl &source)
+{
+	sFractalSinTan2TrigClD target;
+	target.asinOrAcos = static_cast<enumMulti_asinOrAcosCl>(source.asinOrAcos);
+	target.atan2OrAtan = static_cast<enumMulti_atan2OrAtanCl>(source.atan2OrAtan);
+	target.orderOfZYX = static_cast<enumMulti_OrderOfZYXCl>(source.orderOfZYX);
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	enumMulti_orderOfFoldsCl orderOfFolds1;
+	enumMulti_orderOfFoldsCl orderOfFolds2;
+	enumMulti_orderOfFoldsCl orderOfFolds3;
+	enumMulti_orderOfFoldsCl orderOfFolds4;
+	enumMulti_orderOfFoldsCl orderOfFolds5;
+} sFractalSurfFoldsClD;
+
+inline sFractalSurfFoldsClD clCopySFractalSurfFoldsClD(const sFractalSurfFolds &source)
+{
+	sFractalSurfFoldsClD target;
+	target.orderOfFolds1 = static_cast<enumMulti_orderOfFoldsCl>(source.orderOfFolds1);
+	target.orderOfFolds2 = static_cast<enumMulti_orderOfFoldsCl>(source.orderOfFolds2);
+	target.orderOfFolds3 = static_cast<enumMulti_orderOfFoldsCl>(source.orderOfFolds3);
+	target.orderOfFolds4 = static_cast<enumMulti_orderOfFoldsCl>(source.orderOfFolds4);
+	target.orderOfFolds5 = static_cast<enumMulti_orderOfFoldsCl>(source.orderOfFolds5);
+	return target;
+}
+
+inline sFractalSurfFoldsClD clPromoteSFractalSurfFoldsClD(const sFractalSurfFoldsCl &source)
+{
+	sFractalSurfFoldsClD target;
+	target.orderOfFolds1 = static_cast<enumMulti_orderOfFoldsCl>(source.orderOfFolds1);
+	target.orderOfFolds2 = static_cast<enumMulti_orderOfFoldsCl>(source.orderOfFolds2);
+	target.orderOfFolds3 = static_cast<enumMulti_orderOfFoldsCl>(source.orderOfFolds3);
+	target.orderOfFolds4 = static_cast<enumMulti_orderOfFoldsCl>(source.orderOfFolds4);
+	target.orderOfFolds5 = static_cast<enumMulti_orderOfFoldsCl>(source.orderOfFolds5);
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	enumMulti_orderOf3FoldsCl orderOf3Folds1;
+	enumMulti_orderOf3FoldsCl orderOf3Folds2;
+	enumMulti_orderOf3FoldsCl orderOf3Folds3;
+} sFractalASurf3FoldsClD;
+
+inline sFractalASurf3FoldsClD clCopySFractalASurf3FoldsClD(const sFractalASurf3Folds &source)
+{
+	sFractalASurf3FoldsClD target;
+	target.orderOf3Folds1 = static_cast<enumMulti_orderOf3FoldsCl>(source.orderOf3Folds1);
+	target.orderOf3Folds2 = static_cast<enumMulti_orderOf3FoldsCl>(source.orderOf3Folds2);
+	target.orderOf3Folds3 = static_cast<enumMulti_orderOf3FoldsCl>(source.orderOf3Folds3);
+	return target;
+}
+
+inline sFractalASurf3FoldsClD clPromoteSFractalASurf3FoldsClD(const sFractalASurf3FoldsCl &source)
+{
+	sFractalASurf3FoldsClD target;
+	target.orderOf3Folds1 = static_cast<enumMulti_orderOf3FoldsCl>(source.orderOf3Folds1);
+	target.orderOf3Folds2 = static_cast<enumMulti_orderOf3FoldsCl>(source.orderOf3Folds2);
+	target.orderOf3Folds3 = static_cast<enumMulti_orderOf3FoldsCl>(source.orderOf3Folds3);
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	enumMulti_orderOfTransfCl orderOfTransf1;
+	enumMulti_orderOfTransfCl orderOfTransf2;
+	enumMulti_orderOfTransfCl orderOfTransf3;
+	enumMulti_orderOfTransfCl orderOfTransf4;
+	enumMulti_orderOfTransfCl orderOfTransf5;
+} sFractalMagTransformsClD;
+
+inline sFractalMagTransformsClD clCopySFractalMagTransformsClD(const sFractalMagTransforms &source)
+{
+	sFractalMagTransformsClD target;
+	target.orderOfTransf1 = static_cast<enumMulti_orderOfTransfCl>(source.orderOfTransf1);
+	target.orderOfTransf2 = static_cast<enumMulti_orderOfTransfCl>(source.orderOfTransf2);
+	target.orderOfTransf3 = static_cast<enumMulti_orderOfTransfCl>(source.orderOfTransf3);
+	target.orderOfTransf4 = static_cast<enumMulti_orderOfTransfCl>(source.orderOfTransf4);
+	target.orderOfTransf5 = static_cast<enumMulti_orderOfTransfCl>(source.orderOfTransf5);
+	return target;
+}
+
+inline sFractalMagTransformsClD clPromoteSFractalMagTransformsClD(
+	const sFractalMagTransformsCl &source)
+{
+	sFractalMagTransformsClD target;
+	target.orderOfTransf1 = static_cast<enumMulti_orderOfTransfCl>(source.orderOfTransf1);
+	target.orderOfTransf2 = static_cast<enumMulti_orderOfTransfCl>(source.orderOfTransf2);
+	target.orderOfTransf3 = static_cast<enumMulti_orderOfTransfCl>(source.orderOfTransf3);
+	target.orderOfTransf4 = static_cast<enumMulti_orderOfTransfCl>(source.orderOfTransf4);
+	target.orderOfTransf5 = static_cast<enumMulti_orderOfTransfCl>(source.orderOfTransf5);
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	enumMulti_combo3Cl combo3;
+} sFractalCombo3ClD;
+
+inline sFractalCombo3ClD clCopySFractalCombo3ClD(const sFractalCombo3 &source)
+{
+	sFractalCombo3ClD target;
+	target.combo3 = static_cast<enumMulti_combo3Cl>(source.combo3);
+	return target;
+}
+
+inline sFractalCombo3ClD clPromoteSFractalCombo3ClD(const sFractalCombo3Cl &source)
+{
+	sFractalCombo3ClD target;
+	target.combo3 = static_cast<enumMulti_combo3Cl>(source.combo3);
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	enumMulti_combo4Cl combo4;
+} sFractalCombo4ClD;
+
+inline sFractalCombo4ClD clCopySFractalCombo4ClD(const sFractalCombo4 &source)
+{
+	sFractalCombo4ClD target;
+	target.combo4 = static_cast<enumMulti_combo4Cl>(source.combo4);
+	return target;
+}
+
+inline sFractalCombo4ClD clPromoteSFractalCombo4ClD(const sFractalCombo4Cl &source)
+{
+	sFractalCombo4ClD target;
+	target.combo4 = static_cast<enumMulti_combo4Cl>(source.combo4);
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	enumMulti_combo5Cl combo5;
+} sFractalCombo5ClD;
+
+inline sFractalCombo5ClD clCopySFractalCombo5ClD(const sFractalCombo5 &source)
+{
+	sFractalCombo5ClD target;
+	target.combo5 = static_cast<enumMulti_combo5Cl>(source.combo5);
+	return target;
+}
+
+inline sFractalCombo5ClD clPromoteSFractalCombo5ClD(const sFractalCombo5Cl &source)
+{
+	sFractalCombo5ClD target;
+	target.combo5 = static_cast<enumMulti_combo5Cl>(source.combo5);
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	enumMulti_combo6Cl combo6;
+} sFractalCombo6ClD;
+
+inline sFractalCombo6ClD clCopySFractalCombo6ClD(const sFractalCombo6 &source)
+{
+	sFractalCombo6ClD target;
+	target.combo6 = static_cast<enumMulti_combo6Cl>(source.combo6);
+	return target;
+}
+
+inline sFractalCombo6ClD clPromoteSFractalCombo6ClD(const sFractalCombo6Cl &source)
+{
+	sFractalCombo6ClD target;
+	target.combo6 = static_cast<enumMulti_combo6Cl>(source.combo6);
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	enumComboCl modeA;
+} sFractalComboClD;
+
+inline sFractalComboClD clCopySFractalComboClD(const sFractalCombo &source)
+{
+	sFractalComboClD target;
+	target.modeA = static_cast<enumComboCl>(source.modeA);
+	return target;
+}
+
+inline sFractalComboClD clPromoteSFractalComboClD(const sFractalComboCl &source)
+{
+	sFractalComboClD target;
+	target.modeA = static_cast<enumComboCl>(source.modeA);
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	cl_double4 offset1A111;
+	cl_double4 offset1B111;
+	cl_double4 offset2A111;
+	cl_double4 offset2B111;
+	cl_double4 offset3A111;
+	cl_double4 offset3B111;
+	cl_double4 offset1A222;
+	cl_double4 offset1B222;
+	cl_double scale1Z1;
+	cl_int enabledX1;
+	cl_int enabledY1;
+	cl_int enabledZ1;
+	cl_int enabledX2False;
+	cl_int enabledY2False;
+	cl_int enabledZ2False;
+	cl_int enabledX3False;
+	cl_int enabledY3False;
+	cl_int enabledZ3False;
+	cl_int enabledX4False;
+	cl_int enabledY4False;
+	cl_int enabledZ4False;
+	cl_int enabledX5False;
+	cl_int enabledY5False;
+	cl_int enabledZ5False;
+} sFractalSurfBoxClD;
+
+inline sFractalSurfBoxClD clCopySFractalSurfBoxClD(const sFractalSurfBox &source)
+{
+	sFractalSurfBoxClD target;
+	target.offset1A111 = toClDouble4(source.offset1A111);
+	target.offset1B111 = toClDouble4(source.offset1B111);
+	target.offset2A111 = toClDouble4(source.offset2A111);
+	target.offset2B111 = toClDouble4(source.offset2B111);
+	target.offset3A111 = toClDouble4(source.offset3A111);
+	target.offset3B111 = toClDouble4(source.offset3B111);
+	target.offset1A222 = toClDouble4(source.offset1A222);
+	target.offset1B222 = toClDouble4(source.offset1B222);
+	target.scale1Z1 = source.scale1Z1;
+	target.enabledX1 = source.enabledX1;
+	target.enabledY1 = source.enabledY1;
+	target.enabledZ1 = source.enabledZ1;
+	target.enabledX2False = source.enabledX2False;
+	target.enabledY2False = source.enabledY2False;
+	target.enabledZ2False = source.enabledZ2False;
+	target.enabledX3False = source.enabledX3False;
+	target.enabledY3False = source.enabledY3False;
+	target.enabledZ3False = source.enabledZ3False;
+	target.enabledX4False = source.enabledX4False;
+	target.enabledY4False = source.enabledY4False;
+	target.enabledZ4False = source.enabledZ4False;
+	target.enabledX5False = source.enabledX5False;
+	target.enabledY5False = source.enabledY5False;
+	target.enabledZ5False = source.enabledZ5False;
+	return target;
+}
+
+inline sFractalSurfBoxClD clPromoteSFractalSurfBoxClD(const sFractalSurfBoxCl &source)
+{
+	sFractalSurfBoxClD target;
+	target.offset1A111 = toClDouble4(source.offset1A111);
+	target.offset1B111 = toClDouble4(source.offset1B111);
+	target.offset2A111 = toClDouble4(source.offset2A111);
+	target.offset2B111 = toClDouble4(source.offset2B111);
+	target.offset3A111 = toClDouble4(source.offset3A111);
+	target.offset3B111 = toClDouble4(source.offset3B111);
+	target.offset1A222 = toClDouble4(source.offset1A222);
+	target.offset1B222 = toClDouble4(source.offset1B222);
+	target.scale1Z1 = source.scale1Z1;
+	target.enabledX1 = source.enabledX1;
+	target.enabledY1 = source.enabledY1;
+	target.enabledZ1 = source.enabledZ1;
+	target.enabledX2False = source.enabledX2False;
+	target.enabledY2False = source.enabledY2False;
+	target.enabledZ2False = source.enabledZ2False;
+	target.enabledX3False = source.enabledX3False;
+	target.enabledY3False = source.enabledY3False;
+	target.enabledZ3False = source.enabledZ3False;
+	target.enabledX4False = source.enabledX4False;
+	target.enabledY4False = source.enabledY4False;
+	target.enabledZ4False = source.enabledZ4False;
+	target.enabledX5False = source.enabledX5False;
+	target.enabledY5False = source.enabledY5False;
+	target.enabledZ5False = source.enabledZ5False;
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	cl_double para00;
+	cl_double paraA0;
+	cl_double paraB0;
+	cl_double paraC0;
+	cl_double parabOffset0;
+	cl_double para0;
+	cl_double paraA;
+	cl_double paraB;
+	cl_double paraC;
+	cl_double parabOffset;
+	cl_double parabSlope;
+	cl_double parabScale;
+	cl_int enabledLinear;
+	cl_int enabledCurves;
+	cl_int enabledParabFalse;
+	cl_int enabledParaAddP0;
+	cl_int iterA;
+	cl_int iterB;
+	cl_int iterC;
+} sFractalCparaClD;
+
+inline sFractalCparaClD clCopySFractalCparaClD(const sFractalCpara &source)
+{
+	sFractalCparaClD target;
+	target.para00 = source.para00;
+	target.paraA0 = source.paraA0;
+	target.paraB0 = source.paraB0;
+	target.paraC0 = source.paraC0;
+	target.parabOffset0 = source.parabOffset0;
+	target.para0 = source.para0;
+	target.paraA = source.paraA;
+	target.paraB = source.paraB;
+	target.paraC = source.paraC;
+	target.parabOffset = source.parabOffset;
+	target.parabSlope = source.parabSlope;
+	target.parabScale = source.parabScale;
+	target.enabledLinear = source.enabledLinear;
+	target.enabledCurves = source.enabledCurves;
+	target.enabledParabFalse = source.enabledParabFalse;
+	target.enabledParaAddP0 = source.enabledParaAddP0;
+	target.iterA = source.iterA;
+	target.iterB = source.iterB;
+	target.iterC = source.iterC;
+	return target;
+}
+
+inline sFractalCparaClD clPromoteSFractalCparaClD(const sFractalCparaCl &source)
+{
+	sFractalCparaClD target;
+	target.para00 = source.para00;
+	target.paraA0 = source.paraA0;
+	target.paraB0 = source.paraB0;
+	target.paraC0 = source.paraC0;
+	target.parabOffset0 = source.parabOffset0;
+	target.para0 = source.para0;
+	target.paraA = source.paraA;
+	target.paraB = source.paraB;
+	target.paraC = source.paraC;
+	target.parabOffset = source.parabOffset;
+	target.parabSlope = source.parabSlope;
+	target.parabScale = source.parabScale;
+	target.enabledLinear = source.enabledLinear;
+	target.enabledCurves = source.enabledCurves;
+	target.enabledParabFalse = source.enabledParabFalse;
+	target.enabledParaAddP0 = source.enabledParaAddP0;
+	target.iterA = source.iterA;
+	target.iterB = source.iterB;
+	target.iterC = source.iterC;
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	cl_int enabled;
+	cl_int enabledFalse;
+	cl_double scale1;
+	cl_double tweak005;
+	cl_double offset0;
+	cl_double offset1;
+	cl_double offset2;
+	cl_int startIterationsA;
+	cl_int stopIterationsA;
+} sFractalAnalyticDEClD;
+
+inline sFractalAnalyticDEClD clCopySFractalAnalyticDEClD(const sFractalAnalyticDE &source)
+{
+	sFractalAnalyticDEClD target;
+	target.enabled = source.enabled;
+	target.enabledFalse = source.enabledFalse;
+	target.scale1 = source.scale1;
+	target.tweak005 = source.tweak005;
+	target.offset0 = source.offset0;
+	target.offset1 = source.offset1;
+	target.offset2 = source.offset2;
+	target.startIterationsA = source.startIterationsA;
+	target.stopIterationsA = source.stopIterationsA;
+	return target;
+}
+
+inline sFractalAnalyticDEClD clPromoteSFractalAnalyticDEClD(const sFractalAnalyticDECl &source)
+{
+	sFractalAnalyticDEClD target;
+	target.enabled = source.enabled;
+	target.enabledFalse = source.enabledFalse;
+	target.scale1 = source.scale1;
+	target.tweak005 = source.tweak005;
+	target.offset0 = source.offset0;
+	target.offset1 = source.offset1;
+	target.offset2 = source.offset2;
+	target.startIterationsA = source.startIterationsA;
+	target.stopIterationsA = source.stopIterationsA;
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	cl_double4 additionConstant0555;
+	cl_double4 additionConstant0777;
+	cl_double4 additionConstant000;
+	cl_double4 additionConstantA000;
+	cl_double4 additionConstantP000;
+	cl_double4 additionConstant111;
+	cl_double4 additionConstantA111;
+	cl_double4 additionConstant222;
+	cl_double4 additionConstantNeg100;
+	cl_double4 constantMultiplier000;
+	cl_double4 constantMultiplier001;
+	cl_double4 constantMultiplier010;
+	cl_double4 constantMultiplier100;
+	cl_double4 constantMultiplierA100;
+	cl_double4 constantMultiplier111;
+	cl_double4 constantMultiplierA111;
+	cl_double4 constantMultiplierB111;
+	cl_double4 constantMultiplierC111;
+	cl_double4 constantMultiplier121;
+	cl_double4 constantMultiplier122;
+	cl_double4 constantMultiplier221;
+	cl_double4 constantMultiplier222;
+	cl_double4 constantMultiplier441;
+	cl_double4 juliaC;
+	cl_double4 offset000;
+	cl_double4 offsetA000;
+	cl_double4 offsetF000;
+	cl_double4 offset001;
+	cl_double4 offset002;
+	cl_double4 offset010;
+	cl_double4 offset100;
+	cl_double4 offset101;
+	cl_double4 offset110;
+	cl_double4 offset1105;
+	cl_double4 offset111;
+	cl_double4 offsetA111;
+	cl_double4 offsetB111;
+	cl_double4 offsetC111;
+	cl_double4 offset200;
+	cl_double4 offsetA200;
+	cl_double4 offset222;
+	cl_double4 offsetA222;
+	cl_double4 offset333;
+	cl_double4 power025;
+	cl_double4 power8;
+	cl_double4 vec111;
+	cl_double3 rotation;
+	cl_double3 rotation2;
+	cl_double3 rotationXYZ;
+	cl_double3 rotation2XYZ;
+	cl_double3 rotationVary;
+	cl_double3 rotation44a;
+	cl_double3 rotation44b;
+	cl_double4 scaleP222;
+	cl_double4 scale3D000;
+	cl_double4 scale3D111;
+	cl_double4 scale3D222;
+	cl_double4 scale3Da222;
+	cl_double4 scale3Db222;
+	cl_double4 scale3Dc222;
+	cl_double4 scale3Dd222;
+	cl_double4 scale3D333;
+	cl_double4 scale3D444;
+	cl_double4 additionConstant0000;
+	cl_double4 offset0000;
+	cl_double4 offsetA0000;
+	cl_double4 offsetB0000;
+	cl_double4 offsetp5555;
+	cl_double4 offset1111;
+	cl_double4 offsetA1111;
+	cl_double4 offsetB1111;
+	cl_double4 offsetNeg1111;
+	cl_double4 offset2222;
+	cl_double4 additionConstant111d5;
+	cl_double4 constantMultiplier1220;
+	cl_double4 scale0000;
+	cl_double4 scale1111;
+	matrix33D rotationMatrix;
+	matrix33D rotationMatrix2;
+	matrix33D rotationMatrixXYZ;
+	matrix33D rotationMatrix2XYZ;
+	matrix33D rotationMatrixVary;
+	matrix44D rotationMatrix44;
+	cl_double angle0;
+	cl_double angleDegA;
+	cl_double angleDegB;
+	cl_double angleDegC;
+	cl_double cosA;
+	cl_double cosB;
+	cl_double cosC;
+	cl_double sinA;
+	cl_double sinB;
+	cl_double sinC;
+	cl_double angle45;
+	cl_double angle72;
+	cl_double alphaAngleOffset;
+	cl_double betaAngleOffset;
+	cl_double foldingValue;
+	cl_double foldingLimit;
+	cl_double invert0;
+	cl_double invert1;
+	cl_double offset;
+	cl_double offset0;
+	cl_double offsetA0;
+	cl_double offsetB0;
+	cl_double offsetC0;
+	cl_double offsetD0;
+	cl_double offsetE0;
+	cl_double offsetF0;
+	cl_double offsetR0;
+	cl_double offset0005;
+	cl_double offsetp01;
+	cl_double offsetAp01;
+	cl_double offsetBp01;
+	cl_double offsetp05;
+	cl_double offset01;
+	cl_double offsetp1;
+	cl_double offset02;
+	cl_double offset05;
+	cl_double offsetA05;
+	cl_double offsetB05;
+	cl_double offset1;
+	cl_double offsetA1;
+	cl_double offsetR1;
+	cl_double offsetT1;
+	cl_double offset105;
+	cl_double offset2;
+	cl_double offsetA2;
+	cl_double offsetE2;
+	cl_double offsetF2;
+	cl_double offsetR2;
+	cl_double offset3;
+	cl_double offset4;
+	cl_double multiplication;
+	cl_double minR0;
+	cl_double minR05;
+	cl_double minR06;
+	cl_double minR2p25;
+	cl_double maxR2d1;
+	cl_double maxMinR0factor;
+	cl_double maxMinR2factor;
+	cl_double radius1;
+	cl_double scaleNeg1;
+	cl_double scale;
+	cl_double scale0;
+	cl_double scaleA0;
+	cl_double scaleB0;
+	cl_double scaleC0;
+	cl_double scale025;
+	cl_double scale05;
+	cl_double scale08;
+	cl_double scale1;
+	cl_double scaleA1;
+	cl_double scaleB1;
+	cl_double scaleC1;
+	cl_double scaleD1;
+	cl_double scaleE1;
+	cl_double scaleF1;
+	cl_double scaleG1;
+	cl_double scale1p1;
+	cl_double scale015;
+	cl_double scale2;
+	cl_double scaleA2;
+	cl_double scale3;
+	cl_double scaleA3;
+	cl_double scaleB3;
+	cl_double scale4;
+	cl_double scale5;
+	cl_double scale6;
+	cl_double scale8;
+	cl_double scale16;
+	cl_double scale25;
+	cl_double scaleMain2;
+	cl_double scaleVary0;
+	cl_double pwr05;
+	cl_double pwr4;
+	cl_double pwr8;
+	cl_double pwr8a;
+	cl_double sqtR;
+	cl_double mboxFactor1;
+	cl_double inv0;
+	cl_double inv1;
+	cl_int startIterations;
+	cl_int startIterations250;
+	cl_int stopIterations;
+	cl_int stopIterations15;
+	cl_int stopIterations50;
+	cl_int startIterationsA;
+	cl_int stopIterationsA;
+	cl_int startIterationsB;
+	cl_int stopIterationsB;
+	cl_int startIterationsC;
+	cl_int stopIterationsC;
+	cl_int stopIterationsC1;
+	cl_int startIterationsCx;
+	cl_int stopIterationsCx;
+	cl_int startIterationsCy;
+	cl_int stopIterationsCy;
+	cl_int startIterationsCz;
+	cl_int stopIterationsCz;
+	cl_int startIterationsD;
+	cl_int stopIterationsD;
+	cl_int stopIterationsD1;
+	cl_int startIterationsE;
+	cl_int stopIterationsE;
+	cl_int startIterationsF;
+	cl_int stopIterationsF;
+	cl_int startIterationsG;
+	cl_int stopIterationsG;
+	cl_int startIterationsH;
+	cl_int stopIterationsH;
+	cl_int startIterationsI;
+	cl_int stopIterationsI;
+	cl_int startIterationsJ;
+	cl_int stopIterationsJ;
+	cl_int startIterationsK;
+	cl_int stopIterationsK;
+	cl_int startIterationsM;
+	cl_int stopIterationsM;
+	cl_int startIterationsN;
+	cl_int stopIterationsN;
+	cl_int startIterationsO;
+	cl_int stopIterationsO;
+	cl_int startIterationsP;
+	cl_int stopIterationsP;
+	cl_int stopIterationsP1;
+	cl_int startIterationsR;
+	cl_int stopIterationsR;
+	cl_int stopIterationsR1;
+	cl_int startIterationsRV;
+	cl_int stopIterationsRV;
+	cl_int startIterationsS;
+	cl_int stopIterationsS;
+	cl_int startIterationsT;
+	cl_int stopIterationsT;
+	cl_int stopIterationsT1;
+	cl_int startIterationsTM;
+	cl_int stopIterationsTM1;
+	cl_int startIterationsX;
+	cl_int stopIterationsX;
+	cl_int startIterationsY;
+	cl_int stopIterationsY;
+	cl_int startIterationsZ;
+	cl_int stopIterationsZ;
+	cl_int startIterationsZc;
+	cl_int stopIterationsZc;
+	cl_int stopIterations1;
+	cl_int intA;
+	cl_int intB;
+	cl_int int1;
+	cl_int intA1;
+	cl_int intB1;
+	cl_int int2;
+	cl_int int3;
+	cl_int int3X;
+	cl_int int3Y;
+	cl_int int3Z;
+	cl_int int6;
+	cl_int int8X;
+	cl_int int8Y;
+	cl_int int8Z;
+	cl_int int16;
+	cl_int int32;
+	cl_int addCpixelEnabled;
+	cl_int addCpixelEnabledFalse;
+	cl_int alternateEnabledFalse;
+	cl_int benesiT1Enabled;
+	cl_int benesiT1EnabledFalse;
+	cl_int benesiT1MEnabledFalse;
+	cl_int functionEnabled4dFalse;
+	cl_int functionEnabledAuxCFalse;
+	cl_int functionEnabled;
+	cl_int functionEnabledFalse;
+	cl_int functionEnabledx;
+	cl_int functionEnabledy;
+	cl_int functionEnabledz;
+	cl_int functionEnabledw;
+	cl_int functionEnabledxFalse;
+	cl_int functionEnabledyFalse;
+	cl_int functionEnabledzFalse;
+	cl_int functionEnabledwFalse;
+	cl_int functionEnabledAx;
+	cl_int functionEnabledAy;
+	cl_int functionEnabledAz;
+	cl_int functionEnabledAw;
+	cl_int functionEnabledAxFalse;
+	cl_int functionEnabledAyFalse;
+	cl_int functionEnabledAzFalse;
+	cl_int functionEnabledAwFalse;
+	cl_int functionEnabledBx;
+	cl_int functionEnabledBy;
+	cl_int functionEnabledBz;
+	cl_int functionEnabledBxFalse;
+	cl_int functionEnabledByFalse;
+	cl_int functionEnabledBzFalse;
+	cl_int functionEnabledBwFalse;
+	cl_int functionEnabledCx;
+	cl_int functionEnabledCy;
+	cl_int functionEnabledCz;
+	cl_int functionEnabledCxFalse;
+	cl_int functionEnabledCyFalse;
+	cl_int functionEnabledCzFalse;
+	cl_int functionEnabledCwFalse;
+	cl_int functionEnabledAFalse;
+	cl_int functionEnabledBFalse;
+	cl_int functionEnabledCFalse;
+	cl_int functionEnabledDFalse;
+	cl_int functionEnabledEFalse;
+	cl_int functionEnabledFFalse;
+	cl_int functionEnabledGFalse;
+	cl_int functionEnabledHFalse;
+	cl_int functionEnabledIFalse;
+	cl_int functionEnabledJFalse;
+	cl_int functionEnabledKFalse;
+	cl_int functionEnabledM;
+	cl_int functionEnabledMFalse;
+	cl_int functionEnabledNFalse;
+	cl_int functionEnabledOFalse;
+	cl_int functionEnabledPFalse;
+	cl_int functionEnabledRFalse;
+	cl_int functionEnabledSFalse;
+	cl_int functionEnabledSwFalse;
+	cl_int functionEnabledTFalse;
+	cl_int functionEnabledXFalse;
+	cl_int functionEnabledYFalse;
+	cl_int functionEnabledZcFalse;
+	cl_int juliaMode;
+	cl_int rotationEnabled;
+	cl_int rotationEnabledFalse;
+	cl_int rotation2EnabledFalse;
+	cl_int sphereInversionEnabledFalse;
+	cl_int spheresEnabled;
+} sFractalTransformCommonClD;
+
+inline sFractalTransformCommonClD clCopySFractalTransformCommonClD(
+	const sFractalTransformCommon &source)
+{
+	sFractalTransformCommonClD target;
+	target.additionConstant0555 = toClDouble4(source.additionConstant0555);
+	target.additionConstant0777 = toClDouble4(source.additionConstant0777);
+	target.additionConstant000 = toClDouble4(source.additionConstant000);
+	target.additionConstantA000 = toClDouble4(source.additionConstantA000);
+	target.additionConstantP000 = toClDouble4(source.additionConstantP000);
+	target.additionConstant111 = toClDouble4(source.additionConstant111);
+	target.additionConstantA111 = toClDouble4(source.additionConstantA111);
+	target.additionConstant222 = toClDouble4(source.additionConstant222);
+	target.additionConstantNeg100 = toClDouble4(source.additionConstantNeg100);
+	target.constantMultiplier000 = toClDouble4(source.constantMultiplier000);
+	target.constantMultiplier001 = toClDouble4(source.constantMultiplier001);
+	target.constantMultiplier010 = toClDouble4(source.constantMultiplier010);
+	target.constantMultiplier100 = toClDouble4(source.constantMultiplier100);
+	target.constantMultiplierA100 = toClDouble4(source.constantMultiplierA100);
+	target.constantMultiplier111 = toClDouble4(source.constantMultiplier111);
+	target.constantMultiplierA111 = toClDouble4(source.constantMultiplierA111);
+	target.constantMultiplierB111 = toClDouble4(source.constantMultiplierB111);
+	target.constantMultiplierC111 = toClDouble4(source.constantMultiplierC111);
+	target.constantMultiplier121 = toClDouble4(source.constantMultiplier121);
+	target.constantMultiplier122 = toClDouble4(source.constantMultiplier122);
+	target.constantMultiplier221 = toClDouble4(source.constantMultiplier221);
+	target.constantMultiplier222 = toClDouble4(source.constantMultiplier222);
+	target.constantMultiplier441 = toClDouble4(source.constantMultiplier441);
+	target.juliaC = toClDouble4(source.juliaC);
+	target.offset000 = toClDouble4(source.offset000);
+	target.offsetA000 = toClDouble4(source.offsetA000);
+	target.offsetF000 = toClDouble4(source.offsetF000);
+	target.offset001 = toClDouble4(source.offset001);
+	target.offset002 = toClDouble4(source.offset002);
+	target.offset010 = toClDouble4(source.offset010);
+	target.offset100 = toClDouble4(source.offset100);
+	target.offset101 = toClDouble4(source.offset101);
+	target.offset110 = toClDouble4(source.offset110);
+	target.offset1105 = toClDouble4(source.offset1105);
+	target.offset111 = toClDouble4(source.offset111);
+	target.offsetA111 = toClDouble4(source.offsetA111);
+	target.offsetB111 = toClDouble4(source.offsetB111);
+	target.offsetC111 = toClDouble4(source.offsetC111);
+	target.offset200 = toClDouble4(source.offset200);
+	target.offsetA200 = toClDouble4(source.offsetA200);
+	target.offset222 = toClDouble4(source.offset222);
+	target.offsetA222 = toClDouble4(source.offsetA222);
+	target.offset333 = toClDouble4(source.offset333);
+	target.power025 = toClDouble4(source.power025);
+	target.power8 = toClDouble4(source.power8);
+	target.vec111 = toClDouble4(source.vec111);
+	target.rotation = toClDouble3(source.rotation);
+	target.rotation2 = toClDouble3(source.rotation2);
+	target.rotationXYZ = toClDouble3(source.rotationXYZ);
+	target.rotation2XYZ = toClDouble3(source.rotation2XYZ);
+	target.rotationVary = toClDouble3(source.rotationVary);
+	target.rotation44a = toClDouble3(source.rotation44a);
+	target.rotation44b = toClDouble3(source.rotation44b);
+	target.scaleP222 = toClDouble4(source.scaleP222);
+	target.scale3D000 = toClDouble4(source.scale3D000);
+	target.scale3D111 = toClDouble4(source.scale3D111);
+	target.scale3D222 = toClDouble4(source.scale3D222);
+	target.scale3Da222 = toClDouble4(source.scale3Da222);
+	target.scale3Db222 = toClDouble4(source.scale3Db222);
+	target.scale3Dc222 = toClDouble4(source.scale3Dc222);
+	target.scale3Dd222 = toClDouble4(source.scale3Dd222);
+	target.scale3D333 = toClDouble4(source.scale3D333);
+	target.scale3D444 = toClDouble4(source.scale3D444);
+	target.additionConstant0000 = toClDouble4(source.additionConstant0000);
+	target.offset0000 = toClDouble4(source.offset0000);
+	target.offsetA0000 = toClDouble4(source.offsetA0000);
+	target.offsetB0000 = toClDouble4(source.offsetB0000);
+	target.offsetp5555 = toClDouble4(source.offsetp5555);
+	target.offset1111 = toClDouble4(source.offset1111);
+	target.offsetA1111 = toClDouble4(source.offsetA1111);
+	target.offsetB1111 = toClDouble4(source.offsetB1111);
+	target.offsetNeg1111 = toClDouble4(source.offsetNeg1111);
+	target.offset2222 = toClDouble4(source.offset2222);
+	target.additionConstant111d5 = toClDouble4(source.additionConstant111d5);
+	target.constantMultiplier1220 = toClDouble4(source.constantMultiplier1220);
+	target.scale0000 = toClDouble4(source.scale0000);
+	target.scale1111 = toClDouble4(source.scale1111);
+	target.rotationMatrix = toClMatrix33D(source.rotationMatrix);
+	target.rotationMatrix2 = toClMatrix33D(source.rotationMatrix2);
+	target.rotationMatrixXYZ = toClMatrix33D(source.rotationMatrixXYZ);
+	target.rotationMatrix2XYZ = toClMatrix33D(source.rotationMatrix2XYZ);
+	target.rotationMatrixVary = toClMatrix33D(source.rotationMatrixVary);
+	target.rotationMatrix44 = toClMatrix44D(source.rotationMatrix44);
+	target.angle0 = source.angle0;
+	target.angleDegA = source.angleDegA;
+	target.angleDegB = source.angleDegB;
+	target.angleDegC = source.angleDegC;
+	target.cosA = source.cosA;
+	target.cosB = source.cosB;
+	target.cosC = source.cosC;
+	target.sinA = source.sinA;
+	target.sinB = source.sinB;
+	target.sinC = source.sinC;
+	target.angle45 = source.angle45;
+	target.angle72 = source.angle72;
+	target.alphaAngleOffset = source.alphaAngleOffset;
+	target.betaAngleOffset = source.betaAngleOffset;
+	target.foldingValue = source.foldingValue;
+	target.foldingLimit = source.foldingLimit;
+	target.invert0 = source.invert0;
+	target.invert1 = source.invert1;
+	target.offset = source.offset;
+	target.offset0 = source.offset0;
+	target.offsetA0 = source.offsetA0;
+	target.offsetB0 = source.offsetB0;
+	target.offsetC0 = source.offsetC0;
+	target.offsetD0 = source.offsetD0;
+	target.offsetE0 = source.offsetE0;
+	target.offsetF0 = source.offsetF0;
+	target.offsetR0 = source.offsetR0;
+	target.offset0005 = source.offset0005;
+	target.offsetp01 = source.offsetp01;
+	target.offsetAp01 = source.offsetAp01;
+	target.offsetBp01 = source.offsetBp01;
+	target.offsetp05 = source.offsetp05;
+	target.offset01 = source.offset01;
+	target.offsetp1 = source.offsetp1;
+	target.offset02 = source.offset02;
+	target.offset05 = source.offset05;
+	target.offsetA05 = source.offsetA05;
+	target.offsetB05 = source.offsetB05;
+	target.offset1 = source.offset1;
+	target.offsetA1 = source.offsetA1;
+	target.offsetR1 = source.offsetR1;
+	target.offsetT1 = source.offsetT1;
+	target.offset105 = source.offset105;
+	target.offset2 = source.offset2;
+	target.offsetA2 = source.offsetA2;
+	target.offsetE2 = source.offsetE2;
+	target.offsetF2 = source.offsetF2;
+	target.offsetR2 = source.offsetR2;
+	target.offset3 = source.offset3;
+	target.offset4 = source.offset4;
+	target.multiplication = source.multiplication;
+	target.minR0 = source.minR0;
+	target.minR05 = source.minR05;
+	target.minR06 = source.minR06;
+	target.minR2p25 = source.minR2p25;
+	target.maxR2d1 = source.maxR2d1;
+	target.maxMinR0factor = source.maxMinR0factor;
+	target.maxMinR2factor = source.maxMinR2factor;
+	target.radius1 = source.radius1;
+	target.scaleNeg1 = source.scaleNeg1;
+	target.scale = source.scale;
+	target.scale0 = source.scale0;
+	target.scaleA0 = source.scaleA0;
+	target.scaleB0 = source.scaleB0;
+	target.scaleC0 = source.scaleC0;
+	target.scale025 = source.scale025;
+	target.scale05 = source.scale05;
+	target.scale08 = source.scale08;
+	target.scale1 = source.scale1;
+	target.scaleA1 = source.scaleA1;
+	target.scaleB1 = source.scaleB1;
+	target.scaleC1 = source.scaleC1;
+	target.scaleD1 = source.scaleD1;
+	target.scaleE1 = source.scaleE1;
+	target.scaleF1 = source.scaleF1;
+	target.scaleG1 = source.scaleG1;
+	target.scale1p1 = source.scale1p1;
+	target.scale015 = source.scale015;
+	target.scale2 = source.scale2;
+	target.scaleA2 = source.scaleA2;
+	target.scale3 = source.scale3;
+	target.scaleA3 = source.scaleA3;
+	target.scaleB3 = source.scaleB3;
+	target.scale4 = source.scale4;
+	target.scale5 = source.scale5;
+	target.scale6 = source.scale6;
+	target.scale8 = source.scale8;
+	target.scale16 = source.scale16;
+	target.scale25 = source.scale25;
+	target.scaleMain2 = source.scaleMain2;
+	target.scaleVary0 = source.scaleVary0;
+	target.pwr05 = source.pwr05;
+	target.pwr4 = source.pwr4;
+	target.pwr8 = source.pwr8;
+	target.pwr8a = source.pwr8a;
+	target.sqtR = source.sqtR;
+	target.mboxFactor1 = source.mboxFactor1;
+	target.inv0 = source.inv0;
+	target.inv1 = source.inv1;
+	target.startIterations = source.startIterations;
+	target.startIterations250 = source.startIterations250;
+	target.stopIterations = source.stopIterations;
+	target.stopIterations15 = source.stopIterations15;
+	target.stopIterations50 = source.stopIterations50;
+	target.startIterationsA = source.startIterationsA;
+	target.stopIterationsA = source.stopIterationsA;
+	target.startIterationsB = source.startIterationsB;
+	target.stopIterationsB = source.stopIterationsB;
+	target.startIterationsC = source.startIterationsC;
+	target.stopIterationsC = source.stopIterationsC;
+	target.stopIterationsC1 = source.stopIterationsC1;
+	target.startIterationsCx = source.startIterationsCx;
+	target.stopIterationsCx = source.stopIterationsCx;
+	target.startIterationsCy = source.startIterationsCy;
+	target.stopIterationsCy = source.stopIterationsCy;
+	target.startIterationsCz = source.startIterationsCz;
+	target.stopIterationsCz = source.stopIterationsCz;
+	target.startIterationsD = source.startIterationsD;
+	target.stopIterationsD = source.stopIterationsD;
+	target.stopIterationsD1 = source.stopIterationsD1;
+	target.startIterationsE = source.startIterationsE;
+	target.stopIterationsE = source.stopIterationsE;
+	target.startIterationsF = source.startIterationsF;
+	target.stopIterationsF = source.stopIterationsF;
+	target.startIterationsG = source.startIterationsG;
+	target.stopIterationsG = source.stopIterationsG;
+	target.startIterationsH = source.startIterationsH;
+	target.stopIterationsH = source.stopIterationsH;
+	target.startIterationsI = source.startIterationsI;
+	target.stopIterationsI = source.stopIterationsI;
+	target.startIterationsJ = source.startIterationsJ;
+	target.stopIterationsJ = source.stopIterationsJ;
+	target.startIterationsK = source.startIterationsK;
+	target.stopIterationsK = source.stopIterationsK;
+	target.startIterationsM = source.startIterationsM;
+	target.stopIterationsM = source.stopIterationsM;
+	target.startIterationsN = source.startIterationsN;
+	target.stopIterationsN = source.stopIterationsN;
+	target.startIterationsO = source.startIterationsO;
+	target.stopIterationsO = source.stopIterationsO;
+	target.startIterationsP = source.startIterationsP;
+	target.stopIterationsP = source.stopIterationsP;
+	target.stopIterationsP1 = source.stopIterationsP1;
+	target.startIterationsR = source.startIterationsR;
+	target.stopIterationsR = source.stopIterationsR;
+	target.stopIterationsR1 = source.stopIterationsR1;
+	target.startIterationsRV = source.startIterationsRV;
+	target.stopIterationsRV = source.stopIterationsRV;
+	target.startIterationsS = source.startIterationsS;
+	target.stopIterationsS = source.stopIterationsS;
+	target.startIterationsT = source.startIterationsT;
+	target.stopIterationsT = source.stopIterationsT;
+	target.stopIterationsT1 = source.stopIterationsT1;
+	target.startIterationsTM = source.startIterationsTM;
+	target.stopIterationsTM1 = source.stopIterationsTM1;
+	target.startIterationsX = source.startIterationsX;
+	target.stopIterationsX = source.stopIterationsX;
+	target.startIterationsY = source.startIterationsY;
+	target.stopIterationsY = source.stopIterationsY;
+	target.startIterationsZ = source.startIterationsZ;
+	target.stopIterationsZ = source.stopIterationsZ;
+	target.startIterationsZc = source.startIterationsZc;
+	target.stopIterationsZc = source.stopIterationsZc;
+	target.stopIterations1 = source.stopIterations1;
+	target.intA = source.intA;
+	target.intB = source.intB;
+	target.int1 = source.int1;
+	target.intA1 = source.intA1;
+	target.intB1 = source.intB1;
+	target.int2 = source.int2;
+	target.int3 = source.int3;
+	target.int3X = source.int3X;
+	target.int3Y = source.int3Y;
+	target.int3Z = source.int3Z;
+	target.int6 = source.int6;
+	target.int8X = source.int8X;
+	target.int8Y = source.int8Y;
+	target.int8Z = source.int8Z;
+	target.int16 = source.int16;
+	target.int32 = source.int32;
+	target.addCpixelEnabled = source.addCpixelEnabled;
+	target.addCpixelEnabledFalse = source.addCpixelEnabledFalse;
+	target.alternateEnabledFalse = source.alternateEnabledFalse;
+	target.benesiT1Enabled = source.benesiT1Enabled;
+	target.benesiT1EnabledFalse = source.benesiT1EnabledFalse;
+	target.benesiT1MEnabledFalse = source.benesiT1MEnabledFalse;
+	target.functionEnabled4dFalse = source.functionEnabled4dFalse;
+	target.functionEnabledAuxCFalse = source.functionEnabledAuxCFalse;
+	target.functionEnabled = source.functionEnabled;
+	target.functionEnabledFalse = source.functionEnabledFalse;
+	target.functionEnabledx = source.functionEnabledx;
+	target.functionEnabledy = source.functionEnabledy;
+	target.functionEnabledz = source.functionEnabledz;
+	target.functionEnabledw = source.functionEnabledw;
+	target.functionEnabledxFalse = source.functionEnabledxFalse;
+	target.functionEnabledyFalse = source.functionEnabledyFalse;
+	target.functionEnabledzFalse = source.functionEnabledzFalse;
+	target.functionEnabledwFalse = source.functionEnabledwFalse;
+	target.functionEnabledAx = source.functionEnabledAx;
+	target.functionEnabledAy = source.functionEnabledAy;
+	target.functionEnabledAz = source.functionEnabledAz;
+	target.functionEnabledAw = source.functionEnabledAw;
+	target.functionEnabledAxFalse = source.functionEnabledAxFalse;
+	target.functionEnabledAyFalse = source.functionEnabledAyFalse;
+	target.functionEnabledAzFalse = source.functionEnabledAzFalse;
+	target.functionEnabledAwFalse = source.functionEnabledAwFalse;
+	target.functionEnabledBx = source.functionEnabledBx;
+	target.functionEnabledBy = source.functionEnabledBy;
+	target.functionEnabledBz = source.functionEnabledBz;
+	target.functionEnabledBxFalse = source.functionEnabledBxFalse;
+	target.functionEnabledByFalse = source.functionEnabledByFalse;
+	target.functionEnabledBzFalse = source.functionEnabledBzFalse;
+	target.functionEnabledBwFalse = source.functionEnabledBwFalse;
+	target.functionEnabledCx = source.functionEnabledCx;
+	target.functionEnabledCy = source.functionEnabledCy;
+	target.functionEnabledCz = source.functionEnabledCz;
+	target.functionEnabledCxFalse = source.functionEnabledCxFalse;
+	target.functionEnabledCyFalse = source.functionEnabledCyFalse;
+	target.functionEnabledCzFalse = source.functionEnabledCzFalse;
+	target.functionEnabledCwFalse = source.functionEnabledCwFalse;
+	target.functionEnabledAFalse = source.functionEnabledAFalse;
+	target.functionEnabledBFalse = source.functionEnabledBFalse;
+	target.functionEnabledCFalse = source.functionEnabledCFalse;
+	target.functionEnabledDFalse = source.functionEnabledDFalse;
+	target.functionEnabledEFalse = source.functionEnabledEFalse;
+	target.functionEnabledFFalse = source.functionEnabledFFalse;
+	target.functionEnabledGFalse = source.functionEnabledGFalse;
+	target.functionEnabledHFalse = source.functionEnabledHFalse;
+	target.functionEnabledIFalse = source.functionEnabledIFalse;
+	target.functionEnabledJFalse = source.functionEnabledJFalse;
+	target.functionEnabledKFalse = source.functionEnabledKFalse;
+	target.functionEnabledM = source.functionEnabledM;
+	target.functionEnabledMFalse = source.functionEnabledMFalse;
+	target.functionEnabledNFalse = source.functionEnabledNFalse;
+	target.functionEnabledOFalse = source.functionEnabledOFalse;
+	target.functionEnabledPFalse = source.functionEnabledPFalse;
+	target.functionEnabledRFalse = source.functionEnabledRFalse;
+	target.functionEnabledSFalse = source.functionEnabledSFalse;
+	target.functionEnabledSwFalse = source.functionEnabledSwFalse;
+	target.functionEnabledTFalse = source.functionEnabledTFalse;
+	target.functionEnabledXFalse = source.functionEnabledXFalse;
+	target.functionEnabledYFalse = source.functionEnabledYFalse;
+	target.functionEnabledZcFalse = source.functionEnabledZcFalse;
+	target.juliaMode = source.juliaMode;
+	target.rotationEnabled = source.rotationEnabled;
+	target.rotationEnabledFalse = source.rotationEnabledFalse;
+	target.rotation2EnabledFalse = source.rotation2EnabledFalse;
+	target.sphereInversionEnabledFalse = source.sphereInversionEnabledFalse;
+	target.spheresEnabled = source.spheresEnabled;
+	return target;
+}
+
+inline sFractalTransformCommonClD clPromoteSFractalTransformCommonClD(
+	const sFractalTransformCommonCl &source)
+{
+	sFractalTransformCommonClD target;
+	target.additionConstant0555 = toClDouble4(source.additionConstant0555);
+	target.additionConstant0777 = toClDouble4(source.additionConstant0777);
+	target.additionConstant000 = toClDouble4(source.additionConstant000);
+	target.additionConstantA000 = toClDouble4(source.additionConstantA000);
+	target.additionConstantP000 = toClDouble4(source.additionConstantP000);
+	target.additionConstant111 = toClDouble4(source.additionConstant111);
+	target.additionConstantA111 = toClDouble4(source.additionConstantA111);
+	target.additionConstant222 = toClDouble4(source.additionConstant222);
+	target.additionConstantNeg100 = toClDouble4(source.additionConstantNeg100);
+	target.constantMultiplier000 = toClDouble4(source.constantMultiplier000);
+	target.constantMultiplier001 = toClDouble4(source.constantMultiplier001);
+	target.constantMultiplier010 = toClDouble4(source.constantMultiplier010);
+	target.constantMultiplier100 = toClDouble4(source.constantMultiplier100);
+	target.constantMultiplierA100 = toClDouble4(source.constantMultiplierA100);
+	target.constantMultiplier111 = toClDouble4(source.constantMultiplier111);
+	target.constantMultiplierA111 = toClDouble4(source.constantMultiplierA111);
+	target.constantMultiplierB111 = toClDouble4(source.constantMultiplierB111);
+	target.constantMultiplierC111 = toClDouble4(source.constantMultiplierC111);
+	target.constantMultiplier121 = toClDouble4(source.constantMultiplier121);
+	target.constantMultiplier122 = toClDouble4(source.constantMultiplier122);
+	target.constantMultiplier221 = toClDouble4(source.constantMultiplier221);
+	target.constantMultiplier222 = toClDouble4(source.constantMultiplier222);
+	target.constantMultiplier441 = toClDouble4(source.constantMultiplier441);
+	target.juliaC = toClDouble4(source.juliaC);
+	target.offset000 = toClDouble4(source.offset000);
+	target.offsetA000 = toClDouble4(source.offsetA000);
+	target.offsetF000 = toClDouble4(source.offsetF000);
+	target.offset001 = toClDouble4(source.offset001);
+	target.offset002 = toClDouble4(source.offset002);
+	target.offset010 = toClDouble4(source.offset010);
+	target.offset100 = toClDouble4(source.offset100);
+	target.offset101 = toClDouble4(source.offset101);
+	target.offset110 = toClDouble4(source.offset110);
+	target.offset1105 = toClDouble4(source.offset1105);
+	target.offset111 = toClDouble4(source.offset111);
+	target.offsetA111 = toClDouble4(source.offsetA111);
+	target.offsetB111 = toClDouble4(source.offsetB111);
+	target.offsetC111 = toClDouble4(source.offsetC111);
+	target.offset200 = toClDouble4(source.offset200);
+	target.offsetA200 = toClDouble4(source.offsetA200);
+	target.offset222 = toClDouble4(source.offset222);
+	target.offsetA222 = toClDouble4(source.offsetA222);
+	target.offset333 = toClDouble4(source.offset333);
+	target.power025 = toClDouble4(source.power025);
+	target.power8 = toClDouble4(source.power8);
+	target.vec111 = toClDouble4(source.vec111);
+	target.rotation = toClDouble3(source.rotation);
+	target.rotation2 = toClDouble3(source.rotation2);
+	target.rotationXYZ = toClDouble3(source.rotationXYZ);
+	target.rotation2XYZ = toClDouble3(source.rotation2XYZ);
+	target.rotationVary = toClDouble3(source.rotationVary);
+	target.rotation44a = toClDouble3(source.rotation44a);
+	target.rotation44b = toClDouble3(source.rotation44b);
+	target.scaleP222 = toClDouble4(source.scaleP222);
+	target.scale3D000 = toClDouble4(source.scale3D000);
+	target.scale3D111 = toClDouble4(source.scale3D111);
+	target.scale3D222 = toClDouble4(source.scale3D222);
+	target.scale3Da222 = toClDouble4(source.scale3Da222);
+	target.scale3Db222 = toClDouble4(source.scale3Db222);
+	target.scale3Dc222 = toClDouble4(source.scale3Dc222);
+	target.scale3Dd222 = toClDouble4(source.scale3Dd222);
+	target.scale3D333 = toClDouble4(source.scale3D333);
+	target.scale3D444 = toClDouble4(source.scale3D444);
+	target.additionConstant0000 = toClDouble4(source.additionConstant0000);
+	target.offset0000 = toClDouble4(source.offset0000);
+	target.offsetA0000 = toClDouble4(source.offsetA0000);
+	target.offsetB0000 = toClDouble4(source.offsetB0000);
+	target.offsetp5555 = toClDouble4(source.offsetp5555);
+	target.offset1111 = toClDouble4(source.offset1111);
+	target.offsetA1111 = toClDouble4(source.offsetA1111);
+	target.offsetB1111 = toClDouble4(source.offsetB1111);
+	target.offsetNeg1111 = toClDouble4(source.offsetNeg1111);
+	target.offset2222 = toClDouble4(source.offset2222);
+	target.additionConstant111d5 = toClDouble4(source.additionConstant111d5);
+	target.constantMultiplier1220 = toClDouble4(source.constantMultiplier1220);
+	target.scale0000 = toClDouble4(source.scale0000);
+	target.scale1111 = toClDouble4(source.scale1111);
+	target.rotationMatrix = toClMatrix33D(source.rotationMatrix);
+	target.rotationMatrix2 = toClMatrix33D(source.rotationMatrix2);
+	target.rotationMatrixXYZ = toClMatrix33D(source.rotationMatrixXYZ);
+	target.rotationMatrix2XYZ = toClMatrix33D(source.rotationMatrix2XYZ);
+	target.rotationMatrixVary = toClMatrix33D(source.rotationMatrixVary);
+	target.rotationMatrix44 = toClMatrix44D(source.rotationMatrix44);
+	target.angle0 = source.angle0;
+	target.angleDegA = source.angleDegA;
+	target.angleDegB = source.angleDegB;
+	target.angleDegC = source.angleDegC;
+	target.cosA = source.cosA;
+	target.cosB = source.cosB;
+	target.cosC = source.cosC;
+	target.sinA = source.sinA;
+	target.sinB = source.sinB;
+	target.sinC = source.sinC;
+	target.angle45 = source.angle45;
+	target.angle72 = source.angle72;
+	target.alphaAngleOffset = source.alphaAngleOffset;
+	target.betaAngleOffset = source.betaAngleOffset;
+	target.foldingValue = source.foldingValue;
+	target.foldingLimit = source.foldingLimit;
+	target.invert0 = source.invert0;
+	target.invert1 = source.invert1;
+	target.offset = source.offset;
+	target.offset0 = source.offset0;
+	target.offsetA0 = source.offsetA0;
+	target.offsetB0 = source.offsetB0;
+	target.offsetC0 = source.offsetC0;
+	target.offsetD0 = source.offsetD0;
+	target.offsetE0 = source.offsetE0;
+	target.offsetF0 = source.offsetF0;
+	target.offsetR0 = source.offsetR0;
+	target.offset0005 = source.offset0005;
+	target.offsetp01 = source.offsetp01;
+	target.offsetAp01 = source.offsetAp01;
+	target.offsetBp01 = source.offsetBp01;
+	target.offsetp05 = source.offsetp05;
+	target.offset01 = source.offset01;
+	target.offsetp1 = source.offsetp1;
+	target.offset02 = source.offset02;
+	target.offset05 = source.offset05;
+	target.offsetA05 = source.offsetA05;
+	target.offsetB05 = source.offsetB05;
+	target.offset1 = source.offset1;
+	target.offsetA1 = source.offsetA1;
+	target.offsetR1 = source.offsetR1;
+	target.offsetT1 = source.offsetT1;
+	target.offset105 = source.offset105;
+	target.offset2 = source.offset2;
+	target.offsetA2 = source.offsetA2;
+	target.offsetE2 = source.offsetE2;
+	target.offsetF2 = source.offsetF2;
+	target.offsetR2 = source.offsetR2;
+	target.offset3 = source.offset3;
+	target.offset4 = source.offset4;
+	target.multiplication = source.multiplication;
+	target.minR0 = source.minR0;
+	target.minR05 = source.minR05;
+	target.minR06 = source.minR06;
+	target.minR2p25 = source.minR2p25;
+	target.maxR2d1 = source.maxR2d1;
+	target.maxMinR0factor = source.maxMinR0factor;
+	target.maxMinR2factor = source.maxMinR2factor;
+	target.radius1 = source.radius1;
+	target.scaleNeg1 = source.scaleNeg1;
+	target.scale = source.scale;
+	target.scale0 = source.scale0;
+	target.scaleA0 = source.scaleA0;
+	target.scaleB0 = source.scaleB0;
+	target.scaleC0 = source.scaleC0;
+	target.scale025 = source.scale025;
+	target.scale05 = source.scale05;
+	target.scale08 = source.scale08;
+	target.scale1 = source.scale1;
+	target.scaleA1 = source.scaleA1;
+	target.scaleB1 = source.scaleB1;
+	target.scaleC1 = source.scaleC1;
+	target.scaleD1 = source.scaleD1;
+	target.scaleE1 = source.scaleE1;
+	target.scaleF1 = source.scaleF1;
+	target.scaleG1 = source.scaleG1;
+	target.scale1p1 = source.scale1p1;
+	target.scale015 = source.scale015;
+	target.scale2 = source.scale2;
+	target.scaleA2 = source.scaleA2;
+	target.scale3 = source.scale3;
+	target.scaleA3 = source.scaleA3;
+	target.scaleB3 = source.scaleB3;
+	target.scale4 = source.scale4;
+	target.scale5 = source.scale5;
+	target.scale6 = source.scale6;
+	target.scale8 = source.scale8;
+	target.scale16 = source.scale16;
+	target.scale25 = source.scale25;
+	target.scaleMain2 = source.scaleMain2;
+	target.scaleVary0 = source.scaleVary0;
+	target.pwr05 = source.pwr05;
+	target.pwr4 = source.pwr4;
+	target.pwr8 = source.pwr8;
+	target.pwr8a = source.pwr8a;
+	target.sqtR = source.sqtR;
+	target.mboxFactor1 = source.mboxFactor1;
+	target.inv0 = source.inv0;
+	target.inv1 = source.inv1;
+	target.startIterations = source.startIterations;
+	target.startIterations250 = source.startIterations250;
+	target.stopIterations = source.stopIterations;
+	target.stopIterations15 = source.stopIterations15;
+	target.stopIterations50 = source.stopIterations50;
+	target.startIterationsA = source.startIterationsA;
+	target.stopIterationsA = source.stopIterationsA;
+	target.startIterationsB = source.startIterationsB;
+	target.stopIterationsB = source.stopIterationsB;
+	target.startIterationsC = source.startIterationsC;
+	target.stopIterationsC = source.stopIterationsC;
+	target.stopIterationsC1 = source.stopIterationsC1;
+	target.startIterationsCx = source.startIterationsCx;
+	target.stopIterationsCx = source.stopIterationsCx;
+	target.startIterationsCy = source.startIterationsCy;
+	target.stopIterationsCy = source.stopIterationsCy;
+	target.startIterationsCz = source.startIterationsCz;
+	target.stopIterationsCz = source.stopIterationsCz;
+	target.startIterationsD = source.startIterationsD;
+	target.stopIterationsD = source.stopIterationsD;
+	target.stopIterationsD1 = source.stopIterationsD1;
+	target.startIterationsE = source.startIterationsE;
+	target.stopIterationsE = source.stopIterationsE;
+	target.startIterationsF = source.startIterationsF;
+	target.stopIterationsF = source.stopIterationsF;
+	target.startIterationsG = source.startIterationsG;
+	target.stopIterationsG = source.stopIterationsG;
+	target.startIterationsH = source.startIterationsH;
+	target.stopIterationsH = source.stopIterationsH;
+	target.startIterationsI = source.startIterationsI;
+	target.stopIterationsI = source.stopIterationsI;
+	target.startIterationsJ = source.startIterationsJ;
+	target.stopIterationsJ = source.stopIterationsJ;
+	target.startIterationsK = source.startIterationsK;
+	target.stopIterationsK = source.stopIterationsK;
+	target.startIterationsM = source.startIterationsM;
+	target.stopIterationsM = source.stopIterationsM;
+	target.startIterationsN = source.startIterationsN;
+	target.stopIterationsN = source.stopIterationsN;
+	target.startIterationsO = source.startIterationsO;
+	target.stopIterationsO = source.stopIterationsO;
+	target.startIterationsP = source.startIterationsP;
+	target.stopIterationsP = source.stopIterationsP;
+	target.stopIterationsP1 = source.stopIterationsP1;
+	target.startIterationsR = source.startIterationsR;
+	target.stopIterationsR = source.stopIterationsR;
+	target.stopIterationsR1 = source.stopIterationsR1;
+	target.startIterationsRV = source.startIterationsRV;
+	target.stopIterationsRV = source.stopIterationsRV;
+	target.startIterationsS = source.startIterationsS;
+	target.stopIterationsS = source.stopIterationsS;
+	target.startIterationsT = source.startIterationsT;
+	target.stopIterationsT = source.stopIterationsT;
+	target.stopIterationsT1 = source.stopIterationsT1;
+	target.startIterationsTM = source.startIterationsTM;
+	target.stopIterationsTM1 = source.stopIterationsTM1;
+	target.startIterationsX = source.startIterationsX;
+	target.stopIterationsX = source.stopIterationsX;
+	target.startIterationsY = source.startIterationsY;
+	target.stopIterationsY = source.stopIterationsY;
+	target.startIterationsZ = source.startIterationsZ;
+	target.stopIterationsZ = source.stopIterationsZ;
+	target.startIterationsZc = source.startIterationsZc;
+	target.stopIterationsZc = source.stopIterationsZc;
+	target.stopIterations1 = source.stopIterations1;
+	target.intA = source.intA;
+	target.intB = source.intB;
+	target.int1 = source.int1;
+	target.intA1 = source.intA1;
+	target.intB1 = source.intB1;
+	target.int2 = source.int2;
+	target.int3 = source.int3;
+	target.int3X = source.int3X;
+	target.int3Y = source.int3Y;
+	target.int3Z = source.int3Z;
+	target.int6 = source.int6;
+	target.int8X = source.int8X;
+	target.int8Y = source.int8Y;
+	target.int8Z = source.int8Z;
+	target.int16 = source.int16;
+	target.int32 = source.int32;
+	target.addCpixelEnabled = source.addCpixelEnabled;
+	target.addCpixelEnabledFalse = source.addCpixelEnabledFalse;
+	target.alternateEnabledFalse = source.alternateEnabledFalse;
+	target.benesiT1Enabled = source.benesiT1Enabled;
+	target.benesiT1EnabledFalse = source.benesiT1EnabledFalse;
+	target.benesiT1MEnabledFalse = source.benesiT1MEnabledFalse;
+	target.functionEnabled4dFalse = source.functionEnabled4dFalse;
+	target.functionEnabledAuxCFalse = source.functionEnabledAuxCFalse;
+	target.functionEnabled = source.functionEnabled;
+	target.functionEnabledFalse = source.functionEnabledFalse;
+	target.functionEnabledx = source.functionEnabledx;
+	target.functionEnabledy = source.functionEnabledy;
+	target.functionEnabledz = source.functionEnabledz;
+	target.functionEnabledw = source.functionEnabledw;
+	target.functionEnabledxFalse = source.functionEnabledxFalse;
+	target.functionEnabledyFalse = source.functionEnabledyFalse;
+	target.functionEnabledzFalse = source.functionEnabledzFalse;
+	target.functionEnabledwFalse = source.functionEnabledwFalse;
+	target.functionEnabledAx = source.functionEnabledAx;
+	target.functionEnabledAy = source.functionEnabledAy;
+	target.functionEnabledAz = source.functionEnabledAz;
+	target.functionEnabledAw = source.functionEnabledAw;
+	target.functionEnabledAxFalse = source.functionEnabledAxFalse;
+	target.functionEnabledAyFalse = source.functionEnabledAyFalse;
+	target.functionEnabledAzFalse = source.functionEnabledAzFalse;
+	target.functionEnabledAwFalse = source.functionEnabledAwFalse;
+	target.functionEnabledBx = source.functionEnabledBx;
+	target.functionEnabledBy = source.functionEnabledBy;
+	target.functionEnabledBz = source.functionEnabledBz;
+	target.functionEnabledBxFalse = source.functionEnabledBxFalse;
+	target.functionEnabledByFalse = source.functionEnabledByFalse;
+	target.functionEnabledBzFalse = source.functionEnabledBzFalse;
+	target.functionEnabledBwFalse = source.functionEnabledBwFalse;
+	target.functionEnabledCx = source.functionEnabledCx;
+	target.functionEnabledCy = source.functionEnabledCy;
+	target.functionEnabledCz = source.functionEnabledCz;
+	target.functionEnabledCxFalse = source.functionEnabledCxFalse;
+	target.functionEnabledCyFalse = source.functionEnabledCyFalse;
+	target.functionEnabledCzFalse = source.functionEnabledCzFalse;
+	target.functionEnabledCwFalse = source.functionEnabledCwFalse;
+	target.functionEnabledAFalse = source.functionEnabledAFalse;
+	target.functionEnabledBFalse = source.functionEnabledBFalse;
+	target.functionEnabledCFalse = source.functionEnabledCFalse;
+	target.functionEnabledDFalse = source.functionEnabledDFalse;
+	target.functionEnabledEFalse = source.functionEnabledEFalse;
+	target.functionEnabledFFalse = source.functionEnabledFFalse;
+	target.functionEnabledGFalse = source.functionEnabledGFalse;
+	target.functionEnabledHFalse = source.functionEnabledHFalse;
+	target.functionEnabledIFalse = source.functionEnabledIFalse;
+	target.functionEnabledJFalse = source.functionEnabledJFalse;
+	target.functionEnabledKFalse = source.functionEnabledKFalse;
+	target.functionEnabledM = source.functionEnabledM;
+	target.functionEnabledMFalse = source.functionEnabledMFalse;
+	target.functionEnabledNFalse = source.functionEnabledNFalse;
+	target.functionEnabledOFalse = source.functionEnabledOFalse;
+	target.functionEnabledPFalse = source.functionEnabledPFalse;
+	target.functionEnabledRFalse = source.functionEnabledRFalse;
+	target.functionEnabledSFalse = source.functionEnabledSFalse;
+	target.functionEnabledSwFalse = source.functionEnabledSwFalse;
+	target.functionEnabledTFalse = source.functionEnabledTFalse;
+	target.functionEnabledXFalse = source.functionEnabledXFalse;
+	target.functionEnabledYFalse = source.functionEnabledYFalse;
+	target.functionEnabledZcFalse = source.functionEnabledZcFalse;
+	target.juliaMode = source.juliaMode;
+	target.rotationEnabled = source.rotationEnabled;
+	target.rotationEnabledFalse = source.rotationEnabledFalse;
+	target.rotation2EnabledFalse = source.rotation2EnabledFalse;
+	target.sphereInversionEnabledFalse = source.sphereInversionEnabledFalse;
+	target.spheresEnabled = source.spheresEnabled;
+	return target;
+}
+
+typedef struct ALIGN_DOUBLE
+{
+	sFractalMandelbulbClD bulb;
+	sFractalIFSClD IFS;
+	sFractalMandelboxClD mandelbox;
+	sFractalGeneralizedFoldBoxClD genFoldBox;
+	sFractalBoxFoldBulbPow2ClD foldingIntPow;
+	sFractalMandelboxVary4DClD mandelboxVary4D;
+	sFractalAexionClD aexion;
+	sFractalBuffaloClD buffalo;
+	sFractalPlatonicSolidClD platonicSolid;
+	sFractalTransformCommonClD transformCommon;
+	sFractalAnalyticDEClD analyticDE;
+	sFractalMandelbulbMultiClD mandelbulbMulti;
+	sFractalSinTan2TrigClD sinTan2Trig;
+	sFractalSurfBoxClD surfBox;
+	sFractalSurfFoldsClD surfFolds;
+	sFractalDonutClD donut;
+	sFoldColorClD foldColor;
+	sFractalMagTransformsClD magTransf;
+	sFractalCparaClD Cpara;
+	sFractalComboClD combo;
+	sFractalASurf3FoldsClD aSurf3Folds;
+	sFractalCombo3ClD combo3;
+	sFractalCombo4ClD combo4;
+	sFractalCombo5ClD combo5;
+	sFractalCombo6ClD combo6;
+	cl_double3 juliaConstant;
+	cl_double3 constantMultiplier;
+	cl_double formulaWeight;
+	cl_double initialWAxis;
+	cl_int formula;
+	cl_int formulaIterations;
+	cl_int formulaStartIteration;
+	cl_int formulaStopIteration;
+	cl_int juliaMode;
+	cl_int dontAddCConstant;
+	cl_int checkForBailout;
+	cl_int formulaMaxiter;
+#ifdef USE_OPENCL
+#endif
+} sFractalClD;
+
+inline sFractalClD clCopySFractalClD(const sFractal &source)
+{
+	sFractalClD target;
+	target.bulb = clCopySFractalMandelbulbClD(source.bulb);
+	target.IFS = clCopySFractalIFSClD(source.IFS);
+	target.mandelbox = clCopySFractalMandelboxClD(source.mandelbox);
+	target.genFoldBox = clCopySFractalGeneralizedFoldBoxClD(source.genFoldBox);
+	target.foldingIntPow = clCopySFractalBoxFoldBulbPow2ClD(source.foldingIntPow);
+	target.mandelboxVary4D = clCopySFractalMandelboxVary4DClD(source.mandelboxVary4D);
+	target.aexion = clCopySFractalAexionClD(source.aexion);
+	target.buffalo = clCopySFractalBuffaloClD(source.buffalo);
+	target.platonicSolid = clCopySFractalPlatonicSolidClD(source.platonicSolid);
+	target.transformCommon = clCopySFractalTransformCommonClD(source.transformCommon);
+	target.analyticDE = clCopySFractalAnalyticDEClD(source.analyticDE);
+	target.mandelbulbMulti = clCopySFractalMandelbulbMultiClD(source.mandelbulbMulti);
+	target.sinTan2Trig = clCopySFractalSinTan2TrigClD(source.sinTan2Trig);
+	target.surfBox = clCopySFractalSurfBoxClD(source.surfBox);
+	target.surfFolds = clCopySFractalSurfFoldsClD(source.surfFolds);
+	target.donut = clCopySFractalDonutClD(source.donut);
+	target.foldColor = clCopySFoldColorClD(source.foldColor);
+	target.magTransf = clCopySFractalMagTransformsClD(source.magTransf);
+	target.Cpara = clCopySFractalCparaClD(source.Cpara);
+	target.combo = clCopySFractalComboClD(source.combo);
+	target.aSurf3Folds = clCopySFractalASurf3FoldsClD(source.aSurf3Folds);
+	target.combo3 = clCopySFractalCombo3ClD(source.combo3);
+	target.combo4 = clCopySFractalCombo4ClD(source.combo4);
+	target.combo5 = clCopySFractalCombo5ClD(source.combo5);
+	target.combo6 = clCopySFractalCombo6ClD(source.combo6);
+	target.juliaConstant = toClDouble3(source.juliaConstant);
+	target.constantMultiplier = toClDouble3(source.constantMultiplier);
+	target.formulaWeight = source.formulaWeight;
+	target.initialWAxis = source.initialWAxis;
+	target.formula = source.formula;
+	target.formulaIterations = source.formulaIterations;
+	target.formulaStartIteration = source.formulaStartIteration;
+	target.formulaStopIteration = source.formulaStopIteration;
+	target.juliaMode = source.juliaMode;
+	target.dontAddCConstant = source.dontAddCConstant;
+	target.checkForBailout = source.checkForBailout;
+	target.formulaMaxiter = source.formulaMaxiter;
+	return target;
+}
+
+inline sFractalClD clPromoteSFractalClD(const sFractalCl &source)
+{
+	sFractalClD target;
+	target.bulb = clPromoteSFractalMandelbulbClD(source.bulb);
+	target.IFS = clPromoteSFractalIFSClD(source.IFS);
+	target.mandelbox = clPromoteSFractalMandelboxClD(source.mandelbox);
+	target.genFoldBox = clPromoteSFractalGeneralizedFoldBoxClD(source.genFoldBox);
+	target.foldingIntPow = clPromoteSFractalBoxFoldBulbPow2ClD(source.foldingIntPow);
+	target.mandelboxVary4D = clPromoteSFractalMandelboxVary4DClD(source.mandelboxVary4D);
+	target.aexion = clPromoteSFractalAexionClD(source.aexion);
+	target.buffalo = clPromoteSFractalBuffaloClD(source.buffalo);
+	target.platonicSolid = clPromoteSFractalPlatonicSolidClD(source.platonicSolid);
+	target.transformCommon = clPromoteSFractalTransformCommonClD(source.transformCommon);
+	target.analyticDE = clPromoteSFractalAnalyticDEClD(source.analyticDE);
+	target.mandelbulbMulti = clPromoteSFractalMandelbulbMultiClD(source.mandelbulbMulti);
+	target.sinTan2Trig = clPromoteSFractalSinTan2TrigClD(source.sinTan2Trig);
+	target.surfBox = clPromoteSFractalSurfBoxClD(source.surfBox);
+	target.surfFolds = clPromoteSFractalSurfFoldsClD(source.surfFolds);
+	target.donut = clPromoteSFractalDonutClD(source.donut);
+	target.foldColor = clPromoteSFoldColorClD(source.foldColor);
+	target.magTransf = clPromoteSFractalMagTransformsClD(source.magTransf);
+	target.Cpara = clPromoteSFractalCparaClD(source.Cpara);
+	target.combo = clPromoteSFractalComboClD(source.combo);
+	target.aSurf3Folds = clPromoteSFractalASurf3FoldsClD(source.aSurf3Folds);
+	target.combo3 = clPromoteSFractalCombo3ClD(source.combo3);
+	target.combo4 = clPromoteSFractalCombo4ClD(source.combo4);
+	target.combo5 = clPromoteSFractalCombo5ClD(source.combo5);
+	target.combo6 = clPromoteSFractalCombo6ClD(source.combo6);
+	target.juliaConstant = toClDouble3(source.juliaConstant);
+	target.constantMultiplier = toClDouble3(source.constantMultiplier);
+	target.formulaWeight = source.formulaWeight;
+	target.initialWAxis = source.initialWAxis;
+	target.formula = source.formula;
+	target.formulaIterations = source.formulaIterations;
+	target.formulaStartIteration = source.formulaStartIteration;
+	target.formulaStopIteration = source.formulaStopIteration;
+	target.juliaMode = source.juliaMode;
+	target.dontAddCConstant = source.dontAddCConstant;
+	target.checkForBailout = source.checkForBailout;
+	target.formulaMaxiter = source.formulaMaxiter;
+	return target;
+}
+
 inline sExtendedAuxCl clCopySExtendedAuxCl(const sExtendedAux &source)
 {
 	sExtendedAuxCl target;
@@ -1052,7 +3310,7 @@ inline sFractalGeneralizedFoldBoxCl clCopySFractalGeneralizedFoldBoxCl(
 	target.sides_icosa = source.sides_icosa;
 	target.sides_box6 = source.sides_box6;
 	target.sides_box5 = source.sides_box5;
-	target.type = enumGeneralizedFoldBoxTypeCl(source.type);
+	target.type = static_cast<enumGeneralizedFoldBoxTypeCl>(source.type);
 	return target;
 }
 
@@ -1216,88 +3474,88 @@ inline sFractalMandelbulbMultiCl clCopySFractalMandelbulbMultiCl(
 	const sFractalMandelbulbMulti &source)
 {
 	sFractalMandelbulbMultiCl target;
-	target.acosOrAsin = enumMulti_acosOrAsinCl(source.acosOrAsin);
-	target.acosOrAsinA = enumMulti_acosOrAsinCl(source.acosOrAsinA);
-	target.atanOrAtan2 = enumMulti_atanOrAtan2Cl(source.atanOrAtan2);
-	target.atanOrAtan2A = enumMulti_atanOrAtan2Cl(source.atanOrAtan2A);
-	target.orderOfXYZ = enumMulti_OrderOfXYZCl(source.orderOfXYZ);
-	target.orderOfXYZ2 = enumMulti_OrderOfXYZCl(source.orderOfXYZ2);
-	target.orderOfXYZC = enumMulti_OrderOfXYZCl(source.orderOfXYZC);
+	target.acosOrAsin = static_cast<enumMulti_acosOrAsinCl>(source.acosOrAsin);
+	target.acosOrAsinA = static_cast<enumMulti_acosOrAsinCl>(source.acosOrAsinA);
+	target.atanOrAtan2 = static_cast<enumMulti_atanOrAtan2Cl>(source.atanOrAtan2);
+	target.atanOrAtan2A = static_cast<enumMulti_atanOrAtan2Cl>(source.atanOrAtan2A);
+	target.orderOfXYZ = static_cast<enumMulti_OrderOfXYZCl>(source.orderOfXYZ);
+	target.orderOfXYZ2 = static_cast<enumMulti_OrderOfXYZCl>(source.orderOfXYZ2);
+	target.orderOfXYZC = static_cast<enumMulti_OrderOfXYZCl>(source.orderOfXYZC);
 	return target;
 }
 
 inline sFractalSinTan2TrigCl clCopySFractalSinTan2TrigCl(const sFractalSinTan2Trig &source)
 {
 	sFractalSinTan2TrigCl target;
-	target.asinOrAcos = enumMulti_asinOrAcosCl(source.asinOrAcos);
-	target.atan2OrAtan = enumMulti_atan2OrAtanCl(source.atan2OrAtan);
-	target.orderOfZYX = enumMulti_OrderOfZYXCl(source.orderOfZYX);
+	target.asinOrAcos = static_cast<enumMulti_asinOrAcosCl>(source.asinOrAcos);
+	target.atan2OrAtan = static_cast<enumMulti_atan2OrAtanCl>(source.atan2OrAtan);
+	target.orderOfZYX = static_cast<enumMulti_OrderOfZYXCl>(source.orderOfZYX);
 	return target;
 }
 
 inline sFractalSurfFoldsCl clCopySFractalSurfFoldsCl(const sFractalSurfFolds &source)
 {
 	sFractalSurfFoldsCl target;
-	target.orderOfFolds1 = enumMulti_orderOfFoldsCl(source.orderOfFolds1);
-	target.orderOfFolds2 = enumMulti_orderOfFoldsCl(source.orderOfFolds2);
-	target.orderOfFolds3 = enumMulti_orderOfFoldsCl(source.orderOfFolds3);
-	target.orderOfFolds4 = enumMulti_orderOfFoldsCl(source.orderOfFolds4);
-	target.orderOfFolds5 = enumMulti_orderOfFoldsCl(source.orderOfFolds5);
+	target.orderOfFolds1 = static_cast<enumMulti_orderOfFoldsCl>(source.orderOfFolds1);
+	target.orderOfFolds2 = static_cast<enumMulti_orderOfFoldsCl>(source.orderOfFolds2);
+	target.orderOfFolds3 = static_cast<enumMulti_orderOfFoldsCl>(source.orderOfFolds3);
+	target.orderOfFolds4 = static_cast<enumMulti_orderOfFoldsCl>(source.orderOfFolds4);
+	target.orderOfFolds5 = static_cast<enumMulti_orderOfFoldsCl>(source.orderOfFolds5);
 	return target;
 }
 
 inline sFractalASurf3FoldsCl clCopySFractalASurf3FoldsCl(const sFractalASurf3Folds &source)
 {
 	sFractalASurf3FoldsCl target;
-	target.orderOf3Folds1 = enumMulti_orderOf3FoldsCl(source.orderOf3Folds1);
-	target.orderOf3Folds2 = enumMulti_orderOf3FoldsCl(source.orderOf3Folds2);
-	target.orderOf3Folds3 = enumMulti_orderOf3FoldsCl(source.orderOf3Folds3);
+	target.orderOf3Folds1 = static_cast<enumMulti_orderOf3FoldsCl>(source.orderOf3Folds1);
+	target.orderOf3Folds2 = static_cast<enumMulti_orderOf3FoldsCl>(source.orderOf3Folds2);
+	target.orderOf3Folds3 = static_cast<enumMulti_orderOf3FoldsCl>(source.orderOf3Folds3);
 	return target;
 }
 
 inline sFractalMagTransformsCl clCopySFractalMagTransformsCl(const sFractalMagTransforms &source)
 {
 	sFractalMagTransformsCl target;
-	target.orderOfTransf1 = enumMulti_orderOfTransfCl(source.orderOfTransf1);
-	target.orderOfTransf2 = enumMulti_orderOfTransfCl(source.orderOfTransf2);
-	target.orderOfTransf3 = enumMulti_orderOfTransfCl(source.orderOfTransf3);
-	target.orderOfTransf4 = enumMulti_orderOfTransfCl(source.orderOfTransf4);
-	target.orderOfTransf5 = enumMulti_orderOfTransfCl(source.orderOfTransf5);
+	target.orderOfTransf1 = static_cast<enumMulti_orderOfTransfCl>(source.orderOfTransf1);
+	target.orderOfTransf2 = static_cast<enumMulti_orderOfTransfCl>(source.orderOfTransf2);
+	target.orderOfTransf3 = static_cast<enumMulti_orderOfTransfCl>(source.orderOfTransf3);
+	target.orderOfTransf4 = static_cast<enumMulti_orderOfTransfCl>(source.orderOfTransf4);
+	target.orderOfTransf5 = static_cast<enumMulti_orderOfTransfCl>(source.orderOfTransf5);
 	return target;
 }
 
 inline sFractalCombo3Cl clCopySFractalCombo3Cl(const sFractalCombo3 &source)
 {
 	sFractalCombo3Cl target;
-	target.combo3 = enumMulti_combo3Cl(source.combo3);
+	target.combo3 = static_cast<enumMulti_combo3Cl>(source.combo3);
 	return target;
 }
 
 inline sFractalCombo4Cl clCopySFractalCombo4Cl(const sFractalCombo4 &source)
 {
 	sFractalCombo4Cl target;
-	target.combo4 = enumMulti_combo4Cl(source.combo4);
+	target.combo4 = static_cast<enumMulti_combo4Cl>(source.combo4);
 	return target;
 }
 
 inline sFractalCombo5Cl clCopySFractalCombo5Cl(const sFractalCombo5 &source)
 {
 	sFractalCombo5Cl target;
-	target.combo5 = enumMulti_combo5Cl(source.combo5);
+	target.combo5 = static_cast<enumMulti_combo5Cl>(source.combo5);
 	return target;
 }
 
 inline sFractalCombo6Cl clCopySFractalCombo6Cl(const sFractalCombo6 &source)
 {
 	sFractalCombo6Cl target;
-	target.combo6 = enumMulti_combo6Cl(source.combo6);
+	target.combo6 = static_cast<enumMulti_combo6Cl>(source.combo6);
 	return target;
 }
 
 inline sFractalComboCl clCopySFractalComboCl(const sFractalCombo &source)
 {
 	sFractalComboCl target;
-	target.modeA = enumComboCl(source.modeA);
+	target.modeA = static_cast<enumComboCl>(source.modeA);
 	return target;
 }
 
@@ -1457,6 +3715,7 @@ inline sFractalTransformCommonCl clCopySFractalTransformCommonCl(
 	target.rotationMatrixXYZ = toClMatrix33(source.rotationMatrixXYZ);
 	target.rotationMatrix2XYZ = toClMatrix33(source.rotationMatrix2XYZ);
 	target.rotationMatrixVary = toClMatrix33(source.rotationMatrixVary);
+	target.rotationMatrix44 = toClMatrix44(source.rotationMatrix44);
 	target.angle0 = source.angle0;
 	target.angleDegA = source.angleDegA;
 	target.angleDegB = source.angleDegB;
