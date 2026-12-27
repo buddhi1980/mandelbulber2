@@ -71,19 +71,7 @@ cFormulaComboBox::cFormulaComboBox(QWidget *parent) : QComboBox(parent), CommonM
 	setFocusPolicy(Qt::StrongFocus);
 	setEditable(true);
 
-	// The macOS style draws an editable combo box with the height of the native control, regardless
-	// of the widget height, and clips the formula icon to it. Fusion uses the whole height
-	if (style()->inherits("QMacStyle"))
-	{
-		// setStyle() does not take the ownership; one style object is shared by all formula combo boxes
-		static QStyle *fusionStyle = nullptr;
-		if (!fusionStyle)
-		{
-			fusionStyle = QStyleFactory::create("Fusion");
-			if (fusionStyle) fusionStyle->setParent(qApp);
-		}
-		if (fusionStyle) setStyle(fusionStyle);
-	}
+	ReplaceMacStyle();
 
 	// add a filter model to filter matching items
 	pFilterModel = new QSortFilterProxyModel(this);
@@ -106,6 +94,30 @@ cFormulaComboBox::~cFormulaComboBox()
 {
 	// iconCache.clear(); !!! it's is static member and shoudl be kept to the end of the universe
 	instances.removeAll(this);
+}
+
+void cFormulaComboBox::ReplaceMacStyle()
+{
+	// The macOS style draws an editable combo box with the height of the native control, regardless
+	// of the widget height, and clips the formula icon to it. Fusion uses the whole height
+	if (style()->inherits("QMacStyle"))
+	{
+		// setStyle() does not take the ownership; one style object is shared by all formula combo boxes
+		static QStyle *fusionStyle = nullptr;
+		if (!fusionStyle)
+		{
+			fusionStyle = QStyleFactory::create("Fusion");
+			if (fusionStyle) fusionStyle->setParent(qApp);
+		}
+		if (fusionStyle) setStyle(fusionStyle);
+	}
+}
+
+void cFormulaComboBox::changeEvent(QEvent *event)
+{
+	QComboBox::changeEvent(event);
+	// the style can be changed in the preferences while the combo box exists
+	if (event->type() == QEvent::StyleChange) ReplaceMacStyle();
 }
 
 void cFormulaComboBox::onCompleterActivated(QString text)

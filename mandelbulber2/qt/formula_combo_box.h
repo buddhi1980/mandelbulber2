@@ -71,12 +71,14 @@ public:
 protected:
 	void paintEvent(QPaintEvent *event) override;
 	void contextMenuEvent(QContextMenuEvent *event) override;
+	void changeEvent(QEvent *event) override;
 
 private slots:
 	void onCompleterActivated(QString text);
 	void slotToggleFavourite();
 
 private:
+	void ReplaceMacStyle();
 	QIcon GetIconFromCache(const QString &filename);
 	int GetDefault();
 	QString GetCurrentInternalName() const;
