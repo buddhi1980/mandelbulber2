@@ -423,7 +423,8 @@ bool cRenderJob::Execute()
 				// qDebug() << "runningJobs" << runningJobs;
 
 				inProgress = true;
-				*renderData->stopRequest = false;
+				// a request which came during the first pass is for the whole image
+				if (repeat == 0) *renderData->stopRequest = false;
 
 				WriteLog("cRenderJob::Execute(void): running jobs = " + QString::number(runningJobs), 2);
 
@@ -536,6 +537,7 @@ bool cRenderJob::Execute()
 				result = renderer->RenderImage();
 
 				if (twoPassStereo && repeat == 0) renderData->stereo.StoreImageInBuffer(image);
+				if (!result) break;
 			}
 		}
 
@@ -689,6 +691,11 @@ bool cRenderJob::Execute()
 				}
 
 				if (twoPassStereo && repeat == 0) renderData->stereo.StoreImageInBuffer(image);
+				if (twoPassStereo && repeat == 0 && *renderData->stopRequest)
+				{
+					result = false;
+					break;
+				}
 			} // next repeat
 
 			if (!renderData->configuration.UseForcedFastPreview())
