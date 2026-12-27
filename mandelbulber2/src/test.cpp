@@ -1231,6 +1231,12 @@ void Test::regressionScenes() const
 
 void Test::netRenderCacheCleanup() const
 {
+	if (!IsBenchmarking())
+	{
+		void TestNetRenderChangedFile(const QString &folder); // in test_netrender_changed_file.cpp
+		TestNetRenderChangedFile(testFolder() + QDir::separator());
+	}
+
 	// NetRender cache files not used for more than one hour are deleted (issue #766)
 	QString dir = testFolder() + QDir::separator() + "netrender_cache_cleanup";
 	QDir(dir).removeRecursively();

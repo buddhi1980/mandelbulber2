@@ -49,6 +49,13 @@ cTextureCache::~cTextureCache()
 	// TODO Auto-generated destructor stub
 }
 
+void cTextureCache::Remove(const QString &fileName)
+{
+	mutex.lock();
+	cache.remove(fileName);
+	mutex.unlock();
+}
+
 void cTextureCache::setMaxSize(size_t _maxSizeKB)
 {
 	mutex.lock();
