@@ -35,9 +35,14 @@
 #ifndef MANDELBULBER2_SRC_PLACEMENT_GRID_H_
 #define MANDELBULBER2_SRC_PLACEMENT_GRID_H_
 
+#include <functional>
+#include <memory>
 #include <vector>
 
 #include "algebra.hpp"
+#include "projection_3d.hpp"
+
+class cParameterContainer;
 
 struct sPlacementGridSettings
 {
@@ -64,5 +69,51 @@ double PlacementGridSpacing(
 // it. Only the part of the planes near the camera target is covered.
 std::vector<sPlacementGridLine> PlacementGridLines(
 	const sPlacementGridSettings &settings, const CVector3 &camera, const CVector3 &target);
+
+// projection of the grid to the image, the same as the renderer uses for its pixels
+class cPlacementGridView
+{
+public:
+	struct sSegment
+	{
+		CVector3 point1;
+		CVector3 point2;
+		// x and y in pixels, z is the distance from the camera
+		CVector3 screen1;
+		CVector3 screen2;
+	};
+
+	cPlacementGridView(
+		std::shared_ptr<const cParameterContainer> params, double width, double height);
+
+	// both eyes of a stereoscopic image have a projection of their own, so there is no grid
+	static bool IsPossible(std::shared_ptr<const cParameterContainer> params);
+
+	// returns false when the point can't be in the image
+	bool Project(const CVector3 &point, CVector3 *screenPoint) const;
+
+	// the parts of the line which are in front of the camera
+	std::vector<sSegment> Segments(const sPlacementGridLine &line) const;
+
+	// Finds the point of the lines which is the nearest one to the position in the image.
+	// getDepth gives the distance of the surface for a pixel. Points behind it are not accepted.
+	bool FindNearestPoint(const std::vector<sPlacementGridLine> &lines,
+		const CVector2<double> &position, double maxDistance,
+		const std::function<double(int x, int y)> &getDepth, CVector3 *nearestPoint) const;
+
+private:
+	void AddSegment(
+		const CVector3 &point1, const CVector3 &point2, std::vector<sSegment> *segments) const;
+
+	CVector3 camera;
+	CRotationMatrix mRotInv;
+	params::enumPerspectiveType perspectiveType;
+	double fov;
+	double reverse;
+	double aspectRatio;
+	double width;
+	double height;
+	double nearestDepth;
+};
 
 #endif /* MANDELBULBER2_SRC_PLACEMENT_GRID_H_ */

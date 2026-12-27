@@ -40,11 +40,11 @@ dropping the `-dev` suffix at a release bump changes the title automatically. Th
     combo (`comboBox_grid_type`: Crosshair, Thirds grid, Golden ratio — composition guides drawn on
     the image, `RenderedImage::SetGridType`). **3D grid** (`checkBox_placement_grid`) shows a grid in
     the space of the fractal for placing objects: red lines along x, green along y, blue along z,
-    hidden behind surfaces, with the coordinates of the line under the mouse pointer. The `...`
+    faint behind surfaces, with the coordinates of the line under the mouse pointer. The `...`
     button opens its settings (`cPlacementGridSettings`): planes x-y, x-z, y-z, spacing (0 = 1/5 of
     the distance to the target, rounded to 1, 2 or 5), origin. The lines come from
     `PlacementGridLines()` (`src/placement_grid.cpp`); they are only drawn on the preview, never into
-    saved images. The settings are application parameters (`placement_grid*`).
+    saved images. The grid isn't shown with stereoscopic rendering. The settings are application parameters (`placement_grid*`).
 - a **menu bar** (see below), a **status bar**, and one **QToolBar**.
 - thirteen **QDockWidget** panels (Navigation, Effects, Objects, Image adjustments, Rendering engine,
   Info/log, Animation, Statistics, Queue, Measurement, Material editor, Materials, Gamepad) —

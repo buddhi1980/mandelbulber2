@@ -57,12 +57,6 @@
 
 using namespace Qt;
 
-namespace
-{
-// lines of the placement grid are drawn in short segments, so the depth is right along the line
-const int placementGridSegments = 20;
-} // namespace
-
 RenderedImage::RenderedImage(QWidget *parent) : QWidget(parent)
 {
 	// makes RenderedImage focusable to catch keyboard events
@@ -179,7 +173,7 @@ void RenderedImage::paintEvent(QPaintEvent *event)
 			}
 		}
 
-		if (params && placementGrid.visible && isFocus && !anaglyphMode)
+		if (params && placementGrid.visible && isFocus)
 		{
 			DisplayPlacementGridCoordinates();
 		}
@@ -1221,112 +1215,47 @@ void RenderedImage::SetPlacementGrid(const sPlacementGridSettings &settings)
 
 void RenderedImage::DisplayPlacementGrid()
 {
+	if (!cPlacementGridView::IsPossible(params)) return;
 	const CVector3 camera = params->Get<CVector3>("camera");
 	const CVector3 target = params->Get<CVector3>("target");
-	const CVector3 rotation = params->Get<CVector3>("camera_rotation");
-	const params::enumPerspectiveType perspectiveType =
-		static_cast<params::enumPerspectiveType>(params->Get<int>("perspective_type"));
-	const double fov = CalcFOV(params->Get<double>("fov"), perspectiveType);
-	const int width = image->GetPreviewWidth();
-	const int height = image->GetPreviewHeight();
-
-	CRotationMatrix mRotInv;
-	mRotInv.RotateY(-rotation.z / 180.0 * M_PI);
-	mRotInv.RotateX(-rotation.y / 180.0 * M_PI);
-	mRotInv.RotateZ(-rotation.x / 180.0 * M_PI);
+	const cPlacementGridView view(params, image->GetPreviewWidth(), image->GetPreviewHeight());
 
 	const sRGB8 colors[3] = {sRGB8(255, 60, 60), sRGB8(60, 220, 60), sRGB8(80, 130, 255)};
 	for (const sPlacementGridLine &line : PlacementGridLines(placementGrid, camera, target))
 	{
 		const float opacity = line.throughOrigin ? 0.9f : 0.5f;
-		line3D(line.point1, line.point2, camera, target, mRotInv, perspectiveType, fov, width, height,
-			colors[line.axis], line.throughOrigin ? 2.0 : 1.0, sRGBFloat(opacity, opacity, opacity),
-			placementGridSegments, 1);
+		for (const cPlacementGridView::sSegment &segment : view.Segments(line))
+		{
+			image->AntiAliasedLine(segment.screen1.x, segment.screen1.y, segment.screen2.x,
+				segment.screen2.y, segment.screen1.z, segment.screen2.z, colors[line.axis],
+				sRGBFloat(opacity, opacity, opacity), line.throughOrigin ? 2.0 : 1.0, 1);
+		}
 	}
 }
 
 // shows the coordinates of the grid line which is under the mouse pointer
 void RenderedImage::DisplayPlacementGridCoordinates()
 {
+	if (!cPlacementGridView::IsPossible(params)) return;
 	const CVector3 camera = params->Get<CVector3>("camera");
 	const CVector3 target = params->Get<CVector3>("target");
-	const CVector3 rotation = params->Get<CVector3>("camera_rotation");
-	const params::enumPerspectiveType perspectiveType =
-		static_cast<params::enumPerspectiveType>(params->Get<int>("perspective_type"));
-	const double fov = CalcFOV(params->Get<double>("fov"), perspectiveType);
 	const int width = image->GetPreviewWidth();
 	const int height = image->GetPreviewHeight();
-
-	CRotationMatrix mRotInv;
-	mRotInv.RotateY(-rotation.z / 180.0 * M_PI);
-	mRotInv.RotateX(-rotation.y / 180.0 * M_PI);
-	mRotInv.RotateZ(-rotation.x / 180.0 * M_PI);
+	if (lastMousePosition.x < 0 || lastMousePosition.y < 0 || lastMousePosition.x >= width
+			|| lastMousePosition.y >= height)
+		return;
 
 	const double dpiScale = image->GetDpiScale();
-	const double maxDistance = 5.0 * dpiScale;
-	const CVector2<int> imagePoint = lastMousePosition / image->GetPreviewScale();
-	if (imagePoint.x < 0 || imagePoint.y < 0 || imagePoint.x >= int(image->GetWidth())
-			|| imagePoint.y >= int(image->GetHeight()))
-		return;
-	const double surfaceDepth = image->GetPixelZBuffer(imagePoint.x, imagePoint.y);
+	const double previewScale = image->GetPreviewScale();
+	auto getDepth = [&](int x, int y)
+	{ return image->GetPixelZBuffer(int(x / previewScale), int(y / previewScale)); };
 
-	auto project = [&](const CVector3 &point)
-	{ return InvProjection3D(point, camera, mRotInv, perspectiveType, fov, width, height); };
-
-	// nearest visible point of the grid
-	bool found = false;
-	double nearest = maxDistance;
 	CVector3 nearestPoint;
-	for (const sPlacementGridLine &line : PlacementGridLines(placementGrid, camera, target))
-	{
-		const CVector3 step = (line.point2 - line.point1) / placementGridSegments;
-		for (int i = 0; i < placementGridSegments; i++)
-		{
-			CVector3 start = line.point1 + step * i;
-			CVector3 end = start + step;
-			CVector3 screenStart = project(start);
-			CVector3 screenEnd = project(end);
-			if (!(screenStart.z > 0.0 && screenEnd.z > 0.0)) continue;
-
-			// The middle of the visible part isn't the middle in space because of the perspective, so
-			// the segment is cut in halves until it is short on the screen.
-			auto distanceToMouse = [&](const CVector3 &a, const CVector3 &b)
-			{
-				const double dx = b.x - a.x;
-				const double dy = b.y - a.y;
-				const double length2 = dx * dx + dy * dy;
-				double t = 0.0;
-				if (length2 > 0.0)
-					t = ((lastMousePosition.x - a.x) * dx + (lastMousePosition.y - a.y) * dy) / length2;
-				t = qBound(0.0, t, 1.0);
-				return std::hypot(a.x + dx * t - lastMousePosition.x, a.y + dy * t - lastMousePosition.y);
-			};
-			if (distanceToMouse(screenStart, screenEnd) >= nearest) continue;
-			for (int j = 0; j < 30; j++)
-			{
-				const CVector3 middle = (start + end) * 0.5;
-				const CVector3 screenMiddle = project(middle);
-				if (distanceToMouse(screenStart, screenMiddle) < distanceToMouse(screenMiddle, screenEnd))
-				{
-					end = middle;
-					screenEnd = screenMiddle;
-				}
-				else
-				{
-					start = middle;
-					screenStart = screenMiddle;
-				}
-			}
-			const double distance = distanceToMouse(screenStart, screenEnd);
-			if (distance < nearest && screenStart.z <= surfaceDepth)
-			{
-				nearest = distance;
-				nearestPoint = start;
-				found = true;
-			}
-		}
-	}
-	if (!found) return;
+	if (!cPlacementGridView(params, width, height)
+				.FindNearestPoint(PlacementGridLines(placementGrid, camera, target),
+					CVector2<double>(lastMousePosition.x, lastMousePosition.y), 5.0 * dpiScale, getDepth,
+					&nearestPoint))
+		return;
 
 	// digits which are not more precise than the grid
 	const double spacing = PlacementGridSpacing(placementGrid, camera, target);
