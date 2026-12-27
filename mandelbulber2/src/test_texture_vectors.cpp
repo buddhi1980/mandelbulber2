@@ -106,8 +106,8 @@ void Test::textureVectors() const
 						qPrintable(
 							QString("mapping %1, object %2, texture %3, vector %4: %5 %6 instead of %7 %8")
 								.arg(type)
-								.arg(objectRotation.Debug())
-								.arg(textureRotation.Debug())
+								.arg(QString::fromStdString(objectRotation.Debug()))
+								.arg(QString::fromStdString(textureRotation.Debug()))
 								.arg(i)
 								.arg(change.x)
 								.arg(change.y)
