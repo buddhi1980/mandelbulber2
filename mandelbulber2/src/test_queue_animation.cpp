@@ -51,12 +51,20 @@
 void TestQueueAnimation(const QString &folder)
 {
 	const QString path = folder + QDir::separator();
+	// the frames are saved in the folders of each scene, the copies of the settings in the folders
+	// which are set in the program
 	const QString flightFolder = path + "queueFlight";
 	const QString keyframeFolder = path + "queueKeyframe";
+	const QStringList names = {"scene v1.1", "scene v1.2"};
 	QVERIFY(QDir().mkpath(flightFolder));
 	QVERIFY(QDir().mkpath(keyframeFolder));
+	for (const QString &name : names)
+	{
+		QVERIFY(QDir().mkpath(flightFolder + QDir::separator() + name));
+		QVERIFY(QDir().mkpath(keyframeFolder + QDir::separator() + name));
+	}
 
-	// a scene with two frames of a flight and two keyframes
+	// scenes with two frames of a flight and two keyframes
 	std::shared_ptr<cParameterContainer> par(new cParameterContainer());
 	std::shared_ptr<cFractalContainer> fractPar(new cFractalContainer());
 	std::shared_ptr<cAnimationFrames> frames(new cAnimationFrames());
@@ -72,8 +80,6 @@ void TestQueueAnimation(const QString &folder)
 	}
 	par->Set("image_width", 5);
 	par->Set("image_height", 5);
-	par->Set("anim_flight_dir", flightFolder + QDir::separator());
-	par->Set("anim_keyframe_dir", keyframeFolder + QDir::separator());
 	frames->AddAnimatedParameter("camera", par->GetAsOneParameter("camera"), par);
 	keyframes->AddAnimatedParameter("camera", par->GetAsOneParameter("camera"), par);
 	for (int i = 0; i < 2; i++)
@@ -81,9 +87,14 @@ void TestQueueAnimation(const QString &folder)
 		frames->AddFrame(par, fractPar, 1);
 		keyframes->AddFrame(par, fractPar, 1);
 	}
-	cSettings settings(cSettings::formatCondensedText);
-	settings.CreateText(par, fractPar, frames, keyframes);
-	QVERIFY(settings.SaveToFile(path + "animation.fract"));
+	for (const QString &name : names)
+	{
+		par->Set("anim_flight_dir", flightFolder + QDir::separator() + name + QDir::separator());
+		par->Set("anim_keyframe_dir", keyframeFolder + QDir::separator() + name + QDir::separator());
+		cSettings settings(cSettings::formatCondensedText);
+		settings.CreateText(par, fractPar, frames, keyframes);
+		QVERIFY(settings.SaveToFile(path + name + ".fract"));
+	}
 
 	// the same without frames
 	cSettings settingsWithoutFrames(cSettings::formatCondensedText);
@@ -101,8 +112,11 @@ void TestQueueAnimation(const QString &folder)
 	gQueue = queue.get();
 	// an entry without frames doesn't keep the queue from rendering the next ones
 	queue->Append(path + "noFrames.fract", cQueue::queue_FLIGHT);
-	queue->Append(path + "animation.fract", cQueue::queue_FLIGHT);
-	queue->Append(path + "animation.fract", cQueue::queue_KEYFRAME);
+	for (const QString &name : names)
+	{
+		queue->Append(path + name + ".fract", cQueue::queue_FLIGHT);
+		queue->Append(path + name + ".fract", cQueue::queue_KEYFRAME);
+	}
 	const int entriesBefore = queue->GetQueueSize();
 
 	// without GUI the queue gets no image and makes its own one
@@ -114,14 +128,20 @@ void TestQueueAnimation(const QString &folder)
 	gPar->Set("anim_flight_dir", oldFlightFolder);
 	gPar->Set("anim_keyframe_dir", oldKeyframeFolder);
 
-	QCOMPARE(entriesBefore, 3);
+	QCOMPARE(entriesBefore, 5);
 	QCOMPARE(entriesAfter, 0);
 	const QStringList images = {"*.png", "*.jpg"};
-	QCOMPARE(int(QDir(flightFolder).entryList(images, QDir::Files).size()), 2);
-	QCOMPARE(int(QDir(keyframeFolder).entryList(images, QDir::Files).size()), 2);
-	// the settings are saved next to the frames
-	QCOMPARE(int(QDir(flightFolder).entryList({"*.fract"}, QDir::Files).size()), 1);
-	QCOMPARE(int(QDir(keyframeFolder).entryList({"*.fract"}, QDir::Files).size()), 1);
+	for (const QString &animationFolder : {flightFolder, keyframeFolder})
+	{
+		const QDir dir(animationFolder);
+		for (const QString &name : names)
+		{
+			QCOMPARE(int(QDir(dir.filePath(name)).entryList(images, QDir::Files).size()), 2);
+			// each scene has its own copy of the settings, also when only the part after a dot differs
+			const QStringList copies = dir.entryList({"queue_" + name + "_*.fract"}, QDir::Files);
+			QCOMPARE(int(copies.size()), 1);
+		}
+	}
 	// the file of the entry without frames is not deleted
 	QCOMPARE(
 		int(QDir(path + "animationQueue").entryList({"queue_noFrames*"}, QDir::Files).size()), 1);
