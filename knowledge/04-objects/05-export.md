@@ -136,8 +136,9 @@ buttons, a **Show Layers** button that opens the built-in `PlayerWidget` image-s
 
 ## Mesh sequence of an animation
 
-`mandelbulber2 -n --voxel ply -K -s 0 -e 100 scene.fract` exports one mesh for each frame of the
-keyframe animation (`cHeadless::RenderVoxelKeyframeAnimation()`). The frame number is added to
+`mandelbulber2 -n --voxel ply -K -s 0 -e 100 scene.fract` exports one mesh for each frame from 0
+to 100 of the keyframe animation (`cHeadless::RenderVoxelKeyframeAnimation()`). The last frame is
+included like in rendering of images, the end 0 means all frames. The frame number is added to
 `mesh_output_filename`. With `--voxel slice` every frame gets its own folder in `voxel_image_path`.
 All frames use the limits of the scene, so set custom limits which contain the whole animation.
 

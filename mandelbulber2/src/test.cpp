@@ -1602,6 +1602,38 @@ void Test::incompleteVolumeExport() const
 	QVERIFY(QFile::resize(folder.filePath("layer_00001.png"), 0));
 	QVERIFY(!cVoxelExport::IsComplete(folder, 3));
 
+	// a mesh sequence of an animation with 3 frames, the last chosen frame is included
+	const auto oldPar = gPar;
+	const auto oldKeyframes = gKeyframes;
+	gPar.reset(new cParameterContainer(*oldPar));
+	gKeyframes.reset(new cKeyframes());
+	gKeyframes->AddAnimatedParameter("main_fov", gPar, gParFractal);
+	gKeyframes->AddFrame(gPar, gParFractal, 2);
+	gKeyframes->AddFrame(gPar, gParFractal, 2);
+	gPar->Set("voxel_custom_limit_enabled", true);
+	for (const QString axis : {"x", "y", "z"})
+		gPar->Set("voxel_samples_" + axis, 8);
+	cHeadless headless(gMainInterface);
+	const auto framesOfSequence = [&](int first, int last)
+	{
+		const QString name = QString("sequence_%1_%2").arg(first).arg(last);
+		gPar->Set("mesh_output_filename", folder.filePath(name + ".ply"));
+		gPar->Set("keyframe_first_to_render", first);
+		gPar->Set("keyframe_last_to_render", last);
+		headless.RenderVoxelKeyframeAnimation("ply");
+		QString frames;
+		for (const QString &file : folder.entryList({name + "_*.ply"}, QDir::Files, QDir::Name))
+			frames += file.at(file.size() - 5);
+		return frames;
+	};
+	QStringList sequences;
+	for (const auto &range : QList<QPair<int, int>>(
+				 {{0, 0}, {0, 9999999}, {0, 1}, {1, 1}, {1, 2}, {2, 2}, {0, 3}, {2, 1}, {3, 3}}))
+		sequences.append(framesOfSequence(range.first, range.second));
+	gPar = oldPar;
+	gKeyframes = oldKeyframes;
+	QCOMPARE(sequences, QStringList({"012", "012", "01", "1", "12", "2", "012", "", ""}));
+
 	gPar->Set("opencl_enabled", openClEnabled);
 }
 

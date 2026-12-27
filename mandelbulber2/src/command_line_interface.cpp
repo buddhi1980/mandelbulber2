@@ -566,7 +566,7 @@ void cCommandLineInterface::printExampleHelpAndExit()
 		cHeadless::ansiYellow)
 			<< "\n";
 	out << QObject::tr(
-		"Saves one mesh for each frame from 0 to 99 of the keyframe animation, as "
+		"Saves one mesh for each frame from 0 to 100 of the keyframe animation, as "
 		"mesh_00000.ply, mesh_00001.ply and so on.")
 			<< "\n\n";
 

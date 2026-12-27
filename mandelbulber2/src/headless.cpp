@@ -210,16 +210,16 @@ bool cHeadless::RenderVoxelKeyframeAnimation(const QString &voxelFormat)
 	{ return slicesFolder.filePath("frame_" + numberOfFrame(frame)); };
 	const int firstFrame = gPar->Get<int>("keyframe_first_to_render");
 	const int totalFrames = gKeyframes->GetTotalNumberOfFrames();
-	int lastFrame = gPar->Get<int>("keyframe_last_to_render");
-	if (lastFrame == 0 || lastFrame > totalFrames) lastFrame = totalFrames;
+	const int endFrame =
+		cAnimationFrames::EndOfRange(gPar->Get<int>("keyframe_last_to_render"), totalFrames);
 
-	if (firstFrame >= lastFrame)
+	if (firstFrame >= endFrame)
 	{
 		cErrorMessage::showMessage(
 			QObject::tr(
-				"There are no frames to export: first frame %1, end frame %2, the animation has %3")
+				"There are no frames to export: first frame %1, last frame %2, the animation has %3 frames")
 				.arg(firstFrame)
-				.arg(lastFrame)
+				.arg(qMax(endFrame - 1, 0))
 				.arg(totalFrames),
 			cErrorMessage::errorMessage);
 		emit finished();
@@ -231,7 +231,7 @@ bool cHeadless::RenderVoxelKeyframeAnimation(const QString &voxelFormat)
 	{ return ply ? QFile::exists(name) : !cVoxelExport::FindLayers(QDir(name)).isEmpty(); };
 
 	// with the option --never-delete nothing is exported when one of the files already exists
-	for (int frame = firstFrame; systemData.silent && frame < lastFrame; frame++)
+	for (int frame = firstFrame; systemData.silent && frame < endFrame; frame++)
 	{
 		const QString name = ply ? meshFileOfFrame(frame) : folderOfFrame(frame);
 		if (exists(name))
@@ -243,7 +243,7 @@ bool cHeadless::RenderVoxelKeyframeAnimation(const QString &voxelFormat)
 		}
 	}
 
-	for (int frame = firstFrame; frame < lastFrame; frame++)
+	for (int frame = firstFrame; frame < endFrame; frame++)
 	{
 		if (systemData.globalStopRequest)
 		{
