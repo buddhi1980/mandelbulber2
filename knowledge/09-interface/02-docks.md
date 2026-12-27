@@ -112,7 +112,8 @@ Note: colors/DE coloring, bump/normal mapping, texture mapping and material shad
   2560x1440, 4096x2160, 7680x4320; persisted in a separate container saved to
   `systemDirectories.GetResolutionPresetsFile()`), and "connect fractal detail level
   with image resolution" (`checkBox_connect_detail_level`).
-  The option is saved in the settings. `cInterface::SynchronizeInterface()` sets its reference
+  The option is saved in the settings as `connect_detail_level`; `connect_detail_level_2` of the second
+  checkbox is only a copy. `cInterface::SynchronizeInterface()` sets its reference
   (`lockedDetailLevel`, `lockedImageResolution`) every time the settings are written to the UI.
 - **Anti-aliasing**: `antialiasing_enabled`, samples `antialiasing_number_of_samples`, adaptive
   mode, separate sample count shown for OpenCL.

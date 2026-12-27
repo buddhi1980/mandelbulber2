@@ -526,9 +526,9 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 
 	par->addParam("auto_refresh", false, morphNone, paramApp);
 	par->addParam("auto_refresh_period", 0.1, 0.02, 10.0, morphNone, paramApp);
-	// two checkboxes for the same option, always with the same state
+	// two checkboxes for the same option, the second one is a copy which is not saved
 	par->addParam("connect_detail_level", false, morphNone, paramStandard);
-	par->addParam("connect_detail_level_2", false, morphNone, paramStandard);
+	par->addParam("connect_detail_level_2", false, morphNone, paramNoSave);
 
 	par->addParam("julia_preview_distance", 3.0, 1e-10, 1000.0, morphNone, paramApp);
 	par->addParam("julia_preview", true, morphNone, paramApp);

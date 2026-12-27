@@ -592,6 +592,9 @@ void cInterface::SynchronizeInterface(std::shared_ptr<cParameterContainer> par,
 
 	if (!gInterfaceReadyForSynchronization && mode == qInterface::read) return;
 
+	if (mode == qInterface::write)
+		par->Set("connect_detail_level_2", par->Get<bool>("connect_detail_level"));
+
 	WriteLog("cInterface::SynchronizeInterface: dockWidget_effects", 3);
 	SynchronizeInterfaceWindow(mainWindow->ui->dockWidget_effects, par, mode);
 	WriteLog("cInterface::SynchronizeInterface: dockWidget_image_adjustments", 3);
