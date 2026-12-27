@@ -205,6 +205,7 @@ plus 159 standalone transforms, 47 dIFS transforms, 14 dIFS fractals, 5 testing 
 | Sphere Packing | sphere_packing | CustomDE | 100 | depth, inversions |
 | Horned Sphere | horned_sphere | CustomDE | 100 | depth, thickness |
 | Coil of Coils | coil_of_coils | CustomDE | 100 | turns per level, radii |
+| Layered Cube | layered_cube | CustomDE | 100 | depth, layer rule |
 
 ## The classic Mandelbulb math
 

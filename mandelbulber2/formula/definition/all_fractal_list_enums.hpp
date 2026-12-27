@@ -369,6 +369,7 @@ enum enumFractalFormula
 	spherePacking = 312,
 	hornedSphere = 313,
 	coilOfCoils = 314,
+	layeredCube = 315,
 
 	transfAddConstant = 1001,
 	transfRotation = 1002,
