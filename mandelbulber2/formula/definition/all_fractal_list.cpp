@@ -392,6 +392,7 @@ void DefineFractalList(QList<cAbstractFractal *> *fractals)
 	fractals->append(new cFractalCapsuleRelief());
 	fractals->append(new cFractalRomanesco());
 	fractals->append(new cFractalAntoineNecklace());
+	fractals->append(new cFractalSpherePacking());
 
 	//------------------------ DELTA DE FORMULAS ------------------------
 

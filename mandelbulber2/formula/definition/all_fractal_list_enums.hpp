@@ -366,6 +366,7 @@ enum enumFractalFormula
 	capsuleRelief = 309,
 	romanesco = 310,
 	antoineNecklace = 311,
+	spherePacking = 312,
 
 	transfAddConstant = 1001,
 	transfRotation = 1002,

@@ -202,6 +202,7 @@ plus 159 standalone transforms, 47 dIFS transforms, 14 dIFS fractals, 5 testing 
 | Capsule Relief | capsule_relief | CustomDE | 100 | strength, detail, grain angle, levels |
 | Romanesco | romanesco | CustomDE | 100 | depth, bud size, angle |
 | Antoine Necklace | antoine_necklace | CustomDE | 100 | links, link size, thickness, depth |
+| Sphere Packing | sphere_packing | CustomDE | 100 | depth, inversions |
 
 ## The classic Mandelbulb math
 
