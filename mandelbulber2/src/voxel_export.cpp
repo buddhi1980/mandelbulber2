@@ -141,6 +141,7 @@ void cVoxelExport::ProcessVolume()
 	clMeshParams.sliceHeight = h;
 	clMeshParams.sliceWidth = w;
 	clMeshParams.coloredMesh = false;
+	clMeshParams.slicesAlongZ = true;
 
 	if (openClEnabled)
 	{
@@ -195,6 +196,7 @@ void cVoxelExport::ProcessVolume()
 			{
 				gOpenCl->openClEngineRenderFractal->ReleaseMemory();
 				gOpenCl->openClEngineRenderFractal->Unlock();
+				emit finished(); // the dialog waits for this signal
 				return;
 			}
 

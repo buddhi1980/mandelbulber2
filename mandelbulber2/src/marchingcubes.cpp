@@ -155,6 +155,7 @@ void MarchingCubes::RunMarchingCube()
 	clMeshParams.sliceHeight = numy + 1;
 	clMeshParams.sliceWidth = numz + 1;
 	clMeshParams.coloredMesh = coloredMesh;
+	clMeshParams.slicesAlongZ = false;
 
 	if (openClEnabled)
 	{
@@ -179,9 +180,10 @@ void MarchingCubes::RunMarchingCube()
 		}
 		else
 		{
-			emit finished();
 			gOpenCl->openClEngineRenderFractal->ReleaseMemory();
 			gOpenCl->openClEngineRenderFractal->Unlock();
+			*stop = true; // the mesh is not complete
+			emit finished();
 			return;
 		}
 	}
@@ -208,14 +210,17 @@ void MarchingCubes::RunMarchingCube()
 #ifdef USE_OPENCL
 		if (openClEnabled)
 		{
+			// the second plane of the buffer is at i + 1, the same as in calculateVoxelPlane()
 			size_t dataOffset = clMeshParams.sliceHeight * clMeshParams.sliceWidth;
 			bool result = gOpenCl->openClEngineRenderFractal->Render(&voxelBuffer, &colorBuffer, nullptr,
-				i, renderData->stopRequest, renderData.get(), dataOffset);
+				i + 1, renderData->stopRequest, renderData.get(), dataOffset);
 
 			if (!result)
 			{
 				gOpenCl->openClEngineRenderFractal->ReleaseMemory();
 				gOpenCl->openClEngineRenderFractal->Unlock();
+				*stop = true;		 // the mesh is not complete
+				emit finished(); // the export waits for this signal
 				return;
 			}
 		}
@@ -251,22 +256,21 @@ void MarchingCubes::calculateVoxelPlane(int i)
 	{
 		double xx = lower.x + dx * (ii + i);
 
-		for (long long jj = 0; jj < numyb; ++jj)
-		{
-			if (*stop)
-			{
-				return;
-			}
-
-			double yy = lower.y + dy * jj;
-
 #ifdef USE_OFFLOAD
 #pragma offload target(mic) inout(voxelBuffer) inout(colorBuffer) nocopy(f)
 #endif // USE_OFFLOAD
 
+		// whole rows are given to the threads, because starting the threads for each row takes longer
+		// than the calculation, especially when the processor is busy
 #pragma omp parallel for schedule(dynamic, 1)
-			for (long long kk = 0; kk < numzb;
-				++kk) // long long is used because size_t doesn't work with msvc and OpenMP
+		for (long long jj = 0; jj < numyb;
+			++jj) // long long is used because size_t doesn't work with msvc and OpenMP
+		{
+			if (*stop) continue; // it's not allowed to leave a parallel loop
+
+			double yy = lower.y + dy * jj;
+
+			for (long long kk = 0; kk < numzb; ++kk)
 			{
 				long long ptr = ii * numyzb + jj * numzb + kk;
 
