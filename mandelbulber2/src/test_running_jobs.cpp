@@ -37,6 +37,7 @@
 #include <vector>
 
 #include <QDir>
+#include <QThread>
 #include <QtTest/QtTest>
 
 #include "animation_frames.hpp"
@@ -50,6 +51,7 @@
 #include "queue.hpp"
 #include "render_job.hpp"
 #include "render_queue.hpp"
+#include "rendering_configuration.hpp"
 
 // called by Test::renderImageSave()
 void TestRunningJobs(const QString &folder)
@@ -121,5 +123,39 @@ void TestRunningJobs(const QString &folder)
 	}
 	for (std::thread &thread : threads)
 		thread.join();
+	QCOMPARE(cRenderJob::GetRunningJobCount(), 0);
+
+	// a render in its own thread counts from the launch, not first when the thread runs
+	std::shared_ptr<cImage> image(new cImage(16, 16));
+	bool stopRequest = false;
+	cRenderJob *renderJob = new cRenderJob(par, parFractal, image, 1, &stopRequest);
+	cRenderingConfiguration config;
+	config.DisableNetRender();
+	QVERIFY(renderJob->Init(cRenderJob::still, config));
+	QCOMPARE(cRenderJob::GetRunningJobCount(), 0);
+
+	QThread thread;
+	renderJob->moveToThread(&thread);
+	int countedAtStart = 0;
+	// connected before slotExecute(), so it runs in the new thread when the render hasn't started
+	QObject::connect(
+		&thread, &QThread::started, renderJob,
+		[&]() { countedAtStart = cRenderJob::GetRunningJobCount(); }, Qt::DirectConnection);
+	QObject::connect(&thread, SIGNAL(started()), renderJob, SLOT(slotExecute()));
+	QObject::connect(renderJob, SIGNAL(finished()), &thread, SLOT(quit()), Qt::DirectConnection);
+	QObject::connect(renderJob, SIGNAL(finished()), renderJob, SLOT(deleteLater()));
+	renderJob->StartInThread(&thread);
+	QVERIFY(thread.wait(60000));
+	QCOMPARE(countedAtStart, 1);
+	QCOMPARE(cRenderJob::GetRunningJobCount(), 0);
+
+	// a job which never runs doesn't count any more when it's deleted, and a waiting job isn't
+	// a render for the thumbnails
+	{
+		cRenderJob notStarted(par, parFractal, image, 1, &stopRequest);
+		notStarted.CountAsWaiting();
+		QCOMPARE(cRenderJob::GetRunningJobCount(), 1);
+		QCOMPARE(cRenderJob::GetRunningRenderCount(), 0);
+	}
 	QCOMPARE(cRenderJob::GetRunningJobCount(), 0);
 }

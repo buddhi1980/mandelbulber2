@@ -52,6 +52,7 @@
 #include "statistics.h"
 
 // forward declarations
+class QThread;
 class cImage;
 struct sRenderData;
 class cRenderingConfiguration;
@@ -99,6 +100,12 @@ public:
 	static int GetRunningJobCount() { return runningJobs + runningQueues; }
 	// only renders, without a queue which prepares a render or saves its image
 	static int GetRunningRenderCount() { return runningJobs; }
+
+	// Starts the thread where slotExecute() of this job is connected to started(). The job counts as
+	// running work already from here, otherwise the application could quit before the render starts.
+	void StartInThread(QThread *thread);
+	// The job counts as running work until Execute() has started or the job is deleted.
+	void CountAsWaiting() { waitingForStart.reset(new cRunningQueue); }
 
 	// Counts as running work as long as it exists, so that the application doesn't quit before the
 	// images of a queue are saved.
@@ -152,6 +159,7 @@ private:
 
 	void LoadTextures(int frameNo, const cRenderingConfiguration &config);
 
+	std::unique_ptr<cRunningQueue> waitingForStart;
 	bool hasQWidget;
 	bool inProgress;
 	bool ready;

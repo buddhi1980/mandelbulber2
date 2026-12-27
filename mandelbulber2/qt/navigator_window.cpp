@@ -489,7 +489,7 @@ void cNavigatorWindow::StartRender()
 	QObject::connect(thread, SIGNAL(finished()), thread, SLOT(deleteLater()));
 
 	thread->setObjectName("RenderJob");
-	thread->start();
+	renderJob->StartInThread(thread);
 	manipulations->DecreaseNumberOfStartedRenders();
 }
 

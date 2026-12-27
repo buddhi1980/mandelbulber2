@@ -363,7 +363,7 @@ void cThumbnailWidget::slotRender()
 		QObject::connect(thread, SIGNAL(started()), renderJob, SLOT(slotExecute()));
 
 		thread->setObjectName("ThumbnailWorker");
-		thread->start();
+		renderJob->StartInThread(thread);
 
 		QObject::connect(renderJob, SIGNAL(finished()), renderJob, SLOT(deleteLater()));
 		QObject::connect(renderJob, SIGNAL(finished()), thread, SLOT(quit()));
