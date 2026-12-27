@@ -36,6 +36,7 @@
 
 #include <QAbstractSocket>
 #include <QHostInfo>
+#include <QPointer>
 
 #include "error_message.hpp"
 #include "fractal_container.hpp"
@@ -198,16 +199,16 @@ void cNetRenderServer::ClientReceive(int index)
 {
 	WriteLog("NetRender - ClientReceive()", 3);
 
-	if (clients.at(index).socket->bytesAvailable() > 0)
+	// Processing of a message can remove a client from the list, so the client has to be found again
+	// before each message
+	const QPointer<QTcpSocket> socket = clients.at(index).socket;
+	while (index != -1 && socket->bytesAvailable() > 0
+				 && cNetRenderTransport::ReceiveData(socket, &clients[index].msg))
 	{
-		if (cNetRenderTransport::ReceiveData(clients.at(index).socket, &clients[index].msg))
-		{
-			ProcessData(clients.at(index).socket, &clients[index].msg);
-			cNetRenderTransport::ResetMessage(&clients[index].msg);
-
-			// try to get the next message, if available
-			ClientReceive(index); // FIXME convert recursion to while()
-		}
+		sMessage message = clients.at(index).msg;
+		cNetRenderTransport::ResetMessage(&clients[index].msg);
+		ProcessData(socket, &message);
+		index = socket ? GetClientIndexFromSocket(socket) : -1;
 	}
 }
 
@@ -403,8 +404,10 @@ void cNetRenderServer::SetCurrentAnimation(std::shared_ptr<const cParameterConta
 void cNetRenderServer::ProcessRequestBad(sMessage *inMsg, int index, QTcpSocket *socket)
 {
 	Q_UNUSED(inMsg);
-	cErrorMessage::showMessage(QObject::tr("NetRender - Client version mismatch!\n Client address:")
-															 + socket->peerAddress().toString(),
+	// not directly, because the program goes on while the message is shown and the list can change
+	gErrorMessage->showMessageFromOtherThread(
+		QObject::tr("NetRender - Client version mismatch!\n Client address:")
+			+ socket->peerAddress().toString(),
 		cErrorMessage::errorMessage, gMainInterface->mainWindow);
 	clients.removeAt(index);
 	emit ClientsChanged();
