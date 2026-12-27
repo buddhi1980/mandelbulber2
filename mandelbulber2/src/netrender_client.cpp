@@ -36,6 +36,7 @@
 
 #include <QAbstractSocket>
 #include <QHostInfo>
+#include <QSaveFile>
 
 #include "animation_flight.hpp"
 #include "animation_keyframes.hpp"
@@ -658,19 +659,16 @@ void CNetRenderClient::ProcessRequestReceivedFile(sMessage *inMsg)
 			QString fileInCache = systemDirectories.GetNetrenderFolder() + QDir::separator() + hashString
 														+ "." + QFileInfo(requestedFileName).suffix();
 
-			QFile file(fileInCache);
-			if (file.open(QIODevice::WriteOnly))
+			// an incomplete file would stay in the cache and be used as the texture
+			QSaveFile file(fileInCache);
+			if (!file.open(QIODevice::WriteOnly) || file.write(buffer) != buffer.size() || !file.commit())
 			{
-				file.write(buffer);
-				file.close();
-				fileReceived = true;
-			}
-			else
-			{
-				WriteLog(
-					QString("NetRender SEND_REQ_FILE: cannot open file %1 for writing %1").arg(fileInCache),
+				WriteLog(QString("NetRender SEND_REQ_FILE: cannot save file %1: %2")
+									 .arg(fileInCache, file.errorString()),
 					1);
 			}
+			// also after an error, otherwise the client waits for the file until the time limit
+			fileReceived = true;
 		}
 		else
 		{

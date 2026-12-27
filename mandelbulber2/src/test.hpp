@@ -57,6 +57,11 @@ public:
 
 private:
 	static QString testFolder();
+
+private slots:
+	void netRenderCacheWriteError();
+
+private:
 	enumTestMode testMode;
 
 	/* difficulty for the benchmark: 1 -> very easy, > 20 -> very hard, 10 -> default */
