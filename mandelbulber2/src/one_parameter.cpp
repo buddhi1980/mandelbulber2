@@ -34,7 +34,10 @@
 
 #include "one_parameter.hpp"
 
+#include <cmath>
+
 #include <QDebug>
+#include <QLocale>
 
 #include "write_log.hpp"
 
@@ -184,4 +187,47 @@ int cOneParameter::GetIndexByEnumeration(QString value) const
 		}
 		return enumIndex;
 	}
+}
+
+bool cOneParameter::ParseUserText(QString *text) const
+{
+	const enumVarType valueType = GetValueType();
+	if (valueType == typeString || valueType == typeNull) return true;
+
+	QString value = text->simplified();
+	if (valueType == typeBool)
+	{
+		if (value.compare("true", Qt::CaseInsensitive) == 0) value = "1";
+		if (value.compare("false", Qt::CaseInsensitive) == 0) value = "0";
+	}
+	for (int i = 0; i < enumLookup.size(); i++)
+	{
+		if (value.compare(enumLookup.at(i), Qt::CaseInsensitive) == 0)
+		{
+			value = QString::number(i);
+			break;
+		}
+	}
+
+	int maxComponents = 1;
+	if (valueType == typeVector3 || valueType == typeRgb) maxComponents = 3;
+	if (valueType == typeVector4) maxComponents = 4;
+	const QStringList components = value.split(' ');
+	if (components.size() > maxComponents) return false;
+
+	for (const QString &component : components)
+	{
+		// the same conversions as in cMultiVal::Store(), which reads any other text as zero
+		bool isNumber = false;
+		if (valueType == typeInt || valueType == typeBool)
+			component.toInt(&isNumber);
+		else if (valueType == typeRgb)
+			component.toInt(&isNumber, 16);
+		else
+			isNumber = std::isfinite(QLocale().toDouble(component, &isNumber)) && isNumber;
+		if (!isNumber) return false;
+	}
+
+	*text = value;
+	return true;
 }

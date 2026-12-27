@@ -65,6 +65,11 @@ private:
 	QString exampleOutputPath;
 
 	void renderExamples() const;
+
+private slots:
+	void overrideValueText() const;
+
+private:
 	void testFlight() const;
 	void testKeyframe() const;
 	void renderSimple() const;

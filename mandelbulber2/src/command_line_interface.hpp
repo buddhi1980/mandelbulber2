@@ -35,10 +35,13 @@
 #ifndef MANDELBULBER2_SRC_COMMAND_LINE_INTERFACE_HPP_
 #define MANDELBULBER2_SRC_COMMAND_LINE_INTERFACE_HPP_
 
+#include <memory>
+
 #include <QCommandLineParser>
 #include <QString>
 
 class QCoreApplication;
+class cParameterContainer;
 
 class cCommandLineInterface
 {
@@ -66,6 +69,7 @@ public:
 		cliErrorFPKInvalid = -15,
 		cliErrorImageFileFormatInvalid = -16,
 		cliErrorSettingsFileNotSpecified = -17,
+		cliErrorOverrideInvalid = -18,
 
 		cliErrorFlightNoFrames = -30,
 		cliErrorFlightStartFrameOutOfRange = -31,
@@ -109,7 +113,7 @@ private:
 	void handleClient();
 	void handleQueue();
 	void handleArgs();
-	void handleOverrideParameters() const;
+	void handleOverrideParameters();
 	void handleResolution();
 	void handleFpk();
 	void handleImageFileFormat();
@@ -120,6 +124,10 @@ private:
 	void handleVoxel();
 	void handleGpu();
 	void handleGpuAll();
+
+	// returns the value of KEY=VALUE as it can be stored; stops the program when it isn't valid
+	QString checkOverrideValue(
+		const std::shared_ptr<const cParameterContainer> &container, const QStringList &keyAndValue);
 
 	struct sCliData
 	{

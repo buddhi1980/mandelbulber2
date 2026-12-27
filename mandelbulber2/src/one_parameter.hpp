@@ -107,6 +107,9 @@ public:
 	bool IsEnumeration() { return !enumLookup.empty(); }
 	QString GetValueByEnumeration() const;
 	int GetIndexByEnumeration(QString value) const;
+	// checks a value typed by the user, and converts names of choices and true/false to numbers;
+	// returns false when the text can't be stored in this parameter
+	bool ParseUserText(QString *text) const;
 
 	// get parameter value
 	template <class T>

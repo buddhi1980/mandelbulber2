@@ -1068,7 +1068,7 @@ void cCommandLineInterface::handleArgs()
 	}
 }
 
-void cCommandLineInterface::handleOverrideParameters() const
+void cCommandLineInterface::handleOverrideParameters()
 {
 #if QT_VERSION < QT_VERSION_CHECK(5, 14, 0)
 	QStringList overrideParameters =
@@ -1093,14 +1093,37 @@ void cCommandLineInterface::handleOverrideParameters() const
 			if (fractalIndex >= 0 && fractalIndex < gParFractal->size())
 			{
 				gParFractal->at(fractalIndex)
-					->Set(overrideParameter[0].trimmed(), overrideParameter[1].trimmed());
+					->Set(overrideParameter[0].trimmed(),
+						checkOverrideValue(gParFractal->at(fractalIndex), overrideParameter));
 			}
 			else
 			{
-				gPar->Set(overrideParameter[0].trimmed(), overrideParameter[1].trimmed());
+				gPar->Set(overrideParameter[0].trimmed(), checkOverrideValue(gPar, overrideParameter));
 			}
 		}
 	}
+}
+
+QString cCommandLineInterface::checkOverrideValue(
+	const std::shared_ptr<const cParameterContainer> &container, const QStringList &keyAndValue)
+{
+	const QString name = keyAndValue[0].trimmed();
+	QString value = keyAndValue[1].trimmed();
+	if (!container->IfExists(name)) return value;
+
+	const cOneParameter parameter = container->GetAsOneParameter(name);
+	if (!parameter.ParseUserText(&value))
+	{
+		const QStringList choices = parameter.GetEnumLookup();
+		QString allowed = QString("a value like: %1").arg(parameter.Get<QString>(valueDefault));
+		if (parameter.GetValueType() == typeBool) allowed = "true or false";
+		if (!choices.isEmpty()) allowed = QString("one of: %1").arg(choices.join(", "));
+		cErrorMessage::showMessage(
+			QString("Override '%1=%2' is not valid\nthe parameter needs %3").arg(name, value, allowed),
+			cErrorMessage::errorMessage);
+		parser.showHelp(cliErrorOverrideInvalid);
+	}
+	return value;
 }
 
 void cCommandLineInterface::handleResolution()
