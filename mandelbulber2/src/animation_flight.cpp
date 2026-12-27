@@ -1616,6 +1616,20 @@ QString cFlightAnimation::GetFlightFilename(int index, bool netRenderCache) cons
 	return filename;
 }
 
+bool cFlightAnimation::AreAllFramesSaved() const
+{
+	const int totalFrames = frames->GetNumberOfFrames();
+	int endFrame = params->Get<int>("flight_last_to_render");
+	if (endFrame == 0 || endFrame > totalFrames) endFrame = totalFrames;
+
+	for (int index = params->Get<int>("flight_first_to_render"); index < endFrame; index++)
+	{
+		const QFileInfo file(GetFlightFilename(index, false));
+		if (!file.isFile() || file.size() == 0) return false;
+	}
+	return totalFrames > 0;
+}
+
 void cFlightAnimation::slotExportFlightToKeyframes() const
 {
 	mainInterface->SynchronizeInterface(params, fractalParams, qInterface::read);

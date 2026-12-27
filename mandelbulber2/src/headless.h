@@ -44,9 +44,15 @@
 class cHeadless : public QObject
 {
 	Q_OBJECT
+
+	bool completed = false;
+
 public:
 	cHeadless(QObject *parent);
 	~cHeadless() override;
+
+	// false when the last image or animation was not rendered or not saved
+	bool IsCompleted() const { return completed; }
 
 	enum ansiColor
 	{

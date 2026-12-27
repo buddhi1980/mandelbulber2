@@ -100,6 +100,8 @@ public:
 	void UpdateThumbnailFromImage(int index) const;
 	void InterpolateForward(int row, int column);
 	QString GetFlightFilename(int index, bool netRenderCache) const;
+	// true when there is an image for each frame which has to be rendered
+	bool AreAllFramesSaved() const;
 	void UpdateLimitsForFrameRange() const;
 	void SetNetRenderStartingFrames(const QVector<int> &startingFrames);
 

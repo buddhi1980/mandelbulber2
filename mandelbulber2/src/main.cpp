@@ -245,7 +245,7 @@ int main(int argc, char *argv[])
 
 	// start main Qt loop
 	WriteLog("application->exec()", 2);
-	int result = 0;
+	int result = commandLineInterface.getExitCode();
 	if (!systemData.globalStopRequest)
 	{
 		if (!commandLineInterface.isNoGUI() && !dataFoldersUpdated) result = gApplication->exec();

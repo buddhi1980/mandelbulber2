@@ -36,6 +36,11 @@
 
 #include <memory>
 
+#include <QDateTime>
+#include <QDir>
+#include <QFileInfo>
+#include <QHash>
+
 #include "animation_flight.hpp"
 #include "animation_keyframes.hpp"
 #include "cimage.hpp"
@@ -61,6 +66,20 @@
 cHeadless::cHeadless(QObject *parent) : QObject(parent) {}
 
 cHeadless::~cHeadless() = default;
+
+// times of the files whose names start with the given file name
+static QHash<QString, QDateTime> FileTimes(const QString &fileName)
+{
+	QHash<QString, QDateTime> times;
+	const QFileInfo info(fileName);
+	const QFileInfoList files = info.dir().entryInfoList(QDir::Files);
+	for (const QFileInfo &file : files)
+	{
+		if (file.fileName().startsWith(info.fileName()))
+			times.insert(file.absoluteFilePath(), file.lastModified());
+	}
+	return times;
+}
 
 void cHeadless::RenderStillImage(QString filename, QString imageFileFormat)
 {
@@ -109,7 +128,18 @@ void cHeadless::RenderStillImage(QString filename, QString imageFileFormat)
 
 	WriteLog(QString("Starting rendering of %1").arg(renderJob->settingsFile), 1);
 	renderJob->Init(cRenderJob::still, config);
-	renderJob->Execute();
+	completed = renderJob->Execute();
+	if (!completed)
+	{
+		cErrorMessage::showMessage(
+			tr("The image was not rendered and is not saved"), cErrorMessage::errorMessage);
+		emit finished();
+		return;
+	}
+
+	// an image from an earlier rendering is no proof that the new one is saved
+	const QHash<QString, QDateTime> oldFiles = FileTimes(filenameWithoutExtension);
+	QStringList savedFiles;
 
 	QString ext;
 	if (imageFileFormat == "png16" || imageFileFormat == "png16alpha")
@@ -129,17 +159,34 @@ void cHeadless::RenderStillImage(QString filename, QString imageFileFormat)
 		bool appendAlpha = (imageFileFormat == "png16alpha");
 		ImageFileSavePNG imageSaver(filenameWithoutExtension, image, imageConfig);
 		imageSaver.SetAppendAlphaCustom(appendAlpha);
-		imageSaver.SaveImage();
+		savedFiles = imageSaver.SaveImage();
 	}
 	else
 	{
 		ext = "." + imageFileFormat;
 		ImageFileSave::enumImageFileType imageFileType = ImageFileSave::ImageFileType(imageFileFormat);
-		SaveImage(filenameWithoutExtension + ext, imageFileType, image, this);
+		savedFiles = SaveImage(filenameWithoutExtension + ext, imageFileType, image, this);
 	}
 
-	QTextStream out(stdout);
-	out << tr("Image saved to: %1\n").arg(filenameWithoutExtension + ext);
+	completed = AreFilesSaved(savedFiles);
+	for (const QString &file : savedFiles)
+	{
+		const QFileInfo info(file);
+		const auto oldFile = oldFiles.constFind(info.absoluteFilePath());
+		if (oldFile != oldFiles.constEnd() && oldFile.value() == info.lastModified()) completed = false;
+	}
+
+	if (completed)
+	{
+		QTextStream out(stdout);
+		out << tr("Image saved to: %1\n").arg(filenameWithoutExtension + ext);
+	}
+	else
+	{
+		cErrorMessage::showMessage(
+			tr("The image was not saved: %1").arg(filenameWithoutExtension + ext),
+			cErrorMessage::errorMessage);
+	}
 
 	emit finished();
 }
@@ -250,6 +297,13 @@ void cHeadless::RenderFlightAnimation()
 	QObject::connect(gFlightAnimation, SIGNAL(updateStatistics(cStatistics)), this,
 		SLOT(slotUpdateStatistics(cStatistics)));
 	gFlightAnimation->slotRenderFlight();
+	// also true when all frames have already been there before
+	completed = gFlightAnimation->AreAllFramesSaved();
+	if (!completed)
+	{
+		cErrorMessage::showMessage(
+			tr("Not all frames of the animation were rendered and saved"), cErrorMessage::errorMessage);
+	}
 	delete gFlightAnimation;
 	gFlightAnimation = nullptr;
 	return;
@@ -273,6 +327,13 @@ void cHeadless::RenderKeyframeAnimation()
 	QObject::connect(gKeyframeAnimation, SIGNAL(updateStatistics(cStatistics)), this,
 		SLOT(slotUpdateStatistics(cStatistics)));
 	gKeyframeAnimation->slotRenderKeyframes();
+	// also true when all frames have already been there before
+	completed = gKeyframeAnimation->AreAllFramesSaved();
+	if (!completed)
+	{
+		cErrorMessage::showMessage(
+			tr("Not all frames of the animation were rendered and saved"), cErrorMessage::errorMessage);
+	}
 	delete gKeyframeAnimation;
 	gKeyframeAnimation = nullptr;
 	return;

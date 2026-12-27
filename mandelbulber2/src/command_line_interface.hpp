@@ -71,16 +71,20 @@ public:
 		cliErrorFlightStartFrameOutOfRange = -31,
 		cliErrorFlightEndFrameSmallerStartFrame = -32,
 		cliErrorFlightEndFrameOutOfRange = -33,
+		cliErrorFlightNotCompleted = -34,
 
 		cliErrorKeyframeNoFrames = -40,
 		cliErrorKeyframeStartFrameOutOfRange = -41,
 		cliErrorKeyframeEndFrameSmallerStartFrame = -42,
 		cliErrorKeyframeEndFrameOutOfRange = -43,
+		cliErrorKeyframeNotCompleted = -44,
 
 		cliErrorVoxelOutputFolderDoesNotExists = -50,
 		cliErrorVoxelOutputFormatInvalid = -51,
 
 		cliErrorBenchmarkOutputFolderInvalid = -60,
+
+		cliErrorImageNotCompleted = -20,
 
 		cliErrorOpenClNotCompiled = -70,
 		cliErrorOpenClNoPlatform = -71,
@@ -88,10 +92,12 @@ public:
 	};
 
 	void ReadCLI();
-	void ProcessCLI() const;
+	void ProcessCLI();
 	bool isNoGUI() const { return cliData.nogui; }
+	int getExitCode() const { return exitCode; }
 
 private:
+	int exitCode = 0;
 	// ## helper methods for ReadCLI
 	// arguments to cause print and exit
 	[[noreturn]] static void printExampleHelpAndExit();

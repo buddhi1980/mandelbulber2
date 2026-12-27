@@ -330,6 +330,15 @@ QStringList SaveImage(QString filename, ImageFileSave::enumImageFileType fileTyp
 	return listOfSavedFiles;
 }
 
+bool AreFilesSaved(const QStringList &files)
+{
+	for (const QString &file : files)
+	{
+		if (QFileInfo(file).size() <= 0) return false;
+	}
+	return true;
+}
+
 std::vector<sRGBA16> LoadPNG(QString filename, int &outWidth, int &outHeight)
 {
 	png_structp png_ptr;

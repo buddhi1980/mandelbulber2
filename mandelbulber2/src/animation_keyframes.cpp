@@ -1729,6 +1729,21 @@ QString cKeyframeAnimation::GetKeyframeFilename(int index, int subIndex, bool ne
 	return filename;
 }
 
+bool cKeyframeAnimation::AreAllFramesSaved() const
+{
+	const int totalFrames = keyframes->GetTotalNumberOfFrames();
+	int endFrame = params->Get<int>("keyframe_last_to_render");
+	if (endFrame == 0 || endFrame > totalFrames) endFrame = totalFrames;
+
+	for (int frameNo = params->Get<int>("keyframe_first_to_render"); frameNo < endFrame; frameNo++)
+	{
+		const QFileInfo file(GetKeyframeFilename(
+			keyframes->GetKeyframeIndex(frameNo), keyframes->GetSubIndex(frameNo), false));
+		if (!file.isFile() || file.size() == 0) return false;
+	}
+	return totalFrames > 0;
+}
+
 parameterContainer::enumMorphType cKeyframeAnimation::GetMorphType(int row) const
 {
 	const int parameterIndex = rowParameter.at(row);

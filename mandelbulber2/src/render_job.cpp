@@ -1126,7 +1126,8 @@ void cRenderJob::RenderPostFiltersWithOpenCl(std::shared_ptr<sParamRender> param
 
 void cRenderJob::RenderDOFWithOpenCl(std::shared_ptr<sParamRender> params, bool *result)
 {
-	if (!*renderData->stopRequest)
+	// without a rendered image there is nothing to blur, and the failure must not be replaced
+	if (!*renderData->stopRequest && *result)
 	{
 		if (params->DOFEnabled && !params->DOFMonteCarlo)
 		{
