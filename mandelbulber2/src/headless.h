@@ -83,6 +83,9 @@ public slots:
 
 signals:
 	void finished();
+
+private:
+	bool netRenderJobRunning = false;
 };
 
 #endif /* MANDELBULBER2_SRC_HEADLESS_H_ */

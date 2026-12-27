@@ -37,6 +37,7 @@
 
 #include <QTcpServer>
 #include <QTcpSocket>
+#include <QAtomicInt>
 
 #include "fractal_container.hpp"
 #include "netrender_client.hpp"
@@ -88,6 +89,24 @@ public:
 	netRenderStatus GetStatus() const { return status; }
 	// update status
 	void SetStatus(netRenderStatus _status) { status = _status; }
+
+	// A client renders one still image at a time. The next job waits until the previous one has
+	// ended, and a STOP from the server is also for a job which waits or is just being prepared.
+	void AddStillJob()
+	{
+		++stillJobNumber;
+		stillJobWaiting = 1;
+	}
+	void CancelStillJob()
+	{
+		++stillJobNumber;
+		stillJobWaiting = 0;
+	}
+	bool TakeStillJob() { return stillJobWaiting.fetchAndStoreOrdered(0); }
+	int GetStillJobNumber() const { return stillJobNumber.loadAcquire(); }
+	// lines of an older job must not get into the image which the server renders now
+	void SetRenderedStillJob(int number) { renderedStillJob = number; }
+	bool IsRenderedStillJobCurrent() const { return renderedStillJob == stillJobNumber; }
 
 	// check mutex and aquire lock, if available
 	bool Block();
@@ -143,6 +162,9 @@ private:
 	CNetRenderClient *netRenderClient;
 	cNetRenderServer *netRenderServer;
 	netRenderStatus status;
+	QAtomicInt stillJobNumber;
+	QAtomicInt stillJobWaiting;
+	QAtomicInt renderedStillJob;
 	typeOfDevice deviceType;
 	bool isUsed;
 	bool isAnimation;

@@ -85,6 +85,7 @@ cRenderJob::cRenderJob(const std::shared_ptr<cParameterContainer> _params,
 	fractalContainer.reset(new cFractalContainer());
 	*fractalContainer = *_fractal;
 	canUseNetRender = false;
+	netRenderJobNumber = 0;
 
 	ApplyResolutionReduction();
 
@@ -216,6 +217,9 @@ bool cRenderJob::Init(enumMode _mode, const cRenderingConfiguration &config)
 			connect(this, &cRenderJob::SendNetRenderSetup, gNetRender, &cNetRender::SendSetup);
 		}
 	}
+
+	netRenderJobNumber = gNetRender->GetStillJobNumber();
+	if (mode == still && canUseNetRender) gNetRender->SetRenderedStillJob(netRenderJobNumber);
 
 	totalNumberOfCPUs = systemData.numberOfThreads;
 	// totalNumberOfCPUs = 1;
@@ -385,6 +389,14 @@ void cRenderJob::PrepareData()
 		new cPerlinNoiseOctaves(paramsContainer->Get<int>("clouds_random_seed")));
 }
 
+// the server can stop the job while it is still being prepared, before the stop flag is reset
+void cRenderJob::StopCancelledNetRenderJob() const
+{
+	if (mode == still && canUseNetRender && gNetRender->IsClient()
+			&& gNetRender->GetStillJobNumber() != netRenderJobNumber)
+		*renderData->stopRequest = true;
+}
+
 bool cRenderJob::Execute()
 {
 	image->BlockImage();
@@ -426,6 +438,7 @@ bool cRenderJob::Execute()
 				*renderData->stopRequest = false;
 
 				WriteLog("cRenderJob::Execute(void): running jobs = " + QString::number(runningJobs), 2);
+				StopCancelledNetRenderJob();
 
 				cObjectsTree objectsTree;
 				objectsTree.CreateNodeDataFromParameters(paramsContainer);
@@ -549,6 +562,7 @@ bool cRenderJob::Execute()
 			progressText.ResetTimer();
 
 			*renderData->stopRequest = false;
+			StopCancelledNetRenderJob();
 
 			for (int repeat = 0; repeat < noOfRepeats; repeat++)
 			{
@@ -726,6 +740,7 @@ bool cRenderJob::Execute()
 		renderData->hybridFractalSequences = *fractals;
 
 		*renderData->stopRequest = false;
+		StopCancelledNetRenderJob();
 
 		image->SetImageParameters(params->imageAdjustments);
 		image->SetFastPreview(true);
@@ -769,6 +784,13 @@ bool cRenderJob::Execute()
 	WriteLog("cRenderJob::Execute(void): finished", 2);
 
 	image->setMeta(paramsContainer->getImageMeta());
+
+	// the next job starts as soon as the image is free, and this one is deleted later
+	if (mode == still && canUseNetRender)
+	{
+		gNetRender->Release();
+		canUseNetRender = false;
+	}
 	image->ReleaseImage();
 
 	runningJobs--;
