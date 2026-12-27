@@ -73,8 +73,8 @@ private:
 
 private slots:
 	static void init();
-	static void cleanup();
 	void endOfAnimationRange() const;
+	static void cleanup();
 	void renderExamplesWrapper() const;
 	void exportCameraPath() const;
 	void netrender();
