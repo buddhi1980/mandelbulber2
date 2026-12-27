@@ -77,8 +77,16 @@ private:
 	static bool IsEditable(const QString &parameterName);
 	void AddParameters(const QString &group, const std::shared_ptr<cParameterContainer> &container);
 	std::shared_ptr<cParameterContainer> ContainerOfItem(const QTreeWidgetItem *item) const;
+	static QString ExpectedValue(const std::shared_ptr<cParameterContainer> &container,
+		const QString &name, const QString &value);
+	void EditValue(QTreeWidgetItem *item);
+	// checks the value first and shows a message when it isn't valid
+	void SetValue(
+		const std::shared_ptr<cParameterContainer> &container, const QString &name, QString value);
 	// updates the main window and stores the new settings for undo
 	void EndChange();
+	// stores the settings with both animations for undo, if they were changed
+	static void StoreAnimation();
 
 	QLineEdit *lineEditFilter;
 	QTreeWidget *treeWidget;

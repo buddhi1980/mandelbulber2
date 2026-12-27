@@ -620,6 +620,15 @@ void cInterface::SynchronizeInterface(std::shared_ptr<cParameterContainer> par,
 	}
 
 	mainWindow->ui->widgetDockFractal->SynchronizeInterfaceFractals(par, parFractal, mode);
+
+	// The detail level and the image size may have been changed together (e.g. by loading of
+	// settings), so they are the new reference for the connected detail level.
+	if (mode == qInterface::write && par == gPar)
+	{
+		lockedDetailLevel = par->Get<double>("detail_level");
+		lockedImageResolution =
+			CVector2<int>(par->Get<int>("image_width"), par->Get<int>("image_height"));
+	}
 }
 
 void cInterface::StartRender(bool noUndo)

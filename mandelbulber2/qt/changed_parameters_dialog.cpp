@@ -34,14 +34,19 @@
 
 #include "changed_parameters_dialog.h"
 
+#include <cmath>
+
 #include <QApplication>
 #include <QClipboard>
+#include <QDir>
 #include <QEvent>
 #include <QHeaderView>
+#include <QInputDialog>
 #include <QLabel>
 #include <QLineEdit>
 #include <QLocale>
 #include <QMenu>
+#include <QMessageBox>
 #include <QPushButton>
 #include <QScrollBar>
 #include <QTreeWidget>
@@ -57,6 +62,8 @@
 #include "src/keyframes.hpp"
 #include "src/parameters.hpp"
 #include "src/undo.h"
+
+#include "formula/definition/all_fractal_list.hpp"
 
 using namespace parameterContainer;
 
@@ -120,6 +127,8 @@ bool cChangedParametersDialog::IsEditable(const QString &parameterName)
 	// objects, lights and materials have to be added and removed in the main window
 	if (parameterName.endsWith("_is_defined")) return false;
 	if (parameterName.startsWith("node_") && parameterName.endsWith("_definition")) return false;
+	// the place of the object has to be converted, this is done by the checkbox of the object
+	if (parameterName.startsWith("node_") && parameterName.endsWith("_lock_to_camera")) return false;
 	// calculated from camera, target and camera_top
 	if (parameterName == "camera_rotation" || parameterName == "camera_distance_to_target")
 		return false;
@@ -128,13 +137,20 @@ bool cChangedParametersDialog::IsEditable(const QString &parameterName)
 	return true;
 }
 
+// the only text which can have more lines in a settings file
+static bool IsMultiLineText(const QString &parameterName)
+{
+	return parameterName == "description";
+}
+
 void cChangedParametersDialog::AddParameters(
 	const QString &group, const std::shared_ptr<cParameterContainer> &container)
 {
 	for (const QString &name : container->GetListOfParameters())
 	{
-		if (container->isDefaultValue(name) || container->GetParameterType(name) != paramStandard)
-			continue;
+		if (container->GetParameterType(name) != paramStandard) continue;
+		// a parameter with a script is saved also with its default value
+		if (container->isDefaultValue(name) && !container->HasScript(name)) continue;
 
 		const cOneParameter parameter = container->GetAsOneParameter(name);
 		const auto valueAsText = [&](enumValueSelection selection)
@@ -151,6 +167,7 @@ void cChangedParametersDialog::AddParameters(
 		item->setText(columnValue, valueAsText(valueActual));
 		item->setData(columnValue, Qt::UserRole, item->text(columnValue));
 		item->setText(columnDefault, valueAsText(valueDefault));
+		item->setToolTip(columnValue, parameter.GetScript());
 		if (IsEditable(name))
 			item->setFlags(item->flags() | Qt::ItemIsEditable);
 		else
@@ -228,64 +245,150 @@ void cChangedParametersDialog::EndChange()
 	gPar->Set("camera_distance_to_target", cameraTarget.GetDistance());
 
 	gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::write);
-	gUndo->Store(gPar, gParFractal);
+	gUndo->Store(gPar, gParFractal, gAnimFrames, gKeyframes);
 	slotRefresh();
 }
 
 void cChangedParametersDialog::slotItemDoubleClicked(QTreeWidgetItem *item, int column)
 {
 	Q_UNUSED(column);
-	if (item->flags() & Qt::ItemIsEditable) treeWidget->editItem(item, columnValue);
+	if (item->flags() & Qt::ItemIsEditable) EditValue(item);
 }
 
-// text which is not a number would be stored as zero
-static bool IsValidValue(const QString &value, parameterContainer::enumVarType type)
+void cChangedParametersDialog::EditValue(QTreeWidgetItem *item)
 {
-	int components = 0;
-	switch (type)
+	const QString name = item->text(columnName);
+	if (!IsMultiLineText(name))
 	{
-		case parameterContainer::typeInt:
-		case parameterContainer::typeDouble: components = 1; break;
-		case parameterContainer::typeVector3: components = 3; break;
-		case parameterContainer::typeVector4: components = 4; break;
-		default: return true;
+		treeWidget->editItem(item, columnValue);
+		return;
 	}
 
-	const QStringList numbers = value.split(' ');
-	if (numbers.size() != components) return false;
-	for (const QString &number : numbers)
+	// the editor of a cell would remove the line breaks
+	const std::shared_ptr<cParameterContainer> container = ContainerOfItem(item);
+	bool ok = false;
+	const QString text = QInputDialog::getMultiLineText(
+		this, tr("Change value"), name, container->Get<QString>(name), &ok);
+	if (ok) SetValue(container, name, text);
+}
+
+// Text which doesn't fit to the type of the parameter would be stored as zero or as another value.
+// Returns a description of the expected value, or an empty text when the value is valid.
+QString cChangedParametersDialog::ExpectedValue(
+	const std::shared_ptr<cParameterContainer> &container, const QString &name, const QString &value)
+{
+	const QStringList parts = value.split(' ');
+	const auto areNumbers = [&parts](int count)
 	{
-		bool valid = false;
-		QLocale().toDouble(number, &valid);
-		if (!valid) return false;
+		// "1,234" copied from a system with a decimal comma would be read as 1234
+		QLocale locale;
+		locale.setNumberOptions(QLocale::OmitGroupSeparator | QLocale::RejectGroupSeparator);
+		if (parts.size() != count) return false;
+		for (const QString &part : parts)
+		{
+			bool valid = false;
+			const double number = locale.toDouble(part, &valid);
+			if (!valid || !std::isfinite(number)) return false;
+		}
+		return true;
+	};
+
+	switch (container->GetVarType(name))
+	{
+		case typeBool:
+			if (QStringList({"true", "false", "1", "0"}).contains(value.toLower())) return QString();
+			return tr("true or false");
+
+		case typeInt:
+		{
+			bool valid = false;
+			const int number = value.toInt(&valid);
+			if (!valid) return tr("a whole number");
+			if (name == "formula")
+			{
+				// the other formulas would be replaced by "none"
+				for (const cAbstractFractal *formula : newFractalList)
+				{
+					if (int(formula->getInternalId()) == number) return QString();
+				}
+				return tr("the number of a formula which is available in this version");
+			}
+			return QString();
+		}
+
+		case typeDouble: return areNumbers(1) ? QString() : tr("a number without thousands separators");
+
+		case typeVector3:
+		case typeVector4:
+		{
+			const int count = container->GetVarType(name) == typeVector3 ? 3 : 4;
+			if (areNumbers(count)) return QString();
+			return tr("%1 numbers without thousands separators, separated by spaces").arg(count);
+		}
+
+		case typeRgb:
+		{
+			bool valid = parts.size() == 3;
+			for (const QString &part : parts)
+			{
+				bool isNumber = false;
+				const int number = part.toInt(&isNumber, 16);
+				if (!isNumber || number < 0 || number > 0xffff) valid = false;
+			}
+			return valid ? QString() : tr("3 hexadecimal numbers from 0 to ffff, separated by spaces");
+		}
+
+		default:
+			// a line break would end the value in the settings file
+			return value.contains('\n') && !IsMultiLineText(name) ? tr("a text in one line") : QString();
 	}
-	return true;
+}
+
+void cChangedParametersDialog::SetValue(
+	const std::shared_ptr<cParameterContainer> &container, const QString &name, QString value)
+{
+	const enumVarType type = container->GetVarType(name);
+	if (type != typeString) value = value.simplified();
+
+	const QString expected = ExpectedValue(container, name, value);
+	if (!expected.isEmpty())
+	{
+		QMessageBox::warning(this, tr("Changed parameters"),
+			tr("The value of %1 was not changed.\n\"%2\" is not valid, expected: %3.")
+				.arg(name, value.left(100), expected));
+		return;
+	}
+
+	if (type == typeBool) value = (value.toLower() == "true" || value == "1") ? "1" : "0";
+
+	// the names of the frames are added to the text of the folder
+	if ((name == "anim_flight_dir" || name == "anim_keyframe_dir") && !value.isEmpty()
+			&& !value.endsWith('/') && !value.endsWith(QDir::separator()))
+		value += QDir::separator();
+
+	gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::read);
+	container->Set(name, value);
+	EndChange();
 }
 
 void cChangedParametersDialog::slotItemChanged(QTreeWidgetItem *item, int column)
 {
 	if (updating || column != columnValue) return;
 
+	const QString value = item->text(columnValue);
+	const QString oldValue = item->data(columnValue, Qt::UserRole).toString();
+	if (value == oldValue) return;
+
+	updating = true;
+	item->setText(columnValue, oldValue);
+	updating = false;
+
+	// the table can't be filled again while the cell is still edited
 	const std::shared_ptr<cParameterContainer> container = ContainerOfItem(item);
 	const QString name = item->text(columnName);
-	QString value = item->text(columnValue);
-	if (value == item->data(columnValue, Qt::UserRole).toString()) return;
-
-	if (!IsValidValue(value, container->GetVarType(name)))
-	{
-		updating = true;
-		item->setText(columnValue, item->data(columnValue, Qt::UserRole).toString());
-		updating = false;
-		return;
-	}
-
-	if (container->GetVarType(name) == typeBool)
-		value = (value.trimmed().toLower() == "true" || value.trimmed() == "1") ? "1" : "0";
-
-	gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::read);
-	container->Set(name, value);
-	// the table can't be filled again while the cell is still edited
-	QMetaObject::invokeMethod(this, [this]() { EndChange(); }, Qt::QueuedConnection);
+	QMetaObject::invokeMethod(
+		this, [this, container, name, value]() { SetValue(container, name, value); },
+		Qt::QueuedConnection);
 }
 
 void cChangedParametersDialog::slotResetSelected()
@@ -303,9 +406,19 @@ void cChangedParametersDialog::slotResetSelected()
 		const std::shared_ptr<cParameterContainer> container = ContainerOfItem(item);
 		cOneParameter parameter = container->GetAsOneParameter(item->text(columnName));
 		parameter.SetMultiVal(parameter.GetMultiVal(valueDefault), valueActual);
+		// a script would change the value again
+		parameter.SetScript(QString());
 		container->SetFromOneParameter(item->text(columnName), parameter);
 	}
 	EndChange();
+}
+
+void cChangedParametersDialog::StoreAnimation()
+{
+	gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::read);
+	if (gUndo->IsLastState(gPar, gParFractal, gAnimFrames, gKeyframes)) return;
+	gUndo->Store(gPar, gParFractal, gAnimFrames, gKeyframes);
+	gUndo->FinishStore();
 }
 
 void cChangedParametersDialog::slotContextMenu(const QPoint &position)
@@ -324,37 +437,48 @@ void cChangedParametersDialog::slotContextMenu(const QPoint &position)
 	actionReset->setEnabled(editable || treeWidget->selectedItems().size() > 1);
 	menu.addSeparator();
 	QAction *actionCopyValue = menu.addAction(tr("Copy value"));
-	const QString clipboardText = QApplication::clipboard()->text().section('\n', 0, 0).trimmed();
+	const QString clipboardText = QApplication::clipboard()->text();
 	QAction *actionPasteValue = menu.addAction(tr("Paste value"));
 	actionPasteValue->setEnabled(editable && !clipboardText.isEmpty());
 	QAction *actionCopyName = menu.addAction(tr("Copy parameter name"));
 	menu.addSeparator();
 	QAction *actionKeyframe = menu.addAction(tr("Add to keyframe animation"));
-	actionKeyframe->setEnabled(editable && gKeyframes->IndexOnList(name, containerName) == -1);
+	// the values of one frame are in one line of the settings file
+	const bool canBeAnimated = editable && !IsMultiLineText(name);
+	actionKeyframe->setEnabled(canBeAnimated && gKeyframes->IndexOnList(name, containerName) == -1);
 	QAction *actionFlight = menu.addAction(tr("Add to flight animation"));
-	actionFlight->setEnabled(editable && gAnimFrames->IndexOnList(name, containerName) == -1);
+	actionFlight->setEnabled(canBeAnimated && gAnimFrames->IndexOnList(name, containerName) == -1);
 
 	const QAction *selectedAction = menu.exec(treeWidget->viewport()->mapToGlobal(position));
 	if (!selectedAction) return;
 
 	if (selectedAction == actionEdit)
-		treeWidget->editItem(item, columnValue);
+		EditValue(item);
 	else if (selectedAction == actionReset)
 		slotResetSelected();
 	else if (selectedAction == actionCopyValue)
 		QApplication::clipboard()->setText(item->text(columnValue));
 	else if (selectedAction == actionPasteValue)
-		item->setText(columnValue, clipboardText); // handled like an edited cell
+	{
+		// a copied line can have a line break at its end
+		QString value = clipboardText;
+		if (!IsMultiLineText(name) && value.endsWith('\n')) value.chop(1);
+		SetValue(container, name, value);
+	}
 	else if (selectedAction == actionCopyName)
 		QApplication::clipboard()->setText(name);
 	else if (selectedAction == actionKeyframe)
 	{
+		StoreAnimation();
 		gKeyframeAnimation->AddAnimatedParameter(name, container);
 		gKeyframeAnimation->RefreshTable();
+		StoreAnimation();
 	}
 	else if (selectedAction == actionFlight)
 	{
+		StoreAnimation();
 		gAnimFrames->AddAnimatedParameter(name, container->GetAsOneParameter(name));
 		gFlightAnimation->RefreshTable();
+		StoreAnimation();
 	}
 }
