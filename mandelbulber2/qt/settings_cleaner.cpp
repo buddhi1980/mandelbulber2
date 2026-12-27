@@ -204,6 +204,21 @@ void cSettingsCleaner::runCleaner()
 
 	QApplication::processEvents();
 
+	// two pictures can be very similar by chance, so take the highest noise of several comparisons
+	for (int i = 0; i < 3 && !stopRequest; i++)
+	{
+		ui->previewwidget_cleaned->AssignParameters(actualParams, actualFractalParams);
+		ui->previewwidget_cleaned->slotRender();
+		while (!ui->previewwidget_cleaned->IsRendered())
+		{
+			QApplication::processEvents();
+			Wait(10);
+		}
+		cleanedImage = ui->previewwidget_cleaned->GetImage();
+		// a blank picture has no noise here, so it can't raise the limit
+		referenceNoise = qMax(referenceNoise, cleanedImage->VisualCompare(actualImage, true));
+	}
+
 	// Creating list of all non default parameters
 
 	QList<sDefaultedParameter> listOfAllModifiedParameters;
