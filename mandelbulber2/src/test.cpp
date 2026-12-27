@@ -1485,6 +1485,10 @@ void Test::schedulerLineNumberBounds() const
 	QVERIFY(!scheduler.AllLinesDone());
 	QCOMPARE(scheduler.PercentDone(), 2.0 / 240.0);
 
+	// the same marks when several threads use them, see test_scheduler_marks.cpp
+	void TestSchedulerMarksInThreads();
+	TestSchedulerMarksInThreads();
+
 	// the line a client starts at is the one the server sent it
 	scheduler.InitFirstLine(1, 238);
 	QVERIFY(!scheduler.ShouldIBreak(1, 238));
