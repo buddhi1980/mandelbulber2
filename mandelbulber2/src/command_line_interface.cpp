@@ -457,7 +457,7 @@ void cCommandLineInterface::ReadCLI()
 	}
 }
 
-void cCommandLineInterface::ProcessCLI() const
+void cCommandLineInterface::ProcessCLI()
 {
 	switch (cliOperationalMode)
 	{
@@ -495,10 +495,11 @@ void cCommandLineInterface::ProcessCLI() const
 		case modeVoxel:
 		{
 			gMainInterface->headless = new cHeadless(gMainInterface);
-			if (cliData.keyframe)
-				gMainInterface->headless->RenderVoxelKeyframeAnimation(cliData.voxelFormat);
-			else
-				gMainInterface->headless->RenderVoxel(cliData.voxelFormat);
+			const bool completed =
+				cliData.keyframe
+					? gMainInterface->headless->RenderVoxelKeyframeAnimation(cliData.voxelFormat)
+					: gMainInterface->headless->RenderVoxel(cliData.voxelFormat);
+			if (!completed) exitCode = cliErrorVoxelExportFailed;
 			break;
 		}
 		case modeBootOnly:

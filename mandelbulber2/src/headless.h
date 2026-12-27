@@ -63,9 +63,9 @@ public:
 
 	void RenderStillImage(QString filename, QString imageFileFormat);
 	[[noreturn]] static void RenderQueue();
-	void RenderVoxel(QString voxelFormat);
+	bool RenderVoxel(QString voxelFormat);
 	// exports one mesh or one folder with slices for each frame of the keyframe animation
-	void RenderVoxelKeyframeAnimation(const QString &voxelFormat);
+	bool RenderVoxelKeyframeAnimation(const QString &voxelFormat);
 	void RenderFlightAnimation();
 	void RenderKeyframeAnimation();
 	static void RenderingProgressOutput(

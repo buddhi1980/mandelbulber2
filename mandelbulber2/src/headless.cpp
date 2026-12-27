@@ -180,22 +180,26 @@ void cHeadless::RenderQueue()
 	}
 }
 
-void cHeadless::RenderVoxel(QString voxelFormat)
+bool cHeadless::RenderVoxel(QString voxelFormat)
 {
-	ExportVolume(voxelFormat, gPar->Get<QString>("mesh_output_filename"),
+	const bool completed = ExportVolume(voxelFormat, gPar->Get<QString>("mesh_output_filename"),
 		gPar->Get<QString>("voxel_image_path"));
 	emit finished();
+	return completed;
 }
 
-void cHeadless::RenderVoxelKeyframeAnimation(const QString &voxelFormat)
+bool cHeadless::RenderVoxelKeyframeAnimation(const QString &voxelFormat)
 {
 	const QFileInfo meshFile(EnsureFileExtension(gPar->Get<QString>("mesh_output_filename"), "ply"));
 	const QDir slicesFolder(QDir(gPar->Get<QString>("voxel_image_path")).absolutePath());
 
+	gKeyframes->SetLooped(
+		gPar->Get<bool>("keyframe_animation_loop") && gKeyframes->GetNumberOfFrames() >= 3);
 	gKeyframes->UpdateFramesIndexesTable();
 	gKeyframes->RefreshAllAudioTracks(gPar);
 	gKeyframes->ClearMorphCache();
 
+	bool completed = true;
 	const int firstFrame = gPar->Get<int>("keyframe_first_to_render");
 	const int totalFrames = gKeyframes->GetTotalNumberOfFrames();
 	int lastFrame = gPar->Get<int>("keyframe_last_to_render");
@@ -217,6 +221,7 @@ void cHeadless::RenderVoxelKeyframeAnimation(const QString &voxelFormat)
 		{
 			cErrorMessage::showMessage(
 				QObject::tr("Cannot create folder %1").arg(frameFolder), cErrorMessage::errorMessage);
+			completed = false;
 			break;
 		}
 
@@ -225,10 +230,12 @@ void cHeadless::RenderVoxelKeyframeAnimation(const QString &voxelFormat)
 			cErrorMessage::showMessage(
 				QObject::tr("Export of frame %1 failed, the following frames are not exported").arg(frame),
 				cErrorMessage::errorMessage);
+			completed = false;
 			break;
 		}
 	}
 	emit finished();
+	return completed;
 }
 
 bool cHeadless::ExportVolume(
