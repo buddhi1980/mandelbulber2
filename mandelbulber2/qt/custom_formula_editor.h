@@ -36,6 +36,7 @@
 #define MANDELBULBER2_QT_CUSTOM_FORMULA_EDITOR_H_
 
 #include <QMap>
+#include <QPointer>
 #include <QString>
 #include <QWidget>
 
@@ -59,6 +60,7 @@ public:
 
 protected:
 	void resizeEvent(QResizeEvent *event) override;
+	bool eventFilter(QObject *object, QEvent *event) override;
 
 private slots:
 	void slotNewFormula();
@@ -90,6 +92,7 @@ private:
 	void AdjustEditorHeight();
 
 	Ui::cCustomFormulaEditor *ui;
+	QPointer<QWidget> visibleArea; // viewport of the scroll area which contains this editor
 
 	int slotIndex = 0;
 	QMap<QString, QString> conversionTable;

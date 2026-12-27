@@ -39,6 +39,7 @@
 #include <QComboBox>
 #include <QDebug>
 #include <QFileDialog>
+#include <QResizeEvent>
 #include <QScrollArea>
 #include <QScrollBar>
 #include <QTextStream>
@@ -129,6 +130,17 @@ void cCustomFormulaEditor::resizeEvent(QResizeEvent *event)
 	AdjustEditorHeight();
 }
 
+bool cCustomFormulaEditor::eventFilter(QObject *object, QEvent *event)
+{
+	// a change of the visible height doesn't resize this widget when it is longer than the area
+	if (event->type() == QEvent::Resize && object == visibleArea)
+	{
+		const auto *resize = static_cast<QResizeEvent *>(event);
+		if (resize->size().height() != resize->oldSize().height()) AdjustEditorHeight();
+	}
+	return QWidget::eventFilter(object, event);
+}
+
 void cCustomFormulaEditor::AdjustEditorHeight()
 {
 	// The height of the editor follows the length of the code, up to 3/4 of the visible area. Widgets
@@ -138,7 +150,13 @@ void cCustomFormulaEditor::AdjustEditorHeight()
 	{
 		if (const auto *scrollArea = qobject_cast<const QScrollArea *>(widget))
 		{
-			visibleHeight = scrollArea->viewport()->height();
+			if (visibleArea != scrollArea->viewport())
+			{
+				if (visibleArea) visibleArea->removeEventFilter(this);
+				visibleArea = scrollArea->viewport();
+				visibleArea->installEventFilter(this);
+			}
+			visibleHeight = visibleArea->height();
 			break;
 		}
 	}
