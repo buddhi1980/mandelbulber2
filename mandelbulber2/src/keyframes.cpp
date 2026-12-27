@@ -170,8 +170,16 @@ cOneParameter cKeyframes::InterpolateSingleParameter(int morphTableItemIndex, in
 			// Set the frame index offset for non-looped animation to 0
 			frameIndexOffsetForLoop = 0;
 			// Add data for the last frame
-			morph[morphTableItemIndex]->AddData(frames.size() - 1, 1,
-				frames.at(frames.size() - 1).parameters.GetAsOneParameter(fullParameterName));
+			const sAnimationFrame &lastFrame = frames.at(frames.size() - 1);
+			cOneParameter lastOnePar = lastFrame.parameters.GetAsOneParameter(fullParameterName);
+			if (lastOnePar.IsEmpty() && previousKeyframeIndex < frames.size() - 1)
+			{
+				// the same as a last keyframe with the last defined value
+				morph[morphTableItemIndex]->AddData(
+					previousKeyframeIndex, numberOfSubFrames - lastFrame.numberOfSubFrames, previousOnePar);
+				lastOnePar = previousOnePar;
+			}
+			morph[morphTableItemIndex]->AddData(frames.size() - 1, 1, lastOnePar);
 		}
 	}
 
