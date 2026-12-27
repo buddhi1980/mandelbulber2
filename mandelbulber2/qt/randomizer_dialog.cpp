@@ -1106,10 +1106,11 @@ void cRandomizerDialog::slotPreviewRendered()
 		for (int i = 1; i <= numberOfVersions; i++)
 		{
 			if (i == previewNumber) continue; // do not compare with the same image
-			if (versionsDone.at(i - 1))
+			QString widgetName = QString("previewwidget_%1").arg(i, 2, 10, QChar('0'));
+			cThumbnailWidget *previewWidget = this->findChild<cThumbnailWidget *>(widgetName);
+			// versions which are kept from an earlier randomizing are never marked as done
+			if (versionsDone.at(i - 1) || (keep.at(i - 1) && previewWidget->IsRendered()))
 			{
-				QString widgetName = QString("previewwidget_%1").arg(i, 2, 10, QChar('0'));
-				cThumbnailWidget *previewWidget = this->findChild<cThumbnailWidget *>(widgetName);
 				std::shared_ptr<cImage> imageFromOtherVersion = previewWidget->GetImage();
 				double diffOther =
 					(image->VisualCompare(imageFromOtherVersion, false) - referenceNoise) / 3.0;
