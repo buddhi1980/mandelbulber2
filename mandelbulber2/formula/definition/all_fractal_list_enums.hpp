@@ -382,6 +382,7 @@ enum enumFractalFormula
 	hopfIris = 325,
 	spiralBulb = 326,
 	radiusMemoryBulb = 327,
+	tiltedHopfCubic = 328,
 
 	transfAddConstant = 1001,
 	transfRotation = 1002,

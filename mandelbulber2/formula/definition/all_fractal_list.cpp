@@ -176,6 +176,7 @@ void DefineFractalList(QList<cAbstractFractal *> *fractals)
 	fractals->append(new cFractalCyclicQuadratic());
 	fractals->append(new cFractalSpiralBulb());
 	fractals->append(new cFractalRadiusMemoryBulb());
+	fractals->append(new cFractalTiltedHopfCubic());
 
 	// ----- Linear -------
 
