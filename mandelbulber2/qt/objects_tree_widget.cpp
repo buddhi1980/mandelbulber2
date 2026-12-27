@@ -483,7 +483,12 @@ int cObjectsTreeWidget::findNextAvailableLightNumber() const
 		int objectId = item->data(treeData::objectId, Qt::UserRole).toInt();
 		if (objectId > 0) usedNumbers.insert(objectId);
 	}
+	return GetFreeLightNumber(usedNumbers, params);
+}
 
+int cObjectsTreeWidget::GetFreeLightNumber(
+	QSet<int> usedNumbers, std::shared_ptr<cParameterContainer> params)
+{
 	// Light parameter sets that exist without a node (legacy dev-tree scenes) are also
 	// reserved so a new light never silently redefines them.
 	for (int index : cLights::GetListOfLights(params))

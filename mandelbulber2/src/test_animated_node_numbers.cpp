@@ -34,16 +34,50 @@
 
 #include "test.hpp"
 
+#include <algorithm>
 #include <memory>
 
 #include "fractal_container.hpp"
 #include "initparameters.hpp"
 #include "keyframes.hpp"
+#include "lights.hpp"
 #include "object_node_type.h"
 #include "parameters.hpp"
 #include "primitives.h"
 
 #include "qt/objects_tree_widget.h"
+
+namespace
+{
+// scene with the lights 1 and 4 in the nodes 2 and 5; light 2 was animated and removed
+std::shared_ptr<cParameterContainer> SceneWithLights(
+	std::shared_ptr<const cParameterContainer> empty)
+{
+	std::shared_ptr<cParameterContainer> par(new cParameterContainer(*empty));
+	for (int i : {1, 4})
+	{
+		InitNodeParams(i + 1, par);
+		InitLightParams(i, par);
+		par->Set(QString("light%1_is_defined").arg(i), true);
+		par->Set(QString("node_000%1_definition").arg(i + 1),
+			QString("light, %1, %2, 0, %3").arg(i + 1).arg(int(enumNodeType::light)).arg(i));
+	}
+
+	std::shared_ptr<cParameterContainer> parOld(new cParameterContainer(*empty));
+	InitLightParams(2, parOld);
+	gKeyframes.reset(new cKeyframes());
+	gKeyframes->AddAnimatedParameter(
+		"light2_intensity", parOld->GetAsOneParameter("light2_intensity"), parOld);
+	return par;
+}
+
+QList<int> SortedLights(std::shared_ptr<cParameterContainer> par)
+{
+	QList<int> lights = cLights::GetListOfLights(par);
+	std::sort(lights.begin(), lights.end());
+	return lights;
+}
+} // namespace
 
 // The tracks of a removed object stay in the animation table until it is refreshed. A new object
 // with the same number would move along the old path.
@@ -93,10 +127,21 @@ void Test::animatedNodeNumbers() const
 	const auto withoutTracks = duplicatedNode({});
 	const auto withTracks =
 		duplicatedNode({"node_0002_position", "node_0003_rotation", "primitive_sphere_2_radius"});
+
+	// both lights are duplicated at once
+	const std::shared_ptr<cParameterContainer> duplicatedLights = SceneWithLights(par);
+	QList<cObjectsTreeWidget::sDuplicateNodeInfo> lightNodes;
+	for (int i : {1, 4})
+		lightNodes.append({i + 1, int(enumNodeType::light), i, QString(), "light", 0});
+	cObjectsTreeWidget::DuplicateNodesInParams(lightNodes, duplicatedLights, fractPar);
+
+	const int newLight = cObjectsTreeWidget::GetFreeLightNumber({}, SceneWithLights(par));
 	gKeyframes = oldKeyframes;
 
 	QCOMPARE(withoutTracks.first, 2);
 	QCOMPARE(withoutTracks.second, 2);
 	QCOMPARE(withTracks.first, 4);
 	QCOMPARE(withTracks.second, 3);
+	QCOMPARE(SortedLights(duplicatedLights), QList<int>({1, 3, 4, 5}));
+	QCOMPARE(newLight, 3);
 }
