@@ -34,8 +34,6 @@
 
 #include "changed_parameters_dialog.h"
 
-#include <cmath>
-
 #include <QApplication>
 #include <QClipboard>
 #include <QDir>
@@ -51,6 +49,7 @@
 #include <QScrollBar>
 #include <QTreeWidget>
 #include <QVBoxLayout>
+#include <QtNumeric>
 
 #include "src/animation_flight.hpp"
 #include "src/animation_keyframes.hpp"
@@ -288,7 +287,8 @@ QString cChangedParametersDialog::ExpectedValue(
 		{
 			bool valid = false;
 			const double number = locale.toDouble(part, &valid);
-			if (!valid || !std::isfinite(number)) return false;
+			// not std::isfinite(): with -ffast-math the compiler may assume that it is always true
+			if (!valid || !qIsFinite(number)) return false;
 		}
 		return true;
 	};
