@@ -142,10 +142,10 @@ bool cRenderJob::Init(enumMode _mode, const cRenderingConfiguration &config)
 		const bool isAnimation = mode == keyframeAnim || mode == flightAnim;
 		if (canUseNetRender) gNetRender->SetAnimation(isAnimation);
 
-		// Still images are shared line by line, which only the CPU renderer supports. A client with
-		// OpenCL enabled would render the whole image for itself and never send a line (issue #531).
-		// Frames of animations are rendered as whole images, so they can use OpenCL.
-		if (gNetRender->IsClient() && !isAnimation) paramsContainer->Set("opencl_enabled", false);
+		// a server with OpenCL renders the whole still image itself, so its clients get no job
+		if (canUseNetRender && !isAnimation && gNetRender->IsServer()
+				&& gNetRender->GetClientCount() > 0)
+			gNetRender->ReportStillImage(cNetRender::IsOpenClUsed(paramsContainer));
 	}
 
 	cStereo stereo;

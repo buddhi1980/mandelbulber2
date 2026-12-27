@@ -22,7 +22,7 @@ transfer for animations). All statements below were verified in these sources.
   `SendToDoList` / `AckReceived` (see `ConnectNetRenderSignalsSlots` in
   `src/render_job.cpp`). This keeps rendering code free of socket handling.
 - Status machine per side (`netRenderStatus`): `DISABLED(0) READY(1) WORKING(2)
-  NEW(3) CONNECTING(4) ERROR(5)`; the dock colours/labels it via
+  NEW(3) CONNECTING(4) ERROR(5) OPENCL(6)`; the dock colours/labels it via
   `GetStatusText()/GetStatusColor()`. Clients start as NEW, become READY once
   they reported their worker count, WORKING while rendering.
 
@@ -135,14 +135,26 @@ nothing is lost before the server exits (used in headless mode).
   `--client HOST[:port]` / `-H` connects a headless client; `gPar` netrender
   parameters are honoured so `--nogui` clients work unattended
   (`cHeadless::slotNetRender`).
-- Clients always render distributed still images on CPU (see
-  [calculation modes](02-calculation-modes.md)), because only the CPU renderer shares single lines.
-  `cRenderJob::Init()` sets `gNetRender->SetAnimation()` for every job and switches
-  `opencl_enabled` off in the client's own copy of the parameters of a still image; the setting of
-  the client is not changed. `opencl_enabled` is a `paramApp` and never crosses the wire, only
-  `opencl_mode` does (`cNetRenderServer::listOfAppSettingToTransfer`, `src/netrender_server.hpp`).
-  Animation frames are rendered as whole images, so a client with OpenCL switched on renders them
-  on GPU, unless the server has `opencl_mode` none.
+- Still images are not rendered with NetRender and OpenCL together, because only the CPU renderer
+  shares single lines (see [calculation modes](02-calculation-modes.md)). The program never switches
+  the engine by itself; it tells the user (issue #531). `cNetRender::IsOpenClUsed()` is true when
+  `opencl_enabled` is on and `opencl_mode` is not none. `opencl_enabled` is a `paramApp` and never
+  crosses the wire, only `opencl_mode` does (`cNetRenderServer::listOfAppSettingToTransfer`,
+  `src/netrender_server.hpp`).
+  - **Client with OpenCL:** `CNetRenderClient::ProcessRequestJob()` decodes the settings of the job
+    into copies, shows the message and doesn't start a render. The scene of the client stays as it is.
+    The server renders all lines without this client. The client reports the status `OPENCL`, so the
+    client table of the server shows "NOT USED (OpenCL)" until the `STOP` at the end of the image;
+    then the client is READY again. An older server shows "UNKNOWN" instead.
+  - **Server with OpenCL:** it renders the whole image itself and sends no job. `cRenderJob::Init()`
+    shows the message when clients are connected.
+  - `cNetRender::ReportStillImage()` writes the message to the log for every image. The window (not
+    modal, nothing waits for an answer) or the text on stderr without GUI comes once, and again only
+    after a new connection or after a still image without OpenCL.
+- Animation frames are rendered as whole images, so clients and servers with OpenCL switched on render
+  them on GPU, unless the server has `opencl_mode` none. `cRenderJob::Init()` calls
+  `gNetRender->SetAnimation()` for every job, because a client which still has the state of an
+  animation sends no lines of the next still image.
 
 ## Configuration parameters
 
@@ -175,7 +187,7 @@ nothing is lost before the server exits (used in headless mode).
 - Integrity is limited to a 16-bit checksum per message and the major-version
   gate; mismatched builds refuse to work together.
 - Still-image distribution is CPU/line-based only; OpenCL clients render whole
-  frames of animations but do not share still-image scanlines.
+  frames of animations but do not take part in still images.
 - Textures and settings travel inline in one message; very large texture sets
   inflate the `JOB` payload, and a missing texture file on the server only logs a
   warning, producing a different image on clients that expect it.
