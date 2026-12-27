@@ -1459,24 +1459,31 @@ bool cInterface::QuitApplicationDialog()
 				settings.setValue("detachedWindowGeometry", detachedWindow->saveGeometry());
 			}
 
-			ClearNetRenderCache();
+			// not now, because jobs which are still running can use these files
+			connect(gApplication, &QCoreApplication::aboutToQuit, []() { ClearNetRenderCache(); });
 
-			// Leave the main event loop when all render jobs are stopped. Waiting for them here would
+			// Leave the main event loop when all render jobs are stopped and all images of an animation
+			// are saved. Waiting for them here would
 			// never end if an animation is being rendered, because it runs in the main thread and
 			// continues only when this function returns. An exit() called inside of its
 			// processEvents() may not stop the main loop on macOS, so it is repeated.
 			// quit() is not used, because Qt 6 closes all windows then, which would call this function
 			// again from RenderWindow::closeEvent()
+			const auto nothingInProgress = []()
+			{
+				return cRenderJob::GetRunningJobCount() == 0
+							 && cKeyframeSaveImageThread::GetNumberOfImagesBeingSaved() == 0;
+			};
 			QTimer *quitTimer = new QTimer(gApplication);
 			connect(quitTimer, &QTimer::timeout, gApplication,
-				[]()
+				[nothingInProgress]()
 				{
-					if (cRenderJob::GetRunningJobCount() == 0) QCoreApplication::exit();
+					if (nothingInProgress()) QCoreApplication::exit();
 				});
 			quitTimer->start(10);
 
-			// the window cannot be closed yet if something is still being rendered
-			quit = (cRenderJob::GetRunningJobCount() == 0);
+			// the window cannot be closed yet if something is still being rendered or saved
+			quit = nothingInProgress();
 			break;
 		}
 	}

@@ -41,6 +41,7 @@
 #ifndef MANDELBULBER2_SRC_ANIMATION_KEYFRAMES_HPP_
 #define MANDELBULBER2_SRC_ANIMATION_KEYFRAMES_HPP_
 
+#include <atomic>
 #include <qmessagebox.h>
 
 #include <memory>
@@ -262,6 +263,7 @@ class cKeyframeSaveImageThread : public QThread
 public:
 	cKeyframeSaveImageThread(std::shared_ptr<cImage> _image, const QString &_filename,
 		ImageFileSave::enumImageFileType _fileType);
+	static int GetNumberOfImagesBeingSaved() { return numberOfImagesBeingSaved; }
 
 public slots:
 	void startSaving();
@@ -270,6 +272,7 @@ private:
 	std::shared_ptr<cImage> image;
 	QString filename;
 	ImageFileSave::enumImageFileType fileType;
+	static std::atomic<int> numberOfImagesBeingSaved;
 
 signals:
 	void savingFinished();
