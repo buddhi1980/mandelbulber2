@@ -455,6 +455,22 @@ void cRenderWorker::doWork()
 
 			} // next repeat
 
+			// Red-cyan stereo has samples of both eyes in one pixel, also without antialiasing.
+			if (data->stereo.isEnabled() && data->stereo.GetMode() == cStereo::stereoRedCyan)
+			{
+				alpha = ushort(finalAlphaDOF / repeats);
+				opacity16 = ushort(finalOpacityDOF / repeats);
+				colour.R = uchar(finalColourDOF.R / repeats);
+				colour.G = uchar(finalColourDOF.G / repeats);
+				colour.B = uchar(finalColourDOF.B / repeats);
+				giChannel.R = giChannel.R / repeats;
+				giChannel.G = giChannel.G / repeats;
+				giChannel.B = giChannel.B / repeats;
+				aoChannel.R = aoChannel.R / repeats;
+				aoChannel.G = aoChannel.G / repeats;
+				aoChannel.B = aoChannel.B / repeats;
+			}
+
 			// Average accumulated samples. For red-cyan anaglyph, mix left/right eye colors first.
 			if (monteCarlo || antiAliasing)
 			{

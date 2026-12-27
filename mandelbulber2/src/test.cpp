@@ -921,6 +921,12 @@ void Test::renderSimple() const
 
 void Test::renderSceneWithoutObjects() const
 {
+	if (!IsBenchmarking())
+	{
+		extern void TestRedCyanChannels(); // in test_red_cyan_channels.cpp
+		TestRedCyanChannels();
+	}
+
 	// all nodes of the objects tree are disabled, as in the background reference of the randomizer
 	// (issue #1177). The render has to finish and show the background.
 	const QString exampleFileName =
