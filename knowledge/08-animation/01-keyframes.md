@@ -187,15 +187,19 @@ is selected.
 2. `InitFrameRanges()` reads `keyframe_first_to_render` / `keyframe_last_to_render`;
    `CheckWhichFramesAreAlreadyRendered()` marks existing files so a re-run **resumes** (skips done
    frames).
-   - The two range spin boxes are linked by `UpdateLimitsForFrameRange()`
-     (`src/animation_keyframes.cpp:1788-1802`), which raises `maximum` to the new frame total and
-     only then, **if the flag `lastToRenderMax` is set**, also raises the value to the new total.
-     The flag is meant to mean "the user wants to render everything" and is written only by the
-     `editingFinished` handler `slotMovedSliderLastFrame()` (despite the name it is wired to the
-     *spin box*, `src/animation_keyframes.cpp:143-144`), and it starts as `false`
-     (`src/animation_keyframes.hpp:201`). Because loading a `.fract` fills the spin box
-     programmatically, the flag stays false and adding a keyframe moves the maximum but not the
-     value - the known defect tracked as issue #1186.
+   - The end is the index of the last frame that is rendered (inclusive), e.g. 2 keyframes with
+     100 subframes give frames 0..100, so `last 100` renders all of them. 0 (shown as "all") means
+     the actual number of frames, so it follows added and removed keyframes. 9999999, the default
+     of older versions, means the same. `cAnimationFrames::EndOfRange()` converts the value to the
+     exclusive end used for rendering, which is never above the number of frames. Note: versions
+     up to 2.35 treated the stored value as exclusive, so an end below the frame count now renders
+     one extra frame compared to the old behavior.
+   - Loading, refreshing and edits of the length never change an entered range. The field shows how
+     many frames after the end are left out (`UpdateLimitsForFrameRange()`).
+   - `cAnimationFrames::ShowEndOfRange()` also caps the spin box maximum to the index of the last
+     frame (number of frames - 1), so an end beyond the animation cannot be typed in; the maximum
+     grows together with added keyframes. A bigger value already loaded from a file is kept
+     (and clamped at render).
 3. For each global `frameIndex`:
    - `params->Set("frame_no", frameIndex)` (this feeds procedural per-frame effects — see the
      flights article);

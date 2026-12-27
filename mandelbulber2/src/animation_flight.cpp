@@ -565,7 +565,6 @@ void cFlightAnimation::RecordFlight(bool continueRecording)
 	image->SetFastPreview(false);
 
 	UpdateLimitsForFrameRange();
-	ui->spinboxInt_flight_last_to_render->setValue(frames->GetNumberOfFrames());
 }
 
 void cFlightAnimation::UpdateThumbnailFromImage(int index) const
@@ -790,13 +789,12 @@ bool cFlightAnimation::InitFrameRanges(sFrameRanges *frameRanges)
 {
 	// range of frames to render
 	frameRanges->startFrame = params->Get<int>("flight_first_to_render");
-	frameRanges->endFrame = params->Get<int>("flight_last_to_render");
 	frameRanges->totalFrames = frames->GetNumberOfFrames();
 	if (frameRanges->totalFrames < 1) frameRanges->totalFrames = 1;
+	frameRanges->endFrame = cAnimationFrames::EndOfRange(
+		params->Get<int>("flight_last_to_render"), frameRanges->totalFrames);
 
-	if (frameRanges->endFrame == 0) frameRanges->endFrame = frameRanges->totalFrames;
-
-	if (frameRanges->startFrame == frameRanges->endFrame)
+	if (frameRanges->startFrame >= frameRanges->endFrame)
 	{
 		emit showErrorMessage(
 			QObject::tr(
@@ -1656,27 +1654,25 @@ void cFlightAnimation::slotExportFlightToKeyframes() const
 
 void cFlightAnimation::UpdateLimitsForFrameRange() const
 {
-	const int noOfFrames = frames->GetNumberOfFrames();
-
-	ui->spinboxInt_flight_first_to_render->setMaximum(noOfFrames);
-
-	ui->spinboxInt_flight_last_to_render->setMaximum(noOfFrames);
-
-	SynchronizeInterfaceWindow(ui->tab_flight_animation, gPar, qInterface::write);
+	// the entered range stays, also when it doesn't fit to the actual number of frames
+	cAnimationFrames::ShowEndOfRange(
+		ui->spinboxInt_flight_last_to_render, frames->GetNumberOfFrames());
 }
 
 void cFlightAnimation::slotMovedSliderFirstFrame() const
 {
-	const int value = ui->spinboxInt_flight_first_to_render->value();
-	if (value > ui->spinboxInt_flight_last_to_render->value())
-		ui->spinboxInt_flight_last_to_render->setValue(value);
+	const int first = ui->spinboxInt_flight_first_to_render->value();
+	const int last = ui->spinboxInt_flight_last_to_render->value();
+	if (last != 0 && first > last) ui->spinboxInt_flight_last_to_render->setValue(first);
+	UpdateLimitsForFrameRange();
 }
 
 void cFlightAnimation::slotMovedSliderLastFrame() const
 {
-	const int value = ui->spinboxInt_flight_last_to_render->value();
-	if (value < ui->spinboxInt_flight_first_to_render->value())
-		ui->spinboxInt_flight_first_to_render->setValue(value);
+	const int last = ui->spinboxInt_flight_last_to_render->value();
+	if (last != 0 && last < ui->spinboxInt_flight_first_to_render->value())
+		ui->spinboxInt_flight_first_to_render->setValue(last);
+	UpdateLimitsForFrameRange();
 }
 
 void cFlightAnimation::slotCellDoubleClicked(int row, int column) const

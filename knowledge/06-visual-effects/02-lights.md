@@ -143,6 +143,13 @@ Coloring follows `random_lights_coloring_type` (`cLights::enumRandomLightsColori
 - Files `< 2.36` are migrated by `CreateLightNodesForLegacyLights()` (node position seeded from the
   legacy `lightN_position`, other `lightN_*` values preserved) - see
   [Object tree / migration](../04-objects/01-object-tree.md).
+- The **default scene** keeps the historical single directional light: `InitDefaultSceneLight()`
+  (`src/initparameters.cpp`, called from `main()` after `InitNodeParams(1)`) registers `light1_*`
+  (`is_defined=true`; defaults: directional, enabled, camera-relative) plus its `light` tree node
+  (first free id >= 2 - id 1 stays the default fractal node - at the origin, no material). It is
+  a no-op when any `lightN_is_defined` is already true, so loaded scenes are never polluted. The
+  startup application-settings `.ini` no longer wipes it: `cSettings::Decode()` skips its whole
+  scene-reset branch for `formatAppSettings`.
 
 ## Lighting UI
 
