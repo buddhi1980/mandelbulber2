@@ -39,6 +39,9 @@
 
 #include "keyframes.hpp"
 
+#include <algorithm>
+#include <utility>
+
 #include <QDebug>
 
 #include "camera_path_interpolation.hpp"
@@ -229,6 +232,7 @@ void cKeyframes::InterpolateCamera(int frameIndex,
 
 	// keyframes with a defined camera
 	std::vector<sCameraKey> keys;
+	std::vector<std::pair<double, CVector3>> tops; // times and values of the defined top vectors
 	int numberOfFrames = 0;
 	for (const sAnimationFrame &frame : frames)
 	{
@@ -241,17 +245,41 @@ void cKeyframes::InterpolateCamera(int frameIndex,
 			key.camera = camera.Get<CVector3>(parameterContainer::valueActual);
 			key.target = target.Get<CVector3>(parameterContainer::valueActual);
 			key.top = params->Get<CVector3>("camera_top");
-			if (topIsAnimated)
-			{
-				const cOneParameter top = frame.parameters.GetAsOneParameter(topName);
-				if (!top.IsEmpty()) key.top = top.Get<CVector3>(parameterContainer::valueActual);
-			}
 			keys.push_back(key);
+		}
+		if (topIsAnimated)
+		{
+			const cOneParameter top = frame.parameters.GetAsOneParameter(topName);
+			if (!top.IsEmpty())
+				tops.emplace_back(numberOfFrames, top.Get<CVector3>(parameterContainer::valueActual));
 		}
 		numberOfFrames += frame.numberOfSubFrames;
 	}
 	const int count = int(keys.size());
 	if (count < 2) return;
+
+	// An empty top vector is taken from the defined ones before and after it. The value in "params"
+	// can't be used, because it belongs to the previously rendered frame.
+	for (sCameraKey &key : keys)
+	{
+		if (tops.empty()) break;
+		const auto next = std::find_if(tops.begin(), tops.end(),
+			[&](const std::pair<double, CVector3> &top) { return top.first > key.time; });
+		std::pair<double, CVector3> before = next != tops.begin() ? *(next - 1) : tops.back();
+		std::pair<double, CVector3> after = next != tops.end() ? *next : tops.front();
+		if (next == tops.begin()) before.first -= numberOfFrames;
+		if (next == tops.end()) after.first += numberOfFrames;
+		if (!looped && next == tops.begin()) before = after;
+		if (!looped && next == tops.end()) after = before;
+
+		key.top = before.second;
+		if (after.first > before.first)
+		{
+			const double factor = (key.time - before.first) / (after.first - before.first);
+			const CVector3 top = before.second * (1.0 - factor) + after.second * factor;
+			if (top.Length() > 1e-3 * before.second.Length()) key.top = top; // not for opposite vectors
+		}
+	}
 
 	if (looped)
 	{
@@ -270,6 +298,9 @@ void cKeyframes::InterpolateCamera(int frameIndex,
 	size_t k = 0;
 	while (k + 2 < keys.size() && keys[k + 1].time <= frameIndex)
 		k++;
+
+	// without a distance to the target the normal interpolation is used between these keyframes
+	if (!HasOpticalFlowView(keys[k]) || !HasOpticalFlowView(keys[k + 1])) return;
 
 	const sCameraKey result = InterpolateCameraOpticalFlow(k > 0 ? &keys[k - 1] : nullptr, keys[k],
 		keys[k + 1], k + 2 < keys.size() ? &keys[k + 2] : nullptr, frameIndex);

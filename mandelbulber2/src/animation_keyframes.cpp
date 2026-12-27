@@ -135,8 +135,9 @@ cKeyframeAnimation::cKeyframeAnimation(cInterface *_interface, std::shared_ptr<c
 		// redraw the interpolated paths and values with the new end slopes (only on user clicks)
 		connect(ui->checkBox_keyframe_spline_ends_extrapolate, &QCheckBox::clicked, this,
 			&cKeyframeAnimation::slotRefreshTable);
+		// only the path changes and not the number of frames, so the range to render stays as it is
 		connect(ui->checkBox_keyframe_optical_flow_camera, &QCheckBox::clicked, this,
-			&cKeyframeAnimation::slotRefreshTable);
+			&cKeyframeAnimation::RefreshTable);
 		connect(ui->pushButton_set_frames_per_keyframe_to_all, &QPushButton::clicked, this,
 			&cKeyframeAnimation::slotSetFramesPerKeyframeToAllKeyframes);
 

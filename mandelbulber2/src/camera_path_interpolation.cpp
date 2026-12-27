@@ -102,6 +102,11 @@ sViewVelocity Combine(
 	return {a.shift * weightA + b.shift * weightB, a.zoom * weightA + b.zoom * weightB};
 }
 
+double Dot(const sViewVelocity &a, const sViewVelocity &b)
+{
+	return a.shift.Dot(b.shift) + a.zoom * b.zoom;
+}
+
 sView Interpolate(const sView &view1, const sView &view2, double factor)
 {
 	// start from the closer end, because the smaller view needs the higher accuracy of the target
@@ -191,9 +196,33 @@ sView ViewFromKey(const sCameraKey &key)
 	return {key.target * targetScale, (key.target - key.camera).Length()};
 }
 
-// Control point of the curve next to the key. The speed at the key is the average of the speeds on
-// both sides of it, where the shorter side counts more. "duration" is negative for the point before
-// the key.
+// Speed at a key: the average of the speeds on both sides of it, where the shorter side counts
+// more. It is limited like in the monotone interpolation of Fritsch and Carlson, because the speed
+// of a short segment would move the control point of a long one far behind the keys.
+sViewVelocity SpeedAtKey(const sViewVelocity &speedBefore, double timeBefore,
+	const sViewVelocity &speedAfter, double timeAfter)
+{
+	const double weightBefore = timeAfter / (timeBefore + timeAfter);
+	sViewVelocity speed = Combine(speedBefore, weightBefore, speedAfter, 1.0 - weightBefore);
+
+	double limit = 0.0;
+	for (const sViewVelocity *side : {&speedBefore, &speedAfter})
+	{
+		const double sideSquare = Dot(*side, *side);
+		if (!(sideSquare > 0.0)) return {}; // the camera stands still on this side
+
+		// no movement away from the neighbour
+		const double projection = Dot(speed, *side) / sideSquare;
+		if (projection < 0.0) speed = Combine(speed, 1.0, *side, -projection);
+
+		const double sideLimit = 3.0 * sqrt(sideSquare);
+		limit = (side == &speedBefore) ? sideLimit : std::min(limit, sideLimit);
+	}
+	const double length = sqrt(Dot(speed, speed));
+	return length > limit ? Combine(speed, limit / length, {}, 0.0) : speed;
+}
+
+// Control point of the curve next to the key. "duration" is negative for the point before the key.
 void ControlPoint(const sCameraKey *previous, const sCameraKey &key, const sCameraKey *next,
 	double duration, sView *view, sRotation *rotation)
 {
@@ -202,30 +231,40 @@ void ControlPoint(const sCameraKey *previous, const sCameraKey &key, const sCame
 
 	const double timeBefore = previous ? key.time - previous->time : 0.0;
 	const double timeAfter = next ? next->time - key.time : 0.0;
-	double weightBefore = previous ? 1.0 : 0.0;
-	if (previous && next) weightBefore = timeAfter / (timeBefore + timeAfter);
 
-	sViewVelocity viewVelocity;
-	CVector3 rotationVelocity;
+	sViewVelocity viewBefore, viewAfter, rotationBefore, rotationAfter;
 	if (previous)
 	{
 		// speed = difference / time, but the difference is calculated in the opposite direction
-		const double weight = -weightBefore / timeBefore;
-		viewVelocity = Combine(ViewDifference(*view, ViewFromKey(*previous)), weight, {}, 0.0);
-		rotationVelocity = RotationDifference(*rotation, RotationFromCamera(*previous)) * weight;
+		viewBefore = Combine(ViewDifference(*view, ViewFromKey(*previous)), -1.0 / timeBefore, {}, 0.0);
+		rotationBefore.shift =
+			RotationDifference(*rotation, RotationFromCamera(*previous)) * (-1.0 / timeBefore);
 	}
 	if (next)
 	{
-		const double weight = (1.0 - weightBefore) / timeAfter;
-		viewVelocity = Combine(viewVelocity, 1.0, ViewDifference(*view, ViewFromKey(*next)), weight);
-		rotationVelocity += RotationDifference(*rotation, RotationFromCamera(*next)) * weight;
+		viewAfter = Combine(ViewDifference(*view, ViewFromKey(*next)), 1.0 / timeAfter, {}, 0.0);
+		rotationAfter.shift =
+			RotationDifference(*rotation, RotationFromCamera(*next)) * (1.0 / timeAfter);
 	}
 
-	*view = MoveView(*view, Combine(viewVelocity, duration / 3.0, {}, 0.0));
-	*rotation = Turn(*rotation, rotationVelocity * (duration / 3.0));
+	sViewVelocity viewSpeed = previous ? viewBefore : viewAfter;
+	sViewVelocity rotationSpeed = previous ? rotationBefore : rotationAfter;
+	if (previous && next)
+	{
+		viewSpeed = SpeedAtKey(viewBefore, timeBefore, viewAfter, timeAfter);
+		rotationSpeed = SpeedAtKey(rotationBefore, timeBefore, rotationAfter, timeAfter);
+	}
+
+	*view = MoveView(*view, Combine(viewSpeed, duration / 3.0, {}, 0.0));
+	*rotation = Turn(*rotation, rotationSpeed.shift * (duration / 3.0));
 }
 
 } // namespace
+
+bool HasOpticalFlowView(const sCameraKey &key)
+{
+	return ViewFromKey(key).size > 0.0;
+}
 
 sCameraKey InterpolateCameraOpticalFlow(const sCameraKey *before, const sCameraKey &k1,
 	const sCameraKey &k2, const sCameraKey *after, double time)
@@ -234,11 +273,10 @@ sCameraKey InterpolateCameraOpticalFlow(const sCameraKey *before, const sCameraK
 	if (duration <= 0.0 || time <= k1.time) return k1;
 	if (time >= k2.time) return k2;
 
-	// there is no direction and no zoom without a distance
-	for (const sCameraKey *key : {before, &k1, &k2, after})
-	{
-		if (key && !(ViewFromKey(*key).size > 0.0)) return k1;
-	}
+	if (!HasOpticalFlowView(k1) || !HasOpticalFlowView(k2)) return k1;
+	// the path is also defined without the neighbours
+	if (before && (!HasOpticalFlowView(*before) || before->time >= k1.time)) before = nullptr;
+	if (after && (!HasOpticalFlowView(*after) || after->time <= k2.time)) after = nullptr;
 
 	const double factor = (time - k1.time) / duration;
 

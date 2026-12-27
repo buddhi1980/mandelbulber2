@@ -116,7 +116,10 @@ many orders of magnitude (issue #961). The morph types of these three tracks are
 [`camera_path_interpolation.cpp`](../../mandelbulber2/src/camera_path_interpolation.cpp) treats
 (2 * target, distance to the target) as a point of the hyperbolic half-space. Between two keyframes
 the path is a geodesic; with more keyframes it is a Bezier curve made of geodesics, so the speed
-doesn't jump at the keyframes. The rotation is interpolated with quaternions in the same way.
+doesn't jump at the keyframes. The rotation is interpolated with quaternions in the same way. The
+speed at a keyframe is limited like in the monotone interpolation of Fritsch and Carlson, so a long
+segment after a short one doesn't swing back or beyond the keyframes. Between keyframes where the
+camera is exactly at the target, the normal interpolation is used.
 Looped animations and different numbers of frames per keyframe are supported.
 
 ## Per-parameter enable, empty cells, and value ranges

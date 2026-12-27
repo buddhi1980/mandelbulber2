@@ -43,6 +43,7 @@
 #include "animation_keyframes.hpp"
 #include "audio_track.h"
 #include "camera_path_export.hpp"
+#include "camera_path_interpolation.hpp"
 #include "camera_target.hpp"
 #include "cimage.hpp"
 #include "color_gradient.h"
@@ -490,7 +491,16 @@ void Test::opticalFlowCameraPath() const
 				const cCameraTarget after = cameraAt(path, (start + 1) % total);
 				const double speedBefore = imageSpeed(before, current);
 				const double speedAfter = imageSpeed(current, after);
-				QVERIFY2(qAbs(speedAfter / speedBefore - 1.0) < 0.3,
+				// compared with the highest speed close to the keyframe, because the camera stands still at
+				// a keyframe where the zoom changes its direction
+				double highest = 0.0;
+				for (int i = -10; i < 10; i++)
+				{
+					if (!looped && (start + i < 0 || start + i + 1 >= total)) continue;
+					highest = qMax(highest, imageSpeed(cameraAt(path, (start + i + total) % total),
+																		cameraAt(path, (start + i + 1 + total) % total)));
+				}
+				QVERIFY2(qAbs(speedAfter - speedBefore) < 0.3 * highest,
 					qPrintable(QString("looped %1 frame %2: speed %3, then %4")
 							.arg(looped)
 							.arg(start)
@@ -500,6 +510,77 @@ void Test::opticalFlowCameraPath() const
 			start += key.frames;
 		}
 	}
+
+	const auto isFinite = [](const cCameraTarget &c)
+	{
+		return std::isfinite(c.GetCamera().Length()) && std::isfinite(c.GetTopVector().Length())
+					 && c.GetDistance() > 0.0;
+	};
+	const auto zoomKey = [&](double distance, int frames)
+	{ return sKey{detail + direction * distance, detail, up, frames}; };
+
+	// a fast zoom before a long segment: the camera doesn't go closer than the keyframes
+	for (const double lastDistance : {1e-9, 1e-8, 1.0})
+	{
+		const auto path =
+			createKeyframes({zoomKey(1.0, 1), zoomKey(1e-9, 120), zoomKey(lastDistance, 1)}, false);
+		for (int i = 0; i <= 121; i++)
+		{
+			const cCameraTarget current = cameraAt(path, i);
+			QVERIFY(isFinite(current));
+			QVERIFY2(current.GetDistance() > 0.99e-9 && current.GetDistance() < 1.01,
+				qPrintable(QString("frame %1: distance %2").arg(i).arg(current.GetDistance())));
+		}
+		QVERIFY(qAbs(cameraAt(path, 121).GetDistance() / lastDistance - 1.0) < 1e-6);
+	}
+
+	// the same for a turn: roll of -6, 0 and 0 degrees
+	const auto rollKey = [&](double angle, int frames)
+	{
+		const double a = angle / 180.0 * M_PI;
+		return sKey{CVector3(0.0, -6.0, 0.0), CVector3(), CVector3(sin(a), 0.0, cos(a)), frames};
+	};
+	const auto roll = createKeyframes({rollKey(-6.0, 1), rollKey(0.0, 120), rollKey(0.0, 1)}, false);
+	for (int i = 1; i <= 121; i++)
+	{
+		const double angle = asin(cameraAt(roll, i).GetTopVector().x) * 180.0 / M_PI;
+		QVERIFY2(qAbs(angle) < 1e-6, qPrintable(QString("frame %1: roll %2").arg(i).arg(angle)));
+	}
+
+	// a keyframe with the camera at the target doesn't stop the movement between the others
+	const auto noDistance =
+		createKeyframes({zoomKey(0.0, 10), zoomKey(1.0, 10), zoomKey(4.0, 1)}, false);
+	for (int i = 0; i < 20; i++)
+	{
+		const double distance = cameraAt(noDistance, i).GetDistance();
+		QVERIFY2(cameraAt(noDistance, i + 1).GetDistance() > distance,
+			qPrintable(QString("frame %1: distance %2").arg(i).arg(distance)));
+	}
+
+	// a neighbour at the same time (a keyframe without frames)
+	const auto cameraKey = [&](double time, double distance)
+	{ return sCameraKey{time, detail + direction * distance, detail, up}; };
+	const sCameraKey sameTime = cameraKey(10.0, 2.0);
+	const sCameraKey pathKeys[2] = {cameraKey(10.0, 4.0), cameraKey(20.0, 8.0)};
+	const sCameraKey middle =
+		InterpolateCameraOpticalFlow(&sameTime, pathKeys[0], pathKeys[1], nullptr, 15.0);
+	QVERIFY(qAbs((middle.camera - middle.target).Length() - sqrt(32.0)) < 1e-9);
+
+	// an empty cell of the top vector: the result doesn't depend on the previously rendered frame
+	const auto sparseTop =
+		createKeyframes({rollKey(0.0, 10), rollKey(0.0, 10), rollKey(90.0, 1)}, false);
+	cAnimationFrames::sAnimationFrame sparseFrame = sparseTop->GetFrame(1);
+	cOneParameter emptyTop = sparseFrame.parameters.GetAsOneParameter("main_camera_top");
+	emptyTop.SetEmpty();
+	sparseFrame.parameters.SetFromOneParameter("main_camera_top", emptyTop);
+	sparseTop->ModifyFrame(1, sparseFrame);
+	CVector3 topAfterSeek[2];
+	for (int i = 0; i < 2; i++)
+	{
+		sparseTop->GetInterpolatedFrameAndConsolidate(i * 20, testPar, testParFractal);
+		topAfterSeek[i] = cameraAt(sparseTop, 10).GetTopVector();
+	}
+	QVERIFY((topAfterSeek[0] - topAfterSeek[1]).Length() < 1e-9);
 }
 
 void Test::netrender()

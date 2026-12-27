@@ -50,9 +50,12 @@ struct sCameraKey
 	CVector3 top;
 };
 
+// There is no direction and no zoom without a distance from the camera to the target
+bool HasOpticalFlowView(const sCameraKey &key);
+
 // Camera between the keys k1 and k2. The keys "before" and "after" are the neighbours of this
 // segment, which are needed for a smooth movement through the keys. They can be nullptr at the
-// first and last key.
+// first and last key. Both k1 and k2 need HasOpticalFlowView().
 sCameraKey InterpolateCameraOpticalFlow(const sCameraKey *before, const sCameraKey &k1,
 	const sCameraKey &k2, const sCameraKey *after, double time);
 
