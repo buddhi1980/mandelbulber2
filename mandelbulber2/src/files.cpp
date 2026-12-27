@@ -782,3 +782,9 @@ QString EnsureFileExtension(const QString &fileName, const QString &extension)
 	if (fileName.endsWith('.')) return fileName + extension;
 	return fileName + "." + extension;
 }
+
+QString FolderWithSeparator(const QString &folder)
+{
+	if (folder.isEmpty() || folder.endsWith('/') || folder.endsWith(QDir::separator())) return folder;
+	return folder + QDir::separator();
+}

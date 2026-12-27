@@ -908,6 +908,10 @@ bool cKeyframeAnimation::AllFramesAlreadyRendered(
 
 void cKeyframeAnimation::InitJobsForClients(const sFrameRanges &frameRanges)
 {
+	// names of the files received from the clients are put directly after the text of the parameter
+	params->Set("anim_keyframe_dir", FolderWithSeparator(params->Get<QString>("anim_keyframe_dir")));
+	if (ui) ui->text_anim_keyframe_dir->setText(params->Get<QString>("anim_keyframe_dir"));
+
 	int numberOfFramesForNetRender;
 	if (gNetRender->GetClientCount() == 0)
 	{
@@ -1719,7 +1723,7 @@ QString cKeyframeAnimation::GetKeyframeFilename(int index, int subIndex, bool ne
 	}
 	else
 	{
-		dir = params->Get<QString>("anim_keyframe_dir");
+		dir = FolderWithSeparator(params->Get<QString>("anim_keyframe_dir"));
 	}
 
 	QString filename = dir + "frame_" + QString("%1").arg(frameIndex, 7, 10, QChar('0'));
