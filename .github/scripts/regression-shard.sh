@@ -12,7 +12,7 @@
 #
 # Writes <output folder>/head, and <output folder>/<name>/before and <name>/comparison (with
 # report.txt) for each older build. Exits with 0 when every scene of the shard passes every
-# comparison, and 1 when one differs.
+# comparison, and 1 when one differs or the head build doesn't render all of them.
 #
 # Each render step may take at most RENDER_TIMEOUT (default 90m), so that a build that hangs
 # on a scene fails the shard's scenes instead of holding the runner for hours.
@@ -20,14 +20,14 @@
 set -u
 timeout="${RENDER_TIMEOUT:-90m}"
 
-# runs a render step; reports when it was stopped by the time limit
+# runs a render step and returns its exit code; reports when it was stopped by the time limit
 render() {
 	timeout --kill-after=1m "$timeout" "$@"
 	local status=$?
 	if [ $status -eq 124 ] || [ $status -eq 137 ]; then
 		echo "::error::A render step ran longer than $timeout and was stopped: $*"
 	fi
-	return 0
+	return $status
 }
 head_program="$1"
 shard="$2"
@@ -42,14 +42,21 @@ fi
 out="$(mkdir -p "$3" && cd "$3" && pwd)"
 shift 3
 
+status=0
 echo "Shard ${shard##*/}: rendering with the head build"
 render "$head_program" --nogui "${selection[@]}" --regression-once --regression-render "$out/head"
+head_status=$?
+# the comparisons still run, they show which scenes are missing
+if [ $head_status -ne 0 ]; then
+	echo "::error::The head build didn't render every scene (exit code $head_status)"
+	status=1
+fi
 
-status=0
 for pair in "$@"; do
 	name="${pair%%=*}"
 	program="${pair#*=}"
 	echo "Shard ${shard##*/}: rendering with the $name build"
+	# what an older build can't render is not the fault of head; the comparison reports it
 	render "$program" --nogui "${selection[@]}" --regression-render "$out/$name/before"
 	echo "Shard ${shard##*/}: comparing with the $name build"
 	"$head_program" --nogui "${selection[@]}" \
