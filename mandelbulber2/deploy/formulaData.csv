@@ -238,6 +238,7 @@ quaternion4d,"Quaternion 4D",analyticDEType,logarithmicDEFunction,cpixelEnabledB
 quaternionCubic4d,"Quaternion Cubic 4D",analyticDEType,logarithmicDEFunction,cpixelEnabledByDefault,10.0,analyticFunctionLogarithmic,coloringFunctionDefault
 quickDudley,"Quick Dudley",analyticDEType,logarithmicDEFunction,cpixelEnabledByDefault,10.0,analyticFunctionLogarithmic,coloringFunctionDefault
 quickDudleyMod,"Quick Dudley - Mod",analyticDEType,logarithmicDEFunction,cpixelEnabledByDefault,10.0,analyticFunctionLogarithmic,coloringFunctionDefault
+radiusMemoryBulb,"Radius Memory Bulb",analyticDEType,logarithmicDEFunction,cpixelEnabledByDefault,10.0,analyticFunctionLogarithmic,coloringFunctionDefault
 riemannBulbMsltoeMod2,"Riemann - Bulb Msltoe Mod2",deltaDEType,logarithmicDEFunction,cpixelDisabledByDefault,1.5,analyticFunctionNone,coloringFunctionDefault
 riemannSphereHoboldMulti,"Riemann - Sphere Hobold Multi",analyticDEType,logarithmicDEFunction,cpixelEnabledByDefault,2.5,analyticFunctionLogarithmic,coloringFunctionDefault
 riemannSphereHoboldPow4,"Riemann - Sphere Hobold Pow4",analyticDEType,logarithmicDEFunction,cpixelEnabledByDefault,2.5,analyticFunctionLogarithmic,coloringFunctionDefault

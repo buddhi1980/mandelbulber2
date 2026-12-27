@@ -217,6 +217,7 @@ plus 159 standalone transforms, 47 dIFS transforms, 14 dIFS fractals, 5 testing 
 | Bicomplex Newton Chambers | bicomplex_newton | CustomDE | 100 | cut, roots |
 | Hopf Iris | hopf_iris | CustomDE | 100 | layers, rings, thickness |
 | Spiral Bulb | spiral_bulb | Logarithmic | 10 | power, winding |
+| Radius Memory Bulb | radius_memory_bulb | Logarithmic | 10 | power, memory |
 
 ## The classic Mandelbulb math
 
