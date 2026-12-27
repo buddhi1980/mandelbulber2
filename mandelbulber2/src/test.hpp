@@ -63,7 +63,6 @@ private:
 	int difficulty;
 
 	QString exampleOutputPath;
-
 private slots:
 	void netRenderRejectedClient();
 
