@@ -62,8 +62,11 @@ CLHPP_VERSION=2024.10.24
 STAMP="$PREFIX/.built"
 WANTED="arch=$ARCH target=$MACOSX_DEPLOYMENT_TARGET qt=$QT_VERSION png=$LIBPNG_VERSION tiff=$TIFF_VERSION lzo=$LZO_VERSION gsl=$GSL_VERSION sndfile=$SNDFILE_VERSION openmp=$OPENMP_VERSION clhpp=$CLHPP_VERSION"
 if [ -f "$STAMP" ] && [ "$(cat "$STAMP")" = "$WANTED" ]; then
-	echo "Dependencies are already built in $PREFIX ($WANTED)"
-	exit 0
+	if [ -x "$PREFIX/qt/$QT_VERSION/macos/bin/qmake" ]; then
+		echo "Dependencies are already built in $PREFIX ($WANTED)"
+		exit 0
+	fi
+	echo "There is no Qt $QT_VERSION in $PREFIX, so the dependencies are built again"
 fi
 
 echo "Building dependencies into $PREFIX ($WANTED)"
