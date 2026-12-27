@@ -1467,6 +1467,9 @@ void Test::textureBlend() const
 	same.Blend(first, 0.5f, cTexture::useMipmaps);
 	QCOMPARE(same.GetFileName(), firstName);
 	QCOMPARE(same.FastPixel(1, 1).R, first.FastPixel(1, 1).R);
+
+	extern void TestDepthOfSamples(); // in test_depth_of_samples.cpp
+	TestDepthOfSamples();
 }
 
 void Test::schedulerLineNumberBounds() const

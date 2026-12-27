@@ -1703,14 +1703,7 @@ void cOpenClEngineRenderFractal::ConcurentProcessTile(sConcurentTileProcess &dat
 
 				// depth buffer mix
 				float zDepthOld = image->GetPixelZBuffer(xx, yy);
-				float zDepth = zDepthOld;
-
-				if (output.monteCarloLoop == 1)
-					zDepth = pixelCl.zBuffer;
-				else
-					zDepth = 1.0f
-									 / (1.0f / zDepthOld * (1.0f - 1.0f / output.monteCarloLoop)
-											+ 1.0f / pixelCl.zBuffer * (1.0f / output.monteCarloLoop));
+				float zDepth = MixDepth(zDepthOld, pixelCl.zBuffer, output.monteCarloLoop);
 
 				// optional channels mix
 				MixChannels(output, pixelCl, image, xx, yy, pixel, data.in->useOptionalImageChannels);
