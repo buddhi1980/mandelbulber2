@@ -158,9 +158,17 @@ void Test::iterationCounterOrbitTraps() const
 	cStatistics withLights;
 	renderForStatistics([](cParameterContainer *) {}, &without);
 	renderForStatistics(
-		[](cParameterContainer *par) { par->Set("fake_lights_enabled", true); }, &withLights);
+		[](cParameterContainer *par)
+		{
+			par->Set("fake_lights_enabled", true);
+			par->Set("fake_lights_color_2_enabled", true);
+			par->Set("fake_lights_color_3_enabled", true);
+		},
+		&withLights);
 	QVERIFY(without.totalNumberOfIterations > 0);
-	QVERIFY2(withLights.totalNumberOfIterations > without.totalNumberOfIterations,
+	// every light colour needs at least four more orbits for each shaded point; the numbers of two
+	// renders of the same scene differ a little
+	QVERIFY2(withLights.totalNumberOfIterations > 2 * without.totalNumberOfIterations,
 		qPrintable(QString("%1 iterations with and %2 without orbit trap lights")
 				.arg(withLights.totalNumberOfIterations)
 				.arg(without.totalNumberOfIterations)));
