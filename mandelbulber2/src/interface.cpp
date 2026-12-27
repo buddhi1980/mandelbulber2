@@ -1194,7 +1194,7 @@ void cInterface::BoundingBoxMove(char dimension, double moveLower, double moveUp
 	SynchronizeInterface(gPar, gParFractal, qInterface::write);
 }
 
-void cInterface::SetExportLimitsFromView(std::shared_ptr<cParameterContainer> par)
+bool cInterface::SetExportLimitsFromView(std::shared_ptr<cParameterContainer> par)
 {
 	const CVector3 target = par->Get<CVector3>("target");
 	const double distance = (target - par->Get<CVector3>("camera")).Length();
@@ -1205,10 +1205,16 @@ void cInterface::SetExportLimitsFromView(std::shared_ptr<cParameterContainer> pa
 
 	// size of the view at the distance of the target; the camera has to stay outside of the cube
 	const double halfSize = 0.5 * distance * qMin(fov * qMax(1.0, aspectRatio), 1.0);
+
+	// the limits go through edit fields with 15 digits, a smaller cube would get lost there
+	const double maxCoordinate = qMax(fabs(target.x), qMax(fabs(target.y), fabs(target.z)));
+	if (!(halfSize > 1e-12 * maxCoordinate) || !std::isfinite(halfSize)) return false;
+
 	const CVector3 halfDiagonal(halfSize, halfSize, halfSize);
 	par->Set("voxel_custom_limit_enabled", true);
 	par->Set("voxel_limit_min", target - halfDiagonal);
 	par->Set("voxel_limit_max", target + halfDiagonal);
+	return true;
 }
 
 void cInterface::SetBoundingBoxAsLimitsTotal()

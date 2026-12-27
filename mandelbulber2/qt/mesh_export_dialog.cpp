@@ -165,7 +165,13 @@ void cMeshExportDialog::on_pushButton_set_limits_from_view_clicked()
 	// the camera could be edited in the main window
 	gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::read);
 	SynchronizeInterfaceWindow(this, gPar, qInterface::read);
-	cInterface::SetExportLimitsFromView(gPar);
+	if (!cInterface::SetExportLimitsFromView(gPar))
+	{
+		cErrorMessage::showMessage(
+			tr("The limits can't be set, because the camera is too close to the target."),
+			cErrorMessage::errorMessage, this);
+		return;
+	}
 	SynchronizeInterfaceWindow(this, gPar, qInterface::write);
 }
 

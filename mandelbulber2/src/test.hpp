@@ -74,6 +74,7 @@ private:
 private slots:
 	static void init();
 	static void cleanup();
+	void exportLimitsFromView() const;
 	void renderExamplesWrapper() const;
 	void exportCameraPath() const;
 	void netrender();
