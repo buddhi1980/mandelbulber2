@@ -53,15 +53,22 @@ Get the source:
 git clone https://github.com/buddhi1980/mandelbulber2.git
 cd mandelbulber2/mandelbulber2/mac
 
-Build the libraries and download Qt into a new folder. This is needed only once,
-a finished folder is left alone the next time:
+WARNING: the scripts delete everything in the folders given to them. Use two
+different folders, which are used for nothing else.
+
+Build the libraries and download Qt. This is needed only once. The next time a
+finished folder is left alone, but it is deleted and made again when it was not
+finished, or was made for another processor or macOS version, or with other
+versions of the libraries:
 
 ./build_deps.sh ~/mandelbulber-deps
 
-Build and pack the program. WARNING: the second folder is emptied first, so give
-a folder which is used for nothing else:
+Build and pack the program:
 
 ./build_package.sh ~/mandelbulber-deps ~/mandelbulber-build
+
+If build_package.sh finds no Qt, delete the folder of the libraries and run
+build_deps.sh again.
 
 The results:
 
@@ -71,7 +78,11 @@ The results:
 
 Both scripts build for the processor of the machine. The environment variables
 ARCH and MACOSX_DEPLOYMENT_TARGET change the processor and the oldest supported
-macOS version; they are described at the beginning of each script.
+macOS version; they are described at the beginning of each script. Give both
+scripts the same values.
+
+The libraries for EXR and JPEG XL images are not included, so a program built
+this way can't save these two formats.
 
 5. INSTALLATION
 ---------------
