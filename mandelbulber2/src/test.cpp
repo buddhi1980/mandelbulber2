@@ -786,6 +786,9 @@ void Test::settingsAuthorText() const
 		QString("scene\nby tester 2027-01-02 09:30"));
 	QCOMPARE(cSettings::AddAuthorTextToDescription(saved, author, first), saved);
 
+	void TestQueueOrphanedFiles(const QString &folder); // in test_queue_orphaned_files.cpp
+	TestQueueOrphanedFiles(testFolder());
+
 	// text without tokens is added once
 	QCOMPARE(
 		cSettings::AddAuthorTextToDescription("by tester", "by tester", first), QString("by tester"));
