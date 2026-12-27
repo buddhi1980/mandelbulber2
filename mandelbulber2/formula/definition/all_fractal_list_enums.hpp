@@ -362,6 +362,7 @@ enum enumFractalFormula
 	cyclicQuadratic = 305,
 	chiralSeedPod = 306,
 	quasicrystalChambers = 307,
+	chebyshevChambers = 308,
 
 	transfAddConstant = 1001,
 	transfRotation = 1002,

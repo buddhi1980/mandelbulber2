@@ -198,6 +198,7 @@ plus 159 standalone transforms, 47 dIFS transforms, 14 dIFS fractals, 5 testing 
 | Cyclic Quadratic | cyclic_quadratic | Logarithmic | 10 | cyclic quadratic in x, y and z |
 | Chiral Seed Pod | chiral_seed_pod | CustomDE | 100 | direction of twist, bud size |
 | Quasicrystal Chambers | quasicrystal_chambers | CustomDE | 100 | phase, threshold |
+| Chebyshev Chambers | chebyshev_chambers | CustomDE | 100 | degree, aperture |
 
 ## The classic Mandelbulb math
 
