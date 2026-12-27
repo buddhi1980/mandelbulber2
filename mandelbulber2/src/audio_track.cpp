@@ -433,6 +433,7 @@ void cAudioTrack::calculateFFT()
 		for (int frame = 0; frame < numberOfFrames; ++frame)
 		{
 			cAudioFFTData fftFrame;
+			cAudioFFTData maxFrame; // maximum of this frame
 
 			for (int ov = 0; ov < overSample; ov++)
 			{
@@ -461,8 +462,15 @@ void cAudioTrack::calculateFFT()
 					const float im = fftData[2 * i + 1];
 					float absVal = sqrt(re * re + im * im);
 					fftFrame.data[i] += absVal / overSample;
-					maxFft = qMax(absVal, maxFft);
-					maxFftArray.data[i] = qMax(maxFftArray.data[i], absVal);
+					maxFrame.data[i] = qMax(maxFrame.data[i], absVal);
+				}
+			}
+#pragma omp critical(audioMaxFft)
+			{
+				for (int i = 0; i < cAudioFFTData::fftSize; i++)
+				{
+					maxFft = qMax(maxFft, maxFrame.data[i]);
+					maxFftArray.data[i] = qMax(maxFftArray.data[i], maxFrame.data[i]);
 				}
 			}
 			fftAudio[frame] = fftFrame;
