@@ -1470,6 +1470,7 @@ void Test::placementGridProjection() const
 			const CVector3 target(0.0, 0.0, 0.0);
 			const CVector3 position(0.0, -distance, 0.0);
 			par->Set("perspective_type", type);
+			par->Set("fov", type == params::perspThreePoint ? 70.0 : 180.0);
 			par->Set("camera", position);
 			const cPlacementGridView view(par, width, height);
 			int visible = 0;
@@ -1492,6 +1493,7 @@ void Test::placementGridProjection() const
 	// A surface covers the left half of the image in front of the grid. The nearest line point is
 	// taken only when it isn't hidden, no matter what is under the mouse pointer.
 	par->Set("perspective_type", int(params::perspThreePoint));
+	par->Set("fov", 70.0);
 	par->Set("camera", CVector3(0.0, -5.0, 0.0));
 	const cPlacementGridView view(par, width, height);
 	sPlacementGridLine line;
