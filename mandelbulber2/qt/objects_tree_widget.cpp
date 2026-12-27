@@ -2682,9 +2682,13 @@ void cObjectsTreeWidget::LockToCamera(int nodeId, bool lock)
 	}
 	else if (animated)
 	{
-		// both states are stored, so that Undo and Redo also change the animation
-		gUndo->Store(params, fractalParams, gAnimFrames, gKeyframes);
-		gUndo->FinishStore();
+		// both states are stored, so that Undo and Redo also change the animation. The state after the
+		// previous change of the lock isn't stored again, that would be an Undo which changes nothing
+		if (!gUndo->IsLastState(params, fractalParams, gAnimFrames, gKeyframes))
+		{
+			gUndo->Store(params, fractalParams, gAnimFrames, gKeyframes);
+			gUndo->FinishStore();
+		}
 		if (cObjectsTree::SetLockToCamera(params, fractalParams, gAnimFrames, gKeyframes, nodeId, lock))
 		{
 			gUndo->Store(params, fractalParams, gAnimFrames, gKeyframes);

@@ -231,46 +231,37 @@ bool cUndo::Redo(std::shared_ptr<cParameterContainer> par,
 	}
 }
 
-bool cUndo::IsLastStateRepeated() const
+bool cUndo::IsLastState(std::shared_ptr<cParameterContainer> par,
+	std::shared_ptr<cFractalContainer> parFractal, std::shared_ptr<cAnimationFrames> frames,
+	std::shared_ptr<cKeyframes> keyframes) const
 {
 	if (level < 1 || level > undoBuffer.size()) return false;
 	const sUndoRecord &last = undoBuffer.at(level - 1);
-	if (!last.isLoaded || last.hasFrames != tempRecord.hasFrames
-			|| last.hasKeyframes != tempRecord.hasKeyframes)
-		return false;
+	if (!last.isLoaded || !last.hasFrames || !last.hasKeyframes) return false;
 
-	const auto stateAsText = [](const sUndoRecord &record)
+	const auto stateAsText =
+		[](std::shared_ptr<cParameterContainer> p, std::shared_ptr<cFractalContainer> f,
+			std::shared_ptr<cAnimationFrames> flight, std::shared_ptr<cKeyframes> keys)
 	{
 		cSettings settings(cSettings::formatCondensedText);
-		settings.CreateText(
-			record.mainParams, record.fractParams, record.animationFrames, record.animationKeyframes);
+		settings.CreateText(p, f, flight, keys);
 		QString text = settings.GetHashCode();
 		// animated parameters are not in the settings when there are no frames
-		for (const cAnimationFrames *frames : {record.animationFrames.get(),
-					 static_cast<cAnimationFrames *>(record.animationKeyframes.get())})
-		{
-			for (const auto &parameter : frames->GetListOfParameters())
-				text += " " + parameter.containerName + "_" + parameter.parameterName;
-			text += ";";
-		}
+		for (const auto &parameter : flight->GetListOfParameters())
+			text += " " + parameter.containerName + "_" + parameter.parameterName;
+		text += ";";
+		for (const auto &parameter : keys->GetListOfParameters())
+			text += " " + parameter.containerName + "_" + parameter.parameterName;
 		return text;
 	};
-	return stateAsText(last) == stateAsText(tempRecord);
+	return stateAsText(
+					 last.mainParams, last.fractParams, last.animationFrames, last.animationKeyframes)
+				 == stateAsText(par, parFractal, frames, keyframes);
 }
 
 void cUndo::slotDelayedStore()
 {
 	WriteLog("Autosave delayed store started", 2);
-
-	// it would be a step of Undo which changes nothing
-	if (IsLastStateRepeated())
-	{
-		tempRecord.hasFrames = false;
-		tempRecord.animationFrames.reset(new cAnimationFrames());
-		tempRecord.hasKeyframes = false;
-		tempRecord.animationKeyframes.reset(new cKeyframes());
-		return;
-	}
 
 	cSettings parSettings(cSettings::formatCondensedText);
 	parSettings.CreateText(tempRecord.mainParams, tempRecord.fractParams, tempRecord.animationFrames,

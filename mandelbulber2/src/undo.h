@@ -69,6 +69,12 @@ public:
 		std::shared_ptr<cAnimationFrames> frames, std::shared_ptr<cKeyframes> keyframes,
 		bool *refreshFrames, bool *refreshKeyframes);
 
+	// true if the last stored state is the same; this writes both states as text, so it takes some
+	// time for long animations
+	bool IsLastState(std::shared_ptr<cParameterContainer> par,
+		std::shared_ptr<cFractalContainer> parFractal, std::shared_ptr<cAnimationFrames> frames,
+		std::shared_ptr<cKeyframes> keyframes) const;
+
 private slots:
 	void slotDelayedStore();
 
@@ -91,8 +97,6 @@ private:
 		bool hasKeyframes = false;
 		bool isLoaded = false;
 	};
-
-	bool IsLastStateRepeated() const;
 
 	QTimer *timer;
 	sUndoRecord tempRecord;
