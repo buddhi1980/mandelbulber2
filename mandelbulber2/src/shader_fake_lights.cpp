@@ -158,9 +158,15 @@ sRGBAFloat cRenderWorker::FakeLights(
 		// The colors of a material are added like in OpenCL. For the common lights only the last color
 		// is used, this is kept to not change existing settings.
 		if (ownLights)
-			fakeLights += fakeLightAccum;
+		{
+			fakeLights.R += fakeLightAccum.R;
+			fakeLights.G += fakeLightAccum.G;
+			fakeLights.B += fakeLightAccum.B;
+		}
 		else
+		{
 			fakeLights = fakeLightAccum;
+		}
 
 		//		sRGBAfloat fakeSpecular =
 		//			SpecularHighlightCombined(input, fakeLightNormal, surfaceColor,
