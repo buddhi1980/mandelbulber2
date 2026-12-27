@@ -41,16 +41,21 @@
 
 class cAnimationFrames;
 class cFractalContainer;
+class cParameterContainer;
 class QWidget;
 
 // Full names (container_parameter) of the animated parameters of formula slots which don't belong
 // to the formula that is selected in the slot. Slots with a custom formula are left out, because it
-// can use every parameter.
-QStringList FindUnusedFormulaParameters(
-	const cAnimationFrames &frames, std::shared_ptr<const cFractalContainer> fractalParams);
+// can use every parameter. Parameters which every slot has (weight, iterations...), parameters with
+// a script and parameters used by scripts are left out too.
+QStringList FindUnusedFormulaParameters(const cAnimationFrames &frames,
+	std::shared_ptr<const cParameterContainer> params,
+	std::shared_ptr<const cFractalContainer> fractalParams);
 
-// Asks the user whether to remove them from the animation. Returns true when they were removed.
-bool AskToRemoveUnusedFormulaParameters(std::shared_ptr<cAnimationFrames> frames,
+// Asks the user whether to remove them from the animation. Returns the names of the parameters to
+// remove, or an empty list.
+QStringList AskToRemoveUnusedFormulaParameters(const cAnimationFrames &frames,
+	std::shared_ptr<const cParameterContainer> params,
 	std::shared_ptr<const cFractalContainer> fractalParams, QWidget *parent);
 
 #endif /* MANDELBULBER2_SRC_UNUSED_ANIMATION_PARAMETERS_H_ */

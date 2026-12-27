@@ -1597,9 +1597,18 @@ void cFlightAnimation::slotRefreshTable()
 	if (sender() == ui->pushButton_flight_refresh_table)
 	{
 		mainInterface->SynchronizeInterface(params, fractalParams, qInterface::read);
-		if (AskToRemoveUnusedFormulaParameters(
-					frames, fractalParams, mainInterface->mainWindow->GetCentralWidget()))
+		const QStringList unused = AskToRemoveUnusedFormulaParameters(
+			*frames, params, fractalParams, mainInterface->mainWindow->GetCentralWidget());
+		if (!unused.isEmpty())
+		{
+			// both states are stored, so that Undo brings the parameters and their sounds back
 			gUndo->Store(params, fractalParams, frames, nullptr);
+			gUndo->FinishStore();
+			for (const QString &name : unused)
+				frames->RemoveAnimatedParameter(name);
+			gUndo->Store(params, fractalParams, frames, nullptr);
+			gUndo->FinishStore();
+		}
 	}
 	RefreshTable();
 }

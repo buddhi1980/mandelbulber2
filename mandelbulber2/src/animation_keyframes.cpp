@@ -1688,9 +1688,18 @@ void cKeyframeAnimation::InterpolateForward(int row, int column)
 void cKeyframeAnimation::slotRefreshTableButton()
 {
 	mainInterface->SynchronizeInterface(params, fractalParams, qInterface::read);
-	if (AskToRemoveUnusedFormulaParameters(
-				keyframes, fractalParams, mainInterface->mainWindow->GetCentralWidget()))
+	const QStringList unused = AskToRemoveUnusedFormulaParameters(
+		*keyframes, params, fractalParams, mainInterface->mainWindow->GetCentralWidget());
+	if (!unused.isEmpty())
+	{
+		// both states are stored, so that Undo brings the parameters and their sounds back
 		gUndo->Store(params, fractalParams, nullptr, keyframes);
+		gUndo->FinishStore();
+		for (const QString &name : unused)
+			keyframes->RemoveAnimatedParameter(name);
+		gUndo->Store(params, fractalParams, nullptr, keyframes);
+		gUndo->FinishStore();
+	}
 	slotRefreshTable();
 }
 

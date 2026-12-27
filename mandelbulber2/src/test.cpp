@@ -1384,19 +1384,20 @@ void Test::unusedFormulaParameters() const
 	}
 	fractal->at(0)->Set("formula", int(fractal::mandelbulb));
 	fractal->at(1)->Set("formula", int(fractal::kaleidoscopicIfs));
-	for (const char *name : {"main_camera", "fractal0_power", "fractal0_alpha_angle_offset",
-				 "fractal1_IFS_scale", "fractal1_IFS_offset"})
+	for (const char *name :
+		{"main_camera", "fractal0_power", "fractal0_alpha_angle_offset", "fractal1_IFS_scale",
+			"fractal1_IFS_offset", "fractal0_formula_weight", "fractal1_formula_stop_iteration"})
 	{
 		QVERIFY2(frames->AddAnimatedParameter(name, par, fractal), name);
 	}
 
-	QCOMPARE(FindUnusedFormulaParameters(*frames, fractal), QStringList());
+	QCOMPARE(FindUnusedFormulaParameters(*frames, par, fractal), QStringList());
 	fractal->at(0)->Set("formula", int(fractal::boxFoldBulbPow2));
-	QCOMPARE(FindUnusedFormulaParameters(*frames, fractal),
+	QCOMPARE(FindUnusedFormulaParameters(*frames, par, fractal),
 		QStringList({"fractal0_power", "fractal0_alpha_angle_offset"}));
 	fractal->at(0)->Set("formula", int(fractal::custom));
 	fractal->at(1)->Set("formula", int(fractal::none));
-	QCOMPARE(FindUnusedFormulaParameters(*frames, fractal),
+	QCOMPARE(FindUnusedFormulaParameters(*frames, par, fractal),
 		QStringList({"fractal1_IFS_scale", "fractal1_IFS_offset"}));
 }
 
