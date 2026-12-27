@@ -496,7 +496,8 @@ double MarchingCubes::getDistance(double x, double y, double z, double *colorInd
 	}
 	if (!material) return dist; // no material: skip colouring
 
-	sFractalIn fractIn(point, params->minN, -1, 1, 0, &params->common, -1, false, material);
+	// the same iteration limit as for the color of the rendered image (4 x maxiter)
+	sFractalIn fractIn(point, params->minN, -1, 4, 0, &params->common, -1, false, material);
 	sFractalOut fractOut;
 
 	// The distance query may have resolved no fractal sequence (primitive hit or a point

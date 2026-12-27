@@ -72,6 +72,7 @@ private:
 	void regressionScenes() const;
 
 private slots:
+	void meshColorOfUnfinishedOrbits() const;
 	static void init();
 	static void cleanup();
 	void renderExamplesWrapper() const;

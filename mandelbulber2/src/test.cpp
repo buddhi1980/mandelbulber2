@@ -46,6 +46,11 @@
 #include "camera_target.hpp"
 #include "cimage.hpp"
 #include "color_gradient.h"
+#include "fractparams.hpp"
+#include "hybrid_fractal_sequences.h"
+#include "marchingcubes.h"
+#include "material.h"
+#include "objects_tree.h"
 #include "files.h"
 #include "headless.h"
 #include "initparameters.hpp"
@@ -1204,6 +1209,88 @@ void Test::regressionScenesWrapper() const
 {
 	if (IsBenchmarking()) return; // comparing renders is not a benchmark
 	regressionScenes();
+}
+
+void Test::meshColorOfUnfinishedOrbits() const
+{
+	if (IsBenchmarking()) return;
+	// The orbits shrink for 100 iterations, which is the limit for the shape, and move away in the
+	// next ones, which are only calculated for the color.
+	std::shared_ptr<cParameterContainer> par(new cParameterContainer());
+	std::shared_ptr<cFractalContainer> parFractal(new cFractalContainer());
+	par->SetContainerName("main");
+	InitParams(par);
+	InitNodeParams(1, par);
+	InitMaterialParams(1, par);
+	for (int i = 0; i < parFractal->size(); i++)
+	{
+		parFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+		InitFractalParams(parFractal->at(i));
+	}
+	InitNodeParams(2, par);
+	InitNodeParams(3, par);
+	par->Set("node_0001_definition", QString("hybrid,1,%1,0,-1,0").arg(int(enumNodeType::hybrid)));
+	par->Set("node_0002_definition", QString("scale,2,%1,1,1,0").arg(int(enumNodeType::fractal)));
+	par->Set("node_0003_definition", QString("add,3,%1,1,2,1").arg(int(enumNodeType::fractal)));
+	par->Set("node_0001_formula_maxiter", 100);
+	parFractal->at(0)->Set("formula", int(fractal::transfScale));
+	parFractal->at(1)->Set("formula", int(fractal::transfAddConstant));
+	parFractal->at(0)->Set("formula_stop_iteration", 99);
+	parFractal->at(1)->Set("formula_start_iteration", 100);
+	for (int i = 0; i < 2; i++)
+	{
+		parFractal->at(i)->Set("dont_add_c_constant", true);
+		parFractal->at(i)->Set("check_for_bailout", false);
+	}
+	parFractal->at(0)->Set("transf_scale", 0.5);
+	parFractal->at(1)->Set("transf_addition_constant", CVector3(1.0, 0.0, 0.0));
+	par->Set("mesh_color", true);
+
+	auto calculate = [&](int openClMode)
+	{
+		par->Set("opencl_enabled", openClMode > 0);
+		par->Set("opencl_mode", openClMode);
+		std::shared_ptr<sRenderData> renderData(new sRenderData);
+		cObjectsTree objectsTree;
+		objectsTree.CreateNodeDataFromParameters(par);
+		renderData->nodesDataForRendering = objectsTree.GetNodeDataListForRendering();
+		std::shared_ptr<cHybridFractalSequences> sequences(new cHybridFractalSequences());
+		sequences->CreateSequences(par, parFractal, renderData->nodesDataForRendering);
+		renderData->hybridFractalSequences = *sequences;
+		std::shared_ptr<sParamRender> params(new sParamRender(
+			par, &renderData->objectData, &renderData->nodesDataForRendering, parFractal));
+		CreateMaterialsVector(par, &renderData->materials, false, true, false);
+		renderData->ValidateObjects();
+		bool stop = false;
+		renderData->stopRequest = &stop;
+
+		std::vector<double> vertices;
+		std::vector<long long> polygons;
+		std::vector<double> colorIndices;
+		const CVector3 limit(1.0, 1.0, 1.0);
+		MarchingCubes marchingCubes(par, parFractal, params, sequences, renderData, 9, 9, 9,
+			limit * -1.0, limit, 0.5, &stop, vertices, polygons, colorIndices);
+		marchingCubes.RunMarchingCube();
+		return colorIndices;
+	};
+
+	std::vector<int> modes = {0};
+#ifdef USE_OPENCL
+	if (gPar->Get<bool>("opencl_enabled")) modes = {0, 1, 2, 3};
+#endif
+	for (int mode : modes)
+	{
+		const std::vector<double> colors = calculate(mode);
+		const QString info = QString("OpenCL mode %1: %2 vertices, first color %3")
+													 .arg(mode)
+													 .arg(colors.size())
+													 .arg(colors.empty() ? -1.0 : colors[0]);
+		WriteLogCout(info + "\n", 1);
+		QVERIFY2(!colors.empty(), qPrintable(info));
+		// the orbits are far away and their derivative is small: radius / DE gives its maximum
+		for (double color : colors)
+			QVERIFY2(qAbs(color - colors[0]) < 1.0 && color > 150000.0, qPrintable(info));
+	}
 }
 
 void Test::regressionScenes() const

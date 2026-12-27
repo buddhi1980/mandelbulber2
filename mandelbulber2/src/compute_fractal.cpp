@@ -233,10 +233,11 @@ void Compute(const cHybridFractalSequences::sSequence *seq, const sFractalIn &in
 		// so the ray-marcher treats the point as a hit, identical to the old behavior)
 		if (sequence < 0)
 		{
-			// The color of an orbit which is still going after 250 iterations is calculated from the
-			// orbit up to this point (issue #1092). Formulas which are stopped earlier by their stop
-			// iteration keep the first color of the palette, like in all older versions.
-			if (Mode == calcModeColouring && i >= 250) break;
+			// The default stop iteration of the formulas is 250, so an orbit which is still going after
+			// it wasn't stopped on purpose, and its color is calculated from the orbit up to this point
+			// (issue #1092). Formulas which are stopped earlier by their stop iteration keep the first
+			// color of the palette, like in all older versions.
+			if (Mode == calcModeColouring && i > 250) break;
 
 			double high = seq->fractData[0].bailout * 10.0;
 			z = CVector4(high, high, high, high);
