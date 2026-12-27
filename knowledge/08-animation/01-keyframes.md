@@ -183,7 +183,8 @@ is selected.
 When the formula of a slot is changed, its animated parameters stay in the table. The *Refresh table*
 buttons of keyframe and flight animation look for them with `FindUnusedFormulaParameters()`
 ([`unused_animation_parameters.cpp`](../../mandelbulber2/src/unused_animation_parameters.cpp)): tracks
-of a `fractalN` container which have no widget in the `.ui` file of the formula now selected. The user
+of a `fractalN` container which are neither in the `.ui` file nor in the OpenCL code of the formula now
+selected (the panels of about 50 formulas miss parameters which the code uses). The user
 is asked whether to remove them; the removal can be undone. Slots with a custom formula are left out.
 Position and rotation belong to the object tree (`main` container), so they are always kept.
 

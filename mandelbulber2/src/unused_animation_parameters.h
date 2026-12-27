@@ -44,6 +44,11 @@ class cFractalContainer;
 class cParameterContainer;
 class QWidget;
 
+// Finds the parameters of a formula slot which are in the panel (.ui file) or in the code (OpenCL
+// file) of a formula. Returns false when one of the files is missing, damaged or has no parameters.
+bool FindUsedParameters(const QString &uiFilename, const QString &codeFilename,
+	std::shared_ptr<const cParameterContainer> slotParams, QStringList &names);
+
 // Full names (container_parameter) of the animated parameters of formula slots which don't belong
 // to the formula that is selected in the slot. Slots with a custom formula are left out, because it
 // can use every parameter. Parameters which every slot has (weight, iterations...), parameters with
