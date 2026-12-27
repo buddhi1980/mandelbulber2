@@ -317,13 +317,15 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 
 		aux.r = length(z);
 
-		// An orbit without the C constant can shrink to zero. In single precision length() is already
-		// wrong below 1e-19, because the squares underflow. Then z / aux.r in the next iteration would
-		// be out of range or 0 / 0, and NaN would spread to the calculated distance (issue #1051).
+		// An orbit without the C constant can shrink to zero. In single precision length() is wrong
+		// below 1e-19, because the squares underflow. Then z / aux.r in the next iteration would be
+		// out of range or 0 / 0, and NaN would spread to the calculated distance (issue #1051).
+		// z isn't changed, because the next formula can enlarge it again.
 		if (aux.r < 1e-18f)
 		{
-			z = 0.0f;
-			aux.r = 1e-18f;
+			float4 absZ = fabs(z);
+			float maxZ = max(max(absZ.x, absZ.y), max(absZ.z, absZ.w));
+			aux.r = (maxZ > 1e-36f) ? maxZ * length(z / maxZ) : 1e-36f;
 		}
 
 		// escape conditions
