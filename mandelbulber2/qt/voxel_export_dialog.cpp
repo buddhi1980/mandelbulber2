@@ -151,7 +151,8 @@ void cVoxelExportDialog::on_pushButton_select_image_path_clicked()
 void cVoxelExportDialog::on_pushButton_show_layers_clicked()
 {
 	WriteLog("Prepare PlayerWidget class", 2);
-	SynchronizeInterfaceWindow(this, gPar, qInterface::read);
+	// only the folder is needed, the other fields could be older than the settings
+	gPar->Set("voxel_image_path", ui->text_voxel_image_path->text());
 	if (!gMainInterface->imageSequencePlayer)
 	{
 		gMainInterface->imageSequencePlayer = new PlayerWidget;
