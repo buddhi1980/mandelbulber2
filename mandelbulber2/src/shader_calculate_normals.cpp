@@ -101,7 +101,7 @@ CVector3 cRenderWorker::CalculateNormals(const sShaderInputData &input) const
 					Compute<fractal::calcModeNormal>(
 						data->hybridFractalSequences.GetSequence(input.seqIndex), fractIn, &fractOut);
 					double pseudoDistance = 1 + params->N - fractOut.iters;
-					workerStatistics.totalNumberOfIterations += fractOut.iters;
+					workerStatistics.totalNumberOfIterations += fractOut.calculatedIters;
 					normal += point2 * pseudoDistance;
 				}
 			}

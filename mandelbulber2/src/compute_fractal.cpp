@@ -66,6 +66,7 @@ static void fillNoFractalResult(const sFractalIn &in, sFractalOut *out)
 	out->fakeAO = 0.0;
 	out->orbitTrapR = 0.0;
 	out->iters = 0;
+	out->calculatedIters = 0;
 	out->maxiter = false;
 }
 
@@ -237,6 +238,7 @@ void Compute(const cHybridFractalSequences::sSequence *seq, const sFractalIn &in
 			z = CVector4(high, high, high, high);
 			out->distance = 10.0;
 			out->iters = 1;
+			out->calculatedIters = i;
 			out->z = z.GetXYZ();
 			return;
 		}
@@ -291,6 +293,7 @@ void Compute(const cHybridFractalSequences::sSequence *seq, const sFractalIn &in
 				z = CVector4(high, high, high, high);
 				out->distance = 10.0;
 				out->iters = 1;
+				out->calculatedIters = i;
 				out->z = z.GetXYZ();
 				return;
 			}
@@ -527,6 +530,7 @@ void Compute(const cHybridFractalSequences::sSequence *seq, const sFractalIn &in
 					{
 						out->colorIndex = (fabs(z.x - size) + fabs(z.y - size) + fabs(z.z - size)) * 100.0;
 						out->iters = i + 1;
+						out->calculatedIters = i + 1;
 						out->z = z.GetXYZ();
 						return;
 					}
@@ -536,6 +540,7 @@ void Compute(const cHybridFractalSequences::sSequence *seq, const sFractalIn &in
 				{
 					out->colorIndex = 0.0;
 					out->iters = i + 1;
+					out->calculatedIters = i + 1;
 					out->z = z.GetXYZ() / z.Length();
 					return;
 				}
@@ -708,6 +713,7 @@ void Compute(const cHybridFractalSequences::sSequence *seq, const sFractalIn &in
 
 	// Store the final iteration count (1-indexed) and the final orbit position.
 	out->iters = i + 1;
+	out->calculatedIters = min(i + 1, maxN);
 	out->z = z.GetXYZ();
 }
 

@@ -633,7 +633,7 @@ double CalculateDistanceSimple(const sParamRender &params, const sDistanceIn &in
 		out->maxiter = fractOut.maxiter;
 		out->iters = fractOut.iters;
 		out->colorIndex = fractOut.colorIndex;
-		out->totalIters += fractOut.iters;
+		out->totalIters += fractOut.calculatedIters;
 
 		// don't use maxiter when limits are disabled and iterThresh mode is not used
 		if (!params.common.iterThreshMode) out->maxiter = false;
@@ -705,7 +705,7 @@ double CalculateDistanceSimple(const sParamRender &params, const sDistanceIn &in
 		bool maxiter = fractOut.maxiter;
 		out->iters = fractOut.iters;
 		out->colorIndex = fractOut.colorIndex;
-		out->totalIters += fractOut.iters;
+		out->totalIters += fractOut.calculatedIters;
 
 		// don't use maxiter when limits are disabled and iterThresh mode is not used
 		if (!params.limitsEnabled)
@@ -728,21 +728,21 @@ double CalculateDistanceSimple(const sParamRender &params, const sDistanceIn &in
 		Compute<fractal::calcModeDeltaDE1>(sequence, fractIn, &fractOut);
 		double r2 = fractOut.z.Length();
 		const double dr1 = fabs(r2 - r) / deltaDE;
-		out->totalIters += fractOut.iters;
+		out->totalIters += fractOut.calculatedIters;
 
 		// Perturb along Y axis.
 		fractIn.point = point + CVector3(0.0, deltaDE, 0.0);
 		Compute<fractal::calcModeDeltaDE1>(sequence, fractIn, &fractOut);
 		r2 = fractOut.z.Length();
 		const double dr2 = fabs(r2 - r) / deltaDE;
-		out->totalIters += fractOut.iters;
+		out->totalIters += fractOut.calculatedIters;
 
 		// Perturb along Z axis.
 		fractIn.point = point + CVector3(0.0, 0.0, deltaDE);
 		Compute<fractal::calcModeDeltaDE1>(sequence, fractIn, &fractOut);
 		r2 = fractOut.z.Length();
 		const double dr3 = fabs(r2 - r) / deltaDE;
-		out->totalIters += fractOut.iters;
+		out->totalIters += fractOut.calculatedIters;
 
 		// Combine the three partial derivatives into the total derivative magnitude.
 		// This is the gradient of |z|: |∇|z|| = sqrt(dr1² + dr2² + dr3²).

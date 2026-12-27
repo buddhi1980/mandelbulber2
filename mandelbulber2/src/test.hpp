@@ -90,6 +90,8 @@ private slots:
 	void testImageSaveWrapper() const;
 	void renderStatistics() const;
 	void statisticsWithoutSamples() const;
+	void iterationCounter() const;
+	void iterationCounterOrbitTraps() const;
 	void audioBufferToMono() const;
 	void regressionScenesWrapper() const;
 	void netRenderCacheCleanup() const;

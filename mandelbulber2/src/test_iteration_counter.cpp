@@ -1,0 +1,166 @@
+/**
+ * Mandelbulber v2, a 3D fractal generator       ,=#MKNmMMKmmßMNWy,
+ *                                             ,B" ]L,,p%%%,,,§;, "K
+ * Copyright (C) 2016-23 Mandelbulber Team     §R-==%w["'~5]m%=L.=~5N
+ *                                        ,=mm=§M ]=4 yJKA"/-Nsaj  "Bw,==,,
+ * This file is part of Mandelbulber.    §R.r= jw",M  Km .mM  FW ",§=ß., ,TN
+ *                                     ,4R =%["w[N=7]J '"5=],""]]M,w,-; T=]M
+ * Mandelbulber is free software:     §R.ß~-Q/M=,=5"v"]=Qf,'§"M= =,M.§ Rz]M"Kw
+ * you can redistribute it and/or     §w "xDY.J ' -"m=====WeC=\ ""%""y=%"]"" §
+ * modify it under the terms of the    "§M=M =D=4"N #"%==A%p M§ M6  R' #"=~.4M
+ * GNU General Public License as        §W =, ][T"]C  §  § '§ e===~ U  !§[Z ]N
+ * published by the                    4M",,Jm=,"=e~  §  §  j]]""N  BmM"py=ßM
+ * Free Software Foundation,          ]§ T,M=& 'YmMMpM9MMM%=w=,,=MT]M m§;'§,
+ * either version 3 of the License,    TWw [.j"5=~N[=§%=%W,T ]R,"=="Y[LFT ]N
+ * or (at your option)                   TW=,-#"%=;[  =Q:["V""  ],,M.m == ]N
+ * any later version.                      J§"mr"] ,=,," =="""J]= M"M"]==ß"
+ *                                          §= "=C=4 §"eM "=B:m|4"]#F,§~
+ * Mandelbulber is distributed in            "9w=,,]w em%wJ '"~" ,=,,ß"
+ * the hope that it will be useful,                 . "K=  ,=RMMMßM"""
+ * but WITHOUT ANY WARRANTY;                            .'''
+ * without even the implied warranty
+ * of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ *
+ * See the GNU General Public License for more details.
+ * You should have received a copy of the GNU General Public License
+ * along with Mandelbulber. If not, see <http://www.gnu.org/licenses/>.
+ *
+ * ###########################################################################
+ *
+ * Authors: Robert Pancoast (rpancoast77@gmail.com)
+ *
+ * unit tests for the number of calculated iterations in the statistics
+ */
+
+#include "test.hpp"
+
+#include <memory>
+#include <vector>
+
+#include <QDir>
+
+#include "cimage.hpp"
+#include "common_params.hpp"
+#include "compute_fractal.hpp"
+#include "fractal_container.hpp"
+#include "global_data.hpp"
+#include "initparameters.hpp"
+#include "material.h"
+#include "parameters.hpp"
+#include "render_job.hpp"
+#include "rendering_configuration.hpp"
+#include "settings.hpp"
+#include "statistics.h"
+#include "system_directories.hpp"
+
+#include "formula/definition/abstract_fractal.h"
+
+namespace
+{
+// scales the point and counts how often it was really called
+class cCountingFormula : public cAbstractFractal
+{
+public:
+	void FormulaCode(CVector4 &z, const sFractal *, sExtendedAux &) override
+	{
+		calls++;
+		z *= factor;
+	}
+	int calls = 0;
+	double factor = 1.0;
+};
+} // namespace
+
+void Test::iterationCounter() const
+{
+	const int maxiter = 10;
+	cCountingFormula formula;
+
+	cHybridFractalSequences::sFractalData fractalData{};
+	fractalData.formulaWeight = 1.0;
+	fractalData.bailout = 100.0;
+	fractalData.checkForBailout = true;
+	fractalData.fractalFormulaObject = &formula;
+
+	cHybridFractalSequences::sSequence sequence;
+	sequence.formulaMaxiter = maxiter;
+	sequence.tableLength = maxiter * 5;
+	sequence.length = maxiter;
+	sequence.seqence.assign(sequence.tableLength, 0);
+	sequence.fractData.push_back(fractalData);
+
+	sCommonParams common{};
+	const sFractalIn in(CVector3(1.0, 0.0, 0.0), 0, -1, 1, 0, &common, -1, false);
+	sFractalOut out;
+
+	// the orbit never escapes: 'iters' is one more than the limit, which marks such a point
+	Compute<fractal::calcModeNormal>(&sequence, in, &out);
+	QCOMPARE(formula.calls, maxiter);
+	QCOMPARE(out.iters, maxiter + 1);
+	QCOMPARE(out.calculatedIters, formula.calls);
+
+	// 2^7 is the first value above the bailout
+	formula.calls = 0;
+	formula.factor = 2.0;
+	Compute<fractal::calcModeNormal>(&sequence, in, &out);
+	QCOMPARE(formula.calls, 7);
+	QCOMPARE(out.iters, 7);
+	QCOMPARE(out.calculatedIters, formula.calls);
+
+	// the sequence ends after 5 iterations
+	formula.calls = 0;
+	formula.factor = 1.0;
+	sequence.seqence[5] = -1;
+	Compute<fractal::calcModeNormal>(&sequence, in, &out);
+	QCOMPARE(formula.calls, 5);
+	QCOMPARE(out.iters, 1);
+	QCOMPARE(out.calculatedIters, formula.calls);
+}
+
+void Test::iterationCounterOrbitTraps() const
+{
+	// returns the counted iterations of a small image
+	auto countIterations = [](bool fakeLights, long long *iterations)
+	{
+		std::shared_ptr<cParameterContainer> par(new cParameterContainer());
+		std::shared_ptr<cFractalContainer> fractPar(new cFractalContainer());
+		par->SetContainerName("main");
+		InitParams(par);
+		InitNodeParams(1, par);
+		InitMaterialParams(1, par);
+		for (int i = 0; i < fractPar->size(); i++)
+		{
+			fractPar->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+			InitFractalParams(fractPar->at(i));
+		}
+		cSettings settings(cSettings::formatFullText);
+		settings.BeQuiet(true);
+		QVERIFY(settings.LoadFromFile(
+			QDir::toNativeSeparators(systemDirectories.sharedDir + "/examples/mandelbox001.fract")));
+		QVERIFY(settings.Decode(par, fractPar));
+		par->Set("image_width", 40);
+		par->Set("image_height", 40);
+		par->Set("opencl_enabled", false);
+		par->Set("fake_lights_enabled", fakeLights);
+
+		bool stopRequest = false;
+		std::shared_ptr<cImage> image(new cImage(40, 40));
+		cRenderingConfiguration config;
+		config.DisableRefresh();
+		config.DisableProgressiveRender();
+		cRenderJob renderJob(par, fractPar, image, 1, &stopRequest);
+		QVERIFY(renderJob.Init(cRenderJob::still, config));
+		QVERIFY(renderJob.Execute());
+		*iterations = renderJob.GetStatistics().totalNumberOfIterations;
+	};
+
+	long long without = 0;
+	long long withLights = 0;
+	countIterations(false, &without);
+	countIterations(true, &withLights);
+	QVERIFY(without > 0);
+	QVERIFY2(withLights > without,
+		qPrintable(QString("%1 iterations with and %2 without orbit trap lights")
+								 .arg(withLights)
+								 .arg(without)));
+}

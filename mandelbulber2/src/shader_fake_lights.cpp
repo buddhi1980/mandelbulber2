@@ -86,6 +86,7 @@ sRGBAFloat cRenderWorker::FakeLights(
 				lightPoint, params->minN, -1, 1, fakeLightLoop, &params->common, -1, false);
 			sFractalOut fractOut;
 			Compute<fractal::calcModeOrbitTrap>(seq, fractIn, &fractOut);
+			workerStatistics.totalNumberOfIterations += fractOut.calculatedIters;
 			double rr = fractOut.orbitTrapR;
 			double r = 1.0 / (rr + 1e-30);
 
@@ -97,14 +98,17 @@ sRGBAFloat cRenderWorker::FakeLights(
 
 			fractIn.point = lightPoint + deltaX;
 			Compute<fractal::calcModeOrbitTrap>(seq, fractIn, &fractOut);
+			workerStatistics.totalNumberOfIterations += fractOut.calculatedIters;
 			double rx = 1.0 / (fractOut.orbitTrapR + 1e-30);
 
 			fractIn.point = lightPoint + deltaY;
 			Compute<fractal::calcModeOrbitTrap>(seq, fractIn, &fractOut);
+			workerStatistics.totalNumberOfIterations += fractOut.calculatedIters;
 			double ry = 1.0 / (fractOut.orbitTrapR + 1e-30);
 
 			fractIn.point = lightPoint + deltaZ;
 			Compute<fractal::calcModeOrbitTrap>(seq, fractIn, &fractOut);
+			workerStatistics.totalNumberOfIterations += fractOut.calculatedIters;
 			double rz = 1.0 / (fractOut.orbitTrapR + 1e-30);
 
 			CVector3 fakeLightNormal;

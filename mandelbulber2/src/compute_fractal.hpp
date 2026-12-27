@@ -84,7 +84,8 @@ struct sFractalOut
 	double colorIndex = 0.0;
 	double fakeAO = 0.0;
 	double orbitTrapR = 0.0;
-	int iters = 0;
+	int iters = 0;					 // is one more than the limit when the orbit didn't escape
+	int calculatedIters = 0; // really calculated iterations, for the statistics
 	bool maxiter = false;
 };
 
@@ -92,7 +93,7 @@ struct sFractalOut
 // sequence: the fractal sequence to iterate; nullptr or a sequence without data is
 //           accepted and reported as an escaped (empty) point - see fillNoFractalResult().
 // in: point, iteration limits, common parameters and (for coloring) the material.
-// out: receives z, distance, colorIndex, orbitTrapR, iters and the maxiter flag.
+// out: receives z, distance, colorIndex, orbitTrapR, iters, calculatedIters and the maxiter flag.
 template <fractal::enumCalculationMode Mode>
 void Compute(
 	const cHybridFractalSequences::sSequence *sequence, const sFractalIn &in, sFractalOut *out);
