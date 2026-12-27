@@ -119,6 +119,9 @@ cPreferencesDialog::cPreferencesDialog(QWidget *parent)
 #ifdef USE_OPENCL
 	UpdateOpenCLListBoxes(false);
 	UpdateOpenCLMemoryLimits();
+	UpdateOpenCLPrecisionComboBox();
+	connect(ui->listWidget_opencl_device_list, &QListWidget::itemSelectionChanged, this,
+		&cPreferencesDialog::UpdateOpenCLPrecisionComboBox);
 #else	 // USE_OPENCL
 	ui->tabWidget->removeTab(2); // hide GPU tab for now
 #endif // USE_OPENCL
@@ -133,6 +136,14 @@ cPreferencesDialog::cPreferencesDialog(QWidget *parent)
 cPreferencesDialog::~cPreferencesDialog()
 {
 	delete ui;
+}
+
+void cPreferencesDialog::showEvent(QShowEvent *event)
+{
+	QDialog::showEvent(event);
+#ifdef USE_OPENCL
+	UpdateOpenCLPrecisionComboBox();
+#endif
 }
 
 void cPreferencesDialog::on_buttonBox_accepted()
@@ -536,6 +547,8 @@ void cPreferencesDialog::on_listWidget_opencl_platform_list_currentRowChanged(in
 			item->setSelected(selected);
 		}
 	}
+
+	UpdateOpenCLPrecisionComboBox();
 }
 
 void cPreferencesDialog::on_groupCheck_opencl_enabled_toggled(bool state)
@@ -565,6 +578,7 @@ void cPreferencesDialog::on_groupCheck_opencl_enabled_toggled(bool state)
 	}
 
 	gMainInterface->mainWindow->GetWidgetDockNavigation()->EnableOpenCLModeComboBox(state);
+	UpdateOpenCLPrecisionComboBox();
 }
 
 void cPreferencesDialog::UpdateOpenCLListBoxes(bool refreshOpenClPlatforms)
@@ -617,6 +631,85 @@ void cPreferencesDialog::UpdateOpenCLListBoxes(bool refreshOpenClPlatforms)
 			}
 			item->setSelected(selected);
 		}
+	}
+
+	UpdateOpenCLPrecisionComboBox();
+}
+
+bool cPreferencesDialog::IsDoublePrecisionSupportedBySelection() const
+{
+	const QList<cOpenClDevice::sDeviceInformation> &devicesInformation =
+		gOpenCl->openClHardware->getDevicesInformation();
+
+	if (devicesInformation.isEmpty()) return false;
+
+	QList<QListWidgetItem *> selectedItems = ui->listWidget_opencl_device_list->selectedItems();
+
+	if (selectedItems.isEmpty())
+	{
+		return devicesInformation.first().compilerAvailable
+					 && devicesInformation.first().IsDoublePrecisionSupported();
+	}
+
+	for (QListWidgetItem *item : selectedItems)
+	{
+		const QString selectedHash = item->data(1).toString();
+		bool found = false;
+		for (const cOpenClDevice::sDeviceInformation &deviceInformation : devicesInformation)
+		{
+			if (deviceInformation.hash.toHex() == selectedHash)
+			{
+				found = true;
+				if (!deviceInformation.compilerAvailable
+						|| !deviceInformation.IsDoublePrecisionSupported())
+				{
+					return false;
+				}
+				break;
+			}
+		}
+		if (!found) return false;
+	}
+	return true;
+}
+
+void cPreferencesDialog::UpdateOpenCLPrecisionComboBox()
+{
+	const bool openclEnabled = ui->groupCheck_opencl_enabled->isChecked();
+	const bool doubleSupported = openclEnabled && IsDoublePrecisionSupportedBySelection();
+
+	ui->comboBox_opencl_precision->setEnabled(doubleSupported);
+	if (doubleSupported)
+	{
+		ui->comboBox_opencl_precision->setToolTip(
+			tr("<p>Floating point precision of the OpenCL kernels: single is faster, double is more "
+				 "accurate and slower. Double requires FP64 device support.</p>"));
+		ui->label_explanation_opencl_missing_features->setText(
+			tr("<html><head/><body><p>Mandelbulber can use OpenCL to accelerate rendering.<br/>For "
+				 "more information about setup and workflow see the User Manual<br/>under Menu &gt; Help "
+				 "&gt; User Manual.<br/></p></body></html>"));
+	}
+	else if (openclEnabled)
+	{
+		ui->comboBox_opencl_precision->setCurrentIndex(0);
+		ui->comboBox_opencl_precision->setToolTip(
+			tr("<p>Double precision (FP64) is not supported by the selected OpenCL device(s). "
+				 "Only single precision can be used.</p>"));
+		ui->label_explanation_opencl_missing_features->setText(
+			tr("<html><head/><body><p>Mandelbulber can use OpenCL to accelerate rendering.<br/>For "
+				 "more information about setup and workflow see the User Manual<br/>under Menu &gt; "
+				 "Help &gt; User Manual.<br/></p><p><b>Warning:</b> The selected OpenCL device(s) do "
+				 "not support FP64 (cl_khr_fp64), so double precision is disabled and renders will "
+				 "use single precision.</p></body></html>"));
+	}
+	else
+	{
+		ui->comboBox_opencl_precision->setToolTip(
+			tr("<p>Enable OpenCL to choose the kernel precision.</p>"));
+		ui->label_explanation_opencl_missing_features->setText(
+			tr("<html><head/><body><p>Mandelbulber can use OpenCL to accelerate rendering.<br/>For "
+				 "more information about setup and workflow see the User Manual<br/>under Menu &gt; Help "
+				 "&gt; User Manual.<br/></p></body></html>"));
 	}
 }
 

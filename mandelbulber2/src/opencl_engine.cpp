@@ -59,6 +59,7 @@ cOpenClEngine::cOpenClEngine(cOpenClHardware *_hardware) : QObject(_hardware), h
 	locked = false;
 	useBuildCache = true;
 	useFastRelaxedMath = false;
+	doublePrecision = false;
 
 	clKernels.append(std::shared_ptr<cl::Kernel>());
 	clQueues.append(std::shared_ptr<cl::CommandQueue>());
@@ -95,6 +96,10 @@ bool cOpenClEngine::Build(const QByteArray &programString, QString *errorText, b
 {
 	if (hardware->getClDevices().size() > 0 && hardware->getEnabledDevices().size() > 0)
 	{
+		std::string buildFlags = "-w -cl-denorms-are-zero -cl-mad-enable";
+		if (!doublePrecision) buildFlags += " -cl-single-precision-constant";
+		if (useFastRelaxedMath) buildFlags += " -cl-fast-relaxed-math";
+
 		// calculating hash code of the program
 		QCryptographicHash hashCryptProgram(QCryptographicHash::Md4);
 		hashCryptProgram.addData(programString);
@@ -104,11 +109,15 @@ bool cOpenClEngine::Build(const QByteArray &programString, QString *errorText, b
 			QByteArray deviceHash = hardware->getClWorkers()[d].getDeviceInformation().hash;
 			hashCryptProgram.addData(deviceHash);
 		}
+		hashCryptProgram.addData(doublePrecision ? "-DDOUBLE_PRECISION" : "-DOPENCL_SINGLE");
+		hashCryptProgram.addData(buildFlags.c_str());
 		QByteArray hashProgram = hashCryptProgram.result();
 
 		// calculating hash code of build parameters
 		QCryptographicHash hashCryptBuildParams(QCryptographicHash::Md4);
 		hashCryptBuildParams.addData(definesCollector.toLocal8Bit());
+		hashCryptBuildParams.addData(buildFlags.c_str());
+		hashCryptBuildParams.addData(doublePrecision ? "-DDOUBLE_PRECISION" : "-DOPENCL_SINGLE");
 		QByteArray hashBuildParams = hashCryptBuildParams.result();
 
 		definesCollector += " -DCODEHASH=" + QString(hashProgram.toHex());
@@ -147,13 +156,8 @@ bool cOpenClEngine::Build(const QByteArray &programString, QString *errorText, b
 
 			if (checkErr(err, "cl::Program()"))
 			{
-				std::string buildParams =
-					"-w -cl-single-precision-constant -cl-denorms-are-zero -cl-mad-enable";
-
-				if (useFastRelaxedMath) buildParams += " -cl-fast-relaxed-math";
-
+				std::string buildParams = buildFlags;
 				buildParams.append(" -DOPENCL_KERNEL_CODE");
-
 				buildParams += definesCollector.toUtf8().constData();
 
 				WriteLogString("Build parameters", buildParams.c_str(), 2);

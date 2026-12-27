@@ -240,10 +240,6 @@ bool cOpenClEngineRenderNebula::LoadSourcesAndCompile(
 		// pass through define constants
 		programEngine.append("#define USE_OPENCL 1\n");
 
-		if (params->Get<bool>("opencl_precision"))
-			programEngine.append(
-				QString("#define DOUBLE_PRECISION " + QString::number(1) + "\n").toUtf8());
-
 #ifdef _WIN32
 		QString openclPathSlash = openclPath.replace("/", "\\"); // replace single slash with backslash
 #else
