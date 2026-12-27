@@ -203,6 +203,7 @@ plus 159 standalone transforms, 47 dIFS transforms, 14 dIFS fractals, 5 testing 
 | Romanesco | romanesco | CustomDE | 100 | depth, bud size, angle |
 | Antoine Necklace | antoine_necklace | CustomDE | 100 | links, link size, thickness, depth |
 | Sphere Packing | sphere_packing | CustomDE | 100 | depth, inversions |
+| Horned Sphere | horned_sphere | CustomDE | 100 | depth, thickness |
 
 ## The classic Mandelbulb math
 

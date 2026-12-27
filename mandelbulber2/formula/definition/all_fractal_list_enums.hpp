@@ -367,6 +367,7 @@ enum enumFractalFormula
 	romanesco = 310,
 	antoineNecklace = 311,
 	spherePacking = 312,
+	hornedSphere = 313,
 
 	transfAddConstant = 1001,
 	transfRotation = 1002,
