@@ -1278,7 +1278,10 @@ void Test::meshColorOfUnfinishedOrbits() const
 
 	std::vector<int> modes = {0};
 #ifdef USE_OPENCL
-	if (gPar->Get<bool>("opencl_enabled")) modes = {0, 1, 2, 3};
+	// with a device, a mesh which is not calculated is an error
+	const bool openClEnabled = gPar->Get<bool>("opencl_enabled");
+	const bool deviceMissing = openClEnabled && gOpenCl->openClHardware->getClDevices().empty();
+	if (openClEnabled && !deviceMissing) modes = {0, 1, 2, 3};
 #endif
 	for (int mode : modes)
 	{
@@ -1288,12 +1291,14 @@ void Test::meshColorOfUnfinishedOrbits() const
 													 .arg(colors.size())
 													 .arg(colors.empty() ? -1.0 : colors[0]);
 		WriteLogCout(info + "\n", 1);
-		if (mode > 0 && colors.empty()) QSKIP("The mesh cannot be calculated with OpenCL here");
 		QVERIFY2(!colors.empty(), qPrintable(info));
 		// the orbits are far away and their derivative is small: radius / DE gives its maximum
 		for (double color : colors)
 			QVERIFY2(qAbs(color - colors[0]) < 1.0 && color > 150000.0, qPrintable(info));
 	}
+#ifdef USE_OPENCL
+	if (deviceMissing) QSKIP("There is no OpenCL device, only the CPU was tested");
+#endif
 }
 
 void Test::regressionScenes() const
