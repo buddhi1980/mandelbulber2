@@ -135,7 +135,7 @@ jobs:
           # The AppImage has to bring its own audio decoders. The runner has them installed, so
           # the test runs in a clean system which has only the libraries an AppImage never
           # contains (OpenGL, fonts, sound server). A skipped format is an error here.
-          docker run --rm -v "$PWD":/work:ro ubuntu:26.04 bash -ec '
+          docker run --rm -v "$PWD":/work:ro ubuntu:26.04 bash -eo pipefail -c '
             apt-get -qq update
             apt-get -qq install -y libgl1 libegl1 libopengl0 libfontconfig1 libfreetype6 \
               libharfbuzz0b libfribidi0 libx11-6 libx11-xcb1 libxcb1 libasound2t64 libgomp1 \

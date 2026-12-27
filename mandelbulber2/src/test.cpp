@@ -487,6 +487,8 @@ void Test::loadAudioFormats_data() const
 
 void Test::loadAudioFormats() const
 {
+	if (IsBenchmarking()) return; // a missing decoder is not a matter of a benchmark
+
 	// every format needs a decoder, which can be missing in a package of the program (issue #765)
 	QFETCH(QString, suffix);
 	QFETCH(QByteArray, base64);
