@@ -45,6 +45,7 @@
 
 #include <memory>
 
+#include <QElapsedTimer>
 #include <QThread>
 
 #include "algebra.hpp"
@@ -143,6 +144,7 @@ private:
 	void CheckWhichFramesAreAlreadyRendered(const sFrameRanges &frameRanges);
 	bool AllFramesAlreadyRendered(const sFrameRanges &frameRanges, bool *startRenderKeyframesAgain);
 	void InitJobsForClients(const sFrameRanges &frameRanges);
+	void ServerFrameNotSaved(int frameIndex);
 	void UpadeProgressInformation(
 		const sFrameRanges &frameRanges, cProgressText *progressText, int index);
 	void UpdateCameraAndTarget();
@@ -172,6 +174,7 @@ private:
 	QList<int> netRenderListOfFramesToRender;
 	QVector<bool> alreadyRenderedFrames;
 	QVector<bool> reservedFrames;
+	QElapsedTimer notSavedTimer; // valid since the server could not save an image
 	int renderedFramesCount = 0; // used for countig frames rendered with NetRender
 	const int maxFramesForNetRender = 10;
 	const int minFramesForNetRender = 2;

@@ -129,7 +129,9 @@ client with `cNetRenderFrameTracker` (`netrender_transport.*`): the images are s
 another, therefore a frame is complete when the images of the next frame start to arrive or when the
 client reports `READY`. Frames of a client which has disconnected, whose image could not be saved or
 which it has not rendered go back to the list (`FramesReturned` -> `reservedFrames`), and the server
-renders them or gives them to another client. When the server cannot write a part of an image, the
+renders them or gives them to another client. The same happens to frames of the server itself when
+their files are missing after saving (`ServerFrameNotSaved`); the animation ends with an error when
+nothing could be saved for a minute. When the server cannot write a part of an image, the
 `ACK` contains a number (it is empty otherwise, older clients ignore the content). The client keeps
 its file until the last chunk is acknowledged and sends it again from the beginning, up to 3 times.
 A header with file size 0 means that the client could not read the image. Unfinished transfers

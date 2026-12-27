@@ -44,6 +44,8 @@
 #include <functional>
 #include <memory>
 
+#include <QDir>
+#include <QFileInfo>
 #include <QFontMetrics>
 
 #include "ui_dock_animation.h"
@@ -68,6 +70,7 @@
 #include "system_data.hpp"
 #include "system_directories.hpp"
 #include "undo.h"
+#include "wait.hpp"
 #include "write_log.hpp"
 
 #include "qt/dock_animation.h"
@@ -909,6 +912,15 @@ bool cKeyframeAnimation::AllFramesAlreadyRendered(
 	return result;
 }
 
+void cKeyframeAnimation::ServerFrameNotSaved(int frameIndex)
+{
+	if (!animationIsRendered || frameIndex >= alreadyRenderedFrames.size()) return;
+	qCritical() << "NetRender server - images were not saved, frame" << frameIndex;
+	if (!notSavedTimer.isValid()) notSavedTimer.start();
+	alreadyRenderedFrames[frameIndex] = false;
+	reservedFrames[frameIndex] = false; // it has to be rendered again
+}
+
 void cKeyframeAnimation::InitJobsForClients(const sFrameRanges &frameRanges)
 {
 	int numberOfFramesForNetRender;
@@ -1105,11 +1117,17 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 
 		// main loop for rendering of frames
 		renderedFramesCount = 0;
+		notSavedTimer.invalidate();
 		for (int frameIndex = 0;; frameIndex++)
 		{
 			if (frameIndex >= keyframes->GetTotalNumberOfFrames())
 			{
 				if (!gNetRender->IsServer()) break;
+				while (imagesBeingSaved > 0)
+				{
+					gApplication->processEvents();
+					Wait(10);
+				}
 				// The server usually finishes its own frames before the clients deliver theirs. When it
 				// doesn't wait, the last frames are lost if the application exits after the animation
 				// (which happens in noGui mode).
@@ -1161,6 +1179,8 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 			UpadeProgressInformation(frameRanges, &progressText, frameIndex, index);
 
 			if (*stopRequest || systemData.globalStopRequest || animationStopRequest) throw false;
+			// the output folder can be unavailable for a while, but not for ever
+			if (notSavedTimer.isValid() && notSavedTimer.elapsed() > 60000) throw true;
 			if (gNetRender->IsClient() && !gNetRender->IsAnimationJobCurrent()) throw false;
 
 			keyframes->GetInterpolatedFrameAndConsolidate(frameIndex, params, fractalParams);
@@ -1198,7 +1218,18 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 				// lose the images that were still being saved when the process terminated.
 				const ImageFileSave::enumImageFileType fileType =
 					ImageFileSave::enumImageFileType(params->Get<int>("keyframe_animation_image_type"));
-				SaveImage(filename, fileType, image, nullptr);
+				if (!AreFilesSaved(SaveImage(filename, fileType, image, nullptr)))
+				{
+					if (gNetRender->IsServer())
+					{
+						ServerFrameNotSaved(frameIndex);
+						continue;
+					}
+				}
+				else
+				{
+					notSavedTimer.invalidate();
+				}
 			}
 			else
 			{
@@ -1219,6 +1250,20 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 					&cKeyframeSaveImageThread::deleteLater);
 				connect(savingThread, &cKeyframeSaveImageThread::savingFinished, thread, &QThread::quit);
 				connect(thread, &QThread::finished, thread, &QThread::deleteLater);
+
+				// the result of the saving is known later
+				imagesBeingSaved++;
+				connect(savingThread, &cKeyframeSaveImageThread::savingFinished, this,
+					[this, frameIndex, filename]()
+					{
+						imagesBeingSaved--;
+						if (!gNetRender->IsServer() || !gPar->Get<bool>("color_enabled")) return;
+						const QFileInfo fileInfo(filename);
+						if (fileInfo.dir().entryList({fileInfo.completeBaseName() + "*"}).isEmpty())
+							ServerFrameNotSaved(frameIndex);
+						else
+							notSavedTimer.invalidate();
+					});
 
 				savingThread->moveToThread(thread);
 				thread->start();

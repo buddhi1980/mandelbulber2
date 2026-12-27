@@ -900,6 +900,15 @@ bool cFlightAnimation::AllFramesAlreadyRendered(
 	return result;
 }
 
+void cFlightAnimation::ServerFrameNotSaved(int frameIndex)
+{
+	if (!animationIsRendered || frameIndex >= alreadyRenderedFrames.size()) return;
+	qCritical() << "NetRender server - images were not saved, frame" << frameIndex;
+	if (!notSavedTimer.isValid()) notSavedTimer.start();
+	alreadyRenderedFrames[frameIndex] = false;
+	reservedFrames[frameIndex] = false; // it has to be rendered again
+}
+
 void cFlightAnimation::InitJobsForClients(const sFrameRanges &frameRanges)
 {
 	int numberOfFramesForNetRender;
@@ -1078,6 +1087,7 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 		if (!result) throw false;
 
 		renderedFramesCount = 0;
+		notSavedTimer.invalidate();
 
 		if (gNetRender->IsServer())
 		{
@@ -1132,6 +1142,8 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 			UpadeProgressInformation(frameRanges, &progressText, index);
 
 			if (*stopRequest || systemData.globalStopRequest || animationStopRequest) throw false;
+			// the output folder can be unavailable for a while, but not for ever
+			if (notSavedTimer.isValid() && notSavedTimer.elapsed() > 60000) throw true;
 			if (gNetRender->IsClient() && !gNetRender->IsAnimationJobCurrent()) throw false;
 
 			frames->GetFrameAndConsolidate(index, params, fractalParams);
@@ -1158,6 +1170,15 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 			const ImageFileSave::enumImageFileType fileType =
 				ImageFileSave::enumImageFileType(params->Get<int>("flight_animation_image_type"));
 			listOfSavedFiles = SaveImage(filename, fileType, image, gMainInterface->mainWindow);
+			if (gNetRender->IsServer())
+			{
+				if (!AreFilesSaved(listOfSavedFiles))
+				{
+					ServerFrameNotSaved(index);
+					continue;
+				}
+				notSavedTimer.invalidate();
+			}
 
 			renderedFramesCount++;
 			alreadyRenderedFrames[index] = true;

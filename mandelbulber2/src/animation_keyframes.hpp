@@ -45,6 +45,7 @@
 
 #include <memory>
 
+#include <QElapsedTimer>
 #include <QThread>
 
 #include "camera_path_export.hpp"
@@ -185,6 +186,7 @@ private:
 	void CheckWhichFramesAreAlreadyRendered(const sFrameRanges &frameRanges);
 	bool AllFramesAlreadyRendered(const sFrameRanges &frameRanges, bool *startRenderKeyframesAgain);
 	void InitJobsForClients(const sFrameRanges &frameRanges);
+	void ServerFrameNotSaved(int frameIndex);
 	void UpdateCameraAndTarget();
 	void ConfirmAndSendRenderedFrames(const int frameIndex, const QStringList &listOfSavedFiles);
 	void UpadeProgressInformation(
@@ -210,6 +212,8 @@ private:
 	QList<int> netRenderListOfFramesToRender;
 	QVector<bool> alreadyRenderedFrames;
 	QVector<bool> reservedFrames;
+	QElapsedTimer notSavedTimer; // valid since the server could not save an image
+	int imagesBeingSaved = 0;
 	int renderedFramesCount = 0; // used for countig frames rendered with NetRender
 	const int maxFramesForNetRender = 20;
 	const int minFramesForNetRender = 10;
