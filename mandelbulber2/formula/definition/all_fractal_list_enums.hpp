@@ -365,6 +365,7 @@ enum enumFractalFormula
 	chebyshevChambers = 308,
 	capsuleRelief = 309,
 	romanesco = 310,
+	antoineNecklace = 311,
 
 	transfAddConstant = 1001,
 	transfRotation = 1002,

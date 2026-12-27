@@ -201,6 +201,7 @@ plus 159 standalone transforms, 47 dIFS transforms, 14 dIFS fractals, 5 testing 
 | Chebyshev Chambers | chebyshev_chambers | CustomDE | 100 | degree, aperture |
 | Capsule Relief | capsule_relief | CustomDE | 100 | strength, detail, grain angle, levels |
 | Romanesco | romanesco | CustomDE | 100 | depth, bud size, angle |
+| Antoine Necklace | antoine_necklace | CustomDE | 100 | links, link size, thickness, depth |
 
 ## The classic Mandelbulb math
 
