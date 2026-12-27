@@ -1355,6 +1355,9 @@ void Test::numberLocale() const
 
 void Test::ensureFileExtension() const
 {
+	void TestMeshLimits(); // volume of an exported mesh, in test_mesh_limits.cpp
+	TestMeshLimits();
+
 	// the mesh export adds .ply when the file name has no such extension (issue #906)
 	QCOMPARE(EnsureFileExtension("mesh", "ply"), QString("mesh.ply"));
 	QCOMPARE(EnsureFileExtension("mesh.ply", "ply"), QString("mesh.ply"));
