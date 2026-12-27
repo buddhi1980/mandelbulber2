@@ -355,6 +355,7 @@ enum enumFractalFormula
 
 	// 2.36, new formulas
 	platonicBulb = 300,
+	morphBulb = 301,
 
 	transfAddConstant = 1001,
 	transfRotation = 1002,
