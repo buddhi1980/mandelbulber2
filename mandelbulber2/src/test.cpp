@@ -521,6 +521,12 @@ void Test::testFlightWrapper() const
 
 void Test::testFlight() const
 {
+	if (!IsBenchmarking())
+	{
+		extern void TestAntialiasingPositions(); // in test_antialiasing_positions.cpp
+		TestAntialiasingPositions();
+	}
+
 	const QString exampleFlightFile =
 		QDir::toNativeSeparators(systemDirectories.sharedDir + QDir::separator() + "examples"
 														 + QDir::separator() + "flight_anim_menger sponge_3.fract");
