@@ -398,6 +398,7 @@ void DefineFractalList(QList<cAbstractFractal *> *fractals)
 	fractals->append(new cFractalLayeredCube());
 	fractals->append(new cFractalTwindragonSolid());
 	fractals->append(new cFractalHilbertFilament());
+	fractals->append(new cFractalPorousReef());
 
 	//------------------------ DELTA DE FORMULAS ------------------------
 
