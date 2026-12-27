@@ -36,6 +36,7 @@
 
 #include <memory>
 
+#include <QSignalSpy>
 #include <QTextStream>
 
 #include "animation_flight.hpp"
@@ -56,6 +57,7 @@
 #include "multi_val.hpp"
 #include "netrender.hpp"
 #include "netrender_file_receiver.hpp"
+#include "netrender_file_sender.hpp"
 #include "opencl_global.h"
 #include "opencl_hardware.h"
 #include "random.hpp"
@@ -437,6 +439,13 @@ void Test::netRenderFileDestination() const
 	receive(0, "1_flight00001.png");
 	receive(1, "DIR[alpha]2_flight00002.png"); // optional image channel in a subfolder
 
+	// two clients send at the same time and the first one disconnects
+	const QByteArray data2("other data");
+	receiver.ReceiveHeader(3, data.size(), "3_flight00003.png");
+	receiver.ReceiveHeader(4, data2.size(), "4_flight00004.png");
+	receiver.ForgetClient(3);
+	receiver.ReceiveChunk(4, 1, data2);
+
 	gPar->Set("anim_keyframe_dir", oldKeyframeDir);
 	gPar->Set("anim_flight_dir", oldFlightDir);
 
@@ -444,6 +453,10 @@ void Test::netRenderFileDestination() const
 	QVERIFY(QFile::exists(flightDir + "flight00001.png"));
 	QVERIFY(!QFile::exists(keyframeDir + "flight00001.png"));
 	QVERIFY(QFile::exists(flightDir + "alpha" + QDir::separator() + "flight00002.png"));
+	QVERIFY(!QFile::exists(flightDir + "flight00003.png"));
+	QFile file4(flightDir + "flight00004.png");
+	QVERIFY(file4.open(QIODevice::ReadOnly));
+	QCOMPARE(file4.readAll(), data2);
 	QVERIFY(!receiver.IsReceiving());
 
 	// a client which disconnects during a transfer does not block the end of the animation
@@ -455,6 +468,126 @@ void Test::netRenderFileDestination() const
 	QVERIFY(receiver.IsReceiving()); // the other client still sends its file
 	receiver.ForgetAll();
 	QVERIFY(!receiver.IsReceiving());
+}
+
+void Test::netRenderFileNotSaved() const
+{
+	if (IsBenchmarking()) return;
+	// the client deletes its image and the server counts the frame as rendered only when the whole
+	// file has arrived in the output folder
+	const QString dir = testFolder() + QDir::separator() + "netrenderNotSaved" + QDir::separator();
+	CreateFolder(dir);
+	const QString oldKeyframeDir = gPar->Get<QString>("anim_keyframe_dir");
+	const qint64 chunkSize = 1024 * 1024;
+	const QByteArray image(int(chunkSize) + 1000, 'x');
+	const QByteArray chunk1 = image.left(int(chunkSize));
+	const QByteArray chunk2 = image.mid(int(chunkSize));
+	const QString cacheFile = systemDirectories.GetNetrenderFolder() + QDir::separator()
+														+ QString("server%1_5_").arg(QCoreApplication::applicationPid())
+														+ "frame_0000003.png";
+	cNetRenderFileReceiver receiver;
+
+	gPar->Set("anim_keyframe_dir", dir);
+	const bool header = receiver.ReceiveHeader(5, image.size(), "1_frame_0000003.png");
+	const bool firstChunk = receiver.ReceiveChunk(5, 1, chunk1);
+	const bool cacheUsed = QFile::remove(cacheFile); // a part of the file gets lost
+	const bool incomplete = receiver.ReceiveChunk(5, 2, chunk2);
+	const bool notSaved = !QFile::exists(dir + "frame_0000003.png");
+	// the client sends the whole file again
+	const bool again = receiver.ReceiveHeader(5, image.size(), "1_frame_0000003.png")
+										 && receiver.ReceiveChunk(5, 1, chunk1) && receiver.ReceiveChunk(5, 2, chunk2);
+	const qint64 savedSize = QFileInfo(dir + "frame_0000003.png").size();
+	// the output folder doesn't exist
+	gPar->Set("anim_keyframe_dir", dir + "missing" + QDir::separator());
+	const bool noFolder = receiver.ReceiveHeader(5, 4, "1_frame_0000004.png")
+												&& receiver.ReceiveChunk(5, 1, QByteArray("data"));
+	gPar->Set("anim_keyframe_dir", oldKeyframeDir);
+
+	QVERIFY(header && firstChunk && cacheUsed);
+	QVERIFY(!incomplete);
+	QVERIFY(notSaved);
+	QVERIFY(again);
+	QCOMPARE(savedSize, qint64(image.size()));
+	QVERIFY(!noFolder);
+	QVERIFY(!receiver.IsReceiving());
+
+	// sender
+	const QString fileName = dir + "to_send.png";
+	{
+		QFile file(fileName);
+		QVERIFY(file.open(QIODevice::WriteOnly));
+		QCOMPARE(file.write(image), qint64(image.size()));
+	}
+	cNetRenderFileSender sender;
+	QSignalSpy headers(&sender, &cNetRenderFileSender::NetRenderSendHeader);
+	QSignalSpy chunks(&sender, &cNetRenderFileSender::NetRenderSendChunk);
+	sender.AddFileToQueue(fileName);
+	sender.AcknowledgeReceived(true); // header
+	sender.AcknowledgeReceived(true); // chunk 1
+	QCOMPARE(chunks.count(), 2);
+	QVERIFY(QFile::exists(fileName)); // the end of the file is not confirmed yet
+	sender.AcknowledgeReceived(false);
+	QVERIFY(QFile::exists(fileName));
+	QVERIFY(sender.IsSending());
+	QTRY_COMPARE_WITH_TIMEOUT(headers.count(), 2, 10000); // sent again from the beginning
+	sender.AcknowledgeReceived(true);
+	sender.AcknowledgeReceived(true);
+	QCOMPARE(chunks.count(), 4);
+	sender.AcknowledgeReceived(true);
+	QVERIFY(!QFile::exists(fileName));
+	QVERIFY(!sender.IsSending());
+
+	// the server gets to know about an image which the client can't read
+	sender.AddFileToQueue(fileName);
+	QCOMPARE(headers.count(), 3);
+	QCOMPARE(headers.at(2).at(0).toLongLong(), qint64(0));
+	QVERIFY(!receiver.ReceiveHeader(5, 0, "1_to_send.png"));
+	sender.AcknowledgeReceived(false);
+	QVERIFY(!sender.IsSending());
+}
+
+void Test::netRenderFramesOfClient() const
+{
+	// a frame counts as rendered when all its images are saved, otherwise it has to be given back
+	cNetRenderFrameTracker frames;
+	frames.StartJob(1);
+	frames.Assign({3, 4, 5, 6, 7});
+	QCOMPARE(frames.FileStarted("9_frame_0000003.png").saved, QList<int>()); // not confirmed
+
+	frames.ConfirmRendered(3);
+	frames.ConfirmRendered(4);
+	frames.FileStarted("9_frame_0000003.png");
+	frames.FileSaved();
+	frames.FileStarted("DIR[alpha]9_frame_0000003.png");
+	frames.FileSaved();
+	// the first file of the next frame
+	cNetRenderFrameTracker::sFinishedFrames finished = frames.FileStarted("9_frame_0000004.png");
+	QCOMPARE(finished.saved, QList<int>({3}));
+	QCOMPARE(finished.lost, QList<int>());
+
+	// the second image of frame 4 was not saved, frame 5 needed two attempts
+	frames.FileSaved();
+	frames.FileStarted("DIR[alpha]9_frame_0000004.png");
+	frames.ConfirmRendered(5);
+	finished = frames.FileStarted("9_frame_0000005.png");
+	QCOMPARE(finished.saved, QList<int>());
+	QCOMPARE(finished.lost, QList<int>({4}));
+	frames.FileStarted("9_frame_0000005.png");
+	frames.FileSaved();
+
+	// frame 6 is confirmed without any file, frame 7 was not rendered
+	frames.ConfirmRendered(6);
+	cNetRenderFrameTracker disconnected = frames;
+	finished = frames.ClientFinished(true);
+	QCOMPARE(finished.saved, QList<int>({5}));
+	QCOMPARE(finished.lost, QList<int>({6, 7}));
+	QCOMPARE(frames.TakeUnfinishedFrames(), QList<int>());
+	QCOMPARE(disconnected.TakeUnfinishedFrames(), QList<int>({7, 5, 6}));
+
+	// nothing is left from the previous job
+	frames.Assign({8});
+	frames.StartJob(2);
+	QCOMPARE(frames.TakeUnfinishedFrames(), QList<int>());
 }
 
 void Test::netRenderLineDataSize() const

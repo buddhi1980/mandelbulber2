@@ -113,11 +113,12 @@ public:
 	{
 		return netRenderServer->WaitForAllClientsReady(timeout);
 	}
-	// wait until the clients confirmed all their frames and sent all their image files;
+	// wait until all images of the clients are saved, or until a client has returned frames which
+	// nobody renders (they are false in reservedFrames);
 	// framesStatus holds the per-frame "done" flags, timeoutMs limits the wait when a client
 	// hangs; returns false when the wait was interrupted by a stop request or by the timeout
-	bool WaitForClientsFinished(
-		const QVector<bool> &framesStatus, const bool *stopRequest, int timeoutMs = 60000);
+	bool WaitForClientsFinished(const QVector<bool> &framesStatus,
+		const QVector<bool> &reservedFrames, const bool *stopRequest, int timeoutMs = 60000);
 	// true while the server is still receiving image files from the clients
 	bool IsReceivingFiles() const;
 	void SetAnimation(bool isAnim) { isAnimation = isAnim; }
@@ -138,12 +139,17 @@ public:
 	// A client renders one animation job at a time. A new job can arrive while the previous one is
 	// still being stopped, so every job gets a number and waits for its turn.
 	// register a job received from the server; all jobs before it are outdated
-	int NewAnimationJob() { return ++lastAnimationJob; }
+	int NewAnimationJob() { return awaitedAnimationJob = ++lastAnimationJob; }
 	// wait for the end of the previous job; returns false when the job became outdated or was
 	// stopped by the server in the meantime (then EndAnimationJob() must not be called)
 	bool BeginAnimationJob(int job);
 	void EndAnimationJob() { animationJobMutex.unlock(); }
 	int GetRunningAnimationJob() const { return runningAnimationJob; }
+	// false when the server has stopped the running job or has started another one; unlike the stop
+	// flags it is not reset by the renderer
+	bool IsAnimationJobCurrent() const { return runningAnimationJob == lastAnimationJob; }
+	// tell the server that this client has rendered and sent everything
+	void ReportAnimationJobFinished();
 
 	// setting status test
 	static QString GetStatusText(netRenderStatus displayStatus);
@@ -161,6 +167,9 @@ private:
 	QMutex animationJobMutex;
 	std::atomic<int> lastAnimationJob{0};
 	std::atomic<int> runningAnimationJob{0};
+	// Job which was received but has not started yet, 0 = none. Used only in the main thread.
+	static constexpr int announcedJob = -1; // SETUP is here, the job itself not yet
+	int awaitedAnimationJob{0};
 
 	//------------------- public slots -------------------
 public slots:
@@ -218,6 +227,8 @@ signals:
 	void NewLinesArrived(QList<int> lineNumbers, QList<QByteArray> lines);
 	// signal to animation about finished frame
 	void FinishedFrame(int clientIndex, int frameIndex, int sizeOfToDoList);
+	void FrameSaved(int frameIndex);
+	void FramesReturned(QList<int> frames);
 	// add file to file sender queue
 	void AddFileToSender(QString fileName);
 

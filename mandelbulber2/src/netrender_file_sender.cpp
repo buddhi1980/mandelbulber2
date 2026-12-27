@@ -49,10 +49,14 @@ cNetRenderFileSender::cNetRenderFileSender(QObject *parent) : QObject(parent)
 	actualNumberOfChunks = 0;
 	sendingInProgress = false;
 	lastChunk = false;
+	retryTimer.setSingleShot(true);
+	retryTimer.setInterval(1000);
+	connect(&retryTimer, &QTimer::timeout, this, &cNetRenderFileSender::SendAgain);
 }
 
 void cNetRenderFileSender::ClearState()
 {
+	retryTimer.stop();
 	fileQueue.clear();
 	if (actualFile.isOpen()) actualFile.close();
 	actualFileName.clear();
@@ -68,95 +72,90 @@ void cNetRenderFileSender::AddFileToQueue(QString filename)
 {
 	fileQueue.enqueue(filename);
 
-	if (!sendingInProgress)
-	{
-		QString filenameToSend = fileQueue.dequeue();
-		sendFileOverNetrender(filenameToSend);
-	}
+	if (!sendingInProgress) SendNextFile();
 }
 
-void cNetRenderFileSender::AcknowledgeReceived()
+void cNetRenderFileSender::SendNextFile()
 {
-	if (sendingInProgress)
+	sendingInProgress = false;
+	if (fileQueue.isEmpty()) return;
+	attempt = 1;
+	sendFileOverNetrender(fileQueue.dequeue());
+}
+
+void cNetRenderFileSender::SendAgain()
+{
+	attempt++;
+	sendFileOverNetrender(actualFileName);
+}
+
+void cNetRenderFileSender::AcknowledgeReceived(bool received)
+{
+	if (!sendingInProgress || retryTimer.isActive()) return;
+
+	if (!isReadable)
 	{
-		if (lastChunk)
+		SendNextFile();
+	}
+	else if (!received)
+	{
+		actualFile.close();
+		if (attempt < MAX_ATTEMPTS)
 		{
-			// if file finished and there is more to send...
-			if (fileQueue.size() > 0)
-			{
-				//...then send next file
-				QString filenameToSend = fileQueue.dequeue();
-				sendFileOverNetrender(filenameToSend);
-			}
-			else
-			{
-				// else wait for new file in queue
-				sendingInProgress = false;
-			}
+			retryTimer.start();
 		}
 		else
 		{
-			SendDataChunk();
+			// the server gives the frame to somebody else
+			qCritical() << "NetRender - the server could not save the image" << actualFileName;
+			SendNextFile();
 		}
 	}
+	else if (lastChunk)
+	{
+		// the server has saved the whole file, so it is no longer needed here
+		actualFile.remove();
+		SendNextFile();
+	}
+	else
+	{
+		SendDataChunk();
+	}
+}
+
+QString cNetRenderFileSender::NameForHeader(const QString &fileName)
+{
+	// extract name of folder for image layers
+	QString nameWithoutNetRenderFolder = fileName;
+	nameWithoutNetRenderFolder.remove(systemDirectories.GetNetrenderFolder() + QDir::separator());
+
+	const QString onlyFileName = QFileInfo(fileName).fileName();
+	QString separateFolderName = nameWithoutNetRenderFolder;
+	separateFolderName.remove(onlyFileName);
+	if (separateFolderName.length() <= 1) return onlyFileName;
+
+	// encapsulation of name of folder
+	separateFolderName = separateFolderName.mid(0, separateFolderName.length() - 1);
+	return QString("DIR[%1]%2").arg(separateFolderName).arg(onlyFileName);
 }
 
 void cNetRenderFileSender::sendFileOverNetrender(const QString &fileName)
 {
-	int fileSize = QFile(fileName).size();
-
-	if (fileSize > 0)
+	actualFileName = fileName;
+	actualFile.setFileName(fileName);
+	actualFileSize = actualFile.size();
+	isReadable = actualFileSize > 0 && actualFile.open(QIODevice::ReadOnly);
+	if (!isReadable)
 	{
-		actualFile.setFileName(fileName);
-
-		if (actualFile.open(QIODevice::ReadOnly))
-		{
-			actualFileName = fileName;
-			actualFileSize = fileSize;
-			actualNumberOfChunks = ceil(fileSize / cNetRenderFileSender::CHUNK_SIZE);
-			actualChunkIndex = 0;
-			sendingInProgress = true;
-			lastChunk = false;
-
-			// qDebug() << "fileName" << fileName;
-
-			// extract name of folder for image layers
-			QString nameWithoutNetRenderFolder = fileName;
-			nameWithoutNetRenderFolder.remove(systemDirectories.GetNetrenderFolder() + QDir::separator());
-			//			qDebug() << "systemData.GetNetrenderFolder() + QDir::separator()"
-			//							 << systemData.GetNetrenderFolder() + QDir::separator();
-			//			qDebug() << "nameWithoutNetRenderFolder" << nameWithoutNetRenderFolder;
-
-			QString onlyFileName = QFileInfo(fileName).fileName();
-			// qDebug() << "onlyFileName" << onlyFileName;
-
-			QString separateFolderName = nameWithoutNetRenderFolder;
-			separateFolderName.remove(onlyFileName);
-			// qDebug() << "separateFolderName" << separateFolderName;
-
-			// encapsulation of name of folder
-			QString fileNameForHeader = onlyFileName;
-			if (separateFolderName.length() > 1)
-			{
-				separateFolderName = separateFolderName.mid(0, separateFolderName.length() - 1);
-				// qDebug() << "separateFolderName2" << separateFolderName;
-				fileNameForHeader = QString("DIR[%1]%2").arg(separateFolderName).arg(onlyFileName);
-				// qDebug() << "fileNameForHeader" << fileNameForHeader;
-			}
-
-			emit NetRenderSendHeader(fileSize, fileNameForHeader);
-		}
-		else
-		{
-			qCritical() << "Cannot open file to send via NetRender" << fileName;
-			sendingInProgress = false;
-		}
+		// the size 0 tells the server that this image of the frame is missing
+		qCritical() << "Cannot open file to send via NetRender" << fileName;
+		actualFileSize = 0;
 	}
-	else
-	{
-		qCritical() << "sendFileOverNetrender(): File not found" << fileName;
-		sendingInProgress = false;
-	}
+	actualNumberOfChunks = ceil(actualFileSize / cNetRenderFileSender::CHUNK_SIZE);
+	actualChunkIndex = 0;
+	sendingInProgress = true;
+	lastChunk = false;
+	emit NetRenderSendHeader(actualFileSize, NameForHeader(fileName));
 }
 
 void cNetRenderFileSender::SendDataChunk()
@@ -173,8 +172,6 @@ void cNetRenderFileSender::SendDataChunk()
 		{
 			lastChunk = true;
 			actualFile.close();
-			// delete file when is no longer needed
-			actualFile.remove();
 		}
 	}
 	else

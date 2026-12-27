@@ -38,12 +38,14 @@
 #include <QHostInfo>
 
 #include "error_message.hpp"
+#include "file_image.hpp"
 #include "fractal_container.hpp"
 #include "global_data.hpp"
 #include "headless.h"
 #include "initparameters.hpp"
 #include "interface.hpp"
 #include "keyframes.hpp"
+#include "netrender.hpp"
 #include "netrender_file_receiver.hpp"
 #include "render_window.hpp"
 #include "settings.hpp"
@@ -59,10 +61,6 @@ cNetRenderServer::cNetRenderServer(QObject *parent) : QObject(parent)
 	portNo = 0;
 	fileReceiver = new cNetRenderFileReceiver(this);
 	connect(this, &cNetRenderServer::NewClient, this, &cNetRenderServer::SendVersionToClient);
-	connect(this, &cNetRenderServer::ReceivedFileHeader, fileReceiver,
-		&cNetRenderFileReceiver::ReceiveHeader);
-	connect(
-		this, &cNetRenderServer::ReceivedFileData, fileReceiver, &cNetRenderFileReceiver::ReceiveChunk);
 }
 
 cNetRenderServer::~cNetRenderServer()
@@ -160,7 +158,10 @@ void cNetRenderServer::ClientDisconnected()
 		if (index > -1)
 		{
 			fileReceiver->ForgetClient(clients.at(index).connectionId);
+			clients[index].frames.StartJob(actualId); // nothing to return from an older job
+			const QList<int> frames = clients[index].frames.TakeUnfinishedFrames();
 			clients.removeAt(index);
+			ReturnFrames(frames);
 		}
 		socket->close();
 		socket->deleteLater();
@@ -438,6 +439,8 @@ void cNetRenderServer::ProcessRequestFrameDone(sMessage *inMsg, int index, QTcpS
 				2);
 		}
 
+		clients[index].frames.StartJob(actualId);
+		clients[index].frames.ConfirmRendered(frameIndex);
 		emit FinishedFrame(index, frameIndex, sizeOfListToDo);
 
 		clients[index].itemsRendered++;
@@ -549,6 +552,45 @@ void cNetRenderServer::ProcessRequestStatus(sMessage *inMsg, int index, QTcpSock
 		netRenderStatus(*reinterpret_cast<qint32 *>(inMsg->payload.data()));
 	clients[index].status = clientStatus;
 	emit ClientsChangedRow(index);
+
+	if (clientStatus == netRenderSts_READY && inMsg->id == actualId)
+	{
+		bool filesExpected = false;
+		for (const QString &channelName : ImageFileSave::ImageChannelNames())
+		{
+			if (gPar->Get<bool>(channelName + "_enabled")) filesExpected = true;
+		}
+		clients[index].frames.StartJob(actualId);
+		ReportFinishedFrames(clients[index].frames.ClientFinished(filesExpected));
+	}
+}
+
+void cNetRenderServer::ReportFinishedFrames(
+	const cNetRenderFrameTracker::sFinishedFrames &finishedFrames)
+{
+	for (int frame : finishedFrames.saved)
+		emit FrameSaved(frame);
+	ReturnFrames(finishedFrames.lost);
+}
+
+void cNetRenderServer::ReturnFrames(const QList<int> &frames)
+{
+	if (frames.isEmpty()) return;
+	WriteLog(QString("NetRender - %1 frame(s) were not delivered by a client").arg(frames.size()), 2);
+	emit FramesReturned(frames);
+}
+
+void cNetRenderServer::SendFileAcknowledge(int index, bool saved)
+{
+	sMessage outMsg;
+	outMsg.command = netRenderCmd_ACK;
+	if (!saved)
+	{
+		// older clients ignore the content of this message
+		QDataStream stream(&outMsg.payload, QIODevice::WriteOnly);
+		stream << qint32(0);
+	}
+	cNetRenderTransport::SendData(GetClient(index).socket, outMsg, actualId);
 }
 
 void cNetRenderServer::ProcessRequestFrameFileHeader(sMessage *inMsg, int index, QTcpSocket *socket)
@@ -579,13 +621,9 @@ void cNetRenderServer::ProcessRequestFrameFileHeader(sMessage *inMsg, int index,
 							 .arg(fileName),
 			2);
 
-		emit ReceivedFileHeader(clients.at(index).connectionId, fileSize, fileName);
-
-		// send acknowledge
-		sMessage outMsg;
-		outMsg.id = actualId;
-		outMsg.command = netRenderCmd_ACK;
-		cNetRenderTransport::SendData(GetClient(index).socket, outMsg, actualId);
+		ReportFinishedFrames(clients[index].frames.FileStarted(fileName));
+		SendFileAcknowledge(
+			index, fileReceiver->ReceiveHeader(clients.at(index).connectionId, fileSize, fileName));
 	}
 	else
 	{
@@ -619,13 +657,10 @@ void cNetRenderServer::ProcessRequestFrameFileDataChunk(
 							 .arg(chunkSize),
 			2);
 
-		emit ReceivedFileData(clients.at(index).connectionId, chunkIndex, chunkData);
-
-		// send acknowledge
-		sMessage outMsg;
-		outMsg.id = actualId;
-		outMsg.command = netRenderCmd_ACK;
-		cNetRenderTransport::SendData(GetClient(index).socket, outMsg, actualId);
+		const int connectionId = clients.at(index).connectionId;
+		const bool saved = fileReceiver->ReceiveChunk(connectionId, chunkIndex, chunkData);
+		if (saved && !fileReceiver->IsReceiving(connectionId)) clients[index].frames.FileSaved();
+		SendFileAcknowledge(index, saved);
 	}
 	else
 	{
@@ -737,6 +772,9 @@ void cNetRenderServer::SendSetup(int clientIndex, const QList<int> &_startingPos
 	{
 		sMessage msg;
 		msg.command = netRenderCmd_SETUP;
+		clients[clientIndex].frames.StartJob(actualId);
+		// for a still image these are lines
+		if (gNetRender->IsAnimation()) clients[clientIndex].frames.Assign(_startingPositions);
 		QDataStream stream(&msg.payload, QIODevice::WriteOnly);
 		stream << actualId;
 		stream << qint32(_startingPositions.size());
@@ -804,6 +842,8 @@ void cNetRenderServer::SendFramesToDoList(int clientIndex, const QList<int> &fra
 	{
 		sMessage msg;
 		msg.command = netRenderCmd_FRAMES_TODO;
+		clients[clientIndex].frames.StartJob(actualId);
+		clients[clientIndex].frames.Assign(frameNumbers);
 		QDataStream stream(&msg.payload, QIODevice::WriteOnly);
 		stream << qint32(frameNumbers.size());
 		for (int frameNumber : frameNumbers)

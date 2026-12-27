@@ -70,8 +70,6 @@ CNetRenderClient::CNetRenderClient(QObject *parent) : QObject(parent)
 		&CNetRenderClient::SendFileDataChunk);
 	connect(
 		this, &CNetRenderClient::AddFileToSender, fileSender, &cNetRenderFileSender::AddFileToQueue);
-	connect(
-		this, &CNetRenderClient::AckReceived, fileSender, &cNetRenderFileSender::AcknowledgeReceived);
 	connect(this, &CNetRenderClient::SignalRequestFileFromServer, this,
 		&CNetRenderClient::SlotRequestFileFromServer, Qt::QueuedConnection);
 }
@@ -160,6 +158,9 @@ void CNetRenderClient::ServerDisconnected()
 	emit changeClientStatus(netRenderSts_ERROR);
 
 	gMainInterface->stopRequest = true;
+	emit animationStopRequest();
+	// the server gives the frames to somebody else, and it will not acknowledge the current file
+	fileSender->ClearState();
 
 	// if reconnect timer is null, the client has been disabled
 	if (reconnectTimer) reconnectTimer->start();
@@ -463,6 +464,8 @@ void CNetRenderClient::ProcessRequestAck(sMessage *inMsg)
 	WriteLog("NetRender - ProcessData(), command ACK", 2);
 	if (inMsg->id == actualId)
 	{
+		// the server adds a number only when it could not save a part of an image file
+		fileSender->AcknowledgeReceived(inMsg->payload.isEmpty());
 		emit AckReceived();
 	}
 }
@@ -509,7 +512,6 @@ void CNetRenderClient::ProcessRequestRenderAnimation(sMessage *inMsg)
 				}
 
 				WriteLog("NetRender - ProcessData(), command ANIM_KEY", 2);
-				gKeyframeAnimation->SetNetRenderStartingFrames(startingPositions);
 			}
 
 			if (inMsg->command == netRenderCmd_ANIM_FLIGHT)
@@ -539,7 +541,6 @@ void CNetRenderClient::ProcessRequestRenderAnimation(sMessage *inMsg)
 				}
 
 				WriteLog("NetRender - ProcessData(), command ANIM_KEY", 2);
-				gFlightAnimation->SetNetRenderStartingFrames(startingPositions);
 			}
 
 			QDataStream stream(&inMsg->payload, QIODevice::ReadOnly);
@@ -561,7 +562,7 @@ void CNetRenderClient::ProcessRequestRenderAnimation(sMessage *inMsg)
 				WriteLog("NetRender - ProcessData(), command ANIM_FLIGHT, starting rendering", 2);
 
 				auto flightRenderThread =
-					new cFligtAnimRenderThread(settingsText); // deleted by deleteLater()
+					new cFligtAnimRenderThread(settingsText, startingPositions); // deleted by deleteLater()
 				auto *thread = new QThread;									// deleted by deleteLater()
 				flightRenderThread->moveToThread(thread);
 
@@ -581,7 +582,7 @@ void CNetRenderClient::ProcessRequestRenderAnimation(sMessage *inMsg)
 				WriteLog("NetRender - ProcessData(), command ANIM_KEY, starting rendering", 2);
 
 				auto keyframesRenderThread =
-					new cKeyframeRenderThread(settingsText); // deleted by deleteLater()
+					new cKeyframeRenderThread(settingsText, startingPositions); // deleted by deleteLater()
 				auto *thread = new QThread;								 // deleted by deleteLater()
 				keyframesRenderThread->moveToThread(thread);
 

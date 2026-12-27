@@ -50,6 +50,7 @@ public:
 
 	// true while a file sent by any client is still being received
 	bool IsReceiving() const;
+	bool IsReceiving(int connectionId) const { return fileInfos.contains(connectionId); }
 
 	// drops unfinished files, for example when the client has disconnected
 	void ForgetClient(int connectionId);
@@ -62,9 +63,10 @@ public:
 		destinationDirParameter = parameterName;
 	}
 
-public slots:
-	void ReceiveHeader(int connectionId, qint64 size, QString fileName);
-	void ReceiveChunk(int connectionId, int chunkIndex, QByteArray data);
+	// both return false when the data could not be saved; then the client has to send the whole
+	// file again
+	bool ReceiveHeader(int connectionId, qint64 size, const QString &fileName);
+	bool ReceiveChunk(int connectionId, int chunkIndex, const QByteArray &data);
 
 private:
 	struct sFileInfo
@@ -74,9 +76,11 @@ private:
 		QString dirName;
 		qint64 fileSize;
 		int chunkIndex = 0;
-		bool receivingStarted = false;
 	};
 
+	bool SaveToDestination(const sFileInfo &fileInfo) const;
+
+	// only files which are not complete yet
 	QMap<int, sFileInfo> fileInfos;
 	QString destinationDirParameter = "anim_keyframe_dir";
 };

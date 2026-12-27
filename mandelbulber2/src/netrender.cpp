@@ -82,10 +82,19 @@ cNetRender::cNetRender(QObject *parent) : QObject(parent)
 	connect(netRenderClient, &CNetRenderClient::animationStopRequest, this,
 		&cNetRender::animationStopRequest);
 	// from now on the server expects results of the next job
-	connect(netRenderClient, &CNetRenderClient::SetupArrived, this, [this]() { NewAnimationJob(); });
+	connect(netRenderClient, &CNetRenderClient::SetupArrived, this,
+		[this]()
+		{
+			++lastAnimationJob;
+			awaitedAnimationJob = announcedJob;
+		});
 	// a job which still waits for its turn must not start after it was stopped
 	connect(netRenderClient, &CNetRenderClient::animationStopRequest, this,
-		[this]() { NewAnimationJob(); });
+		[this]()
+		{
+			++lastAnimationJob;
+			if (awaitedAnimationJob == announcedJob) awaitedAnimationJob = 0;
+		});
 	connect(this, &cNetRender::AddFileToSender, netRenderClient, &CNetRenderClient::AddFileToSender);
 
 	// server signals
@@ -101,6 +110,8 @@ cNetRender::cNetRender(QObject *parent) : QObject(parent)
 	connect(netRenderServer, &cNetRenderServer::Deleted, this, &cNetRender::ResetDeviceType);
 	connect(netRenderServer, &cNetRenderServer::NewLinesArrived, this, &cNetRender::NewLinesArrived);
 	connect(netRenderServer, &cNetRenderServer::FinishedFrame, this, &cNetRender::FinishedFrame);
+	connect(netRenderServer, &cNetRenderServer::FrameSaved, this, &cNetRender::FrameSaved);
+	connect(netRenderServer, &cNetRenderServer::FramesReturned, this, &cNetRender::FramesReturned);
 }
 
 cNetRender::~cNetRender()
@@ -205,8 +216,8 @@ bool cNetRender::IsReceivingFiles() const
  * dead one does not block the server forever. The event loop is pumped while waiting, so the
  * incoming data from the clients is processed.
  */
-bool cNetRender::WaitForClientsFinished(
-	const QVector<bool> &framesStatus, const bool *stopRequest, int timeoutMs)
+bool cNetRender::WaitForClientsFinished(const QVector<bool> &framesStatus,
+	const QVector<bool> &reservedFrames, const bool *stopRequest, int timeoutMs)
 {
 	if (!IsServer()) return true;
 
@@ -238,6 +249,7 @@ bool cNetRender::WaitForClientsFinished(
 		}
 
 		if (pending == 0 && !receiving && !clientIsBusy) return true;
+		if (reservedFrames.contains(false)) return true;
 
 		// no client left to do the work: waiting would be endless
 		if (GetClientCount() == 0 && (pending > 0 || receiving))
@@ -312,14 +324,33 @@ bool cNetRender::BeginAnimationJob(int job)
 	runningAnimationJob = job;
 	const bool isCurrent = (job == lastAnimationJob);
 	// the end of the previous job has set the status to READY
-	SetStatus(isCurrent ? netRenderSts_WORKING : netRenderSts_READY);
-	QMetaObject::invokeMethod(this, &cNetRender::NotifyStatus);
+	QMetaObject::invokeMethod(this,
+		[this, job, isCurrent]()
+		{
+			if (awaitedAnimationJob == job) awaitedAnimationJob = 0;
+			if (isCurrent) SetStatus(netRenderSts_WORKING);
+			NotifyStatus();
+		});
 	if (!isCurrent)
 	{
 		WriteLog("NetRender - animation job was stopped before it started", 2);
+		ReportAnimationJobFinished();
 		animationJobMutex.unlock();
 	}
 	return isCurrent;
+}
+
+void cNetRender::ReportAnimationJobFinished()
+{
+	// in the main thread, which receives the messages of the server: with a new job already on its
+	// way the server would take this status for the end of the new job
+	QMetaObject::invokeMethod(this,
+		[this]()
+		{
+			if (awaitedAnimationJob != 0) return;
+			SetStatus(netRenderSts_READY);
+			NotifyStatus();
+		});
 }
 
 // send rendered lines

@@ -107,6 +107,8 @@ public slots:
 	bool slotRenderFlight();
 	void slotNetRenderFinishedFrame(int clientIndex, int frameIndex, int sizeOfToDoList);
 	void slotNetRenderUpdateFramesToDo(QList<int> listOfFrames);
+	void slotNetRenderFrameSaved(int frameIndex);
+	void slotNetRenderFramesReturned(QList<int> listOfFrames);
 	void slotAnimationStopRequest();
 
 private slots:
@@ -205,13 +207,14 @@ class cFligtAnimRenderThread : public QThread
 	Q_OBJECT;
 
 public:
-	cFligtAnimRenderThread(QString &settingsText);
+	cFligtAnimRenderThread(QString &_settingsText, const QVector<int> &_startingFrames);
 
 public slots:
 	void startAnimationRender();
 
 private:
 	QString settingsText;
+	QVector<int> startingFrames;
 	int job;
 
 signals:

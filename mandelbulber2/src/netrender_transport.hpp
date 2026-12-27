@@ -36,6 +36,8 @@
 #ifndef MANDELBULBER2_SRC_NETRENDER_TRANSPORT_HPP_
 #define MANDELBULBER2_SRC_NETRENDER_TRANSPORT_HPP_
 
+#include <QList>
+#include <QStringList>
 #include <QTcpServer>
 #include <QTcpSocket>
 
@@ -105,6 +107,49 @@ struct sMessage
 	static qint64 crcSize() { return qint64(sizeof(quint16)); }
 };
 
+// Follows the animation frames of one client until all their images are saved on the server.
+// A client confirms a rendered frame first and then sends its images one after another. The number
+// of images is not known, so a frame is complete when the images of the next frame start to arrive
+// or when the client has finished its work.
+class cNetRenderFrameTracker
+{
+public:
+	struct sFinishedFrames
+	{
+		QList<int> saved;
+		QList<int> lost; // have to be rendered again
+	};
+
+	// forget everything about the previous job
+	void StartJob(qint32 _jobId);
+	void Assign(const QList<int> &frames) { assignedFrames.append(frames); }
+	// frames which the client still has to render
+	const QList<int> &GetAssignedFrames() const { return assignedFrames; }
+	void ConfirmRendered(int frame);
+	sFinishedFrames FileStarted(const QString &fileName);
+	// the file started last is saved
+	void FileSaved();
+	// the client has nothing more to render or to send; filesExpected is false when no image
+	// channel is enabled
+	sFinishedFrames ClientFinished(bool filesExpected);
+	// the client is gone; returns all frames which may be not complete
+	QList<int> TakeUnfinishedFrames();
+
+private:
+	struct sConfirmedFrame
+	{
+		int frame;
+		int savedFiles;
+		QStringList unsavedFiles; // started or failed
+	};
+	void CloseFirstFrame(bool filesExpected, sFinishedFrames *finishedFrames);
+
+	qint32 jobId{0};
+	QList<int> assignedFrames;
+	QList<sConfirmedFrame> confirmedFrames; // in the order in which their files are sent
+	QString currentFile;
+};
+
 struct sClient
 {
 	sClient() {}
@@ -116,6 +161,7 @@ struct sClient
 	qint32 itemsRendered{0};
 	qint32 clientWorkerCount{0};
 	QString name;
+	cNetRenderFrameTracker frames;
 };
 
 class cNetRenderTransport

@@ -104,14 +104,19 @@ signals:
 	// send data of newly rendered lines to cRenderer
 	void NewLinesArrived(QList<int> lineNumbers, QList<QByteArray> lines);
 	void FinishedFrame(int clientIndex, int frameIndex, int sizeOfDoDoList);
-	void ReceivedFileHeader(int connectionId, qint64 fileSize, QString fileName);
-	void ReceivedFileData(int connectionId, int chunkIndex, QByteArray chunkData);
+	// all images of the frame are saved
+	void FrameSaved(int frameIndex);
+	// these frames will not be delivered by the client which should render them
+	void FramesReturned(QList<int> frames);
 
 private:
 	// process received data and send response if needed
 	void ProcessData(QTcpSocket *socket, sMessage *inMsg);
 
 	void ClientReceive(int index);
+	void SendFileAcknowledge(int index, bool saved);
+	void ReportFinishedFrames(const cNetRenderFrameTracker::sFinishedFrames &finishedFrames);
+	void ReturnFrames(const QList<int> &frames);
 
 	// Process methods
 	void ProcessRequestBad(sMessage *inMsg, int index, QTcpSocket *socket);
