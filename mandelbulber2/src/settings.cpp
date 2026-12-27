@@ -1757,7 +1757,7 @@ bool cSettings::DecodeAnimationSection(const QList<sPendingAnimLine> &lines,
 		int numberOfSubFrames = 0;
 		if (fileVersion >= 2.26)
 		{
-			numberOfSubFrames = cells[1].toInt();
+			numberOfSubFrames = qMax(0, cells[1].toInt());
 		}
 		else
 		{
