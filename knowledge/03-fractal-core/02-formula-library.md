@@ -204,6 +204,7 @@ plus 159 standalone transforms, 47 dIFS transforms, 14 dIFS fractals, 5 testing 
 | Antoine Necklace | antoine_necklace | CustomDE | 100 | links, link size, thickness, depth |
 | Sphere Packing | sphere_packing | CustomDE | 100 | depth, inversions |
 | Horned Sphere | horned_sphere | CustomDE | 100 | depth, thickness |
+| Coil of Coils | coil_of_coils | CustomDE | 100 | turns per level, radii |
 
 ## The classic Mandelbulb math
 

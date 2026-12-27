@@ -492,5 +492,6 @@ FRACTAL_CLASS(cFractalRomanesco)
 FRACTAL_CLASS(cFractalAntoineNecklace)
 FRACTAL_CLASS(cFractalSpherePacking)
 FRACTAL_CLASS(cFractalHornedSphere)
+FRACTAL_CLASS(cFractalCoilOfCoils)
 
 #endif /* MANDELBULBER2_FORMULA_DEFINITION_ALL_FRACTAL_DEFINITIONS_H_ */

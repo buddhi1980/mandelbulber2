@@ -368,6 +368,7 @@ enum enumFractalFormula
 	antoineNecklace = 311,
 	spherePacking = 312,
 	hornedSphere = 313,
+	coilOfCoils = 314,
 
 	transfAddConstant = 1001,
 	transfRotation = 1002,
