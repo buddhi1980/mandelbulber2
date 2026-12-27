@@ -1015,24 +1015,9 @@ no ambient occlusion)</string>
          </widget>
         </item>
         <item row="4" column="1">
-         <widget class="MyDoubleSpinBox" name="spinbox_black_point">
-          <property name="sizePolicy">
-           <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
-            <horstretch>0</horstretch>
-            <verstretch>0</verstretch>
-           </sizepolicy>
-          </property>
+         <widget class="MyLineEdit" name="edit_black_point">
           <property name="toolTip">
            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Brightness of the rendered image which becomes black. It is applied before brightness and contrast.&lt;/p&gt;&lt;p&gt;Use &lt;span style=&quot; font-style:italic;&quot;&gt;apply changes&lt;/span&gt; button to update image&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-          </property>
-          <property name="decimals">
-           <number>4</number>
-          </property>
-          <property name="maximum">
-           <double>100000.000000000000000</double>
-          </property>
-          <property name="singleStep">
-           <double>0.010000000000000</double>
           </property>
          </widget>
         </item>
@@ -1044,24 +1029,9 @@ no ambient occlusion)</string>
          </widget>
         </item>
         <item row="5" column="1">
-         <widget class="MyDoubleSpinBox" name="spinbox_white_point">
-          <property name="sizePolicy">
-           <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
-            <horstretch>0</horstretch>
-            <verstretch>0</verstretch>
-           </sizepolicy>
-          </property>
+         <widget class="MyLineEdit" name="edit_white_point">
           <property name="toolTip">
            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Brightness of the rendered image which becomes white. Values above 1 bring back details of overexposed areas, values below 1 make the image brighter. It is applied before brightness and contrast.&lt;/p&gt;&lt;p&gt;Use &lt;span style=&quot; font-style:italic;&quot;&gt;apply changes&lt;/span&gt; button to update image&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-          </property>
-          <property name="decimals">
-           <number>4</number>
-          </property>
-          <property name="maximum">
-           <double>100000.000000000000000</double>
-          </property>
-          <property name="singleStep">
-           <double>0.010000000000000</double>
           </property>
          </widget>
         </item>
@@ -1284,8 +1254,8 @@ no ambient occlusion)</string>
   <tabstop>spinbox_brightness</tabstop>
   <tabstop>spinbox_contrast</tabstop>
   <tabstop>spinbox_gamma</tabstop>
-  <tabstop>spinbox_black_point</tabstop>
-  <tabstop>spinbox_white_point</tabstop>
+  <tabstop>edit_black_point</tabstop>
+  <tabstop>edit_white_point</tabstop>
   <tabstop>checkBox_hdr</tabstop>
   <tabstop>pushButton_apply_image_changes</tabstop>
   <tabstop>comboBox_perspective_type</tabstop>

@@ -53,7 +53,7 @@ loaded from main parameters in `src/fractparams.cpp` L156-160 and registered in
 
 | .fract key | Default | Range | Struct field | Operation (from `cImage::CalculatePixel`, cimage.cpp L317-362) |
 | --- | --- | --- | --- | --- |
-| `black_point` | 0.0 | 0..1e15 | `blackPoint` | with the white point: `rgb = (rgb - black) / (white - black)` (`ApplyBlackWhitePoint`), before all other steps; a white point at or below the black point gives a threshold |
+| `black_point` | 0.0 | 0..1e15 | `blackPoint` | with the white point: `rgb = (rgb - black) / (white - black)` (`ApplyBlackWhitePoint`), before all other steps; a white point below the black point + 0.001 gives a threshold |
 | `white_point` | 1.0 | 0..1e15 | `whitePoint` | see `black_point` |
 | `brightness` | 1.0 | 0..1e15 | `brightness` | `rgb *= brightness` |
 | `contrast` | 1.0 | 0..1e15 | `contrast` | `rgb = (rgb - 0.5) * contrast + 0.5`, then clamp >= 0 |
@@ -75,8 +75,8 @@ blur-as-adjustment, hue shift. Hue manipulation only exists inside specific shad
 ## How adjustments are applied: floating, then baked at write time
 
 The dock `qt/dock_image_adjustments.ui` hosts them (`spinbox_brightness`,
-`spinbox_contrast`, `spinbox_gamma`, `spinbox_saturation`, `spinbox_black_point`,
-`spinbox_white_point`, `checkBox_hdr`) next to image
+`spinbox_contrast`, `spinbox_gamma`, `spinbox_saturation`, `edit_black_point`,
+`edit_white_point`, `checkBox_hdr`) next to image
 size/perspective/anti-aliasing/stereo/quality presets. Changing a value does **not**
 re-render (it calls `slotDisableAutoRefresh`); the user presses **Apply**
 (`pushButton_apply_image_changes`) -> `cInterface::RefreshImageAdjustments()`

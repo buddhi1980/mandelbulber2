@@ -1228,6 +1228,23 @@ void Test::imageBlackWhitePoint() const
 	image.SetImageParameters(adjustments);
 	QCOMPARE(int(image.CalculatePixel(pixel).R), 0);
 	QVERIFY(image.CalculatePixel(pixel).G >= 65534);
+	QCOMPARE(image.CalculatePixelFloat(pixel).R, 0.0f);
+	QCOMPARE(image.CalculatePixelFloat(pixel).B, 1.0f);
+
+	// a very small range has to stay in the range of a HALF EXR file, too
+	adjustments.whitePoint = 0.40001f;
+	image.SetImageParameters(adjustments);
+	QCOMPARE(image.CalculatePixelFloat(pixel).B, 1.0f);
+
+	// saturation gives a negative red, which has no gamma
+	adjustments.blackPoint = 0.25f;
+	adjustments.whitePoint = 0.75f;
+	adjustments.saturation = 2.0f;
+	adjustments.imageGamma = 2.0f;
+	image.SetImageParameters(adjustments);
+	const sRGBFloat saturated = image.CalculatePixelFloat(sRGBFloat(0.25f, 0.5f, 0.5f));
+	QCOMPARE(saturated.R, 0.0f);
+	QVERIFY(std::isfinite(saturated.G) && saturated.G > 0.0f);
 }
 
 void Test::regressionScenesWrapper() const

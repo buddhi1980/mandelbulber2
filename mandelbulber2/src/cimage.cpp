@@ -339,8 +339,14 @@ sRGBFloat cImage::ApplyBlackWhitePoint(const sRGBFloat &pixel) const
 {
 	if (adj.blackPoint == 0.0f && adj.whitePoint == 1.0f) return pixel;
 
-	// a white point at or below the black point gives a hard threshold instead of a negative image
-	const float range = std::max(adj.whitePoint - adj.blackPoint, 1e-6f);
+	const float range = adj.whitePoint - adj.blackPoint;
+	// A white point at or below the black point gives a hard threshold instead of a negative image.
+	// The same for a very small range, which would give values too high for a HALF EXR file
+	if (range < 1e-3f)
+	{
+		return sRGBFloat(pixel.R > adj.blackPoint ? 1.0f : 0.0f, pixel.G > adj.blackPoint ? 1.0f : 0.0f,
+			pixel.B > adj.blackPoint ? 1.0f : 0.0f);
+	}
 	return sRGBFloat((pixel.R - adj.blackPoint) / range, (pixel.G - adj.blackPoint) / range,
 		(pixel.B - adj.blackPoint) / range);
 }
@@ -446,9 +452,10 @@ sRGBFloat cImage::CalculatePixelFloat(const sRGBFloat &pixel, bool applyUserGamm
 	// the user gamma, applied directly in float instead of the 16 bit LUT
 	if (applyUserGamma && adj.imageGamma != 1.0f)
 	{
-		R = powf(R, 1.0f / adj.imageGamma);
-		G = powf(G, 1.0f / adj.imageGamma);
-		B = powf(B, 1.0f / adj.imageGamma);
+		// a high saturation gives negative values, which have no real power
+		R = powf(std::max(R, 0.0f), 1.0f / adj.imageGamma);
+		G = powf(std::max(G, 0.0f), 1.0f / adj.imageGamma);
+		B = powf(std::max(B, 0.0f), 1.0f / adj.imageGamma);
 	}
 
 	return sRGBFloat(R, G, B);

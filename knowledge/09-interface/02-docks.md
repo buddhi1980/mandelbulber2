@@ -118,7 +118,7 @@ Note: colors/DE coloring, bump/normal mapping, texture mapping and material shad
   accurate raymarching) — one-click bundles of quality parameters.
 - **Picture** (post-processing on the *rendered* image, no re-render):
   `spinbox_gamma/brightness/contrast/saturation` → `gamma`, `brightness`, `contrast`,
-  `saturation`; `spinbox_black_point/white_point` → `black_point`, `white_point`; HDR checkbox → `hdr`; **Apply changes** triggers
+  `saturation`; `edit_black_point/white_point` → `black_point`, `white_point`; HDR checkbox → `hdr`; **Apply changes** triggers
   `cInterface::RefreshImageAdjustments()`.
 - **Camera**: field of view `logedit_fov` → `fov`, perspective type
   (`comboBox_perspective_type` → `perspective_type`, `cInterface::ResetView` hooks), legacy v1.21
