@@ -764,6 +764,9 @@ void Test::testKeyframe() const
 
 void Test::settingsAuthorText() const
 {
+	void TestQueueListFile(const QString &folder); // in test_queue_list_file.cpp
+	TestQueueListFile(testFolder());
+
 	// author text added to the description of saved settings (issue #299)
 	const QDateTime first(QDate(2026, 11, 21), QTime(14, 5));
 	const QDateTime second(QDate(2027, 1, 2), QTime(9, 30));

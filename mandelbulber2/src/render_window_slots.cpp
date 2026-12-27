@@ -50,6 +50,7 @@
 #include "manipulations.h"
 #include "material_item_model.h"
 #include "render_window.hpp"
+#include "replace_file.hpp"
 #include "settings.hpp"
 #include "shortcuts.h"
 #include "system.hpp"
@@ -654,17 +655,11 @@ void RenderWindow::slotCustomWindowStateAddToMenu()
 	QString filename = basePath + textEncoded;
 	QString filenameGeometry = filename + ".geometry";
 	QString filenameState = filename + ".state";
-	QFile fileGeometry(filenameGeometry);
-	QFile fileState(filenameState);
-	if (!fileGeometry.open(QIODevice::WriteOnly) || !fileState.open(QIODevice::WriteOnly))
+	if (!ReplaceFileContent(filenameGeometry, saveGeometry())
+			|| !ReplaceFileContent(filenameState, saveState()))
 	{
-		qWarning() << "Could not open output files: " << filename << ".[geometry,state]";
 		return;
 	}
-	fileGeometry.write(saveGeometry());
-	fileState.write(saveState());
-	fileGeometry.close();
-	fileState.close();
 
 	slotPopulateCustomWindowStates();
 }
