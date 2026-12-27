@@ -62,6 +62,7 @@ cMaterial::cMaterial()
 	transparencyOfSurface = 0.0;
 	useColorsFromPalette = false;
 	useColorTexture = false;
+	colorTextureOwnMapping = false;
 	useDiffusionTexture = false;
 	useLuminosityTexture = false;
 	luminosityTextureMultiply = false;

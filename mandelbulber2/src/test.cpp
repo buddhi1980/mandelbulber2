@@ -1514,6 +1514,14 @@ void Test::colorTextureMapping() const
 		const cMaterial material(1, parCommon, false, true, false);
 		QVERIFY(distance(own, TextureMapping(point, normal, object, &material)) < 1e-6);
 	}
+
+	// placeholder materials are sent to OpenCL too, so the flag must not stay uninitialized
+	alignas(cMaterial) static unsigned char memory[sizeof(cMaterial)];
+	std::fill_n(memory, sizeof(memory), 0xff);
+	cMaterial *placeholder = new (memory) cMaterial();
+	const bool ownMappingOfPlaceholder = placeholder->colorTextureOwnMapping;
+	placeholder->~cMaterial();
+	QVERIFY(!ownMappingOfPlaceholder);
 }
 
 void Test::schedulerLineNumberBounds() const
