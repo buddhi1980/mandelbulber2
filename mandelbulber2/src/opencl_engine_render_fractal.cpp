@@ -2052,6 +2052,7 @@ void cOpenClEngineRenderFractal::MixChannels(
 	sRGBFloat normalOut;
 	sRGBFloat specularOut;
 	sRGBFloat shadowsOut;
+	sRGBFloat worldOut;
 
 	if (output.monteCarloLoop == 1) // first sample: just write values
 	{
@@ -2070,6 +2071,7 @@ void cOpenClEngineRenderFractal::MixChannels(
 			specularOut = clFloat3TosRGBFloat(pixelCl.specular);
 		if (image->GetImageOptional()->optionalShadows)
 			shadowsOut = clFloat3TosRGBFloat(pixelCl.shadows);
+		if (image->GetImageOptional()->optionalWorld) worldOut = clFloat3TosRGBFloat(pixelCl.world);
 	}
 	else // subsequent samples: mix with old values
 	{
@@ -2159,6 +2161,28 @@ void cOpenClEngineRenderFractal::MixChannels(
 			shadowsOut.G = shadowsOld.G * k1 + pixelCl.shadows.s1 * k2;
 			shadowsOut.B = shadowsOld.B * k1 + pixelCl.shadows.s2 * k2;
 		}
+
+		// mixing optional channels: world position
+		if (image->GetImageOptional()->optionalWorld)
+		{
+			// the background has no position, so only samples which hit an object are mixed
+			const float background = 1e19f;
+			const sRGBFloat worldOld = image->GetPixelWorld(xx, yy);
+			if (image->GetPixelZBuffer(xx, yy) > background)
+			{
+				worldOut = clFloat3TosRGBFloat(pixelCl.world);
+			}
+			else if (pixelCl.zBuffer > background)
+			{
+				worldOut = worldOld;
+			}
+			else
+			{
+				worldOut.R = worldOld.R * k1 + pixelCl.world.s0 * k2;
+				worldOut.G = worldOld.G * k1 + pixelCl.world.s1 * k2;
+				worldOut.B = worldOld.B * k1 + pixelCl.world.s2 * k2;
+			}
+		}
 	}
 
 	if (image->GetImageOptional()->optionalNormalWorld)
@@ -2167,7 +2191,7 @@ void cOpenClEngineRenderFractal::MixChannels(
 	// put optional channels to image
 	if (useOptionalChannels)
 	{
-		PutMultiPixelOptional(xx, yy, colorOut, normalOut, specularOut, normalWorld, shadowsOut,
+		PutMultiPixelOptional(xx, yy, colorOut, normalOut, specularOut, worldOut, shadowsOut,
 			globalIlluminationOut, ambientOcclusionOut, notDenoisedOut, image);
 	}
 }
