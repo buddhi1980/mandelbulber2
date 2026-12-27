@@ -71,6 +71,7 @@ CVector2<float> TextureMapping(CVector3 inPoint, CVector3 normalVector,
 	// (and other orientation-dependent) mapping selects the correct face.
 	normalVector = objectData.rotationMatrix.Transpose().RotateVector(normalVector);
 
+	// The texture vectors go the way back, from the texture to the object and then to the world
 	switch (material->textureMappingType)
 	{
 		case texture::mappingPlanar:
@@ -84,13 +85,13 @@ CVector2<float> TextureMapping(CVector3 inPoint, CVector3 normalVector,
 			if (textureVectorX && textureVectorY)
 			{
 				CVector3 texX(1.0, 0.0, 0.0);
-				texX = objectData.rotationMatrix.Transpose().RotateVector(texX);
 				texX = rotMatrixTexture.Transpose().RotateVector(texX);
+				texX = objectData.rotationMatrix.RotateVector(texX);
 				*textureVectorX = texX;
 
 				CVector3 texY(0.0, -1.0, 0.0);
-				texY = objectData.rotationMatrix.Transpose().RotateVector(texY);
 				texY = rotMatrixTexture.Transpose().RotateVector(texY);
+				texY = objectData.rotationMatrix.RotateVector(texY);
 				*textureVectorY = texY;
 			}
 			break;
@@ -109,11 +110,11 @@ CVector2<float> TextureMapping(CVector3 inPoint, CVector3 normalVector,
 			{
 				CVector3 texY(0.0, 0.0, 1.0);
 				CVector3 texX = point.Cross(texY);
-				texX = objectData.rotationMatrix.Transpose().RotateVector(texX);
 				texX = rotMatrixTexture.Transpose().RotateVector(texX);
+				texX = objectData.rotationMatrix.RotateVector(texX);
 				*textureVectorX = texX;
-				texY = objectData.rotationMatrix.Transpose().RotateVector(texY);
 				texY = rotMatrixTexture.Transpose().RotateVector(texY);
+				texY = objectData.rotationMatrix.RotateVector(texY);
 				*textureVectorY = texY;
 			}
 
@@ -136,11 +137,11 @@ CVector2<float> TextureMapping(CVector3 inPoint, CVector3 normalVector,
 				CVector3 texX = texY.Cross(point);
 				texX.Normalize();
 				texY = texX.Cross(point);
-				texX = objectData.rotationMatrix.Transpose().RotateVector(texX);
 				texX = rotMatrixTexture.Transpose().RotateVector(texX);
+				texX = objectData.rotationMatrix.RotateVector(texX);
 				*textureVectorX = texX;
-				texY = objectData.rotationMatrix.Transpose().RotateVector(texY);
 				texY = rotMatrixTexture.Transpose().RotateVector(texY);
+				texY = objectData.rotationMatrix.RotateVector(texY);
 				*textureVectorY = texY;
 			}
 
@@ -251,11 +252,11 @@ CVector2<float> TextureMapping(CVector3 inPoint, CVector3 normalVector,
 
 			if (textureVectorX && textureVectorY)
 			{
-				texX = objectData.rotationMatrix.Transpose().RotateVector(texX);
 				texX = rotMatrixTexture.Transpose().RotateVector(texX);
+				texX = objectData.rotationMatrix.RotateVector(texX);
 				*textureVectorX = texX;
-				texY = objectData.rotationMatrix.Transpose().RotateVector(texY);
 				texY = rotMatrixTexture.Transpose().RotateVector(texY);
+				texY = objectData.rotationMatrix.RotateVector(texY);
 				*textureVectorY = texY;
 			}
 

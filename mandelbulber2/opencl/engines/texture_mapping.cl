@@ -58,6 +58,7 @@ float2 TextureMapping(float3 inPoint, float3 normalVector, __global sObjectDataC
 	point = Matrix33MulFloat3(rotMatrixTexture, point);
 	normalVector = Matrix33MulFloat3(TransposeMatrix(objectData->rotationMatrix), normalVector);
 
+	// The texture vectors go the way back, from the texture to the object and then to the world
 	switch (material->textureMappingType)
 	{
 
@@ -74,13 +75,13 @@ float2 TextureMapping(float3 inPoint, float3 normalVector, __global sObjectDataC
 			if (textureVectorX && textureVectorY)
 			{
 				float3 texX = (float3){1.0f, 0.0f, 0.0f};
-				texX = Matrix33MulFloat3(TransposeMatrix(objectData->rotationMatrix), texX);
 				texX = Matrix33MulFloat3(TransposeMatrix(rotMatrixTexture), texX);
+				texX = Matrix33MulFloat3(objectData->rotationMatrix, texX);
 				*textureVectorX = texX;
 
 				float3 texY = (float3){0.0f, -1.0f, 0.0f};
-				texY = Matrix33MulFloat3(TransposeMatrix(objectData->rotationMatrix), texY);
 				texY = Matrix33MulFloat3(TransposeMatrix(rotMatrixTexture), texY);
+				texY = Matrix33MulFloat3(objectData->rotationMatrix, texY);
 				*textureVectorY = texY;
 			}
 #endif
@@ -104,11 +105,11 @@ float2 TextureMapping(float3 inPoint, float3 normalVector, __global sObjectDataC
 			{
 				float3 texY = (float3){0.0f, 0.0f, 1.0f};
 				float3 texX = cross(point, texY);
-				texX = Matrix33MulFloat3(TransposeMatrix(objectData->rotationMatrix), texX);
 				texX = Matrix33MulFloat3(TransposeMatrix(rotMatrixTexture), texX);
+				texX = Matrix33MulFloat3(objectData->rotationMatrix, texX);
 				*textureVectorX = texX;
-				texY = Matrix33MulFloat3(TransposeMatrix(objectData->rotationMatrix), texY);
 				texY = Matrix33MulFloat3(TransposeMatrix(rotMatrixTexture), texY);
+				texY = Matrix33MulFloat3(objectData->rotationMatrix, texY);
 				*textureVectorY = texY;
 			}
 #endif
@@ -136,11 +137,11 @@ float2 TextureMapping(float3 inPoint, float3 normalVector, __global sObjectDataC
 				texX = normalize(texX);
 				texY = cross(texX, point);
 
-				texX = Matrix33MulFloat3(TransposeMatrix(objectData->rotationMatrix), texX);
 				texX = Matrix33MulFloat3(TransposeMatrix(rotMatrixTexture), texX);
+				texX = Matrix33MulFloat3(objectData->rotationMatrix, texX);
 				*textureVectorX = texX;
-				texY = Matrix33MulFloat3(TransposeMatrix(objectData->rotationMatrix), texY);
 				texY = Matrix33MulFloat3(TransposeMatrix(rotMatrixTexture), texY);
+				texY = Matrix33MulFloat3(objectData->rotationMatrix, texY);
 				*textureVectorY = texY;
 			}
 #endif
@@ -261,11 +262,11 @@ float2 TextureMapping(float3 inPoint, float3 normalVector, __global sObjectDataC
 #ifdef USE_NORMAL_MAP_TEXTURE
 			if (textureVectorX && textureVectorY)
 			{
-				texX = Matrix33MulFloat3(TransposeMatrix(objectData->rotationMatrix), texX);
 				texX = Matrix33MulFloat3(TransposeMatrix(rotMatrixTexture), texX);
+				texX = Matrix33MulFloat3(objectData->rotationMatrix, texX);
 				*textureVectorX = texX;
-				texY = Matrix33MulFloat3(TransposeMatrix(objectData->rotationMatrix), texY);
 				texY = Matrix33MulFloat3(TransposeMatrix(rotMatrixTexture), texY);
+				texY = Matrix33MulFloat3(objectData->rotationMatrix, texY);
 				*textureVectorY = texY;
 			}
 #endif
