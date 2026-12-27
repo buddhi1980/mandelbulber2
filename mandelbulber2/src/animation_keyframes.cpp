@@ -276,18 +276,29 @@ void cKeyframeAnimation::NewKeyframe(int index)
 
 		params->Set("frame_no", keyframes->GetFrameIndexForKeyframe(index));
 
-		// add column to table
-		const int newColumn = AddColumn(keyframes->GetFrame(index), index);
-		table->selectColumn(newColumn);
-
-		if (ui->checkBox_show_keyframe_thumbnails->isChecked())
+		// when the table has never been built (e.g. scene loaded on the command line with
+		// the animation dock hidden), adding a single column crashes on missing rows;
+		// a full refresh creates rows and picks up the new keyframe as well
+		if (table->rowCount() == 0)
 		{
-			double dpiScale = table->devicePixelRatioF();
-			cThumbnailWidget *thumbWidget =
-				new cThumbnailWidget(previewSize.width(), previewSize.height(), dpiScale, table);
-			thumbWidget->UseOneCPUCore(false);
-			thumbWidget->AssignParameters(params, fractalParams);
-			table->setCellWidget(0, newColumn, thumbWidget);
+			RefreshTable();
+			table->selectColumn(index + reservedColumns);
+		}
+		else
+		{
+			// add column to table
+			const int newColumn = AddColumn(keyframes->GetFrame(index), index);
+			table->selectColumn(newColumn);
+
+			if (ui->checkBox_show_keyframe_thumbnails->isChecked())
+			{
+				double dpiScale = table->devicePixelRatioF();
+				cThumbnailWidget *thumbWidget =
+					new cThumbnailWidget(previewSize.width(), previewSize.height(), dpiScale, table);
+				thumbWidget->UseOneCPUCore(false);
+				thumbWidget->AssignParameters(params, fractalParams);
+				table->setCellWidget(0, newColumn, thumbWidget);
+			}
 		}
 
 		UpdateLimitsForFrameRange();

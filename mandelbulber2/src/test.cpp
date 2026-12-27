@@ -1600,8 +1600,13 @@ void Test::endOfAnimationRange() const
 		QCOMPARE(cAnimationFrames::EndOfRange(testPar->Get<int>(name), 10), 10);
 	}
 
-	// an entered end stays the same when the animation gets shorter and longer again
-	QCOMPARE(cAnimationFrames::EndOfRange(8, 10), 8);
+	// the entered end is the index of the last rendered frame (inclusive); it stays
+	// untouched when the animation gets shorter and longer again, only clamping applies
+	QCOMPARE(cAnimationFrames::EndOfRange(8, 10), 9);
 	QCOMPARE(cAnimationFrames::EndOfRange(8, 7), 7);
-	QCOMPARE(cAnimationFrames::EndOfRange(9, 10), 9);
+	QCOMPARE(cAnimationFrames::EndOfRange(9, 10), 10);
+	// first=0 last=100 in a 101-frame animation renders [0..100]
+	QCOMPARE(cAnimationFrames::EndOfRange(100, 101), 101);
+	// an end beyond the last frame index is clamped to the whole animation
+	QCOMPARE(cAnimationFrames::EndOfRange(150, 101), 101);
 }
