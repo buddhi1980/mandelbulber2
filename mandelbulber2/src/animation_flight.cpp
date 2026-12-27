@@ -904,7 +904,7 @@ void cFlightAnimation::ServerFrameNotSaved(int frameIndex)
 {
 	if (!animationIsRendered || frameIndex >= alreadyRenderedFrames.size()) return;
 	qCritical() << "NetRender server - images were not saved, frame" << frameIndex;
-	if (!notSavedTimer.isValid()) notSavedTimer.start();
+	failedSavings++;
 	alreadyRenderedFrames[frameIndex] = false;
 	reservedFrames[frameIndex] = false; // it has to be rendered again
 }
@@ -1087,7 +1087,7 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 		if (!result) throw false;
 
 		renderedFramesCount = 0;
-		notSavedTimer.invalidate();
+		failedSavings = 0;
 
 		if (gNetRender->IsServer())
 		{
@@ -1143,7 +1143,12 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 
 			if (*stopRequest || systemData.globalStopRequest || animationStopRequest) throw false;
 			// the output folder can be unavailable for a while, but not for ever
-			if (notSavedTimer.isValid() && notSavedTimer.elapsed() > 60000) throw true;
+			if (failedSavings > 60) throw true;
+			for (int i = 0; failedSavings > 0 && i < 100; i++)
+			{
+				Wait(10);
+				gApplication->processEvents();
+			}
 			if (gNetRender->IsClient() && !gNetRender->IsAnimationJobCurrent()) throw false;
 
 			frames->GetFrameAndConsolidate(index, params, fractalParams);
@@ -1177,7 +1182,7 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 					ServerFrameNotSaved(index);
 					continue;
 				}
-				notSavedTimer.invalidate();
+				failedSavings = 0;
 			}
 
 			renderedFramesCount++;

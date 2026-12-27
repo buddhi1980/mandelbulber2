@@ -45,7 +45,6 @@
 
 #include <memory>
 
-#include <QElapsedTimer>
 #include <QThread>
 
 #include "camera_path_export.hpp"
@@ -212,7 +211,7 @@ private:
 	QList<int> netRenderListOfFramesToRender;
 	QVector<bool> alreadyRenderedFrames;
 	QVector<bool> reservedFrames;
-	QElapsedTimer notSavedTimer; // valid since the server could not save an image
+	int failedSavings = 0; // failed savings of the server since the last good one
 	int imagesBeingSaved = 0;
 	int renderedFramesCount = 0; // used for countig frames rendered with NetRender
 	const int maxFramesForNetRender = 20;

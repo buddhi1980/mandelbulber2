@@ -45,7 +45,6 @@
 
 #include <memory>
 
-#include <QElapsedTimer>
 #include <QThread>
 
 #include "algebra.hpp"
@@ -174,7 +173,7 @@ private:
 	QList<int> netRenderListOfFramesToRender;
 	QVector<bool> alreadyRenderedFrames;
 	QVector<bool> reservedFrames;
-	QElapsedTimer notSavedTimer; // valid since the server could not save an image
+	int failedSavings = 0;			 // failed savings of the server since the last good one
 	int renderedFramesCount = 0; // used for countig frames rendered with NetRender
 	const int maxFramesForNetRender = 10;
 	const int minFramesForNetRender = 2;

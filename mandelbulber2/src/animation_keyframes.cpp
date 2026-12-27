@@ -44,7 +44,7 @@
 #include <functional>
 #include <memory>
 
-#include <QDir>
+#include <QDirIterator>
 #include <QFileInfo>
 #include <QFontMetrics>
 
@@ -69,8 +69,8 @@
 #include "settings.hpp"
 #include "system_data.hpp"
 #include "system_directories.hpp"
-#include "undo.h"
 #include "wait.hpp"
+#include "undo.h"
 #include "write_log.hpp"
 
 #include "qt/dock_animation.h"
@@ -912,11 +912,25 @@ bool cKeyframeAnimation::AllFramesAlreadyRendered(
 	return result;
 }
 
+// files of a frame including its optional image channels, which can be in subfolders
+static QStringList ListOfFrameFiles(const QString &filename)
+{
+	const QFileInfo fileInfo(filename);
+	QStringList files;
+	QDirIterator it(fileInfo.path(), {fileInfo.completeBaseName() + "*"}, QDir::Files,
+		QDirIterator::Subdirectories);
+	while (it.hasNext())
+		files.append(it.next());
+	// not a file, so a frame without any image counts as not saved
+	if (files.isEmpty()) files.append(filename);
+	return files;
+}
+
 void cKeyframeAnimation::ServerFrameNotSaved(int frameIndex)
 {
 	if (!animationIsRendered || frameIndex >= alreadyRenderedFrames.size()) return;
 	qCritical() << "NetRender server - images were not saved, frame" << frameIndex;
-	if (!notSavedTimer.isValid()) notSavedTimer.start();
+	failedSavings++;
 	alreadyRenderedFrames[frameIndex] = false;
 	reservedFrames[frameIndex] = false; // it has to be rendered again
 }
@@ -1117,7 +1131,7 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 
 		// main loop for rendering of frames
 		renderedFramesCount = 0;
-		notSavedTimer.invalidate();
+		failedSavings = 0;
 		for (int frameIndex = 0;; frameIndex++)
 		{
 			if (frameIndex >= keyframes->GetTotalNumberOfFrames())
@@ -1180,7 +1194,12 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 
 			if (*stopRequest || systemData.globalStopRequest || animationStopRequest) throw false;
 			// the output folder can be unavailable for a while, but not for ever
-			if (notSavedTimer.isValid() && notSavedTimer.elapsed() > 60000) throw true;
+			if (failedSavings > 60) throw true;
+			for (int i = 0; failedSavings > 0 && i < 100; i++)
+			{
+				Wait(10);
+				gApplication->processEvents();
+			}
 			if (gNetRender->IsClient() && !gNetRender->IsAnimationJobCurrent()) throw false;
 
 			keyframes->GetInterpolatedFrameAndConsolidate(frameIndex, params, fractalParams);
@@ -1228,7 +1247,7 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 				}
 				else
 				{
-					notSavedTimer.invalidate();
+					failedSavings = 0;
 				}
 			}
 			else
@@ -1258,11 +1277,10 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 					{
 						imagesBeingSaved--;
 						if (!gNetRender->IsServer() || !gPar->Get<bool>("color_enabled")) return;
-						const QFileInfo fileInfo(filename);
-						if (fileInfo.dir().entryList({fileInfo.completeBaseName() + "*"}).isEmpty())
+						if (!AreFilesSaved(ListOfFrameFiles(filename)))
 							ServerFrameNotSaved(frameIndex);
 						else
-							notSavedTimer.invalidate();
+							failedSavings = 0;
 					});
 
 				savingThread->moveToThread(thread);

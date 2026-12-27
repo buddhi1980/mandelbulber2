@@ -39,6 +39,7 @@
 #include <QObject>
 #include <QString>
 #include <QTextStream>
+#include <QThread>
 
 #include "global_data.hpp"
 #include "headless.h"
@@ -58,6 +59,14 @@ cErrorMessage::cErrorMessage(QObject *parent) : QObject(parent)
 
 void cErrorMessage::showMessage(QString text, enumMessageType messageType, QWidget *parent)
 {
+	// widgets work only in the main thread, for example not in the thread which saves an image
+	if (gErrorMessage && gApplication && QThread::currentThread() != gApplication->thread()
+			&& qobject_cast<QApplication *>(gApplication))
+	{
+		gErrorMessage->showMessageFromOtherThread(text, messageType, parent);
+		return;
+	}
+
 	QTextStream out(stdout);
 	QTextStream outErr(stderr);
 
