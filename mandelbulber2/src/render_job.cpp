@@ -961,13 +961,18 @@ bool cRenderJob::RenderFractalWithOpenCl(std::shared_ptr<sParamRender> params,
 
 	if (!*stopRequest && gOpenCl->openClEngineRenderFractal->LoadSourcesAndCompile(paramsContainer))
 	{
-		gOpenCl->openClEngineRenderFractal->CreateKernel4Program(paramsContainer);
-		WriteLogDouble("OpenCl render fractal - needed mem:",
-			gOpenCl->openClEngineRenderFractal->CalcNeededMemory() / 1048576.0, 2);
-		gOpenCl->openClEngineRenderFractal->PreAllocateBuffers(paramsContainer);
-		gOpenCl->openClEngineRenderFractal->CreateCommandQueue();
-		result = gOpenCl->openClEngineRenderFractal->RenderMulti(
-			image, renderData->stopRequest, renderData.get());
+		if (gOpenCl->openClEngineRenderFractal->CreateKernel4Program(paramsContainer))
+		{
+			WriteLogDouble("OpenCl render fractal - needed mem:",
+				gOpenCl->openClEngineRenderFractal->CalcNeededMemory() / 1048576.0, 2);
+			// the buffers and the queue are incomplete after an error and can't be used
+			if (gOpenCl->openClEngineRenderFractal->PreAllocateBuffers(paramsContainer)
+					&& gOpenCl->openClEngineRenderFractal->CreateCommandQueue())
+			{
+				result = gOpenCl->openClEngineRenderFractal->RenderMulti(
+					image, renderData->stopRequest, renderData.get());
+			}
+		}
 	}
 	WriteLog("OpenCL RenderMulti exited", 2);
 	gOpenCl->openClEngineRenderFractal->ReleaseMemory();

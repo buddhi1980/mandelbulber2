@@ -1303,9 +1303,7 @@ void cOpenClEngineRenderFractal::RegisterInputOutputBuffers(
 bool cOpenClEngineRenderFractal::PreAllocateBuffers(
 	std::shared_ptr<const cParameterContainer> params)
 {
-	cOpenClEngine::PreAllocateBuffers(params);
-
-	Q_UNUSED(params);
+	if (!cOpenClEngine::PreAllocateBuffers(params)) return false;
 
 	cl_int err;
 
@@ -2272,12 +2270,13 @@ bool cOpenClEngineRenderFractal::RenderMulti(
 		QList<QPoint> tileSequence = calculateOptimalTileSequence(gridWidth + 1, gridHeight + 1);
 
 		// writing all inOut to OpenCL queue
-		if (!WriteBuffersToQueue()) throw;
+		// no worker is running yet, so the caller only has to release the buffers and the engine
+		if (!WriteBuffersToQueue()) return false;
 
 		// writing background texture data to OpenCL queue
 		if (renderEngineMode != clRenderEngineTypeFast)
 		{
-			if (!PrepareBufferForBackground(renderData)) throw;
+			if (!PrepareBufferForBackground(renderData)) return false;
 		}
 
 		// number of openCL workers equals to number of selected OpenCL devices
@@ -2721,7 +2720,7 @@ bool cOpenClEngineRenderFractal::AssignParametersToKernelAdditional(
 // write all buffers to OpenCL queue
 bool cOpenClEngineRenderFractal::WriteBuffersToQueue()
 {
-	cOpenClEngine::WriteBuffersToQueue();
+	if (!cOpenClEngine::WriteBuffersToQueue()) return false;
 	cl_int err = 0;
 
 	for (int d = 0; d < hardware->getEnabledDevices().size(); d++)
@@ -2924,7 +2923,13 @@ bool cOpenClEngineRenderFractal::PrepareBufferForBackground(sRenderData *renderD
 			new cl::Image2D(*hardware->getContext(d), CL_MEM_READ_ONLY | CL_MEM_COPY_HOST_PTR,
 				cl::ImageFormat(CL_RGBA, CL_FLOAT), backgroundImage2DWidth, backgroundImage2DHeight,
 				backgroundImage2DWidth * sizeof(cl_float4), backgroundImageBuffer.data(), &err)));
-		if (!checkErr(err, "cl::Image2D(...backgroundImage...)")) return false;
+		if (!checkErr(err, "cl::Image2D(...backgroundImage...)"))
+		{
+			emit EmitErrorMessage(
+				QObject::tr("OpenCL %1 cannot be created!").arg(QObject::tr("background image")),
+				cErrorMessage::errorMessage, nullptr);
+			return false;
+		}
 	}
 	return true;
 }
