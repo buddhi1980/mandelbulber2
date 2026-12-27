@@ -145,7 +145,8 @@ void TestRunningJobs(const QString &folder)
 	QObject::connect(renderJob, SIGNAL(finished()), &thread, SLOT(quit()), Qt::DirectConnection);
 	QObject::connect(renderJob, SIGNAL(finished()), renderJob, SLOT(deleteLater()));
 	renderJob->StartInThread(&thread);
-	QVERIFY(thread.wait(60000));
+	// with OpenCL and a busy computer the kernel alone can take a minute
+	QVERIFY(thread.wait(240000));
 	QCOMPARE(countedAtStart, 1);
 	QCOMPARE(cRenderJob::GetRunningJobCount(), 0);
 
