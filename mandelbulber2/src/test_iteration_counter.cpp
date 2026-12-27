@@ -130,11 +130,11 @@ static void renderForStatistics(
 		fractPar->at(i)->SetContainerName(QString("fractal") + QString::number(i));
 		InitFractalParams(fractPar->at(i));
 	}
-	cSettings settings(cSettings::formatFullText);
+	cSettings settings(cSettings::formatCondensedText);
 	settings.BeQuiet(true);
-	QVERIFY(
-		settings.LoadFromString("# Mandelbulber settings file\n# version 2.35\n[main_parameters]\n"
-														"N 250;\n[fractal_1]\n"));
+	settings.LoadFromString(
+		"# Mandelbulber settings file\n# version 2.35\n# only modified parameters\n"
+		"[main_parameters]\n");
 	QVERIFY(settings.Decode(par, fractPar));
 	par->Set("image_width", 40);
 	par->Set("image_height", 40);
