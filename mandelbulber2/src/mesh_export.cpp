@@ -175,6 +175,16 @@ void cMeshExport::ProcessVolume()
 		Wait(100); // wait till finished
 	}
 
+	if (stop)
+	{
+		// the mesh is not complete, so an existing file must not be replaced by it
+		emit signalUpdateProgressAndStatus(
+			tr("Mesh Export stopped - the mesh is not complete and was not saved"),
+			progressText.getText(1.0), 1.0);
+		emit finished();
+		return;
+	}
+
 	WriteLog("Marching cubes done.", 2);
 
 	std::vector<sRGB8> colorsRGB;
@@ -197,11 +207,11 @@ void cMeshExport::ProcessVolume()
 	MeshFileSave *meshFileSave = MeshFileSave::create(outputFileName, meshConfig, meshData);
 	QObject::connect(meshFileSave, &MeshFileSave::updateProgressAndStatus, this,
 		&cMeshExport::signalUpdateProgressAndStatus);
-	meshFileSave->SaveMesh();
+	completed = meshFileSave->SaveMesh();
 
 	QString statusText;
-	if (stop)
-		statusText = tr("Mesh Export finished - Cancelled export");
+	if (!completed)
+		statusText = tr("Mesh Export - Failed to write output file!");
 	else
 		statusText = tr("Mesh Export finished - Processed %1 layers and got %2 polygons")
 									 .arg(w)

@@ -40,6 +40,7 @@
 #include <QDebug>
 #include <QDir>
 #include <QFileInfo>
+#include <QSaveFile>
 
 #include "error_message.hpp"
 #include "files.h"
@@ -93,16 +94,18 @@ QString MeshFileSave::MeshNameWithoutExtension(QString path)
 	return fi.path() + QDir::separator() + fileName;
 }
 
-void MeshFileSavePLY::SaveMesh()
+bool MeshFileSavePLY::SaveMesh()
 {
 	emit updateProgressAndStatus(getJobName(), QString("Started"), 0.0);
-	SavePLY();
+	if (!SavePLY()) return false;
 	emit updateProgressAndStatus(getJobName(), QString("Finished"), 1.0);
+	return true;
 }
 
-void MeshFileSavePLY::SavePLY()
+bool MeshFileSavePLY::SavePLY()
 {
-	QFile qFile(filename);
+	// an existing file is replaced only when the new one is complete
+	QSaveFile qFile(filename);
 
 	bool withColor = meshConfig.contentTypes.contains(MESH_CONTENT_COLOR);
 	bool isBinary = meshConfig.fileModeType == MESH_BINARY;
@@ -111,11 +114,11 @@ void MeshFileSavePLY::SavePLY()
 	char polygonSize = 3;
 	QString plyFormat = isBinary ? "binary_little_endian" : "ascii";
 
-	if (!qFile.open(QFile::WriteOnly))
+	if (!qFile.open(QIODevice::WriteOnly))
 	{
 		QString statusText = tr("Mesh Export - Failed to open output file!");
 		emit updateProgressAndStatus(statusText, "", 1.0);
-		return;
+		return false;
 	}
 	QDataStream oB(&qFile);
 	QTextStream oT(&qFile);
@@ -198,5 +201,11 @@ void MeshFileSavePLY::SavePLY()
 							.toLatin1();
 		}
 	}
-	qFile.close();
+	oT.flush();
+	if (!qFile.commit())
+	{
+		emit updateProgressAndStatus(tr("Mesh Export - Failed to write output file!"), "", 1.0);
+		return false;
+	}
+	return true;
 }
