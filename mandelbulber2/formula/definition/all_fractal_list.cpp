@@ -402,6 +402,7 @@ void DefineFractalList(QList<cAbstractFractal *> *fractals)
 	fractals->append(new cFractalBorromeanGalleries());
 	fractals->append(new cFractalWedgeCrystal());
 	fractals->append(new cFractalHyperbolicBeadwork());
+	fractals->append(new cFractalSixMirrors());
 
 	//------------------------ DELTA DE FORMULAS ------------------------
 

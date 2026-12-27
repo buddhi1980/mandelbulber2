@@ -376,6 +376,7 @@ enum enumFractalFormula
 	borromeanGalleries = 319,
 	wedgeCrystal = 320,
 	hyperbolicBeadwork = 321,
+	sixMirrors = 322,
 
 	transfAddConstant = 1001,
 	transfRotation = 1002,
