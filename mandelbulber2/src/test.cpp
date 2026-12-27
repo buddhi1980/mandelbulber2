@@ -1210,6 +1210,34 @@ void Test::renderStatistics() const
 	QVERIFY(statistics.totalNumberOfIterations >= iterations);
 }
 
+void Test::statisticsWithoutSamples() const
+{
+	// the window shows the statistics before the first line is finished
+	cStatistics statistics;
+	for (int i = 0; i < 2; i++)
+	{
+		QCOMPARE(statistics.GetNumberOfIterationsPerPixel(), 0.0);
+		QCOMPARE(statistics.GetNumberOfIterationsPerSecond(), 0.0);
+		QCOMPARE(statistics.GetMissedDEPercentage(), 0.0);
+		QCOMPARE(statistics.GetAverageDOFSamples(), 0.0);
+		QCOMPARE(statistics.GetAverageDOFNoise(), 0.0);
+		// iterations counted, but still no pixel, no ray and no time
+		statistics.totalNumberOfIterations = 1000;
+	}
+
+	statistics.numberOfRenderedPixels = 50;
+	statistics.time = 4.0;
+	statistics.numberOfRaymarchings = 200;
+	statistics.missedDE = 3;
+	statistics.totalNumberOfDOFRepeats = 400;
+	statistics.totalNoise = 5.0;
+	QCOMPARE(statistics.GetNumberOfIterationsPerPixel(), 20.0);
+	QCOMPARE(statistics.GetNumberOfIterationsPerSecond(), 250.0);
+	QCOMPARE(statistics.GetMissedDEPercentage(), 1.5);
+	QCOMPARE(statistics.GetAverageDOFSamples(), 8.0);
+	QCOMPARE(statistics.GetAverageDOFNoise(), 0.1);
+}
+
 void Test::audioBufferToMono() const
 {
 	// cAudioTrack reads QAudioDecoder buffers in whatever format the decoder delivers
