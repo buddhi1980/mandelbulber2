@@ -1361,6 +1361,7 @@ void InitPrimitiveParams(const sPrimitiveItem &primitive, std::shared_ptr<cParam
 	par->addParam(QString(primitiveName) + "_material_id", 1, morphNone, paramStandard);
 	par->addParam(QString(primitiveName) + "_name",
 		QString("%1 #%2").arg(primitive.typeName).arg(primitive.id), morphNone, paramStandard);
+	par->addParam(QString(primitiveName) + "_fractal_coloring", false, morphNone, paramStandard);
 
 	switch (primitive.type)
 	{
@@ -2011,6 +2012,7 @@ void DeletePrimitiveParams(fractal::enumObjectType objectType, const QString pri
 	par->DeleteParameter(QString(primitiveName) + "_reflection");
 	par->DeleteParameter(QString(primitiveName) + "_enabled");
 	par->DeleteParameter(QString(primitiveName) + "_material_id");
+	par->DeleteParameter(QString(primitiveName) + "_fractal_coloring");
 
 	switch (objectType)
 	{

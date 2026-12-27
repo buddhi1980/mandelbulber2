@@ -45,6 +45,41 @@ static void setNodeSequenceIndex(std::vector<cObjectsTree::sNodeDataForRendering
 	}
 }
 
+// Sets hybridSequenceIndex of every primitive node with enabled fractal coloring to the first
+// enabled fractal or hybrid of the objects tree, which gives the color. It stays -1 for all other
+// primitives. The distance estimation doesn't use this index of primitives.
+static void setColorSequenceOfPrimitives(
+	const cParameterContainer *generalPar, std::vector<cObjectsTree::sNodeDataForRendering> &nodes)
+{
+	int colorSequence = -1;
+	bool anyPrimitive = false;
+	for (const cObjectsTree::sNodeDataForRendering &node : nodes)
+	{
+		if (node.type == enumNodeType::primitive) anyPrimitive = true;
+		if (colorSequence < 0 && node.enabled
+				&& (node.type == enumNodeType::fractal || node.type == enumNodeType::hybrid))
+		{
+			colorSequence = node.hybridSequenceIndex;
+		}
+	}
+	if (!anyPrimitive || colorSequence < 0) return;
+
+	const QString suffix("_fractal_coloring");
+	const QList<QString> listOfParameters = generalPar->GetListOfParameters();
+	for (const QString &name : listOfParameters)
+	{
+		if (!name.startsWith("primitive_") || !name.endsWith(suffix)) continue;
+		if (!generalPar->Get<bool>(name)) continue;
+
+		const int objectId = generalPar->Get<int>(name.chopped(suffix.size()) + "_object_id");
+		for (cObjectsTree::sNodeDataForRendering &node : nodes)
+		{
+			if (node.type == enumNodeType::primitive && node.userObjectId == objectId)
+				node.hybridSequenceIndex = colorSequence;
+		}
+	}
+}
+
 void cHybridFractalSequences::CreateSequences(std::shared_ptr<const cParameterContainer> generalPar,
 	std::shared_ptr<const cFractalContainer> fractPar,
 	std::vector<cObjectsTree::sNodeDataForRendering> &nodes)
@@ -165,6 +200,8 @@ void cHybridFractalSequences::CreateSequences(std::shared_ptr<const cParameterCo
 			levelOfHybrid = -1;
 		}
 	}
+
+	setColorSequenceOfPrimitives(generalPar.get(), objectsNodes);
 
 	// Hand the corrected sequence indexes back to the caller: the same node list is used by
 	// the CPU distance traversal and by the OpenCL buffer builder, and both resolve

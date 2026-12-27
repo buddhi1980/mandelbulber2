@@ -39,6 +39,38 @@
 
 #include <atomic>
 
+// Returns the index of the fractal sequence which gives the color of the primitive, or -1 when it
+// has the plain color of its material. fractalPoint is set to the point in the space of the
+// fractal.
+int cRenderWorker::ColorSequenceOfPrimitive(
+	int objectId, CVector3 point, CVector3 *fractalPoint) const
+{
+	int sequence = -1;
+	for (const cObjectsTree::sNodeDataForRendering &node : data->nodesDataForRendering)
+	{
+		if (node.type == enumNodeType::primitive && node.internalObjectId == objectId)
+		{
+			sequence = node.hybridSequenceIndex;
+			break;
+		}
+	}
+	if (sequence < 0) return -1;
+
+	for (const cObjectsTree::sNodeDataForRendering &node : data->nodesDataForRendering)
+	{
+		if ((node.type == enumNodeType::fractal || node.type == enumNodeType::hybrid)
+				&& node.hybridSequenceIndex == sequence)
+		{
+			// the same transformation as in CalculateDistance()
+			*fractalPoint = node.worldToLocalMatrix.TransformPoint(point);
+			const CVector3 repeat = node.repeat / node.absScale;
+			if (repeat.Length() > 0.0) *fractalPoint = fractalPoint->repeatMod(repeat);
+			return sequence;
+		}
+	}
+	return -1;
+}
+
 sRGBAFloat cRenderWorker::SurfaceColour(
 	CVector3 point, const sShaderInputData &input, sGradientsCollection *gradients) const
 {
@@ -56,15 +88,30 @@ sRGBAFloat cRenderWorker::SurfaceColour(
 		return out;
 	}
 
-	switch (data->objectData[input.objectId].objectType)
+	fractal::enumObjectType objectType = data->objectData[input.objectId].objectType;
+	CVector3 fractalPoint = input.GetFractalPoint();
+	int seqIndex = input.seqIndex;
+
+	// primitive with enabled fractal coloring: its surface gets the color which the fractal has at
+	// this point (see setColorSequenceOfPrimitives() in hybrid_fractal_sequences.cpp)
+	if (objectType != fractal::objFractal)
+	{
+		const int colorSequence = ColorSequenceOfPrimitive(input.objectId, input.point, &fractalPoint);
+		if (colorSequence >= 0)
+		{
+			objectType = fractal::objFractal;
+			seqIndex = colorSequence;
+		}
+	}
+
+	switch (objectType)
 	{
 		case fractal::objFractal:
 		{
 			sRGBFloat colour(1.0, 1.0, 1.0);
 			if (input.material->useColorsFromPalette)
 			{
-				sFractalIn fractIn(
-					input.GetFractalPoint(), 0, -1, 4, 0, &params->common, -1, false, input.material);
+				sFractalIn fractIn(fractalPoint, 0, -1, 4, 0, &params->common, -1, false, input.material);
 				sFractalOut fractOut;
 
 				// Fractal coloring needs a real fractal sequence. A hit on a primitive, on
@@ -73,7 +120,7 @@ sRGBAFloat cRenderWorker::SurfaceColour(
 				// colorIndex stays 0 and the surface is shaded with the first palette entry
 				// instead of dereferencing a null sequence.
 				const cHybridFractalSequences::sSequence *seq =
-					data->hybridFractalSequences.GetSequence(input.seqIndex);
+					data->hybridFractalSequences.GetSequence(seqIndex);
 				if (seq != nullptr)
 				{
 					Compute<fractal::calcModeColouring>(seq, fractIn, &fractOut);

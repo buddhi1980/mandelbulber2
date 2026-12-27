@@ -86,6 +86,40 @@ float3 GetColorFromGradient(float position, bool smooth, int gradientSize, __glo
 	return GradientInterpolate(paletteIndex, position, smooth, gradientSize, palette);
 }
 
+#ifdef USE_PRIMITIVE_FRACTAL_COLORS
+// Returns the index of the fractal sequence which gives the color of the primitive, or -1 when it
+// has the plain color of its material. fractalPoint is set to the point in the space of the fractal.
+int ColorSequenceOfPrimitive(
+	sRenderData *renderData, int objectId, float3 point, float3 *fractalPoint)
+{
+	int sequence = -1;
+	for (int i = 0; i < renderData->numberOfNodes; i++)
+	{
+		__global sNodeDataForRenderingCl *node = &renderData->nodesData[i];
+		if (node->type == nodeTypePrimitive && node->internalObjectId == objectId)
+		{
+			sequence = node->hybridSequenceIndex;
+			break;
+		}
+	}
+	if (sequence < 0) return -1;
+
+	for (int i = 0; i < renderData->numberOfNodes; i++)
+	{
+		__global sNodeDataForRenderingCl *node = &renderData->nodesData[i];
+		if ((node->type == nodeTypeFractal || node->type == nodeTypeHybrid)
+				&& node->hybridSequenceIndex == sequence)
+		{
+			// the same transformation as in CalculateDistance()
+			*fractalPoint = modRepeat(
+				Matrix44TransformPoint(node->worldToLocalMatrix, point), node->repeat / node->absScale);
+			return sequence;
+		}
+	}
+	return -1;
+}
+#endif // USE_PRIMITIVE_FRACTAL_COLORS
+
 float3 SurfaceColor(__constant sClInConstants *consts, sRenderData *renderData,
 	sShaderInputDataCl *input, sClCalcParams *calcParams, sClGradientsCollection *gradients)
 {
@@ -127,6 +161,16 @@ float3 SurfaceColor(__constant sClInConstants *consts, sRenderData *renderData,
 
 #if (defined(BOOLEAN_OPERATORS) || defined(USE_PRIMITIVES)) && defined(FULL_ENGINE)
 	enumObjectTypeCl objectType = renderData->objectsData[input->objectId].objectType;
+#ifdef USE_PRIMITIVE_FRACTAL_COLORS
+	float3 primitiveFractalPoint = 0.0f;
+	int primitiveColorSequence = -1;
+	if (objectType != objFractal)
+	{
+		primitiveColorSequence = ColorSequenceOfPrimitive(
+			renderData, input->objectId, input->point, &primitiveFractalPoint);
+		if (primitiveColorSequence >= 0) objectType = objFractal;
+	}
+#endif
 	switch (objectType)
 	{
 		case objFractal:
@@ -141,6 +185,15 @@ float3 SurfaceColor(__constant sClInConstants *consts, sRenderData *renderData,
 				float3 pointForFractal =
 					input->hasTransformedPoint ? input->transformedPoint : input->point;
 
+#ifdef USE_PRIMITIVE_FRACTAL_COLORS
+				if (primitiveColorSequence >= 0)
+				{
+					fout = Fractal(consts, primitiveFractalPoint, calcParams, calcModeColouring,
+						input->material, formulaIndex, renderData, primitiveColorSequence,
+						primitiveFractalPoint, true);
+				}
+				else
+#endif
 				fout = Fractal(consts, pointForFractal, calcParams, calcModeColouring, input->material,
 					formulaIndex, renderData, input->sequenceIndex, input->transformedPoint, input->hasTransformedPoint);
 				float nCol = fmod(fabs(fout.colorIndex), 248.0f * 256.0f);
