@@ -148,6 +148,14 @@ wrapped to `-180..180`, vectors per component, RGB per channel, integers within 
 `randomizer_preview_size` / `randomizer_preview_quality`. `qt/buton_random_settings_from_widget.*`
 provides an inline "randomize these parameters" button for other dialogs.
 
+Initialization compares candidates against the scene's sky, so `RefreshReferenceSkyImage()` sets
+every `node_XXXX_enabled` to false and renders that empty scene as a reference preview, blocking in
+a `while (!IsRendered())` loop. A scene whose objects tree yields no enabled node is therefore
+rendered normally and shows the background only - `cRenderJob::Execute()` must not skip it, or the
+`fullyRendered` signal never arrives and the randomizer hangs at "Initializing Randomizer" forever
+(issue #1177, fixed by PR #1196; regression-covered by the `Test::renderSceneWithoutObjects` unit
+test run via `mandelbulber2 -t renderSceneWithoutObjects`).
+
 ## Gamepad flight control
 
 `cDockGamepad` ([`qt/dock_gamepad.*`](../../mandelbulber2/qt/dock_gamepad.cpp)) drives live flight

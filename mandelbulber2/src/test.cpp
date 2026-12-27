@@ -36,6 +36,7 @@
 
 #include <memory>
 
+#include <QSignalSpy>
 #include <QTextStream>
 
 #include "animation_flight.hpp"
@@ -58,6 +59,7 @@
 #include "multi_val.hpp"
 #include "netrender.hpp"
 #include "netrender_file_receiver.hpp"
+#include "objects_tree.h"
 #include "opencl_global.h"
 #include "opencl_hardware.h"
 #include "random.hpp"
@@ -920,6 +922,55 @@ void Test::renderSimple() const
 		QVERIFY2(renderJob->Execute(), "example render failed.");
 }
 
+void Test::renderSceneWithoutObjects() const
+{
+	// all nodes of the objects tree are disabled, as in the background reference of the randomizer
+	// (issue #1177). The render has to finish and show the background.
+	const QString exampleFileName =
+		QDir::toNativeSeparators(systemDirectories.sharedDir + QDir::separator() + "examples"
+														 + QDir::separator() + "mandelbox001.fract");
+
+	std::shared_ptr<cParameterContainer> testPar(new cParameterContainer());
+	std::shared_ptr<cFractalContainer> testParFractal(new cFractalContainer());
+
+	testPar->SetContainerName("main");
+	InitParams(testPar);
+	InitNodeParams(1, testPar);
+	InitMaterialParams(1, testPar);
+	for (int i = 0; i < testParFractal->size(); i++)
+	{
+		testParFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+		InitFractalParams(testParFractal->at(i));
+	}
+
+	cSettings parSettings(cSettings::formatFullText);
+	parSettings.BeQuiet(true);
+	parSettings.LoadFromFile(exampleFileName);
+	parSettings.Decode(testPar, testParFractal);
+	testPar->Set("image_width", 40);
+	testPar->Set("image_height", 40);
+	testPar->Set("opencl_enabled", false);
+
+	const QList<int> nodeIds = cObjectsTree::GetDefinedNodeIds(testPar);
+	QVERIFY(!nodeIds.isEmpty());
+	for (int nodeId : nodeIds)
+	{
+		testPar->Set(QString("node_%1_enabled").arg(nodeId, 4, 10, QChar('0')), false);
+	}
+
+	bool stopRequest = false;
+	std::shared_ptr<cImage> image(new cImage(40, 40));
+	cRenderingConfiguration config;
+	config.DisableRefresh();
+	config.DisableProgressiveRender();
+
+	cRenderJob renderJob(testPar, testParFractal, image, 1, &stopRequest);
+	QSignalSpy fullyRendered(&renderJob, &cRenderJob::fullyRendered);
+	QVERIFY(renderJob.Init(cRenderJob::still, config));
+	QVERIFY2(renderJob.Execute(), "render of a scene without objects failed.");
+	QCOMPARE(fullyRendered.count(), 1);
+}
+
 void Test::randomLightsDistributionShape() const
 {
 	// shapes of the volume where random lights are placed (issue #941)
@@ -1661,4 +1712,31 @@ void Test::colorGradientFromString() const
 	QCOMPARE(first.R, 0xdb);
 	QCOMPARE(first.G, 0x8f);
 	QCOMPARE(first.B, 0x34);
+}
+
+void Test::endOfAnimationRange() const
+{
+	for (const QString name : {"keyframe_last_to_render", "flight_last_to_render"})
+	{
+		// "all" follows the number of frames
+		auto testPar = std::make_shared<cParameterContainer>();
+		testPar->SetContainerName("main");
+		InitParams(testPar);
+		QCOMPARE(testPar->Get<int>(name), 0);
+		QCOMPARE(cAnimationFrames::EndOfRange(0, 10), 10);
+		QCOMPARE(cAnimationFrames::EndOfRange(0, 12), 12);
+		// the default of older versions, still written in settings
+		testPar->Set(name, 9999999);
+		QCOMPARE(cAnimationFrames::EndOfRange(testPar->Get<int>(name), 10), 10);
+	}
+
+	// the entered end is the index of the last rendered frame (inclusive); it stays
+	// untouched when the animation gets shorter and longer again, only clamping applies
+	QCOMPARE(cAnimationFrames::EndOfRange(8, 10), 9);
+	QCOMPARE(cAnimationFrames::EndOfRange(8, 7), 7);
+	QCOMPARE(cAnimationFrames::EndOfRange(9, 10), 10);
+	// first=0 last=100 in a 101-frame animation renders [0..100]
+	QCOMPARE(cAnimationFrames::EndOfRange(100, 101), 101);
+	// an end beyond the last frame index is clamped to the whole animation
+	QCOMPARE(cAnimationFrames::EndOfRange(150, 101), 101);
 }
