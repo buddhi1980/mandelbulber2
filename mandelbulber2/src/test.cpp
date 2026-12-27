@@ -785,6 +785,111 @@ void Test::lockNodeToCamera() const
 	cObjectsTree tree;
 	tree.CreateNodeDataFromParameters(par);
 	QVERIFY(difference(tree.GetParentWorldMatrix(2), worldMatrix(1)) < 1e-9);
+
+	// a negative scale keeps its sign
+	cObjectsTree::SetLockToCamera(par, 1, false);
+	par->Set(group + "scale", -0.5);
+	const CMatrix44 mirrored = worldMatrix(1);
+	for (bool lock : {true, false})
+	{
+		QVERIFY(cObjectsTree::SetLockToCamera(par, 1, lock));
+		QVERIFY(par->Get<double>(group + "scale") < 0.0);
+		QVERIFY(difference(worldMatrix(1), mirrored) < 1e-9);
+	}
+	par->Set(group + "scale", 2.0);
+
+	// nothing changes when the camera has no direction or the scale is zero
+	auto unchanged = [&par, &group](bool lock)
+	{
+		cParameterContainer before = *par;
+		const bool done = cObjectsTree::SetLockToCamera(par, 1, lock);
+		bool same = !done;
+		for (const QString &name : {"lock_to_camera", "position", "rotation", "scale"})
+			same = same && before.Get<QString>(group + name) == par->Get<QString>(group + name);
+		return same;
+	};
+	const CVector3 top = par->Get<CVector3>("camera_top");
+	for (bool lock : {true, false})
+	{
+		par->Set("camera_top", CVector3(0.0, 0.0, 0.0));
+		QVERIFY(unchanged(lock));
+		par->Set("camera_top", top);
+		par->Set(group + "scale", 0.0);
+		QVERIFY(unchanged(lock));
+		par->Set(group + "scale", 2.0);
+		QVERIFY(cObjectsTree::SetLockToCamera(par, 1, lock));
+	}
+
+	// animated values are converted with the camera of their own frame
+	auto fractal = std::make_shared<cFractalContainer>();
+	auto frames = std::make_shared<cAnimationFrames>();
+	auto keyframes = std::make_shared<cKeyframes>();
+	QList<CMatrix44> frameMatrix;
+	for (const QString &name : {QString("camera"), QString("target"), QString("camera_top"),
+				 group + "position", group + "rotation"})
+	{
+		frames->AddAnimatedParameter(name, par->GetAsOneParameter(name), par);
+		keyframes->AddAnimatedParameter(name, par->GetAsOneParameter(name), par);
+	}
+	const int numberOfFrames = 12;
+	for (int i = 0; i < numberOfFrames; i++)
+	{
+		const double angle = i * 0.6;
+		setCamera(CVector3(4.0 * sin(angle), -4.0 * cos(angle), 1.0 + 0.1 * i), CVector3(), 0.1 * i);
+		par->Set(group + "position", CVector3(0.2 * i, 1.0, -0.1 * i));
+		par->Set(group + "rotation", CVector3(5.0 * i, 40.0, 30.0 * i));
+		frames->AddFrame(par, fractal, 1);
+		keyframes->AddFrame(par, fractal, 10);
+		frameMatrix.append(worldMatrix(1));
+	}
+	auto sameInAllFrames = [&](cAnimationFrames &animation)
+	{
+		const cParameterContainer saved = *par;
+		bool same = true;
+		CVector3 previous;
+		for (int i = 0; i < numberOfFrames; i++)
+		{
+			animation.GetFrameAndConsolidate(i, par, fractal);
+			same = same && difference(worldMatrix(1), frameMatrix[i]) < 1e-9;
+			// the angles don't jump
+			const CVector3 rotation = par->Get<CVector3>(group + "rotation");
+			if (i > 0) same = same && (rotation - previous).Length() < 180.0;
+			previous = rotation;
+		}
+		*par = saved;
+		return same;
+	};
+	QVERIFY(cObjectsTree::IsTransformAnimated(*frames, 1));
+	QVERIFY(!cObjectsTree::IsTransformAnimated(*frames, 2));
+	QVERIFY(sameInAllFrames(*frames));
+	for (bool lock : {true, false})
+	{
+		QVERIFY(cObjectsTree::SetLockToCamera(par, fractal, frames, keyframes, 1, lock));
+		QCOMPARE(par->Get<bool>(group + "lock_to_camera"), lock);
+		QVERIFY(sameInAllFrames(*frames));
+		QVERIFY(sameInAllFrames(*keyframes));
+	}
+
+	// one frame which can't be converted keeps everything as it was
+	cAnimationFrames::sAnimationFrame damaged = keyframes->GetFrame(5);
+	damaged.parameters.Set("main_camera_top", CVector3(0.0, 0.0, 0.0));
+	keyframes->ModifyFrame(5, damaged);
+	QVERIFY(!cObjectsTree::SetLockToCamera(par, fractal, frames, keyframes, 1, true));
+	QVERIFY(!par->Get<bool>(group + "lock_to_camera"));
+	QVERIFY(sameInAllFrames(*frames));
+
+	// empty cells of keyframes stay empty, and sound doesn't change the values of the table
+	damaged.parameters.Set("main_camera_top", top);
+	cOneParameter empty = damaged.parameters.GetAsOneParameter("main_" + group + "rotation");
+	empty.SetEmpty();
+	damaged.parameters.SetFromOneParameter("main_" + group + "rotation", empty);
+	keyframes->ModifyFrame(5, damaged);
+	par->Set("animsound_enable_main_camera_x", true);
+	QVERIFY(cObjectsTree::SetLockToCamera(par, fractal, frames, keyframes, 1, true));
+	QVERIFY(
+		keyframes->GetFrame(5).parameters.GetAsOneParameter("main_" + group + "rotation").IsEmpty());
+	keyframes->GetFrameAndConsolidate(4, par, fractal);
+	QVERIFY(difference(worldMatrix(1), frameMatrix[4]) < 1e-9);
 }
 
 void Test::testKeyframeWrapper() const

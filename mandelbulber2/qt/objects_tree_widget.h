@@ -232,6 +232,7 @@ private:
 	QWidget *currentEditorWidget = nullptr;
 	QVBoxLayout *editorLayout = nullptr; // layout below the tree for dynamic editors
 	int lastSelectedNodeId = -1;
+	void LockToCamera(int nodeId, bool lock);
 	int currentFractalIndex =
 		-1; // index into gParFractal for the currently edited fractal (-1 if none)
 

@@ -34,6 +34,8 @@
 
 #include "my_check_box.h"
 
+#include <QPointer>
+
 #include "src/parameters.hpp"
 
 void MyCheckBox::resetToDefault()
@@ -86,7 +88,11 @@ bool MyCheckBox::GetDefault()
 
 void MyCheckBox::contextMenuEvent(QContextMenuEvent *event)
 {
+	const bool wasChecked = isChecked();
+	const QPointer<MyCheckBox> checkBox = this;
 	CommonMyWidgetWrapper::contextMenuEvent(event);
+	// "Reset to default" is a change made by the user, like a click
+	if (checkBox && isChecked() != wasChecked) emit clicked(isChecked());
 }
 
 void MyCheckBox::UpdateScriptAppearance(bool hasScript)

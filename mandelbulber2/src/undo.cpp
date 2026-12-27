@@ -117,6 +117,13 @@ void cUndo::Store(std::shared_ptr<cParameterContainer> par,
 	WriteLog("cUndo::Store() finished", 2);
 }
 
+void cUndo::FinishStore()
+{
+	if (!timer->isActive()) return;
+	timer->stop();
+	slotDelayedStore();
+}
+
 bool cUndo::Undo(std::shared_ptr<cParameterContainer> par,
 	std::shared_ptr<cFractalContainer> parFractal, std::shared_ptr<cAnimationFrames> frames,
 	std::shared_ptr<cKeyframes> keyframes, bool *refreshFrames, bool *refreshKeyframes)
@@ -164,6 +171,7 @@ bool cUndo::Undo(std::shared_ptr<cParameterContainer> par,
 				if (frames && record.hasFrames)
 				{
 					*frames = *record.animationFrames;
+					frames->RegenerateAudioTracks(par);
 					*refreshFrames = true;
 				}
 				if (keyframes && record.hasKeyframes)
@@ -200,6 +208,7 @@ bool cUndo::Redo(std::shared_ptr<cParameterContainer> par,
 			if (frames && record.hasFrames)
 			{
 				*frames = *record.animationFrames;
+				frames->RegenerateAudioTracks(par);
 				*refreshFrames = true;
 			}
 			if (keyframes && record.hasKeyframes)

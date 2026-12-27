@@ -60,6 +60,8 @@ public:
 		std::shared_ptr<cFractalContainer> parFractal,
 		std::shared_ptr<cAnimationFrames> frames = nullptr,
 		std::shared_ptr<cKeyframes> keyframes = nullptr);
+	// adds the state from the last Store() immediately, so that it isn't replaced by the next one
+	void FinishStore();
 	bool Undo(std::shared_ptr<cParameterContainer> par, std::shared_ptr<cFractalContainer> parFractal,
 		std::shared_ptr<cAnimationFrames> frames, std::shared_ptr<cKeyframes> keyframes,
 		bool *refreshFrames, bool *refreshKeyframes);

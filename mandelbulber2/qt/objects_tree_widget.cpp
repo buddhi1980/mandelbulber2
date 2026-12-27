@@ -42,6 +42,10 @@
 #include "src/objects_tree.h"
 #include "src/hybrid_fractal_sequences.h"
 #include "src/settings.hpp"
+#include "src/animation_flight.hpp"
+#include "src/animation_keyframes.hpp"
+#include "src/error_message.hpp"
+#include "src/undo.h"
 #include "formula/definition/all_fractal_list.hpp"
 #include "fractal_object.h"
 #include "general_object_parameters.h"
@@ -2648,9 +2652,7 @@ void cObjectsTreeWidget::slotItemSelectionChanged()
 			{
 				SynchronizeEditorWidget(currentEditorWidget, qInterface::read);
 				params->Set(QString("node_%1_lock_to_camera").arg(nodeId, 4, 10, QChar('0')), !checked);
-				cObjectsTree::SetLockToCamera(params, nodeId, checked);
-				SynchronizeEditorWidget(currentEditorWidget, qInterface::write);
-				if (renderedImageWidget) renderedImageWidget->update();
+				LockToCamera(nodeId, checked);
 			});
 	}
 
@@ -2664,6 +2666,45 @@ void cObjectsTreeWidget::slotItemSelectionChanged()
 		if (type == enumNodeType::light) renderedImageWidget->SetCurrentLightIndex(objectId);
 		renderedImageWidget->update();
 	}
+}
+
+void cObjectsTreeWidget::LockToCamera(int nodeId, bool lock)
+{
+	const bool flightAnimated = cObjectsTree::IsTransformAnimated(*gAnimFrames, nodeId);
+	const bool keyframesAnimated = cObjectsTree::IsTransformAnimated(*gKeyframes, nodeId);
+	const bool animated = flightAnimated || keyframesAnimated;
+	QString problem;
+	if (animated && params != gPar)
+	{
+		// the navigator has its own parameters, but not its own animation
+		problem =
+			tr("This object is animated. Please change its lock to the camera in the main window.");
+	}
+	else if (animated)
+	{
+		// both states are stored, so that Undo and Redo also change the animation
+		gUndo->Store(params, fractalParams, gAnimFrames, gKeyframes);
+		gUndo->FinishStore();
+		if (cObjectsTree::SetLockToCamera(params, fractalParams, gAnimFrames, gKeyframes, nodeId, lock))
+		{
+			gUndo->Store(params, fractalParams, gAnimFrames, gKeyframes);
+			gUndo->FinishStore();
+		}
+		else
+			problem = tr("The place of the object can't be calculated for all frames of the animation.");
+	}
+	else if (!cObjectsTree::SetLockToCamera(params, nodeId, lock))
+		problem = tr("The place of the object can't be calculated with this camera or scale.");
+
+	SynchronizeEditorWidget(currentEditorWidget, qInterface::write);
+	if (renderedImageWidget) renderedImageWidget->update();
+	if (!problem.isEmpty())
+	{
+		cErrorMessage::showMessage(problem, cErrorMessage::warningMessage, this);
+		return;
+	}
+	if (flightAnimated) gFlightAnimation->RefreshTable();
+	if (keyframesAnimated) gKeyframeAnimation->RefreshTable();
 }
 
 // Periodic auto-refresh for the preview overlay: whenever object parameters change while the

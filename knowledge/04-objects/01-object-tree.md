@@ -124,7 +124,8 @@ z up) take the place of the parent's matrix, so the node and everything inside i
 the view while the camera moves. The matrix is built from the camera of the current parameters, so it
 follows animations. `GetParentWorldMatrix()` uses the same rule, which keeps placing objects with the
 mouse correct. `SetLockToCamera()` converts position, rotation and scale when the option is switched in
-the objects tree, so the object doesn't jump.
+the objects tree, so the object doesn't jump. Values which are animated are converted in every flight
+frame and keyframe with the camera of this frame. Nothing is changed when one of them can't be converted.
 
 ## Boolean composition via stack frames
 

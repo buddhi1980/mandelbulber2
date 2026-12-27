@@ -17,6 +17,8 @@
 
 class cParameterContainer;
 class cFractalContainer;
+class cAnimationFrames;
+class cKeyframes;
 
 class cObjectsTree
 {
@@ -126,8 +128,15 @@ public:
 	static CMatrix44 CameraToWorldMatrix(std::shared_ptr<const cParameterContainer> params);
 
 	// Changes "lock_to_camera" of the node and converts its position, rotation and scale
-	// to the new coordinate system, so the object doesn't move
-	static void SetLockToCamera(std::shared_ptr<cParameterContainer> params, int nodeId, bool lock);
+	// to the new coordinate system, so the object doesn't move. Values which are animated are
+	// converted in every frame with the camera of this frame. Changes nothing and returns false when
+	// it's not possible, for example when the camera has no valid direction.
+	static bool SetLockToCamera(std::shared_ptr<cParameterContainer> params, int nodeId, bool lock);
+	static bool SetLockToCamera(std::shared_ptr<cParameterContainer> params,
+		std::shared_ptr<cFractalContainer> fractalParams, std::shared_ptr<cAnimationFrames> frames,
+		std::shared_ptr<cKeyframes> keyframes, int nodeId, bool lock);
+	// position, rotation or scale of the node is animated
+	static bool IsTransformAnimated(const cAnimationFrames &frames, int nodeId);
 
 	// Returns the accumulated local-to-world transform matrix of the parent of the node
 	// with the given ID (identity matrix for root-level nodes, matrix of the camera for nodes
@@ -138,6 +147,12 @@ public:
 	CMatrix44 GetParentWorldMatrix(int nodeId) const;
 
 private:
+	static bool ConvertForLock(
+		std::shared_ptr<const cParameterContainer> params, int nodeId, bool lock, sNodeData &converted);
+	static bool ConvertFramesForLock(std::shared_ptr<const cParameterContainer> params,
+		std::shared_ptr<const cFractalContainer> fractalParams, cAnimationFrames &frames,
+		cKeyframes *keyframes, int nodeId, bool lock);
+
 	nodeData_t nodeDataMap;
 	CMatrix44 cameraToWorldMatrix;
 };

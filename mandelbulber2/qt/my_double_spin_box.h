@@ -57,10 +57,16 @@ public:
 	void UpdateScriptAppearance(bool hasScript) override;
 	// default for a spin box without a parameter container (used by "reset to default")
 	void SetDefaultValue(double value) { defaultValue = value; }
+	// shows a value of a parameter and remembers it without the rounding to the visible decimals
+	void SetExactValue(double value);
+	// the remembered value, or the visible one after it was changed
+	double GetExactValue() const { return exactValueKnown ? exactValue : value(); }
 
 private:
 	double GetDefault();
 	double defaultValue;
+	double exactValue = 0.0;
+	bool exactValueKnown = false;
 	cFrameSliderPopup *slider;
 	bool hasDial;
 	double valueBeforeSliderDrag;

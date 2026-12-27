@@ -7,9 +7,13 @@
 
 #include "objects_tree.h"
 
+#include "src/animation_frames.hpp"
 #include "src/camera_target.hpp"
+#include "src/keyframes.hpp"
 #include "src/parameters.hpp"
 #include "src/fractal_container.hpp"
+#include <cmath>
+#include <memory>
 #include <QHash>
 #include <QStack>
 #include <QDebug>
@@ -154,27 +158,61 @@ CMatrix44 cObjectsTree::CameraToWorldMatrix(std::shared_ptr<const cParameterCont
 	return matrix;
 }
 
-void cObjectsTree::SetLockToCamera(
-	std::shared_ptr<cParameterContainer> params, int nodeId, bool lock)
+namespace
 {
-	const QString prefix = QString("node_%1_").arg(nodeId, 4, 10, QChar('0'));
-	if (params->Get<bool>(prefix + "lock_to_camera") == lock) return;
+QString NodePrefix(int nodeId)
+{
+	return QString("node_%1_").arg(nodeId, 4, 10, QChar('0'));
+}
 
-	cObjectsTree oldTree;
-	oldTree.CreateNodeDataFromParameters(params);
-	params->Set(prefix + "lock_to_camera", lock);
-	cObjectsTree newTree;
-	newTree.CreateNodeDataFromParameters(params);
-	if (!newTree.nodeDataMap.contains(nodeId)) return;
+// The same rotation can be written with different angles. Takes the ones which are the nearest to
+// the angles of the previous frame, otherwise the object would spin between two keyframes.
+CVector3 NearestAngles(const CVector3 &angles, const CVector3 &previous)
+{
+	const auto nearest = [&previous](const CVector3 &a)
+	{
+		return CVector3(a.x + 360.0 * round((previous.x - a.x) / 360.0),
+			a.y + 360.0 * round((previous.y - a.y) / 360.0),
+			a.z + 360.0 * round((previous.z - a.z) / 360.0));
+	};
+	const CVector3 first = nearest(angles);
+	const CVector3 second = nearest(CVector3(angles.x + 180.0, 180.0 - angles.y, angles.z + 180.0));
+	return (second - previous).Length() < (first - previous).Length() ? second : first;
+}
+} // namespace
 
-	const CMatrix44 matrix = newTree.GetParentWorldMatrix(nodeId).InverseAffine()
-													 * oldTree.GetParentWorldMatrix(nodeId)
-													 * NodeLocalToWorldMatrix(newTree.nodeDataMap.value(nodeId));
+// Calculates position, rotation and scale for the other state of the lock. Returns false when the
+// result isn't usable.
+bool cObjectsTree::ConvertForLock(
+	std::shared_ptr<const cParameterContainer> params, int nodeId, bool lock, sNodeData &converted)
+{
+	cObjectsTree tree;
+	tree.CreateNodeDataFromParameters(params);
+	if (!tree.nodeDataMap.contains(nodeId)) return false;
 
-	// parts of the matrix, the rotation is transposed like in NodeLocalToWorldMatrix()
-	const double scale =
-		sqrt(matrix.m11 * matrix.m11 + matrix.m12 * matrix.m12 + matrix.m13 * matrix.m13);
-	if (scale < 1e-300) return;
+	tree.nodeDataMap[nodeId].lockToCamera = !lock;
+	converted = tree.nodeDataMap.value(nodeId);
+	const CMatrix44 worldMatrix =
+		tree.GetParentWorldMatrix(nodeId) * NodeLocalToWorldMatrix(converted);
+	tree.nodeDataMap[nodeId].lockToCamera = lock;
+	const CMatrix44 matrix = tree.GetParentWorldMatrix(nodeId).InverseAffine() * worldMatrix;
+
+	// The cube root of the determinant is the scale with its sign. A damaged matrix (for example
+	// without a direction of the camera) has rows of another length.
+	const double determinant = matrix.m11 * (matrix.m22 * matrix.m33 - matrix.m23 * matrix.m32)
+														 - matrix.m12 * (matrix.m21 * matrix.m33 - matrix.m23 * matrix.m31)
+														 + matrix.m13 * (matrix.m21 * matrix.m32 - matrix.m22 * matrix.m31);
+	const double scale = cbrt(determinant);
+	const CVector3 position(matrix.m14, matrix.m24, matrix.m34);
+	if (!std::isfinite(scale) || scale == 0.0 || position.IsNotANumber()) return false;
+	for (const CVector3 &row :
+		{CVector3(matrix.m11, matrix.m12, matrix.m13), CVector3(matrix.m21, matrix.m22, matrix.m23),
+			CVector3(matrix.m31, matrix.m32, matrix.m33)})
+	{
+		if (!(fabs(row.Length() / fabs(scale) - 1.0) < 1e-6)) return false;
+	}
+
+	// the rotation is transposed like in NodeLocalToWorldMatrix()
 	CMatrix33 rotation;
 	rotation.m11 = matrix.m11 / scale;
 	rotation.m12 = matrix.m21 / scale;
@@ -185,9 +223,135 @@ void cObjectsTree::SetLockToCamera(
 	rotation.m31 = matrix.m13 / scale;
 	rotation.m32 = matrix.m23 / scale;
 	rotation.m33 = matrix.m33 / scale;
-	params->Set(prefix + "position", CVector3(matrix.m14, matrix.m24, matrix.m34));
-	params->Set(prefix + "rotation", CRotationMatrix(rotation).GetRotation2() * (180.0 / M_PI));
-	params->Set(prefix + "scale", scale);
+	converted.position = position;
+	converted.rotation = CRotationMatrix(rotation).GetRotation2() * (180.0 / M_PI);
+	converted.scale = scale;
+	return !converted.rotation.IsNotANumber();
+}
+
+bool cObjectsTree::SetLockToCamera(
+	std::shared_ptr<cParameterContainer> params, int nodeId, bool lock)
+{
+	const QString prefix = NodePrefix(nodeId);
+	if (params->Get<bool>(prefix + "lock_to_camera") == lock) return true;
+
+	sNodeData converted;
+	if (!ConvertForLock(params, nodeId, lock, converted)) return false;
+	params->Set(prefix + "lock_to_camera", lock);
+	params->Set(prefix + "position", converted.position);
+	params->Set(prefix + "rotation", converted.rotation);
+	params->Set(prefix + "scale", converted.scale);
+	return true;
+}
+
+bool cObjectsTree::IsTransformAnimated(const cAnimationFrames &frames, int nodeId)
+{
+	const QString prefix = NodePrefix(nodeId);
+	for (const auto &parameter : frames.GetListOfUsedParameters())
+	{
+		if (parameter.containerName == "main"
+				&& (parameter.parameterName == prefix + "position"
+						|| parameter.parameterName == prefix + "rotation"
+						|| parameter.parameterName == prefix + "scale"))
+			return true;
+	}
+	return false;
+}
+
+bool cObjectsTree::ConvertFramesForLock(std::shared_ptr<const cParameterContainer> params,
+	std::shared_ptr<const cFractalContainer> fractalParams, cAnimationFrames &frames,
+	cKeyframes *keyframes, int nodeId, bool lock)
+{
+	const QString prefix = NodePrefix(nodeId);
+	// when the lock is animated too, the values of the frames already belong to their own lock
+	if (!IsTransformAnimated(frames, nodeId)
+			|| frames.IndexOnList(prefix + "lock_to_camera", "main") != -1)
+		return true;
+
+	auto frameParams = std::make_shared<cParameterContainer>();
+	*frameParams = *params;
+	auto frameFractalParams = std::make_shared<cFractalContainer>();
+	*frameFractalParams = *fractalParams;
+
+	// Keyframes can have empty cells, which are interpolated. The copy has no audio tracks, and the
+	// sound is added later to the values of the table.
+	std::unique_ptr<cKeyframes> interpolated;
+	if (keyframes)
+	{
+		for (const QString &name : frameParams->GetListOfParameters())
+		{
+			if (name.startsWith("animsound_enable_")) frameParams->Set(name, false);
+		}
+		interpolated.reset(new cKeyframes(*keyframes));
+		interpolated->ClearMorphCache();
+		interpolated->SetLooped(
+			frames.GetNumberOfFrames() >= 3 && params->Get<bool>("keyframe_animation_loop"));
+		interpolated->UpdateFramesIndexesTable();
+	}
+
+	QList<cAnimationFrames::sAnimationFrame> newFrames;
+	CVector3 previousRotation;
+	for (int i = 0; i < frames.GetNumberOfFrames(); i++)
+	{
+		cAnimationFrames::sAnimationFrame frame = frames.GetFrame(i);
+		if (interpolated)
+			interpolated->GetInterpolatedFrameAndConsolidate(
+				interpolated->GetFrameIndexForKeyframe(i), frameParams, frameFractalParams);
+		for (const auto &parameter : frames.GetListOfUsedParameters())
+		{
+			// other containers have no influence on the place of the object
+			if (parameter.containerName != "main") continue;
+			const cOneParameter value =
+				frame.parameters.GetAsOneParameter("main_" + parameter.parameterName);
+			if (!value.IsEmpty()) frameParams->SetFromOneParameter(parameter.parameterName, value);
+		}
+
+		sNodeData converted;
+		if (!ConvertForLock(frameParams, nodeId, lock, converted)) return false;
+		if (i > 0) converted.rotation = NearestAngles(converted.rotation, previousRotation);
+		previousRotation = converted.rotation;
+
+		const auto setAnimated = [&frames, &frame, &prefix](const QString &name, const auto &value)
+		{
+			const QString fullName = "main_" + prefix + name;
+			if (frames.IndexOnList(prefix + name, "main") != -1
+					&& !frame.parameters.GetAsOneParameter(fullName).IsEmpty())
+				frame.parameters.Set(fullName, value);
+		};
+		setAnimated("position", converted.position);
+		setAnimated("rotation", converted.rotation);
+		setAnimated("scale", converted.scale);
+		newFrames.append(frame);
+	}
+
+	for (int i = 0; i < newFrames.size(); i++)
+		frames.ModifyFrame(i, newFrames[i]);
+	if (keyframes) keyframes->ClearMorphCache();
+	return true;
+}
+
+bool cObjectsTree::SetLockToCamera(std::shared_ptr<cParameterContainer> params,
+	std::shared_ptr<cFractalContainer> fractalParams, std::shared_ptr<cAnimationFrames> frames,
+	std::shared_ptr<cKeyframes> keyframes, int nodeId, bool lock)
+{
+	if (params->Get<bool>(NodePrefix(nodeId) + "lock_to_camera") == lock) return true;
+
+	// everything is converted or nothing
+	const cAnimationFrames oldFrames = *frames;
+	sNodeData converted;
+	if (!ConvertForLock(params, nodeId, lock, converted)
+			|| !ConvertFramesForLock(params, fractalParams, *frames, nullptr, nodeId, lock))
+		return false;
+	if (!ConvertFramesForLock(params, fractalParams, *keyframes, keyframes.get(), nodeId, lock))
+	{
+		for (int i = 0; i < oldFrames.GetNumberOfFrames(); i++)
+		{
+			cAnimationFrames::sAnimationFrame frame = oldFrames.GetFrame(i);
+			frames->ModifyFrame(i, frame);
+		}
+		return false;
+	}
+	return SetLockToCamera(params, nodeId, lock);
 }
 
 CMatrix44 cObjectsTree::GetParentWorldMatrix(int nodeId) const
