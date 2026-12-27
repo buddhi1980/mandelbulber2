@@ -49,6 +49,7 @@
 #include <half.h>
 #endif // USE_EXR
 // #include <libpng16/pngconf.h>
+#include <QApplication>
 #include <QByteArray>
 #include <QDebug>
 #include <QDir>
@@ -58,6 +59,7 @@
 #include <QIODevice>
 #include <QMap>
 #include <QStringList>
+#include <QThread>
 #include <QVector>
 #include <exception>
 #include <limits>
@@ -67,6 +69,7 @@
 #include "crt_portable.hpp"
 #include "error_message.hpp"
 #include "files.h"
+#include "global_data.hpp"
 #include "initparameters.hpp"
 #include "parameters.hpp"
 #include "png_calls.h"
@@ -2277,6 +2280,18 @@ bool ImageFileSavePNG::SavePNGQtGreyscale(
 	return result;
 }
 
+// Shows that a file can't be saved. Frames of a keyframe animation are saved by another thread, but
+// a window can be opened only by the main thread. Without GUI the message is only printed, which is
+// done at once, because the program can end right after saving.
+static void ShowSaveError(const QString &text)
+{
+	if (qobject_cast<QApplication *>(gApplication)
+			&& QThread::currentThread() != gApplication->thread())
+		gErrorMessage->showMessageFromOtherThread(text, cErrorMessage::errorMessage);
+	else
+		cErrorMessage::showMessage(text, cErrorMessage::errorMessage);
+}
+
 #ifdef USE_EXR
 void ImageFileSaveEXR::SaveEXR(QString filename, std::shared_ptr<cImage> image,
 	QMap<enumImageContentType, structSaveImageChannel> imageConfig)
@@ -2519,9 +2534,8 @@ void ImageFileSaveEXR::SaveEXR(QString filename, std::shared_ptr<cImage> image,
 	}
 	catch (const std::exception &e)
 	{
-		cErrorMessage::showMessage(QObject::tr("Can't save image to EXR file!\n") + filename + "\n"
-																 + QString::fromLocal8Bit(e.what()),
-			cErrorMessage::errorMessage);
+		ShowSaveError(QObject::tr("Can't save image to EXR file!\n") + filename + "\n"
+									+ QString::fromLocal8Bit(e.what()));
 	}
 }
 
@@ -2616,8 +2630,7 @@ bool ImageFileSaveTIFF::SaveTIFF(QString filenameInput, std::shared_ptr<cImage> 
 	if (!tiff)
 	{
 		qCritical() << "SaveTiff() cannot open file";
-		cErrorMessage::showMessage(
-			QObject::tr("Can't save image to TIFF file!\n") + filenameInput, cErrorMessage::errorMessage);
+		ShowSaveError(QObject::tr("Can't save image to TIFF file!\n") + filenameInput);
 		return false;
 	}
 
