@@ -2720,22 +2720,22 @@ bool ImageFileSaveTIFF::SaveTIFF(QString filenameInput, std::shared_ptr<cImage> 
 				{
 					if (imageChannel.channelQuality == IMAGE_CHANNEL_QUALITY_32)
 					{
+						// values above the white of the screen are kept, as in EXR files
+						const sRGBFloat pixel = sourceImage->GetPixelImageAdjusted(x, y);
 						if (appendAlpha)
 						{
 							sRGBAFloat *typedColorPtr = reinterpret_cast<sRGBAFloat *>(&colorPtr[ptr]);
-							sRGB16 rgbPointer = sourceImage->GetPixelImage16(x, y);
-							typedColorPtr->R = rgbPointer.R / 65536.0f;
-							typedColorPtr->G = rgbPointer.G / 65536.0f;
-							typedColorPtr->B = rgbPointer.B / 65536.0f;
+							typedColorPtr->R = qMax(0.0f, pixel.R);
+							typedColorPtr->G = qMax(0.0f, pixel.G);
+							typedColorPtr->B = qMax(0.0f, pixel.B);
 							typedColorPtr->A = sourceImage->GetPixelAlpha(x, y) / 65536.0f;
 						}
 						else
 						{
 							sRGBFloat *typedColorPtr = reinterpret_cast<sRGBFloat *>(&colorPtr[ptr]);
-							sRGB16 rgbPointer = sourceImage->GetPixelImage16(x, y);
-							typedColorPtr->R = rgbPointer.R / 65536.0f;
-							typedColorPtr->G = rgbPointer.G / 65536.0f;
-							typedColorPtr->B = rgbPointer.B / 65536.0f;
+							typedColorPtr->R = qMax(0.0f, pixel.R);
+							typedColorPtr->G = qMax(0.0f, pixel.G);
+							typedColorPtr->B = qMax(0.0f, pixel.B);
 						}
 					}
 					else if (imageChannel.channelQuality == IMAGE_CHANNEL_QUALITY_16)

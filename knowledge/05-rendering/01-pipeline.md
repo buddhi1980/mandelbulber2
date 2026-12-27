@@ -233,7 +233,8 @@ stops at `ao_channel`; the AO image channel was added by PR #1162, merged 2026-1
 `gi_channel` pass remains the closest thing to a full lighting decomposition). Format-specific
 notes: PNG via custom libpng writer (`png_calls.c`, 8/16-bit, optional alpha,
 `png_compression_level`, `append_alpha_png`, `linear_colorspace`), JPG via Qt
-(`jpeg_quality`), EXR via OpenEXR (float), TIFF via libtiff, JXL via libjxl with
+(`jpeg_quality`), EXR via OpenEXR (float), TIFF via libtiff (32 bit = float,
+values above 1 are kept as in EXR, always with the user gamma), JXL via libjxl with
 `jxl_hdr_mode` (SDR / float / PQ) and HDR = Radiance RGBE. Saving is chunked
 (`SAVE_CHUNK_SIZE = 64` rows) with progress signals.
 
