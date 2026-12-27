@@ -630,8 +630,9 @@ quint8 *cImage::CreatePreview(
 
 	if (widget) dpiScale = widget->devicePixelRatioF();
 
-	quint64 w = quint64(width * scale * dpiScale);
-	quint64 h = quint64(height * scale * dpiScale);
+	// a very flat or narrow image still needs a preview of at least one pixel
+	quint64 w = qMax(quint64(1), quint64(width * scale * dpiScale));
+	quint64 h = qMax(quint64(1), quint64(height * scale * dpiScale));
 
 	if (w != previewWidth || h != previewHeight || !previewAllocated)
 	{
@@ -894,7 +895,8 @@ void cImage::RedrawInWidget(QWidget *qWidget)
 		QImage qImage(GetPreviewConstPtr(), int(previewWidth), int(previewHeight),
 			int(previewWidth * sizeof(sRGB8)), QImage::Format_RGB888);
 
-		painter.drawImage(QRect(0, 0, int(previewWidth / dpiScale), int(previewHeight / dpiScale)),
+		painter.drawImage(
+			QRect(0, 0, qMax(1, int(previewWidth / dpiScale)), qMax(1, int(previewHeight / dpiScale))),
 			qImage, QRect(0, 0, int(previewWidth), int(previewHeight)));
 
 		preview2 = preview;
