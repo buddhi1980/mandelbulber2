@@ -193,6 +193,7 @@ plus 159 standalone transforms, 47 dIFS transforms, 14 dIFS fractals, 5 testing 
 | Platonic Bulb | platonic_bulb | Logarithmic | 10 | solid, power, sign, rotation |
 | Morph Bulb | morph_bulb | Logarithmic | 10 | a and b change the shape |
 | Lattes Bulb | lattes_bulb | Logarithmic | 10 | power, rotation |
+| McMullen Bulb | mcmullen_bulb | Logarithmic | 10 | n, complex lambda, power |
 
 ## The classic Mandelbulb math
 

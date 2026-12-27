@@ -357,6 +357,7 @@ enum enumFractalFormula
 	platonicBulb = 300,
 	morphBulb = 301,
 	lattesBulb = 302,
+	mcmullenBulb = 303,
 
 	transfAddConstant = 1001,
 	transfRotation = 1002,
