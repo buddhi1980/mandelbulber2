@@ -188,7 +188,9 @@ scale, also the de-facto safety factor), `minN` (points escaping before it get t
 distance raised to `detailSize`), `iteration_threshold_mode` (5x iteration budget for
 normals), `interior_mode` (renders inside volumes by inverting near-surface distances), and
 `advanced_quality` (delta-DE step + threshold clamps). GPU precision: the
-`opencl_precision` parameter adds `#define DOUBLE_PRECISION` to the compiled kernel.
+`opencl_precision` parameter selects single or double geometry at runtime (double requires FP64
+support on all selected devices). The single-precision `1e-6` threshold/delta floor is omitted
+in double mode so deep-zoom hit points stay aligned with the CPU renderer.
 
 ## Orbit traps tracked during iteration
 
