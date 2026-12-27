@@ -59,6 +59,10 @@ public:
 	~cVoxelExport() override;
 	bool IsCompleted() const { return completed; } // all slices were written
 	static QStringList FindLayers(const QDir &folder);
+	// true when the folder has all slices of the volume and no other ones
+	static bool IsComplete(const QDir &folder, int numberOfLayers);
+	// slices don't appear in the folder before all of them are ready
+	void ShowOnlyCompleteSet() { onlyCompleteSet = true; }
 
 signals:
 	void updateProgressAndStatus(const QString &text, const QString &progressText, double progress);
@@ -85,6 +89,7 @@ private:
 	bool greyscale;
 	bool stop;
 	bool completed = false;
+	bool onlyCompleteSet = false;
 };
 
 #endif /* MANDELBULBER2_SRC_VOXEL_EXPORT_HPP_ */

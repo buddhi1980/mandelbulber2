@@ -1354,6 +1354,41 @@ void Test::incompleteVolumeExport() const
 	QVERIFY(!exportSlices(4));
 	QCOMPARE(cVoxelExport::FindLayers(folder), oldSlices.mid(0, 2));
 
+	// only complete results are skipped when a sequence is continued
+	const QString meshFile = folder.filePath("mesh.ply");
+	QVERIFY(MeshFileSavePLY::IsComplete(meshFile));
+	for (int size : {int(QFileInfo(meshFile).size()) - 1, 300, 0})
+	{
+		QVERIFY(QFile::resize(meshFile, size));
+		QVERIFY(!MeshFileSavePLY::IsComplete(meshFile));
+	}
+	for (bool color : {false, true})
+	{
+		QList<MeshFileSave::enumMeshContentType> contents({MeshFileSave::MESH_CONTENT_GEOMETRY});
+		if (color) contents.append(MeshFileSave::MESH_CONTENT_COLOR);
+		const MeshFileSave::structSaveMeshConfig config(
+			MeshFileSave::MESH_FILE_TYPE_PLY, contents, MeshFileSave::MESH_BINARY);
+		cMeshExport meshExport(
+			8, 8, 8, CVector3(-1.2, -1.2, -1.2), CVector3(1.2, 1.2, 1.2), meshFile, 10, config);
+		meshExport.ProcessVolume();
+		QVERIFY(meshExport.IsCompleted());
+		QVERIFY(MeshFileSavePLY::IsComplete(meshFile));
+		QVERIFY(QFile::resize(meshFile, QFileInfo(meshFile).size() - 1));
+		QVERIFY(!MeshFileSavePLY::IsComplete(meshFile));
+	}
+
+	QVERIFY(folder.rmdir("layer_00002.png"));
+	for (const QString &name : cVoxelExport::FindLayers(folder))
+		folder.remove(name);
+	QVERIFY(exportSlices(3));
+	QVERIFY(cVoxelExport::IsComplete(folder, 3));
+	QVERIFY(!cVoxelExport::IsComplete(folder, 2));
+	QVERIFY(folder.remove("layer_00001.png"));
+	QVERIFY(!cVoxelExport::IsComplete(folder, 2)); // 00000 and 00002
+	writeOld({"layer_00001.png"});
+	QVERIFY(QFile::resize(folder.filePath("layer_00001.png"), 0));
+	QVERIFY(!cVoxelExport::IsComplete(folder, 3));
+
 	gPar->Set("opencl_enabled", openClEnabled);
 }
 

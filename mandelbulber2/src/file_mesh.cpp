@@ -209,3 +209,45 @@ bool MeshFileSavePLY::SavePLY()
 	}
 	return true;
 }
+
+bool MeshFileSavePLY::IsComplete(const QString &filename)
+{
+	QFile file(filename);
+	if (!file.open(QIODevice::ReadOnly) || file.readLine(100) != "ply\n") return false;
+
+	bool binary = false;
+	bool endOfHeader = false;
+	qint64 vertices = -1;
+	qint64 faces = -1;
+	qint64 vertexSize = 0;
+	while (!endOfHeader)
+	{
+		const QByteArray line = file.readLine(1000);
+		if (!line.endsWith('\n')) return false;
+		const QList<QByteArray> words = line.trimmed().split(' ');
+		if (words.first() == "end_header")
+			endOfHeader = true;
+		else if (words.first() == "format" && words.size() > 1)
+			binary = words[1].startsWith("binary");
+		else if (words.first() == "element" && words.size() > 2)
+			(words[1] == "vertex" ? vertices : faces) = words[2].toLongLong();
+		else if (words.first() == "property" && words.size() == 3)
+			vertexSize += words[1] == "double" ? 8 : 1;
+	}
+	if (vertices < 0 || faces < 0) return false;
+
+	// a face has the number of its corners (uchar) and three indices (int)
+	if (binary) return file.size() - file.pos() == vertices * vertexSize + faces * 13;
+
+	// one line for each vertex and each face
+	qint64 lines = 0;
+	char last = '\n';
+	while (!file.atEnd())
+	{
+		const QByteArray data = file.read(1 << 20);
+		if (data.isEmpty()) return false;
+		lines += data.count('\n');
+		last = data.back();
+	}
+	return last == '\n' && lines == vertices + faces;
+}

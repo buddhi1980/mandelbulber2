@@ -135,6 +135,8 @@ public:
 	bool SaveMesh() override;
 	QString getJobName() override { return tr("Saving %1").arg("PLY"); }
 	bool SavePLY();
+	// true when the size of the file is the one which its header describes
+	static bool IsComplete(const QString &filename);
 };
 
 #endif /* MANDELBULBER2_SRC_FILE_MESH_HPP_ */

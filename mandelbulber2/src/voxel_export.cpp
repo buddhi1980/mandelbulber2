@@ -41,6 +41,7 @@
 
 #include <memory>
 
+#include <QFileInfo>
 #include <QThread>
 #include <QVector>
 
@@ -311,12 +312,25 @@ QStringList cVoxelExport::FindLayers(const QDir &folder)
 	return folder.entryList({"layer_?????.png"}, QDir::Files, QDir::Name);
 }
 
+bool cVoxelExport::IsComplete(const QDir &folder, int numberOfLayers)
+{
+	const QStringList layers = FindLayers(folder);
+	if (numberOfLayers < 1 || layers.size() != numberOfLayers) return false;
+	for (int i = 0; i < numberOfLayers; i++)
+	{
+		if (layers[i] != QString("layer_%1.png").arg(i, 5, 10, QChar('0'))
+				|| QFileInfo(folder.filePath(layers[i])).size() == 0)
+			return false;
+	}
+	return true;
+}
+
 // Older slices stay untouched until all new ones are ready, because a stopped export would leave a
 // mixture of two different volumes in the folder
 bool cVoxelExport::PrepareFolder()
 {
 	finalFolder = folder;
-	if (FindLayers(folder).isEmpty()) return true;
+	if (!onlyCompleteSet && FindLayers(folder).isEmpty()) return true;
 	temporaryFolder.reset(new QTemporaryDir(folder.absoluteFilePath("unfinished_XXXXXX")));
 	if (!temporaryFolder->isValid())
 	{

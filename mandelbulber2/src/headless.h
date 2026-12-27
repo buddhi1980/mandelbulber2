@@ -78,11 +78,9 @@ public:
 	static void EraseLine();
 
 private:
-	// returns true when the file or folder has a complete result of an export
-	static bool IsVolumeExported(
-		const QString &voxelFormat, const QString &meshFileName, const QString &slicesFolder);
-	bool ExportVolume( // returns false when the export is not complete
-		const QString &voxelFormat, const QString &meshFileName, const QString &slicesFolder);
+	// returns false when the export is not complete
+	bool ExportVolume(const QString &voxelFormat, const QString &meshFileName,
+		const QString &slicesFolder, bool sequence = false);
 
 public slots:
 	void slotNetRender();
