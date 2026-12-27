@@ -101,7 +101,7 @@ public:
 	// compares two folders written by RenderAll. The two "before" renders of a scene give its
 	// noise, and the "after" render must stay within limits derived from that noise. Writes
 	// before, after and difference images and report.txt into the output folder; returns 0 when every
-	// scene passes, 1 when any fails, 2 when a folder is missing
+	// scene passes, 1 when any fails or none was compared, 2 when a folder is missing
 	static int Compare(
 		const QString &beforeFolder, const QString &afterFolder, const QString &outputFolder);
 

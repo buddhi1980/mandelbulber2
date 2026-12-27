@@ -285,23 +285,36 @@ double EdgeF1(const QImage &before, const QImage &after)
 	return 2.0 * precision * recall / (precision + recall);
 }
 
-double ShapeIoU(const QImage &before, const QImage &after)
+// ignoreFlicker: the first few different pixels of a tiny shape are not counted
+double ShapeIoU(const QImage &before, const QImage &after, bool ignoreFlicker)
 {
 	const std::vector<bool> a = CoverageMask(before);
 	const std::vector<bool> b = CoverageMask(after);
+	qint64 countA = 0;
+	qint64 countB = 0;
 	qint64 intersection = 0;
 	qint64 unionCount = 0;
 	for (size_t i = 0; i < a.size(); i++)
 	{
+		if (a[i]) countA++;
+		if (b[i]) countB++;
 		if (a[i] && b[i]) intersection++;
 		if (a[i] || b[i]) unionCount++;
 	}
 	// Both counts get a padding of half a percent of the image, so that a shape of a few pixels,
 	// whose edge pixels flicker with the sampling noise, doesn't swing the measure; for a shape of
-	// any size the padding hardly matters. The first few different pixels are not counted at all:
-	// formula__scator_power2_std_r covers only 14 pixels, and up to 12 of them flicker.
+	// any size the padding hardly matters.
 	const double padding = 0.005 * double(a.size());
-	const double ignored = regressionThresholds::ignoredShapeDifference * double(a.size());
+
+	// That is not enough for formula__scator_power2_std_r, which covers only 14 pixels, and up to 12
+	// of them flicker. A shape which is there in only one of the images is never flicker.
+	double ignored = 0.0;
+	if (ignoreFlicker && countA > 0 && countB > 0)
+	{
+		const double tiny = regressionThresholds::tinyShapeCoverage * double(a.size());
+		ignored = regressionThresholds::ignoredShapeDifference * double(a.size())
+							* std::max(0.0, 1.0 - double(unionCount) / tiny);
+	}
 	const double difference = std::max(0.0, double(unionCount - intersection) - ignored);
 	return 1.0 - difference / (double(unionCount) + padding);
 }
@@ -349,7 +362,8 @@ sImageMeasures Measure(const QImage &before, const QImage &after)
 	measures.ssim = Ssim(a, b);
 	measures.ssim4x = Ssim(a4, b4);
 	measures.edgeF1 = EdgeF1(a, b);
-	measures.shapeIoU = ShapeIoU(a, b);
+	measures.shapeIoU = ShapeIoU(a, b, true);
+	measures.shapeIoURaw = ShapeIoU(a, b, false);
 	return measures;
 }
 
@@ -375,7 +389,8 @@ sImageLimits Limits(const sImageMeasures &noise)
 	limits.minSsim = std::min(floorSsim, 1.0 - noiseMargin * (1.0 - noise.ssim));
 	limits.minSsim4x = std::min(floorSsim4x, 1.0 - noiseMargin * (1.0 - noise.ssim4x));
 	limits.minEdgeF1 = std::min(floorEdgeF1, 1.0 - noiseMargin * (1.0 - noise.edgeF1));
-	limits.minShapeIoU = std::min(floorShapeIoU, 1.0 - noiseMargin * (1.0 - noise.shapeIoU));
+	// from the raw noise: noise which is ignored would make the limit stricter
+	limits.minShapeIoU = std::min(floorShapeIoU, 1.0 - noiseMargin * (1.0 - noise.shapeIoURaw));
 	return limits;
 }
 
