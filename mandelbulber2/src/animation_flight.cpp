@@ -1145,10 +1145,10 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 			const ImageFileSave::enumImageFileType fileType =
 				ImageFileSave::enumImageFileType(params->Get<int>("flight_animation_image_type"));
 			listOfSavedFiles = SaveImage(filename, fileType, image, gMainInterface->mainWindow);
-			if (!AreFilesSaved(listOfSavedFiles)) renderedFramesSaved = false;
 
 			renderedFramesCount++;
 			alreadyRenderedFrames[index] = true;
+			if (!AreFilesSaved(listOfSavedFiles)) renderedFramesSaved = false;
 
 			// qDebug() << "Finished rendering frame" << index;
 

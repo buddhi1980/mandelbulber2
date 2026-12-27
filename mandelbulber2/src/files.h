@@ -53,6 +53,9 @@ std::string removeFileExtension(const std::string &filename);
 void BufferNormalize16(sRGB16 *buffer, unsigned int size);
 // void SaveAllImageLayers(const char *filename, cImage *image);
 
+// files saved by the last call of SaveImage() in the same thread
+QStringList LastSavedFiles();
+
 // SaveImage() returns list of saved files
 QStringList SaveImage(QString filename, ImageFileSave::enumImageFileType fileType,
 	std::shared_ptr<cImage> image, QObject *updateReceiver = nullptr);

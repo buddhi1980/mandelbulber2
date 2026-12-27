@@ -1185,8 +1185,7 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 				// lose the images that were still being saved when the process terminated.
 				const ImageFileSave::enumImageFileType fileType =
 					ImageFileSave::enumImageFileType(params->Get<int>("keyframe_animation_image_type"));
-				if (!AreFilesSaved(SaveImage(filename, fileType, image, nullptr)))
-					renderedFramesSaved = false;
+				SaveImage(filename, fileType, image, nullptr);
 			}
 			else
 			{
@@ -1214,6 +1213,8 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 
 			renderedFramesCount++;
 			alreadyRenderedFrames[frameIndex] = true;
+			// with GUI the frames are saved by another thread
+			if (systemData.noGui && !AreFilesSaved(LastSavedFiles())) renderedFramesSaved = false;
 
 			// qDebug() << "Finished rendering frame" << frameIndex;
 
