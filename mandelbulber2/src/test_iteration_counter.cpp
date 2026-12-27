@@ -171,8 +171,14 @@ void Test::iterationCounterHistogram() const
 	// the limit of the object is much lower than N, which is the size of the histogram
 	const int maxiter = 5;
 	cStatistics statistics;
-	renderForStatistics([maxiter](cParameterContainer *par)
-		{ par->Set("node_0001_formula_maxiter", maxiter); }, &statistics);
+	renderForStatistics(
+		[maxiter](cParameterContainer *par)
+		{
+			par->Set("node_0001_formula_maxiter", maxiter);
+			// the rays end at a point which doesn't escape
+			par->Set("iteration_threshold_mode", true);
+		},
+		&statistics);
 	const cHistogram &histogram = statistics.histogramIterations;
 	QVERIFY(histogram.GetSize() > maxiter + 1);
 	QVERIFY(histogram.GetHist(maxiter) > 0);
