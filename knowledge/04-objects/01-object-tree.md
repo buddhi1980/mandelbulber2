@@ -255,8 +255,12 @@ Highlights (verified in code):
   preview** table (iteration number -> formula icon, generated with the real
   `cHybridFractalSequences` logic).
 - **Viewport preview**: the rendered image widget overlays primitive wireframes (`wireFrameShape`,
-  24 segments per circle) and object origin crosses for the selected node; a single-shot
-  `autoRefreshTimer` (period `auto_refresh_period`) re-renders the preview when object parameters
+  24 segments per circle) and object origin crosses for the selected node; light nodes get no
+  generic gizmo (the per-light markers from `DisplayAllLights` already include their own wireframe
+  and cross, so `DisplayAllPrimitives` skips `enumNodeType::light`). The checkbox state is persisted
+  (`show_wireframe_lights`, `paramApp`) and re-applied to the `RenderedImage` in
+  `cObjectsTreeWidget::AssignSpecialWidgets`, so the overlay is active right after startup;
+  a single-shot `autoRefreshTimer` (period `auto_refresh_period`) re-renders the preview when object parameters
   change; the mouse-click function combo lists tree objects (built from `GetListOfNodes`), and
   the chosen node can be dragged directly in the viewport (`clickPlaceObject` →
   [Navigation: dragging objects](../07-camera/02-navigation.md#dragging-objects-primitives-and-lights-with-the-mouse)).
