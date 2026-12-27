@@ -76,8 +76,9 @@ void RenderWindow::slotResizedScrolledAreaImage(int width, int height) const
 			gMainInterface->mainImage->CreatePreview(scale, width, height, gMainInterface->renderedImage);
 			gMainInterface->mainImage->UpdatePreview();
 
-			// preview size is in physical pixels, widget size is in logical pixels
-			double dpiScale = devicePixelRatioF();
+			// preview size is in physical pixels, widget size is in logical pixels; the detached image
+			// window can be on another screen than the main window
+			double dpiScale = gMainInterface->renderedImage->devicePixelRatioF();
 			gMainInterface->renderedImage->setMinimumSize(
 				gMainInterface->mainImage->GetPreviewWidth() / dpiScale,
 				gMainInterface->mainImage->GetPreviewHeight() / dpiScale);
@@ -98,7 +99,7 @@ void RenderWindow::slotChangedComboImageScale(int index) const
 			scale, areaWidth, areaHeight, gMainInterface->renderedImage);
 		gMainInterface->mainImage->UpdatePreview();
 
-		double dpiScale = devicePixelRatioF();
+		double dpiScale = gMainInterface->renderedImage->devicePixelRatioF();
 		gMainInterface->renderedImage->setMinimumSize(
 			gMainInterface->mainImage->GetPreviewWidth() / dpiScale,
 			gMainInterface->mainImage->GetPreviewHeight() / dpiScale);
