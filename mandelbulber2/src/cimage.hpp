@@ -460,7 +460,7 @@ private:
 	quint64 previewWidth;
 	quint64 previewHeight;
 	double previewScale;
-	double dpiScale;
+	double dpiScale = 1.0; // images without a widget keep this value
 	int previewVisibleWidth;
 	int previewVisibleHeight;
 	bool isMainImage;
