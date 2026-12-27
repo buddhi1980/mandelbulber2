@@ -147,7 +147,9 @@ void MeshFileSavePLY::SavePLY()
 		if (isBinary)
 		{
 			oB.writeRawData(reinterpret_cast<char *>(&meshData.vertices->at(i * 3)), sizeof(double) * 3);
-			oB.writeRawData(reinterpret_cast<char *>(&meshData.colorIndices->at(i)), sizeof(double) * 1);
+			// the same value as in the text format
+			double colorIndex = meshData.colorIndices->at(i).R;
+			oB.writeRawData(reinterpret_cast<char *>(&colorIndex), sizeof(double) * 1);
 			oB.writeRawData(reinterpret_cast<char *>(&alpha), sizeof(double) * 1);
 		}
 		else
@@ -191,7 +193,7 @@ void MeshFileSavePLY::SavePLY()
 		else
 		{
 			oT << QString("%1 %2 %3 %4\n")
-							.arg(polygonSize)
+							.arg(int(polygonSize))
 							.arg(meshData.polygons->at(i + 2))
 							.arg(meshData.polygons->at(i + 1))
 							.arg(meshData.polygons->at(i + 0))
