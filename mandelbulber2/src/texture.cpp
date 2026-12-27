@@ -79,7 +79,12 @@ cTexture::cTexture(
 		if (httpProvider.IsUrl()) filename = httpProvider.cacheAndGetFilename();
 	}
 
-	if (cTexture *textureFromCache = gTextureCache->GetTexture(filename))
+	// The key is taken before the file is read, so a change during loading is noticed the next time.
+	// NetRender changes the time of its files whenever they are used, although the content is the
+	// same
+	const bool isFromNetRender = gNetRender->IsClient() && useNetRender;
+	const QString cacheKey = isFromNetRender ? filename : cTextureCache::Key(filename);
+	if (cTexture *textureFromCache = gTextureCache->GetTexture(cacheKey))
 	{
 		*this = *textureFromCache;
 	}
@@ -145,7 +150,7 @@ cTexture::cTexture(
 
 			ComputeHDRBItmap();
 
-			gTextureCache->AddToCache(this);
+			gTextureCache->AddToCache(cacheKey, this);
 		}
 		else
 		{

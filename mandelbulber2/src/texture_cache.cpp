@@ -34,6 +34,9 @@
 
 #include "texture_cache.h"
 
+#include <QDateTime>
+#include <QFileInfo>
+
 #include "texture.hpp"
 
 std::shared_ptr<cTextureCache> gTextureCache;
@@ -58,26 +61,34 @@ void cTextureCache::setMaxSize(size_t _maxSizeKB)
 	mutex.unlock();
 }
 
-void cTextureCache::AddToCache(cTexture *tex)
+QString cTextureCache::Key(const QString &fileName)
+{
+	const QFileInfo file(fileName);
+	return QString("%1|%2|%3")
+		.arg(file.lastModified().toMSecsSinceEpoch())
+		.arg(file.size())
+		.arg(fileName);
+}
+
+void cTextureCache::AddToCache(const QString &key, cTexture *tex)
 {
 	mutex.lock();
-	QString filename = tex->GetFileName();
-	if (!cache.contains(filename))
+	if (!cache.contains(key))
 	{
 		cTexture *textureCopy = new cTexture(*tex);
 
 		int cost = int(tex->GetMemorySize() / 1024);
-		cache.insert(filename, textureCopy, cost);
+		cache.insert(key, textureCopy, cost);
 	}
 	mutex.unlock();
 }
 
-cTexture *cTextureCache::GetTexture(const QString &requestedFileName)
+cTexture *cTextureCache::GetTexture(const QString &key)
 {
 	mutex.lock();
-	if (cache.contains(requestedFileName))
+	if (cache.contains(key))
 	{
-		cTexture *outTexture = cache[requestedFileName];
+		cTexture *outTexture = cache[key];
 		mutex.unlock();
 		return outTexture;
 	}

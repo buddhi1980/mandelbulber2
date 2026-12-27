@@ -1462,6 +1462,14 @@ void Test::textureBlend() const
 		}
 	}
 
+	// a file which has been replaced is loaded again
+	QImage replacement(8, 8, QImage::Format_RGB888);
+	replacement.fill(colors[1]);
+	QVERIFY(replacement.save(firstName));
+	const cTexture replaced(pattern, cTexture::useMipmaps, 0, true, false);
+	QCOMPARE(replaced.Width(), 8);
+	QCOMPARE(replaced.FastPixel(1, 1).B, second.FastPixel(1, 1).B);
+
 	// the same image (a texture which is not animated) is not changed
 	cTexture same = first;
 	same.Blend(first, 0.5f, cTexture::useMipmaps);
