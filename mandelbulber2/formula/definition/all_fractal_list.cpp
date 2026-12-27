@@ -167,6 +167,9 @@ void DefineFractalList(QList<cAbstractFractal *> *fractals)
 	fractals->append(new cFractalXenodreambuieV2());
 	fractals->append(new cFractalXenodreambuieV3());
 
+	// new formulas of 2.36
+	fractals->append(new cFractalPlatonicBulb());
+
 	// ----- Linear -------
 
 	// Abox formulas

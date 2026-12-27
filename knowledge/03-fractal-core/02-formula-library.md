@@ -186,6 +186,12 @@ plus 159 standalone transforms, 47 dIFS transforms, 14 dIFS fractals, 5 testing 
 | JosLeys-Kleinian | jos_kleinian | josKleinian | 10 | analyticDE.tweak005/offset1 |
 | Buffalo | buffalo | logarithmic | 10 | preabs x/y/z flags |
 
+### New formulas of 2.36 (IDs 300 and up)
+
+| Formula | internal name | DE function | Bailout | Controls |
+| --- | --- | --- | --- | --- |
+| Platonic Bulb | platonic_bulb | Logarithmic | 10 | solid, power, sign, rotation |
+
 ## The classic Mandelbulb math
 
 The Mandelbulb generalizes `z ← z² + c` to 3D **spherical coordinates**. For `power` n and

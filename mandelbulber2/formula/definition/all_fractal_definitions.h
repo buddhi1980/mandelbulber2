@@ -477,4 +477,7 @@ FRACTAL_CLASS(cFractalXenodreambuie)
 FRACTAL_CLASS(cFractalXenodreambuieV2)
 FRACTAL_CLASS(cFractalXenodreambuieV3)
 
+// new formulas of 2.36
+FRACTAL_CLASS(cFractalPlatonicBulb)
+
 #endif /* MANDELBULBER2_FORMULA_DEFINITION_ALL_FRACTAL_DEFINITIONS_H_ */

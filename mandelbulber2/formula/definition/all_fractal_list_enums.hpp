@@ -353,6 +353,9 @@ enum enumFractalFormula
 
 	mandelbulbEye = 800,
 
+	// 2.36, new formulas
+	platonicBulb = 300,
+
 	transfAddConstant = 1001,
 	transfRotation = 1002,
 	transfScale = 1003,
