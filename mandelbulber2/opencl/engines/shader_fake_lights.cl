@@ -98,7 +98,14 @@ float3 FakeLightsShader(__constant sClInConstants *consts, sShaderInputDataCl *i
 		fakeLightNormal.y = r - ry;
 		fakeLightNormal.z = r - rz;
 
-		fakeLightNormal = normalize(fakeLightNormal);
+		// The components can be up to 1e30. Their squares don't fit into a float, so they are scaled
+		// first. Without any difference there is no direction and no light.
+		float maxComponent =
+			max(fabs(fakeLightNormal.x), max(fabs(fakeLightNormal.y), fabs(fakeLightNormal.z)));
+		if (maxComponent > 0.0f)
+			fakeLightNormal = normalize(fakeLightNormal / maxComponent);
+		else
+			fakeLight = 0.0f;
 
 		float fakeLight2 = fakeLight * dot(shadingNormal, fakeLightNormal);
 		if (fakeLight2 < 0.0f) fakeLight2 = 0.0f;
