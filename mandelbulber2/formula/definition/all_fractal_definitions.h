@@ -494,5 +494,6 @@ FRACTAL_CLASS(cFractalSpherePacking)
 FRACTAL_CLASS(cFractalHornedSphere)
 FRACTAL_CLASS(cFractalCoilOfCoils)
 FRACTAL_CLASS(cFractalLayeredCube)
+FRACTAL_CLASS(cFractalTwindragonSolid)
 
 #endif /* MANDELBULBER2_FORMULA_DEFINITION_ALL_FRACTAL_DEFINITIONS_H_ */

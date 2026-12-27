@@ -370,6 +370,7 @@ enum enumFractalFormula
 	hornedSphere = 313,
 	coilOfCoils = 314,
 	layeredCube = 315,
+	twindragonSolid = 316,
 
 	transfAddConstant = 1001,
 	transfRotation = 1002,

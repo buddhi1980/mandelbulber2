@@ -206,6 +206,7 @@ plus 159 standalone transforms, 47 dIFS transforms, 14 dIFS fractals, 5 testing 
 | Horned Sphere | horned_sphere | CustomDE | 100 | depth, thickness |
 | Coil of Coils | coil_of_coils | CustomDE | 100 | turns per level, radii |
 | Layered Cube | layered_cube | CustomDE | 100 | depth, layer rule |
+| Twindragon Solid | twindragon_solid | CustomDE | 100 | depth |
 
 ## The classic Mandelbulb math
 
