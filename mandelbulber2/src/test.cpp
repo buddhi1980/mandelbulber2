@@ -293,6 +293,9 @@ void Test::renderExamples() const
 
 void Test::exportCameraPath() const
 {
+	void TestOverlayProjection(); // position of lights and paths in the image, in test_overlay_projection.cpp
+	TestOverlayProjection();
+
 	// the exported camera path has one row per animation frame with the camera interpolated
 	// the same way as for rendering (issue #575)
 	std::shared_ptr<cParameterContainer> testPar(new cParameterContainer);

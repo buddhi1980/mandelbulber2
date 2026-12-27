@@ -36,6 +36,8 @@
 
 #include "projection_3d.hpp"
 
+#include <cmath>
+
 #include "common_math.h"
 
 CVector3 CalculateViewVector(CVector2<double> normalizedPoint, double fov,
@@ -88,53 +90,76 @@ CVector3 CalculateViewVector(CVector2<double> normalizedPoint, double fov,
 	return viewVector;
 }
 
+CRotationMatrix CalcInvViewMatrix(const CVector3 &rotation, double sweetSpotHAngle,
+	double sweetSpotVAngle, bool legacyCoordinateSystem)
+{
+	CRotationMatrix mRot;
+	mRot.SetRotation(rotation);
+	mRot.RotateZ(-sweetSpotHAngle);
+	mRot.RotateX(sweetSpotVAngle);
+
+	CMatrix33 matrix = mRot.Transpose().GetMatrix();
+	if (legacyCoordinateSystem)
+	{
+		// the image is upside down
+		matrix.m31 = -matrix.m31;
+		matrix.m32 = -matrix.m32;
+		matrix.m33 = -matrix.m33;
+	}
+	return CRotationMatrix(matrix);
+}
+
+// Inversion of CalculateViewVector(), z of the result is the distance from the camera. The
+// three-point and the cut fisheye perspective can't show a point behind the camera. The result is
+// then the opposite direction and a negative distance.
 CVector3 InvProjection3D(const CVector3 &point, const CVector3 &camera,
 	const CRotationMatrix &mRotInv, params::enumPerspectiveType perspectiveType, double fov,
 	double imgWidth, double imgHeight)
 {
-	CVector3 screenPoint;
-	CVector3 baseZ(0.0, 1.0, 0.0);
-
 	double aspectRatio = imgWidth / imgHeight;
 	if (perspectiveType == params::perspEquirectangular) aspectRatio = 2.0;
 
-	CVector3 viewVector = point - camera;
-	viewVector = mRotInv.RotateVector(viewVector);
+	CVector3 viewVector = mRotInv.RotateVector(point - camera);
 
-	double x, y, z;
-	if (perspectiveType == params::perspFishEye)
+	double x = 0.0;
+	double y = 0.0;
+	double z = viewVector.Length();
+	if (viewVector.y < 0.0
+			&& (perspectiveType == params::perspThreePoint || perspectiveType == params::perspFishEyeCut))
 	{
-		z = viewVector.Length();
-		if (viewVector.y < 0) z = -z;
-		viewVector.Normalize();
-		double r = sqrt(viewVector.x * viewVector.x + viewVector.z * viewVector.z);
-
-		double r2 = asin(r) * 2.0;
-
-		// TODO: to check if multiplying by 2.0 is correct
-		if (perspectiveType == params::perspEquirectangular) r2 *= 2.0;
-
-		x = (viewVector.x / fov) * r2 / r / 2.0;
-		y = (viewVector.z / fov) * r2 / r / 2.0;
+		viewVector *= -1.0;
+		z = -z;
 	}
-	else
+
+	switch (perspectiveType)
 	{
-		double length = viewVector.Length();
-
-		viewVector.x /= viewVector.y;
-		viewVector.z /= viewVector.y;
-
-		x = viewVector.x / fov;
-		y = viewVector.z / fov;
-		z = length; // * sign(viewVector.y);
-
-		if (viewVector.y < 0) z = -z;
+		case params::perspThreePoint:
+		{
+			x = viewVector.x / viewVector.y / fov;
+			y = viewVector.z / viewVector.y / fov;
+			break;
+		}
+		case params::perspFishEye:
+		case params::perspFishEyeCut:
+		{
+			const double r = std::hypot(viewVector.x, viewVector.z);
+			const double angle = atan2(r, viewVector.y);
+			if (r > 0.0)
+			{
+				x = viewVector.x / r * angle / fov;
+				y = viewVector.z / r * angle / fov;
+			}
+			break;
+		}
+		case params::perspEquirectangular:
+		{
+			x = 2.0 * atan2(viewVector.x, viewVector.y) / fov;
+			y = 2.0 * atan2(viewVector.z, std::hypot(viewVector.x, viewVector.y)) / fov;
+			break;
+		}
 	}
-	screenPoint.x = (x / aspectRatio + 0.5) * imgWidth;
-	screenPoint.y = (-y + 0.5) * imgHeight;
-	screenPoint.z = z;
 
-	return screenPoint;
+	return CVector3((x / aspectRatio + 0.5) * imgWidth, (-y + 0.5) * imgHeight, z);
 }
 
 double CalcFOV(double fovDeegres, params::enumPerspectiveType perspType)

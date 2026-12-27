@@ -1104,11 +1104,9 @@ void cManipulations::LightDragLeftButton(
 		lightPosition = mouseDragData.startCamera + deltaPositionRotated;
 	}
 
-	CRotationMatrix mRotInv;
-	CVector3 rotation = cameraTarget.GetRotation();
-	mRotInv.RotateY(-rotation.z);
-	mRotInv.RotateX(-rotation.y);
-	mRotInv.RotateZ(-rotation.x);
+	const CVector3 rotation = cameraTarget.GetRotation();
+	const CRotationMatrix mRotInv = CalcInvViewMatrix(rotation, dragTempData.sweetSpotHAngle,
+		dragTempData.sweetSpotVAngle, dragTempData.legacyCoordinateSystem);
 
 	CVector3 lightScreenPosition = InvProjection3D(lightPosition, mouseDragData.startCamera, mRotInv,
 		dragTempData.perspType, dragTempData.fov, image->GetPreviewWidth(), image->GetPreviewHeight());
@@ -1116,6 +1114,8 @@ void cManipulations::LightDragLeftButton(
 
 	CRotationMatrix mRot;
 	mRot.SetRotation(rotation);
+	mRot.RotateZ(-dragTempData.sweetSpotHAngle);
+	mRot.RotateX(dragTempData.sweetSpotVAngle);
 
 	CVector2<double> normalizedPoint;
 	normalizedPoint.x =
@@ -1129,9 +1129,12 @@ void cManipulations::LightDragLeftButton(
 	CVector3 newLightPosition;
 	if (relativePosition)
 	{
-		// without rotation
-		CVector3 viewVectorTemp = CalculateViewVector(
-			normalizedPoint, dragTempData.fov, dragTempData.perspType, CRotationMatrix());
+		// without rotation of the camera
+		CRotationMatrix mRotSweetSpot;
+		mRotSweetSpot.RotateZ(-dragTempData.sweetSpotHAngle);
+		mRotSweetSpot.RotateX(dragTempData.sweetSpotVAngle);
+		CVector3 viewVectorTemp =
+			CalculateViewVector(normalizedPoint, dragTempData.fov, dragTempData.perspType, mRotSweetSpot);
 		CVector3 point2 = viewVectorTemp * lightScreenPosition.z;
 		newLightPosition = CVector3(point2.x, point2.z, point2.y);
 	}
@@ -1172,11 +1175,9 @@ void cManipulations::ObjectDragLeftButton(const sMouseDragTempData &dragTempData
 
 	CVector3 primitivePosition = mouseDragData.objectStartPosition;
 
-	CRotationMatrix mRotInv;
-	CVector3 rotation = cameraTarget.GetRotation();
-	mRotInv.RotateY(-rotation.z);
-	mRotInv.RotateX(-rotation.y);
-	mRotInv.RotateZ(-rotation.x);
+	const CVector3 rotation = cameraTarget.GetRotation();
+	const CRotationMatrix mRotInv = CalcInvViewMatrix(rotation, dragTempData.sweetSpotHAngle,
+		dragTempData.sweetSpotVAngle, dragTempData.legacyCoordinateSystem);
 
 	CVector3 primitiveScreenPosition =
 		InvProjection3D(primitivePosition, mouseDragData.startCamera, mRotInv, dragTempData.perspType,
@@ -1185,6 +1186,8 @@ void cManipulations::ObjectDragLeftButton(const sMouseDragTempData &dragTempData
 
 	CRotationMatrix mRot;
 	mRot.SetRotation(rotation);
+	mRot.RotateZ(-dragTempData.sweetSpotHAngle);
+	mRot.RotateX(dragTempData.sweetSpotVAngle);
 
 	CVector2<double> normalizedPoint;
 	normalizedPoint.x =
