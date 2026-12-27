@@ -42,6 +42,7 @@
 #include "src/error_message.hpp"
 #include "src/initparameters.hpp"
 #include "src/interface.hpp"
+#include "src/volume_limits.hpp"
 #include "src/voxel_export.hpp"
 #include "src/write_log.hpp"
 
@@ -68,6 +69,13 @@ void cVoxelExportDialog::on_pushButton_start_render_layers_clicked()
 	if (!slicerBusy)
 	{
 		SynchronizeInterfaceWindow(this, gPar, qInterface::read);
+		const QString limitsError = VolumeLimitsError(gPar, false);
+		if (!limitsError.isEmpty())
+		{
+			cErrorMessage::showMessage(limitsError, cErrorMessage::errorMessage);
+			return;
+		}
+
 		CVector3 limitMin;
 		CVector3 limitMax;
 		if (gPar->Get<bool>("voxel_custom_limit_enabled"))

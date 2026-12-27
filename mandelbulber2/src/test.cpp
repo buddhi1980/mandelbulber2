@@ -1301,6 +1301,9 @@ void Test::animatedFileName() const
 	// a sequence which doesn't exist keeps the frame number
 	QCOMPARE(AnimatedFileName(folder + QDir::separator() + "none%%.png", 7),
 		folder + QDir::separator() + "none07.png");
+
+	void TestVolumeLimits(); // in test_volume_limits.cpp
+	TestVolumeLimits();
 }
 
 void Test::numberLocale() const
