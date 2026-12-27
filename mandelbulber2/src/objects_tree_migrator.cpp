@@ -133,6 +133,22 @@ void cObjectsTreeMigrator::removeMove(const QString &oldContainer, const QString
 }
 
 /**
+ * Journal helper: drops only the destinations in the given container.
+ */
+void cObjectsTreeMigrator::removeMoveToContainer(
+	const QString &oldContainer, const QString &oldName, const QString &targetContainer)
+{
+	for (sParamMove &move : paramMoves)
+	{
+		if (move.oldContainerName != oldContainer || move.oldParameterName != oldName) continue;
+		for (int i = move.targets.size() - 1; i >= 0; i--)
+		{
+			if (move.targets.at(i).containerName == targetContainer) move.targets.removeAt(i);
+		}
+	}
+}
+
+/**
  * Journal helper: node_XXXX_* parameters all live in the "main" container.
  */
 sAnimTarget cObjectsTreeMigrator::nodeTarget(
@@ -1242,8 +1258,33 @@ void cObjectsTreeMigrator::MigrateToObjectsTree(std::shared_ptr<cParameterContai
 		}
 	}
 
+	// Without hybrid and boolean mode only the first slot was rendered, with the global transform.
+	// Transforms stored in the other slots must not be replaced by the global ones.
+	struct sSlotParameter
+	{
+		int slot;
+		QString name;
+		cOneParameter parameter;
+	};
+	QList<sSlotParameter> unusedTransforms;
+	if (!hybridMode && !booleanMode)
+	{
+		for (int i = 1; i < fract->size(); i++)
+		{
+			for (const char *name :
+				{"formula_position", "formula_rotation", "formula_repeat", "formula_material_id"})
+			{
+				if (fract->at(i)->IfExists(name) && !fract->at(i)->isDefaultValue(name))
+					unusedTransforms.append({i, name, fract->at(i)->GetAsOneParameter(name)});
+			}
+		}
+	}
+
 	// Migrate legacy flat fractal params to the new fractal-based structure
 	MigrateLegacyParamsToFractal(par, fract);
+
+	for (const sSlotParameter &transform : unusedTransforms)
+		fract->at(transform.slot)->SetFromOneParameter(transform.name, transform.parameter);
 
 	// The old engine used repeat_from only in hybrid mode, so convert it only when a hybrid
 	// sequence will actually be built (boolean mode combined with hybrid shares the same path)
@@ -1770,6 +1811,10 @@ void cObjectsTreeMigrator::MigrateToObjectsTree(std::shared_ptr<cParameterContai
 			// the enable flag of these slots was ignored, so its animation must not enable the node
 			removeMove("main", QString("fractal_enable_%1").arg(objectId));
 			removeMove(QString("fractal%1").arg(objectId - 1), "fractal_enable");
+			// neither the animation of the global transform
+			for (const char *name :
+				{"fractal_position", "fractal_rotation", "repeat", "formula_material_id"})
+				removeMoveToContainer("main", name, QString("fractal%1").arg(objectId - 1));
 			unusedNodePrefixes.append(NodePrefix(nodeId));
 		}
 	}

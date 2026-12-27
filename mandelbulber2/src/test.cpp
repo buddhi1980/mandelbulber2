@@ -827,6 +827,8 @@ void Test::migrateUnusedFormulaSlots() const
 		"formula_1 2;\n"
 		"formula_2 8;\n"
 		"formula_3 10;\n"
+		"fractal_position 9 8 7;\n"
+		"fractal_rotation 10 20 30;\n"
 		"formula_position_2 1 2 3;\n"
 		"fractal_enable_2 false;\n"
 		"primitive_box_1_enabled true;\n"
@@ -851,7 +853,10 @@ void Test::migrateUnusedFormulaSlots() const
 	QVERIFY(testPar->Get<bool>(nodeName(1, "enabled")));
 	QVERIFY(!testPar->Get<bool>(nodeName(2, "enabled")));
 	QVERIFY(!testPar->Get<bool>(nodeName(3, "enabled")));
+	// the global transform belongs to the used formula, a transform stored in an unused slot stays
+	QCOMPARE(testPar->Get<CVector3>(nodeName(1, "position")).z, 7.0);
 	QCOMPARE(testPar->Get<CVector3>(nodeName(2, "position")).z, 3.0);
+	QCOMPARE(testPar->Get<CVector3>(nodeName(1, "rotation")).z, 30.0);
 	QCOMPARE(testParFractal->at(1)->Get<double>("power"), 5.0);
 
 	// only the first formula and the primitive are rendered
@@ -881,10 +886,12 @@ void Test::migrateUnusedFormulaSlots() const
 							"formula_1 2;\n"
 							"formula_2 8;\n"
 							"formula_maxiter_2 5;\n"
+							"formula_position_2 1 2 3;\n"
 							"[keyframes]\n"
-							"frame;framesPerKeyframe;%1\n"
-							"0;10;%2\n"
-							"1;10;%2\n")
+							"frame;framesPerKeyframe;%1;main_fractal_position_x;"
+							"main_fractal_position_y;main_fractal_position_z\n"
+							"0;10;%2;9;8;7\n"
+							"1;10;%2;9;8;7\n")
 				.arg(columns)
 				.arg(nIsFirst ? "100;7" : "7;100"));
 		QVERIFY(animated.Decode(testPar, testParFractal, animFrames, keyframes));
@@ -895,8 +902,10 @@ void Test::migrateUnusedFormulaSlots() const
 		{
 			const QString prefix = QString("node_%1_").arg(nodeId, 4, 10, QChar('0'));
 			const QStringList definition = testPar->Get<QString>(prefix + "definition").split(',');
-			if (definition.at(2).toInt() == int(enumNodeType::fractal))
-				QCOMPARE(testPar->Get<int>(prefix + "formula_maxiter"), definition.at(4) == "1" ? 100 : 5);
+			if (definition.at(2).toInt() != int(enumNodeType::fractal)) continue;
+			const bool isUsed = definition.at(4) == "1";
+			QCOMPARE(testPar->Get<int>(prefix + "formula_maxiter"), isUsed ? 100 : 5);
+			QCOMPARE(testPar->Get<CVector3>(prefix + "position").z, isUsed ? 7.0 : 3.0);
 		}
 	}
 }
