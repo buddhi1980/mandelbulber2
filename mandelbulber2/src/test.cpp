@@ -1229,6 +1229,33 @@ void Test::regressionScenes() const
 	}
 }
 
+void Test::regressionShapeComparison() const
+{
+	// tiny shapes may flicker, but a changed outline of a bigger shape has to be found
+	const auto shape = [](int width, int height)
+	{
+		QImage image(160, 120, QImage::Format_RGBA8888);
+		image.fill(Qt::transparent);
+		for (int y = 0; y < height; y++)
+			for (int x = 0; x < width; x++)
+				image.setPixelColor(40 + x, 30 + y, Qt::white);
+		return image;
+	};
+	const auto shapeFails = [&shape](const QSize &before, const QSize &after)
+	{
+		const QImage beforeImage = shape(before.width(), before.height());
+		const sImageLimits limits =
+			imageComparison::Limits(imageComparison::Measure(beforeImage, beforeImage));
+		const QStringList failures = imageComparison::Failures(
+			imageComparison::Measure(beforeImage, shape(after.width(), after.height())), limits);
+		return !failures.filter("shapeIoU").isEmpty();
+	};
+	QVERIFY(!shapeFails(QSize(7, 2), QSize(2, 1))); // 14 and 2 pixels
+	QVERIFY(!shapeFails(QSize(60, 50), QSize(60, 50)));
+	QVERIFY(shapeFails(QSize(60, 50), QSize(60, 47)));
+	QVERIFY(shapeFails(QSize(10, 10), QSize(5, 10)));
+}
+
 void Test::netRenderCacheCleanup() const
 {
 	// NetRender cache files not used for more than one hour are deleted (issue #766)

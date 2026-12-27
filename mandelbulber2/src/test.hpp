@@ -97,6 +97,7 @@ private slots:
 	void animatedTextureFrames() const;
 	void textureBlend() const;
 	void schedulerLineNumberBounds() const;
+	void regressionShapeComparison() const;
 	void colorGradientFromString() const;
 };
 

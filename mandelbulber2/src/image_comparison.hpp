@@ -109,6 +109,9 @@ constexpr double floorSsim4x = 0.99;
 constexpr double floorEdgeF1 = 0.94;
 constexpr double floorShapeIoU = 0.96;
 
+// share of the image whose coverage may differ without lowering the shape IoU; 19 pixels at 160x120
+constexpr double ignoredShapeDifference = 0.001;
+
 // validity of a single image
 constexpr double minLumaStdDev = 2.0;		 // of 255; a flat image is below this
 constexpr double minEdgeDensity = 0.001; // a render without any structure is below this

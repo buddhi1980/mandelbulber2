@@ -298,9 +298,12 @@ double ShapeIoU(const QImage &before, const QImage &after)
 	}
 	// Both counts get a padding of half a percent of the image, so that a shape of a few pixels,
 	// whose edge pixels flicker with the sampling noise, doesn't swing the measure; for a shape of
-	// any size the padding hardly matters.
+	// any size the padding hardly matters. The first few different pixels are not counted at all:
+	// formula__scator_power2_std_r covers only 14 pixels, and up to 12 of them flicker.
 	const double padding = 0.005 * double(a.size());
-	return (double(intersection) + padding) / (double(unionCount) + padding);
+	const double ignored = regressionThresholds::ignoredShapeDifference * double(a.size());
+	const double difference = std::max(0.0, double(unionCount - intersection) - ignored);
+	return 1.0 - difference / (double(unionCount) + padding);
 }
 
 QString Number(double value, int decimals)
