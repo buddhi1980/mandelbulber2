@@ -504,6 +504,9 @@ void Test::netRenderFileNameTraversal() const
 
 void Test::customFormulaDistanceEstimation() const
 {
+#ifndef USE_OPENCL
+	QSKIP("Custom formulas need OpenCL.");
+#endif
 	// every custom formula has its own distance estimation (issue #794)
 	std::shared_ptr<cParameterContainer> par(new cParameterContainer());
 	par->SetContainerName("main");
@@ -553,6 +556,17 @@ void Test::customFormulaDistanceEstimation() const
 	createSequences(&commonSequences);
 	QCOMPARE(int(commonSequences.GetSequence(1)->DEType), int(fractal::analyticDEType));
 	QCOMPARE(int(commonSequences.GetSequence(1)->DEFunctionType), int(fractal::linearDEFunction));
+
+	// numbers from a damaged settings file stay in the range of the known values
+	for (int wrong : {-1, 99})
+	{
+		parFractal->at(1)->Set("custom_formula_DE_type", wrong);
+		parFractal->at(1)->Set("custom_formula_DE_function", wrong);
+		const int type = parFractal->at(1)->Get<int>("custom_formula_DE_type");
+		const int function = parFractal->at(1)->Get<int>("custom_formula_DE_function");
+		QVERIFY(type == fractal::analyticDEType || type == fractal::deltaDEType);
+		QVERIFY(function >= fractal::preferredDEFunction && function <= fractal::numberOfDEFunctions);
+	}
 }
 
 void Test::testFlightWrapper() const
