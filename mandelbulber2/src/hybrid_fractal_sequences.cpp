@@ -272,10 +272,10 @@ void cHybridFractalSequences::CollectSequenceData(
 		}
 
 		fractal::enumDEFunctionType deFunctionType = fractalObject->getDeFunctionType();
-		if (formula == fractal::custom)
+		if (formula == fractal::custom && !isHybrid)
 		{
 			// the DE function of a custom formula is only known when it is selected in the settings
-			// (issue #1193)
+			// (issue #1193), in a hybrid the selection doesn't tell which formula it belongs to
 			const auto selectedDEFunction =
 				fractal::enumDEFunctionType(generalPar->Get<int>("delta_DE_function"));
 			if (selectedDEFunction != fractal::preferredDEFunction) deFunctionType = selectedDEFunction;
