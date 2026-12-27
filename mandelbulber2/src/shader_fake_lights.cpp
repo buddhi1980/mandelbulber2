@@ -39,9 +39,6 @@
 #include "render_data.hpp"
 #include "render_worker.hpp"
 
-using std::max;
-using std::min;
-
 sRGBAFloat cRenderWorker::FakeLights(
 	const sShaderInputData &input, sRGBAFloat surfaceColor, sRGBAFloat *fakeSpec) const
 {
@@ -67,8 +64,10 @@ sRGBAFloat cRenderWorker::FakeLights(
 	int lastSequence = data->hybridFractalSequences.GetNumberOfSequences() - 1;
 	if (ownLights)
 	{
-		firstSequence = max(input.seqIndex, 0);
-		lastSequence = min(firstSequence, lastSequence);
+		// a primitive has no orbit
+		if (input.seqIndex < 0 || input.seqIndex > lastSequence) return fakeLights;
+		firstSequence = input.seqIndex;
+		lastSequence = input.seqIndex;
 	}
 
 	int fakeLightMaxLoop = 1;
@@ -156,7 +155,12 @@ sRGBAFloat cRenderWorker::FakeLights(
 			fakeLightAccum.B += fakeLight2 * color.B;
 		}
 
-		fakeLights = fakeLightAccum;
+		// The colors of a material are added like in OpenCL. For the common lights only the last color
+		// is used, this is kept to not change existing settings.
+		if (ownLights)
+			fakeLights += fakeLightAccum;
+		else
+			fakeLights = fakeLightAccum;
 
 		//		sRGBAfloat fakeSpecular =
 		//			SpecularHighlightCombined(input, fakeLightNormal, surfaceColor,

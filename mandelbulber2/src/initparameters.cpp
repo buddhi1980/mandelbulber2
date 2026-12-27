@@ -1698,9 +1698,9 @@ void InitMaterialParams(int materialId, std::shared_ptr<cParameterContainer> par
 	par->addParam(cMaterial::Name("fake_lights_orbit_rotation", materialId), CVector3(0.0, 0.0, 0.0),
 		morphAkimaAngle, paramStandard);
 	par->addParam(cMaterial::Name("fake_lights_orbit_trap_size", materialId), 1.0, 0.0, 1e15,
-		morphAkimaAngle, paramStandard);
+		morphAkima, paramStandard);
 	par->addParam(cMaterial::Name("fake_lights_orbit_trap_line_length", materialId), 0.0, 0.0, 1e15,
-		morphAkimaAngle, paramStandard);
+		morphAkima, paramStandard);
 
 	par->addParam(cMaterial::Name("iridescence_intensity", materialId), 1.0, 1e-10, 1e15, morphAkima,
 		paramStandard);

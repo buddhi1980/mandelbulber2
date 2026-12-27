@@ -876,6 +876,7 @@ void Test::materialOrbitTrapLights() const
 	parMaterial->Set("mat1_fake_lights_min_iter", 3);
 	parMaterial->Set("mat1_fake_lights_max_iter", 8);
 	parMaterial->Set("mat1_fake_lights_color_2_enabled", true);
+	parMaterial->Set("mat1_fake_lights_color_3_enabled", true);
 	parMaterial->Set("mat1_fake_lights_relative_center", true);
 	parMaterial->Set("mat1_fake_lights_color", sRGB(65535, 0, 0));
 
@@ -884,13 +885,24 @@ void Test::materialOrbitTrapLights() const
 	QVERIFY(material.fakeLights.color.R > 0.99f);
 	QCOMPARE(material.fakeLights.color.G, 0.0f);
 
+	// color 3 belongs to color 2, it can't shine without it
+	QVERIFY(material.fakeLights.color3Enabled);
+	parMaterial->Set("mat1_fake_lights_color_2_enabled", false);
+	QVERIFY(!cMaterial(1, parMaterial, false, true, false).fakeLights.color3Enabled);
+	parMaterial->Set("mat1_fake_lights_color_2_enabled", true);
+
+	// a size isn't an angle, it must not be interpolated over 360 degrees
+	for (const QString &name : {QString("size"), QString("line_length")})
+		QVERIFY(parMaterial->GetAsOneParameter("mat1_fake_lights_orbit_trap_" + name).GetMorphType()
+						== parameterContainer::morphAkima);
+
 	sParamRender paramRender(par);
 	paramRender.common.linearDEOffset = 0.5;
 	material.fakeLights.ApplyTo(&paramRender.common);
 	QCOMPARE(paramRender.common.fakeLightsMinIter, 3);
 	QCOMPARE(paramRender.common.fakeLightsMaxIter, 8);
 	QVERIFY(paramRender.common.fakeLightsColor2Enabled);
-	QVERIFY(!paramRender.common.fakeLightsColor3Enabled);
+	QVERIFY(paramRender.common.fakeLightsColor3Enabled);
 	QVERIFY(paramRender.common.fakeLightsRelativeCenter);
 	QCOMPARE(paramRender.common.linearDEOffset, 0.5); // not a parameter of the lights
 

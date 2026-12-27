@@ -33,11 +33,7 @@
  */
 
 // FAKE_LIGHTS - common orbit trap lights, FAKE_LIGHTS_PER_MATERIAL - at least one material has its
-// own
-#if defined(FAKE_LIGHTS) || defined(FAKE_LIGHTS_PER_MATERIAL)
-#define ORBIT_TRAP_LIGHTS
-#endif
-
+// own, ORBIT_TRAP_LIGHTS - one of them or both
 #ifdef ORBIT_TRAP_LIGHTS
 
 float OrbitTrapShapeDistance(float4 z4, int shape, float3 orbitTrap, matrix33 rotation, float size,

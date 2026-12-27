@@ -453,7 +453,9 @@ void cMaterial::setParameters(int _id, const std::shared_ptr<cParameterContainer
 	fakeLights.color2 = toRGBFloat(materialParam->Get<sRGB>(Name("fake_lights_color_2", id)));
 	fakeLights.color3 = toRGBFloat(materialParam->Get<sRGB>(Name("fake_lights_color_3", id)));
 	fakeLights.color2Enabled = materialParam->Get<bool>(Name("fake_lights_color_2_enabled", id));
-	fakeLights.color3Enabled = materialParam->Get<bool>(Name("fake_lights_color_3_enabled", id));
+	// in the editor color 3 is a part of the group of color 2
+	fakeLights.color3Enabled =
+		fakeLights.color2Enabled && materialParam->Get<bool>(Name("fake_lights_color_3_enabled", id));
 	fakeLights.minIter = materialParam->Get<int>(Name("fake_lights_min_iter", id));
 	fakeLights.maxIter = materialParam->Get<int>(Name("fake_lights_max_iter", id));
 	fakeLights.relativeCenter = materialParam->Get<bool>(Name("fake_lights_relative_center", id));

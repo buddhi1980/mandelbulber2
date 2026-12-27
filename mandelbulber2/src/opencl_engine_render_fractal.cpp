@@ -1203,6 +1203,10 @@ void cOpenClEngineRenderFractal::SetParameters(
 		// materials
 		SetParametersAndDataForMaterials(textureIndexes, renderData.get(), paramRender.get());
 
+		// defined here and not in the kernel, so a damaged orbit_trap_shape.cl gives an error instead
+		// of an image without the lights
+		if (definesCollector.contains(" -DFAKE_LIGHTS")) definesCollector += " -DORBIT_TRAP_LIGHTS";
+
 		// AO colored vectors
 		DynamicDataForAOVectors(paramRender, renderData);
 

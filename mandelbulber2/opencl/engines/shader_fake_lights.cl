@@ -55,8 +55,12 @@ float3 FakeLightsShader(__constant sClInConstants *consts, sShaderInputDataCl *i
 	// and follow only the fractal which was hit
 	if (input->material->fakeLights.enabled)
 	{
+		// a primitive has no orbit
+		if (input->sequenceIndex < 0 || input->sequenceIndex >= renderData->numberOfHybridSequences)
+			return fakeLights;
+
 		trapMaterial = input->material;
-		sequenceIndex = max(input->sequenceIndex, 0);
+		sequenceIndex = input->sequenceIndex;
 		color2Enabled = trapMaterial->fakeLights.color2Enabled;
 		color3Enabled = trapMaterial->fakeLights.color3Enabled;
 		intensity = trapMaterial->fakeLights.intensity;
