@@ -91,11 +91,11 @@ private slots:
 	void audioBufferToMono() const;
 	void regressionScenesWrapper() const;
 	void netRenderCacheCleanup() const;
-	void incompleteVolumeExport() const;
 	void animatedFileName() const;
 	void numberLocale() const;
 	void ensureFileExtension() const;
 	void animatedTextureFrames() const;
+	void incompleteVolumeExport() const;
 	void textureBlend() const;
 	void schedulerLineNumberBounds() const;
 	void colorGradientFromString() const;

@@ -330,6 +330,17 @@ bool cVoxelExport::IsComplete(const QDir &folder, int numberOfLayers)
 bool cVoxelExport::PrepareFolder()
 {
 	finalFolder = folder;
+
+	// a folder which can't be read looks like an empty one, but it doesn't even have "." and ".."
+	if (!folder.isRoot()
+			&& folder.entryList(QDir::AllEntries | QDir::Hidden | QDir::System).isEmpty())
+	{
+		ShowMessage(
+			tr("Cannot read the folder %1").arg(QDir::toNativeSeparators(folder.absolutePath())),
+			cErrorMessage::errorMessage);
+		return false;
+	}
+
 	if (!onlyCompleteSet && FindLayers(folder).isEmpty()) return true;
 	temporaryFolder.reset(new QTemporaryDir(folder.absoluteFilePath("unfinished_XXXXXX")));
 	if (!temporaryFolder->isValid())
@@ -351,12 +362,7 @@ bool cVoxelExport::MoveLayersFromTemporaryFolder()
 	temporaryFolder->setAutoRemove(false);
 
 	const QStringList newLayers = FindLayers(folder);
-	QStringList otherOldLayers = FindLayers(finalFolder);
-	QStringList replacedLayers;
-	for (const QString &name : newLayers)
-	{
-		if (otherOldLayers.removeOne(name)) replacedLayers.append(name);
-	}
+	const QStringList oldLayers = FindLayers(finalFolder);
 
 	QTemporaryDir backupFolder(finalFolder.absoluteFilePath("replaced_XXXXXX"));
 	backupFolder.setAutoRemove(false);
@@ -375,8 +381,8 @@ bool cVoxelExport::MoveLayersFromTemporaryFolder()
 	};
 
 	QStringList movedOld, movedNew;
-	if (backupFolder.isValid()) movedOld = moveFiles(replacedLayers, finalFolder, backup);
-	const bool oldMoved = backupFolder.isValid() && movedOld.size() == replacedLayers.size();
+	if (backupFolder.isValid()) movedOld = moveFiles(oldLayers, finalFolder, backup);
+	const bool oldMoved = backupFolder.isValid() && movedOld.size() == oldLayers.size();
 	if (oldMoved) movedNew = moveFiles(newLayers, folder, finalFolder);
 
 	if (!oldMoved || movedNew.size() != newLayers.size())
@@ -395,17 +401,20 @@ bool cVoxelExport::MoveLayersFromTemporaryFolder()
 		ShowMessage(text, cErrorMessage::errorMessage);
 		return false;
 	}
-	backupFolder.remove();
 	temporaryFolder->remove();
 
-	if (!otherOldLayers.isEmpty())
-	{
+	// The new set can have fewer slices. The other old ones are kept, but not in the same folder,
+	// where they would look like a part of the new volume.
+	for (const QString &name : newLayers)
+		QFile::remove(backup.absoluteFilePath(name));
+	const int numberOfOtherLayers = FindLayers(backup).size();
+	if (numberOfOtherLayers == 0)
+		backupFolder.remove();
+	else
 		ShowMessage(
-			tr("The folder %1 still has %2 older slices which don't belong to the new volume, from %3 on")
-				.arg(QDir::toNativeSeparators(finalFolder.absolutePath()),
-					QString::number(otherOldLayers.size()), otherOldLayers.first()),
+			tr("The folder had %1 more slices of an older volume. They are now in the folder %2")
+				.arg(QString::number(numberOfOtherLayers), QDir::toNativeSeparators(backup.absolutePath())),
 			cErrorMessage::warningMessage);
-	}
 	return true;
 }
 
