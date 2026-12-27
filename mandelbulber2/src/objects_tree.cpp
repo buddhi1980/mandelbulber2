@@ -12,6 +12,8 @@
 #include <QHash>
 #include <QStack>
 #include <QDebug>
+#include "src/animation_frames.hpp"
+#include "src/keyframes.hpp"
 
 cObjectsTree::cObjectsTree()
 {
@@ -32,6 +34,24 @@ QList<int> cObjectsTree::GetDefinedNodeIds(std::shared_ptr<const cParameterConta
 		}
 	}
 	return nodeIds;
+}
+
+QSet<int> cObjectsTree::GetAnimatedNumbers(const QString &prefix)
+{
+	QSet<int> numbers;
+	for (const std::shared_ptr<cAnimationFrames> &frames :
+		{gAnimFrames, std::shared_ptr<cAnimationFrames>(gKeyframes)})
+	{
+		if (!frames) continue;
+		for (const cAnimationFrames::sParameterDescription &track : frames->GetListOfUsedParameters())
+		{
+			if (track.containerName != "main" || !track.parameterName.startsWith(prefix)) continue;
+			bool ok = false;
+			const int number = track.parameterName.mid(prefix.length()).section('_', 0, 0).toInt(&ok);
+			if (ok) numbers.insert(number);
+		}
+	}
+	return numbers;
 }
 
 QList<cObjectsTree::sNodeListItem> cObjectsTree::GetListOfNodes(

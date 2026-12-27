@@ -63,6 +63,9 @@ private:
 	int difficulty;
 
 	QString exampleOutputPath;
+private slots:
+	void animatedNodeNumbers() const;
+private:
 
 	void renderExamples() const;
 	void testFlight() const;
