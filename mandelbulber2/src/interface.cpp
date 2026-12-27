@@ -1612,6 +1612,7 @@ void cInterface::OptimizeStepFactor(double qualityTarget)
 	SetQuickRenderParameters(tempParam);
 
 	int scanCount = 0;
+	const double previousDEFactor = gPar->Get<double>("DE_factor");
 	double DEFactor = 1.0;
 	double step = 1.0;
 
@@ -1669,7 +1670,16 @@ void cInterface::OptimizeStepFactor(double qualityTarget)
 				}
 				else
 				{
+					// even the biggest steps miss nothing, so there is nearly nothing to hit in this view
+					gPar->Set("DE_factor", previousDEFactor);
+					SynchronizeInterface(gPar, gParFractal, qInterface::write);
+					const QString message =
+						QObject::tr("The optimal DE factor could not be found, because too few rays hit an object. "
+												"The DE factor was not changed.");
+					cProgressText::ProgressStatusText(
+						QObject::tr("Idle"), message, 1.0, cProgressText::progress_IMAGE);
 					ReEnablePeriodicRefresh();
+					cErrorMessage::showMessage(message, cErrorMessage::warningMessage);
 					return;
 				}
 			}
