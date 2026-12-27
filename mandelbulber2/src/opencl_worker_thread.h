@@ -37,6 +37,7 @@
 
 #ifdef USE_OPENCL
 
+#include <atomic>
 #include <memory>
 
 #include <QObject>
@@ -92,6 +93,8 @@ public:
 	void setSettingsFile(const QString &_settingsFile) { settingsFile = _settingsFile; }
 	bool wasFishedWithSuccess() { return finishedWithSuccess; }
 	bool wasOutOfMemory() const { return outOfMemory; }
+	// ends only this worker, without a change of the stop request, which belongs to the user
+	void Abort() { abortRequest = true; }
 
 private:
 	void RenderTiles();
@@ -129,6 +132,7 @@ private:
 	int maxMonteCarloSamples;
 	bool finishedWithSuccess;
 	bool outOfMemory = false;
+	std::atomic<bool> abortRequest{false};
 	int antiAliasingDepth;
 	int isFullEngine;
 	int maxWorkgroupSize;

@@ -157,7 +157,7 @@ void cOpenClWorkerThread::RenderTiles()
 			//			qDebug() << "starting tile" << tile << gridX << gridY << jobX << jobY << jobWidth
 			//							 << jobHeight;
 
-			if (*stopRequest || systemData.globalStopRequest)
+			if (*stopRequest || abortRequest || systemData.globalStopRequest)
 			{
 				emit finished();
 				finishedWithSuccess = false;
@@ -221,7 +221,7 @@ void cOpenClWorkerThread::RenderTiles()
 			}
 		} // next tile
 
-		if (*stopRequest || systemData.globalStopRequest)
+		if (*stopRequest || abortRequest || systemData.globalStopRequest)
 		{
 			emit finished();
 			finishedWithSuccess = false;

@@ -2334,22 +2334,20 @@ bool cOpenClEngineRenderFractal::RenderMulti(
 		struct sWorkersGuard
 		{
 			QList<std::shared_ptr<QThread>> &threads;
-			bool *stopRequest;
+			QList<std::shared_ptr<cOpenClWorkerThread>> &workers;
 			~sWorkersGuard()
 			{
-				const bool previousStopRequest = *stopRequest;
-				for (auto &thread : threads)
+				for (auto &worker : workers)
 				{
-					if (thread->isRunning()) *stopRequest = true;
+					worker->Abort();
 				}
 				for (auto &thread : threads)
 				{
 					thread->quit();
 					thread->wait();
 				}
-				*stopRequest = previousStopRequest;
 			}
-		} workersGuard{threads, stopRequest};
+		} workersGuard{threads, workers};
 
 		// initializing and starting of all workers
 
