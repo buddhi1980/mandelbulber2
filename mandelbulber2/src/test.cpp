@@ -70,9 +70,8 @@
 #include "system_directories.hpp"
 #include "texture.hpp"
 #include "unused_animation_parameters.h"
-#include "write_log.hpp"
-
 #include <QTemporaryDir>
+#include "write_log.hpp"
 
 QString Test::testFolder()
 {
