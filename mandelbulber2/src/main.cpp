@@ -147,6 +147,9 @@ int main(int argc, char *argv[])
 	gPar->SetContainerName("main");
 	InitParams(gPar);
 	InitNodeParams(1, gPar);
+	// the historical default scene: one directional light (#1) with its objects-tree node;
+	// safe from the later application-settings load, which no longer resets scene parameters
+	InitDefaultSceneLight(gPar);
 	for (int i = 0; i < gParFractal->size(); i++)
 	{
 		gParFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));

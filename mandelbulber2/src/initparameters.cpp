@@ -47,6 +47,8 @@
 #include "write_log.hpp"
 #include "object_node_type.h"
 
+#include "initparameters.hpp"
+
 #include "formula/definition/all_fractal_list.hpp"
 
 std::shared_ptr<cParameterContainer> gPar;
@@ -2164,6 +2166,57 @@ void InitNodeParams(int nodeId, std::shared_ptr<cParameterContainer> par)
 	par->addParam(prefix + "smooth_de_combine_distance", 0.1, 1e-15, 1e4, morphAkima, paramStandard);
 	par->addParam(prefix + "formula_maxiter", 250, 1, 9999, morphLinear, paramStandard);
 	par->addParam(prefix + "formula_stop_iteration", 250, 0, 9999, morphAkima, paramStandard);
+}
+
+/**
+ * Creates the default scene light source, restoring the pre-2.36 behavior where every
+ * fresh scene had one directional light (#1, enabled, camera-relative). Since 2.36 a
+ * light contributes to the render only when a "light" node with the matching objectId
+ * exists in the objects tree, so both the lightN_* parameter set and its tree node are
+ * registered together (recipe mirrors cObjectsTreeMigrator::CreateLightNodesForLegacyLights).
+ * Called from main() right after InitNodeParams(1) builds the default fractal node.
+ * Idempotent: does nothing when any light is already defined, and tolerates containers
+ * where the light1_* set exists but is undefined (e.g. after ResetAllToDefault).
+ * \param par main parameter container
+ */
+void InitDefaultSceneLight(std::shared_ptr<cParameterContainer> par)
+{
+	// skip when the scene already defines any light source
+	for (const QString &name : par->GetListOfParameters())
+	{
+		if (name.startsWith("light") && name.endsWith("_is_defined") && par->Get<bool>(name))
+		{
+			return;
+		}
+	}
+
+	// light #1 defaults from InitLightParams: directional, enabled, relative to camera;
+	// only the is_defined flag must be turned on (mirrors the old cLightSourcesManager).
+	// The parameters may already exist when this runs after a ResetAllToDefault(), and
+	// addParam() would warn on duplicates, so register them only when missing.
+	if (!par->IfExists("light1_is_defined"))
+	{
+		InitLightParams(1, par);
+	}
+	par->Set("light1_is_defined", true);
+
+	// Node id 1 is reserved for the default fractal node, so the light normally lands
+	// on #2; the loop only guards against containers that already built more nodes.
+	int nodeId = 2;
+	while (par->IfExists(QString("node_%1_definition").arg(nodeId, 4, 10, QChar('0'))))
+	{
+		nodeId++;
+	}
+
+	InitNodeParams(nodeId, par);
+	const QString prefix = QString("node_%1_").arg(nodeId, 4, 10, QChar('0'));
+	par->Set(prefix + "definition",
+		QString("Light #1,%1,%2,0,1,1").arg(nodeId).arg(int(enumNodeType::light)));
+	// Light nodes carry no material
+	par->Set(prefix + "material", -1);
+	// light1 is camera-relative by default, so the node stays at the origin; its
+	// transform is ignored by cLight::ApplyNodeTransform() in that mode anyway
+	par->Set(prefix + "position", CVector3(0.0, 0.0, 0.0));
 }
 
 void DeleteAllNodeParams(std::shared_ptr<cParameterContainer> par)

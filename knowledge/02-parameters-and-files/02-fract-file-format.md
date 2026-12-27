@@ -172,7 +172,8 @@ and as part of queue file names. Saved images carry camera/fov metadata via
 * Before decoding (non-selective loads) `Decode()` resets all scene containers to defaults
   (`ResetAllToDefault` keeps `paramApp` values), deletes primitive/material/light/node parameter
   groups, clears animation frames and morph caches — so anything absent from the file stays at its
-  registered default.
+  registered default. This reset is skipped for `formatAppSettings` files (startup `.ini`,
+  resolution presets): application settings never modify the scene.
 * Unknown parameter names produce a visible error line and increment `errorCount`; **more than 3
   errors abort the whole load**. Exceptions: names recognized by
   `cObjectsTreeMigrator::IsTemporaryLegacyParamName()` (e.g. `formula_maxiter_1..9`,
