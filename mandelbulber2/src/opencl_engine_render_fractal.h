@@ -202,6 +202,7 @@ private:
 	void SetParametersForShaders(sParamRender *paramRender, sRenderData *renderData);
 	void SetParametersForStereoscopic(sRenderData *renderData);
 	QMap<QString, int> SetParametersAndDataForTextures(sRenderData *renderData);
+	void LimitReflections(sParamRender *paramRender, bool quiet);
 	void SetParametersAndDataForMaterials(
 		const QMap<QString, int> &textureIndexes, sRenderData *renderData, sParamRender *paramRender);
 	void DynamicDataForAOVectors(
@@ -273,6 +274,7 @@ private:
 	bool useOptionalImageChannels;
 	double reservedGpuTime;
 	bool m_isHybrid;
+	int lastTooManyReflections = 0; // to show the message about the limit only once
 
 #endif
 
