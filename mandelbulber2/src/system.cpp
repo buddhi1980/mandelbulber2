@@ -214,7 +214,7 @@ bool InitSystem()
 #else
 	systemData.logfileName = systemDirectories.homeDir + ".mandelbulber_log.txt";
 #endif
-	FILE *logfile = OpenFile(systemData.logfileName.toLocal8Bit().constData(), "w");
+	FILE *logfile = OpenFile(systemData.logfileName, "w");
 	if (logfile)
 	{
 		fclose(logfile);

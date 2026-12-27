@@ -1364,6 +1364,12 @@ void Test::ensureFileExtension() const
 	QCOMPARE(EnsureFileExtension("my.ply.d/mesh", "ply"), QString("my.ply.d/mesh.ply"));
 	QCOMPARE(EnsureFileExtension("mesh_ply", "ply"), QString("mesh_ply.ply"));
 	QCOMPARE(EnsureFileExtension("", "ply"), QString(""));
+
+	if (!IsBenchmarking())
+	{
+		void TestUnicodeFileNames(const QString &parentFolder); // in test_unicode_file_names.cpp
+		TestUnicodeFileNames(testFolder());
+	}
 }
 
 void Test::animatedTextureFrames() const

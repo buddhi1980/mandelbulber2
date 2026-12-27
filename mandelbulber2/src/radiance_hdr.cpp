@@ -34,6 +34,7 @@
 
 #include "radiance_hdr.h"
 
+#include <QFile>
 #include <QImage>
 #include <QPixmap>
 
@@ -74,9 +75,15 @@ bool cRadianceHDR::Init(const QString filename, int *width, int *height)
 	int h = 0;
 	int bitsPerPixel = 0;
 
-	if (stbi_is_hdr(filename.toLocal8Bit().constData()))
+	FILE *file = OpenFile(filename, "rb");
+	if (!file) return false;
+	const bool isHdr = stbi_is_hdr_from_file(file);
+	const bool isReadable = isHdr && stbi_info_from_file(file, &w, &h, &bitsPerPixel);
+	fclose(file);
+
+	if (isHdr)
 	{
-		if (stbi_info(filename.toLocal8Bit().constData(), &w, &h, &bitsPerPixel))
+		if (isReadable)
 		{
 			*width = w;
 			*height = h;
@@ -102,7 +109,10 @@ void cRadianceHDR::Load(std::vector<sRGBFloat> *fBitmap)
 	int w = 0;
 	int h = 0;
 	int comp = 0;
-	float *data = stbi_loadf(actualFileName.toLocal8Bit().constData(), &w, &h, &comp, 0);
+	FILE *file = OpenFile(actualFileName, "rb");
+	if (!file) return;
+	float *data = stbi_loadf_from_file(file, &w, &h, &comp, 0);
+	fclose(file);
 	if (data)
 	{
 		quint64 numberOFPixels = w * h;
@@ -208,7 +218,7 @@ bool cRadianceHDR::SaveRGBE(const QString &filename, uint64_t width, uint64_t he
 {
 	if (!width || !height || rgb.size() < width * height) return false;
 
-	FILE *fp = OpenFile(filename.toLocal8Bit().constData(), "wb");
+	FILE *fp = OpenFile(filename, "wb");
 	if (!fp) return false;
 
 	bool ok = true;
@@ -265,6 +275,6 @@ bool cRadianceHDR::SaveRGBE(const QString &filename, uint64_t width, uint64_t he
 	}
 
 	fclose(fp);
-	if (!ok) remove(filename.toLocal8Bit().constData());
+	if (!ok) QFile::remove(filename);
 	return ok;
 }

@@ -59,6 +59,9 @@
 
 // custom includes
 #ifdef USE_SNDFILE
+#ifdef _WIN32
+#define ENABLE_SNDFILE_WINDOWS_PROTOTYPES 1 // for sf_wchar_open()
+#endif
 #include <sndfile.h>
 #endif
 
@@ -122,7 +125,12 @@ void cAudioTrack::LoadAudio(const QString &_filename)
 	SF_INFO sfInfo;
 	memset(&sfInfo, 0, sizeof(sfInfo));
 
-	if ((infile = sf_open(filename.toLocal8Bit().constData(), SFM_READ, &sfInfo)) == nullptr)
+#ifdef _WIN32
+	infile = sf_wchar_open(filename.toStdWString().c_str(), SFM_READ, &sfInfo);
+#else
+	infile = sf_open(filename.toLocal8Bit().constData(), SFM_READ, &sfInfo);
+#endif
+	if (infile == nullptr)
 	{
 		WriteLogCout(
 			"Not able to open input file using libSndFile: " + filename + " Using QAudioDecoder instead",
