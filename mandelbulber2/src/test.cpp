@@ -53,6 +53,7 @@
 #include "keyframes.hpp"
 #include "lights.hpp"
 #include "image_comparison.hpp"
+#include <QLockFile>
 #include "multi_val.hpp"
 #include "netrender.hpp"
 #include "netrender_file_receiver.hpp"
@@ -1263,6 +1264,18 @@ void Test::netRenderCacheCleanup() const
 	QVERIFY(QFile::exists(newFile));
 	QVERIFY(QFile::exists(reusedFile));
 	QCOMPARE(DeleteFilesNotUsedFor(dir, 3600), 0);
+
+	// another program is running and uses the same cache: its new files can still wait to be sent
+	QLockFile otherProgram(dir + "_other.lock");
+	otherProgram.setStaleLockTime(0);
+	QVERIFY(otherProgram.tryLock(0));
+	ClearNetRenderCache(dir);
+	QVERIFY(QFile::exists(newFile));
+
+	// nobody else uses the cache
+	otherProgram.unlock();
+	ClearNetRenderCache(dir);
+	QVERIFY(!QFile::exists(newFile));
 	QDir(dir).removeRecursively();
 }
 

@@ -101,6 +101,7 @@ void handle_winch(int sig);
 int get_cpu_count();
 bool CreateDefaultFolders();
 void ClearNetRenderCache();
+void ClearNetRenderCache(const QString &cacheFolder);
 void DeleteOldChache(const QString &directoryPath, int days);
 int DeleteFilesNotUsedFor(const QString &directoryPath, qint64 maxSeconds);
 void MarkFileAsUsed(const QString &filePath);
