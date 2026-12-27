@@ -38,6 +38,7 @@
 #include <memory>
 
 #include <QString>
+#include <QStringList>
 
 class cParameterContainer;
 class cFractalContainer;
@@ -54,6 +55,11 @@ public:
 		cOneParameter &parameter, QString &error, QString &evaluation);
 
 private:
+	// listOfEvaluated contains the parameters which are being evaluated at the moment
+	static QString EvaluateParameter(const std::shared_ptr<cParameterContainer> &params,
+		const std::shared_ptr<cFractalContainer> fractal, const QString &parameterName,
+		cOneParameter &parameter, QString &error, QString &evaluation, QStringList &listOfEvaluated,
+		bool &loopFound);
 	static double EvaluateScript(
 		const QString &script, const QString &parameterName, QString &error, QString &evaluation);
 };

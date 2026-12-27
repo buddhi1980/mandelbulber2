@@ -113,7 +113,8 @@ Evaluation (`cScripts::EvaluateParameter`, run over all parameters by `cScripts:
 2. Bare names get the `main_` prefix; a container-qualified name is `'fractal0_..._name'`. A trailing
    `.x`/`.y`/`.z`/`.w` selects one vector component (`'camera.x'`).
 3. Referenced parameters are themselves evaluated recursively (so scripts can chain), and the dialog
-   shows the substitution steps and result.
+   shows the substitution steps and result. Scripts which refer to each other in a loop (or to their own
+   parameter) give an error, and the parameters which need the loop keep their values.
 4. A script whose first character is `#` is **disabled** ("Skipping evaluation").
 
 Notes from the code: the result must be numeric; only parameters with a stored script are touched; the

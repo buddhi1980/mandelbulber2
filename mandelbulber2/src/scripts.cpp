@@ -70,9 +70,22 @@ QString cScripts::EvaluateParameter(const std::shared_ptr<cParameterContainer> &
 	const std::shared_ptr<cFractalContainer> fractal, const QString &parameterName,
 	cOneParameter &parameter, QString &error, QString &evaluation)
 {
+	QStringList listOfEvaluated;
+	bool loopFound = false;
+	return EvaluateParameter(
+		params, fractal, parameterName, parameter, error, evaluation, listOfEvaluated, loopFound);
+}
+
+QString cScripts::EvaluateParameter(const std::shared_ptr<cParameterContainer> &params,
+	const std::shared_ptr<cFractalContainer> fractal, const QString &parameterName,
+	cOneParameter &parameter, QString &error, QString &evaluation, QStringList &listOfEvaluated,
+	bool &loopFound)
+{
 	QString script = parameter.GetScript();
 	if (script.length() > 0)
 	{
+		listOfEvaluated.append(parameter.GetOriginalContainerName() + "_" + parameterName);
+
 		evaluation += QString("Evaluation of script for parameter %1_%2\n")
 										.arg(parameter.GetOriginalContainerName())
 										.arg(parameterName);
@@ -81,6 +94,7 @@ QString cScripts::EvaluateParameter(const std::shared_ptr<cParameterContainer> &
 		if (script.left(1) == "#")
 		{
 			evaluation += "Skipping evaluation\n";
+			listOfEvaluated.removeLast();
 			return script;
 		}
 
@@ -124,26 +138,47 @@ QString cScripts::EvaluateParameter(const std::shared_ptr<cParameterContainer> &
 			int firstDashIndex = scriptFullParameterName.indexOf("_");
 			QString scriptParameterName = scriptFullParameterName.mid(firstDashIndex + 1);
 
-			if (container->IfExists(scriptParameterName))
+			if (container && container->IfExists(scriptParameterName))
 			{
+				const QString evaluatedName = container->GetContainerName() + "_" + scriptParameterName;
+				if (listOfEvaluated.contains(evaluatedName))
+				{
+					error += QString("Scripts refer to each other in a loop: %1\n")
+										 .arg((listOfEvaluated + QStringList(evaluatedName)).join(" -> "));
+					hasError = true;
+					loopFound = true;
+					break;
+				}
+
 				cOneParameter oneParameter = container->GetAsOneParameter(scriptParameterName);
 
 				// recursive calculation of parameters
-				EvaluateParameter(params, fractal, scriptParameterName, oneParameter, error, evaluation);
+				EvaluateParameter(params, fractal, scriptParameterName, oneParameter, error, evaluation,
+					listOfEvaluated, loopFound);
+				if (loopFound)
+				{
+					// all parameters which need a value from the loop keep their values
+					hasError = true;
+					break;
+				}
 
 				QString value = oneParameter.Get<QString>(parameterContainer::valueActual);
 
 				if (vectorComponent != QChar::Null)
 				{
-					QStringList split = value.split(' ');
-					switch (vectorComponent.toLatin1())
+					const QStringList split = value.split(' ');
+					const int componentIndex = QString("xyzw").indexOf(vectorComponent);
+					if (componentIndex < 0 || componentIndex >= split.size())
 					{
-						case 'x': value = split.at(0); break;
-						case 'y': value = split.at(1); break;
-						case 'z': value = split.at(2); break;
-						case 'w': value = split.at(3); break;
-						default: value = ""; break;
+						error +=
+							QString("In the script for parameter '%1' the parameter '%2' has no component '%3'\n")
+								.arg(parameterName)
+								.arg(scriptFullParameterName)
+								.arg(vectorComponent);
+						hasError = true;
+						break;
 					}
+					value = split.at(componentIndex);
 				}
 				evaluation +=
 					QString("Value of parameter '%1': %2\n").arg(scriptFullParameterName).arg(value);
@@ -254,6 +289,7 @@ QString cScripts::EvaluateParameter(const std::shared_ptr<cParameterContainer> &
 		evaluation += QString("Finished evaluation of script for parameter %1_%2\n")
 										.arg(parameter.GetOriginalContainerName())
 										.arg(parameterName);
+		listOfEvaluated.removeLast();
 	}
 	return script;
 }
