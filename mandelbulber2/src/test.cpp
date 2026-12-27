@@ -864,6 +864,41 @@ void Test::migrateUnusedFormulaSlots() const
 		if (node.type == enumNodeType::fractal || node.type == enumNodeType::primitive) leaves++;
 	}
 	QCOMPARE(leaves, 2);
+
+	// the animation of N belongs to the formula which was used, in any order of the columns
+	for (const char *columns : {"main_N;main_formula_maxiter_1", "main_formula_maxiter_1;main_N"})
+	{
+		const bool nIsFirst = QString(columns).startsWith("main_N");
+		std::shared_ptr<cAnimationFrames> animFrames(new cAnimationFrames());
+		std::shared_ptr<cKeyframes> keyframes(new cKeyframes());
+		cSettings animated(cSettings::formatCondensedText);
+		animated.BeQuiet(true);
+		animated.LoadFromString(
+			QString("# Mandelbulber settings file\n"
+							"# version 2.34\n"
+							"# only modified parameters\n"
+							"[main_parameters]\n"
+							"formula_1 2;\n"
+							"formula_2 8;\n"
+							"formula_maxiter_2 5;\n"
+							"[keyframes]\n"
+							"frame;framesPerKeyframe;%1\n"
+							"0;10;%2\n"
+							"1;10;%2\n")
+				.arg(columns)
+				.arg(nIsFirst ? "100;7" : "7;100"));
+		QVERIFY(animated.Decode(testPar, testParFractal, animFrames, keyframes));
+		QCOMPARE(keyframes->GetNumberOfFrames(), 2);
+		keyframes->GetFrameAndConsolidate(1, testPar, testParFractal);
+
+		for (int nodeId : cObjectsTree::GetDefinedNodeIds(testPar))
+		{
+			const QString prefix = QString("node_%1_").arg(nodeId, 4, 10, QChar('0'));
+			const QStringList definition = testPar->Get<QString>(prefix + "definition").split(',');
+			if (definition.at(2).toInt() == int(enumNodeType::fractal))
+				QCOMPARE(testPar->Get<int>(prefix + "formula_maxiter"), definition.at(4) == "1" ? 100 : 5);
+		}
+	}
 }
 
 void Test::settingsFramesColumns() const

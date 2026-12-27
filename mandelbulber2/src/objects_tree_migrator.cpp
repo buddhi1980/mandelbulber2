@@ -37,6 +37,8 @@
 
 #include "objects_tree_migrator.hpp"
 
+#include <algorithm>
+
 #include <QRegularExpression>
 #include <QSet>
 #include <QString>
@@ -1741,8 +1743,13 @@ void cObjectsTreeMigrator::MigrateToObjectsTree(std::shared_ptr<cParameterContai
 	// Without hybrid and boolean mode only the first formula slot was rendered. The formulas in the
 	// other slots are kept as disabled nodes next to it, so their settings are not lost.
 	// It's done after attaching of primitives, which look for the root node.
+	QStringList unusedNodePrefixes;
 	if (!hybridMode && !booleanMode)
 	{
+		// the single formula used N, the iteration limit of its slot was ignored
+		removeMove("main", "formula_maxiter_1");
+		removeMove("fractal0", "formula_maxiter");
+
 		for (int objectId = 2; objectId <= fract->size(); objectId++)
 		{
 			if (!fract->at(objectId - 1)->IfExists("formula")
@@ -1763,6 +1770,7 @@ void cObjectsTreeMigrator::MigrateToObjectsTree(std::shared_ptr<cParameterContai
 			// the enable flag of these slots was ignored, so its animation must not enable the node
 			removeMove("main", QString("fractal_enable_%1").arg(objectId));
 			removeMove(QString("fractal%1").arg(objectId - 1), "fractal_enable");
+			unusedNodePrefixes.append(NodePrefix(nodeId));
 		}
 	}
 
@@ -1776,6 +1784,10 @@ void cObjectsTreeMigrator::MigrateToObjectsTree(std::shared_ptr<cParameterContai
 		{
 			for (const sAnimTarget &t : m.targets)
 			{
+				// the animation of N must not change limits stored in slots which were not used
+				if (std::any_of(unusedNodePrefixes.begin(), unusedNodePrefixes.end(),
+							[&t](const QString &prefix) { return t.parameterName.startsWith(prefix); }))
+					continue;
 				if (t.containerName == QString("main") && t.parameterName.startsWith("node_")
 						&& t.parameterName.endsWith("_formula_maxiter"))
 				{
