@@ -42,6 +42,10 @@ class Test : public QObject
 {
 	Q_OBJECT
 public:
+private slots:
+	void openClCacheMathOption() const;
+
+public: // settings of the test run
 	enum enumTestMode
 	{
 		simpleTestMode,
