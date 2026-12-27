@@ -38,7 +38,9 @@
 
 #include "ui_render_window.h"
 
+#include <QApplication>
 #include <QDateTime>
+#include <QLineEdit>
 #include <QPlainTextEdit>
 
 #include "animation_flight.hpp"
@@ -821,9 +823,18 @@ static bool AddAuthorTextToDescription()
 	return true;
 }
 
+// A menu shortcut doesn't take the focus from an edit field. Then the values which are applied when
+// editing is finished, like camera rotation and distance, have to be applied before saving.
+static void FinishEditing()
+{
+	QLineEdit *field = qobject_cast<QLineEdit *>(QApplication::focusWidget());
+	if (field && field->isModified()) emit field->editingFinished();
+}
+
 void RenderWindow::slotMenuSaveSettings()
 {
 	cSettings parSettings(cSettings::formatCondensedText);
+	FinishEditing();
 	gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::read);
 	parSettings.CreateText(gPar, gParFractal, gAnimFrames, gKeyframes);
 
@@ -860,6 +871,7 @@ void RenderWindow::slotMenuSaveSettings()
 void RenderWindow::slotMenuSaveSettingsToClipboard()
 {
 	cSettings parSettings(cSettings::formatCondensedText);
+	FinishEditing();
 	gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::read);
 	AddAuthorTextToDescription();
 	parSettings.CreateText(gPar, gParFractal, gAnimFrames, gKeyframes);
