@@ -1371,7 +1371,7 @@ void Test::customFormulaKleinianBailout() const
 #ifndef USE_OPENCL
 	QSKIP("Custom formulas need OpenCL.");
 #endif
-	// the selected DE function belongs to a custom formula, but not to one in a hybrid (issue #1193)
+	// the selected DE function belongs to a custom formula when it is the only one (issue #1193)
 	std::shared_ptr<cParameterContainer> par(new cParameterContainer());
 	par->SetContainerName("main");
 	InitParams(par);
@@ -1384,20 +1384,35 @@ void Test::customFormulaKleinianBailout() const
 		InitFractalParams(parFractal->at(i));
 	}
 	parFractal->at(0)->Set("formula", int(fractal::custom));
-	parFractal->at(1)->Set("formula", int(fractal::pseudoKleinian));
 	for (int i = 1; i <= 3; i++)
-		InitNodeParams(i, par);
-
-	for (bool hybrid : {false, true})
 	{
-		const QString node("node %1,%1,%2,%3,%4,%1");
+		InitNodeParams(i, par);
+		// the default is a fractal with the id 1 for every node
+		par->Set(QString("node_000%1_definition").arg(i), QString());
+	}
+	const QString node("node %1,%1,%2,%3,%4,%1");
+
+	// second formula of the hybrid (-1: only one formula), is the selected function used
+	struct sCase
+	{
+		bool hybrid;
+		int secondFormula;
+		bool expected;
+	};
+	for (const sCase &testCase : {sCase{false, -1, true}, sCase{true, -1, true},
+				 sCase{true, int(fractal::none), true}, sCase{true, int(fractal::pseudoKleinian), false}})
+	{
+		const bool second = testCase.secondFormula >= 0;
+		if (second) parFractal->at(1)->Set("formula", testCase.secondFormula);
 		par->Set("node_0001_definition", node.arg(1).arg(int(enumNodeType::fractal)).arg(0).arg(1));
-		if (hybrid)
+		if (testCase.hybrid)
 		{
 			par->Set("node_0001_definition", node.arg(1).arg(int(enumNodeType::hybrid)).arg(0).arg(-1));
 			par->Set("node_0002_definition", node.arg(2).arg(int(enumNodeType::fractal)).arg(1).arg(1));
-			par->Set("node_0003_definition", node.arg(3).arg(int(enumNodeType::fractal)).arg(1).arg(2));
 		}
+		if (second)
+			par->Set("node_0003_definition", node.arg(3).arg(int(enumNodeType::fractal)).arg(1).arg(2));
+
 		cObjectsTree tree;
 		tree.CreateNodeDataFromParameters(par);
 		std::vector<cObjectsTree::sNodeDataForRendering> nodes = tree.GetNodeDataListForRendering();
@@ -1405,9 +1420,9 @@ void Test::customFormulaKleinianBailout() const
 		sequences.CreateSequences(par, parFractal, nodes);
 		QCOMPARE(sequences.GetNumberOfSequences(), 1);
 		const cHybridFractalSequences::sSequence *sequence = sequences.GetSequence(0);
-		QCOMPARE(sequence->isHybrid, hybrid);
-		QCOMPARE(sequence->fractData[0].useAdditionalBailoutCond, !hybrid);
-		if (hybrid) QVERIFY(sequence->fractData[1].useAdditionalBailoutCond);
+		QCOMPARE(sequence->isHybrid, testCase.hybrid);
+		QCOMPARE(int(sequence->fractData.size()), second ? 2 : 1);
+		QCOMPARE(sequence->fractData[0].useAdditionalBailoutCond, testCase.expected);
 	}
 }
 

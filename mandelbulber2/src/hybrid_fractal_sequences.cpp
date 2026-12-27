@@ -218,6 +218,11 @@ void cHybridFractalSequences::CollectSequenceData(
 	double maxBailout = 0.0;
 	bool useDefaultBailout = generalPar->Get<bool>("use_default_bailout");
 	double commonBailout = generalPar->Get<double>("bailout");
+	int numberOfRealFormulas = 0;
+	for (int objectId : formulaIndices)
+	{
+		if (fractalsMap[objectId].formula != fractal::none) numberOfRealFormulas++;
+	}
 	// collecting data for fractals within the sequence
 	for (size_t i = 0; i < formulaIndices.size(); i++)
 	{
@@ -272,10 +277,10 @@ void cHybridFractalSequences::CollectSequenceData(
 		}
 
 		fractal::enumDEFunctionType deFunctionType = fractalObject->getDeFunctionType();
-		if (formula == fractal::custom && !isHybrid)
+		if (formula == fractal::custom && numberOfRealFormulas == 1)
 		{
 			// the DE function of a custom formula is only known when it is selected in the settings
-			// (issue #1193), in a hybrid the selection doesn't tell which formula it belongs to
+			// (issue #1193), with more formulas the selection doesn't tell which one it belongs to
 			const auto selectedDEFunction =
 				fractal::enumDEFunctionType(generalPar->Get<int>("delta_DE_function"));
 			if (selectedDEFunction != fractal::preferredDEFunction) deFunctionType = selectedDEFunction;
