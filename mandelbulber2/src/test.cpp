@@ -1574,6 +1574,10 @@ void Test::colorGradientFromString() const
 		QVERIFY(colorFloat.R > 0.9f && colorFloat.R <= 1.0f);
 	}
 
+	// pixels shaded by the screen space ambient occlusion, see test_ssao_region.cpp
+	void TestSSAORegion();
+	TestSSAORegion();
+
 	// a gradient as written by GetColorsAsString() keeps every color
 	cColorGradient gradient;
 	gradient.SetColorsFromString("0 db8f34 4213 183522 8241 74d384 9445 45ac84");
