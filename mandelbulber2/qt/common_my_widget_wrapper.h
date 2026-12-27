@@ -94,6 +94,7 @@ public:
 	virtual QString getFullParameterName() = 0;
 	virtual void UpdateScriptAppearance(bool hasScript) = 0;
 	QString getParameterContainerName();
+	bool IsParameter(const QString &container, const QString &parameter) const;
 
 protected:
 	~CommonMyWidgetWrapper() = default;

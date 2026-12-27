@@ -89,6 +89,7 @@
 #include "qt/my_progress_bar.h"
 #include "qt/player_widget.hpp"
 #include "qt/preview_file_dialog.h"
+#include "qt/parameter_keys.h"
 #include "qt/settings_cleaner.h"
 #include "qt/system_tray.hpp"
 
@@ -304,6 +305,8 @@ void cInterface::ShowUi()
 	scrollAreaMaterialEditor = mainWindow->ui->scrollArea_material;
 
 	sPrimitiveBasic::InitPrimitiveWireframeShapes();
+
+	new cParameterKeys(mainWindow, gPar);
 
 	// change some default settings with keeping compatibility with older versions
 	StartupDefaultSettings();
@@ -1443,6 +1446,8 @@ bool cInterface::QuitApplicationDialog()
 			// save applications settings
 			cSettings parSettings(cSettings::formatAppSettings);
 			SynchronizeInterface(gPar, gParFractal, qInterface::read);
+			// an undo can have set back this parameter
+			if (cParameterKeys::Instance()) cParameterKeys::Instance()->StoreToParameters();
 			parSettings.CreateText(gPar, gParFractal, gAnimFrames, gKeyframes);
 			parSettings.SaveToFile(systemData.GetIniFile());
 

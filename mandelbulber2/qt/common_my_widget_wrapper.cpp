@@ -48,6 +48,7 @@
 #include <QDebug>
 #include <QInputDialog>
 
+#include "parameter_keys.h"
 #include "script_dialog.h"
 
 #include "src/animation_flight.hpp"
@@ -102,6 +103,7 @@ const QAction *CommonMyWidgetWrapper::contextMenuEvent(
 	actionResetToDefault->setIcon(iconReset);
 
 	const QAction *selectedItem = nullptr;
+	const QAction *actionMapToKeys = nullptr;
 
 	if (parameterContainer)
 	{
@@ -144,6 +146,12 @@ const QAction *CommonMyWidgetWrapper::contextMenuEvent(
 				menu->addAction(QCoreApplication::translate("CommonMyWidgetWrapper", "Edit script"));
 			actionCopyParameterName = menu->addAction(
 				QCoreApplication::translate("CommonMyWidgetWrapper", "Copy parameter name"));
+			if (cParameterKeys::Instance()
+					&& cParameterKeys::Instance()->CanBeMapped(widget, containerName, parameterName))
+			{
+				actionMapToKeys =
+					menu->addAction(QCoreApplication::translate("CommonMyWidgetWrapper", "Map to keys..."));
+			}
 		}
 
 		selectedItem = menu->exec(event->globalPos());
@@ -211,6 +219,11 @@ const QAction *CommonMyWidgetWrapper::contextMenuEvent(
 						.arg(parName)
 						.arg(extension));
 			}
+			else if (selectedItem == actionMapToKeys)
+			{
+				cParameterKeys::Instance()->ShowDialog(
+					widget, parameterContainer->GetContainerName(), parameterName);
+			}
 		}
 	}
 	else
@@ -239,6 +252,12 @@ QString CommonMyWidgetWrapper::GetType(const QString &name)
 {
 	int firstDashPosition = name.indexOf("_");
 	return name.left(firstDashPosition);
+}
+
+bool CommonMyWidgetWrapper::IsParameter(const QString &container, const QString &parameter) const
+{
+	return parameterContainer && parameterName == parameter
+				 && parameterContainer->GetContainerName() == container;
 }
 
 QString CommonMyWidgetWrapper::getParameterContainerName()

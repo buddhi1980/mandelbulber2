@@ -546,7 +546,7 @@ void MyLineEdit::UpdateScriptAppearance(bool hasScript)
 
 void MyLineEdit::keyPressEvent(QKeyEvent *event)
 {
-	if (slider) // Only for numeric fields
+	if (GetType(objectName()) != "text") // Only for numeric fields, also without the focus
 	{
 		double change = 1.0;
 		switch (precision)
