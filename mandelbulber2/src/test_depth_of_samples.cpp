@@ -34,6 +34,8 @@
 
 #include "test.hpp"
 
+#include "cimage.hpp"
+#include "denoiser.h"
 #include "opencl_engine_render_fractal.h"
 
 // called by Test::textureBlend()
@@ -57,5 +59,25 @@ void TestDepthOfSamples()
 	// a pixel without an object stays background, two objects are averaged
 	QCOMPARE(cOpenClEngineRenderFractal::MixDepth(background, background, 2), background);
 	QCOMPARE(cOpenClEngineRenderFractal::MixDepth(1.0f, 3.0f, 2), 1.5f);
+
+	// the denoiser averages the depth of neighboring pixels: a column of an object at distance 2
+	// in front of the background
+	const int size = 9;
+	auto image = std::make_shared<cImage>(size, size);
+	cDenoiser denoiser(size, size, cDenoiser::medium);
+	denoiser.AllocMem();
+	for (int y = 0; y < size; y++)
+	{
+		for (int x = 0; x < size; x++)
+		{
+			const float depth = (x == 4) ? 2.0f : background;
+			image->PutPixelZBuffer(x, y, depth);
+			denoiser.UpdatePixel(x, y, sRGBFloat(0.5f, 0.5f, 0.5f), depth, 1.0f);
+		}
+	}
+	denoiser.Denoise(0, 0, size, size, false, image, 4);
+	const float edge = image->GetPixelZBuffer(4, 4);
+	QVERIFY2(fabs(edge - 2.0f) < 1e-5f, qPrintable(QString::number(edge)));
+	QCOMPARE(image->GetPixelZBuffer(3, 4), background);
 #endif // USE_OPENCL
 }
