@@ -544,6 +544,9 @@ void Test::netRenderFileNotSaved() const
 	QVERIFY(!receiver.ReceiveHeader(5, 0, "1_to_send.png"));
 	sender.AcknowledgeReceived(false);
 	QVERIFY(!sender.IsSending());
+
+	void TestQueueImageNotSaved(const QString &folder); // in test_queue_image_not_saved.cpp
+	TestQueueImageNotSaved(testFolder());
 }
 
 void Test::netRenderFramesOfClient() const
