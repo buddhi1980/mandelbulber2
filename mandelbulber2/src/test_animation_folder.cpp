@@ -87,7 +87,7 @@ void Test::animationFolderSeparator() const
 		testPar->Set("image_width", 5);
 		testPar->Set("image_height", 5);
 		testPar->Set(type + "_first_to_render", 50);
-		testPar->Set(type + "_last_to_render", 51);
+		testPar->Set(type + "_last_to_render", 50);
 		testPar->Set("anim_" + type + "_dir", folder);
 
 		std::shared_ptr<cImage> image(new cImage(5, 5));
