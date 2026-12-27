@@ -94,7 +94,8 @@ static std::vector<double> MeshColors(double shift, bool otherObject)
 	std::vector<double> vertices;
 	std::vector<long long> polygons;
 	std::vector<double> colorIndices;
-	const CVector3 center(shift, 0.0, 0.0);
+	// no vertex on an axis of the Mandelbulb, where the distance can't be calculated in every build
+	const CVector3 center(shift + 0.013, 0.027, 0.041);
 	const CVector3 limit(1.5, 1.5, 1.5);
 	MarchingCubes marchingCubes(par, parFractal, params, sequences, renderData, 12, 12, 12,
 		center - limit, center + limit, 0.05, &stop, vertices, polygons, colorIndices);
