@@ -91,6 +91,51 @@ bool cOpenClEngine::checkErr(cl_int err, QString functionName)
 		return true;
 }
 
+// A compiled program works on all devices of the same model with the same driver, so identical
+// devices need only one compilation
+bool cOpenClEngine::UseProgramOfIdenticalDevice(int d)
+{
+	const QList<cl::Device *> devices = hardware->getEnabledDevices();
+	const QList<cOpenClDevice::sDeviceInformation> infos = hardware->getSelectedDevicesInformation();
+	const auto vendor = [&devices](int i) { return devices[i]->getInfo<CL_DEVICE_VENDOR>(); };
+
+	for (int i = 0; i < d; i++)
+	{
+		cl_int err = CL_SUCCESS;
+		if (infos[i].deviceName != infos[d].deviceName || vendor(i) != vendor(d)
+				|| infos[i].deviceVersion != infos[d].deviceVersion
+				|| infos[i].driverVersion != infos[d].driverVersion
+				|| clPrograms[i]->getBuildInfo<CL_PROGRAM_BUILD_STATUS>(*devices[i], &err)
+						 != CL_BUILD_SUCCESS
+				|| err != CL_SUCCESS)
+			continue;
+
+		std::vector<size_t> sizes;
+		if (clPrograms[i]->getInfo(CL_PROGRAM_BINARY_SIZES, &sizes) != CL_SUCCESS || sizes.size() != 1
+				|| sizes[0] == 0)
+			continue;
+		std::vector<unsigned char> binary(sizes[0]);
+		unsigned char *data = binary.data();
+		if (clGetProgramInfo((*clPrograms[i])(), CL_PROGRAM_BINARIES, sizeof(data), &data, nullptr)
+				!= CL_SUCCESS)
+			continue;
+
+		const std::vector<cl::Device> oneDevice = {*devices[d]};
+		cl::Program::Binaries binaries;
+		binaries.push_back({binary.data(), binary.size()});
+		std::shared_ptr<cl::Program> program(
+			new cl::Program(*hardware->getContext(d), oneDevice, binaries, nullptr, &err));
+		if (err == CL_SUCCESS) err = program->build(oneDevice);
+		if (err == CL_SUCCESS) cl::Kernel(*program, GetKernelName().toLatin1().constData(), &err);
+		if (err != CL_SUCCESS) return false; // the program is compiled as for a different device
+
+		WriteLog(QString("OpenCL device #%1 uses the compiled program of device #%2").arg(d).arg(i), 2);
+		clPrograms[d] = program;
+		return true;
+	}
+	return false;
+}
+
 bool cOpenClEngine::Build(const QByteArray &programString, QString *errorText, bool quiet)
 {
 	if (hardware->getClDevices().size() > 0 && hardware->getEnabledDevices().size() > 0)
@@ -169,6 +214,7 @@ bool cOpenClEngine::Build(const QByteArray &programString, QString *errorText, b
 
 					QFile CurrentFile(systemDirectories.GetOpenCLCacheFolder() + QDir().separator()
 														+ programBuildCacheHashString + QString("%1").arg(d));
+					if (!CurrentFile.exists() && UseProgramOfIdenticalDevice(d)) continue;
 
 					// try to load program from cache
 					if (CurrentFile.open(QIODevice::ReadOnly))
