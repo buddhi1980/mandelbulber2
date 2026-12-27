@@ -482,5 +482,6 @@ FRACTAL_CLASS(cFractalPlatonicBulb)
 FRACTAL_CLASS(cFractalMorphBulb)
 FRACTAL_CLASS(cFractalLattesBulb)
 FRACTAL_CLASS(cFractalMcmullenBulb)
+FRACTAL_CLASS(cFractalBlaschkeBulb)
 
 #endif /* MANDELBULBER2_FORMULA_DEFINITION_ALL_FRACTAL_DEFINITIONS_H_ */
