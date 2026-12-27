@@ -49,11 +49,10 @@ cOpenCLWorkerOutputQueue::~cOpenCLWorkerOutputQueue()
 
 void cOpenCLWorkerOutputQueue::AddToQueue(const sClSingleOutput *data)
 {
-	lock.lock();
+	QMutexLocker locker(&lock); // unlocks also when there is no memory for the copy
 	queue.enqueue(*data);
 	// qDebug() << "Queue size after add" << queue.size();
 	// qDebug() << data->gridX << data->gridY << data->tileIndex;
-	lock.unlock();
 }
 
 cOpenCLWorkerOutputQueue::sClSingleOutput cOpenCLWorkerOutputQueue::GetFromQueue()

@@ -2329,6 +2329,28 @@ bool cOpenClEngineRenderFractal::RenderMulti(
 			denoiser->AllocMem();
 		}
 
+		// The workers use the data of this function, so they have to end before it is left by an
+		// exception
+		struct sWorkersGuard
+		{
+			QList<std::shared_ptr<QThread>> &threads;
+			bool *stopRequest;
+			~sWorkersGuard()
+			{
+				const bool previousStopRequest = *stopRequest;
+				for (auto &thread : threads)
+				{
+					if (thread->isRunning()) *stopRequest = true;
+				}
+				for (auto &thread : threads)
+				{
+					thread->quit();
+					thread->wait();
+				}
+				*stopRequest = previousStopRequest;
+			}
+		} workersGuard{threads, stopRequest};
+
 		// initializing and starting of all workers
 
 		WriteLog(QString("Creating threads for OpenCL workers"), 2);
@@ -2512,6 +2534,12 @@ bool cOpenClEngineRenderFractal::RenderMulti(
 			}
 			if (!outputQueue->isEmpty()) continueWhileLoop = true;
 		} while (continueWhileLoop);
+
+		for (const auto &worker : workers)
+		{
+			// the message is shown at one place, where the render job starts the engine
+			if (worker->wasOutOfMemory()) throw std::bad_alloc();
+		}
 
 		// emit the finall statistics state (the periodic refresh might have been
 		// skipped between processing of the last tile and the end of rendering)
