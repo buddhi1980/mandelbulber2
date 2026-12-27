@@ -63,10 +63,7 @@ private:
 	int difficulty;
 
 	QString exampleOutputPath;
-private slots:
-	void netRenderRejectedClient();
 
-private:
 	void renderExamples() const;
 	void testFlight() const;
 	void testKeyframe() const;

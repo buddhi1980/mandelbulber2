@@ -406,6 +406,25 @@ void Test::netrender()
 
 	QVERIFY2(netRenderServer->GetClientCount() == 1,
 		QString("client not connected to server.").toStdString().c_str());
+
+	// a client which is rejected must not disturb a client which is just sending a message
+	QTcpSocket rejected, other;
+	rejected.connectToHost("127.0.0.1", 5555);
+	QTRY_COMPARE(netRenderServer->GetClientCount(), 2);
+	other.connectToHost("127.0.0.1", 5555);
+	QTRY_COMPARE(netRenderServer->GetClientCount(), 3);
+
+	// only the header, the content is still on its way
+	QDataStream stream(&other);
+	stream << qint32(netRenderCmd_WORKER) << qint32(0) << qint32(100);
+	QTRY_COMPARE(netRenderServer->GetClient(2).msg.command, qint32(netRenderCmd_WORKER));
+
+	sMessage bad;
+	bad.command = netRenderCmd_BAD;
+	QVERIFY(cNetRenderTransport::SendData(&rejected, bad, 0));
+	QTRY_COMPARE(netRenderServer->GetClientCount(), 2);
+	QCOMPARE(netRenderServer->GetClient(1).msg.command, qint32(netRenderCmd_WORKER));
+	QCOMPARE(netRenderServer->GetClient(1).msg.size, 100);
 }
 
 void Test::netRenderFileDestination() const
