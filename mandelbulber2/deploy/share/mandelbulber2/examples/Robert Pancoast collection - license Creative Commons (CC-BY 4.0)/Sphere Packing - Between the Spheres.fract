@@ -1,0 +1,68 @@
+# Mandelbulber settings file
+# version 2.35
+# only modified parameters
+[main_parameters]
+ambient_occlusion 0.8;
+ambient_occlusion_enabled true;
+ambient_occlusion_mode 1;
+ambient_occlusion_quality 4;
+antialiasing_adaptive false;
+antialiasing_enabled true;
+antialiasing_ocl_depth 1;
+antialiasing_size 3;
+background_3_colors_enable false;
+background_color_1 1000 2000 4000;
+background_color_2 0400 0800 1800;
+basic_fog_color 0600 1200 2400;
+basic_fog_enabled true;
+basic_fog_visibility 2.2;
+camera 0.6525189419 1.186398076 0.3559194228;
+camera_distance_to_target 1.350185262;
+camera_rotation 153.8490595 -11.79184427 0;
+camera_top -0.09006764941 -0.1834379594 0.9788964877;
+detail_level 1;
+fill_light_color 0800 0a00 0e00;
+flight_last_to_render 0;
+fov 68;
+glow_enabled false;
+hdr true;
+image_height 1600;
+image_width 1600;
+keyframe_last_to_render 0;
+light1_color ff00 ec00 d200;
+light1_intensity 1.9;
+light1_is_defined true;
+light1_rotation -45 40 0;
+light1_soft_shadow_cone 8;
+light2_cast_shadows false;
+light2_color 7800 a800 ff00;
+light2_enabled true;
+light2_intensity 0.45;
+light2_is_defined true;
+light2_relative_position true;
+light2_rotation 70 10 0;
+light2_type directional;
+light3_cast_shadows false;
+light3_color ff00 c000 9000;
+light3_enabled true;
+light3_intensity 0.5;
+light3_is_defined true;
+light3_relative_position true;
+light3_rotation 160 35 0;
+light3_soft_shadow_cone 3;
+light3_type directional;
+mat1_coloring_speed 1;
+mat1_fresnel_reflectance true;
+mat1_is_defined true;
+mat1_metallic false;
+mat1_reflectance 0.25;
+mat1_specular 1.2;
+mat1_specular_width 0.08;
+mat1_surface_color_gradient 0 e2502f 391 e2502f 859 f59a3a 1406 f7e3b5 2031 58b9ae 2734 20708f 3516 34356e 4688 8a2f5c 9999 e2502f;
+node_0001_definition sphere_packing 1,1,1,0,1;
+raytraced_reflections true;
+reflections_max 1;
+target 0.07 0 0.08;
+[fractal_1]
+formula 312;
+transf_scale_1 0.7;

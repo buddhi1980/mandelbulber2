@@ -1,0 +1,62 @@
+# Mandelbulber settings file
+# version 2.35
+# only modified parameters
+[main_parameters]
+light3_soft_shadow_cone 1;
+light1_soft_shadow_cone 1;
+antialiasing_ocl_depth 1;
+ambient_occlusion 1.2;
+ambient_occlusion_enabled true;
+ambient_occlusion_mode 1;
+antialiasing_adaptive false;
+antialiasing_enabled true;
+background_3_colors_enable false;
+background_color_1 2200 2c00 3c00;
+background_color_2 0400 0500 0900;
+camera 1.439452608 -2.303124172 1.151562086;
+camera_distance_to_target 2.95;
+camera_rotation 32.00538321 -22.97690332 0;
+camera_top -0.2068904017 0.3310246427 0.9206622875;
+DE_factor 0.4;
+detail_level 1.5;
+fill_light_color 0800 0a00 0e00;
+fov 45;
+glow_enabled false;
+hdr true;
+image_height 1600;
+image_width 1600;
+light1_color ff00 ec00 d200;
+light1_intensity 2.4;
+light1_is_defined true;
+light1_rotation -45 40 0;
+light2_cast_shadows false;
+light2_color 7800 a800 ff00;
+light2_enabled true;
+light2_intensity 0.45;
+light2_is_defined true;
+light2_relative_position true;
+light2_rotation 70 10 0;
+light2_type directional;
+light3_color ff00 c000 9000;
+light3_enabled true;
+light3_intensity 1;
+light3_is_defined true;
+light3_relative_position true;
+light3_rotation 160 35 0;
+light3_type directional;
+mat1_coloring_speed 0.25;
+mat1_is_defined true;
+mat1_metallic false;
+mat1_specular 0.35;
+mat1_specular_width 0.3;
+mat1_surface_color_gradient 0 3a1030 3200 6b1f2e 4200 c4472a 5000 f0a040 5700 f8e4b8 6500 5fb8ac 7300 1f7a8c 8200 243a6b 9200 6b2a5e 9900 3a1030;
+node_0001_definition tilted_hopf_cubic 1,1,1,0,1;
+node_0002_definition Light #1 2,2,3,0,1,1;
+node_0002_material -1;
+node_0003_definition Light #2 3,3,3,0,2,2;
+node_0003_material -1;
+node_0004_definition Light #3 4,4,3,0,3,3;
+node_0004_material -1;
+[fractal_1]
+formula 328;
+transf_int_3 5;
