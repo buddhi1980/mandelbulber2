@@ -590,8 +590,8 @@ void Test::netRenderFramesOfClient() const
 	QCOMPARE(frames.TakeUnfinishedFrames(), QList<int>());
 
 	// a client reports the end of a job once, and never while the next job is already on its way
+	QList<netRenderStatus> reports; // has to outlive netRender, whose destructor reports a status
 	cNetRender netRender(nullptr);
-	QList<netRenderStatus> reports;
 	connect(&netRender, &cNetRender::NewStatusClient, &netRender,
 		[&]() { reports.append(netRender.GetStatus()); });
 	QVERIFY(netRender.BeginAnimationJob(netRender.NewAnimationJob()));
