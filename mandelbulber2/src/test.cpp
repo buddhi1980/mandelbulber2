@@ -610,6 +610,42 @@ void Test::escapeTimeSineFormula() const
 		const double real = std::abs(function(point + step) - function(point - step)) / (2.0 * step);
 		QVERIFY(derivative > real - 1e-5);
 	}
+
+	// a large imaginary part can also give a very small radius
+	const CVector4 small = iterate(CVector4(0.49999, 5.0, 0.0, 0.0), &derivative);
+	QVERIFY(small.Length() < 1e-24);
+
+	// the derivative is a length, also with a negative scale, and it contains the multiplier of C
+	par->Set("transf_scale_05", -0.5);
+	const sFractal negativeScale(par);
+	sExtendedAux aux = {};
+	aux.DE = 1.0;
+	CVector4 z(4.0, 0.0, 0.0, 0.0);
+	formula.FormulaCode(z, &negativeScale, aux);
+	QVERIFY(fabs(z.x + 2.0) < 1e-9);
+	QVERIFY(fabs(aux.DE - 0.5) < 1e-9);
+
+	par->Set("transf_scale_05", 0.5);
+	par->Set("transf_addCpixel_enabled_false", true);
+	par->Set("transf_constant_multiplier_111", CVector3(3.0, -4.0, 1.0));
+	const sFractal multiplierOfC(par);
+	aux.DE = 1.0;
+	z = CVector4(4.0, 0.0, 0.0, 0.0);
+	formula.FormulaCode(z, &multiplierOfC, aux);
+	QVERIFY(fabs(aux.DE - 4.5) < 1e-9);
+
+	// the base of the power has no logarithm when it isn't positive
+	par->Set("transf_addCpixel_enabled_false", false);
+	for (double base : {-1.0, 0.0, 0.0001})
+	{
+		par->Set("transf_scale_3", base);
+		const sFractal otherBase(par);
+		aux.DE = 1.0;
+		z = CVector4(1.4, 0.1, 0.2, 0.0);
+		formula.FormulaCode(z, &otherBase, aux);
+		QVERIFY(std::isfinite(z.Length()));
+		QVERIFY(std::isfinite(aux.DE));
+	}
 }
 
 // keyframe interpolation with linearly extrapolated end points (issue #695)

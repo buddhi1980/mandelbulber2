@@ -39,21 +39,35 @@ void cFractalEscapeTimeSine::FormulaCode(CVector4 &z, const sFractal *fractal, s
 	double angle = atan2(z.z, z.y);
 
 	// sin^2(pi * z / 2) = (1 - cos(pi * z)) / 2
-	double reAngle = re * M_PI;
+	// The period of 2 and the symmetries are removed before the multiplication by pi, because cosh()
+	// enlarges the rounding errors of single precision.
+	double turn = re - 2.0 * floor(0.5 * re + 0.5);
+	double absTurn = fabs(turn);
+	double sinReal = sin(M_PI * (absTurn > 0.5 ? 1.0 - absTurn : absTurn));
+	if (turn < 0.0) sinReal = -sinReal;
+	double cosReal = sin(M_PI * (0.5 - absTurn));
+
 	double imAngle = im * M_PI;
-	if (imAngle > 10.0) imAngle = 10.0; // the point has escaped, only prevents an overflow
+	if (imAngle > 70.0) imAngle = 70.0; // only prevents an overflow in single precision
 	double ch = cosh(imAngle);
 	double sh = sinh(imAngle);
-	double cosRe = cos(reAngle) * ch;
-	double cosIm = -sin(reAngle) * sh;
-	double sinRe = sin(reAngle) * ch;
-	double sinIm = cos(reAngle) * sh;
+	double cosRe = cosReal * ch;
+	double cosIm = -sinReal * sh;
+	double sinRe = sinReal * ch;
+	double sinIm = cosReal * sh;
 
 	// 3 ^ w = exp(w * log(3))
-	double log3 = log(fractal->transformCommon.scale3);
+	double log3 = log(fabs(fractal->transformCommon.scale3) + 1e-30); // also finite for 0
 	double expRe = 0.5 * log3 * (1.0 - cosRe);
 	double expIm = -0.5 * log3 * cosIm;
-	if (expRe > 30.0) expRe = 30.0;
+	// The point has escaped. The derivative is reduced like the logarithm of the radius, so the
+	// distance is still the same.
+	double reduction = 1.0;
+	if (expRe > 30.0)
+	{
+		reduction = 30.0 / expRe;
+		expRe = 30.0;
+	}
 	double mag = exp(expRe) * fractal->transformCommon.scale05;
 	double gRe = mag * cos(expIm);
 	double gIm = mag * sin(expIm);
@@ -62,7 +76,10 @@ void cFractalEscapeTimeSine::FormulaCode(CVector4 &z, const sFractal *fractal, s
 	double k = 0.5 * M_PI * log3;
 	double dRe = 1.0 + k * (re * sinRe - im * sinIm);
 	double dIm = k * (re * sinIm + im * sinRe);
-	double derivative = mag * sqrt(dRe * dRe + dIm * dIm);
+	double maxD = max(fabs(dRe), fabs(dIm)) + 1e-30; // the squares alone could overflow
+	dRe /= maxD;
+	dIm /= maxD;
+	double derivative = fabs(mag) * (maxD * reduction) * sqrt(dRe * dRe + dIm * dIm);
 
 	// f(z) = z * g(z)
 	double newRe = re * gRe - im * gIm;
@@ -71,7 +88,7 @@ void cFractalEscapeTimeSine::FormulaCode(CVector4 &z, const sFractal *fractal, s
 	// multiplication of the angle stretches the space around the axis x
 	double angleMultiplier = fractal->transformCommon.scale2;
 	double stretch = 0.0;
-	if (im > 1e-20) stretch = fabs(angleMultiplier * newIm / im);
+	if (im > 1e-20) stretch = fabs(angleMultiplier * newIm / im) * reduction;
 	if (stretch > derivative) derivative = stretch;
 	aux.DE = aux.DE * derivative + 1.0e-15;
 
@@ -85,8 +102,9 @@ void cFractalEscapeTimeSine::FormulaCode(CVector4 &z, const sFractal *fractal, s
 	// addCpixel
 	if (fractal->transformCommon.addCpixelEnabledFalse)
 	{
-		z += aux.const_c * fractal->transformCommon.constantMultiplierA111;
-		aux.DE += 1.0;
+		CVector4 multiplier = fractal->transformCommon.constantMultiplierA111;
+		z += aux.const_c * multiplier;
+		aux.DE += max(max(fabs(multiplier.x), fabs(multiplier.y)), fabs(multiplier.z));
 	}
 
 	// Analytic DE tweak

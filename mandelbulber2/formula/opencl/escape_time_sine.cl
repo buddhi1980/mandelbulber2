@@ -27,21 +27,35 @@ REAL4 EscapeTimeSineIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAu
 	REAL angle = atan2(z.z, z.y);
 
 	// sin^2(pi * z / 2) = (1 - native_cos(pi * z)) / 2
-	REAL reAngle = re * M_PI_F;
+	// The period of 2 and the symmetries are removed before the multiplication by pi, because cosh()
+	// enlarges the rounding errors of single precision.
+	REAL turn = re - 2.0f * floor(0.5f * re + 0.5f);
+	REAL absTurn = fabs(turn);
+	REAL sinReal = native_sin(M_PI_F * (absTurn > 0.5f ? 1.0f - absTurn : absTurn));
+	if (turn < 0.0f) sinReal = -sinReal;
+	REAL cosReal = native_sin(M_PI_F * (0.5f - absTurn));
+
 	REAL imAngle = im * M_PI_F;
-	if (imAngle > 10.0f) imAngle = 10.0f; // the point has escaped, only prevents an overflow
+	if (imAngle > 70.0f) imAngle = 70.0f; // only prevents an overflow in single precision
 	REAL ch = cosh(imAngle);
 	REAL sh = sinh(imAngle);
-	REAL cosRe = native_cos(reAngle) * ch;
-	REAL cosIm = -native_sin(reAngle) * sh;
-	REAL sinRe = native_sin(reAngle) * ch;
-	REAL sinIm = native_cos(reAngle) * sh;
+	REAL cosRe = cosReal * ch;
+	REAL cosIm = -sinReal * sh;
+	REAL sinRe = sinReal * ch;
+	REAL sinIm = cosReal * sh;
 
 	// 3 ^ w = exp(w * log(3))
-	REAL log3 = log(fractal->transformCommon.scale3);
+	REAL log3 = log(fabs(fractal->transformCommon.scale3) + 1e-30f); // also finite for 0
 	REAL expRe = 0.5f * log3 * (1.0f - cosRe);
 	REAL expIm = -0.5f * log3 * cosIm;
-	if (expRe > 30.0f) expRe = 30.0f;
+	// The point has escaped. The derivative is reduced like the logarithm of the radius, so the
+	// distance is still the same.
+	REAL reduction = 1.0f;
+	if (expRe > 30.0f)
+	{
+		reduction = 30.0f / expRe;
+		expRe = 30.0f;
+	}
 	REAL mag = exp(expRe) * fractal->transformCommon.scale05;
 	REAL gRe = mag * native_cos(expIm);
 	REAL gIm = mag * native_sin(expIm);
@@ -50,7 +64,10 @@ REAL4 EscapeTimeSineIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAu
 	REAL k = 0.5f * M_PI_F * log3;
 	REAL dRe = 1.0f + k * (re * sinRe - im * sinIm);
 	REAL dIm = k * (re * sinIm + im * sinRe);
-	REAL derivative = mag * native_sqrt(dRe * dRe + dIm * dIm);
+	REAL maxD = max(fabs(dRe), fabs(dIm)) + 1e-30f; // the squares alone could overflow
+	dRe /= maxD;
+	dIm /= maxD;
+	REAL derivative = fabs(mag) * (maxD * reduction) * native_sqrt(dRe * dRe + dIm * dIm);
 
 	// f(z) = z * g(z)
 	REAL newRe = re * gRe - im * gIm;
@@ -59,7 +76,7 @@ REAL4 EscapeTimeSineIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAu
 	// multiplication of the angle stretches the space around the axis x
 	REAL angleMultiplier = fractal->transformCommon.scale2;
 	REAL stretch = 0.0f;
-	if (im > 1e-20f) stretch = fabs(angleMultiplier * newIm / im);
+	if (im > 1e-20f) stretch = fabs(angleMultiplier * newIm / im) * reduction;
 	if (stretch > derivative) derivative = stretch;
 	aux->DE = aux->DE * derivative + 1.0e-15f;
 
@@ -73,8 +90,9 @@ REAL4 EscapeTimeSineIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAu
 	// addCpixel
 	if (fractal->transformCommon.addCpixelEnabledFalse)
 	{
-		z += aux->const_c * fractal->transformCommon.constantMultiplierA111;
-		aux->DE += 1.0f;
+		REAL4 multiplier = fractal->transformCommon.constantMultiplierA111;
+		z += aux->const_c * multiplier;
+		aux->DE += max(max(fabs(multiplier.x), fabs(multiplier.y)), fabs(multiplier.z));
 	}
 
 	// Analytic DE tweak
