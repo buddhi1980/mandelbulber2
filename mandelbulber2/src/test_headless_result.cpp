@@ -39,13 +39,16 @@
 #include <QtTest>
 
 #include "animation_frames.hpp"
+#include "file_image.hpp"
 #include "fractal_container.hpp"
 #include "fractparams.hpp"
 #include "global_data.hpp"
 #include "headless.h"
 #include "initparameters.hpp"
 #include "interface.hpp"
+#include "keyframes.hpp"
 #include "parameters.hpp"
+#include "stereo.h"
 
 // called by Test::testKeyframe(), the exit code of the program depends on these results
 void TestHeadlessResult(const QString &testFolder)
@@ -54,17 +57,20 @@ void TestHeadlessResult(const QString &testFolder)
 	const auto oldPar = gPar;
 	const auto oldParFractal = gParFractal;
 	const auto oldFrames = gAnimFrames;
+	const auto oldKeyframes = gKeyframes;
 	const std::shared_ptr<void> restore(nullptr,
 		[=](void *)
 		{
 			gPar = oldPar;
 			gParFractal = oldParFractal;
 			gAnimFrames = oldFrames;
+			gKeyframes = oldKeyframes;
 		});
 
 	gPar.reset(new cParameterContainer(*oldPar));
 	gParFractal.reset(new cFractalContainer(*oldParFractal));
 	gAnimFrames.reset(new cAnimationFrames());
+	gKeyframes.reset(new cKeyframes());
 	gPar->Set("image_width", 8);
 	gPar->Set("image_height", 8);
 	gPar->Set("opencl_enabled", false);
@@ -90,13 +96,71 @@ void TestHeadlessResult(const QString &testFolder)
 	QVERIFY(oldImage.setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser));
 	QCOMPARE(headless.IsCompleted(), canStillWrite);
 
-	gAnimFrames->AddFrame(gPar, gParFractal, 1);
-	gAnimFrames->AddFrame(gPar, gParFractal, 1);
+	// two frames of a flight animation and of a keyframe animation
+	gPar->Set("frames_per_keyframe", 2);
+	for (int i = 0; i < 2; i++)
+	{
+		gAnimFrames->AddFrame(gPar, gParFractal, 1);
+		gKeyframes->AddFrame(gPar, gParFractal, 2);
+	}
+	gPar->Set("flight_animation_image_type", int(ImageFileSave::IMAGE_FILE_TYPE_PNG));
+	gPar->Set("keyframe_animation_image_type", int(ImageFileSave::IMAGE_FILE_TYPE_PNG));
 	gPar->Set("flight_first_to_render", 0);
 	gPar->Set("flight_last_to_render", 0);
-	gPar->Set("anim_flight_dir", folder);
-	headless.RenderFlightAnimation();
-	QVERIFY(headless.IsCompleted());
-	QVERIFY(
-		QFile::exists(folder + "frame_0000001.png") || QFile::exists(folder + "frame_0000001.jpg"));
+	gPar->Set("keyframe_first_to_render", 0);
+	gPar->Set("keyframe_last_to_render", 2);
+
+	for (const bool isFlight : {true, false})
+	{
+		const QString type = isFlight ? "flight" : "keyframes";
+		// renders the animation into its own folder and tells whether all frames are saved
+		const auto render = [&](const QString &name)
+		{
+			const QString dir = folder + type + "_" + name + QDir::separator();
+			QDir().mkpath(dir);
+			gPar->Set("anim_flight_dir", dir);
+			gPar->Set("anim_keyframe_dir", dir);
+			if (isFlight)
+				headless.RenderFlightAnimation();
+			else
+				headless.RenderKeyframeAnimation();
+			return headless.IsCompleted();
+		};
+		const auto file = [&](const QString &name) { return folder + type + "_" + name; };
+
+		QVERIFY2(render("plain"), qPrintable(type));
+		QVERIFY2(QFile::exists(file("plain/frame_0000001.png")), qPrintable(type));
+		// the first frame is there already
+		QVERIFY(QFile::remove(file("plain/frame_0000001.png")));
+		QVERIFY2(render("plain"), qPrintable(type));
+		QVERIFY2(QFile::exists(file("plain/frame_0000001.png")), qPrintable(type));
+
+		gPar->Set("color_postfix", QString("_color"));
+		QVERIFY2(render("postfix"), qPrintable(type));
+		QVERIFY2(QFile::exists(file("postfix/frame_0000001_color.png")), qPrintable(type));
+		gPar->Set("color_postfix", QString());
+
+		gPar->Set("stereo_enabled", true);
+		gPar->Set("stereo_mode", int(cStereo::stereoLeftRight));
+		gPar->Set("stereoscopic_in_separate_files", true);
+		QVERIFY2(render("stereo"), qPrintable(type));
+		QVERIFY2(QFile::exists(file("stereo/frame_0000001_right.png")), qPrintable(type));
+		gPar->Set("stereo_enabled", false);
+
+		gPar->Set("normal_enabled", true);
+		gPar->Set("normal_postfix", QString("_normal"));
+		gPar->Set("save_channels_in_separate_folders", true);
+		QVERIFY2(render("folders"), qPrintable(type));
+		QVERIFY2(QFile::exists(file("folders/_normal/frame_0000001.png")), qPrintable(type));
+
+		// a file has the name of the folder for the normals, so these images can't be saved
+		QVERIFY(QDir().mkpath(file("blocked")));
+		QFile blocker(file("blocked/_normal"));
+		QVERIFY(blocker.open(QIODevice::WriteOnly));
+		blocker.close();
+		QVERIFY2(!render("blocked"), qPrintable(type));
+		QVERIFY2(QFile::exists(file("blocked/frame_0000001.png")), qPrintable(type));
+		gPar->Set("normal_enabled", false);
+		gPar->Set("save_channels_in_separate_folders", false);
+	}
 }

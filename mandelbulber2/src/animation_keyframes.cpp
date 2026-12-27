@@ -791,6 +791,7 @@ bool cKeyframeAnimation::InitFrameRanges(sFrameRanges *frameRanges)
 
 void cKeyframeAnimation::InitFrameMarkers(const sFrameRanges &frameRanges)
 {
+	renderedFramesSaved = true;
 	alreadyRenderedFrames.resize(frameRanges.totalFrames);
 	alreadyRenderedFrames.fill(false);
 	reservedFrames.clear();
@@ -1184,7 +1185,8 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 				// lose the images that were still being saved when the process terminated.
 				const ImageFileSave::enumImageFileType fileType =
 					ImageFileSave::enumImageFileType(params->Get<int>("keyframe_animation_image_type"));
-				SaveImage(filename, fileType, image, nullptr);
+				if (!AreFilesSaved(SaveImage(filename, fileType, image, nullptr)))
+					renderedFramesSaved = false;
 			}
 			else
 			{
@@ -1731,17 +1733,9 @@ QString cKeyframeAnimation::GetKeyframeFilename(int index, int subIndex, bool ne
 
 bool cKeyframeAnimation::AreAllFramesSaved() const
 {
-	const int totalFrames = keyframes->GetTotalNumberOfFrames();
-	int endFrame = params->Get<int>("keyframe_last_to_render");
-	if (endFrame == 0 || endFrame > totalFrames) endFrame = totalFrames;
-
-	for (int frameNo = params->Get<int>("keyframe_first_to_render"); frameNo < endFrame; frameNo++)
-	{
-		const QFileInfo file(GetKeyframeFilename(
-			keyframes->GetKeyframeIndex(frameNo), keyframes->GetSubIndex(frameNo), false));
-		if (!file.isFile() || file.size() == 0) return false;
-	}
-	return totalFrames > 0;
+	// frames from an earlier render and from NetRender clients are marked as rendered as well
+	return renderedFramesSaved && !alreadyRenderedFrames.isEmpty()
+				 && !alreadyRenderedFrames.contains(false);
 }
 
 parameterContainer::enumMorphType cKeyframeAnimation::GetMorphType(int row) const

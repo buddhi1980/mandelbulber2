@@ -809,6 +809,7 @@ bool cFlightAnimation::InitFrameRanges(sFrameRanges *frameRanges)
 
 void cFlightAnimation::InitFrameMarkers(const sFrameRanges &frameRanges)
 {
+	renderedFramesSaved = true;
 	alreadyRenderedFrames.resize(frameRanges.totalFrames);
 	alreadyRenderedFrames.fill(false);
 	reservedFrames.clear();
@@ -1144,6 +1145,7 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 			const ImageFileSave::enumImageFileType fileType =
 				ImageFileSave::enumImageFileType(params->Get<int>("flight_animation_image_type"));
 			listOfSavedFiles = SaveImage(filename, fileType, image, gMainInterface->mainWindow);
+			if (!AreFilesSaved(listOfSavedFiles)) renderedFramesSaved = false;
 
 			renderedFramesCount++;
 			alreadyRenderedFrames[index] = true;
@@ -1618,16 +1620,9 @@ QString cFlightAnimation::GetFlightFilename(int index, bool netRenderCache) cons
 
 bool cFlightAnimation::AreAllFramesSaved() const
 {
-	const int totalFrames = frames->GetNumberOfFrames();
-	int endFrame = params->Get<int>("flight_last_to_render");
-	if (endFrame == 0 || endFrame > totalFrames) endFrame = totalFrames;
-
-	for (int index = params->Get<int>("flight_first_to_render"); index < endFrame; index++)
-	{
-		const QFileInfo file(GetFlightFilename(index, false));
-		if (!file.isFile() || file.size() == 0) return false;
-	}
-	return totalFrames > 0;
+	// frames from an earlier render and from NetRender clients are marked as rendered as well
+	return renderedFramesSaved && !alreadyRenderedFrames.isEmpty()
+				 && !alreadyRenderedFrames.contains(false);
 }
 
 void cFlightAnimation::slotExportFlightToKeyframes() const
