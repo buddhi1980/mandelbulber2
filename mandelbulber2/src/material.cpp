@@ -771,6 +771,9 @@ void CreateMaterialsVector(const std::shared_ptr<cParameterContainer> params,
 			int matIndex = parameterName.mid(3, positionOfDash - 3).toInt();
 			if (parameterName.mid(positionOfDash + 1) == "is_defined")
 			{
+				// the first pass keeps the highest number only, so a negative one is not
+				// covered by the resize above and would be written outside of the vector
+				if (matIndex < 0 || matIndex >= static_cast<int>(materials->size())) continue;
 				(*materials)[matIndex] = cMaterial(matIndex, params, loadTextures, quiet, useNetRender);
 			}
 		}
