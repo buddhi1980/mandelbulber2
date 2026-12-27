@@ -42,10 +42,12 @@ def dates_of_files(files):
 			timestamp = int(line[1:])
 			continue
 		fields = line.split('\t')
+		# the name is done where the file was added: an older commit with the same name added another
+		# file, which was deleted since then
 		if len(fields) == 2 and fields[1] in name_now:
-			dates[name_now[fields[1]]] = timestamp
+			dates[name_now.pop(fields[1])] = timestamp
 		elif len(fields) == 3 and fields[2] in name_now:
-			name = name_now[fields[2]]
+			name = name_now.pop(fields[2])
 			dates[name] = timestamp
 			name_now[fields[1]] = name
 	return dates
@@ -67,6 +69,7 @@ def main():
 		return 0
 
 	count = 0
+	failed = 0
 	for name in files:
 		path = os.path.join(REPOSITORY, name)
 		if name not in dates or not os.path.isfile(path):
@@ -74,9 +77,16 @@ def main():
 		if arguments.dry_run:
 			print(time.strftime('%Y-%m-%d', time.localtime(dates[name])), name[len(EXAMPLES) + 1:])
 		else:
-			os.utime(path, (dates[name], dates[name]))
+			try:
+				os.utime(path, (dates[name], dates[name]))
+			except OSError as error:
+				print('WARNING: date not set:', error)
+				failed += 1
+				continue
 		count += 1
 	print('%d of %d examples have a date' % (count, len(files)))
+	if failed:
+		print('WARNING: the dates of %d examples could not be set' % failed)
 	return 0
 
 
