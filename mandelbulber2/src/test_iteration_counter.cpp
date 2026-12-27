@@ -34,10 +34,9 @@
 
 #include "test.hpp"
 
+#include <functional>
 #include <memory>
 #include <vector>
-
-#include <QDir>
 
 #include "cimage.hpp"
 #include "common_params.hpp"
@@ -51,7 +50,6 @@
 #include "rendering_configuration.hpp"
 #include "settings.hpp"
 #include "statistics.h"
-#include "system_directories.hpp"
 
 #include "formula/definition/abstract_fractal.h"
 
@@ -117,50 +115,67 @@ void Test::iterationCounter() const
 	QCOMPARE(out.calculatedIters, formula.calls);
 }
 
+// renders a small image of the default scene, which is a Mandelbulb, and returns its statistics
+static void renderForStatistics(
+	const std::function<void(cParameterContainer *)> &changeParameters, cStatistics *statistics)
+{
+	std::shared_ptr<cParameterContainer> par(new cParameterContainer());
+	std::shared_ptr<cFractalContainer> fractPar(new cFractalContainer());
+	par->SetContainerName("main");
+	InitParams(par);
+	InitNodeParams(1, par);
+	InitMaterialParams(1, par);
+	for (int i = 0; i < fractPar->size(); i++)
+	{
+		fractPar->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+		InitFractalParams(fractPar->at(i));
+	}
+	cSettings settings(cSettings::formatFullText);
+	settings.BeQuiet(true);
+	QVERIFY(
+		settings.LoadFromString("# Mandelbulber settings file\n# version 2.35\n[main_parameters]\n"
+														"N 250;\n[fractal_1]\n"));
+	QVERIFY(settings.Decode(par, fractPar));
+	par->Set("image_width", 40);
+	par->Set("image_height", 40);
+	par->Set("opencl_enabled", false);
+	changeParameters(par.get());
+
+	bool stopRequest = false;
+	std::shared_ptr<cImage> image(new cImage(40, 40));
+	cRenderingConfiguration config;
+	config.DisableRefresh();
+	config.DisableProgressiveRender();
+	cRenderJob renderJob(par, fractPar, image, 1, &stopRequest);
+	QVERIFY(renderJob.Init(cRenderJob::still, config));
+	QVERIFY(renderJob.Execute());
+	*statistics = renderJob.GetStatistics();
+}
+
 void Test::iterationCounterOrbitTraps() const
 {
-	// returns the counted iterations of a small image
-	auto countIterations = [](bool fakeLights, long long *iterations)
-	{
-		std::shared_ptr<cParameterContainer> par(new cParameterContainer());
-		std::shared_ptr<cFractalContainer> fractPar(new cFractalContainer());
-		par->SetContainerName("main");
-		InitParams(par);
-		InitNodeParams(1, par);
-		InitMaterialParams(1, par);
-		for (int i = 0; i < fractPar->size(); i++)
-		{
-			fractPar->at(i)->SetContainerName(QString("fractal") + QString::number(i));
-			InitFractalParams(fractPar->at(i));
-		}
-		cSettings settings(cSettings::formatFullText);
-		settings.BeQuiet(true);
-		QVERIFY(settings.LoadFromFile(
-			QDir::toNativeSeparators(systemDirectories.sharedDir + "/examples/mandelbox001.fract")));
-		QVERIFY(settings.Decode(par, fractPar));
-		par->Set("image_width", 40);
-		par->Set("image_height", 40);
-		par->Set("opencl_enabled", false);
-		par->Set("fake_lights_enabled", fakeLights);
-
-		bool stopRequest = false;
-		std::shared_ptr<cImage> image(new cImage(40, 40));
-		cRenderingConfiguration config;
-		config.DisableRefresh();
-		config.DisableProgressiveRender();
-		cRenderJob renderJob(par, fractPar, image, 1, &stopRequest);
-		QVERIFY(renderJob.Init(cRenderJob::still, config));
-		QVERIFY(renderJob.Execute());
-		*iterations = renderJob.GetStatistics().totalNumberOfIterations;
-	};
-
-	long long without = 0;
-	long long withLights = 0;
-	countIterations(false, &without);
-	countIterations(true, &withLights);
-	QVERIFY(without > 0);
-	QVERIFY2(withLights > without,
+	cStatistics without;
+	cStatistics withLights;
+	renderForStatistics([](cParameterContainer *) {}, &without);
+	renderForStatistics(
+		[](cParameterContainer *par) { par->Set("fake_lights_enabled", true); }, &withLights);
+	QVERIFY(without.totalNumberOfIterations > 0);
+	QVERIFY2(withLights.totalNumberOfIterations > without.totalNumberOfIterations,
 		qPrintable(QString("%1 iterations with and %2 without orbit trap lights")
-								 .arg(withLights)
-								 .arg(without)));
+				.arg(withLights.totalNumberOfIterations)
+				.arg(without.totalNumberOfIterations)));
+}
+
+void Test::iterationCounterHistogram() const
+{
+	// the limit of the object is much lower than N, which is the size of the histogram
+	const int maxiter = 5;
+	cStatistics statistics;
+	renderForStatistics([maxiter](cParameterContainer *par)
+		{ par->Set("node_0001_formula_maxiter", maxiter); }, &statistics);
+	const cHistogram &histogram = statistics.histogramIterations;
+	QVERIFY(histogram.GetSize() > maxiter + 1);
+	QVERIFY(histogram.GetHist(maxiter) > 0);
+	for (int i = maxiter + 1; i <= histogram.GetSize(); i++)
+		QCOMPARE(int(histogram.GetHist(i)), 0);
 }

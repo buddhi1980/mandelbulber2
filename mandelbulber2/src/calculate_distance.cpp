@@ -257,6 +257,7 @@ double CalculateDistanceFromObjectsTree(const sParamRender &params,
 		const auto &primitives = params.primitives.allPrimitives;
 		const int nodeCount = int(nodes.size());
 		int totalIters = 0;
+		int totalCalculatedIters = 0;
 
 		// The traversal stack buffer is owned by the caller (one per rendering
 		// thread, pre-allocated and sized to the scene nesting depth).
@@ -302,6 +303,7 @@ double CalculateDistanceFromObjectsTree(const sParamRender &params,
 			{
 				out->maxiter = false;
 				out->distance = limitBoxDist;
+				out->calculatedIters = 0;
 				out->totalIters = 0;
 				return limitBoxDist;
 			}
@@ -328,6 +330,7 @@ double CalculateDistanceFromObjectsTree(const sParamRender &params,
 			int objectId = -1;
 			int sequenceIndex = -1;
 			int leafIters = 0;
+			int leafCalculatedIters = 0;
 
 			// Apply combined inverse transform (world -> local space)
 			// using the pre-calculated 4×4 homogeneous matrix.
@@ -404,6 +407,7 @@ double CalculateDistanceFromObjectsTree(const sParamRender &params,
 						objectId = node.internalObjectId;
 						sequenceIndex = seqIndex;
 						leafIters = nodeOut.iters;
+						leafCalculatedIters = nodeOut.calculatedIters;
 						out->totalIters += nodeOut.totalIters;
 					}
 					else
@@ -481,6 +485,7 @@ double CalculateDistanceFromObjectsTree(const sParamRender &params,
 					sequenceIndex = seqIndex;
 					objectId = seq->internalObjectId;
 					leafIters = nodeOut.iters;
+					leafCalculatedIters = nodeOut.calculatedIters;
 					out->totalIters += nodeOut.totalIters;
 					if (objectId >= 0)
 					{
@@ -534,6 +539,7 @@ double CalculateDistanceFromObjectsTree(const sParamRender &params,
 			mergeChildIntoParent(
 				leaf, &stack[stackLevel], data, stack[stackLevel].detailSize, in.normalCalculationMode);
 			totalIters += leafIters;
+			totalCalculatedIters += leafCalculatedIters;
 		}
 
 		// final node summation
@@ -569,6 +575,7 @@ double CalculateDistanceFromObjectsTree(const sParamRender &params,
 			out->transformedPoint = in.point;
 		}
 		out->iters = totalIters;
+		out->calculatedIters = totalCalculatedIters;
 		out->detailLevelMultiplier = 1.0;
 		if (stack[0].closestObjectId >= 0
 				&& stack[0].closestObjectId < static_cast<int>(data->objectData.size()))
@@ -609,6 +616,7 @@ double CalculateDistanceSimple(const sParamRender &params, const sDistanceIn &in
 		out->distance = 1e20;
 		out->maxiter = false;
 		out->iters = 0;
+		out->calculatedIters = 0;
 		out->colorIndex = 0.0;
 		return 1e20;
 	}
@@ -632,6 +640,7 @@ double CalculateDistanceSimple(const sParamRender &params, const sDistanceIn &in
 		// qDebug() << "computed distance" << distance;
 		out->maxiter = fractOut.maxiter;
 		out->iters = fractOut.iters;
+		out->calculatedIters = fractOut.calculatedIters;
 		out->colorIndex = fractOut.colorIndex;
 		out->totalIters += fractOut.calculatedIters;
 
@@ -704,6 +713,7 @@ double CalculateDistanceSimple(const sParamRender &params, const sDistanceIn &in
 		out->maxiter = fractOut.maxiter;
 		bool maxiter = fractOut.maxiter;
 		out->iters = fractOut.iters;
+		out->calculatedIters = fractOut.calculatedIters;
 		out->colorIndex = fractOut.colorIndex;
 		out->totalIters += fractOut.calculatedIters;
 

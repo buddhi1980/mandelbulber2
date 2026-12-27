@@ -92,6 +92,7 @@ private slots:
 	void statisticsWithoutSamples() const;
 	void iterationCounter() const;
 	void iterationCounterOrbitTraps() const;
+	void iterationCounterHistogram() const;
 	void audioBufferToMono() const;
 	void regressionScenesWrapper() const;
 	void netRenderCacheCleanup() const;

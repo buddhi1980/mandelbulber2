@@ -837,7 +837,7 @@ void cRenderWorker::RayMarching(
 		inOut->stepBuff[i].iters = distanceOut.iters;
 		inOut->stepBuff[i].distThresh = distThresh;
 
-		workerStatistics.histogramIterations.Add(distanceOut.iters);
+		workerStatistics.histogramIterations.Add(distanceOut.calculatedIters);
 		workerStatistics.totalNumberOfIterations += distanceOut.totalIters;
 
 		// Surface hit: the SDF distance is less than the threshold.
@@ -951,7 +951,7 @@ void cRenderWorker::RayMarching(
 			// steps may sample points where no object was resolved.
 			UpdateHitObject(distanceOut, out);
 
-			workerStatistics.histogramIterations.Add(distanceOut.iters);
+			workerStatistics.histogramIterations.Add(distanceOut.calculatedIters);
 			workerStatistics.totalNumberOfIterations += distanceOut.totalIters;
 
 			step *= 0.5;
