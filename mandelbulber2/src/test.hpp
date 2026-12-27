@@ -76,8 +76,8 @@ private slots:
 	static void cleanup();
 	void renderExamplesWrapper() const;
 	void exportCameraPath() const;
-	void endOfAnimationRange() const;
 	void netrender();
+	void endOfAnimationRange() const;
 	void netRenderFileDestination() const;
 	void netRenderFileNameTraversal() const;
 	void netRenderLineDataSize() const;
