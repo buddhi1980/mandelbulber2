@@ -1053,8 +1053,7 @@ void cRandomizerDialog::slotClickedSaveButton()
 	{
 		filenames = dialog.selectedFiles();
 		QString filename = QDir::toNativeSeparators(filenames.first());
-		parSettings.SaveToFile(filename);
-		systemData.lastSettingsFile = filename;
+		if (parSettings.SaveToFile(filename)) systemData.lastSettingsFile = filename;
 	}
 }
 

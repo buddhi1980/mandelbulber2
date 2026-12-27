@@ -38,6 +38,17 @@
 
 #include <QTextStream>
 
+#ifdef Q_OS_WIN
+#include <fcntl.h>
+#include <io.h>
+#include <share.h>
+#include <sys/locking.h>
+#else
+#include <csignal>
+
+#include <sys/resource.h>
+#endif
+
 #include "animation_flight.hpp"
 #include "animation_frames.hpp"
 #include "animation_keyframes.hpp"
@@ -566,6 +577,75 @@ void Test::testFlight() const
 }
 
 // keyframe interpolation with linearly extrapolated end points (issue #695)
+void Test::settingsSaveKeepsOldFile() const
+{
+	// saving which fails in the middle must not damage the file which was saved before
+	const QString fileName = testFolder() + QDir::separator() + "savedScene.fract";
+	const QString oldText = QString("old settings\n").repeated(1000);
+	const QString newText = QString("new settings\n").repeated(20000);
+
+	auto contentOfFile = [fileName]()
+	{
+		QFile file(fileName);
+		if (!file.open(QIODevice::ReadOnly)) return QString();
+		return QString::fromLatin1(file.readAll());
+	};
+
+	cSettings oldSettings(cSettings::formatFullText);
+	oldSettings.LoadFromString(oldText);
+	QVERIFY(oldSettings.SaveToFile(fileName));
+	QCOMPARE(contentOfFile(), oldText);
+
+	cSettings newSettings(cSettings::formatFullText);
+	newSettings.LoadFromString(newText);
+
+#ifdef Q_OS_WIN
+	// another program uses the file: everything behind the first 50 kB can't be written
+	int handle = -1;
+	QCOMPARE(int(_wsopen_s(&handle, reinterpret_cast<const wchar_t *>(fileName.utf16()),
+						 _O_RDWR | _O_BINARY, _SH_DENYNO, 0)),
+		0);
+	_lseek(handle, 50000, SEEK_SET);
+	const bool locked = _locking(handle, _LK_NBLCK, 1000000) == 0;
+	const bool saved = newSettings.SaveToFile(fileName);
+	_lseek(handle, 50000, SEEK_SET);
+	_locking(handle, _LK_UNLCK, 1000000);
+	_close(handle);
+	QVERIFY(locked);
+#else
+	// files can't be larger than 50 kB, like on a full disk
+	rlimit oldLimit;
+	QCOMPARE(getrlimit(RLIMIT_FSIZE, &oldLimit), 0);
+	rlimit smallLimit = oldLimit;
+	smallLimit.rlim_cur = 50000;
+	const auto oldHandler = signal(SIGXFSZ, SIG_IGN);
+	QCOMPARE(setrlimit(RLIMIT_FSIZE, &smallLimit), 0);
+	const bool saved = newSettings.SaveToFile(fileName);
+	setrlimit(RLIMIT_FSIZE, &oldLimit);
+	signal(SIGXFSZ, oldHandler);
+#endif
+	const QString content = contentOfFile();
+	QVERIFY2(content == oldText,
+		qPrintable(QString("the old file is damaged: %1 of %2 bytes, saving returned %3")
+				.arg(content.size())
+				.arg(newText.size())
+				.arg(saved)));
+	QVERIFY(!saved);
+
+	// without the obstacle the file is replaced
+	QVERIFY(newSettings.SaveToFile(fileName));
+	QVERIFY(contentOfFile() == newText);
+
+#ifndef Q_OS_WIN
+	// a link stays a link and the file behind it is written
+	const QString linkName = testFolder() + QDir::separator() + "linkedScene.fract";
+	QVERIFY(QFile::link(fileName, linkName));
+	QVERIFY(oldSettings.SaveToFile(linkName));
+	QVERIFY(QFileInfo(linkName).isSymLink());
+	QVERIFY(contentOfFile() == oldText);
+#endif
+}
+
 void Test::testMorphSplineEnds() const
 {
 	using namespace parameterContainer;

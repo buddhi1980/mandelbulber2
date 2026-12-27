@@ -46,6 +46,7 @@
 
 #include "animation_frames.hpp"
 #include "error_message.hpp"
+#include "files.h"
 #include "fractal_container.hpp"
 #include "fractal_enums.h"
 #include "initparameters.hpp"
@@ -485,22 +486,17 @@ QString cSettings::DecodeAndDecompress(const QString &text) const
 bool cSettings::SaveToFile(QString filename) const
 {
 	WriteLogString("Saving settings started", filename, 2);
-	QFile qFile(filename);
-	if (qFile.open(QIODevice::WriteOnly))
-	{
-		QTextStream outStream(&qFile);
-		outStream << settingsText;
-		outStream.flush();
-		qFile.close();
-		return true;
-	}
-	else
-	{
-		cErrorMessage::showMessage(
-			QString("Settings file not saved!\n") + filename + "\n" + qFile.errorString(),
-			cErrorMessage::errorMessage);
-		return false;
-	}
+	QByteArray data;
+	QTextStream outStream(&data);
+	outStream << settingsText;
+	outStream.flush();
+
+	QString errorText;
+	if (WriteFileSafely(filename, data, &errorText)) return true;
+
+	cErrorMessage::showMessage(QString("Settings file not saved!\n") + filename + "\n" + errorText,
+		cErrorMessage::errorMessage);
+	return false;
 }
 
 /**

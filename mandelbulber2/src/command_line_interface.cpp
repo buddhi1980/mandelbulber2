@@ -1005,7 +1005,7 @@ void cCommandLineInterface::handleArgs()
 						exit(2);
 					}
 					parSettings.CreateText(gPar, gParFractal, gAnimFrames, gKeyframes);
-					parSettings.SaveToFile(filename);
+					if (!parSettings.SaveToFile(filename)) exit(2);
 					WriteLogString("cCommandLineInterface::handleArgs(): touched file", filename, 3);
 					exit(0);
 				}
