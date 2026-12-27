@@ -647,6 +647,7 @@ void CNetRenderClient::ProcessRequestReceivedFile(sMessage *inMsg)
 			stream.readRawData(buffer.data(), fileSize);
 
 			QCryptographicHash hashCrypt(QCryptographicHash::Md4);
+			hashCrypt.addData(requestedFileName.toUtf8());
 			hashCrypt.addData(requestedFileName.toLocal8Bit());
 			if (frameIndexForRequestedFile >= 0)
 			{

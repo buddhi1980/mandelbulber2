@@ -500,6 +500,12 @@ void Test::netRenderFileNameTraversal() const
 	QVERIFY(!QFile::exists(escaped));
 	QVERIFY(QFile::exists(destinationDir + "accepted.png"));
 	QVERIFY(!receiver.IsReceiving());
+
+	if (!IsBenchmarking())
+	{
+		void TestNetRenderCacheNames(const QString &folder); // in test_netrender_cache_names.cpp
+		TestNetRenderCacheNames(testFolder());
+	}
 }
 
 void Test::testFlightWrapper() const
