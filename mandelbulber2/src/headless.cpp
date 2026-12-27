@@ -200,10 +200,32 @@ bool cHeadless::RenderVoxelKeyframeAnimation(const QString &voxelFormat)
 	gKeyframes->ClearMorphCache();
 
 	bool completed = true;
+	const auto numberOfFrame = [](int frame) { return QString("%1").arg(frame, 5, 10, QChar('0')); };
+	const auto meshFileOfFrame = [&meshFile, &numberOfFrame](int frame)
+	{
+		return meshFile.dir().filePath(
+			meshFile.completeBaseName() + "_" + numberOfFrame(frame) + ".ply");
+	};
+	const auto folderOfFrame = [&slicesFolder, &numberOfFrame](int frame)
+	{ return slicesFolder.filePath("frame_" + numberOfFrame(frame)); };
 	const int firstFrame = gPar->Get<int>("keyframe_first_to_render");
 	const int totalFrames = gKeyframes->GetTotalNumberOfFrames();
 	int lastFrame = gPar->Get<int>("keyframe_last_to_render");
 	if (lastFrame == 0 || lastFrame > totalFrames) lastFrame = totalFrames;
+
+	// with the option --never-delete nothing is exported when one of the files already exists
+	for (int frame = firstFrame; systemData.silent && frame < lastFrame; frame++)
+	{
+		const QString name = voxelFormat == "ply" ? meshFileOfFrame(frame) : folderOfFrame(frame);
+		if (voxelFormat == "ply" ? QFile::exists(name)
+														 : !cVoxelExport::FindLayers(QDir(name)).isEmpty())
+		{
+			cErrorMessage::showMessage(QObject::tr("%1 already exists, nothing is exported").arg(name),
+				cErrorMessage::errorMessage);
+			emit finished();
+			return false;
+		}
+	}
 
 	for (int frame = firstFrame; frame < lastFrame; frame++)
 	{
@@ -213,10 +235,18 @@ bool cHeadless::RenderVoxelKeyframeAnimation(const QString &voxelFormat)
 		gKeyframes->GetInterpolatedFrameAndConsolidate(frame, gPar, gParFractal);
 		cScripts::EvaluateAll(gPar, gParFractal);
 
-		const QString frameNumber = QString("%1").arg(frame, 5, 10, QChar('0'));
-		const QString frameMeshFile =
-			meshFile.dir().filePath(meshFile.completeBaseName() + "_" + frameNumber + ".ply");
-		const QString frameFolder = slicesFolder.filePath("frame_" + frameNumber);
+		const QString frameMeshFile = meshFileOfFrame(frame);
+		const QString frameFolder = folderOfFrame(frame);
+
+		// frames which are ready are skipped like in rendering of images, so an interrupted export can
+		// be continued
+		if (IsVolumeExported(voxelFormat, frameMeshFile, frameFolder))
+		{
+			cErrorMessage::showMessage(
+				QObject::tr("Frame %1 is already exported").arg(frame), cErrorMessage::infoMessage);
+			continue;
+		}
+
 		if (voxelFormat == "slice" && !slicesFolder.mkpath(frameFolder))
 		{
 			cErrorMessage::showMessage(
@@ -238,9 +268,30 @@ bool cHeadless::RenderVoxelKeyframeAnimation(const QString &voxelFormat)
 	return completed;
 }
 
+bool cHeadless::IsVolumeExported(
+	const QString &voxelFormat, const QString &meshFileName, const QString &slicesFolder)
+{
+	// a mesh file is created only when it is complete
+	if (voxelFormat == "ply") return QFile::exists(EnsureFileExtension(meshFileName, "ply"));
+	const int numberOfLayers = gPar->Get<int>("voxel_samples_z");
+	return numberOfLayers > 0
+				 && cVoxelExport::FindLayers(QDir(slicesFolder)).size() >= numberOfLayers;
+}
+
 bool cHeadless::ExportVolume(
 	const QString &voxelFormat, const QString &meshFileName, const QString &slicesFolder)
 {
+	// the option --never-delete
+	if (systemData.silent
+			&& (IsVolumeExported(voxelFormat, meshFileName, slicesFolder)
+					|| (voxelFormat == "slice" && !cVoxelExport::FindLayers(QDir(slicesFolder)).isEmpty())))
+	{
+		cErrorMessage::showMessage(QObject::tr("%1 already exists, nothing is exported")
+																 .arg(voxelFormat == "ply" ? meshFileName : slicesFolder),
+			cErrorMessage::errorMessage);
+		return false;
+	}
+
 	CVector3 limitMin;
 	CVector3 limitMax;
 	if (gPar->Get<bool>("voxel_custom_limit_enabled"))
