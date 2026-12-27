@@ -47,6 +47,7 @@
 #include <QTemporaryDir>
 
 #include "algebra.hpp"
+#include "error_message.hpp"
 
 class cVoxelExport : public QObject
 {
@@ -71,6 +72,7 @@ private:
 	bool StoreLayer(int z) const;
 	bool PrepareFolder();
 	bool MoveLayersFromTemporaryFolder();
+	void ShowMessage(const QString &text, cErrorMessage::enumMessageType type) const;
 
 	std::vector<unsigned char> voxelLayer;
 	long long w, h, l;
