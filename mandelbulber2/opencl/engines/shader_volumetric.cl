@@ -624,6 +624,8 @@ float4 VolumetricShader(__constant sClInConstants *consts, sRenderData *renderDa
 			int fakeLightMaxLoop = 1;
 			if (consts->params.common.fakeLightsColor2Enabled) fakeLightMaxLoop = 2;
 			if (consts->params.common.fakeLightsColor3Enabled) fakeLightMaxLoop = 3;
+			// a scene without fractals has no orbit traps
+			if (renderData->numberOfHybridSequences <= 0) fakeLightMaxLoop = 0;
 
 			for (int fakeLightLoop = 0; fakeLightLoop < fakeLightMaxLoop; fakeLightLoop++)
 			{
