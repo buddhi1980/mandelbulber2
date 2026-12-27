@@ -213,6 +213,7 @@ plus 159 standalone transforms, 47 dIFS transforms, 14 dIFS fractals, 5 testing 
 | Wedge Crystal | wedge_crystal | CustomDE | 100 | depth, gap |
 | Hyperbolic Beadwork | hyperbolic_beadwork | CustomDE | 100 | position of the view, bead size |
 | Six Mirrors | six_mirrors | CustomDE | 100 | twist parameters, depth |
+| Carved Shells | carved_shells | CustomDE | 100 | complex lambda, thickness |
 
 ## The classic Mandelbulb math
 

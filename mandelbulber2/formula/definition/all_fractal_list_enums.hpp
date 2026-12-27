@@ -377,6 +377,7 @@ enum enumFractalFormula
 	wedgeCrystal = 320,
 	hyperbolicBeadwork = 321,
 	sixMirrors = 322,
+	carvedShells = 323,
 
 	transfAddConstant = 1001,
 	transfRotation = 1002,
