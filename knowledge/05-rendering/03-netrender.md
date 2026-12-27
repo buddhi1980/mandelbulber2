@@ -137,11 +137,12 @@ nothing is lost before the server exits (used in headless mode).
   (`cHeadless::slotNetRender`).
 - Clients always render distributed still images on CPU (see
   [calculation modes](02-calculation-modes.md)), because only the CPU renderer shares single lines.
-  `cRenderJob::Init()` switches `opencl_enabled` off in the job's own copy of the parameters when
-  the program is a client and no animation is rendered; the client's own setting is not changed.
-  `opencl_enabled` is a `paramApp` and never crosses the wire, only `opencl_mode` does
-  (`cNetRenderServer::listOfAppSettingToTransfer`, `src/netrender_server.hpp`). Animation frames
-  are rendered as whole images, so a client with OpenCL switched on renders them on GPU.
+  `cRenderJob::Init()` sets `gNetRender->SetAnimation()` for every job and switches
+  `opencl_enabled` off in the client's own copy of the parameters of a still image; the setting of
+  the client is not changed. `opencl_enabled` is a `paramApp` and never crosses the wire, only
+  `opencl_mode` does (`cNetRenderServer::listOfAppSettingToTransfer`, `src/netrender_server.hpp`).
+  Animation frames are rendered as whole images, so a client with OpenCL switched on renders them
+  on GPU, unless the server has `opencl_mode` none.
 
 ## Configuration parameters
 
