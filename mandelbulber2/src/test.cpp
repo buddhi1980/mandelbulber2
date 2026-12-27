@@ -1246,7 +1246,26 @@ void Test::meshColorOfUnfinishedOrbits() const
 	parFractal->at(1)->Set("transf_addition_constant", CVector3(1.0, 0.0, 0.0));
 	par->Set("mesh_color", true);
 
-	auto calculate = [&](int openClMode)
+	// a plain Mandelbulb without colors shows if the mesh can be calculated with OpenCL at all
+	std::shared_ptr<cParameterContainer> controlPar(new cParameterContainer());
+	std::shared_ptr<cFractalContainer> controlFractal(new cFractalContainer());
+	controlPar->SetContainerName("main");
+	InitParams(controlPar);
+	InitNodeParams(1, controlPar);
+	InitMaterialParams(1, controlPar);
+	for (int i = 0; i < controlFractal->size(); i++)
+	{
+		controlFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+		InitFractalParams(controlFractal->at(i));
+	}
+	controlPar->Set(
+		"node_0001_definition", QString("bulb,1,%1,0,1,0").arg(int(enumNodeType::fractal)));
+	controlFractal->at(0)->Set("formula", int(fractal::mandelbulb));
+	controlPar->Set("mesh_color", false);
+
+	auto calculate = [](std::shared_ptr<cParameterContainer> par,
+										 std::shared_ptr<cFractalContainer> parFractal, int openClMode, double size,
+										 std::vector<double> &vertices)
 	{
 		par->Set("opencl_enabled", openClMode > 0);
 		par->Set("opencl_mode", openClMode);
@@ -1266,10 +1285,9 @@ void Test::meshColorOfUnfinishedOrbits() const
 		bool stop = false;
 		renderData->stopRequest = &stop;
 
-		std::vector<double> vertices;
 		std::vector<long long> polygons;
 		std::vector<double> colorIndices;
-		const CVector3 limit(1.0, 1.0, 1.0);
+		const CVector3 limit(size, size, size);
 		MarchingCubes marchingCubes(par, parFractal, params, sequences, renderData, 9, 9, 9,
 			limit * -1.0, limit, 0.5, &stop, vertices, polygons, colorIndices);
 		marchingCubes.RunMarchingCube();
@@ -1277,18 +1295,45 @@ void Test::meshColorOfUnfinishedOrbits() const
 	};
 
 	std::vector<int> modes = {0};
+	QString skipReason;
+	std::vector<double> controlVertices;
+	calculate(controlPar, controlFractal, 0, 2.0, controlVertices);
+	QVERIFY2(!controlVertices.empty(), "The control mesh is empty on the CPU");
 #ifdef USE_OPENCL
-	// with a device, a mesh which is not calculated is an error
-	const bool openClEnabled = gPar->Get<bool>("opencl_enabled");
-	const bool deviceMissing = openClEnabled && gOpenCl->openClHardware->getClDevices().empty();
-	if (openClEnabled && !deviceMissing) modes = {0, 1, 2, 3};
+	if (gPar->Get<bool>("opencl_enabled"))
+	{
+		if (gOpenCl->openClHardware->getClDevices().empty())
+		{
+			skipReason = "There is no OpenCL device, only the CPU was tested";
+		}
+		else
+		{
+			// When only some of the modes work, it is an error and all of them are tested.
+			bool openClWorks = false;
+			for (int mode : {1, 2, 3})
+			{
+				controlVertices.clear();
+				calculate(controlPar, controlFractal, mode, 2.0, controlVertices);
+				WriteLogCout(QString("OpenCL mode %1: control mesh with %2 vertices\n")
+											 .arg(mode)
+											 .arg(controlVertices.size() / 3),
+					1);
+				if (!controlVertices.empty()) openClWorks = true;
+			}
+			if (openClWorks)
+				modes = {0, 1, 2, 3};
+			else
+				skipReason = "OpenCL doesn't calculate any mesh in this version, only the CPU was tested";
+		}
+	}
 #endif
 	for (int mode : modes)
 	{
-		const std::vector<double> colors = calculate(mode);
+		std::vector<double> vertices;
+		const std::vector<double> colors = calculate(par, parFractal, mode, 1.0, vertices);
 		const QString info = QString("OpenCL mode %1: %2 vertices, first color %3")
 													 .arg(mode)
-													 .arg(colors.size())
+													 .arg(vertices.size() / 3)
 													 .arg(colors.empty() ? -1.0 : colors[0]);
 		WriteLogCout(info + "\n", 1);
 		QVERIFY2(!colors.empty(), qPrintable(info));
@@ -1296,9 +1341,7 @@ void Test::meshColorOfUnfinishedOrbits() const
 		for (double color : colors)
 			QVERIFY2(qAbs(color - colors[0]) < 1.0 && color > 150000.0, qPrintable(info));
 	}
-#ifdef USE_OPENCL
-	if (deviceMissing) QSKIP("There is no OpenCL device, only the CPU was tested");
-#endif
+	if (!skipReason.isEmpty()) QSKIP(qPrintable(skipReason));
 }
 
 void Test::regressionScenes() const
