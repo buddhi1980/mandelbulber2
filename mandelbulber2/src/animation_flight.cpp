@@ -275,6 +275,7 @@ void cFlightAnimation::RecordFlight(bool continueRecording)
 		}
 		else
 		{
+			mainInterface->ReEnablePeriodicRefresh();
 			return;
 		}
 	}
@@ -284,6 +285,7 @@ void cFlightAnimation::RecordFlight(bool continueRecording)
 		{
 			cErrorMessage::showMessage(
 				QObject::tr("No frames recorded before. Unable to continue."), cErrorMessage::errorMessage);
+			mainInterface->ReEnablePeriodicRefresh();
 			return;
 		}
 	}
@@ -294,6 +296,7 @@ void cFlightAnimation::RecordFlight(bool continueRecording)
 		cErrorMessage::showMessage(
 			QObject::tr("Rendering engine is busy. Stop unfinished rendering before starting new one"),
 			cErrorMessage::errorMessage);
+		mainInterface->ReEnablePeriodicRefresh();
 		return;
 	}
 
@@ -303,6 +306,7 @@ void cFlightAnimation::RecordFlight(bool continueRecording)
 		if (mainInterface->stopRequest || systemData.globalStopRequest)
 		{
 			emit updateProgressHide();
+			mainInterface->ReEnablePeriodicRefresh();
 			return;
 		}
 		emit updateProgressAndStatus(QObject::tr("Recording flight path"),
@@ -1013,6 +1017,8 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 		emit showErrorMessage(
 			QObject::tr("Rendering engine is busy. Stop unfinished rendering before starting new one"),
 			cErrorMessage::errorMessage);
+		if (!systemData.noGui && image->IsMainImage() && !gNetRender->IsClient())
+			mainInterface->ReEnablePeriodicRefresh();
 		return false;
 	}
 
@@ -1045,7 +1051,12 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 
 	// range of keyframes to render
 	sFrameRanges frameRanges;
-	if (!InitFrameRanges(&frameRanges)) return false;
+	if (!InitFrameRanges(&frameRanges))
+	{
+		if (!systemData.noGui && image->IsMainImage() && !gNetRender->IsClient())
+			mainInterface->ReEnablePeriodicRefresh();
+		return false;
+	}
 
 	if (!systemData.noGui && image->IsMainImage() && !gNetRender->IsClient())
 	{
