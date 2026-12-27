@@ -1372,6 +1372,56 @@ void Test::beatDetection() const
 		}
 	}
 
+	// Bass drum at every third sixteenth note, so the accents repeat with 4/3 of the tempo. The snare
+	// drum is at the beats 2 and 4, and the hi-hat is quiet.
+	{
+		const double bpm = 82.0;
+		const double firstBar = 0.2;
+		const double sixteenth = 60.0 / bpm / 4.0;
+		const QString bassDrum = "x..x..x...x..x..";
+		std::vector<float> samples(size_t(sampleRate * lengthInSeconds));
+		unsigned int random = 1;
+		auto noise = [&random]()
+		{
+			random = random * 1103515245u + 12345u;
+			return float((random >> 16) & 0x7fff) / 16384.0f - 1.0f;
+		};
+		for (float &sample : samples)
+			sample = 0.01f * noise();
+		auto addSound = [&](double time, bool bass, double volume, double decay)
+		{
+			const size_t start = size_t(time * sampleRate);
+			for (size_t i = 0; i < size_t(sampleRate / 7) && start + i < samples.size(); i++)
+			{
+				const double t = double(i) / sampleRate;
+				samples[start + i] +=
+					float(volume * exp(-decay * t) * (bass ? sin(2.0 * M_PI * 60.0 * t) : double(noise())));
+			}
+		};
+		int numberOfBars = 0;
+		for (int i = 0; firstBar + i * sixteenth < lengthInSeconds - 0.3; i++)
+		{
+			const double time = firstBar + i * sixteenth;
+			const int position = i % 16;
+			if (bassDrum[position] == 'x') addSound(time, true, position == 0 ? 0.8 : 0.6, 25.0);
+			if (position == 4 || position == 12) addSound(time, false, 0.3, 30.0);
+			if (position % 2 == 0) addSound(time, false, 0.05, 90.0);
+			if (position == 0) numberOfBars++;
+		}
+		const sBeats beats = DetectBeats(samples, sampleRate);
+		const sConstantTempo tempo = FitConstantTempo(beats);
+		QVERIFY2(qAbs(tempo.bpm - bpm) < 0.1 && qAbs(tempo.firstBeat - firstBar) < 0.02,
+			qPrintable(QString("syncopated: %1 bpm, %2 s").arg(tempo.bpm).arg(tempo.firstBeat)));
+		int barsFound = 0;
+		for (size_t i = 0; i < beats.times.size(); i++)
+		{
+			const double bar = (beats.times[i] - firstBar) / (16.0 * sixteenth);
+			if (beats.positionInBar[i] == 0 && qAbs(bar - round(bar)) < 0.01) barsFound++;
+		}
+		QVERIFY2(barsFound >= numberOfBars - 1,
+			qPrintable(QString("syncopated: %1 of %2 bars").arg(barsFound).arg(numberOfBars)));
+	}
+
 	// silence, noise and very short tracks have no beats
 	std::vector<float> noise(size_t(sampleRate) * 20);
 	unsigned int random = 1;

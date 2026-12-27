@@ -54,9 +54,11 @@ const double bassFrequency = 160.0;
 const double minBpm = 40.0;
 const double maxBpm = 240.0;
 const int tempiPerOctave = 48;
-const double preferredBpm = 120.0;
+const double preferredBpm = 110.0;
 const double tempoWindow = 8.0;			 // seconds
 const double tempoStep = 0.5;				 // seconds
+const double shortestBar = 1.3;			 // seconds
+const double longestBar = 5.0;			 // seconds
 const double lowestConfidence = 0.3; // noise gives lower values
 const double latency = 0.0045; // seconds between the start of a hard sound and the detected peak
 
@@ -289,6 +291,26 @@ double HighestAround(const tSeries &values, double position, int range)
 	return highest;
 }
 
+// The strongest repetition within the length of a bar has to be a whole number of beats. Otherwise
+// a syncopated rhythm, for example with an accent at every third sixteenth note, gives a period
+// which doesn't fit into the bars. The result is how much weaker the best multiple is.
+double MissingBars(const tSeries &correlation, double period)
+{
+	const int shortest = int(shortestBar * frameRate);
+	const int longest = std::min(int(longestBar * frameRate), int(correlation.size()) - 3);
+	if (longest <= shortest) return 0.0;
+	const double strongest =
+		*std::max_element(correlation.begin() + shortest, correlation.begin() + longest + 1);
+	double ofBeats = 0.0;
+	for (int beats : {2, 3, 4, 6, 8})
+	{
+		const double lag = beats * period;
+		if (lag >= shortest - 2 && lag <= longest + 2)
+			ofBeats = std::max(ofBeats, HighestAround(correlation, lag, 2));
+	}
+	return std::max(strongest - ofBeats, 0.0);
+}
+
 struct sTempoCurve
 {
 	tSeries period;	 // frames per beat, one value for every step of the tempo window
@@ -354,7 +376,8 @@ sTempoCurve FollowTempo(const tSeries &onsets)
 				/ 2.0;
 			const double octaves = log2(60.0 * frameRate / period / preferredBpm);
 			strengths[s][state] = strength;
-			scores[s][state] = strength * exp(-0.5 * octaves * octaves);
+			scores[s][state] =
+				(strength - MissingBars(correlation, period)) * exp(-0.5 * octaves * octaves);
 		}
 	}
 

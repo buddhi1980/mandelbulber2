@@ -234,6 +234,7 @@ void cAudioTrackCollection::LoadAllAudioFiles(
 {
 	QStringList listOfAllParameters = audioTracks.keys();
 	QStringList notLoadedFiles;
+	QStringList filesWithoutBeats;
 
 	for (int i = 0; i < listOfAllParameters.length(); i++)
 	{
@@ -251,12 +252,25 @@ void cAudioTrackCollection::LoadAllAudioFiles(
 				params->Get<double>("keyframe_frames_per_second"));
 			audioTracks[listOfAllParameters[i]]->calculateFFT();
 
-			// an enabled sound animation without its audio file would render without any effect
-			if (!audioTracks[listOfAllParameters[i]]->isLoaded()
+			// an enabled sound animation without its audio file or without beats would render without any
+			// effect
+			if (reportMissingFiles
 					&& params->Get<bool>(FullParameterName("enable", listOfAllParameters.at(i))))
 			{
-				notLoadedFiles.append(
-					params->Get<QString>(FullParameterName("soundfile", listOfAllParameters.at(i))));
+				const QString soundFile =
+					params->Get<QString>(FullParameterName("soundfile", listOfAllParameters.at(i)));
+				const sAudioSyncSettings sync = ReadSyncSettings(params,
+					[&](const QString &name) { return FullParameterName(name, listOfAllParameters.at(i)); });
+
+				if (!audioTracks[listOfAllParameters[i]]->isLoaded())
+				{
+					notLoadedFiles.append(soundFile);
+				}
+				else if (sync.useBeats && sync.beatSource == sAudioSyncSettings::beatsOfMusic
+								 && audioTracks[listOfAllParameters[i]]->getBeats().times.empty())
+				{
+					filesWithoutBeats.append(soundFile);
+				}
 			}
 		}
 	}
@@ -268,6 +282,14 @@ void cAudioTrackCollection::LoadAllAudioFiles(
 		cErrorMessage::showMessage(
 			QObject::tr("Can't load audio file for animation by sound!\n") + notLoadedFiles.join("\n"),
 			cErrorMessage::errorMessage);
+	}
+	if (reportMissingFiles && !filesWithoutBeats.isEmpty() && !gNetRender->IsClient())
+	{
+		filesWithoutBeats.removeDuplicates();
+		cErrorMessage::showMessage(
+			QObject::tr("No regular beat was found in the audio file for animation by sound!\n")
+				+ filesWithoutBeats.join("\n"),
+			cErrorMessage::warningMessage);
 	}
 }
 
