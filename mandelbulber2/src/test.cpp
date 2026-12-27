@@ -36,6 +36,7 @@
 
 #include <memory>
 
+#include <QSignalSpy>
 #include <QTextStream>
 
 #include "animation_flight.hpp"
@@ -56,6 +57,7 @@
 #include "multi_val.hpp"
 #include "netrender.hpp"
 #include "netrender_file_receiver.hpp"
+#include "objects_tree.h"
 #include "opencl_global.h"
 #include "opencl_hardware.h"
 #include "random.hpp"
@@ -915,6 +917,55 @@ void Test::renderSimple() const
 		renderJob->Execute();
 	else
 		QVERIFY2(renderJob->Execute(), "example render failed.");
+}
+
+void Test::renderSceneWithoutObjects() const
+{
+	// all nodes of the objects tree are disabled, as in the background reference of the randomizer
+	// (issue #1177). The render has to finish and show the background.
+	const QString exampleFileName =
+		QDir::toNativeSeparators(systemDirectories.sharedDir + QDir::separator() + "examples"
+														 + QDir::separator() + "mandelbox001.fract");
+
+	std::shared_ptr<cParameterContainer> testPar(new cParameterContainer());
+	std::shared_ptr<cFractalContainer> testParFractal(new cFractalContainer());
+
+	testPar->SetContainerName("main");
+	InitParams(testPar);
+	InitNodeParams(1, testPar);
+	InitMaterialParams(1, testPar);
+	for (int i = 0; i < testParFractal->size(); i++)
+	{
+		testParFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+		InitFractalParams(testParFractal->at(i));
+	}
+
+	cSettings parSettings(cSettings::formatFullText);
+	parSettings.BeQuiet(true);
+	parSettings.LoadFromFile(exampleFileName);
+	parSettings.Decode(testPar, testParFractal);
+	testPar->Set("image_width", 40);
+	testPar->Set("image_height", 40);
+	testPar->Set("opencl_enabled", false);
+
+	const QList<int> nodeIds = cObjectsTree::GetDefinedNodeIds(testPar);
+	QVERIFY(!nodeIds.isEmpty());
+	for (int nodeId : nodeIds)
+	{
+		testPar->Set(QString("node_%1_enabled").arg(nodeId, 4, 10, QChar('0')), false);
+	}
+
+	bool stopRequest = false;
+	std::shared_ptr<cImage> image(new cImage(40, 40));
+	cRenderingConfiguration config;
+	config.DisableRefresh();
+	config.DisableProgressiveRender();
+
+	cRenderJob renderJob(testPar, testParFractal, image, 1, &stopRequest);
+	QSignalSpy fullyRendered(&renderJob, &cRenderJob::fullyRendered);
+	QVERIFY(renderJob.Init(cRenderJob::still, config));
+	QVERIFY2(renderJob.Execute(), "render of a scene without objects failed.");
+	QCOMPARE(fullyRendered.count(), 1);
 }
 
 void Test::randomLightsDistributionShape() const

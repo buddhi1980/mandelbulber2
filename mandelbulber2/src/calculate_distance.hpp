@@ -88,8 +88,8 @@ struct sDistanceOut
 {
 	double distance;
 	double colorIndex;
-	int iters;
-	int totalIters;
+	int iters = 0;			// iterations at this point; used by the histogram and the shaders
+	int totalIters = 0; // all calculated iterations, including the additional ones for delta DE
 	int objectId;
 	bool maxiter;
 	int seqIndex;
