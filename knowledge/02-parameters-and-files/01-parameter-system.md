@@ -150,7 +150,16 @@ Mandelbulber 1.x files and is handled by the importer (see
 
 Deletion helpers (`DeleteAllPrimitiveParams`, `DeleteAllMaterialParams`, `DeleteAllLightParams`,
 `DeleteAllNodeParams`) remove whole groups by name prefix and are run before decoding a settings
-file.
+file. Exception: the whole scene-reset branch of `cSettings::Decode()` is skipped for
+`formatAppSettings` (the startup `.ini`, the resolution-presets file) - application settings store
+only `paramApp` entries and must never wipe the scene structure built in `main()`.
+
+The default scene light is created by `InitDefaultSceneLight(par)` (new in 2.36, restoring the
+pre-2.36 behavior where a fresh scene always had one directional light): it registers the
+`light1_*` set (`InitLightParams(1)` + `light1_is_defined=true`) and a `light`-type objects-tree
+node for it (`node_XXXX_definition`, first free id >= 2 - id 1 is the default fractal node -,
+material -1, at the origin). It is called from `main()` right after `InitNodeParams(1, gPar)` and
+is idempotent - it returns early when any `lightN_is_defined` is already true.
 
 ## cParameterContainer API (src/parameters.*)
 

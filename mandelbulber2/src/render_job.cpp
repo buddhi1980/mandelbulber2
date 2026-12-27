@@ -469,16 +469,9 @@ bool cRenderJob::Execute()
 						renderData.get());
 				}
 
-				if (renderData->hybridFractalSequences.GetNumberOfSequences() == 0
-						&& renderData->nodesDataForRendering.empty())
-				{
-					WriteLog(
-						"cRenderJob: objectsTree is enabled but no fractal sequences and no nodes were "
-						"created. Rendering will be skipped. Please check the object-tree structure in "
-						"the settings.",
-						1);
-					continue;
-				}
+				// A scene without enabled objects is rendered as well: it shows the background only.
+				// Skipping it would leave the image untouched and the job would never report that it is
+				// finished (issue #1177).
 
 				// Apply node-tree materials to objectData.
 				// nodeDataForRendering.material holds the inherited world material (computed with
