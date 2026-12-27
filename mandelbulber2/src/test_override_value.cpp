@@ -85,12 +85,12 @@ void Test::overrideValueText() const
 		{"image_width", "640", "640"}, {"image_width", "640px", ""}, {"image_width", "640.5", ""},
 		{"image_width", "640 480", ""}, {"image_width", "99999999999", ""},
 		{"DE_factor", "1e-3", "1e-3"}, {"DE_factor", "-2", "-2"}, {"DE_factor", "one", ""},
-		{"DE_factor", "nan", ""}, {"DOF_enabled", "True", "1"}, {"DOF_enabled", "false", "0"},
-		{"DOF_enabled", "1", "1"}, {"DOF_enabled", "yes", ""}, {"camera", "1  -2 3", "1 -2 3"},
-		{"camera", "1 2", "1 2"}, {"camera", "1,2,3", ""}, {"camera", "1 x 3", ""},
-		{"camera", "1 2 3 4", ""}, {"background_color_1", "ffff 0 80", "ffff 0 80"},
-		{"background_color_1", "red", ""}, {"file_background", "a  file.jpg", "a  file.jpg"},
-		{"file_background", "", ""}};
+		{"DE_factor", "nan", ""}, {"DE_factor", "inf", ""}, {"camera", "1 nan 3", ""},
+		{"DOF_enabled", "True", "1"}, {"DOF_enabled", "false", "0"}, {"DOF_enabled", "1", "1"},
+		{"DOF_enabled", "yes", ""}, {"camera", "1  -2 3", "1 -2 3"}, {"camera", "1 2", "1 2"},
+		{"camera", "1,2,3", ""}, {"camera", "1 x 3", ""}, {"camera", "1 2 3 4", ""},
+		{"background_color_1", "ffff 0 80", "ffff 0 80"}, {"background_color_1", "red", ""},
+		{"file_background", "a  file.jpg", "a  file.jpg"}, {"file_background", "", ""}};
 	for (const sCase &c : cases)
 	{
 		const cOneParameter parameter = par->GetAsOneParameter(c.name);

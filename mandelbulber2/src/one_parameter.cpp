@@ -34,10 +34,9 @@
 
 #include "one_parameter.hpp"
 
-#include <cmath>
-
 #include <QDebug>
 #include <QLocale>
+#include <QtNumeric>
 
 #include "write_log.hpp"
 
@@ -231,7 +230,10 @@ bool cOneParameter::ParseUserText(QString *text) const
 		else if (valueType == typeRgb)
 			component.toInt(&isNumber, 16);
 		else
-			isNumber = std::isfinite(QLocale().toDouble(component, &isNumber)) && isNumber;
+		{
+			// not std::isfinite(): with -ffast-math the compiler may assume that it is always true
+			isNumber = qIsFinite(QLocale().toDouble(component, &isNumber)) && isNumber;
+		}
 		if (!isNumber) return false;
 	}
 
