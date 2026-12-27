@@ -170,6 +170,7 @@ void DefineFractalList(QList<cAbstractFractal *> *fractals)
 	// new formulas of 2.36
 	fractals->append(new cFractalPlatonicBulb());
 	fractals->append(new cFractalMorphBulb());
+	fractals->append(new cFractalLattesBulb());
 
 	// ----- Linear -------
 
