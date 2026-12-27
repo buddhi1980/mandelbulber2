@@ -480,6 +480,8 @@ double MarchingCubes::getDistance(double x, double y, double z, double *colorInd
 
 	double dist = CalculateDistance(*params.get(), *fractals.get(), distanceIn, &distanceOut,
 		renderData.get(), &objectStacks[threadNum]);
+	// the color is calculated in the coordinates of the object, the same as in the rendered image
+	if (distanceOut.hasTransformedPoint) point = distanceOut.transformedPoint;
 
 	// The object id is only valid inside the objectData range (the distance code reports 0
 	// for a point where no object was resolved), so the snapshot and the material lookup
