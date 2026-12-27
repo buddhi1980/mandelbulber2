@@ -1068,7 +1068,7 @@ void cCommandLineInterface::handleArgs()
 	}
 }
 
-void cCommandLineInterface::handleOverrideParameters() const
+void cCommandLineInterface::handleOverrideParameters()
 {
 #if QT_VERSION < QT_VERSION_CHECK(5, 14, 0)
 	QStringList overrideParameters =
@@ -1085,12 +1085,22 @@ void cCommandLineInterface::handleOverrideParameters() const
 		if (matchType.hasMatch())
 		{
 			fractalIndex = matchType.captured(1).toInt() - 1;
+			if (fractalIndex < 0 || fractalIndex >= gParFractal->size())
+			{
+				// without this the value would go to a parameter of the scene with the same name
+				cErrorMessage::showMessage(QString("Override '%1' is not valid\n"
+																					 "the number of the fractal has to be from 1 to %2")
+																		 .arg(overrideParameters[i])
+																		 .arg(gParFractal->size()),
+					cErrorMessage::errorMessage);
+				parser.showHelp(cliErrorOverrideInvalid);
+			}
 			overrideParameters[i] = matchType.captured(2);
 		}
 		QStringList overrideParameter = overrideParameters[i].split(QRegularExpression("\\="));
 		if (overrideParameter.size() == 2)
 		{
-			if (fractalIndex >= 0 && fractalIndex < gParFractal->size())
+			if (fractalIndex >= 0)
 			{
 				gParFractal->at(fractalIndex)
 					->Set(overrideParameter[0].trimmed(), overrideParameter[1].trimmed());
