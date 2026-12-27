@@ -86,7 +86,9 @@ void TestMeshLimits()
 		highest =
 			CVector3(qMax(highest.x, vertex.x), qMax(highest.y, vertex.y), qMax(highest.z, vertex.z));
 	}
-	const QString info = QString("mesh from %1 to %2").arg(lowest.Debug(), highest.Debug());
+	const QString info =
+		QString("mesh from %1 to %2")
+			.arg(QString::fromStdString(lowest.Debug()), QString::fromStdString(highest.Debug()));
 	// the size of a cell is 0.04
 	QVERIFY2((lowest - limitMin).Length() < 0.02, qPrintable(info));
 	QVERIFY2((highest - limitMax).Length() < 0.02, qPrintable(info));
