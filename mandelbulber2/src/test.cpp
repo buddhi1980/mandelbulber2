@@ -803,6 +803,114 @@ void Test::settingsAuthorText() const
 	QCOMPARE(cSettings::AddAuthorTextToDescription(cc, "[CC BY 4.0]", second), cc);
 }
 
+void Test::migrateUnusedFormulaSlots() const
+{
+	// without hybrid and boolean mode only the first slot was rendered, but the settings of the
+	// other slots must not be lost (issue #1043)
+	std::shared_ptr<cParameterContainer> testPar(new cParameterContainer());
+	std::shared_ptr<cFractalContainer> testParFractal(new cFractalContainer());
+	testPar->SetContainerName("main");
+	InitParams(testPar);
+	InitMaterialParams(1, testPar);
+	for (int i = 0; i < testParFractal->size(); i++)
+	{
+		testParFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+		InitFractalParams(testParFractal->at(i));
+	}
+
+	cSettings settings(cSettings::formatCondensedText);
+	settings.BeQuiet(true);
+	settings.LoadFromString(
+		"# Mandelbulber settings file\n"
+		"# version 2.34\n"
+		"# only modified parameters\n"
+		"[main_parameters]\n"
+		"formula_1 2;\n"
+		"formula_2 8;\n"
+		"formula_3 10;\n"
+		"fractal_position 9 8 7;\n"
+		"fractal_rotation 10 20 30;\n"
+		"formula_position_2 1 2 3;\n"
+		"fractal_enable_2 false;\n"
+		"primitive_box_1_enabled true;\n"
+		"[fractal_2]\n"
+		"power 5;\n");
+	QVERIFY(settings.Decode(testPar, testParFractal));
+
+	QMap<int, int> nodeOfSlot;
+	for (int nodeId : cObjectsTree::GetDefinedNodeIds(testPar))
+	{
+		const QStringList definition =
+			testPar->Get<QString>(QString("node_%1_definition").arg(nodeId, 4, 10, QChar('0')))
+				.split(',');
+		QVERIFY(definition.size() >= 5);
+		if (definition.at(2).toInt() == int(enumNodeType::fractal))
+			nodeOfSlot.insert(definition.at(4).toInt(), nodeId);
+	}
+	QCOMPARE(nodeOfSlot.keys(), QList<int>({1, 2, 3}));
+
+	auto nodeName = [&nodeOfSlot](int slot, const char *parameter)
+	{ return QString("node_%1_%2").arg(nodeOfSlot[slot], 4, 10, QChar('0')).arg(parameter); };
+	QVERIFY(testPar->Get<bool>(nodeName(1, "enabled")));
+	QVERIFY(!testPar->Get<bool>(nodeName(2, "enabled")));
+	QVERIFY(!testPar->Get<bool>(nodeName(3, "enabled")));
+	// the global transform belongs to the used formula, a transform stored in an unused slot stays
+	QCOMPARE(testPar->Get<CVector3>(nodeName(1, "position")).z, 7.0);
+	QCOMPARE(testPar->Get<CVector3>(nodeName(2, "position")).z, 3.0);
+	QCOMPARE(testPar->Get<CVector3>(nodeName(1, "rotation")).z, 30.0);
+	QCOMPARE(testParFractal->at(1)->Get<double>("power"), 5.0);
+
+	// only the first formula and the primitive are rendered
+	cObjectsTree objectsTree;
+	objectsTree.CreateNodeDataFromParameters(testPar);
+	int leaves = 0;
+	for (const cObjectsTree::sNodeDataForRendering &node : objectsTree.GetNodeDataListForRendering())
+	{
+		if (node.type == enumNodeType::fractal) QCOMPARE(node.userObjectId, 1);
+		if (node.type == enumNodeType::fractal || node.type == enumNodeType::primitive) leaves++;
+	}
+	QCOMPARE(leaves, 2);
+
+	// the animation of N belongs to the formula which was used, in any order of the columns
+	for (const char *columns : {"main_N;main_formula_maxiter_1", "main_formula_maxiter_1;main_N"})
+	{
+		const bool nIsFirst = QString(columns).startsWith("main_N");
+		std::shared_ptr<cAnimationFrames> animFrames(new cAnimationFrames());
+		std::shared_ptr<cKeyframes> keyframes(new cKeyframes());
+		cSettings animated(cSettings::formatCondensedText);
+		animated.BeQuiet(true);
+		animated.LoadFromString(
+			QString("# Mandelbulber settings file\n"
+							"# version 2.34\n"
+							"# only modified parameters\n"
+							"[main_parameters]\n"
+							"formula_1 2;\n"
+							"formula_2 8;\n"
+							"formula_maxiter_2 5;\n"
+							"formula_position_2 1 2 3;\n"
+							"[keyframes]\n"
+							"frame;framesPerKeyframe;%1;main_fractal_position_x;"
+							"main_fractal_position_y;main_fractal_position_z\n"
+							"0;10;%2;9;8;7\n"
+							"1;10;%2;9;8;7\n")
+				.arg(columns)
+				.arg(nIsFirst ? "100;7" : "7;100"));
+		QVERIFY(animated.Decode(testPar, testParFractal, animFrames, keyframes));
+		QCOMPARE(keyframes->GetNumberOfFrames(), 2);
+		keyframes->GetFrameAndConsolidate(1, testPar, testParFractal);
+
+		for (int nodeId : cObjectsTree::GetDefinedNodeIds(testPar))
+		{
+			const QString prefix = QString("node_%1_").arg(nodeId, 4, 10, QChar('0'));
+			const QStringList definition = testPar->Get<QString>(prefix + "definition").split(',');
+			if (definition.at(2).toInt() != int(enumNodeType::fractal)) continue;
+			const bool isUsed = definition.at(4) == "1";
+			QCOMPARE(testPar->Get<int>(prefix + "formula_maxiter"), isUsed ? 100 : 5);
+			QCOMPARE(testPar->Get<CVector3>(prefix + "position").z, isUsed ? 7.0 : 3.0);
+		}
+	}
+}
+
 void Test::settingsFramesColumns() const
 {
 	// the [keyframes] decoder must never read a row past its last column: column widths come
