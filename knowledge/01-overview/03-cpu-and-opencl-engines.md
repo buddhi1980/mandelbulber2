@@ -252,6 +252,17 @@ because in the OpenCL code there are used many hardcoded limits". Do not treat t
 the parameter, the preferences combo box (`comboBox_opencl_precision`) or the CLI help entry as
 evidence of a finished capability.
 
+**Underflow floor of `length()` (issue #1051).** With "Don't add C constant"
+(`dont_add_c_constant`) an orbit inside a bulb shrinks roughly as r^n each iteration, so in
+single precision it reaches the denormal zone where the squares inside `length(z)` underflow:
+`aux.r` becomes inconsistent with `z`, `z.y / aux.r` exceeds 1 (NaN from `acos`) or becomes 0/0,
+and NaN spreads into the distance estimate — the renderer treats the NaN distance as a surface
+hit and shows a solid black sphere, while the double-precision CPU path is fine. PR #1207 clamps
+`aux.r` to a 1.1e-19 floor in the common iteration loop of `opencl/engines/compute_fractal.cl`
+and guards the repeating-orbit `lastLastZ` comparison against the uninitialized second-orbit
+point. General rule: GPU iteration code must never trust `length()` of an arbitrarily small
+`float3`; epsilon floors belong in the common loop, not per formula.
+
 ## DoF on the GPU
 
 `cOpenClEngineRenderDOF::RenderDOF()` implements the **classic (non-Monte-Carlo) DoF** as a
