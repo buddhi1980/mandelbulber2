@@ -116,6 +116,11 @@ Note: colors/DE coloring, bump/normal mapping, texture mapping and material shad
   mode, separate sample count shown for OpenCL.
 - **Image quality presets**: buttons Very low (no shadows/AO), Low (no AO), Normal, High (HQ AO,
   accurate raymarching) — one-click bundles of quality parameters.
+- **Startup defaults**: `cInterface::StartupDefaultSettings()` (run from `ShowUi()` and after a
+  scene reset) forces `DE_factor` 1.0, screen-space AO quality 4, `raytraced_reflections` true and
+  `detail_level` 2.0 "for compatibility with older versions". It runs before the settings given on
+  the command line are written to the UI, so a `--scene` file's own `detail_level` is overridden at
+  startup (menu "Load settings" does not call it and keeps the file value).
 - **Picture** (post-processing on the *rendered* image, no re-render):
   `spinbox_gamma/brightness/contrast/saturation` → `gamma`, `brightness`, `contrast`,
   `saturation`; HDR checkbox → `hdr`; **Apply changes** triggers
