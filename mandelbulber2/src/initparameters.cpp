@@ -528,7 +528,8 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 
 	par->addParam("auto_refresh", false, morphNone, paramApp);
 	par->addParam("auto_refresh_period", 0.1, 0.02, 10.0, morphNone, paramApp);
-	par->addParam("connect_detail_level", false, morphNone, paramNoSave);
+	// two checkboxes for the same option, the second one is a copy which is not saved
+	par->addParam("connect_detail_level", false, morphNone, paramStandard);
 	par->addParam("connect_detail_level_2", false, morphNone, paramNoSave);
 
 	par->addParam("julia_preview_distance", 3.0, 1e-10, 1000.0, morphNone, paramApp);
@@ -750,7 +751,7 @@ void InitFractalParams(std::shared_ptr<cParameterContainer> par)
 
 	par->addParam("dont_add_c_constant", false, morphLinear, paramStandard);
 	par->addParam("check_for_bailout", true, morphLinear, paramStandard);
-	par->addParam("formula_maxiter", 250, 1, 9999, morphLinear, paramStandard);
+	par->addParam("formula_maxiter", 250, 1, 99999, morphLinear, paramStandard);
 
 	par->addParam("power", 9.0, morphAkima, paramStandard);
 	par->addParam("alpha_angle_offset", 0.0, morphAkimaAngle, paramStandard);
@@ -2164,7 +2165,7 @@ void InitNodeParams(int nodeId, std::shared_ptr<cParameterContainer> par)
 	par->addParam(prefix + "initial_waxis", 0.0, morphAkima, paramStandard);
 	par->addParam(prefix + "smooth_de_combine_enable", false, morphLinear, paramStandard);
 	par->addParam(prefix + "smooth_de_combine_distance", 0.1, 1e-15, 1e4, morphAkima, paramStandard);
-	par->addParam(prefix + "formula_maxiter", 250, 1, 9999, morphLinear, paramStandard);
+	par->addParam(prefix + "formula_maxiter", 250, 1, 99999, morphLinear, paramStandard);
 	par->addParam(prefix + "formula_stop_iteration", 250, 0, 9999, morphAkima, paramStandard);
 }
 
