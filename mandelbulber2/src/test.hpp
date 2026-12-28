@@ -58,6 +58,9 @@ public:
 private:
 	static QString testFolder();
 	enumTestMode testMode;
+private slots:
+	void settingsIterationLimit() const;
+private:
 
 	/* difficulty for the benchmark: 1 -> very easy, > 20 -> very hard, 10 -> default */
 	int difficulty;
