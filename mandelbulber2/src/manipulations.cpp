@@ -395,6 +395,11 @@ void cManipulations::CameraDistanceEdited()
 
 	double distance = par->Get<double>("camera_distance_to_target");
 
+	// A distance of 0 is a normal intermediate state (e.g. while typing or after the popup
+	// zero button). Applying it would put the target exactly on the camera and corrupt the
+	// view vectors, so it is ignored.
+	if (distance <= 0.0) return;
+
 	enumCameraMovementMode movementMode =
 		enumCameraMovementMode(par->Get<int>("camera_movement_mode"));
 	if (movementMode == moveTarget)

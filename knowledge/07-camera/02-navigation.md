@@ -198,6 +198,9 @@ There is no separate "navigate" rendering code path: navigation always launches 
   `src/interface.cpp` ~L654) - the alternative to explicit "render" clicks. The timer can fire while
   a rotation or distance field still has the focus, so `cManipulations::ApplyEditedCameraView()`
   first moves the camera or target accordingly; otherwise `StartRender()` would overwrite the edit;
+  the slider-popup buttons (x2 / ÷2 / 0 / -1 / int / wheel / arrow keys) of these `MyLineEdit`
+  fields commit their value immediately via `editingFinished()` (issue #1170 follow-up), so they
+  do not rely on that focus-widget path;
 - Julia preview: the `julia_preview` / `julia_preview_distance` app parameters still exist
   (`src/initparameters.cpp` ~L532-533) but have **no consumers** in the 2.35+ code - the old
   2.34 preview-camera navigation was removed together with the objects-tree refactoring (the
