@@ -149,7 +149,10 @@ Coloring follows `random_lights_coloring_type` (`cLights::enumRandomLightsColori
   (first free id >= 2 - id 1 stays the default fractal node - at the origin, no material). It is
   a no-op when any `lightN_is_defined` is already true, so loaded scenes are never polluted. The
   startup application-settings `.ini` no longer wipes it: `cSettings::Decode()` skips its whole
-  scene-reset branch for `formatAppSettings`.
+  scene-reset branch for `formatAppSettings`. Any code that builds a synthetic scene with lights
+  must use the same helper: e.g. the material-preview container in `cMaterialWidget::InitializeData()`
+  (`qt/material_widget.cpp`) calls it, because a bare `light1_is_defined` without a tree node left
+  the preview object unlit (black) after the 2.36 change.
 
 ## Lighting UI
 
