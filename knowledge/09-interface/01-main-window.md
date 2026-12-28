@@ -232,12 +232,38 @@ purple Gamepad). `RenderWindow`'s `AppendToLog` signal feeds it.
 - "Save as default settings" / "Delete default settings" manage
   `systemDirectories.GetDefaultSettingsFile()` (`<data>/default.fract`), loaded on next start when
   no autosave recovery happens (`cInterface::LoadDefaultSettings`).
+- "New" (`slotResetToDefault`, despite its label it resets the scene, not a new document): if a
+  `default.fract` exists it just loads it; otherwise `ResetAllToDefault()` is replayed with the
+  fresh-scene recipe of `main()` - rebuild nodes, `InitDefaultSceneLight()`, re-define material #1 -
+  so the reset scene stays lit (issue #1424; details in
+  [parameter system](../02-parameters-and-files/01-parameter-system.md)). App settings
+  (`paramApp`) survive; no undo snapshot is stored before the reset.
 - Export items: Voxel Layers (`cVoxelExportDialog`) and Mesh (`cMeshExportDialog`), detailed in
   [04-objects/05-export.md](../04-objects/05-export.md).
 - Image saving: each `slotMenuSaveImageXXX` opens `cImageSaveDialog`
   (`qt/image_save_dialog.*`) pre-filled with `systemData.GetImageFileNameSuggestion()` and the last
   image folder; after saving, when `save_settings_with_image` is on (Preferences ▸ Image), the
   settings are written next to the picture.
+
+## High-DPI / screen scaling
+
+Mandelbulber has NO app-level DPI setting of its own: it follows Qt 6 automatic HiDPI scaling
+(`AA_EnableHighDpiScaling` in `src/main.cpp` is a documented no-op since Qt 6.0). The effective
+device pixel ratio comes from the environment: screen logical DPI / 96 on X11 (Qt clamps the
+auto factor to >=1, so a low-DPI screen never downscales the UI) and the standard
+`QT_SCALE_FACTOR` / `QT_SCREEN_SCALE_FACTORS` env vars (downscaling <1 IS supported there;
+verified live with 0.5/0.75 on Xvfb, Qt 6.11). The UI font is a separate lever (`ui_font_size`,
+see [05-preferences.md](05-preferences.md)).
+
+The canvas layer consumes the ratio explicitly: `cImage` caches it as `dpiScale` at preview
+allocation (`src/cimage.cpp`, `widget->devicePixelRatioF()`), stores previews in DEVICE pixels
+(`width * scale * dpiScale`), and every consumer divides/multiplies accordingly —
+`RenderedImage::paintEvent` draws the tile rect by `previewScale / dpiScale`, mouse handlers map
+event coords by `image->GetDpiScale()` (`src/rendered_image_widget.cpp`), and the render-job
+preview sizes and thumbnail widgets do the same round-trip. Consequence for automation and net
+display math: AT-SPI reports LOGICAL coordinates while screenshots/xdotool are in DEVICE px —
+when a scale factor != 1 is in play, multiply logical coords by the factor (see the UI-testing
+handbook in `mandelbulber2/gpt/ui-testing.md` §13-§14).
 
 ## See also
 

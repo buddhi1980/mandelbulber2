@@ -1077,13 +1077,29 @@ void RenderWindow::slotResetToDefault()
 	}
 	else
 	{
+		gMainInterface->DisablePeriodicRefresh();
 		gPar->ResetAllToDefault();
 		for (int i = 0; i < gParFractal->size(); i++)
 		{
 			gParFractal->at(i)->ResetAllToDefault();
-			gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::write);
-			gMainInterface->StartupDefaultSettings();
 		}
+		// ResetAllToDefault() reverts light1_is_defined and mat1_is_defined to false and
+		// leaves every node_*_definition at the default fractal string, so the fresh-scene
+		// recipe from main() has to be replayed: rebuild the objects-tree nodes (default
+		// fractal #1 plus the default light and its tree node) and re-define material #1.
+		// Without this the reset scene had no light (black/dark render) and no material,
+		// see issue #1424. Mirrors cOldSettings::ConvertToNewContainer.
+		DeleteAllNodeParams(gPar);
+		InitNodeParams(1, gPar);
+		DeleteAllLightParams(gPar);
+		InitDefaultSceneLight(gPar);
+		DeleteAllMaterialParams(gPar);
+		InitMaterialParams(1, gPar);
+		gPar->Set("mat1_is_defined", true);
+		gMainInterface->materialListModel->Regenerate();
+		gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::write);
+		gMainInterface->StartupDefaultSettings();
+		gMainInterface->ReEnablePeriodicRefresh();
 	}
 }
 void RenderWindow::slotDeleteDefaultSettings()
