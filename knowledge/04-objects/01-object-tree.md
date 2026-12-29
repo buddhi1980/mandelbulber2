@@ -122,7 +122,8 @@ box (`params.limitsEnabled`) early-outs outside the bounding box, mirroring the 
 The tree is flattened for evaluation with a stack of `ObjectTreeStackFrame`
 (`src/calculate_distance.hpp` ~L62): `{level, closestObjectId, closestObjectSequence,
 cumulativeDistance, detailSize, nodeType, transformedPoint, hasTransformedPoint,
-smoothCombineEnable, smoothCombineDistance}`.
+smoothCombineEnable, smoothCombineDistance, smoothCombineType, smoothCombineWeight,
+cumulativeWeight}`.
 
 - Boolean group nodes **push** a frame initialised to the operation identity: `+1e20` for
   add/sub, `-1e20` for mul (`stack[...]` sized by `GetObjectTreeRequiredStackDepth()` = max node
@@ -132,6 +133,19 @@ smoothCombineEnable, smoothCombineDistance}`.
   - `booleanMul` (intersection): keep the **max** distance.
   - `booleanAdd` (union): keep the **min**; when `smooth_de_combine_enable` is set, blend with
     `opSmoothUnion(a, b, smooth_de_combine_distance)` (iq/iquilezles smooth-min family).
+    With per-node `smooth_de_combine_type == 1` the blend switches to the **weight morph**
+    kernel: a degree-3 (cbrt) root-form smooth min solved by 24-step bisection
+    (`smoothMorphUnion` in `opencl/engines/calculate_distance.cl`), mirroring the solid
+    path of the morphs custom formula. On the GPU the heavy bisection code is compiled
+    only with `-DSMOOTH_MORPH_UNION` (set in `SetDefines()` of
+    `src/opencl_engine_render_fractal.cpp` when any node has the morph type enabled),
+    following the same pattern as `-DBOOLEAN_MUL`/`-DBOOLEAN_SUB`. Each child contributes
+    `smooth_de_combine_weight` (default 1); the merged-mass `cumulativeWeight` of the
+    parent frame sets the asymmetric reach denominators
+    (`denomP = C·kc/kP`, `denomC = C·kP/kc`, `C = smooth_de_combine_distance`), and the
+    shading identity (material/color) is won by the closest leaf in the weighted metric
+    `d_child/kc < d_parent/kP`. A child with weight 0 (or an empty distance) is skipped
+    by the union entirely; equal weights give a symmetric fusion.
   - `booleanSub`: the first child initializes the result; later children cut it out with a smooth
     transition inside `1.5 * detailSize` (`max(limitDist - childDist, parentDist)`), clamped to
     `limitDist` during ray-marching and sloped during normal computation (so the DE gradient stays
@@ -167,7 +181,7 @@ set of ordinary parameters named `node_XXXX_*`, where `XXXX` is the zero-padded 
 | `node_XXXX_enabled` | visibility flag (bool) |
 | `node_XXXX_detail_level_multiplier` | per-node LOD |
 | `node_XXXX_julia_mode` / `_julia_c` / `_fractal_constant_factor` / `_initial_waxis` / `_formula_maxiter` | fractal params owned by the node |
-| `node_XXXX_smooth_de_combine_enable` / `_distance` | blending of this node's result into its parent group |
+| `node_XXXX_smooth_de_combine_enable` / `_distance` / `_type` / `_weight` | blending of this node's result into its parent group (`_type`: 0 polynomial, 1 weight morph; `_weight`: morph influence share) |
 | `node_XXXX_formula_stop_iteration` | iteration-range restriction (used by hybrid sequences / migrated `repeat_from`) |
 
 All are registered by `InitNodeParams(nodeId, par)` (`src/initparameters.cpp` ~L2126); the UI's

@@ -514,6 +514,7 @@ void cOpenClEngineRenderFractal::SetParametersForDistanceEstimationMethod(
 	bool hasBooleanSub = false;
 	bool hasBooleanMul = false;
 	bool hasHybridNodes = false;
+	bool hasMorphUnion = false;
 
 	for (int s = 0; s < fractals->GetNumberOfSequences(); s++)
 	{
@@ -572,6 +573,13 @@ void cOpenClEngineRenderFractal::SetParametersForDistanceEstimationMethod(
 			{
 				hasHybridNodes = true;
 			}
+			// heavy cbrt-bisection morph union kernel code is needed only when at least one
+			// node actually requests it (enabled + weight morph type); otherwise the whole
+			// smoothMorphUnion() block stays out of the compiled kernel
+			if (node.smoothDECombineEnable && node.smoothDECombineType == 1)
+			{
+				hasMorphUnion = true;
+			}
 		}
 	}
 
@@ -580,6 +588,7 @@ void cOpenClEngineRenderFractal::SetParametersForDistanceEstimationMethod(
 
 	if (hasBooleanSub) definesCollector += " -DBOOLEAN_SUB";
 	if (hasBooleanMul) definesCollector += " -DBOOLEAN_MUL";
+	if (hasMorphUnion) definesCollector += " -DSMOOTH_MORPH_UNION";
 
 	if (useDeltaDEType) definesCollector += " -DDELTA_DE";
 

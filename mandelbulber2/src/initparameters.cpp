@@ -2165,6 +2165,10 @@ void InitNodeParams(int nodeId, std::shared_ptr<cParameterContainer> par)
 	par->addParam(prefix + "initial_waxis", 0.0, morphAkima, paramStandard);
 	par->addParam(prefix + "smooth_de_combine_enable", false, morphLinear, paramStandard);
 	par->addParam(prefix + "smooth_de_combine_distance", 0.1, 1e-15, 1e4, morphAkima, paramStandard);
+	// union blend kernel: 0 = polynomial smin, 1 = weight morph (power-3 smooth min);
+	// weight = the object's influence share in mode 1 (0 excludes it from the union)
+	par->addParam(prefix + "smooth_de_combine_type", 0, 0, 1, morphNone, paramStandard);
+	par->addParam(prefix + "smooth_de_combine_weight", 1.0, 0.0, 1e4, morphAkima, paramStandard);
 	par->addParam(prefix + "formula_maxiter", 250, 1, 99999, morphLinear, paramStandard);
 	par->addParam(prefix + "formula_stop_iteration", 250, 0, 9999, morphAkima, paramStandard);
 }

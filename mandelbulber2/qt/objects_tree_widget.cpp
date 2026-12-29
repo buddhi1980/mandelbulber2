@@ -182,7 +182,9 @@ static const QSet<QString> s_commonGeneralObjectWidgetNames = {"vect3_position_x
 	"spinboxd3_rotation_z", "vect3_repeat_x", "vect3_repeat_y", "vect3_repeat_z",
 	"materialselector_material_id", "logedit_scale", "groupBox_smooth_de_combine",
 	"checkBox_smooth_de_combine_enable", "label_smooth_de_combine_distance",
-	"spinbox_smooth_de_combine_distance"};
+	"spinbox_smooth_de_combine_distance", "label_smooth_de_combine_type",
+	"comboBox_smooth_de_combine_type", "label_smooth_de_combine_weight",
+	"spinbox_smooth_de_combine_weight"};
 
 // Minimal clickable QLabel used for the light color swatch in the tree's material column.
 // Deliberately plain (no Q_OBJECT) so it can live in the .cpp without moc; the click is
@@ -1901,7 +1903,8 @@ int cObjectsTreeWidget::DuplicateNodesInParams(const QList<sDuplicateNodeInfo> &
 		// Copy all node parameters
 		QStringList nodeParams = {"position", "rotation", "repeat", "scale", "material", "enabled",
 			"detail_level_multiplier", "julia_mode", "julia_c", "fractal_constant_factor",
-			"initial_waxis", "smooth_de_combine_enable", "smooth_de_combine_distance", "formula_maxiter",
+			"initial_waxis", "smooth_de_combine_enable", "smooth_de_combine_distance",
+			"smooth_de_combine_type", "smooth_de_combine_weight", "formula_maxiter",
 			"formula_stop_iteration"};
 
 		for (const QString &paramName : nodeParams)

@@ -477,6 +477,62 @@
              </property>
             </widget>
            </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="label_smooth_de_combine_type">
+             <property name="text">
+              <string>Combine mode:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="MyComboBox" name="comboBox_smooth_de_combine_type">
+             <property name="toolTip">
+              <string>&lt;p&gt;Blending kernel used when this object is smoothly unioned with its siblings. &lt;i&gt;polynomial&lt;/i&gt; is the classic smooth minimum. &lt;i&gt;weight morph&lt;/i&gt; reproduces the morphs formula behavior: a degree-3 smooth min whose blend reach is driven asymmetrically by each object's &lt;i&gt;Combine weight&lt;/i&gt;, so lowering an object's weight makes it fade out of the fused shape. More expensive to compute.&lt;/p&gt;</string>
+             </property>
+             <item>
+              <property name="text">
+               <string>polynomial</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>weight morph</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="label_smooth_de_combine_weight">
+             <property name="text">
+              <string>Combine weight:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="MyDoubleSpinBox" name="spinbox_smooth_de_combine_weight">
+             <property name="toolTip">
+              <string>&lt;p&gt;This object's influence share in the &lt;i&gt;weight morph&lt;/i&gt; union mode, relative to its siblings' weights. Equal weights give a symmetric fusion; 0 excludes the object from the union entirely (it disappears). Only used when the combine mode is &lt;i&gt;weight morph&lt;/i&gt;.&lt;/p&gt;</string>
+             </property>
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="decimals">
+              <number>4</number>
+             </property>
+             <property name="maximum">
+              <double>10000.000000000000000</double>
+             </property>
+             <property name="singleStep">
+              <double>0.050000000000000</double>
+             </property>
+             <property name="value">
+              <double>1.000000000000000</double>
+             </property>
+            </widget>
+           </item>
            <item row="1" column="1">
             <widget class="MyDoubleSpinBox" name="spinbox_smooth_de_combine_distance">
              <property name="toolTip">
@@ -542,6 +598,11 @@
    <class>MyCheckBox</class>
    <extends>QCheckBox</extends>
    <header>my_check_box.h</header>
+  </customwidget>
+  <customwidget>
+   <class>MyComboBox</class>
+   <extends>QComboBox</extends>
+   <header>my_combo_box.h</header>
   </customwidget>
  </customwidgets>
  <resources/>

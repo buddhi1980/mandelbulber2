@@ -367,6 +367,12 @@ void cObjectsTreeMigrator::InjectTemporaryLegacyPrimitiveNodeParams(
 	// Inject smooth_de_combine_distance param with default 0.1
 	name = primitiveFullName + "_smooth_de_combine_distance";
 	if (!par->IfExists(name)) par->addParam(name, 0.1, morphAkima, paramStandard);
+	// Inject smooth_de_combine_type param with default 0 (polynomial)
+	name = primitiveFullName + "_smooth_de_combine_type";
+	if (!par->IfExists(name)) par->addParam(name, 0, morphNone, paramStandard);
+	// Inject smooth_de_combine_weight param with default 1.0
+	name = primitiveFullName + "_smooth_de_combine_weight";
+	if (!par->IfExists(name)) par->addParam(name, 1.0, morphAkima, paramStandard);
 }
 
 // Base names of the parameters which were stored in the main container as "<baseName>_<N>"
