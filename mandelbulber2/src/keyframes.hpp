@@ -63,7 +63,7 @@ public:
 		std::shared_ptr<cFractalContainer> fractal);
 	int GetFramesPerKeyframe(int keyframeIndex) const;
 	void ChangeMorphType(int parameterIndex, parameterContainer::enumMorphType morphType);
-	void ClearMorphCache() { morph.clear(); }
+	void ClearMorphCache();
 	void AddAnimatedParameter(const QString &parameterName, const cOneParameter &defaultValue,
 		std::shared_ptr<cParameterContainer> params = nullptr) override;
 	bool AddAnimatedParameter(const QString &fullParameterName,
