@@ -98,6 +98,8 @@ private slots:
 	void randomLightsDistributionShape() const;
 	void testImageSaveWrapper() const;
 	void audioBufferToMono() const;
+	void beatDetection() const;
+	void audioSync() const;
 	void regressionScenesWrapper() const;
 	void netRenderCacheCleanup() const;
 	void animatedFileName() const;

@@ -65,12 +65,17 @@ void cAnimAudioView::UpdateChart(const std::shared_ptr<cAudioTrack> audioTrack)
 		const int maxY = height() - 1;
 		QPoint prevPoint(0, maxY);
 
+		// accumulated values can be higher than 1
+		float highest = 1.0f;
+		for (int frame = 0; frame < numberOfFrames; frame++)
+			highest = qMax(highest, audioTrack->getAnimation(frame));
+
 		painter.setPen(Qt::green);
 		painter.setRenderHint(QPainter::Antialiasing, true);
 
 		for (int frame = 0; frame < numberOfFrames; frame++)
 		{
-			const QPoint point(frame, int(maxY - audioTrack->getAnimation(frame) * maxY));
+			const QPoint point(frame, int(maxY - audioTrack->getAnimation(frame) / highest * maxY));
 			painter.drawLine(prevPoint, point);
 			prevPoint = point;
 		}
