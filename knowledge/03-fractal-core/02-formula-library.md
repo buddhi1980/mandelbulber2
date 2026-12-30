@@ -2,7 +2,7 @@
 
 Every fractal surface in Mandelbulber is produced by a *formula*: a small piece of code that
 maps an orbit point `z` one step forward (`z ← f(z)`) while maintaining the distance-estimator
-auxiliary values. The library is huge and strictly organized: **464 registered classes**
+auxiliary values. The library is huge and strictly organized: **493 registered classes**
 (CPU), each with an OpenCL twin (`.cl`) and a UI description (`.ui`). This document explains
 how a formula is defined and registered, what the catalogue contains, and how formulas are
 selected and parameterized. The iteration engine around them is described in
@@ -38,7 +38,7 @@ void cFractalMandelbulb::FormulaCode(CVector4 &z, const sFractal *fractal, sExte
 generates the class declaration. All classes are declared in
 `formula/definition/all_fractal_definitions.h` and instantiated by
 `DefineFractalList(QList<cAbstractFractal*>*)` in `all_fractal_list.cpp`, which fills the
-global `newFractalList` (464 appends; the `custom` formula object is appended only under
+global `newFractalList` (493 appends; the `custom` formula object is appended only under
 `#ifdef USE_OPENCL`). List order defines the combo box order; section comments in the file
 group entries by DE type ("ANALYTIC DE FORMULAS", Logarithmic/Linear/etc.).
 `CheckForErrors()` validates that mandatory metadata (bailout, DE function, coloring
@@ -49,10 +49,10 @@ function) is set.
 
 | Artifact | Path | Count (2026) |
 | --- | --- | --- |
-| CPU class | `formula/definition/fractal_<name>.cpp` | 464 |
-| GPU twin | `formula/opencl/<name>.cl` | 466 |
-| UI page | `formula/ui/<name>.ui` | 475 |
-| Icon (+ preview `.fract`) | `formula/img/<name>.png` | 473 png / 110 fract |
+| CPU class | `formula/definition/fractal_<name>.cpp` | 493 |
+| GPU twin | `formula/opencl/<name>.cl` | 495 |
+| UI page | `formula/ui/<name>.ui` | 504 |
+| Icon (+ preview `.fract`) | `formula/img/<name>.png` | 502 png / 110 fract |
 
 ### Enum of formula types
 
@@ -63,6 +63,8 @@ comments `// V2.08 … // 2.35`). Reserved numeric ranges:
 | Range | Content |
 | --- | --- |
 | 1–289 | fractal formulas and inline transforms (`none = 0`, `mandelbulb = 2`, `mandelbox = 8`, …) |
+| 290–299 | left free for in-flight PRs (#1235 takes 290, #1236 takes 291) |
+| 300–328 | 2.36 additions (the 29 Robert Pancoast formulas from #1455, `platonicBulb = 300` … `tiltedHopfCubic = 328`) |
 | 600–613 | dIFS fractals (`dIFSBoxV1` … `dIFSGreekIfs`, 14) |
 | 800 | `mandelbulbEye` |
 | 1001–1158 | transformation "formulas" (`transf*`, 159) |
@@ -155,11 +157,12 @@ fractal0, `fractal::none` for the others).
 
 ## Catalogue overview
 
-Of the 464 registered classes: **450 use analytic DE, 14 use delta-DE** (Aexion Octopus Mod,
+Of the 493 registered classes: **479 use analytic DE, 14 use delta-DE** (Aexion Octopus Mod,
 Box Fold Bulb Pow 2, Ides, Ides 2, Mandelbulb Tails V1/V2, Msltoe Donut, Newton Pow3,
 Riemann Bulb/Sphere Msltoe ×3, Scator Power 2 Imaginary/Real, Scator Test). Split by declared
-`DEAnalyticFunction`: logarithmic 106, linear 56, IFS 34, custom-DE 93 (mostly dIFS),
-pseudo-Kleinian 6, Jos-Kleinian 2, none 167 (transforms & special cases).
+`DEAnalyticFunction` per `deploy/formulaData.csv` (491 rows): logarithmic 115, linear 56,
+IFS 34, custom-DE 113 (dIFS plus the 2026 non-dIFS solids from #1455), pseudo-Kleinian 5,
+Jos-Kleinian 2, none 166 (transforms & special cases).
 
 Category sizes (by name pattern in the registered set — approximate, families overlap):
 mandelbulb ~38, menger ~33, abox ~25, msltoe ~20, kleinian ~17, amazing surf ~10,

@@ -231,7 +231,12 @@ Editor tab shown when the formula = "custom" (created by `cFractalObject`,
 Check syntax / Insert parameter buttons, an errors list (click jumps to line), line/column label,
 and a dynamically built parameter panel (`BuildUI` from `sParameterDescripton` list in the code's
 declaration block). Auto-format uses the bundled clang-format config; syntax check reports parser
-errors of the custom-formula engine. Details:
+errors of the custom-formula engine. The code editor is sized by `slotTextChanged`/`resizeEvent`
+via `AdjustEditorHeight` (since PR #1212): its height follows the document (minimum 10 lines)
+up to 3/4 of the containing scroll-area viewport, with a 400 px floor; longer code scrolls
+inside the editor. The cap re-applies on window/viewport resizes through an event filter on the
+viewport (the editor itself does not resize when it is longer than the visible area). Previously
+the editor only grew (minimum 3/4 of a parent that grew together with it - issue #1181). Details:
 [../03-fractal-core/05-custom-formulas.md](../03-fractal-core/05-custom-formulas.md).
 
 ## Preferences
