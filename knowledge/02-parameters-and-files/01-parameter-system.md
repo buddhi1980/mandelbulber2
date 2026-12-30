@@ -277,6 +277,11 @@ Scripts are preserved by undo records but cleared by `ResetAllToDefault()`.
   `ResetDataFrom`, preserving shared_ptr identities) and optionally frames/keyframes are overwritten;
   audio tracks of keyframes are regenerated.
 * `Redo()` — symmetric; requires the record to be loaded.
+* `FinishStore()` — flushes the pending 500 ms timer immediately (adds `tempRecord` now); used by
+  the changed-parameters dialog so two stores around one logical step cannot merge into one.
+* `IsLastState(...)` — compares the live scene with the last stored record (settings-text hash plus
+  the animated-parameter lists); the dialog uses it to skip a redundant store when adding a
+  parameter to an animation changes nothing else.
 * At construction `cUndo` counts existing `undo_*.fract` files so the timeline survives restarts.
 * `cInterface::Undo()/Redo()` wrap it: disable periodic refresh, regenerate material list and light
   widgets, refresh animation tables, and call `StartRender(true)` (no new undo record).
