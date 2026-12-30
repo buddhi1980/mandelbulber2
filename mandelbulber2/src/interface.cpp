@@ -510,6 +510,8 @@ void cInterface::ConnectSignals() const
 		&RenderWindow::slotMenuRandomizeAll);
 	connect(mainWindow->ui->actionCleanSettings, &QAction::triggered, mainWindow,
 		&RenderWindow::slotCleanSettings);
+	connect(mainWindow->ui->actionChangedParameters, &QAction::triggered, mainWindow,
+		&RenderWindow::slotShowChangedParameters);
 
 	connect(mainWindow->ui->actionProgramPreferences, &QAction::triggered, mainWindow,
 		&RenderWindow::slotMenuProgramPreferences);
