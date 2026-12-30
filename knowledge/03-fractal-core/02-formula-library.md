@@ -186,6 +186,40 @@ plus 159 standalone transforms, 47 dIFS transforms, 14 dIFS fractals, 5 testing 
 | JosLeys-Kleinian | jos_kleinian | josKleinian | 10 | analyticDE.tweak005/offset1 |
 | Buffalo | buffalo | logarithmic | 10 | preabs x/y/z flags |
 
+### New formulas of 2.36 (IDs 300 and up)
+
+| Formula | internal name | DE function | Bailout | Controls |
+| --- | --- | --- | --- | --- |
+| Platonic Bulb | platonic_bulb | Logarithmic | 10 | solid, power, sign, rotation |
+| Morph Bulb | morph_bulb | Logarithmic | 10 | a and b change the shape |
+| Lattes Bulb | lattes_bulb | Logarithmic | 10 | power, rotation |
+| McMullen Bulb | mcmullen_bulb | Logarithmic | 10 | n, complex lambda, power |
+| Blaschke Bulb | blaschke_bulb | Logarithmic | 10 | n, q, power |
+| Cyclic Quadratic | cyclic_quadratic | Logarithmic | 10 | cyclic quadratic in x, y and z |
+| Chiral Seed Pod | chiral_seed_pod | CustomDE | 100 | direction of twist, bud size |
+| Quasicrystal Chambers | quasicrystal_chambers | CustomDE | 100 | phase, threshold |
+| Chebyshev Chambers | chebyshev_chambers | CustomDE | 100 | degree, aperture |
+| Capsule Relief | capsule_relief | CustomDE | 100 | strength, detail, grain angle, levels |
+| Romanesco | romanesco | CustomDE | 100 | depth, bud size, angle |
+| Antoine Necklace | antoine_necklace | CustomDE | 100 | links, link size, thickness, depth |
+| Sphere Packing | sphere_packing | CustomDE | 100 | depth, inversions |
+| Horned Sphere | horned_sphere | CustomDE | 100 | depth, thickness |
+| Coil of Coils | coil_of_coils | CustomDE | 100 | turns per level, radii |
+| Layered Cube | layered_cube | CustomDE | 100 | depth, layer rule |
+| Twindragon Solid | twindragon_solid | CustomDE | 100 | depth |
+| Hilbert Filament | hilbert_filament | CustomDE | 100 | order, radius |
+| Porous Reef | porous_reef | CustomDE | 100 | size and bias of the pores |
+| Borromean Galleries | borromean_galleries | CustomDE | 100 | levels, thickness |
+| Wedge Crystal | wedge_crystal | CustomDE | 100 | depth, gap |
+| Hyperbolic Beadwork | hyperbolic_beadwork | CustomDE | 100 | position of the view, bead size |
+| Six Mirrors | six_mirrors | CustomDE | 100 | twist parameters, depth |
+| Carved Shells | carved_shells | CustomDE | 100 | complex lambda, thickness |
+| Bicomplex Newton Chambers | bicomplex_newton | CustomDE | 100 | cut, roots |
+| Hopf Iris | hopf_iris | CustomDE | 100 | layers, rings, thickness |
+| Spiral Bulb | spiral_bulb | Logarithmic | 10 | power, winding |
+| Radius Memory Bulb | radius_memory_bulb | Logarithmic | 10 | power, memory |
+| Tilted Hopf Cubic | tilted_hopf_cubic | Logarithmic | 10 | tilt |
+
 ## The classic Mandelbulb math
 
 The Mandelbulb generalizes `z ← z² + c` to 3D **spherical coordinates**. For `power` n and
