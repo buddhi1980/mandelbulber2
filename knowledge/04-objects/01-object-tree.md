@@ -40,7 +40,14 @@ filters by node type so a light numbered N never hijacks fractal slot N
 
 There is also an implicit root: the UI shows a "World" sentinel item (nodeId 0) and any node with
 `parentId == 0` attaches to it. Nodes store no sibling pointers — the hierarchy is purely
-`id`/`parentId` references kept in a `QHash<int, sNodeData>`.
+`id`/`parentId` references kept in a `QHash<int, sNodeData>`. The World root behaves as a
+**booleanAdd group by default** (the evaluation stack's level-0 frame is initialized with
+`nodeType = booleanAdd` in both engines), even though no `node_0000_*` parameters exist and the
+scene therefore contains no explicit boolean node. The OpenCL kernel compile must account for
+that: several standalone fractal nodes directly under World mean several formula slots, so the
+`switch (globalSequence)` iteration dispatch is generated whenever more than one formula slot
+exists, not only for hybrid/boolean groups (fixed in 2.36 — previously the GPU ran every object
+through the first node's formula, rendering e.g. a Menger sponge as a ball).
 
 ## Node structure
 
