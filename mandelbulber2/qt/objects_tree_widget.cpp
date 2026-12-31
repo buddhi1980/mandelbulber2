@@ -1604,12 +1604,7 @@ void cObjectsTreeWidget::slotDeleteObject()
 	lastSelectedNodeId = -1;
 
 	// Clear the editor panel before removing the item to avoid a dangling reference
-	if (currentEditorWidget)
-	{
-		editorLayout->removeWidget(currentEditorWidget);
-		delete currentEditorWidget;
-		currentEditorWidget = nullptr;
-	}
+	discardEditorWidget();
 
 	// Re-parent children to the deleted item's parent so they are not orphaned
 	QTreeWidgetItem *parent = item->parent();
@@ -2528,9 +2523,7 @@ void cObjectsTreeWidget::slotItemSelectionChanged()
 	if (currentEditorWidget)
 	{
 		SynchronizeEditorWidget(currentEditorWidget, qInterface::read);
-		editorLayout->removeWidget(currentEditorWidget);
-		delete currentEditorWidget;
-		currentEditorWidget = nullptr;
+		discardEditorWidget();
 	}
 
 	QList<QTreeWidgetItem *> selected = ui->treeWidget_objects->selectedItems();
@@ -2545,6 +2538,12 @@ void cObjectsTreeWidget::slotItemSelectionChanged()
 	enumNodeType type = enumNodeType(item->data(treeData::nodeType, Qt::UserRole).toInt());
 	int objectId = item->data(treeData::objectId, Qt::UserRole).toInt();
 	int nodeId = item->data(treeData::nodeId, Qt::UserRole).toInt();
+
+	// Remember which node the editor we are about to build is bound to; SynchronizeInterface()
+	// uses this to detect a stale editor after a scene was loaded/reset.
+	currentEditorNodeId = nodeId;
+	currentEditorNodeType = int(type);
+	currentEditorObjectId = objectId;
 
 	// Wrapper widget so the whole editor area can be removed/replaced as a single unit
 	QWidget *editorContainer = new QWidget();
@@ -2692,30 +2691,72 @@ void cObjectsTreeWidget::SynchronizeEditorWidget(QWidget *widget, qInterface::en
 	}
 }
 
+// Destroys the currently open editor panel without pushing its values into the parameter
+// containers, and clears the sync targets so they never reference deleted widgets.
+void cObjectsTreeWidget::discardEditorWidget()
+{
+	if (currentEditorWidget)
+	{
+		editorLayout->removeWidget(currentEditorWidget);
+		delete currentEditorWidget;
+		currentEditorWidget = nullptr;
+	}
+	editorSyncTargets.clear();
+	currentEditorNodeId = -1;
+	currentEditorNodeType = -1;
+	currentEditorObjectId = -1;
+}
+
+// True when the open editor is still bound to a node that exists in the tree with the same
+// type and object id. After loading a different scene (File -> New, settings load) the old
+// editor may reference node_XXXX_/primitive_* parameters which the load removed; syncing it
+// then would Get/Set every missing parameter and flood the log with warnings.
+bool cObjectsTreeWidget::editorMatchesCurrentTree() const
+{
+	if (currentEditorNodeId <= 0) return false;
+	for (QTreeWidgetItem *item : collectAllTreeItems())
+	{
+		if (item->data(treeData::nodeId, Qt::UserRole).toInt() == currentEditorNodeId)
+		{
+			return item->data(treeData::nodeType, Qt::UserRole).toInt() == currentEditorNodeType
+						 && item->data(treeData::objectId, Qt::UserRole).toInt() == currentEditorObjectId;
+		}
+	}
+	return false;
+}
+
 void cObjectsTreeWidget::SynchronizeInterface(std::shared_ptr<cParameterContainer> paramContainer,
 	std::shared_ptr<cFractalContainer> fractalContainer, qInterface::enumReadWrite mode)
 {
-	if (!treeSyncBlocked)
-	{
-		SynchronizeEditorWidget(currentEditorWidget, mode);
-	}
-
 	if (mode == qInterface::write && !treeSyncBlocked)
 	{
+		// The parameter containers are now the source of truth (a scene was loaded or reset).
+		// Rebuild the tree first so the open editor can be validated against the new data
+		// before it is synchronized.
 		// Block itemSelectionChanged to prevent the editor from being destroyed and
 		// recreated during tree reconstruction, which causes blinking and focus loss.
 		ui->treeWidget_objects->blockSignals(true);
 		UpdateTree(paramContainer, fractalContainer);
 		ui->treeWidget_objects->blockSignals(false);
 
+		// An editor whose node disappeared (or changed type/object id) is stale - drop it
+		// instead of writing the previous scene's parameter names into the new container.
+		if (currentEditorWidget && !editorMatchesCurrentTree()) discardEditorWidget();
+
 		// Re-populate the existing editor widgets with the updated parameter values
 		// instead of rebuilding the whole editor from scratch.
 		SynchronizeEditorWidget(currentEditorWidget, qInterface::write);
+		return;
 	}
-	else
+
+	// Read mode (and blocked write mode): the tree keeps its current shape.
+	if (!treeSyncBlocked)
 	{
-		StoreTreeToParams(paramContainer, fractalContainer);
+		// Defensive: never sync an editor bound to a node that is gone from the tree.
+		if (currentEditorWidget && !editorMatchesCurrentTree()) discardEditorWidget();
+		SynchronizeEditorWidget(currentEditorWidget, mode);
 	}
+	StoreTreeToParams(paramContainer, fractalContainer);
 }
 
 // --- Drag-and-drop slots ---

@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>535</width>
-    <height>562</height>
+    <height>586</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -43,14 +43,14 @@
       </property>
       <item>
        <widget class="cMaterialSelector" name="materialselector_material" native="true">
-        <property name="toolTip">
-         <string>&lt;p&gt;Selection of the material applied to this object. Materials are created and edited in the Material tab.&lt;/p&gt;</string>
-        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
           <horstretch>0</horstretch>
           <verstretch>0</verstretch>
          </sizepolicy>
+        </property>
+        <property name="toolTip">
+         <string>&lt;p&gt;Selection of the material applied to this object. Materials are created and edited in the Material tab.&lt;/p&gt;</string>
         </property>
        </widget>
       </item>
@@ -85,14 +85,14 @@
         </property>
         <item row="1" column="2">
          <widget class="MyLineEdit" name="vect3_position_x">
-          <property name="toolTip">
-           <string>Position of the object center along the X axis (world coordinates).</string>
-          </property>
           <property name="sizePolicy">
            <sizepolicy hsizetype="Expanding" vsizetype="Maximum">
             <horstretch>0</horstretch>
             <verstretch>0</verstretch>
            </sizepolicy>
+          </property>
+          <property name="toolTip">
+           <string>Position of the object center along the X axis (world coordinates).</string>
           </property>
          </widget>
         </item>
@@ -121,14 +121,14 @@
         </item>
         <item row="10" column="2">
          <widget class="MyLineEdit" name="vect3_repeat_z">
-          <property name="toolTip">
-           <string>&lt;p&gt;Repeats the object in a grid with this distance between the neighboring copies along the Z axis. Values of 0 on all axes disable the repetition.&lt;/p&gt;</string>
-          </property>
           <property name="sizePolicy">
            <sizepolicy hsizetype="Expanding" vsizetype="Maximum">
             <horstretch>0</horstretch>
             <verstretch>0</verstretch>
            </sizepolicy>
+          </property>
+          <property name="toolTip">
+           <string>&lt;p&gt;Repeats the object in a grid with this distance between the neighboring copies along the Z axis. Values of 0 on all axes disable the repetition.&lt;/p&gt;</string>
           </property>
          </widget>
         </item>
@@ -150,27 +150,27 @@
         </item>
         <item row="3" column="2">
          <widget class="MyLineEdit" name="vect3_position_z">
-          <property name="toolTip">
-           <string>Position of the object center along the Z axis (world coordinates).</string>
-          </property>
           <property name="sizePolicy">
            <sizepolicy hsizetype="Expanding" vsizetype="Maximum">
             <horstretch>0</horstretch>
             <verstretch>0</verstretch>
            </sizepolicy>
+          </property>
+          <property name="toolTip">
+           <string>Position of the object center along the Z axis (world coordinates).</string>
           </property>
          </widget>
         </item>
         <item row="2" column="2">
          <widget class="MyLineEdit" name="vect3_position_y">
-          <property name="toolTip">
-           <string>Position of the object center along the Y axis (world coordinates).</string>
-          </property>
           <property name="sizePolicy">
            <sizepolicy hsizetype="Expanding" vsizetype="Maximum">
             <horstretch>0</horstretch>
             <verstretch>0</verstretch>
            </sizepolicy>
+          </property>
+          <property name="toolTip">
+           <string>Position of the object center along the Y axis (world coordinates).</string>
           </property>
          </widget>
         </item>
@@ -213,14 +213,14 @@
         </item>
         <item row="9" column="2">
          <widget class="MyLineEdit" name="vect3_repeat_y">
-          <property name="toolTip">
-           <string>&lt;p&gt;Repeats the object in a grid with this distance between the neighboring copies along the Y axis. Values of 0 on all axes disable the repetition.&lt;/p&gt;</string>
-          </property>
           <property name="sizePolicy">
            <sizepolicy hsizetype="Expanding" vsizetype="Maximum">
             <horstretch>0</horstretch>
             <verstretch>0</verstretch>
            </sizepolicy>
+          </property>
+          <property name="toolTip">
+           <string>&lt;p&gt;Repeats the object in a grid with this distance between the neighboring copies along the Y axis. Values of 0 on all axes disable the repetition.&lt;/p&gt;</string>
           </property>
          </widget>
         </item>
@@ -233,14 +233,14 @@
         </item>
         <item row="4" column="2">
          <widget class="MyLineEdit" name="logedit_scale">
-          <property name="toolTip">
-           <string>&lt;p&gt;Size of the object. 1.0 keeps the original size, values below 1 make it smaller, above 1 make it bigger.&lt;/p&gt;</string>
-          </property>
           <property name="sizePolicy">
            <sizepolicy hsizetype="Expanding" vsizetype="Maximum">
             <horstretch>0</horstretch>
             <verstretch>0</verstretch>
            </sizepolicy>
+          </property>
+          <property name="toolTip">
+           <string>&lt;p&gt;Size of the object. 1.0 keeps the original size, values below 1 make it smaller, above 1 make it bigger.&lt;/p&gt;</string>
           </property>
          </widget>
         </item>
@@ -269,14 +269,14 @@
         </item>
         <item row="8" column="2">
          <widget class="MyLineEdit" name="vect3_repeat_x">
-          <property name="toolTip">
-           <string>&lt;p&gt;Repeats the object in a grid with this distance between the neighboring copies along the X axis. Values of 0 on all axes disable the repetition.&lt;/p&gt;</string>
-          </property>
           <property name="sizePolicy">
            <sizepolicy hsizetype="Expanding" vsizetype="Maximum">
             <horstretch>0</horstretch>
             <verstretch>0</verstretch>
            </sizepolicy>
+          </property>
+          <property name="toolTip">
+           <string>&lt;p&gt;Repeats the object in a grid with this distance between the neighboring copies along the X axis. Values of 0 on all axes disable the repetition.&lt;/p&gt;</string>
           </property>
          </widget>
         </item>
@@ -295,14 +295,14 @@
         </item>
         <item row="5" column="2">
          <widget class="MyDoubleSpinBox" name="spinboxd3_rotation_x">
-          <property name="toolTip">
-           <string>Rotation of the object around the X axis (degrees).</string>
-          </property>
           <property name="sizePolicy">
            <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
             <horstretch>0</horstretch>
             <verstretch>0</verstretch>
            </sizepolicy>
+          </property>
+          <property name="toolTip">
+           <string>Rotation of the object around the X axis (degrees).</string>
           </property>
           <property name="prefix">
            <string/>
@@ -342,14 +342,14 @@
         </item>
         <item row="6" column="2">
          <widget class="MyDoubleSpinBox" name="spinboxd3_rotation_y">
-          <property name="toolTip">
-           <string>Rotation of the object around the Y axis (degrees).</string>
-          </property>
           <property name="sizePolicy">
            <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
             <horstretch>0</horstretch>
             <verstretch>0</verstretch>
            </sizepolicy>
+          </property>
+          <property name="toolTip">
+           <string>Rotation of the object around the Y axis (degrees).</string>
           </property>
           <property name="prefix">
            <string/>
@@ -380,14 +380,14 @@
         </item>
         <item row="7" column="2">
          <widget class="MyDoubleSpinBox" name="spinboxd3_rotation_z">
-          <property name="toolTip">
-           <string>Rotation of the object around the Z axis (degrees).</string>
-          </property>
           <property name="sizePolicy">
            <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
             <horstretch>0</horstretch>
             <verstretch>0</verstretch>
            </sizepolicy>
+          </property>
+          <property name="toolTip">
+           <string>Rotation of the object around the Z axis (degrees).</string>
           </property>
           <property name="prefix">
            <string/>
@@ -438,9 +438,12 @@
        </layout>
       </item>
       <item>
-       <widget class="QGroupBox" name="groupBox_smooth_de_combine">
+       <widget class="MyGroupBox" name="groupCheck_smooth_de_combine_enable">
         <property name="title">
          <string>Smooth DE combine</string>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
         </property>
         <layout class="QVBoxLayout" name="verticalLayout_122">
          <property name="leftMargin">
@@ -460,89 +463,23 @@
            <property name="spacing">
             <number>2</number>
            </property>
-           <item row="0" column="0">
-            <widget class="MyCheckBox" name="checkBox_smooth_de_combine_enable">
-             <property name="toolTip">
-              <string>&lt;p&gt;When the object is combined with the others by union (addition), its surface is smoothly blended with theirs instead of making a sharp intersection.&lt;/p&gt;</string>
-             </property>
-             <property name="text">
-              <string>Enable smooth DE combine</string>
-             </property>
-            </widget>
-           </item>
-           <item row="1" column="0">
-            <widget class="QLabel" name="label_smooth_de_combine_distance">
-             <property name="text">
-              <string>Combine distance:</string>
-             </property>
-            </widget>
-           </item>
            <item row="2" column="0">
-            <widget class="QLabel" name="label_smooth_de_combine_type">
-             <property name="text">
-              <string>Combine mode:</string>
-             </property>
-            </widget>
-           </item>
-           <item row="2" column="1">
-            <widget class="MyComboBox" name="comboBox_smooth_de_combine_type">
-             <property name="toolTip">
-              <string>&lt;p&gt;Blending kernel used when this object is smoothly unioned with its siblings. &lt;i&gt;polynomial&lt;/i&gt; is the classic smooth minimum. &lt;i&gt;weight morph&lt;/i&gt; reproduces the morphs formula behavior: a degree-3 smooth min whose blend reach is driven asymmetrically by each object's &lt;i&gt;Combine weight&lt;/i&gt;, so lowering an object's weight makes it fade out of the fused shape. More expensive to compute.&lt;/p&gt;</string>
-             </property>
-             <item>
-              <property name="text">
-               <string>polynomial</string>
-              </property>
-             </item>
-             <item>
-              <property name="text">
-               <string>weight morph</string>
-              </property>
-             </item>
-            </widget>
-           </item>
-           <item row="3" column="0">
             <widget class="QLabel" name="label_smooth_de_combine_weight">
              <property name="text">
               <string>Combine weight:</string>
              </property>
             </widget>
            </item>
-           <item row="3" column="1">
-            <widget class="MyDoubleSpinBox" name="spinbox_smooth_de_combine_weight">
-             <property name="toolTip">
-              <string>&lt;p&gt;This object's influence share in the &lt;i&gt;weight morph&lt;/i&gt; union mode, relative to its siblings' weights. Equal weights give a symmetric fusion; 0 excludes the object from the union entirely (it disappears). Only used when the combine mode is &lt;i&gt;weight morph&lt;/i&gt;.&lt;/p&gt;</string>
-             </property>
+           <item row="0" column="1">
+            <widget class="MyDoubleSpinBox" name="spinbox_smooth_de_combine_distance">
              <property name="sizePolicy">
               <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
                <horstretch>0</horstretch>
                <verstretch>0</verstretch>
               </sizepolicy>
              </property>
-             <property name="decimals">
-              <number>4</number>
-             </property>
-             <property name="maximum">
-              <double>10000.000000000000000</double>
-             </property>
-             <property name="singleStep">
-              <double>0.050000000000000</double>
-             </property>
-             <property name="value">
-              <double>1.000000000000000</double>
-             </property>
-            </widget>
-           </item>
-           <item row="1" column="1">
-            <widget class="MyDoubleSpinBox" name="spinbox_smooth_de_combine_distance">
              <property name="toolTip">
               <string>&lt;p&gt;Width of the smooth blending zone between the surfaces when '&lt;i&gt;Smooth DE combine&lt;/i&gt;' is enabled. Higher values melt the surfaces together over a larger area.&lt;/p&gt;</string>
-             </property>
-             <property name="sizePolicy">
-              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
-               <horstretch>0</horstretch>
-               <verstretch>0</verstretch>
-              </sizepolicy>
              </property>
              <property name="prefix">
               <string/>
@@ -564,6 +501,62 @@
              </property>
              <property name="value">
               <double>0.100000000000000</double>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="label_smooth_de_combine_type">
+             <property name="text">
+              <string>Combine mode:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="MyDoubleSpinBox" name="spinbox_smooth_de_combine_weight">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="toolTip">
+              <string>&lt;p&gt;This object's influence share in the &lt;i&gt;weight morph&lt;/i&gt; union mode, relative to its siblings' weights. Equal weights give a symmetric fusion; 0 excludes the object from the union entirely (it disappears). Only used when the combine mode is &lt;i&gt;weight morph&lt;/i&gt;.&lt;/p&gt;</string>
+             </property>
+             <property name="decimals">
+              <number>4</number>
+             </property>
+             <property name="maximum">
+              <double>10000.000000000000000</double>
+             </property>
+             <property name="singleStep">
+              <double>0.050000000000000</double>
+             </property>
+             <property name="value">
+              <double>1.000000000000000</double>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="MyComboBox" name="comboBox_smooth_de_combine_type">
+             <property name="toolTip">
+              <string>&lt;p&gt;Blending kernel used when this object is smoothly unioned with its siblings. &lt;i&gt;polynomial&lt;/i&gt; is the classic smooth minimum. &lt;i&gt;weight morph&lt;/i&gt; reproduces the morphs formula behavior: a degree-3 smooth min whose blend reach is driven asymmetrically by each object's &lt;i&gt;Combine weight&lt;/i&gt;, so lowering an object's weight makes it fade out of the fused shape. More expensive to compute.&lt;/p&gt;</string>
+             </property>
+             <item>
+              <property name="text">
+               <string>polynomial</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>weight morph</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item row="0" column="0">
+            <widget class="QLabel" name="label_smooth_de_combine_distance">
+             <property name="text">
+              <string>Combine distance:</string>
              </property>
             </widget>
            </item>
@@ -595,14 +588,15 @@
    <container>1</container>
   </customwidget>
   <customwidget>
-   <class>MyCheckBox</class>
-   <extends>QCheckBox</extends>
-   <header>my_check_box.h</header>
-  </customwidget>
-  <customwidget>
    <class>MyComboBox</class>
    <extends>QComboBox</extends>
    <header>my_combo_box.h</header>
+  </customwidget>
+  <customwidget>
+   <class>MyGroupBox</class>
+   <extends>QGroupBox</extends>
+   <header>my_group_box.h</header>
+   <container>1</container>
   </customwidget>
  </customwidgets>
  <resources/>

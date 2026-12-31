@@ -275,6 +275,15 @@ Highlights (verified in code):
   (repeat fields hidden for boolean groups), calculation parameters, and for hybrids a **sequence
   preview** table (iteration number -> formula icon, generated with the real
   `cHybridFractalSequences` logic).
+  Editor bindings are plain widget object names (`node_XXXX_*`, `primitive_<type>_<n>_*`), so the
+  widget keeps its names even when the parameter set is gone. To protect against that the widget
+  stores the editor's bound node identity (`currentEditorNodeId/Type/ObjectId`) and
+  `cObjectsTreeWidget::SynchronizeInterface()` drops a **stale editor** (`discardEditorWidget()`,
+  validated by `editorMatchesCurrentTree()`): in write mode the tree is rebuilt first (UpdateTree)
+  and the editor is discarded if its node vanished or changed type/object id - this is what used to
+  flood the log with `Get()/HasScript()/Set(): element ' "node_0003_..." ' doesn't exists` warnings
+  after File -> New (or any settings load) while a box/primitive node from the previous scene was
+  selected. Read mode applies the same guard defensively before writing widget values back.
 - **Viewport preview**: the rendered image widget overlays primitive wireframes (`wireFrameShape`,
   24 segments per circle) and object origin crosses for the selected node; light nodes get no
   generic gizmo (the per-light markers from `DisplayAllLights` already include their own wireframe
