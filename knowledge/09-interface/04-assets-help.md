@@ -113,6 +113,13 @@ Two root locations are resolved at startup (`InitSystem`, `src/system.cpp` ~L80-
 - Other Help entries: About Mandelbulber (credits), News (reads `NEWS` file from docDir), Hot
   Keys (HTML cheat-sheet dialog generated in `slotMenuAboutHotKeys`, listing Ctrl+O/S, Alt+O/S,
   Ctrl+I and the navigation keys), About third-party libs.
+- All Help dialogs are plain `QMessageBox::about/aboutQt/warning` calls. `main()` sets
+  `Qt::AA_DontUseNativeDialogs` globally: the KDE plasma-integration platform theme
+  (<= 6.7.4, fixed upstream in 6.7.5) provides a native QMessageBox backend that Qt 6.11
+  double-hides when the box is closed with the window-manager X button, crashing in
+  `QDialogPrivate::setNativeDialogVisible` (use-after-free; KDE bug 523039, QTBUG-148568).
+  Keeping message boxes in-process also matches the rest of the app, which already requests
+  `DontUseNativeDialog` on its file and color dialogs.
 
 ## Tooltips conventions and `tooltips_images`
 
