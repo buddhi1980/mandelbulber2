@@ -150,7 +150,9 @@ Two similarly named things must not be confused with geometric containers:
 
 * `cFractalContainer` (`src/fractal_container.{cpp,hpp}`, global `gParFractal`) is simply the
   growable list of per-fractal parameter containers (initialized with 9, extended on demand
-  via `ensureCapacity()`; each gets the container name `fractal0`, `fractal1`, …).
+  via `ensureCapacity()`; `resize()` fully initializes each added slot — `InitFractalParams()`
+  plus the container name `fractal0`, `fractal1`, … — so files with `[fractal_10]` and higher
+  load correctly).
   `isUsedCustomFormula()` scans them for modified `formula_code` (see
   [Custom formulas](05-custom-formulas.md)).
 * `cContainerSelector` (`src/container_selector.{cpp,hpp}`) routes a fully-qualified

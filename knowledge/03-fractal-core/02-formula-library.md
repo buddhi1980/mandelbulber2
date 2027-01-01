@@ -137,7 +137,7 @@ derived from `ui_colorize_random_seed`. It also caches its arguments (`fractalLi
 
 ```
 formula/ui/<name>.ui widget  ──(spinbox_power ↔ parameter "power")──►  cParameterContainer "fractalN"
-    saved to .fract as [fractal_N] section line "power 9.0"           (cFractalContainer: 9 containers)
+    saved to .fract as [fractal_N] section line "power 9.0"           (cFractalContainer: growable, default 9)
 sFractal(container) ctor (src/fractal.cpp)  maps names → struct fields:
     bulb.power ← "power"; mandelbox.scale ← "mandelbox_scale"; IFS.* ← "IFS_*";
     transformCommon.<field> ← "transf_<param>"; analyticDE.* ← "analyticDE_*"

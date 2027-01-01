@@ -15,7 +15,7 @@ The global objects created in `src/main.cpp`:
 | Global | Type | Role |
 | --- | --- | --- |
 | `gPar` | `std::shared_ptr<cParameterContainer>` | main ("global") scene parameters, container name `"main"` |
-| `gParFractal` | `std::shared_ptr<cFractalContainer>` | vector of 9 per-formula sub-containers named `fractal0` … `fractal8` |
+| `gParFractal` | `std::shared_ptr<cFractalContainer>` | growable vector of per-formula sub-containers named `fractal0`, `fractal1`, … (default 9, grown by `resize()`/`ensureCapacity()` when a file has more `[fractal_N]` sections; grown slots are fully initialized like the first ones) |
 | `gAnimFrames` | `std::shared_ptr<cAnimationFrames>` | flight animation frames |
 | `gKeyframes` | `std::shared_ptr<cKeyframes>` | keyframe animation tracks |
 | `gUndo` | `cUndo*` | undo/redo + autosave (see below) |
