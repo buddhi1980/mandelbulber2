@@ -272,7 +272,8 @@ enum changes must be mirrored manually. Per-node data arrives as
 ## Fractal parameter containers and `container_selector`
 
 Every fractal in the scene owns its own `cParameterContainer`
-(`cFractalContainer` holds 9 of them, `src/fractal_container.cpp`). Parameter names in the
+(`cFractalContainer`, default 9 slots but growable via
+`ensureCapacity()` — sections `[fractal_10]` and higher just add initialized slots). Parameter names in the
 settings/keyframe world are fully qualified — `main_<name>` or `fractal<N>_<name>`.
 `src/container_selector.cpp` (namespace `parameterContainer`) resolves such a name:
 `ContainerSelector()` splits at the first underscore and returns either the global

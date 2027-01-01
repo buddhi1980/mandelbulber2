@@ -50,7 +50,7 @@ in the header — a stray comment inside a section is treated as a broken line.
 | --- | --- | --- |
 | `[description]` | only if non-empty (full/condensed formats) | free text appended line-by-line into the `description` parameter |
 | `[main_parameters]` | always | `DecodeOneLine` into `gPar` |
-| `[fractal_N]` (N = 1…9, 1-based in the file) | only if that container produced any line | into `fractal->at(N-1)`; `ensureCapacity` grows the container; sections with no changed parameters are not emitted |
+| `[fractal_N]` (N = 1…99, 1-based in the file) | only if that container produced any line | into `fractal->at(N-1)`; `ensureCapacity` grows the container and `resize()` fully initializes the added slots (`InitFractalParams` + `fractalN` container name), so sections above 9 load correctly; sections with no changed parameters are not emitted |
 | `[frames]` | flight animation exists | CSV into `cAnimationFrames` (flight) |
 | `[keyframes]` | keyframe animation exists | CSV into `cKeyframes` |
 

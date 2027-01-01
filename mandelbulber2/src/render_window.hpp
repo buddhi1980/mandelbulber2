@@ -179,6 +179,7 @@ private slots:
 	void slotMenuStopRendering();
 	void slotMenuRandomizeAll();
 	void slotCleanSettings();
+	void slotShowChangedParameters();
 	void slotUpdateDocksAndToolbarByAction();
 	void slotUpdateDocksAndToolbarByView() const;
 	void slotStackAllDocks();

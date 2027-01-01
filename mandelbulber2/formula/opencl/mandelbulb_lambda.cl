@@ -58,7 +58,7 @@ REAL4 MandelbulbLambdaIteration(REAL4 z, __global sFractalCl *fractal, sExtended
 
 	// CPU uses 1e-21; keep the historical single-precision clamp at 1e-6f.
 #ifdef DOUBLE_PRECISION
-	REAL eps = 1e-21;
+	REAL eps = REALC(1e-21);
 #else
 	REAL eps = REALC(1e-6);
 #endif

@@ -15,7 +15,7 @@ The global objects created in `src/main.cpp`:
 | Global | Type | Role |
 | --- | --- | --- |
 | `gPar` | `std::shared_ptr<cParameterContainer>` | main ("global") scene parameters, container name `"main"` |
-| `gParFractal` | `std::shared_ptr<cFractalContainer>` | vector of 9 per-formula sub-containers named `fractal0` … `fractal8` |
+| `gParFractal` | `std::shared_ptr<cFractalContainer>` | growable vector of per-formula sub-containers named `fractal0`, `fractal1`, … (default 9, grown by `resize()`/`ensureCapacity()` when a file has more `[fractal_N]` sections; grown slots are fully initialized like the first ones) |
 | `gAnimFrames` | `std::shared_ptr<cAnimationFrames>` | flight animation frames |
 | `gKeyframes` | `std::shared_ptr<cKeyframes>` | keyframe animation tracks |
 | `gUndo` | `cUndo*` | undo/redo + autosave (see below) |
@@ -159,7 +159,8 @@ pre-2.36 behavior where a fresh scene always had one directional light): it regi
 `light1_*` set (`InitLightParams(1)` + `light1_is_defined=true`) and a `light`-type objects-tree
 node for it (`node_XXXX_definition`, first free id >= 2 - id 1 is the default fractal node -,
 material -1, at the origin). It is called from `main()` right after `InitNodeParams(1, gPar)` and
-is idempotent - it returns early when any `lightN_is_defined` is already true.
+from `RenderWindow::slotResetToDefault()` (File ▸ New), and is idempotent - it returns early when
+any `lightN_is_defined` is already true.
 
 ## cParameterContainer API (src/parameters.*)
 
@@ -172,7 +173,14 @@ is idempotent - it returns early when any `lightN_is_defined` is already true.
   this is what the undo system and the keyframe table use.
 * `Copy(name, sourceContainer)` — copy one record between containers.
 * `ResetAllToDefault(exclude)` — reset actual→default for everything except `paramApp` records and
-  the explicit exclude list; also clears scripts.
+  the explicit exclude list; also clears scripts. It reverts `light1_is_defined`/`mat1_is_defined`
+  to false and leaves every `node_*_definition` at the default fractal string (not empty), so a
+  whole-scene caller must replay the fresh-scene recipe afterwards: `slotResetToDefault()` runs
+  `DeleteAllNodeParams` + `InitNodeParams(1)` + `DeleteAllLightParams` + `InitDefaultSceneLight` +
+  `DeleteAllMaterialParams` + `InitMaterialParams(1)` + `mat1_is_defined=true` (issue #1424 -
+  without it the reset scene had no light and the light node became a phantom second
+  "mandelbulb 1"). The same Delete+Init dance is the established pattern in
+  `cOldSettings::ConvertToNewContainer` (`src/old_settings.cpp`).
 * `GetListOfParameters()` (sorted, case-insensitive), `PrintListOfParameters()` (prints
   non-defaults — used by regression tests), `IfExists`, `DeleteParameter`, `GetVarType`,
   `GetParameterType`, `isDefaultValue`, `SetEmpty`/`IsEmpty`, `SetAsGradient`,
@@ -269,6 +277,11 @@ Scripts are preserved by undo records but cleared by `ResetAllToDefault()`.
   `ResetDataFrom`, preserving shared_ptr identities) and optionally frames/keyframes are overwritten;
   audio tracks of keyframes are regenerated.
 * `Redo()` — symmetric; requires the record to be loaded.
+* `FinishStore()` — flushes the pending 500 ms timer immediately (adds `tempRecord` now); used by
+  the changed-parameters dialog so two stores around one logical step cannot merge into one.
+* `IsLastState(...)` — compares the live scene with the last stored record (settings-text hash plus
+  the animated-parameter lists); the dialog uses it to skip a redundant store when adding a
+  parameter to an animation changes nothing else.
 * At construction `cUndo` counts existing `undo_*.fract` files so the timeline survives restarts.
 * `cInterface::Undo()/Redo()` wrap it: disable periodic refresh, regenerate material list and light
   widgets, refresh animation tables, and call `StartRender(true)` (no new undo record).

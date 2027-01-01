@@ -68,6 +68,7 @@ typedef struct ALIGN_REAL
 	REAL detailLevelMultiplier;
 	REAL initial_waxis;
 	REAL smooth_de_combine_distance;
+	REAL smooth_de_combine_weight;
 
 	cl_int id;
 	cl_int parentId;
@@ -82,6 +83,7 @@ typedef struct ALIGN_REAL
 	// Common fractal parameters shared by all node types (including boolean groups)
 	cl_int julia_mode;
 	cl_int smooth_de_combine_enable;
+	cl_int smooth_de_combine_type; // 0 polynomial smin, 1 weight morph (power-3 smooth min)
 
 	cl_int formula_maxiter;
 
@@ -102,6 +104,7 @@ typedef struct ALIGN_DOUBLE
 	cl_double detailLevelMultiplier;
 	cl_double initial_waxis;
 	cl_double smooth_de_combine_distance;
+	cl_double smooth_de_combine_weight;
 	cl_int id;
 	cl_int parentId;
 	cl_int userObjectId;
@@ -113,6 +116,7 @@ typedef struct ALIGN_DOUBLE
 	cl_int enabled;
 	cl_int julia_mode;
 	cl_int smooth_de_combine_enable;
+	cl_int smooth_de_combine_type;
 	cl_int formula_maxiter;
 	enumNodeTypeCl type;
 } sNodeDataForRenderingClD;
@@ -130,6 +134,7 @@ inline sNodeDataForRenderingClD clPromoteSNodeDataForRenderingClD(const sNodeDat
 	target.detailLevelMultiplier = source.detailLevelMultiplier;
 	target.initial_waxis = source.initial_waxis;
 	target.smooth_de_combine_distance = source.smooth_de_combine_distance;
+	target.smooth_de_combine_weight = source.smooth_de_combine_weight;
 	target.id = source.id;
 	target.parentId = source.parentId;
 	target.userObjectId = source.userObjectId;
@@ -141,6 +146,7 @@ inline sNodeDataForRenderingClD clPromoteSNodeDataForRenderingClD(const sNodeDat
 	target.enabled = source.enabled;
 	target.julia_mode = source.julia_mode;
 	target.smooth_de_combine_enable = source.smooth_de_combine_enable;
+	target.smooth_de_combine_type = source.smooth_de_combine_type;
 	target.formula_maxiter = source.formula_maxiter;
 	target.type = static_cast<enumNodeTypeCl>(source.type);
 	return target;

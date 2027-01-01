@@ -1122,6 +1122,8 @@ void cOpenClDynamicData::BuildNodesDataImpl(
 		nodeCl.initial_waxis = node.initialWAxis;
 		nodeCl.smooth_de_combine_enable = node.smoothDECombineEnable ? 1 : 0;
 		nodeCl.smooth_de_combine_distance = node.smoothDECombineDistance;
+		nodeCl.smooth_de_combine_type = node.smoothDECombineType;
+		nodeCl.smooth_de_combine_weight = node.smoothDECombineWeight;
 		nodeCl.formula_maxiter = node.formulaMaxiter;
 
 		data.append(reinterpret_cast<char *>(&nodeCl), sizeof(nodeCl));
@@ -1545,9 +1547,9 @@ void cOpenClDynamicData::BuildNebulaSequenceData(const cHybridFractalSequences *
 		seqCl.bailout =
 			static_cast<cl_float>(seq->fractData.size() > 0 ? seq->fractData[0].bailout : 0.0);
 		seqCl.juliaEnabled = seq->juliaEnabled ? 1 : 0;
-		seqCl.juliaConstant = cl_float4{{static_cast<cl_float>(seq->juliaConstant.x),
-			static_cast<cl_float>(seq->juliaConstant.y), static_cast<cl_float>(seq->juliaConstant.z),
-			0.0f}};
+		seqCl.juliaConstant = cl_float4{
+			{static_cast<cl_float>(seq->juliaConstant.x), static_cast<cl_float>(seq->juliaConstant.y),
+				static_cast<cl_float>(seq->juliaConstant.z), 0.0f}};
 		seqCl.constantMultiplier = cl_float4{{static_cast<cl_float>(seq->constantMultiplier.x),
 			static_cast<cl_float>(seq->constantMultiplier.y),
 			static_cast<cl_float>(seq->constantMultiplier.z), 0.0f}};

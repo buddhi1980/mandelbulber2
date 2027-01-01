@@ -1,0 +1,642 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>coil_of_coils</class>
+ <widget class="QWidget" name="Form">
+  <property name="enabled">
+   <bool>true</bool>
+  </property>
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>970</width>
+    <height>1200</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string notr="true">coil_of_coils</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing">
+    <number>2</number>
+   </property>
+   <property name="leftMargin">
+    <number>2</number>
+   </property>
+   <property name="topMargin">
+    <number>2</number>
+   </property>
+   <property name="rightMargin">
+    <number>2</number>
+   </property>
+   <property name="bottomMargin">
+    <number>2</number>
+   </property>
+   <item>
+    <layout class="QGridLayout" name="gridLayout_a0" columnstretch="0,1">
+     <property name="spacing">
+      <number>2</number>
+     </property>
+     <item row="0" column="0">
+      <widget class="QLabel" name="label_a1">
+       <property name="toolTip">
+        <string>Number of turns around the ring.</string>
+       </property>
+       <property name="text">
+        <string>turns of the first coil:</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="MySpinBox" name="spinboxInt_transf_int8_X">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="toolTip">
+        <string>Number of turns around the ring.</string>
+       </property>
+       <property name="minimum">
+        <number>2</number>
+       </property>
+       <property name="maximum">
+        <number>200</number>
+       </property>
+       <property name="singleStep">
+        <number>1</number>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QLabel" name="label_a2">
+       <property name="toolTip">
+        <string>Number of turns of the wire for every turn of the first coil.</string>
+       </property>
+       <property name="text">
+        <string>turns of the second coil:</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="MySpinBox" name="spinboxInt_transf_int8_Y">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="toolTip">
+        <string>Number of turns of the wire for every turn of the first coil.</string>
+       </property>
+       <property name="minimum">
+        <number>2</number>
+       </property>
+       <property name="maximum">
+        <number>200</number>
+       </property>
+       <property name="singleStep">
+        <number>1</number>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="0">
+      <widget class="QLabel" name="label_a3">
+       <property name="toolTip">
+        <string>Number of turns of the wire for every turn of the second coil. At 0 there is only a simple wire.</string>
+       </property>
+       <property name="text">
+        <string>turns of the third coil:</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="1">
+      <widget class="MySpinBox" name="spinboxInt_transf_int8_Z">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="toolTip">
+        <string>Number of turns of the wire for every turn of the second coil. At 0 there is only a simple wire.</string>
+       </property>
+       <property name="minimum">
+        <number>0</number>
+       </property>
+       <property name="maximum">
+        <number>200</number>
+       </property>
+       <property name="singleStep">
+        <number>1</number>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="0">
+      <widget class="QLabel" name="label_a4">
+       <property name="toolTip">
+        <string>Relative to the ring, whose radius is 1.</string>
+       </property>
+       <property name="text">
+        <string>radius of the first coil:</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="1">
+      <widget class="MyDoubleSpinBox" name="spinbox_transf_scale_025">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="toolTip">
+        <string>Relative to the ring, whose radius is 1.</string>
+       </property>
+       <property name="decimals">
+        <number>6</number>
+       </property>
+       <property name="minimum">
+        <double>-2.000000000000000</double>
+       </property>
+       <property name="maximum">
+        <double>2.000000000000000</double>
+       </property>
+       <property name="singleStep">
+        <double>0.010000000000000</double>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="0">
+      <widget class="QLabel" name="label_a5">
+       <property name="toolTip">
+        <string>Radius of the turns of the wire around the first coil.</string>
+       </property>
+       <property name="text">
+        <string>radius of the second coil:</string>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="1">
+      <widget class="MyDoubleSpinBox" name="spinbox_transf_offset_01">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="toolTip">
+        <string>Radius of the turns of the wire around the first coil.</string>
+       </property>
+       <property name="decimals">
+        <number>6</number>
+       </property>
+       <property name="minimum">
+        <double>-2.000000000000000</double>
+       </property>
+       <property name="maximum">
+        <double>2.000000000000000</double>
+       </property>
+       <property name="singleStep">
+        <double>0.010000000000000</double>
+       </property>
+      </widget>
+     </item>
+     <item row="5" column="0">
+      <widget class="QLabel" name="label_a6">
+       <property name="toolTip">
+        <string>Radius of the turns of the wire around the second coil.</string>
+       </property>
+       <property name="text">
+        <string>radius of the third coil:</string>
+       </property>
+      </widget>
+     </item>
+     <item row="5" column="1">
+      <widget class="MyDoubleSpinBox" name="spinbox_transf_offset_p05">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="toolTip">
+        <string>Radius of the turns of the wire around the second coil.</string>
+       </property>
+       <property name="decimals">
+        <number>6</number>
+       </property>
+       <property name="minimum">
+        <double>0.000100000000000</double>
+       </property>
+       <property name="maximum">
+        <double>1.000000000000000</double>
+       </property>
+       <property name="singleStep">
+        <double>0.005000000000000</double>
+       </property>
+      </widget>
+     </item>
+     <item row="6" column="0">
+      <widget class="QLabel" name="label_a7">
+       <property name="toolTip">
+        <string>Radius of the wire.</string>
+       </property>
+       <property name="text">
+        <string>thickness of the wire:</string>
+       </property>
+      </widget>
+     </item>
+     <item row="6" column="1">
+      <widget class="MyDoubleSpinBox" name="spinbox_transf_offset_p01">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="toolTip">
+        <string>Radius of the wire.</string>
+       </property>
+       <property name="decimals">
+        <number>6</number>
+       </property>
+       <property name="minimum">
+        <double>0.000100000000000</double>
+       </property>
+       <property name="maximum">
+        <double>1.000000000000000</double>
+       </property>
+       <property name="singleStep">
+        <double>0.001000000000000</double>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="MyGroupBox" name="groupCheck_info">
+     <property name="title">
+      <string>Informa&amp;tion</string>
+     </property>
+     <property name="flat">
+      <bool>false</bool>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_2">
+      <property name="spacing">
+       <number>2</number>
+      </property>
+      <property name="leftMargin">
+       <number>2</number>
+      </property>
+      <property name="topMargin">
+       <number>2</number>
+      </property>
+      <property name="rightMargin">
+       <number>2</number>
+      </property>
+      <property name="bottomMargin">
+       <number>2</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="label_information_general">
+        <property name="text">
+         <string notr="true">&lt;p&gt;Authors: Robert Pancoast (rpancoast77@gmail.com)&lt;br&gt;&lt;br&gt;Coil of Coils - a ring is wound into a coil, the wire of this coil is wound again, and the wire&lt;br&gt;of the second coil is wound once more. All turns of the second coil are checked in the order of&lt;br&gt;their angle around the ring, until the others are farther away than the wire which was already&lt;br&gt;found. The nearest point of a turn is found with Newton steps, and near the wire also the&lt;br&gt;nearest point of the third coil. The steps may end at a place which is not the nearest one, so&lt;br&gt;the distance is multiplied by 0.84. With this factor it was compared with brute force at random&lt;br&gt;points for many sets of parameters. This is a test and not a proof.&lt;br&gt;Idea: N. H. Fletcher, T. Tarnopolskaya and F. R. de Hoog, Wave propagation on helices and&lt;br&gt;hyperhelices (2001), and V.-L. Saw and L. Y. Chew, Helicalised fractals (2013).&lt;br&gt;Made here: separate controls for each coil, and the search.&lt;/p&gt;&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;Reference&lt;/th&gt;&lt;td&gt;&lt;a href=&quot;https://doi.org/10.1098/rspa.2000.0654&quot;&gt;https://doi.org/10.1098/rspa.2000.0654&lt;/a&gt;&lt;br&gt;
+&lt;a href=&quot;https://arxiv.org/abs/1306.4502&quot;&gt;https://arxiv.org/abs/1306.4502&lt;/a&gt;&lt;br&gt;
+&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;h3&gt;Code&lt;/h3&gt;</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+        <property name="openExternalLinks">
+         <bool>true</bool>
+        </property>
+        <property name="textInteractionFlags">
+         <set>Qt::LinksAccessibleByMouse|Qt::TextSelectableByMouse</set>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="label_code_content">
+        <property name="styleSheet">
+         <string notr="true">border-style: outset; border-width: 2px; border-radius: 3px; border-color: black; background-color: #fff5ee; padding: 4px;</string>
+        </property>
+        <property name="text">
+         <string notr="true">&lt;body style=&quot;background-color:#fff5ee&quot;&gt;
+&lt;pre style=&quot;color:#000000; background-color:#fff5ee;  font-family:&#039;Courier New&#039;,monospace;white-space: pre-wrap;&quot;&gt;&lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;void&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;CoilOfCoilsIteration&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;CVector4 &lt;span style=&quot;color:#676767&quot;&gt;&amp;amp;&lt;/span&gt;z&lt;span style=&quot;color:#676767&quot;&gt;,&lt;/span&gt; &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;const&lt;/span&gt; sFractal &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt;fractal&lt;span style=&quot;color:#676767&quot;&gt;,&lt;/span&gt; sExtendedAux &lt;span style=&quot;color:#676767&quot;&gt;&amp;amp;&lt;/span&gt;aux&lt;span style=&quot;color:#676767&quot;&gt;)&lt;/span&gt;
+&lt;span style=&quot;color:#676767&quot;&gt;{&lt;/span&gt;
+  &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; turns1 &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;max&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;fractal&lt;span style=&quot;color:#676767&quot;&gt;-&amp;gt;&lt;/span&gt;transformCommon&lt;span style=&quot;color:#676767&quot;&gt;.&lt;/span&gt;int8X&lt;span style=&quot;color:#676767&quot;&gt;,&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;2&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+  &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; turns2 &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; turns1 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;max&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;fractal&lt;span style=&quot;color:#676767&quot;&gt;-&amp;gt;&lt;/span&gt;transformCommon&lt;span style=&quot;color:#676767&quot;&gt;.&lt;/span&gt;int8Y&lt;span style=&quot;color:#676767&quot;&gt;,&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;2&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt; &lt;span style=&quot;color:#2929cc&quot;&gt;// around the whole ring&lt;/span&gt;
+  &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; radius1 &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; fractal&lt;span style=&quot;color:#676767&quot;&gt;-&amp;gt;&lt;/span&gt;transformCommon&lt;span style=&quot;color:#676767&quot;&gt;.&lt;/span&gt;scale025&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+  &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; radius2 &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; fractal&lt;span style=&quot;color:#676767&quot;&gt;-&amp;gt;&lt;/span&gt;transformCommon&lt;span style=&quot;color:#676767&quot;&gt;.&lt;/span&gt;offset01&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+  &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;int&lt;/span&gt; turns3 &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; fractal&lt;span style=&quot;color:#676767&quot;&gt;-&amp;gt;&lt;/span&gt;transformCommon&lt;span style=&quot;color:#676767&quot;&gt;.&lt;/span&gt;int8Z&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt; &lt;span style=&quot;color:#2929cc&quot;&gt;// for one turn of the second coil, 0 = simple wire&lt;/span&gt;
+  &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; radius3 &lt;span style=&quot;color:#676767&quot;&gt;= (&lt;/span&gt;turns3 &lt;span style=&quot;color:#676767&quot;&gt;&amp;gt;&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;) ?&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;fabs&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;fractal&lt;span style=&quot;color:#676767&quot;&gt;-&amp;gt;&lt;/span&gt;transformCommon&lt;span style=&quot;color:#676767&quot;&gt;.&lt;/span&gt;offsetp05&lt;span style=&quot;color:#676767&quot;&gt;) :&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.0&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+  &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; wire &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; fractal&lt;span style=&quot;color:#676767&quot;&gt;-&amp;gt;&lt;/span&gt;transformCommon&lt;span style=&quot;color:#676767&quot;&gt;.&lt;/span&gt;offsetp01&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+  &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; tube &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; wire &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; radius3&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt; &lt;span style=&quot;color:#2929cc&quot;&gt;// radius around the center line of the second coil&lt;/span&gt;
+
+  &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; slope &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; radius1 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; turns1&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+  &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; stepAngle &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;2.0&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; M_PI &lt;span style=&quot;color:#676767&quot;&gt;/&lt;/span&gt; turns2&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt; &lt;span style=&quot;color:#2929cc&quot;&gt;// angle around the ring for one turn of the second coil&lt;/span&gt;
+  &lt;span style=&quot;color:#2929cc&quot;&gt;// radius of a sphere around one turn of the second coil&lt;/span&gt;
+  &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; turnSize &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt;
+    &lt;span style=&quot;color:#00008f&quot;&gt;fabs&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;radius2&lt;span style=&quot;color:#676767&quot;&gt;)&lt;/span&gt;
+    &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.5&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; stepAngle &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;sqrt&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;((&lt;/span&gt;&lt;span style=&quot;color:#ff1493&quot;&gt;1.0&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;fabs&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;radius1&lt;span style=&quot;color:#676767&quot;&gt;)) * (&lt;/span&gt;&lt;span style=&quot;color:#ff1493&quot;&gt;1.0&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;fabs&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;radius1&lt;span style=&quot;color:#676767&quot;&gt;)) +&lt;/span&gt; slope &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; slope&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+
+  &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; rho &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;sqrt&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;z&lt;span style=&quot;color:#676767&quot;&gt;.&lt;/span&gt;x &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; z&lt;span style=&quot;color:#676767&quot;&gt;.&lt;/span&gt;x &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; z&lt;span style=&quot;color:#676767&quot;&gt;.&lt;/span&gt;y &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; z&lt;span style=&quot;color:#676767&quot;&gt;.&lt;/span&gt;y&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+  &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; theta &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.0&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+  &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;if&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;rho &lt;span style=&quot;color:#676767&quot;&gt;&amp;gt;&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.0&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;)&lt;/span&gt; theta &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;atan2&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;z&lt;span style=&quot;color:#676767&quot;&gt;.&lt;/span&gt;y&lt;span style=&quot;color:#676767&quot;&gt;,&lt;/span&gt; z&lt;span style=&quot;color:#676767&quot;&gt;.&lt;/span&gt;x&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+  &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; dist &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;sqrt&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;((&lt;/span&gt;rho &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;1.0&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;) * (&lt;/span&gt;rho &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;1.0&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;) +&lt;/span&gt; z&lt;span style=&quot;color:#676767&quot;&gt;.&lt;/span&gt;z &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; z&lt;span style=&quot;color:#676767&quot;&gt;.&lt;/span&gt;z&lt;span style=&quot;color:#676767&quot;&gt;) -&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;fabs&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;radius1&lt;span style=&quot;color:#676767&quot;&gt;) -&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;fabs&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;radius2&lt;span style=&quot;color:#676767&quot;&gt;) -&lt;/span&gt; tube&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+  &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; color &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;1.0&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+  &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;if&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;dist &lt;span style=&quot;color:#676767&quot;&gt;&amp;lt;&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.2&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;)&lt;/span&gt;
+  &lt;span style=&quot;color:#676767&quot;&gt;{&lt;/span&gt;
+    dist &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;1.0e10&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+    &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; nearest &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;floor&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;theta &lt;span style=&quot;color:#676767&quot;&gt;/&lt;/span&gt; stepAngle &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.5&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+    &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; delta &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; theta &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; nearest &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; stepAngle&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+    &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;for&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;int&lt;/span&gt; n &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt; n &lt;span style=&quot;color:#676767&quot;&gt;&amp;lt;&lt;/span&gt; turns2&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt; n&lt;span style=&quot;color:#676767&quot;&gt;++)&lt;/span&gt;
+    &lt;span style=&quot;color:#676767&quot;&gt;{&lt;/span&gt;
+      &lt;span style=&quot;color:#2929cc&quot;&gt;// turns in the order of the angle: the nearest one, then alternately on both sides&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; side &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;floor&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#ff1493&quot;&gt;0.5&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; n &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.5&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;if&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;((&lt;/span&gt;n &lt;span style=&quot;color:#676767&quot;&gt;%&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;2&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;==&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;1&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;) != (&lt;/span&gt;delta &lt;span style=&quot;color:#676767&quot;&gt;&amp;gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.0&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;))&lt;/span&gt; side &lt;span style=&quot;color:#676767&quot;&gt;= -&lt;/span&gt;side&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; angle &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; delta &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; side &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; stepAngle&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt; &lt;span style=&quot;color:#2929cc&quot;&gt;// angle between the turn and the point&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; cosAngle &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;cos&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;angle&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; sinAngle &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;sin&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;angle&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; away &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; cosAngle &lt;span style=&quot;color:#676767&quot;&gt;&amp;gt;&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.0&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;?&lt;/span&gt; rho &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;fabs&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;sinAngle&lt;span style=&quot;color:#676767&quot;&gt;) :&lt;/span&gt; rho&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;if&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;away &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; turnSize &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; tube &lt;span style=&quot;color:#676767&quot;&gt;&amp;gt;=&lt;/span&gt; dist&lt;span style=&quot;color:#676767&quot;&gt;)&lt;/span&gt; &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;break&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt; &lt;span style=&quot;color:#2929cc&quot;&gt;// the other turns are even farther away&lt;/span&gt;
+
+      &lt;span style=&quot;color:#2929cc&quot;&gt;// position in the frame of the wire of the first coil&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; turn &lt;span style=&quot;color:#676767&quot;&gt;= (&lt;/span&gt;nearest &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; side&lt;span style=&quot;color:#676767&quot;&gt;) /&lt;/span&gt; turns2&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; a &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; turns1 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; turn&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+      a &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;2.0&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; M_PI &lt;span style=&quot;color:#676767&quot;&gt;* (&lt;/span&gt;a &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;floor&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;a&lt;span style=&quot;color:#676767&quot;&gt;));&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; ca &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;cos&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;a&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; sa &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;sin&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;a&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; q &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;1.0&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; radius1 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ca&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; pr &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; rho &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; cosAngle &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; q&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; pt &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; rho &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; sinAngle&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; pz &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; z&lt;span style=&quot;color:#676767&quot;&gt;.&lt;/span&gt;z &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; radius1 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; sa&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; gap &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;sqrt&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;pr &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; pr &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; pt &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; pt &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; pz &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; pz&lt;span style=&quot;color:#676767&quot;&gt;) -&lt;/span&gt; turnSize &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; tube&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;if&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;gap &lt;span style=&quot;color:#676767&quot;&gt;&amp;gt;=&lt;/span&gt; dist&lt;span style=&quot;color:#676767&quot;&gt;)&lt;/span&gt; &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;continue&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;if&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;gap &lt;span style=&quot;color:#676767&quot;&gt;&amp;gt;&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.5&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; turnSize&lt;span style=&quot;color:#676767&quot;&gt;)&lt;/span&gt;
+      &lt;span style=&quot;color:#676767&quot;&gt;{&lt;/span&gt;
+        dist &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; gap&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt; &lt;span style=&quot;color:#2929cc&quot;&gt;// far away, the sphere around the turn is enough&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;continue&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+      &lt;span style=&quot;color:#676767&quot;&gt;}&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; u &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; pr &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ca &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; pz &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; sa&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; speed2 &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; q &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; q &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; slope &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; slope&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; w &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; pz &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ca &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; pr &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; sa&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; v &lt;span style=&quot;color:#676767&quot;&gt;= (&lt;/span&gt;pt &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; slope &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; w &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; q&lt;span style=&quot;color:#676767&quot;&gt;) /&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;sqrt&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;speed2&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+
+      &lt;span style=&quot;color:#2929cc&quot;&gt;// Start: the angle b around the second coil which points to the point, or the nearest place&lt;/span&gt;
+      &lt;span style=&quot;color:#2929cc&quot;&gt;// along the wire of the first coil. The first one is better near the coil, the second one&lt;/span&gt;
+      &lt;span style=&quot;color:#2929cc&quot;&gt;// near the wire of the first coil.&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; b &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.0&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;if&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;u &lt;span style=&quot;color:#676767&quot;&gt;!=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.0&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;||&lt;/span&gt; v &lt;span style=&quot;color:#676767&quot;&gt;!=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.0&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;)&lt;/span&gt; b &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;atan2&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;v&lt;span style=&quot;color:#676767&quot;&gt;,&lt;/span&gt; u&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; along &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; turns2 &lt;span style=&quot;color:#676767&quot;&gt;* (&lt;/span&gt;pt &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; q &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; w &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; slope&lt;span style=&quot;color:#676767&quot;&gt;) /&lt;/span&gt; speed2&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; stretch &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; speed2 &lt;span style=&quot;color:#676767&quot;&gt;/ (&lt;/span&gt;turns2 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; turns2&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; best &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;1.0e10&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; first &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; b&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;for&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;int&lt;/span&gt; k &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt; k &lt;span style=&quot;color:#676767&quot;&gt;&amp;lt;&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;5&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt; k&lt;span style=&quot;color:#676767&quot;&gt;++)&lt;/span&gt;
+      &lt;span style=&quot;color:#676767&quot;&gt;{&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; test &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; first &lt;span style=&quot;color:#676767&quot;&gt;+ (&lt;/span&gt;along &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; first&lt;span style=&quot;color:#676767&quot;&gt;) *&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.25&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; k&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; value &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; stretch &lt;span style=&quot;color:#676767&quot;&gt;* (&lt;/span&gt;test &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; along&lt;span style=&quot;color:#676767&quot;&gt;) * (&lt;/span&gt;test &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; along&lt;span style=&quot;color:#676767&quot;&gt;)&lt;/span&gt;
+                       &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;2.0&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; radius2 &lt;span style=&quot;color:#676767&quot;&gt;* (&lt;/span&gt;u &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;cos&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;test&lt;span style=&quot;color:#676767&quot;&gt;) +&lt;/span&gt; v &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;sin&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;test&lt;span style=&quot;color:#676767&quot;&gt;));&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;if&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;value &lt;span style=&quot;color:#676767&quot;&gt;&amp;lt;&lt;/span&gt; best&lt;span style=&quot;color:#676767&quot;&gt;)&lt;/span&gt;
+        &lt;span style=&quot;color:#676767&quot;&gt;{&lt;/span&gt;
+          best &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; value&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+          b &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; test&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#676767&quot;&gt;}&lt;/span&gt;
+      &lt;span style=&quot;color:#676767&quot;&gt;}&lt;/span&gt;
+
+      &lt;span style=&quot;color:#2929cc&quot;&gt;// Newton steps to the nearest point of this turn, then to the nearest point of the third coil&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; length2 &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;1.0e10&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; change &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.0&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; newDist &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;1.0e10&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; secondStart &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.0&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; found &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;1.0e10&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt; &lt;span style=&quot;color:#2929cc&quot;&gt;// of the first start&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; foundPlace &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.0&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;for&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;int&lt;/span&gt; step &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt; step &lt;span style=&quot;color:#676767&quot;&gt;&amp;lt;&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;18&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt; step&lt;span style=&quot;color:#676767&quot;&gt;++)&lt;/span&gt;
+      &lt;span style=&quot;color:#676767&quot;&gt;{&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; s &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; b &lt;span style=&quot;color:#676767&quot;&gt;/&lt;/span&gt; turns2&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        ca &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;cos&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;a &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; turns1 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; s&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+        sa &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;sin&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;a &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; turns1 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; s&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; cb &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; radius2 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;cos&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;b&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; sb &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; radius2 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;sin&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;b&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+        q &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;1.0&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; radius1 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ca&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; speed &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;sqrt&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;q &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; q &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; slope &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; slope&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; c &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; q &lt;span style=&quot;color:#676767&quot;&gt;/&lt;/span&gt; speed&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; d &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; slope &lt;span style=&quot;color:#676767&quot;&gt;/&lt;/span&gt; speed&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2929cc&quot;&gt;// direction from the first coil in the directions radius, tangent and height of the ring&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; ex &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; cb &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ca &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; sb &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; c &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; sa&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; ey &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; sb &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; d&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; eh &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; cb &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; sa &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; sb &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; c &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ca&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; dx &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; rho &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;cos&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;angle &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; s&lt;span style=&quot;color:#676767&quot;&gt;) -&lt;/span&gt; q &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; ex&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; dy &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; rho &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;sin&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;angle &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; s&lt;span style=&quot;color:#676767&quot;&gt;) -&lt;/span&gt; ey&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; dz &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; z&lt;span style=&quot;color:#676767&quot;&gt;.&lt;/span&gt;z &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; radius1 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; sa &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; eh&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+
+        &lt;span style=&quot;color:#2929cc&quot;&gt;// derivative of the second coil along the ring&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; dq &lt;span style=&quot;color:#676767&quot;&gt;= -&lt;/span&gt;slope &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; sa&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; dSpeed &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; c &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; dq&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; dc &lt;span style=&quot;color:#676767&quot;&gt;= (&lt;/span&gt;dq &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; c &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; dSpeed&lt;span style=&quot;color:#676767&quot;&gt;) /&lt;/span&gt; speed&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; dd &lt;span style=&quot;color:#676767&quot;&gt;= -&lt;/span&gt;d &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; dSpeed &lt;span style=&quot;color:#676767&quot;&gt;/&lt;/span&gt; speed&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; kx &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; dq &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; turns2 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; sb &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ca &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; turns1 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; cb &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; sa &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; turns2 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; cb &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; c &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; sa &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; sb &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; dc &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; sa
+                    &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; sb &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; c &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; turns1 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ca &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; ey&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; ky &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; turns2 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; cb &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; d &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; sb &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; dd &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; q &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; ex&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; kz &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; slope &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ca &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; turns2 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; sb &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; sa &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; turns1 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; cb &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ca &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; turns2 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; cb &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; c &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ca
+                    &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; sb &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; dc &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ca &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; sb &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; c &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; turns1 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; sa&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; k2 &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; kx &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; kx &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; ky &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ky &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; kz &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; kz&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; newLength2 &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; dx &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; dx &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; dy &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; dy &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; dz &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; dz&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;if&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;step &lt;span style=&quot;color:#676767&quot;&gt;&amp;lt;&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;5&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;)&lt;/span&gt;
+        &lt;span style=&quot;color:#676767&quot;&gt;{&lt;/span&gt;
+          &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;if&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;newLength2 &lt;span style=&quot;color:#676767&quot;&gt;&amp;gt;&lt;/span&gt; length2&lt;span style=&quot;color:#676767&quot;&gt;)&lt;/span&gt;
+          &lt;span style=&quot;color:#676767&quot;&gt;{&lt;/span&gt;
+            &lt;span style=&quot;color:#2929cc&quot;&gt;// the step was too long&lt;/span&gt;
+            b &lt;span style=&quot;color:#676767&quot;&gt;-=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.7&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; change&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+            change &lt;span style=&quot;color:#676767&quot;&gt;*=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.3&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+            &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;continue&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+          &lt;span style=&quot;color:#676767&quot;&gt;}&lt;/span&gt;
+          length2 &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; newLength2&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+          &lt;span style=&quot;color:#2929cc&quot;&gt;// the main part of the second derivative points to the first coil&lt;/span&gt;
+          &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; curvature &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; k2 &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; turns2 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; turns2 &lt;span style=&quot;color:#676767&quot;&gt;* (&lt;/span&gt;dx &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ex &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; dy &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ey &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; dz &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; eh&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+          change &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; turns2 &lt;span style=&quot;color:#676767&quot;&gt;* (&lt;/span&gt;dx &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; kx &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; dy &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ky &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; dz &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; kz&lt;span style=&quot;color:#676767&quot;&gt;) /&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;max&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;curvature&lt;span style=&quot;color:#676767&quot;&gt;,&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.1&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; k2&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+          change &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;min&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#00008f&quot;&gt;max&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;change&lt;span style=&quot;color:#676767&quot;&gt;, -&lt;/span&gt;&lt;span style=&quot;color:#ff1493&quot;&gt;1.5&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;),&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;1.5&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+          b &lt;span style=&quot;color:#676767&quot;&gt;+=&lt;/span&gt; change&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+          &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;continue&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#676767&quot;&gt;}&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;if&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;step &lt;span style=&quot;color:#676767&quot;&gt;==&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;5&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;)&lt;/span&gt;
+        &lt;span style=&quot;color:#676767&quot;&gt;{&lt;/span&gt;
+          newDist &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;sqrt&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#00008f&quot;&gt;min&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;length2&lt;span style=&quot;color:#676767&quot;&gt;,&lt;/span&gt; newLength2&lt;span style=&quot;color:#676767&quot;&gt;)) -&lt;/span&gt; tube&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+          &lt;span style=&quot;color:#2929cc&quot;&gt;// without the third coil or far away the tube around it is enough&lt;/span&gt;
+          &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;if&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;turns3 &lt;span style=&quot;color:#676767&quot;&gt;==&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;||&lt;/span&gt; newDist &lt;span style=&quot;color:#676767&quot;&gt;&amp;gt;&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;2.0&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; radius3 &lt;span style=&quot;color:#676767&quot;&gt;||&lt;/span&gt; newDist &lt;span style=&quot;color:#676767&quot;&gt;&amp;gt;=&lt;/span&gt; dist&lt;span style=&quot;color:#676767&quot;&gt;)&lt;/span&gt; &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;break&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#676767&quot;&gt;}&lt;/span&gt;
+
+        &lt;span style=&quot;color:#2929cc&quot;&gt;// position in the frame of the wire of the second coil: along, outward and across&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; k &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;sqrt&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;k2&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; tx &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; kx &lt;span style=&quot;color:#676767&quot;&gt;/&lt;/span&gt; k&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; ty &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; ky &lt;span style=&quot;color:#676767&quot;&gt;/&lt;/span&gt; k&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; th &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; kz &lt;span style=&quot;color:#676767&quot;&gt;/&lt;/span&gt; k&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; t &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; dx &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; tx &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; dy &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ty &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; dz &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; th&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; dot &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; ex &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; tx &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; ey &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ty &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; eh &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; th&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; ux &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; ex &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; dot &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; tx&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; uy &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; ey &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; dot &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ty&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; uh &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; eh &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; dot &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; th&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; lengthU &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;sqrt&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;ux &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ux &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; uy &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; uy &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; uh &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; uh&lt;span style=&quot;color:#676767&quot;&gt;) +&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;1.0e-20&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        ux &lt;span style=&quot;color:#676767&quot;&gt;/=&lt;/span&gt; lengthU&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        uy &lt;span style=&quot;color:#676767&quot;&gt;/=&lt;/span&gt; lengthU&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        uh &lt;span style=&quot;color:#676767&quot;&gt;/=&lt;/span&gt; lengthU&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        u &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; dx &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ux &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; dy &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; uy &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; dz &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; uh&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        v &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; dx &lt;span style=&quot;color:#676767&quot;&gt;* (&lt;/span&gt;ty &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; uh &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; th &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; uy&lt;span style=&quot;color:#676767&quot;&gt;) +&lt;/span&gt; dy &lt;span style=&quot;color:#676767&quot;&gt;* (&lt;/span&gt;th &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ux &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; tx &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; uh&lt;span style=&quot;color:#676767&quot;&gt;) +&lt;/span&gt; dz &lt;span style=&quot;color:#676767&quot;&gt;* (&lt;/span&gt;tx &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; uy &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; ty &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ux&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+        k &lt;span style=&quot;color:#676767&quot;&gt;/=&lt;/span&gt; turns2 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; turns3&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt; &lt;span style=&quot;color:#2929cc&quot;&gt;// way along the wire for the angle 1 of the third coil&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; phase &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; turns3 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; b&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;if&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;step &lt;span style=&quot;color:#676767&quot;&gt;==&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;5&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;)&lt;/span&gt;
+        &lt;span style=&quot;color:#676767&quot;&gt;{&lt;/span&gt;
+          &lt;span style=&quot;color:#2929cc&quot;&gt;// start with the two lowest places of the third coil, seen as a straight one&lt;/span&gt;
+          along &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; phase &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; t &lt;span style=&quot;color:#676767&quot;&gt;/&lt;/span&gt; k&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+          best &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;1.0e10&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+          &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; second &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;1.0e10&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+          &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; value1 &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;1.0e10&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+          &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; value2 &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;1.0e10&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+          &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;for&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;int&lt;/span&gt; n3 &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt; n3 &lt;span style=&quot;color:#676767&quot;&gt;&amp;lt;&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;20&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt; n3&lt;span style=&quot;color:#676767&quot;&gt;++)&lt;/span&gt;
+          &lt;span style=&quot;color:#676767&quot;&gt;{&lt;/span&gt;
+            &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; test &lt;span style=&quot;color:#676767&quot;&gt;= (&lt;/span&gt;n3 &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;9.5&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;) *&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.4487989505128276&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+            &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; value &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt;
+              k &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; k &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; test &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; test &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;2.0&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; radius3 &lt;span style=&quot;color:#676767&quot;&gt;* (&lt;/span&gt;u &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;cos&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;along &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; test&lt;span style=&quot;color:#676767&quot;&gt;) +&lt;/span&gt; v &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;sin&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;along &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; test&lt;span style=&quot;color:#676767&quot;&gt;));&lt;/span&gt;
+            &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;if&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;value1 &lt;span style=&quot;color:#676767&quot;&gt;&amp;lt;=&lt;/span&gt; value2 &lt;span style=&quot;color:#676767&quot;&gt;&amp;amp;&amp;amp;&lt;/span&gt; value1 &lt;span style=&quot;color:#676767&quot;&gt;&amp;lt;&lt;/span&gt; value&lt;span style=&quot;color:#676767&quot;&gt;)&lt;/span&gt;
+            &lt;span style=&quot;color:#676767&quot;&gt;{&lt;/span&gt;
+              &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; place &lt;span style=&quot;color:#676767&quot;&gt;= (&lt;/span&gt;along &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; test &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.4487989505128276&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;) /&lt;/span&gt; turns3&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+              &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;if&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;value1 &lt;span style=&quot;color:#676767&quot;&gt;&amp;lt;&lt;/span&gt; best&lt;span style=&quot;color:#676767&quot;&gt;)&lt;/span&gt;
+              &lt;span style=&quot;color:#676767&quot;&gt;{&lt;/span&gt;
+                second &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; best&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+                secondStart &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; b&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+                best &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; value1&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+                b &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; place&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+              &lt;span style=&quot;color:#676767&quot;&gt;}&lt;/span&gt;
+              &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;else if&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;value1 &lt;span style=&quot;color:#676767&quot;&gt;&amp;lt;&lt;/span&gt; second&lt;span style=&quot;color:#676767&quot;&gt;)&lt;/span&gt;
+              &lt;span style=&quot;color:#676767&quot;&gt;{&lt;/span&gt;
+                second &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; value1&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+                secondStart &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; place&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+              &lt;span style=&quot;color:#676767&quot;&gt;}&lt;/span&gt;
+            &lt;span style=&quot;color:#676767&quot;&gt;}&lt;/span&gt;
+            value2 &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; value1&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+            value1 &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; value&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+          &lt;span style=&quot;color:#676767&quot;&gt;}&lt;/span&gt;
+          &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;if&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;second &lt;span style=&quot;color:#676767&quot;&gt;&amp;gt;&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;1.0e9&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;)&lt;/span&gt; secondStart &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; b&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+          length2 &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;1.0e10&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+          change &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.0&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+          &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;continue&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#676767&quot;&gt;}&lt;/span&gt;
+
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;if&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;step &lt;span style=&quot;color:#676767&quot;&gt;==&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;11&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;)&lt;/span&gt;
+        &lt;span style=&quot;color:#676767&quot;&gt;{&lt;/span&gt;
+          found &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; length2&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+          foundPlace &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; b&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+          b &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; secondStart&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+          length2 &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;1.0e10&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+          change &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.0&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+          &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;continue&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#676767&quot;&gt;}&lt;/span&gt;
+
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; cp &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; radius3 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;cos&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;phase&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; sp &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; radius3 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;sin&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;phase&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+        newLength2 &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; t &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; t &lt;span style=&quot;color:#676767&quot;&gt;+ (&lt;/span&gt;u &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; cp&lt;span style=&quot;color:#676767&quot;&gt;) * (&lt;/span&gt;u &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; cp&lt;span style=&quot;color:#676767&quot;&gt;) + (&lt;/span&gt;v &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; sp&lt;span style=&quot;color:#676767&quot;&gt;) * (&lt;/span&gt;v &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; sp&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;if&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;newLength2 &lt;span style=&quot;color:#676767&quot;&gt;&amp;gt;&lt;/span&gt; length2&lt;span style=&quot;color:#676767&quot;&gt;)&lt;/span&gt;
+        &lt;span style=&quot;color:#676767&quot;&gt;{&lt;/span&gt;
+          b &lt;span style=&quot;color:#676767&quot;&gt;-=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.7&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; change&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+          change &lt;span style=&quot;color:#676767&quot;&gt;*=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.3&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+          &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;continue&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#676767&quot;&gt;}&lt;/span&gt;
+        length2 &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; newLength2&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        newDist &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;sqrt&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#00008f&quot;&gt;min&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;length2&lt;span style=&quot;color:#676767&quot;&gt;,&lt;/span&gt; found&lt;span style=&quot;color:#676767&quot;&gt;)) -&lt;/span&gt; wire&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2929cc&quot;&gt;// derivative along the wire, with the rotation of the frame around the first coil&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; wx &lt;span style=&quot;color:#676767&quot;&gt;= -&lt;/span&gt;slope &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; sa &lt;span style=&quot;color:#676767&quot;&gt;/&lt;/span&gt; speed&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; wh &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; slope &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ca &lt;span style=&quot;color:#676767&quot;&gt;/&lt;/span&gt; speed&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; rate &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;1.0&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;+ (&lt;/span&gt;wx &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; tx &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; c &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ty &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; wh &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; th&lt;span style=&quot;color:#676767&quot;&gt;) /&lt;/span&gt; turns3&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; bend &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; wx &lt;span style=&quot;color:#676767&quot;&gt;* (&lt;/span&gt;ty &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; uh &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; th &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; uy&lt;span style=&quot;color:#676767&quot;&gt;) +&lt;/span&gt; c &lt;span style=&quot;color:#676767&quot;&gt;* (&lt;/span&gt;th &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ux &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; tx &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; uh&lt;span style=&quot;color:#676767&quot;&gt;) +&lt;/span&gt; wh &lt;span style=&quot;color:#676767&quot;&gt;* (&lt;/span&gt;tx &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; uy &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; ty &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; ux&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+        k &lt;span style=&quot;color:#676767&quot;&gt;-=&lt;/span&gt; cp &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; bend &lt;span style=&quot;color:#676767&quot;&gt;/&lt;/span&gt; turns3&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; inward &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; k &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; k &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; rate &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; rate &lt;span style=&quot;color:#676767&quot;&gt;* (&lt;/span&gt;u &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; cp &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; v &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; sp&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;double&lt;/span&gt; kk &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; k &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; k &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; rate &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; rate &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; radius3 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; radius3&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        change &lt;span style=&quot;color:#676767&quot;&gt;= (&lt;/span&gt;t &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; k &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; rate &lt;span style=&quot;color:#676767&quot;&gt;* (&lt;/span&gt;v &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; cp &lt;span style=&quot;color:#676767&quot;&gt;-&lt;/span&gt; u &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; sp&lt;span style=&quot;color:#676767&quot;&gt;)) /&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;max&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;inward&lt;span style=&quot;color:#676767&quot;&gt;,&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.1&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; kk&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+        change &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;min&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#00008f&quot;&gt;max&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;change&lt;span style=&quot;color:#676767&quot;&gt;, -&lt;/span&gt;&lt;span style=&quot;color:#ff1493&quot;&gt;1.0&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;),&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;1.0&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;) /&lt;/span&gt; turns3&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        b &lt;span style=&quot;color:#676767&quot;&gt;+=&lt;/span&gt; change&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+      &lt;span style=&quot;color:#676767&quot;&gt;}&lt;/span&gt;
+      &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;if&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;newDist &lt;span style=&quot;color:#676767&quot;&gt;&amp;lt;&lt;/span&gt; dist&lt;span style=&quot;color:#676767&quot;&gt;)&lt;/span&gt;
+      &lt;span style=&quot;color:#676767&quot;&gt;{&lt;/span&gt;
+        &lt;span style=&quot;color:#2e8b57; font-weight:bold&quot;&gt;if&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;found &lt;span style=&quot;color:#676767&quot;&gt;&amp;lt;&lt;/span&gt; length2&lt;span style=&quot;color:#676767&quot;&gt;)&lt;/span&gt; b &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; foundPlace&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        dist &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; newDist&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+        color &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;3.0&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;2.0&lt;/span&gt; &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; &lt;span style=&quot;color:#00008f&quot;&gt;cos&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;(&lt;/span&gt;a &lt;span style=&quot;color:#676767&quot;&gt;+&lt;/span&gt; turns1 &lt;span style=&quot;color:#676767&quot;&gt;*&lt;/span&gt; b &lt;span style=&quot;color:#676767&quot;&gt;/&lt;/span&gt; turns2&lt;span style=&quot;color:#676767&quot;&gt;);&lt;/span&gt;
+      &lt;span style=&quot;color:#676767&quot;&gt;}&lt;/span&gt;
+    &lt;span style=&quot;color:#676767&quot;&gt;}&lt;/span&gt;
+    dist &lt;span style=&quot;color:#676767&quot;&gt;*=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;0.84&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+  &lt;span style=&quot;color:#676767&quot;&gt;}&lt;/span&gt;
+
+  aux&lt;span style=&quot;color:#676767&quot;&gt;.&lt;/span&gt;dist &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; dist &lt;span style=&quot;color:#676767&quot;&gt;/&lt;/span&gt; aux&lt;span style=&quot;color:#676767&quot;&gt;.&lt;/span&gt;DE&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+  aux&lt;span style=&quot;color:#676767&quot;&gt;.&lt;/span&gt;color &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; color&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt;
+  z&lt;span style=&quot;color:#676767&quot;&gt;.&lt;/span&gt;x &lt;span style=&quot;color:#676767&quot;&gt;=&lt;/span&gt; &lt;span style=&quot;color:#ff1493&quot;&gt;1000.0&lt;/span&gt;&lt;span style=&quot;color:#676767&quot;&gt;;&lt;/span&gt; &lt;span style=&quot;color:#2929cc&quot;&gt;// the shape is complete after one iteration&lt;/span&gt;
+&lt;span style=&quot;color:#676767&quot;&gt;}&lt;/span&gt;
+&lt;/pre&gt;
+&lt;/body&gt;</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+        <property name="openExternalLinks">
+         <bool>true</bool>
+        </property>
+        <property name="textInteractionFlags">
+         <set>Qt::LinksAccessibleByMouse|Qt::TextSelectableByMouse</set>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>40</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>MyCheckBox</class>
+   <extends>QCheckBox</extends>
+   <header>my_check_box.h</header>
+  </customwidget>
+  <customwidget>
+   <class>MyDoubleSpinBox</class>
+   <extends>QDoubleSpinBox</extends>
+   <header>my_double_spin_box.h</header>
+  </customwidget>
+  <customwidget>
+   <class>MyGroupBox</class>
+   <extends>QGroupBox</extends>
+   <header>my_group_box.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>MySpinBox</class>
+   <extends>QSpinBox</extends>
+   <header>my_spin_box.h</header>
+  </customwidget>
+ </customwidgets>
+ <tabstops>
+  <tabstop>groupCheck_info</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>

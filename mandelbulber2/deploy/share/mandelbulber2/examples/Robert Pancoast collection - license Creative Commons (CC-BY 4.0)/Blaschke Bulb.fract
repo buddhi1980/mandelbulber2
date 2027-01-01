@@ -1,0 +1,47 @@
+# Mandelbulber settings file
+# version 2.35
+# only modified parameters
+[main_parameters]
+ambient_occlusion 1,2;
+ambient_occlusion_enabled true;
+ambient_occlusion_mode 1;
+antialiasing_enabled true;
+background_3_colors_enable false;
+background_color_1 2a00 3500 4300;
+background_color_2 0b00 0f00 1500;
+camera 2,17050780511482 -5,30568574583623 3,6175130085247;
+camera_distance_to_target 6,77848107856617;
+camera_rotation 22,2490236572124 -32,2541688791444 0;
+camera_top -0,202067281589046 0,493942243884335 0,845688993317119;
+detail_level 4;
+flight_last_to_render 0;
+fov 30;
+glow_enabled false;
+hdr true;
+image_height 800;
+image_width 800;
+keyframe_last_to_render 0;
+light1_intensity 2,4;
+light1_is_defined true;
+light1_rotation -40 40 0;
+light2_cast_shadows false;
+light2_color 9f00 c400 ff00;
+light2_enabled true;
+light2_intensity 0,8;
+light2_is_defined true;
+light2_relative_position true;
+light2_rotation 115 15 0;
+light2_type directional;
+mat1_coloring_speed 0,3;
+mat1_is_defined true;
+mat1_metallic false;
+mat1_specular 0,6;
+mat1_specular_width 0,25;
+mat1_surface_color_gradient 0 7a3310 1800 c8742c 3600 e6b260 5000 f4ead2 6800 5fa3ad 8400 1f5870 9600 7a3310;
+node_0001_definition blaschke_bulb 1,1,1,0,1;
+target 0 0 0;
+[fractal_1]
+formula 304;
+transf_int_3 5;
+transf_pwr_4 2;
+transf_scale_08 0,5;
