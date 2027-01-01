@@ -219,6 +219,15 @@ is selected.
    - `cScripts::EvaluateAll()` is applied, the camera/target is recomputed for display, the frame is
      rendered by `cRenderJob`, and the image is saved (asynchronously in GUI mode, synchronously in
      headless mode).
+   - In GUI mode `UpdateCameraAndTarget()` runs a full `cInterface::SynchronizeInterface(..., write)`
+     every frame so the docks show the current camera values. This rebuilds the objects tree
+     (`cObjectsTreeWidget::UpdateTree()`) per frame; since the 2.36 fix it also deletes the orphaned
+     cell widgets left behind by `QTreeWidget::clear()` (see
+     [object tree: tree rebuild and index widgets](../04-objects/01-object-tree.md)). Before that fix
+     every frame leaked the material thumbnails/labels/checkboxes of the whole tree, the main-window
+     widget count grew linearly and long UI animations became progressively slower (frames arriving
+     in ~125 ms at the start took ~160 ms after 200 frames; RSS climbed by several MB per frame —
+     ~2 GB after a few hundred frames). The per-frame sync is now flat (~8 ms) and memory-stable.
 
 Frame names come from `GetKeyframeFilename(index, subIndex, netRenderCache)`:
 
@@ -336,6 +345,19 @@ implemented in [`camera_path_export.hpp` / `camera_path_export.cpp`](../../mande
 - Combined with `-D`: export positions → rewrite `x y z frame` into the `x;y;z;frame` CSV (mind
   the system locale separator) → `mandelbulber2 -n -K -D points.csv scene.fract` gives per-frame
   DE values, a cheap collision loop with no spline re-implementation needed.
+
+## Airplane banking via camera_top (flythrough recipe)
+
+The renderer derives camera roll from `camera_top` (`SetCameraTargetTop`: `roll =
+-atan2(topTemp.z, topTemp.x) + π/2` after undoing yaw/pitch). To make the camera bank INTO
+each turn like an aircraft: animate `main_camera_top` as a track next to `main_camera` and
+`main_target`, computing each key's up-vector with a **rotation-minimizing frame** (transport
+the previous up perpendicularly to the new forward; a naive world-`UP` construction degenerates
+when the path dives). Superimpose a bank angle proportional to the signed horizontal curvature
+(clamp ~25 deg, smooth along arc). Sign calibration verified empirically: tilting the top vector
+toward the right vector exports a NEGATIVE roll column in the camera-path export. Audit such an
+animation directly from the tracks (`right = normalize(forward × top)`, compare its z-sign with
+the yaw rate) rather than from the exported roll numbers.
 
 ## See also
 

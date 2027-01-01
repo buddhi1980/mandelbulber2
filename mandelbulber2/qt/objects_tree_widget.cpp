@@ -922,7 +922,18 @@ void cObjectsTreeWidget::UpdateTree(std::shared_ptr<cParameterContainer> paramCo
 		lastSelectedNodeId =
 			selectedBeforeRefresh.first()->data(treeData::nodeId, Qt::UserRole).toInt();
 
+	// QTreeWidget::clear() removes the items but does NOT delete the index
+	// widgets attached with setItemWidget(); they stay as children of the
+	// viewport. UpdateTree() runs on every animation frame (through
+	// SynchronizeInterface), so the stale material thumbnails, type labels and
+	// enable checkboxes used to accumulate frame by frame. The growing widget
+	// count made every interface sync and event delivery slower, which is what
+	// progressively slowed down long UI-mode animations. Delete the orphaned
+	// widgets right after the clear, only at the first viewport level (Qt
+	// deletes their own descendants transitively).
 	ui->treeWidget_objects->clear();
+	qDeleteAll(
+		ui->treeWidget_objects->viewport()->findChildren<QWidget *>(Qt::FindDirectChildrenOnly));
 
 	worldItem = new QTreeWidgetItem();
 	worldItem->setText(treeCol::name, tr("World"));

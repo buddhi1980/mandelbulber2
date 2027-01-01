@@ -284,6 +284,16 @@ Highlights (verified in code):
   flood the log with `Get()/HasScript()/Set(): element ' "node_0003_..." ' doesn't exists` warnings
   after File -> New (or any settings load) while a box/primitive node from the previous scene was
   selected. Read mode applies the same guard defensively before writing widget values back.
+ - **Tree rebuild and index widgets**: `UpdateTree()` attaches per-cell widgets (`cMaterialWidget`
+   thumbnails, type `QLabel`s, enable `QCheckBox`es) with `QTreeWidget::setItemWidget()`. Qt documents
+   the view as taking ownership, but `QTreeWidget::clear()` does not delete them - they remain children
+   of the tree's viewport. Because write-mode synchronization runs on **every animation frame**
+   (`UpdateCameraAndTarget` → `cInterface::SynchronizeInterface`), the orphaned widgets used to
+   accumulate linearly, slowing down widget-tree traversal (interface sync, event delivery, painting)
+   and leaking memory throughout a UI-mode animation. `UpdateTree()` therefore deletes the first-level
+   viewport children right after `clear()` (`qDeleteAll(viewport()->findChildren<QWidget*>(
+   Qt::FindDirectChildrenOnly))`; recursive deletion would double-free, since a parent cell widget
+   already deletes its own children).
 - **Viewport preview**: the rendered image widget overlays primitive wireframes (`wireFrameShape`,
   24 segments per circle) and object origin crosses for the selected node; light nodes get no
   generic gizmo (the per-light markers from `DisplayAllLights` already include their own wireframe

@@ -776,10 +776,12 @@ void cRenderJob::RenderNebulaFractal(std::shared_ptr<sParamRender> params,
 {
 	if (!*renderData->stopRequest)
 	{
-		connect(gOpenCl->openclEngineRenderNebula, SIGNAL(updateImage()), this, SIGNAL(updateImage()));
+		connect(gOpenCl->openclEngineRenderNebula, SIGNAL(updateImage()), this, SIGNAL(updateImage()),
+			Qt::UniqueConnection);
 		connect(gOpenCl->openclEngineRenderNebula,
 			SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)), this,
-			SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)));
+			SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)),
+			Qt::UniqueConnection);
 		connect(gOpenCl->openclEngineRenderNebula, &cOpenClEngineRenderNebula::signalSmallPartRendered,
 			this, &cRenderJob::signalSmallPartRendered, Qt::UniqueConnection);
 
@@ -982,10 +984,14 @@ void cRenderJob::RenderSSAOWithOpenCl(std::shared_ptr<sParamRender> params,
 						 paramsContainer->Get<int>("opencl_mode"))
 						 != cOpenClEngineRenderFractal::clRenderEngineTypeFast)
 		{
-			connect(gOpenCl->openClEngineRenderSSAO, SIGNAL(updateImage()), this, SIGNAL(updateImage()));
+			// these engines are long-lived singletons while the job is recreated for every
+			// render, so the connections must stay unique to avoid accumulating duplicates
+			connect(gOpenCl->openClEngineRenderSSAO, SIGNAL(updateImage()), this, SIGNAL(updateImage()),
+				Qt::UniqueConnection);
 			connect(gOpenCl->openClEngineRenderSSAO,
 				SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)), this,
-				SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)));
+				SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)),
+				Qt::UniqueConnection);
 
 			busyOpenCl = true;
 			gOpenCl->openClEngineRenderSSAO->Lock();
@@ -1053,10 +1059,10 @@ void cRenderJob::RenderPostFiltersWithOpenCl(std::shared_ptr<sParamRender> param
 				!= cOpenClEngineRenderFractal::clRenderEngineTypeFast)
 		{
 			connect(gOpenCl->openclEngineRenderPostFilter, &cOpenClEngineRenderPostFilter::updateImage,
-				this, &cRenderJob::updateImage);
+				this, &cRenderJob::updateImage, Qt::UniqueConnection);
 			connect(gOpenCl->openclEngineRenderPostFilter,
 				&cOpenClEngineRenderPostFilter::updateProgressAndStatus, this,
-				&cRenderJob::updateProgressAndStatus);
+				&cRenderJob::updateProgressAndStatus, Qt::UniqueConnection);
 
 			for (int i = cOpenClEngineRenderPostFilter::hdrBlur;
 				i <= cOpenClEngineRenderPostFilter::chromaticAberration; i++)
@@ -1125,10 +1131,12 @@ void cRenderJob::RenderDOFWithOpenCl(std::shared_ptr<sParamRender> params, bool 
 		{
 			if (image->GetImageOptional()->optionalWithoutDof) image->StoreImageWithoutDof();
 
-			connect(gOpenCl->openclEngineRenderDOF, SIGNAL(updateImage()), this, SIGNAL(updateImage()));
+			connect(gOpenCl->openclEngineRenderDOF, SIGNAL(updateImage()), this, SIGNAL(updateImage()),
+				Qt::UniqueConnection);
 			connect(gOpenCl->openclEngineRenderDOF,
 				SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)), this,
-				SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)));
+				SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)),
+				Qt::UniqueConnection);
 
 			if (renderData->stereo.isEnabled()
 					&& (renderData->stereo.GetMode() == cStereo::stereoLeftRight
