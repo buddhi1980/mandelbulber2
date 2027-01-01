@@ -250,13 +250,15 @@ Kernel geometry structs use `REAL`/`REAL2/REAL3/REAL4`, `matrix33`/`matrix44` an
 (16-byte single / 32-byte double). `DOUBLE_PRECISION 1` selects double geometry, while image
 buffers (`sClPixel`), textures, palettes, DOF, SSAO, post filters and Nebula remain single
 precision. Conversion macros (`TO_REAL*`/`TO_CL_FLOAT*`) promote/demote explicitly at those
-boundaries, and double mode maps `native_*`/`fast_*` functions to double-capable standard
-functions. Host `*ClD` structs and the dynamic data double policy build 32-byte-aligned double
-buffers directly from CPU doubles; `sClInConstantsD` and `sClMeshExportD` carry the double
-constant and mesh-export layouts, and distance/mesh readbacks use the matching double type.
-The single-precision `1e-6` distance threshold/delta floor is compiled only without
-`DOUBLE_PRECISION`; `CalcRadius()` evaluates the iteration radius with `sqrt(dot(z, z))` and
-optionally uses the float sqrt path (`DOUBLE_FAST_RADIUS`) under fast-relaxed-math.
+boundaries, geometry literals use `REALC(x)` (`x##f` single / plain literal double), and double
+mode maps `native_*`/`fast_*` functions to double-capable standard functions. Host `*ClD`
+structs and the dynamic data double policy build 32-byte-aligned double buffers directly from
+CPU doubles; `sClInConstantsD` and `sClMeshExportD` carry the double constant and mesh-export
+layouts, and distance/mesh readbacks use the matching double type. Precision-dependent low
+limits use `REAL_EPS`/`REAL_EPS_SMALL`/`REAL_EPS_TINY` (`1e-6f`, `1e-10f`, `1e-9f` in single
+precision; `1e-15` in double precision); `CalcRadius()` evaluates the iteration radius with
+`sqrt(dot(z, z))` and optionally uses the float sqrt path (`DOUBLE_FAST_RADIUS`) under
+fast-relaxed-math.
 
 ## DoF on the GPU
 

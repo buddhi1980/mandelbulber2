@@ -189,8 +189,9 @@ distance raised to `detailSize`), `iteration_threshold_mode` (5x iteration budge
 normals), `interior_mode` (renders inside volumes by inverting near-surface distances), and
 `advanced_quality` (delta-DE step + threshold clamps). GPU precision: the
 `opencl_precision` parameter selects single or double geometry at runtime (double requires FP64
-support on all selected devices). The single-precision `1e-6` threshold/delta floor is omitted
-in double mode so deep-zoom hit points stay aligned with the CPU renderer.
+support on all selected devices). The threshold/delta floor is precision-scaled with `REAL_EPS`
+(`1e-6f` in single precision, `1e-15` in double precision) so deep-zoom hit points stay aligned
+with the CPU renderer.
 
 ## Orbit traps tracked during iteration
 
