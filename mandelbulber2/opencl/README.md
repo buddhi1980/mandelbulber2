@@ -91,7 +91,13 @@ stay `cl_float3`.
 
 OpenCL's `native_*` and `fast_*` functions are float-only. In double mode
 `opencl_typedefs.h` maps them to standard double-capable functions so formulas
-and engines do not silently evaluate geometry in single precision.
+and engines do not silently evaluate geometry in single precision. Geometry
+floating-point literals use `REALC(x)`, which token-pastes an `f` suffix in
+single mode and expands to a plain literal in double mode.
+
+Precision-dependent low limits use `REAL_EPS` (`1e-6f` single, `1e-15` double),
+`REAL_EPS_SMALL` (`1e-10f` / `1e-15`) and `REAL_EPS_TINY` (`1e-9f` / `1e-15`)
+from `opencl_typedefs.h`.
 
 The Nebula renderer always compiles without `DOUBLE_PRECISION`, even when the
 fractal renderer is in double mode.
@@ -106,10 +112,10 @@ distThresh = max(distThresh, 1e-6f);   // CalcDistThresh
 delta = max(delta, 1e-6f);             // CalcDelta
 ```
 
-That floor is a single-precision safeguard. Applying it in double mode makes
-the OpenCL ray marcher stop much earlier than the CPU in deep zooms, producing
-different hit points and palette indices. Both floors are now compiled only when
-`DOUBLE_PRECISION` is not defined.
+The floor is precision-scaled through `REAL_EPS`: `1e-6f` in single precision
+and `1e-15` in double precision. Keeping the single-precision floor in double
+mode makes the OpenCL ray marcher stop much earlier than the CPU in deep zooms,
+producing different hit points and palette indices.
 
 ## Host and kernel data layouts
 

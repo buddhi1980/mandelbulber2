@@ -39,13 +39,13 @@ REAL RoughnessTexture(sShaderInputDataCl *input, sRenderData *renderData,
 {
 	if (textureIndex >= 0)
 	{
-		REAL3 textureVectorX = 0.0;
-		REAL3 textureVectorY = 0.0;
+		REAL3 textureVectorX = REALC(0.0);
+		REAL3 textureVectorY = REALC(0.0);
 		REAL3 shaderPoint = input->point;
 		REAL2 texturePoint = TextureMapping(
 			shaderPoint, input->normal, objectData, input->material, &textureVectorX, &textureVectorY);
 
-		texturePoint += (REAL2){0.5, 0.5};
+		texturePoint += (REAL2){REALC(0.5), REALC(0.5)};
 
 		int2 textureSize = renderData->textureSizes[textureIndex];
 		__global uchar4 *texture = renderData->textures[textureIndex];
@@ -53,11 +53,11 @@ REAL RoughnessTexture(sShaderInputDataCl *input, sRenderData *renderData,
 		REAL3 pixel = TO_REAL3(
 			BicubicInterpolation(texturePoint.x, texturePoint.y, texture, textureSize.x, textureSize.y));
 
-		return (pixel.s0 + pixel.s1 + pixel.s2) / 3.0;
+		return (pixel.s0 + pixel.s1 + pixel.s2) / REALC(3.0);
 	}
 	else
 	{
-		return 1.0;
+		return REALC(1.0);
 	}
 }
 #endif // USE_ROUGHNESS_TEXTURE

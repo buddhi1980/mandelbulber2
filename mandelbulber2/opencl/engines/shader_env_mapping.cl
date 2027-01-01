@@ -39,7 +39,7 @@ REAL3 EnvMappingShader(
 	REAL3 envReflect;
 
 	REAL dotp = -dot(input->viewVector, input->normal);
-	REAL3 reflect = input->normal * 2.0 * dotp + input->viewVector;
+	REAL3 reflect = input->normal * REALC(2.0) * dotp + input->viewVector;
 	reflect = Matrix33MulFloat3(consts->params.mRotEnvMappingRotation, reflect);
 
 	REAL alphaTexture = -GetAlpha(reflect) + M_PI_F;
@@ -47,25 +47,25 @@ REAL3 EnvMappingShader(
 	int texWidth = renderData->textureSizes[0].x;
 	int texHeight = renderData->textureSizes[0].y;
 
-	if (betaTexture > 0.5 * M_PI_F) betaTexture = 0.5 * M_PI_F - betaTexture;
+	if (betaTexture > REALC(0.5) * M_PI_F) betaTexture = REALC(0.5) * M_PI_F - betaTexture;
 
-	if (betaTexture < -0.5 * M_PI_F) betaTexture = -0.5 * M_PI_F + betaTexture;
+	if (betaTexture < -REALC(0.5) * M_PI_F) betaTexture = -REALC(0.5) * M_PI_F + betaTexture;
 
-	REAL dtx = alphaTexture / (2.0 * M_PI_F) * texWidth + texWidth * 8.25;
-	REAL dty = (betaTexture / M_PI_F + 0.5) * texHeight + texHeight * 8.0;
+	REAL dtx = alphaTexture / (REALC(2.0) * M_PI_F) * texWidth + texWidth * REALC(8.25);
+	REAL dty = (betaTexture / M_PI_F + REALC(0.5)) * texHeight + texHeight * REALC(8.0);
 	dtx = fmod(dtx, texWidth);
 	dty = fmod(dty, texHeight);
-	if (dtx < 0.0) dtx = 0.0;
-	if (dty < 0.0) dty = 0.0;
+	if (dtx < REALC(0.0)) dtx = REALC(0.0);
+	if (dty < REALC(0.0)) dty = REALC(0.0);
 
-	REAL reflectance = 1.0;
+	REAL reflectance = REALC(1.0);
 	if (input->material->fresnelReflectance)
 	{
-		REAL n1 = 1.0;
+		REAL n1 = REALC(1.0);
 		REAL n2 = input->material->transparencyIndexOfRefraction;
 		reflectance = Reflectance(input->normal, input->viewVector, n1, n2);
-		if (reflectance < 0.0) reflectance = 0.0;
-		if (reflectance > 1.0) reflectance = 1.0;
+		if (reflectance < REALC(0.0)) reflectance = REALC(0.0);
+		if (reflectance > REALC(1.0)) reflectance = REALC(1.0);
 	}
 
 	__global uchar4 *texture = renderData->textures[0];

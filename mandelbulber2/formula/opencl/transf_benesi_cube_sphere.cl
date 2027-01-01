@@ -31,16 +31,16 @@ REAL4 TransfBenesiCubeSphereIteration(REAL4 z, __global sFractalCl *fractal, sEx
 
 	REAL rCxyz = (z.y + z.z) / z.x;
 
-	if (rCxyz == -1.0) z.z = 1.0; //+ 1e-21
-	if (rCyz < 1.0)
-		rCyz = native_sqrt(rCyz + 1.0);
+	if (rCxyz == -REALC(1.0)) z.z = REALC(1.0); //+ 1e-21
+	if (rCyz < REALC(1.0))
+		rCyz = native_sqrt(rCyz + REALC(1.0));
 	else
-		rCyz = native_sqrt(1.0 / rCyz + 1.0);
+		rCyz = native_sqrt(REALC(1.0) / rCyz + REALC(1.0));
 
-	if (rCxyz < 1.0)
-		rCxyz = native_sqrt(rCxyz + 1.0);
+	if (rCxyz < REALC(1.0))
+		rCxyz = native_sqrt(rCxyz + REALC(1.0));
 	else
-		rCxyz = native_sqrt(1.0 / rCxyz + 1.0);
+		rCxyz = native_sqrt(REALC(1.0) / rCxyz + REALC(1.0));
 
 	z.y *= rCyz;
 	z.z *= rCyz;

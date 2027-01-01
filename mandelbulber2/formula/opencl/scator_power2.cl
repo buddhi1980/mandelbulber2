@@ -47,8 +47,8 @@ REAL4 ScatorPower2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 		newZ *= fractal->transformCommon.constantMultiplier122;
 		// temp1 = length(newZ);
 		newZ.x += (zz.y * zz.z) / zz.x;
-		newZ.y *= (1.0 + zz.z / zz.x);
-		newZ.z *= (1.0 + zz.y / zz.x);
+		newZ.y *= (REALC(1.0) + zz.z / zz.x);
+		newZ.z *= (REALC(1.0) + zz.y / zz.x);
 		// r = native_sqrt(zz.x - zz.y - zz.z + (zz.y * zz.z) / zz.x);
 	}
 	else
@@ -59,8 +59,8 @@ REAL4 ScatorPower2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 		newZ *= fractal->transformCommon.constantMultiplier122;
 		// temp1 = length(newZ);
 		newZ.x += (zz.y * zz.z) / zz.x;
-		newZ.y *= (1.0 - zz.z / zz.x);
-		newZ.z *= (1.0 - zz.y / zz.x);
+		newZ.y *= (REALC(1.0) - zz.z / zz.x);
+		newZ.z *= (REALC(1.0) - zz.y / zz.x);
 		// r = native_sqrt(zz.x + zz.y + zz.z + (zz.y * zz.z) / zz.x);
 	}
 	z = newZ;
@@ -117,7 +117,7 @@ REAL4 ScatorPower2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 	{
 		if (!fractal->analyticDE.enabledFalse)
 		{
-			aux->DE = 2.0 * r * aux->DE * fractal->analyticDE.scale1 + fractal->analyticDE.offset1;
+			aux->DE = REALC(2.0) * r * aux->DE * fractal->analyticDE.scale1 + fractal->analyticDE.offset1;
 		}
 		else
 		{ // vec3
@@ -138,15 +138,15 @@ REAL4 ScatorPower2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 			}
 			REAL vecDE = fractal->transformCommon.scaleA1 * rd / r;
 			aux->DE =
-				max(r * 2.0, vecDE) * aux->DE * fractal->analyticDE.scale1 + fractal->analyticDE.offset1;
+				max(r * REALC(2.0), vecDE) * aux->DE * fractal->analyticDE.scale1 + fractal->analyticDE.offset1;
 		}
-		aux->dist = 0.5 * r * log(r) / aux->DE;
+		aux->dist = REALC(0.5) * r * log(r) / aux->DE;
 	}
 	// force bailout
 	// REAL tp = fractal->transformCommon.scale1;
 	// REAL tpz = fabs(z.z);
 	// if (tpz < -tp && tpz > tp) tpz = (tpz > 0) ? z.z += 100000.0 : z.z -= 100000.0;
-	if (r > fractal->transformCommon.scale2) z.z += 100000.0;
+	if (r > fractal->transformCommon.scale2) z.z += REALC(100000.0);
 	aux->DE0 = r; // temp for testing
 	return z;
 }

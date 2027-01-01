@@ -37,7 +37,7 @@ REAL3 FakeLightsShader(__constant sClInConstants *consts, sShaderInputDataCl *in
 	sClCalcParams *calcParams, REAL3 surfaceColor, sClGradientsCollection *gradients,
 	REAL3 *specularOut, sRenderData *renderData)
 {
-	REAL3 fakeLights = 0.0;
+	REAL3 fakeLights = REALC(0.0);
 
 	int fakeLightMaxLoop = 1;
 	if (consts->params.common.fakeLightsColor2Enabled) fakeLightMaxLoop = 2;
@@ -59,7 +59,7 @@ REAL3 FakeLightsShader(__constant sClInConstants *consts, sShaderInputDataCl *in
 			&& input->objectId < renderData->numberOfObjects)
 	{
 		__global sObjectDataCl *objectData = &renderData->objectsData[input->objectId];
-		if (objectData->absScale > 0.0) delta /= objectData->absScale;
+		if (objectData->absScale > REALC(0.0)) delta /= objectData->absScale;
 		shadingNormal = Matrix33MulFloat3(TransposeMatrix(objectData->rotationMatrix), input->normal);
 	}
 
@@ -70,7 +70,7 @@ REAL3 FakeLightsShader(__constant sClInConstants *consts, sShaderInputDataCl *in
 		outF = Fractal(consts, lightPoint, calcParams, calcModeOrbitTrap, NULL, -1, renderData, 0,
 			input->transformedPoint, input->hasTransformedPoint);
 		REAL rr = outF.orbitTrapR;
-		REAL r = 1.0 / (rr + 1e-20);
+		REAL r = REALC(1.0) / (rr + REALC(1e-20));
 
 		REAL fakeLight = consts->params.fakeLightsIntensity / r;
 
@@ -79,19 +79,19 @@ REAL3 FakeLightsShader(__constant sClInConstants *consts, sShaderInputDataCl *in
 		calcParams->detailSize = input->delta;
 
 		outF =
-			Fractal(consts, lightPoint + (REAL3){delta, 0.0, 0.0}, calcParams, calcModeOrbitTrap,
+			Fractal(consts, lightPoint + (REAL3){delta, REALC(0.0), REALC(0.0)}, calcParams, calcModeOrbitTrap,
 				NULL, -1, renderData, 0, input->transformedPoint, input->hasTransformedPoint);
-		REAL rx = 1.0 / (outF.orbitTrapR + 1e-30);
+		REAL rx = REALC(1.0) / (outF.orbitTrapR + REALC(1e-30));
 
 		outF =
-			Fractal(consts, lightPoint + (REAL3){0.0, delta, 0.0}, calcParams, calcModeOrbitTrap,
+			Fractal(consts, lightPoint + (REAL3){REALC(0.0), delta, REALC(0.0)}, calcParams, calcModeOrbitTrap,
 				NULL, -1, renderData, 0, input->transformedPoint, input->hasTransformedPoint);
-		REAL ry = 1.0 / (outF.orbitTrapR + 1e-30);
+		REAL ry = REALC(1.0) / (outF.orbitTrapR + REALC(1e-30));
 
 		outF =
-			Fractal(consts, lightPoint + (REAL3){0.0, 0.0, delta}, calcParams, calcModeOrbitTrap,
+			Fractal(consts, lightPoint + (REAL3){REALC(0.0), REALC(0.0), delta}, calcParams, calcModeOrbitTrap,
 				NULL, -1, renderData, 0, input->transformedPoint, input->hasTransformedPoint);
-		REAL rz = 1.0 / (outF.orbitTrapR + 1e-30);
+		REAL rz = REALC(1.0) / (outF.orbitTrapR + REALC(1e-30));
 
 		REAL3 fakeLightNormal;
 		fakeLightNormal.x = r - rx;
@@ -101,7 +101,7 @@ REAL3 FakeLightsShader(__constant sClInConstants *consts, sShaderInputDataCl *in
 		fakeLightNormal = normalize(fakeLightNormal);
 
 		REAL fakeLight2 = fakeLight * dot(shadingNormal, fakeLightNormal);
-		if (fakeLight2 < 0.0) fakeLight2 = 0.0;
+		if (fakeLight2 < REALC(0.0)) fakeLight2 = REALC(0.0);
 
 		REAL3 color;
 		switch (fakeLightLoop)
@@ -118,7 +118,7 @@ REAL3 FakeLightsShader(__constant sClInConstants *consts, sShaderInputDataCl *in
 		//		SpecularHighlightCombined(input, calcParams, fakeLightNormal, surfaceColor, gradients);
 		//	fakeSpec = fakeSpec * consts->params.fakeLightsColor / r;
 	}
-	REAL3 fakeSpec = 0.0; // TODO to check why in CPU code it's zero
+	REAL3 fakeSpec = REALC(0.0); // TODO to check why in CPU code it's zero
 	*specularOut = fakeSpec;
 	return fakeLights;
 }

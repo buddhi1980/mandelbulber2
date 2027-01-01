@@ -38,23 +38,23 @@
 void RayleighScattering(__constant sClInConstants *consts, REAL3 lightVectorTemp,
 	sShaderInputDataCl *input, REAL3 *raleighScatteringRGB, REAL3 *mieScatteringRGB)
 {
-	if (consts->params.rayleighScatteringBlue > 0.0)
+	if (consts->params.rayleighScatteringBlue > REALC(0.0))
 	{
-		REAL raleighScattering = (1.0 + pow(dot(lightVectorTemp, input->viewVector), 2.0))
+		REAL raleighScattering = (REALC(1.0) + pow(dot(lightVectorTemp, input->viewVector), REALC(2.0)))
 															* consts->params.rayleighScatteringBlue;
-		raleighScatteringRGB->s0 = 1.0;
-		raleighScatteringRGB->s1 = (1.0 + 0.2 * raleighScattering);
-		raleighScatteringRGB->s2 = (1.0 + 2.0 * raleighScattering);
+		raleighScatteringRGB->s0 = REALC(1.0);
+		raleighScatteringRGB->s1 = (REALC(1.0) + REALC(0.2) * raleighScattering);
+		raleighScatteringRGB->s2 = (REALC(1.0) + REALC(2.0) * raleighScattering);
 	}
-	if (consts->params.rayleighScatteringRed > 0.0)
+	if (consts->params.rayleighScatteringRed > REALC(0.0))
 	{
-		REAL mieScatteringR = pow(dot(lightVectorTemp, input->viewVector) * 0.5 + 0.5, 15.0)
+		REAL mieScatteringR = pow(dot(lightVectorTemp, input->viewVector) * REALC(0.5) + REALC(0.5), REALC(15.0))
 													 * consts->params.rayleighScatteringRed;
-		REAL mieScatteringG = pow(dot(lightVectorTemp, input->viewVector) * 0.5 + 0.5, 10.0)
+		REAL mieScatteringG = pow(dot(lightVectorTemp, input->viewVector) * REALC(0.5) + REALC(0.5), REALC(10.0))
 													 * consts->params.rayleighScatteringRed;
-		mieScatteringRGB->s0 = (1.0 + 5.0 * mieScatteringR);
-		mieScatteringRGB->s1 = (1.0 + mieScatteringG);
-		mieScatteringRGB->s2 = 1.0;
+		mieScatteringRGB->s0 = (REALC(1.0) + REALC(5.0) * mieScatteringR);
+		mieScatteringRGB->s1 = (REALC(1.0) + mieScatteringG);
+		mieScatteringRGB->s2 = REALC(1.0);
 	}
 }
 #endif // RAYLEIGH_SCATTERING
@@ -66,16 +66,16 @@ REAL4 VolumetricShader(__constant sClInConstants *consts, sRenderData *renderDat
 {
 	REAL4 out4 = oldPixel;
 	REAL3 output = oldPixel.xyz;
-	REAL totalOpacity = 0.0;
+	REAL totalOpacity = REALC(0.0);
 
 	// visible lights init
 	int numberOfLights = renderData->numberOfLights;
 
 #ifdef GLOW
 	// glow init
-	REAL glow = input->stepCount * consts->params.glowIntensity / 512.0 * consts->params.DEFactor;
-	REAL glowN = 1.0 - glow;
-	if (glowN < 0.0) glowN = 0.0;
+	REAL glow = input->stepCount * consts->params.glowIntensity / REALC(512.0) * consts->params.DEFactor;
+	REAL glowN = REALC(1.0) - glow;
+	if (glowN < REALC(0.0)) glowN = REALC(0.0);
 
 	REAL3 glowColor;
 
@@ -86,15 +86,15 @@ REAL4 VolumetricShader(__constant sClInConstants *consts, sRenderData *renderDat
 
 #ifdef SIMPLE_GLOW // only simple glow, no another shaders
 #ifdef GLOW
-	glow *= 0.7;
-	REAL glowOpacity = 1.0 * glow;
-	if (glowOpacity > 1.0) glowOpacity = 1.0;
-	output = glow * glowColor + (1.0 - glowOpacity) * output;
+	glow *= REALC(0.7);
+	REAL glowOpacity = REALC(1.0) * glow;
+	if (glowOpacity > REALC(1.0)) glowOpacity = REALC(1.0);
+	output = glow * glowColor + (REALC(1.0) - glowOpacity) * output;
 	out4.s3 += glowOpacity;
 #endif // GLOW
 
 #else // not SIMPLE_GLOW
-	REAL totalStep = 0.0;
+	REAL totalStep = REALC(0.0);
 	REAL scan = CalcDistThresh(input->point, consts);
 	REAL lastCloudDistance = consts->params.cloudsPeriod;
 
@@ -121,13 +121,13 @@ REAL4 VolumetricShader(__constant sClInConstants *consts, sRenderData *renderDat
 			input2.distThresh *= renderData->objectsData[outF.objectId].detailLevelMultiplier;
 		}
 
-		REAL step = (min(distance, lastCloudDistance) - 0.5 * input2.distThresh)
+		REAL step = (min(distance, lastCloudDistance) - REALC(0.5) * input2.distThresh)
 								 * consts->params.DEFactor * consts->params.volumetricLightDEFactor;
 
 #ifdef MONTE_CARLO
-		step *= (1.0 - Random(1000, &input->randomSeed) / 4000.0);
+		step *= (REALC(1.0) - Random(1000, &input->randomSeed) / REALC(4000.0));
 #else
-		step *= (1.0 - Random(1000, &input->randomSeed) / 10000.0);
+		step *= (REALC(1.0) - Random(1000, &input->randomSeed) / REALC(10000.0));
 #endif
 
 #ifdef ADVANCED_QUALITY
@@ -154,16 +154,16 @@ REAL4 VolumetricShader(__constant sClInConstants *consts, sRenderData *renderDat
 			if (input->stepCount > 0)
 			{
 				REAL glowOpacity = glow / input->stepCount * consts->params.volumetricLightDEFactor;
-				if (glowOpacity > 1.0) glowOpacity = 1.0;
+				if (glowOpacity > REALC(1.0)) glowOpacity = REALC(1.0);
 
-				output = glowOpacity * glowColor + (1.0 - glowOpacity) * output;
+				output = glowOpacity * glowColor + (REALC(1.0) - glowOpacity) * output;
 				out4.s3 += glowOpacity;
 			}
 		}
 #endif // GLOW
 
 #ifdef BASIC_FOG
-		REAL basicFogOpacity = 0.0;
+		REAL basicFogOpacity = REALC(0.0);
 		{
 			basicFogOpacity = step / consts->params.fogVisibility;
 
@@ -182,8 +182,8 @@ REAL4 VolumetricShader(__constant sClInConstants *consts, sRenderData *renderDat
 #endif // BASIC_FOG
 
 #ifdef ITER_FOG
-		REAL iterFogOpacity = 0.0;
-		REAL3 iterFogCol = 0.0;
+		REAL iterFogOpacity = REALC(0.0);
+		REAL3 iterFogCol = REALC(0.0);
 
 		{
 			int L = outF.iters;
@@ -203,16 +203,16 @@ REAL4 VolumetricShader(__constant sClInConstants *consts, sRenderData *renderDat
 			//			}
 			// #endif // USE_PRIMITIVES
 
-			if (iterFogOpacity > 0.0)
+			if (iterFogOpacity > REALC(0.0))
 			{
 				// fog colour
 				REAL iterFactor1 =
 					(L - consts->params.iterFogOpacityTrim)
 					/ (consts->params.iterFogColor1Maxiter - consts->params.iterFogOpacityTrim);
 				REAL k = iterFactor1;
-				if (k > 1.0) k = 1.0;
-				if (k < 0.0) k = 0.0;
-				REAL kn = 1.0 - k;
+				if (k > REALC(1.0)) k = REALC(1.0);
+				if (k < REALC(0.0)) k = REALC(0.0);
+				REAL kn = REALC(1.0) - k;
 				iterFogCol = TO_REAL3(consts->params.iterFogColour1) * kn
 				+ TO_REAL3(consts->params.iterFogColour2) * k;
 
@@ -220,9 +220,9 @@ REAL4 VolumetricShader(__constant sClInConstants *consts, sRenderData *renderDat
 					(L - consts->params.iterFogColor1Maxiter)
 					/ (consts->params.iterFogColor2Maxiter - consts->params.iterFogColor1Maxiter);
 				REAL k2 = iterFactor2;
-				if (k2 < 0.0) k2 = 0.0;
-				if (k2 > 1.0) k2 = 1.0;
-				kn = 1.0 - k2;
+				if (k2 < REALC(0.0)) k2 = REALC(0.0);
+				if (k2 > REALC(1.0)) k2 = REALC(1.0);
+				kn = REALC(1.0) - k2;
 				iterFogCol = iterFogCol * kn + TO_REAL3(consts->params.iterFogColour3) * k2;
 				//----
 			}
@@ -231,13 +231,13 @@ REAL4 VolumetricShader(__constant sClInConstants *consts, sRenderData *renderDat
 
 		//--------- clouds --------
 #ifdef CLOUDS
-		REAL cloudsOpacity = 0.0;
-		REAL cloudDensity = 0.0;
-		REAL3 deltaCloud = 0.0;
+		REAL cloudsOpacity = REALC(0.0);
+		REAL cloudDensity = REALC(0.0);
+		REAL3 deltaCloud = REALC(0.0);
 
 		{
 			// perlin noise clouds
-			REAL distanceToClouds = 0.0;
+			REAL distanceToClouds = REALC(0.0);
 			bool calculateClouds = true;
 
 			// FIXME: it needs to be rewritten to work with ObjectsTree
@@ -267,28 +267,28 @@ REAL4 VolumetricShader(__constant sClInConstants *consts, sRenderData *renderDat
 			}
 
 #ifndef CLOUDSSHADOWS
-			if (cloudDensity > 0.0)
+			if (cloudDensity > REALC(0.0))
 			{
 				REAL delta =
-					consts->params.cloudsPeriod / pown(2.0, consts->params.cloudsIterations) * 5.0;
-				REAL distanceToCloudsDummy = 0.0;
+					consts->params.cloudsPeriod / pown(REALC(2.0), consts->params.cloudsIterations) * REALC(5.0);
+				REAL distanceToCloudsDummy = REALC(0.0);
 
 				deltaCloud.x =
-					CloudOpacity(consts, renderData->perlinNoiseSeeds, point + (REAL3){delta, 0.0, 0.0},
+					CloudOpacity(consts, renderData->perlinNoiseSeeds, point + (REAL3){delta, REALC(0.0), REALC(0.0)},
 						distance, input2.delta, &distanceToCloudsDummy)
 					- cloudDensity;
 
 				deltaCloud.y =
-					CloudOpacity(consts, renderData->perlinNoiseSeeds, point + (REAL3){0.0, delta, 0.0},
+					CloudOpacity(consts, renderData->perlinNoiseSeeds, point + (REAL3){REALC(0.0), delta, REALC(0.0)},
 						distance, input2.delta, &distanceToCloudsDummy)
 					- cloudDensity;
 
 				deltaCloud.z =
-					CloudOpacity(consts, renderData->perlinNoiseSeeds, point + (REAL3){0.0, 0.0, delta},
+					CloudOpacity(consts, renderData->perlinNoiseSeeds, point + (REAL3){REALC(0.0), REALC(0.0), delta},
 						distance, input2.delta, &distanceToCloudsDummy)
 					- cloudDensity;
 
-				if (length(deltaCloud) > 0.0)
+				if (length(deltaCloud) > REALC(0.0))
 				{
 					deltaCloud = normalize(deltaCloud);
 				}
@@ -303,8 +303,8 @@ REAL4 VolumetricShader(__constant sClInConstants *consts, sRenderData *renderDat
 
 //-------------------- volumetric fog
 #ifdef VOLUMETRIC_FOG
-		REAL distFogOpacity = 0.0;
-		REAL3 distFogColor = 0.0;
+		REAL distFogOpacity = REALC(0.0);
+		REAL3 distFogColor = REALC(0.0);
 
 		{
 			REAL distanceShifted;
@@ -325,22 +325,22 @@ REAL4 VolumetricShader(__constant sClInConstants *consts, sRenderData *renderDat
 			// #endif // USE_PRIMITIVES
 
 			REAL k = distanceShifted / consts->params.volFogColour1Distance;
-			if (k > 1.0) k = 1.0;
-			REAL kn = 1.0 - k;
+			if (k > REALC(1.0)) k = REALC(1.0);
+			REAL kn = REALC(1.0) - k;
 			REAL3 fogTemp;
 			fogTemp = TO_REAL3(consts->params.volFogColour1) * kn
 				+ TO_REAL3(consts->params.volFogColour2) * k;
 
 			REAL k2 = distanceShifted / consts->params.volFogColour2Distance * k;
-			if (k2 > 1.0) k2 = 1.0;
-			kn = 1.0 - k2;
+			if (k2 > REALC(1.0)) k2 = REALC(1.0);
+			kn = REALC(1.0) - k2;
 			distFogColor = fogTemp * kn + TO_REAL3(consts->params.volFogColour3) * k2;
 		}
 #endif // VOLUMETRIC_FOG
 
-		REAL3 totalLightsWithShadows = 0.0;
-		REAL3 totalLights = 0.0;
-		REAL3 totalLightsClouds = 0.0;
+		REAL3 totalLightsWithShadows = REALC(0.0);
+		REAL3 totalLights = REALC(0.0);
+		REAL3 totalLightsClouds = REALC(0.0);
 
 // loop for proceessing all lights and volumetric effects
 #ifdef AUX_LIGHTS
@@ -364,7 +364,7 @@ REAL4 VolumetricShader(__constant sClInConstants *consts, sRenderData *renderDat
 #endif
 
 #ifdef ITER_FOG
-				if (iterFogOpacity > 0.0)
+				if (iterFogOpacity > REALC(0.0))
 				{
 					lightNeeded = true;
 					if (consts->params.iterFogShadows) shadowNeeded = true;
@@ -372,7 +372,7 @@ REAL4 VolumetricShader(__constant sClInConstants *consts, sRenderData *renderDat
 #endif
 
 #ifdef CLOUDS
-				if (cloudsOpacity > 0.0)
+				if (cloudsOpacity > REALC(0.0))
 				{
 					lightNeeded = true;
 					if (consts->params.cloudsCastShadows) shadowNeeded = true;
@@ -380,7 +380,7 @@ REAL4 VolumetricShader(__constant sClInConstants *consts, sRenderData *renderDat
 #endif
 
 #ifdef VOLUMETRIC_FOG
-				if (consts->params.distanceFogShadows && distFogOpacity > 0.0)
+				if (consts->params.distanceFogShadows && distFogOpacity > REALC(0.0))
 				{
 					lightNeeded = true;
 					shadowNeeded = true;
@@ -388,7 +388,7 @@ REAL4 VolumetricShader(__constant sClInConstants *consts, sRenderData *renderDat
 #endif
 
 #ifdef BASIC_FOG
-				if (consts->params.fogCastShadows && basicFogOpacity > 0.0)
+				if (consts->params.fogCastShadows && basicFogOpacity > REALC(0.0))
 				{
 					lightNeeded = true;
 					shadowNeeded = true;
@@ -399,40 +399,40 @@ REAL4 VolumetricShader(__constant sClInConstants *consts, sRenderData *renderDat
 
 				if (lightNeeded)
 				{
-					REAL distanceLight = 0.0;
+					REAL distanceLight = REALC(0.0);
 
 					REAL3 lightVectorTemp =
 						CalculateLightVector(light, point, input2.delta, consts->params.resolution,
 							consts->params.viewDistanceMax, &distanceLight, &input->randomSeed);
 
-					REAL lightIntensity = 0.0;
+					REAL lightIntensity = REALC(0.0);
 					if (light->type == lightDirectional)
 						lightIntensity = light->intensity;
 					else if (light->type == lightConical)
-						lightIntensity = light->intensity * 10.0;
+						lightIntensity = light->intensity * REALC(10.0);
 					else
 						lightIntensity =
-							light->intensity / LightDecay(distanceLight, light->decayFunction) * 4.0;
+							light->intensity / LightDecay(distanceLight, light->decayFunction) * REALC(4.0);
 
 					REAL3 textureColor;
 					lightIntensity *=
 						CalculateLightCone(light, renderData, point, lightVectorTemp, &textureColor);
 
-					REAL3 lightShadow = 1.0;
+					REAL3 lightShadow = REALC(1.0);
 
 #ifdef SHADOWS
 					if (shadowNeeded)
 					{
-						if (lightIntensity > 1e-3)
+						if (lightIntensity > REALC(1e-3))
 							lightShadow = AuxShadow(consts, renderData, &input2, light, distanceLight,
 								lightVectorTemp, calcParam, light->intensity);
 						else
-							lightShadow = 0.0;
+							lightShadow = REALC(0.0);
 					}
 #endif
 
-					REAL3 raleighScatteringRGB = 1.0;
-					REAL3 mieScatteringRGB = 1.0;
+					REAL3 raleighScatteringRGB = REALC(1.0);
+					REAL3 mieScatteringRGB = REALC(1.0);
 
 #ifdef RAYLEIGH_SCATTERING
 					RayleighScattering(
@@ -445,7 +445,7 @@ REAL4 VolumetricShader(__constant sClInConstants *consts, sRenderData *renderDat
 					totalLights += calculatedLight;
 
 #ifdef CLOUDS
-					REAL shadeClouds = clamp(-dot(lightVectorTemp, deltaCloud), 0.0, 1.0);
+					REAL shadeClouds = clamp(-dot(lightVectorTemp, deltaCloud), REALC(0.0), REALC(1.0));
 					totalLightsClouds += calculatedLight * shadeClouds;
 #endif
 
@@ -465,16 +465,16 @@ REAL4 VolumetricShader(__constant sClInConstants *consts, sRenderData *renderDat
 	&& defined(MONTE_CARLO_DOF_GLOBAL_ILLUMINATION)
 		{
 			REAL3 gi =
-				GlobalIlumination(consts, renderData, &input2, calcParam, image2dBackground, 1.0, true);
+				GlobalIlumination(consts, renderData, &input2, calcParam, image2dBackground, REALC(1.0), true);
 			totalLights += gi;
 			totalLightsWithShadows += gi;
 		}
 #endif
 
-		REAL3 AO = 0.0;
+		REAL3 AO = REALC(0.0);
 		bool aoNeeded = false;
 #ifdef ITER_FOG
-		if (iterFogOpacity > 0.0) aoNeeded = true;
+		if (iterFogOpacity > REALC(0.0)) aoNeeded = true;
 #endif
 		// #ifdef VOLUMETRIC_FOG
 		//		if (distFogOpacity > 0.0) aoNeeded = true;
@@ -489,54 +489,54 @@ REAL4 VolumetricShader(__constant sClInConstants *consts, sRenderData *renderDat
 #endif // AO_MODE_MULTIPLE_RAYS
 
 #ifdef ITER_FOG
-		if (iterFogOpacity > 0.0)
+		if (iterFogOpacity > REALC(0.0))
 		{
 			REAL3 light = (consts->params.iterFogShadows) ? totalLightsWithShadows : totalLights;
 
-			if (iterFogOpacity > 1.0) iterFogOpacity = 1.0;
+			if (iterFogOpacity > REALC(1.0)) iterFogOpacity = REALC(1.0);
 
-			output = output * (1.0 - iterFogOpacity)
+			output = output * (REALC(1.0) - iterFogOpacity)
 							 + (light * consts->params.iterFogBrightnessBoost + AO) * iterFogOpacity * iterFogCol;
 
-			totalOpacity = iterFogOpacity + (1.0 - iterFogOpacity) * totalOpacity;
-			out4.s3 = iterFogOpacity + (1.0 - iterFogOpacity) * out4.s3;
+			totalOpacity = iterFogOpacity + (REALC(1.0) - iterFogOpacity) * totalOpacity;
+			out4.s3 = iterFogOpacity + (REALC(1.0) - iterFogOpacity) * out4.s3;
 		}
 
 #endif // ITER_FOG
 
 #ifdef CLOUDS
-		if (cloudsOpacity > 0.0)
+		if (cloudsOpacity > REALC(0.0))
 		{
 			REAL3 light =
 				(consts->params.cloudsCastShadows) ? totalLightsWithShadows : totalLightsClouds;
 
 			REAL ambient = consts->params.cloudsAmbientLight;
-			REAL nAmbient = 1.0 - consts->params.cloudsAmbientLight;
+			REAL nAmbient = REALC(1.0) - consts->params.cloudsAmbientLight;
 
 			light = ambient * totalLights + nAmbient * light;
 
-			if (cloudsOpacity > 1.0) cloudsOpacity = 1.0;
+			if (cloudsOpacity > REALC(1.0)) cloudsOpacity = REALC(1.0);
 
 			output =
-				output * (1.0 - cloudsOpacity)
+				output * (REALC(1.0) - cloudsOpacity)
 					+ (light + AO) * cloudsOpacity * TO_REAL3(consts->params.cloudsColor);
 
-			totalOpacity = cloudsOpacity + (1.0 - cloudsOpacity) * totalOpacity;
-			out4.s3 = cloudsOpacity + (1.0 - cloudsOpacity) * out4.s3;
+			totalOpacity = cloudsOpacity + (REALC(1.0) - cloudsOpacity) * totalOpacity;
+			out4.s3 = cloudsOpacity + (REALC(1.0) - cloudsOpacity) * out4.s3;
 		}
 #endif // CLOUDS
 
 #ifdef VOLUMETRIC_FOG
-		if (distFogOpacity > 0.0)
+		if (distFogOpacity > REALC(0.0))
 		{
-			REAL3 light = (consts->params.distanceFogShadows) ? totalLightsWithShadows : 1.0;
+			REAL3 light = (consts->params.distanceFogShadows) ? totalLightsWithShadows : REALC(1.0);
 
-			if (distFogOpacity > 1.0) distFogOpacity = 1.0;
+			if (distFogOpacity > REALC(1.0)) distFogOpacity = REALC(1.0);
 
-			output = distFogOpacity * distFogColor * (light + AO) + (1.0 - distFogOpacity) * output;
+			output = distFogOpacity * distFogColor * (light + AO) + (REALC(1.0) - distFogOpacity) * output;
 
-			totalOpacity = distFogOpacity + (1.0 - distFogOpacity) * totalOpacity;
-			out4.s3 = distFogOpacity + (1.0 - distFogOpacity) * out4.s3;
+			totalOpacity = distFogOpacity + (REALC(1.0) - distFogOpacity) * totalOpacity;
+			out4.s3 = distFogOpacity + (REALC(1.0) - distFogOpacity) * out4.s3;
 		}
 #endif
 
@@ -544,15 +544,15 @@ REAL4 VolumetricShader(__constant sClInConstants *consts, sRenderData *renderDat
 #ifdef BASIC_FOG
 		if (basicFogOpacity > 0)
 		{
-			REAL3 light = (consts->params.fogCastShadows) ? totalLightsWithShadows : 1.0;
+			REAL3 light = (consts->params.fogCastShadows) ? totalLightsWithShadows : REALC(1.0);
 
-			if (basicFogOpacity > 1.0) basicFogOpacity = 1.0;
+			if (basicFogOpacity > REALC(1.0)) basicFogOpacity = REALC(1.0);
 
 			output = basicFogOpacity * TO_REAL3(consts->params.fogColor) * (light + AO)
-							 + (1.0 - basicFogOpacity) * output;
+							 + (REALC(1.0) - basicFogOpacity) * output;
 
-			totalOpacity = basicFogOpacity + (1.0 - basicFogOpacity) * totalOpacity;
-			out4.s3 = basicFogOpacity + (1.0 - basicFogOpacity) * out4.s3;
+			totalOpacity = basicFogOpacity + (REALC(1.0) - basicFogOpacity) * totalOpacity;
+			out4.s3 = basicFogOpacity + (REALC(1.0) - basicFogOpacity) * out4.s3;
 		}
 #endif // BASIC_FOG
 
@@ -562,49 +562,49 @@ REAL4 VolumetricShader(__constant sClInConstants *consts, sRenderData *renderDat
 			for (int i = 0; i < numberOfLights; ++i)
 			{
 				__global sLightCl *light = &renderData->lights[i];
-				if (light->enabled && light->intensity > 0.0 && light->visibility > 0.0
+				if (light->enabled && light->intensity > REALC(0.0) && light->visibility > REALC(0.0)
 						&& light->type != lightDirectional)
 				{
-					REAL lastMiniSteps = -1.0;
-					REAL miniStep = 0.0;
+					REAL lastMiniSteps = -REALC(1.0);
+					REAL miniStep = REALC(0.0);
 
 					REAL3 lightPosition =
 						CalculateBeam(light, light->position, light->target, &input->randomSeed);
 
-					for (REAL miniSteps = 0.0; miniSteps < step; miniSteps += miniStep)
+					for (REAL miniSteps = REALC(0.0); miniSteps < step; miniSteps += miniStep)
 					{
 						REAL3 lightDistVect = point - input->viewVector * miniSteps - lightPosition;
 						REAL lightDist = fast_length(lightDistVect);
 						REAL lightSize = native_sqrt(light->intensity) * light->size;
 
 						REAL distToLightSurface = lightDist - lightSize;
-						distToLightSurface = max(distToLightSurface, 0.0);
+						distToLightSurface = max(distToLightSurface, REALC(0.0));
 
-						miniStep = 0.1 * (distToLightSurface + 0.1 * distToLightSurface);
-						miniStep = clamp(miniStep, step * 0.01, step - miniSteps);
-						miniStep = max(miniStep, 1e-6);
+						miniStep = REALC(0.1) * (distToLightSurface + REALC(0.1) * distToLightSurface);
+						miniStep = clamp(miniStep, step * REALC(0.01), step - miniSteps);
+						miniStep = max(miniStep, REAL_EPS);
 
 						REAL r2 = lightDist / lightSize;
 						REAL bellFunction;
 						if (light->type == lightConical)
 						{
-							bellFunction = 1.0;
+							bellFunction = REALC(1.0);
 						}
 						else
 						{
-							bellFunction = 1.0 / (1.0 + pown(r2, ((int)light->decayFunction + 1) * 2));
+							bellFunction = REALC(1.0) / (REALC(1.0) + pown(r2, ((int)light->decayFunction + 1) * 2));
 						}
 
 						REAL3 lightDirection = normalize(lightDistVect);
 
 						REAL3 textureColor;
 						bellFunction *=
-							CalculateLightCone(light, renderData, point, (-1.0) * lightDirection, &textureColor);
+							CalculateLightCone(light, renderData, point, (-REALC(1.0)) * lightDirection, &textureColor);
 
 						REAL lightDensity = miniStep * bellFunction * light->visibility / lightSize;
 
 #ifdef CLOUDS
-						lightDensity *= 1.0 + consts->params.cloudsLightsBoost * cloudsOpacity;
+						lightDensity *= REALC(1.0) + consts->params.cloudsLightsBoost * cloudsOpacity;
 #endif
 
 						output += lightDensity * light->color * textureColor;
@@ -636,14 +636,14 @@ REAL4 VolumetricShader(__constant sClInConstants *consts, sRenderData *renderDat
 				outF = Fractal(consts, input2.point, calcParam, calcModeOrbitTrap, NULL, -1, renderData, 0,
 					input2.transformedPoint, input2.hasTransformedPoint);
 				REAL r = outF.orbitTrapR;
-				r = sqrt(1.0 / (r + 1.0e-20));
-				REAL fakeLight = 1.0
-													/ (pow(r, 10.0 / consts->params.fakeLightsVisibilitySize)
-															 * pow(10.0, 10.0 / consts->params.fakeLightsVisibilitySize)
-														 + 0.1);
+				r = sqrt(REALC(1.0) / (r + REALC(1.0e-20)));
+				REAL fakeLight = REALC(1.0)
+													/ (pow(r, REALC(10.0) / consts->params.fakeLightsVisibilitySize)
+															 * pow(REALC(10.0), REALC(10.0) / consts->params.fakeLightsVisibilitySize)
+														 + REALC(0.1));
 				REAL3 light = fakeLight * step * consts->params.fakeLightsVisibility;
 #ifdef CLOUDS
-				light *= 1.0 + consts->params.cloudsLightsBoost * cloudDensity;
+				light *= REALC(1.0) + consts->params.cloudsLightsBoost * cloudDensity;
 #endif
 
 				REAL3 color;
@@ -661,8 +661,8 @@ REAL4 VolumetricShader(__constant sClInConstants *consts, sRenderData *renderDat
 		}
 #endif // FAKE_LIGHTS
 
-		if (totalOpacity > 1.0) totalOpacity = 1.0;
-		if (out4.s3 > 1.0) out4.s3 = 1.0; // alpha channel
+		if (totalOpacity > REALC(1.0)) totalOpacity = REALC(1.0);
+		if (out4.s3 > REALC(1.0)) out4.s3 = REALC(1.0); // alpha channel
 
 		*opacityOut = totalOpacity;
 

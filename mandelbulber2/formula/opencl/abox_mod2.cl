@@ -28,9 +28,9 @@
 REAL4 AboxMod2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
 	REAL4 c = aux->const_c;
-	REAL colorAdd = 0.0;
+	REAL colorAdd = REALC(0.0);
 	aux->actualScale =
-		fractal->mandelbox.scale + fractal->mandelboxVary4D.scaleVary * (fabs(aux->actualScale) - 1.0);
+		fractal->mandelbox.scale + fractal->mandelboxVary4D.scaleVary * (fabs(aux->actualScale) - REALC(1.0));
 	// Tglad Fold
 	REAL4 oldZ = z;
 	z.x = fabs(z.x + fractal->transformCommon.additionConstant111.x)
@@ -53,7 +53,7 @@ REAL4 AboxMod2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *a
 	// cylinder half size
 	REAL tempZ = fabs(z.z) - fractal->transformCommon.offset05;
 	REAL rr = z.x * z.x + z.y * z.y;
-	if (tempZ > 0.0) rr = rr + (tempZ * tempZ * fractal->transformCommon.scale1);
+	if (tempZ > REALC(0.0)) rr = rr + (tempZ * tempZ * fractal->transformCommon.scale1);
 	// rPower
 	if (fractal->transformCommon.functionEnabledFalse)
 	{
@@ -75,7 +75,7 @@ REAL4 AboxMod2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *a
 	}
 	// Scale
 	z *= aux->actualScale;
-	aux->DE = aux->DE * fabs(aux->actualScale) + 1.0;
+	aux->DE = aux->DE * fabs(aux->actualScale) + REALC(1.0);
 
 	// addCpixel
 	if (fractal->transformCommon.addCpixelEnabledFalse

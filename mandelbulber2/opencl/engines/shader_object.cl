@@ -37,30 +37,30 @@ REAL3 ObjectShader(__constant sClInConstants *consts, sRenderData *renderData,
 	REAL3 *iridescenceOut, REAL3 *outShadow, REAL3 *outAmbientOcclusion,
 	REAL3 *outLuminosityEmissive, REAL *alphaOut, sClGradientsCollection *gradients)
 {
-	REAL3 color = 0.7;
+	REAL3 color = REALC(0.7);
 
-	REAL3 shade = 0.0;
-	REAL3 specular = 0.0;
-	REAL3 shadow = 1.0;
-	*alphaOut = 1.0;
+	REAL3 shade = REALC(0.0);
+	REAL3 specular = REALC(0.0);
+	REAL3 shadow = REALC(1.0);
+	*alphaOut = REALC(1.0);
 
 	REAL3 fillLight = TO_REAL3(consts->params.fillLightColor);
 
-	REAL3 surfaceColor = 1.0;
+	REAL3 surfaceColor = REALC(1.0);
 
 #if defined(USE_PERLIN_NOISE) && defined(USE_PERLIN_NOISE_COLOR)
 	if (input->material->perlinNoiseEnable && input->material->perlinNoiseColorEnable)
 	{
 		REAL perlinColInt = input->material->perlinNoiseColorIntensity;
-		REAL perlinIntN = 1.0 - input->material->perlinNoiseColorIntensity;
+		REAL perlinIntN = REALC(1.0) - input->material->perlinNoiseColorIntensity;
 		REAL perlin =
-			(input->material->perlinNoiseColorInvert) ? 1.0 - input->perlinNoise : input->perlinNoise;
+			(input->material->perlinNoiseColorInvert) ? REALC(1.0) - input->perlinNoise : input->perlinNoise;
 
 #ifdef USE_SURFACE_GRADIENT
 		if (input->material->surfaceGradientEnable)
 		{
 			REAL colorPosition =
-				fmod(perlin * input->material->coloring_speed + input->material->paletteOffset, 1.0);
+				fmod(perlin * input->material->coloring_speed + input->material->paletteOffset, REALC(1.0));
 
 			REAL3 gradientColor = GetColorFromGradient(colorPosition, false, input->paletteSurfaceLength,
 				input->palette + input->paletteSurfaceOffset);
@@ -82,15 +82,15 @@ REAL3 ObjectShader(__constant sClInConstants *consts, sRenderData *renderData,
 #ifdef USE_TEXTURES
 #ifdef USE_COLOR_TEXTURE
 		REAL texColInt = input->material->colorTextureIntensity;
-		REAL texColIntN = 1.0 - texColInt;
+		REAL texColIntN = REALC(1.0) - texColInt;
 		surfaceColor *= TO_REAL3(input->texColor) * texColInt + texColIntN;
 #endif
 #endif
 	}
 
-	REAL3 AO = 0.0;
+	REAL3 AO = REALC(0.0);
 	// AO image channel: unoccluded (1.0) unless the AO factor is calculated here
-	*outAmbientOcclusion = 1.0;
+	*outAmbientOcclusion = REALC(1.0);
 	if (consts->params.ambientOcclusionEnabled)
 	{
 #ifdef AO_MODE_FAST
@@ -104,7 +104,7 @@ REAL3 ObjectShader(__constant sClInConstants *consts, sRenderData *renderData,
 		AO *= consts->params.ambientOcclusion * TO_REAL3(consts->params.ambientOcclusionColor);
 	}
 
-	REAL3 envMapping = 0.0;
+	REAL3 envMapping = REALC(0.0);
 #ifdef USE_ENV_MAPPING
 	envMapping = EnvMappingShader(consts, renderData, input);
 	envMapping *= input->material->reflectance;
@@ -116,23 +116,23 @@ REAL3 ObjectShader(__constant sClInConstants *consts, sRenderData *renderData,
 
 #endif
 
-	REAL3 auxLights = 0.0;
-	REAL3 auxSpecular = 0.0;
+	REAL3 auxLights = REALC(0.0);
+	REAL3 auxSpecular = REALC(0.0);
 
 #ifdef AUX_LIGHTS
 	auxLights = AuxLightsShader(
 		consts, renderData, input, calcParam, surfaceColor, gradients, &auxSpecular, outShadow);
 #endif
 
-	REAL3 fakeLights = 0.0;
-	REAL3 fakeLightsSpecular = 0.0;
+	REAL3 fakeLights = REALC(0.0);
+	REAL3 fakeLightsSpecular = REALC(0.0);
 #ifdef FAKE_LIGHTS
 	fakeLights =
 		FakeLightsShader(consts, input, calcParam, surfaceColor, gradients, &fakeLightsSpecular,
 			renderData);
 #endif
 
-	REAL3 iridescence = 1.0;
+	REAL3 iridescence = REALC(1.0);
 #ifdef USE_IRIDESCENCE
 	if (input->material->iridescenceEnabled)
 	{
@@ -163,7 +163,7 @@ REAL3 ObjectShader(__constant sClInConstants *consts, sRenderData *renderData,
 	if (luminosityTextureMultiply)
 	{
 		REAL texLumInt = input->material->luminosityTextureIntensity;
-		REAL texLumIntN = 1.0 - input->material->luminosityTextureIntensity;
+		REAL texLumIntN = REALC(1.0) - input->material->luminosityTextureIntensity;
 		luminosity *= TO_REAL3(input->texLuminosity) * texLumInt + texLumIntN;
 	}
 #endif
@@ -173,13 +173,13 @@ REAL3 ObjectShader(__constant sClInConstants *consts, sRenderData *renderData,
 	if (input->material->perlinNoiseEnable && input->material->perlinNoiseLuminosityEnable)
 	{
 		REAL perlinLumInt = input->material->perlinNoiseLuminosityIntensity;
-		REAL perlin = (input->material->perlinNoiseLuminosityInvert) ? 1.0 - input->perlinNoise
+		REAL perlin = (input->material->perlinNoiseLuminosityInvert) ? REALC(1.0) - input->perlinNoise
 																																	: input->perlinNoise;
 #ifdef USE_LUMINOSITY_GRADIENT
 		if (input->material->luminosityGradientEnable)
 		{
 			REAL colorPosition =
-				fmod(perlin * input->material->coloring_speed + input->material->paletteOffset, 1.0);
+				fmod(perlin * input->material->coloring_speed + input->material->paletteOffset, REALC(1.0));
 
 			REAL3 gradientColor = GetColorFromGradient(colorPosition, false,
 				input->paletteLuminosityLength, input->palette + input->paletteLuminosityOffset);

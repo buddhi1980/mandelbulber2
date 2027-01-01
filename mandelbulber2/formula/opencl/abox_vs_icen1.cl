@@ -20,7 +20,7 @@
 REAL4 AboxVSIcen1Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
 	aux->actualScale =
-		fractal->mandelbox.scale + fractal->mandelboxVary4D.scaleVary * (fabs(aux->actualScale) - 1.0);
+		fractal->mandelbox.scale + fractal->mandelboxVary4D.scaleVary * (fabs(aux->actualScale) - REALC(1.0));
 	REAL4 c = aux->const_c;
 	REAL4 oldZ = z;
 	z.x = fabs(z.x + fractal->transformCommon.additionConstant111.x)
@@ -60,7 +60,7 @@ REAL4 AboxVSIcen1Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 	}
 
 	z *= aux->actualScale; // aux->actualScale;
-	aux->DE = aux->DE * fabs(aux->actualScale) + 1.0;
+	aux->DE = aux->DE * fabs(aux->actualScale) + REALC(1.0);
 
 	if (fractal->transformCommon.rotationEnabled && aux->i >= fractal->transformCommon.startIterations
 			&& aux->i < fractal->transformCommon.stopIterations)

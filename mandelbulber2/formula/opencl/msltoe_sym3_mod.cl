@@ -17,7 +17,7 @@
 REAL4 MsltoeSym3ModIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
 	REAL4 c = aux->const_c;
-	aux->DE = aux->DE * 2.0 * aux->r;
+	aux->DE = aux->DE * REALC(2.0) * aux->r;
 	REAL4 temp = z;
 	if (fabs(z.y) < fabs(z.z)) // then swap
 	{
@@ -34,10 +34,10 @@ REAL4 MsltoeSym3ModIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAux
 	REAL v3 = (z2.x + z2.y + z2.z)
 						+ fractal->transformCommon.scale0 * fractal->transformCommon.scale0 * z2.y * z2.z;
 	// if (v3 < 1e-21 && v3 > -1e-21) v3 = (v3 > 0) ? 1e-21 : -1e-21;
-	REAL zr = 1.0 - z2.z / v3;
+	REAL zr = REALC(1.0) - z2.z / v3;
 	temp.x = (z2.x - z2.y) * zr;
-	temp.y = 2.0 * z.x * z.y * zr * fractal->transformCommon.scale; // scaling temp.y
-	temp.z = 2.0 * z.z * native_sqrt(z2.x + z2.y);
+	temp.y = REALC(2.0) * z.x * z.y * zr * fractal->transformCommon.scale; // scaling temp.y
+	temp.z = REALC(2.0) * z.z * native_sqrt(z2.x + z2.y);
 
 	z = temp + fractal->transformCommon.additionConstant000;
 
@@ -55,23 +55,23 @@ REAL4 MsltoeSym3ModIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAux
 	}
 	REAL lengthTempZ = -length(z);
 	// if (lengthTempZ > -1e-21) lengthTempZ = -1e-21;   //  z is neg.)
-	z *= 1.0 + fractal->transformCommon.offset / lengthTempZ;
+	z *= REALC(1.0) + fractal->transformCommon.offset / lengthTempZ;
 	z *= fractal->transformCommon.scale1;
-	aux->DE = aux->DE * fabs(fractal->transformCommon.scale1) + 1.0;
+	aux->DE = aux->DE * fabs(fractal->transformCommon.scale1) + REALC(1.0);
 
 	if (fractal->transformCommon.functionEnabledFalse // quaternion fold
 			&& aux->i >= fractal->transformCommon.startIterationsA
 			&& aux->i < fractal->transformCommon.stopIterationsA)
 	{
 		aux->r = length(z);
-		aux->DE = aux->DE * 2.0 * aux->r;
+		aux->DE = aux->DE * REALC(2.0) * aux->r;
 		z = (REAL4){z.x * z.x - z.y * z.y - z.z * z.z, z.x * z.y, z.x * z.z, z.w};
 
 		if (fractal->analyticDE.enabledFalse)
 		{
 			REAL4 temp2 = z;
 			REAL tempL = length(temp2);
-			z *= (REAL4){1.0, 2.0, 2.0, 1.0};
+			z *= (REAL4){REALC(1.0), REALC(2.0), REALC(2.0), REALC(1.0)};
 			// if (tempL < 1e-21) tempL = 1e-21;
 			REAL avgScale = length(z) / tempL;
 			// aux->DE *= avgScale * fractal->transformCommon.scaleA1;
@@ -80,7 +80,7 @@ REAL4 MsltoeSym3ModIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAux
 		}
 		else
 		{
-			z *= (REAL4){1.0, 2.0, 2.0, 1.0};
+			z *= (REAL4){REALC(1.0), REALC(2.0), REALC(2.0), REALC(1.0)};
 		}
 	}
 	return z;

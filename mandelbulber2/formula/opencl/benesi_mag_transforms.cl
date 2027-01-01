@@ -49,14 +49,14 @@ REAL4 BenesiMagTransformsIteration(REAL4 z, __global sFractalCl *fractal, sExten
 	{
 		REAL4 zz = z * z;
 		aux->r = native_sqrt(zz.x + zz.y + zz.z); // needed when alternating pwr2s
-		aux->DE = aux->r * aux->DE * 2.0 + 1.0;
+		aux->DE = aux->r * aux->DE * REALC(2.0) + REALC(1.0);
 
-		REAL t = 1.0;
+		REAL t = REALC(1.0);
 		REAL temp = zz.y + zz.z;
-		if (temp > 0.0) t = 2.0 * z.x / native_sqrt(temp);
+		if (temp > REALC(0.0)) t = REALC(2.0) * z.x / native_sqrt(temp);
 		temp = z.z;
 		z.x = (zz.x - zz.y - zz.z);
-		z.y = (2.0 * t * z.y * temp);
+		z.y = (REALC(2.0) * t * z.y * temp);
 		z.z = (t * (zz.y - zz.z));
 
 		// swap c.yz then add cPixel

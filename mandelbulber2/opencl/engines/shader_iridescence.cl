@@ -37,8 +37,8 @@
 REAL3 IridescenceShader(__constant sClInConstants *consts, sRenderData *renderData,
 	sShaderInputDataCl *input, sClCalcParams *calcParam)
 {
-	REAL3 rainbowColor = 1.0;
-	if (input->material->iridescenceIntensity > 0.0)
+	REAL3 rainbowColor = REALC(1.0);
+	if (input->material->iridescenceIntensity > REALC(0.0))
 	{
 		REAL dist1 = input->lastDist;
 		REAL3 pointTemp = input->point - input->viewVector * input->delta;
@@ -50,11 +50,11 @@ REAL3 IridescenceShader(__constant sClInConstants *consts, sRenderData *renderDa
 
 		REAL diff = fabs(dist1 - dist2);
 		REAL surfaceThickness =
-			(diff > 0.0) ? input->delta * input->material->iridescenceSubsurfaceThickness / diff : 1e6;
-		REAL rainbowIndex = fmod(surfaceThickness, 1.0) * 360.0;
-		REAL sat = input->material->iridescenceIntensity / (0.1 + surfaceThickness);
-		if (sat > 1.0) sat = 1.0;
-		rainbowColor = TO_REAL3(Hsv2rgb(rainbowIndex, sat, 1.0));
+			(diff > REALC(0.0)) ? input->delta * input->material->iridescenceSubsurfaceThickness / diff : REALC(1e6);
+		REAL rainbowIndex = fmod(surfaceThickness, REALC(1.0)) * REALC(360.0);
+		REAL sat = input->material->iridescenceIntensity / (REALC(0.1) + surfaceThickness);
+		if (sat > REALC(1.0)) sat = REALC(1.0);
+		rainbowColor = TO_REAL3(Hsv2rgb(rainbowIndex, sat, REALC(1.0)));
 	}
 	return rainbowColor;
 }

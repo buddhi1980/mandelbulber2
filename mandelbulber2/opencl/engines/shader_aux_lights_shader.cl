@@ -41,8 +41,8 @@ REAL3 AuxLightsShader(__constant sClInConstants *consts, sRenderData *renderData
 
 	int numberOfLights = renderData->numberOfLights;
 
-	REAL3 shadeAuxSum = 0.0;
-	REAL3 specularAuxSum = 0.0;
+	REAL3 shadeAuxSum = REALC(0.0);
+	REAL3 specularAuxSum = REALC(0.0);
 	for (int i = 0; i < numberOfLights; i++)
 	{
 		__global sLightCl *light = &renderData->lights[i];

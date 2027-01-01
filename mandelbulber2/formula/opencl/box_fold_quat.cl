@@ -18,8 +18,8 @@
 REAL4 BoxFoldQuatIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
 	// REAL4 c = aux->const_c;
-	REAL colorAdd = 0.0;
-	REAL rrCol = 0.0;
+	REAL colorAdd = REALC(0.0);
+	REAL rrCol = REALC(0.0);
 	REAL4 zCol = z;
 	REAL4 oldZ = z;
 	// tglad fold
@@ -108,20 +108,20 @@ REAL4 BoxFoldQuatIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 			&& aux->i < fractal->transformCommon.stopIterationsD)
 
 	{
-		if (z.x + z.y < 0.0) z = (REAL4){-z.y, -z.x, z.z, z.w};
+		if (z.x + z.y < REALC(0.0)) z = (REAL4){-z.y, -z.x, z.z, z.w};
 
-		if (z.x + z.z < 0.0) // z.xz = -z.zx;
+		if (z.x + z.z < REALC(0.0)) // z.xz = -z.zx;
 			z = (REAL4){-z.z, z.y, -z.x, z.w};
 
-		if (z.x - z.y < 0.0) // z.xy = z.yx;
+		if (z.x - z.y < REALC(0.0)) // z.xy = z.yx;
 			z = (REAL4){z.y, z.x, z.z, z.w};
 
-		if (z.x - z.z < 0.0) // z.xz = z.zx;
+		if (z.x - z.z < REALC(0.0)) // z.xz = z.zx;
 			z = (REAL4){z.z, z.y, z.x, z.w};
 
 		z.x = fabs(z.x);
 		z = z * fractal->transformCommon.scaleA2
-				- fractal->transformCommon.offset100 * (fractal->transformCommon.scaleA2 - 1.0);
+				- fractal->transformCommon.offset100 * (fractal->transformCommon.scaleA2 - REALC(1.0));
 
 		aux->DE *= fabs(fractal->transformCommon.scaleA2);
 	}
@@ -136,19 +136,19 @@ REAL4 BoxFoldQuatIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 			&& aux->i < fractal->transformCommon.stopIterationsM)
 	{ // fabs() and menger fold
 		z = fabs(z + fractal->transformCommon.additionConstantA000);
-		if (z.x - z.y < 0.0)
+		if (z.x - z.y < REALC(0.0))
 		{
 			REAL temp = z.y;
 			z.y = z.x;
 			z.x = temp;
 		}
-		if (z.x - z.z < 0.0)
+		if (z.x - z.z < REALC(0.0))
 		{
 			REAL temp = z.z;
 			z.z = z.x;
 			z.x = temp;
 		}
-		if (z.y - z.z < 0.0)
+		if (z.y - z.z < REALC(0.0))
 		{
 			REAL temp = z.z;
 			z.z = z.y;
@@ -156,9 +156,9 @@ REAL4 BoxFoldQuatIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 		}
 		// menger scales and offsets
 		z *= fractal->transformCommon.scale2;
-		z.x -= 2.0 * fractal->transformCommon.constantMultiplier111.x;
-		z.y -= 2.0 * fractal->transformCommon.constantMultiplier111.y;
-		z.z -= 2.0 * fractal->transformCommon.constantMultiplier111.z;
+		z.x -= REALC(2.0) * fractal->transformCommon.constantMultiplier111.x;
+		z.y -= REALC(2.0) * fractal->transformCommon.constantMultiplier111.y;
+		z.z -= REALC(2.0) * fractal->transformCommon.constantMultiplier111.z;
 		aux->DE *= fractal->transformCommon.scale2;
 	}
 
@@ -166,7 +166,7 @@ REAL4 BoxFoldQuatIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 			&& aux->i < fractal->transformCommon.stopIterationsA)
 	{
 		aux->r = length(z);
-		aux->DE = aux->DE * 2.0 * aux->r;
+		aux->DE = aux->DE * REALC(2.0) * aux->r;
 
 		if (fractal->analyticDE.enabledFalse)
 		{
@@ -177,7 +177,7 @@ REAL4 BoxFoldQuatIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 		REAL tempL = length(z);
 		z *= fractal->transformCommon.constantMultiplier122;
 		// if (tempL < 1e-21) tempL = 1e-21;
-		REAL4 tempAvgScale = (REAL4){z.x, z.y / 2.0, z.z / 2.0, z.w};
+		REAL4 tempAvgScale = (REAL4){z.x, z.y / REALC(2.0), z.z / REALC(2.0), z.w};
 		REAL avgScale = length(tempAvgScale) / tempL;
 		REAL tempAux = aux->DE * avgScale;
 		aux->DE = aux->DE + (tempAux - aux->DE) * fractal->transformCommon.scaleA1;

@@ -49,7 +49,7 @@ REAL DisplacementMap(
 		int2 texSize = renderData->textureSizes[textureIndex];
 		__global uchar4 *texture = renderData->textures[textureIndex];
 
-		REAL bump = 0.0;
+		REAL bump = REALC(0.0);
 		bool sampled = false;
 
 #ifdef USE_CUBIC_MAPPING
@@ -62,10 +62,10 @@ REAL DisplacementMap(
 			REAL weights[3];
 			if (CubicTriplanarBasis(point, objectData, mat, uvs, weights))
 			{
-				REAL weightSum = 0.0;
+				REAL weightSum = REALC(0.0);
 				for (int i = 0; i < 3; i++)
 				{
-					REAL2 tp = uvs[i] + (REAL2){0.5, 0.5};
+					REAL2 tp = uvs[i] + (REAL2){REALC(0.5), REALC(0.5)};
 					if (isfinite(tp.x) && isfinite(tp.y))
 					{
 						bump += weights[i]
@@ -74,7 +74,7 @@ REAL DisplacementMap(
 						weightSum += weights[i];
 					}
 				}
-				if (weightSum > 0.0)
+				if (weightSum > REALC(0.0))
 				{
 					bump /= weightSum;
 					sampled = true;
@@ -86,8 +86,8 @@ REAL DisplacementMap(
 		if (!sampled && mat->textureMappingType != mappingCubic)
 		{
 			REAL2 texturePoint =
-				TextureMapping(point, (REAL3){0.0, 0.0, 1.0}, objectData, mat, 0, 0);
-			texturePoint += (REAL2){0.5, 0.5};
+				TextureMapping(point, (REAL3){REALC(0.0), REALC(0.0), REALC(1.0)}, objectData, mat, 0, 0);
+			texturePoint += (REAL2){REALC(0.5), REALC(0.5)};
 			if (isfinite(texturePoint.x) && isfinite(texturePoint.y))
 			{
 				bump = (REAL)BicubicInterpolationGrey16(
@@ -99,7 +99,7 @@ REAL DisplacementMap(
 		if (sampled)
 		{
 			distance -= bump * mat->displacementTextureHeight / reduce;
-			if (distance < 0.0) distance = 0.0;
+			if (distance < REALC(0.0)) distance = REALC(0.0);
 		}
 	}
 
@@ -128,7 +128,7 @@ REAL3 FractalizeTexture(REAL3 point, __constant sClInConstants *consts, sClCalcP
 		outF = Fractal(consts, point, calcParams, calcModeCubeOrbitTrap, mat, -1, renderData,
 			sequenceIndex, point, false);
 		pointFractalized = outF.z.xyz;
-		*reduceDisplacement = pow(2.0, outF.iters);
+		*reduceDisplacement = pow(REALC(2.0), outF.iters);
 	}
 
 	return pointFractalized;

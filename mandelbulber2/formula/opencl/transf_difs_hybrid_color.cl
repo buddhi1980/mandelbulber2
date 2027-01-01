@@ -18,7 +18,7 @@ REAL4 TransfDIFSHybridColorIteration(REAL4 z, __global sFractalCl *fractal, sExt
 	if (aux->i >= fractal->transformCommon.startIterations
 			&& aux->i < fractal->transformCommon.stopIterations)
 	{
-		REAL colorAdd = 0.0;
+		REAL colorAdd = REALC(0.0);
 		if (fractal->foldColor.auxColorEnabledFalse)
 		{
 			colorAdd += fractal->foldColor.difs0000.x * fabs(z.x * z.y);

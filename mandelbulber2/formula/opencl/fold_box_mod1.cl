@@ -16,12 +16,12 @@
 
 REAL4 FoldBoxMod1Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
-	REAL colorAdd = 0.0;
+	REAL colorAdd = REALC(0.0);
 	if (aux->i >= fractal->transformCommon.startIterations
 			&& aux->i < fractal->transformCommon.stopIterations)
 	{
-		REAL4 tempA = (REAL4){0.0, 0.0, 0.0, 0.0};
-		REAL4 tempB = (REAL4){0.0, 0.0, 0.0, 0.0};
+		REAL4 tempA = (REAL4){REALC(0.0), REALC(0.0), REALC(0.0), REALC(0.0)};
+		REAL4 tempB = (REAL4){REALC(0.0), REALC(0.0), REALC(0.0), REALC(0.0)};
 
 		REAL4 oldZ = z;
 		if (fractal->transformCommon.functionEnabledx)
@@ -97,7 +97,7 @@ REAL4 FoldBoxMod1Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 	{
 		REAL useScale = aux->actualScaleA + fractal->mandelbox.scale;
 		z *= useScale;
-		aux->DE = aux->DE * fabs(useScale) + 1.0;
+		aux->DE = aux->DE * fabs(useScale) + REALC(1.0);
 
 		// update actualScale for next iteration
 		REAL vary = fractal->transformCommon.scaleVary0
@@ -110,7 +110,7 @@ REAL4 FoldBoxMod1Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 	else
 	{
 		z *= fractal->mandelbox.scale;
-		aux->DE = aux->DE * fabs(fractal->mandelbox.scale) + 1.0;
+		aux->DE = aux->DE * fabs(fractal->mandelbox.scale) + REALC(1.0);
 	}
 	if (fractal->mandelbox.mainRotationEnabled && aux->i >= fractal->transformCommon.startIterationsC
 			&& aux->i < fractal->transformCommon.stopIterationsC)

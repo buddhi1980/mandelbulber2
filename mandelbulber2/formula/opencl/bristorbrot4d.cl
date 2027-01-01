@@ -17,11 +17,11 @@
 
 REAL4 Bristorbrot4dIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
-	aux->DE = aux->DE * 2.0 * aux->r;
+	aux->DE = aux->DE * REALC(2.0) * aux->r;
 	REAL newx = z.x * z.x - z.y * z.y - z.z * z.z - z.w * z.w;
-	REAL newy = z.y * (2.0 * z.x - z.z - z.w);
-	REAL newz = z.z * (2.0 * z.x + z.y - z.w);
-	REAL neww = z.w * (2.0 * z.x + z.y + z.z);
+	REAL newy = z.y * (REALC(2.0) * z.x - z.z - z.w);
+	REAL newz = z.z * (REALC(2.0) * z.x + z.y - z.w);
+	REAL neww = z.w * (REALC(2.0) * z.x + z.y + z.z);
 	z.x = newx;
 	z.y = newy;
 	z.z = newz;

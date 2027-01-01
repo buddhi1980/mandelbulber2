@@ -39,7 +39,7 @@ REAL3 CalculateBeam(__global sLightCl *light, REAL3 point1, REAL3 point2, int *r
 	if (light->type == lightBeam)
 	{
 		REAL3 direction = point2 - point1;
-		return point1 + direction * Random(10000, randomSeed) / 10000.0;
+		return point1 + direction * Random(10000, randomSeed) / REALC(10000.0);
 	}
 	else
 	{
@@ -80,26 +80,26 @@ REAL LightDecay(REAL dist, enumLightDecayFunctionCl decayFunction)
 REAL CalculateLightCone(__global sLightCl *light, sRenderData *renderData, REAL3 point,
 	REAL3 lightVector, REAL3 *outColor)
 {
-	REAL3 color = 1.0;
-	REAL intensity = 1.0;
+	REAL3 color = REALC(1.0);
+	REAL intensity = REALC(1.0);
 
 	if (light->type == lightConical)
 	{
 #ifdef LIGHT_CONICAL
-		if (dot(point - light->position, light->lightDirection) > 0.0)
+		if (dot(point - light->position, light->lightDirection) > REALC(0.0))
 		{
-			intensity = 0.0;
+			intensity = REALC(0.0);
 		}
 		else
 		{
-			REAL tipSize = light->size * 0.5;
+			REAL tipSize = light->size * REALC(0.5);
 			REAL distanceToAxis = length(cross(point - light->position, light->lightDirection));
 			REAL cone = length(point - light->position);
 			REAL cone1 = cone * light->coneRatio;
 			REAL cone2 = cone * light->coneSoftRatio;
 			if (distanceToAxis < tipSize + cone1)
 			{
-				intensity = 1.0;
+				intensity = REALC(1.0);
 			}
 			else if (distanceToAxis < tipSize + cone2)
 			{
@@ -107,7 +107,7 @@ REAL CalculateLightCone(__global sLightCl *light, sRenderData *renderData, REAL3
 			}
 			else
 			{
-				intensity = 0.0;
+				intensity = REALC(0.0);
 			}
 
 			intensity = intensity * (tipSize * tipSize) / ((tipSize + cone1) * (tipSize + cone1));
@@ -120,17 +120,17 @@ REAL CalculateLightCone(__global sLightCl *light, sRenderData *renderData, REAL3
 		if (light->colorTextureIndex >= 0)
 		{
 			REAL axiality = dot(lightVector, light->lightDirection);
-			if (axiality > 0.0 && light->projectionHorizontalRatio > 0.0
-					&& light->projectionVerticalRatio > 0.0)
+			if (axiality > REALC(0.0) && light->projectionHorizontalRatio > REALC(0.0)
+					&& light->projectionVerticalRatio > REALC(0.0))
 			{
 				REAL texX =
 					dot(light->lightRightVector, lightVector) / light->projectionHorizontalRatio / axiality
-					+ 0.5;
+					+ REALC(0.5);
 				REAL texY =
 					dot(light->lightTopVector, lightVector) / light->projectionVerticalRatio / axiality
-					+ 0.5;
+					+ REALC(0.5);
 
-				if (light->repeatTexture || (texX > 0.0 && texX < 1.0 && texY > 0.0 && texY < 1.0))
+				if (light->repeatTexture || (texX > REALC(0.0) && texX < REALC(1.0) && texY > REALC(0.0) && texY < REALC(1.0)))
 				{
 					REAL2 texturePoint = (REAL2){texX, texY};
 
@@ -141,18 +141,18 @@ REAL CalculateLightCone(__global sLightCl *light, sRenderData *renderData, REAL3
 						texturePoint.x, texturePoint.y, texture, textureSize.x, textureSize.y));
 
 					color = texOut;
-					intensity = 1.0;
+					intensity = REALC(1.0);
 				}
 				else
 				{
-					color = 0.0;
-					intensity = 0.0;
+					color = REALC(0.0);
+					intensity = REALC(0.0);
 				}
 			}
 			else
 			{
-				color = 0.0;
-				intensity = 0.0;
+				color = REALC(0.0);
+				intensity = REALC(0.0);
 			}
 		}
 #endif // USE_LIGHT_TEXTURE
@@ -167,36 +167,36 @@ REAL3 LightShading(__constant sClInConstants *consts, sRenderData *renderData,
 	__global sLightCl *light, sClGradientsCollection *gradients, REAL3 *outSpecular,
 	REAL3 *outShadow)
 {
-	REAL3 shading = 0.0;
+	REAL3 shading = REALC(0.0);
 
-	REAL dist = 0.0;
+	REAL dist = REALC(0.0);
 
 	REAL3 lightVector = CalculateLightVector(light, input->point, input->delta,
 		consts->params.resolution, consts->params.viewDistanceMax, &dist, &input->randomSeed);
 
-	REAL intensity = 0.0;
+	REAL intensity = REALC(0.0);
 	if (light->type == lightDirectional)
 	{
 		intensity = light->intensity;
 	}
 	else if (light->type == lightConical)
 	{
-		intensity = 10.0 * light->intensity;
+		intensity = REALC(10.0) * light->intensity;
 	}
 	else
 	{
-		intensity = 100.0 * light->intensity / LightDecay(dist, light->decayFunction) / 6.0;
+		intensity = REALC(100.0) * light->intensity / LightDecay(dist, light->decayFunction) / REALC(6.0);
 	}
 
 	REAL3 textureColor;
 	intensity *= CalculateLightCone(light, renderData, input->point, lightVector, &textureColor);
 
 	REAL shade = dot(input->normal, lightVector);
-	if (shade < 0.0) shade = 0.0;
-	shade = 1.0 - input->material->shading + shade * input->material->shading;
+	if (shade < REALC(0.0)) shade = REALC(0.0);
+	shade = REALC(1.0) - input->material->shading + shade * input->material->shading;
 
 	shade = shade * intensity;
-	if (shade > 500.0) shade = 500.0;
+	if (shade > REALC(500.0)) shade = REALC(500.0);
 
 	// specular
 	REAL3 specular =
@@ -213,11 +213,11 @@ REAL3 LightShading(__constant sClInConstants *consts, sRenderData *renderData,
 
 	// calculate shadow
 
-	REAL3 auxShadow = 1.0;
+	REAL3 auxShadow = REALC(1.0);
 #ifdef SHADOWS
 	if (light->castShadows)
 	{
-		if (shade > 0.001 || specularMax > 0.001)
+		if (shade > REALC(0.001) || specularMax > REALC(0.001))
 		{
 			auxShadow =
 				AuxShadow(consts, renderData, input, light, dist, lightVector, calcParam, light->intensity);
@@ -225,8 +225,8 @@ REAL3 LightShading(__constant sClInConstants *consts, sRenderData *renderData,
 		}
 		else
 		{
-			auxShadow = 0.0;
-			specular = 0.0;
+			auxShadow = REALC(0.0);
+			specular = REALC(0.0);
 		}
 	}
 #endif // SHADOWS

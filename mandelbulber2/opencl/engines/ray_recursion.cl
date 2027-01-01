@@ -106,7 +106,7 @@ typedef struct
 #if defined(USE_REFRACTION) || defined(USE_REFLECTANCE)
 REAL3 ReflectionVector(const REAL3 normal, const REAL3 incident)
 {
-	return incident - normal * dot(incident, normal) * 2.0;
+	return incident - normal * dot(incident, normal) * REALC(2.0);
 }
 #endif
 
@@ -154,13 +154,13 @@ void RayMarching(sRayMarchingIn in, sRayMarchingOut *out, __constant sClInConsta
 	calcParam.N = consts->params.N;
 	calcParam.normalCalculationMode = false;
 	calcParam.iterThreshMode = consts->params.iterThreshMode;
-	REAL distThresh = 1e-6;
+	REAL distThresh = REAL_EPS;
 
 	formulaOut outF;
-	REAL step = 0.0;
+	REAL step = REALC(0.0);
 
-	REAL searchAccuracy = 0.001 * consts->params.detailLevel;
-	REAL searchLimit = 1.0 - searchAccuracy;
+	REAL searchAccuracy = REALC(0.001) * consts->params.detailLevel;
+	REAL searchLimit = REALC(1.0) - searchAccuracy;
 
 	// Identification of the hit object. Initialize it as "nothing resolved yet", so a ray
 	// that never reaches the sampling loop (minScan >= maxScan) cannot leave uninitialized
@@ -197,14 +197,14 @@ void RayMarching(sRayMarchingIn in, sRayMarchingOut *out, __constant sClInConsta
 			out->transformedPoint = outF.transformedPoint;
 			out->hasTransformedPoint = outF.hasTransformedPoint;
 		}
-		out->detailLevelMultiplier = 1.0;
+		out->detailLevelMultiplier = REALC(1.0);
 		if (outF.objectId >= 0 && outF.objectId < renderData->numberOfObjects)
 		{
 			out->detailLevelMultiplier = renderData->objectsData[outF.objectId].detailLevelMultiplier;
 		}
 
 		// Apply per-object detailLevelMultiplier to distThresh dynamically
-		if (out->detailLevelMultiplier > 0.0)
+		if (out->detailLevelMultiplier > REALC(0.0))
 		{
 			distThresh *= out->detailLevelMultiplier;
 		}
@@ -212,8 +212,8 @@ void RayMarching(sRayMarchingIn in, sRayMarchingOut *out, __constant sClInConsta
 #ifdef USE_REFRACTION
 		if (in.invertMode)
 		{
-			distance = distThresh * 1.99 - distance;
-			if (distance < 0.0) distance = 0.0;
+			distance = distThresh * REALC(1.99) - distance;
+			if (distance < REALC(0.0)) distance = REALC(0.0);
 		}
 #endif
 
@@ -223,21 +223,21 @@ void RayMarching(sRayMarchingIn in, sRayMarchingOut *out, __constant sClInConsta
 			// a hit far below the threshold means a bad distance estimation
 			rmStats->hit = true;
 			rmStats->hitIters = (uint)outF.iters;
-			if (distance < 0.1 * distThresh) rmStats->missedDE = true;
+			if (distance < REALC(0.1) * distThresh) rmStats->missedDE = true;
 			found = true;
 			break;
 		}
 
 #ifdef INTERIOR_MODE
-		step = (distance - 0.8 * distThresh) * consts->params.DEFactor;
+		step = (distance - REALC(0.8) * distThresh) * consts->params.DEFactor;
 #else
-		step = (distance - 0.5 * distThresh) * consts->params.DEFactor;
+		step = (distance - REALC(0.5) * distThresh) * consts->params.DEFactor;
 #endif
 
 #ifdef MONTE_CARLO
-		step *= (1.0 - Random(1000, randomSeed) / 5000.0);
+		step *= (REALC(1.0) - Random(1000, randomSeed) / REALC(5000.0));
 #else
-		step *= (1.0 - Random(1000, randomSeed) / 10000.0);
+		step *= (REALC(1.0) - Random(1000, randomSeed) / REALC(10000.0));
 #endif
 
 #ifdef ADVANCED_QUALITY
@@ -256,7 +256,7 @@ void RayMarching(sRayMarchingIn in, sRayMarchingOut *out, __constant sClInConsta
 	// final binary searching
 	if (found)
 	{
-		step *= 0.5;
+		step *= REALC(0.5);
 		for (int i = 0; i < 30; i++)
 		{
 			bsIterations++;
@@ -297,12 +297,12 @@ void RayMarching(sRayMarchingIn in, sRayMarchingOut *out, __constant sClInConsta
 			// #ifdef USE_REFRACTION
 			if (in.invertMode)
 			{
-				distance = distThresh * 1.99 - distance;
-				if (distance < 0.0) distance = 0.0;
+				distance = distThresh * REALC(1.99) - distance;
+				if (distance < REALC(0.0)) distance = REALC(0.0);
 			}
 			// #endif
 
-			step *= 0.5;
+			step *= REALC(0.5);
 		}
 	}
 
@@ -332,13 +332,13 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 		rayStack[i].rayBranch = rayBranchReflection;
 
 #ifdef USE_REFLECTANCE
-		rayStack[i].reflectShader = 0.0;
+		rayStack[i].reflectShader = REALC(0.0);
 #endif
 #ifdef USE_REFRACTION
-		rayStack[i].transparentShader = 0.0;
+		rayStack[i].transparentShader = REALC(0.0);
 #endif
-		rayStack[i].in.objectColour = 0.0;
-		rayStack[i].in.resultShader = 0.0;
+		rayStack[i].in.objectColour = REALC(0.0);
+		rayStack[i].in.resultShader = REALC(0.0);
 	}
 
 	do
@@ -485,7 +485,7 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 				shaderInputData.normal = normal;
 
 #ifdef USE_ROUGH_SURFACE
-				REAL roughnessGradient = 1.0;
+				REAL roughnessGradient = REALC(1.0);
 
 #ifdef USE_ROUGHNESS_GRADIENT
 				if (shaderInputData.material->useColorsFromPalette
@@ -497,7 +497,7 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 				}
 #endif // USE_ROUGHNESS_GRADIENT
 
-				REAL roughnesTexture = 1.0;
+				REAL roughnesTexture = REALC(1.0);
 #ifdef USE_TEXTURES
 #ifdef USE_ROUGHNESS_TEXTURE
 				roughnesTexture = RoughnessTexture(&shaderInputData, renderData, objectData,
@@ -511,12 +511,12 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 					// every axis is calculated twice because of simple Random() function (increase
 					// randomness)
 					REAL totalRoughness = roughnesTexture * roughnessGradient * roughness;
-					normal.x += totalRoughness * (Random(20000, randomSeed) / 10000.0 - 1.0);
-					normal.x += totalRoughness * (Random(20000, randomSeed) / 10000.0 - 1.0);
-					normal.y += totalRoughness * (Random(20000, randomSeed) / 10000.0 - 1.0);
-					normal.y += totalRoughness * (Random(20000, randomSeed) / 10000.0 - 1.0);
-					normal.z += totalRoughness * (Random(20000, randomSeed) / 10000.0 - 1.0);
-					normal.z += totalRoughness * (Random(20000, randomSeed) / 10000.0 - 1.0);
+					normal.x += totalRoughness * (Random(20000, randomSeed) / REALC(10000.0) - REALC(1.0));
+					normal.x += totalRoughness * (Random(20000, randomSeed) / REALC(10000.0) - REALC(1.0));
+					normal.y += totalRoughness * (Random(20000, randomSeed) / REALC(10000.0) - REALC(1.0));
+					normal.y += totalRoughness * (Random(20000, randomSeed) / REALC(10000.0) - REALC(1.0));
+					normal.z += totalRoughness * (Random(20000, randomSeed) / REALC(10000.0) - REALC(1.0));
+					normal.z += totalRoughness * (Random(20000, randomSeed) / REALC(10000.0) - REALC(1.0));
 					shaderInputData.normal = normal = normalize(normal);
 				}
 #endif // USE_ROUGH_SURFACE
@@ -527,7 +527,7 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 					REAL3 normalMapResult = NormalMapShader(&shaderInputData, renderData, objectData,
 						shaderInputData.material->normalMapTextureIndex);
 					REAL normalMapLength = length(normalMapResult);
-					bool valid = normalMapLength > 1e-5 && normalMapLength < 1e5;
+					bool valid = normalMapLength > REALC(1e-5) && normalMapLength < REALC(1e5);
 
 					if (valid)
 					{
@@ -545,21 +545,21 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 				REAL n1, n2;
 
 #ifdef CHROMATIC_ABERRATION
-				REAL aberrationStrength = consts->params.DOFMonteCarloCADispersionGain * 0.01;
-				REAL hueEffect = 1.0 - aberrationStrength + aberrationStrength * renderData->hue / 180.0;
+				REAL aberrationStrength = consts->params.DOFMonteCarloCADispersionGain * REALC(0.01);
+				REAL hueEffect = REALC(1.0) - aberrationStrength + aberrationStrength * renderData->hue / REALC(180.0);
 #else
-				REAL hueEffect = 1.0;
+				REAL hueEffect = REALC(1.0);
 #endif
 
 				if (rayStack[rayIndex].in.calcInside) // if trace is inside the object
 				{
 					n1 = shaderInputData.material->transparencyIndexOfRefraction
 							 / hueEffect; // reverse refractive indices
-					n2 = 1.0;
+					n2 = REALC(1.0);
 				}
 				else
 				{
-					n1 = 1.0;
+					n1 = REALC(1.0);
 					n2 = shaderInputData.material->transparencyIndexOfRefraction / hueEffect;
 				}
 
@@ -574,7 +574,7 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 
 #ifdef USE_REFLECTANCE
 						// calculate reflection
-						if (reflect > 0.0)
+						if (reflect > REALC(0.0))
 						{
 							rayIndex++; // increase recursion level
 
@@ -590,7 +590,7 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 							rayMarchingIn.binaryEnable = true;
 							rayMarchingIn.direction = newDirection;
 							rayMarchingIn.maxScan = consts->params.viewDistanceMax;
-							rayMarchingIn.minScan = 0.0;
+							rayMarchingIn.minScan = REALC(0.0);
 							rayMarchingIn.start = newPoint;
 							rayMarchingIn.invertMode = false;
 							recursionIn.rayMarchingIn = rayMarchingIn;
@@ -615,7 +615,7 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 
 #ifdef USE_REFRACTION
 						// calculate refraction (transparency)
-						if (transparent > 0.0)
+						if (transparent > REALC(0.0))
 						{
 							rayIndex++; // increase recursion level
 
@@ -629,17 +629,17 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 							// move starting point a little
 							REAL3 newPoint = point
 																+ rayStack[rayIndex - 1].in.rayMarchingIn.direction
-																		* shaderInputData.distThresh * 1.0;
+																		* shaderInputData.distThresh * REALC(1.0);
 
 							// if is total internal reflection the use reflection instead of refraction
 							bool internalReflection = false;
-							if (length(newDirection) == 0.0)
+							if (length(newDirection) == REALC(0.0))
 							{
 								newDirection =
 									ReflectionVector(normal, rayStack[rayIndex - 1].in.rayMarchingIn.direction);
 								newPoint = point
 													 + rayStack[rayIndex - 1].in.rayMarchingIn.direction
-															 * shaderInputData.distThresh * 1.0;
+															 * shaderInputData.distThresh * REALC(1.0);
 								internalReflection = true;
 							}
 
@@ -647,7 +647,7 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 							rayMarchingIn.binaryEnable = true;
 							rayMarchingIn.direction = newDirection;
 							rayMarchingIn.maxScan = consts->params.viewDistanceMax;
-							rayMarchingIn.minScan = 0.0;
+							rayMarchingIn.minScan = REALC(0.0);
 							rayMarchingIn.start = newPoint;
 							rayMarchingIn.invertMode =
 								!rayStack[rayIndex - 1].in.calcInside || internalReflection;
@@ -692,9 +692,9 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 			sRayRecursionOut recursionOut;
 
 			recursionOut = rayStack[rayIndex].out;
-			recursionOut.specular = 0.0;
-			recursionOut.outShadow = 0.0;
-			recursionOut.outAmbientOcclusion = 0.0;
+			recursionOut.specular = REALC(0.0);
+			recursionOut.outShadow = REALC(0.0);
+			recursionOut.outAmbientOcclusion = REALC(0.0);
 
 			sRayMarchingOut rayMarchingOut = recursionOut.rayMarchingOut;
 
@@ -804,7 +804,7 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 #ifdef USE_REFRACTION
 			REAL4 transparentColor = (REAL4){shaderInputData.material->transparencyInteriorColor.s0,
 				shaderInputData.material->transparencyInteriorColor.s1,
-				shaderInputData.material->transparencyInteriorColor.s2, 0.0};
+				shaderInputData.material->transparencyInteriorColor.s2, REALC(0.0)};
 			resultShader = transparentColor;
 #endif
 
@@ -824,37 +824,37 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 #ifdef USE_COLOR_TEXTURE
 				shaderInputData.texColor = TO_CL_FLOAT3(
 					TextureShader(consts, &calcParam, &shaderInputData, renderData, objectData,
-						shaderInputData.material->colorTextureIndex, 1.0));
+						shaderInputData.material->colorTextureIndex, REALC(1.0)));
 #endif
 
 #ifdef USE_DIFFUSION_TEXTURE
 				shaderInputData.texDiffuse = TO_CL_FLOAT3(
 					TextureShader(consts, &calcParam, &shaderInputData, renderData, objectData,
-						shaderInputData.material->diffusionTextureIndex, 1.0));
+						shaderInputData.material->diffusionTextureIndex, REALC(1.0)));
 #endif
 
 #ifdef USE_LUMINOSITY_TEXTURE
 				shaderInputData.texLuminosity = TO_CL_FLOAT3(
 					TextureShader(consts, &calcParam, &shaderInputData, renderData, objectData,
-						shaderInputData.material->luminosityTextureIndex, 0.0));
+						shaderInputData.material->luminosityTextureIndex, REALC(0.0)));
 #endif
 
 #ifdef USE_REFLECTANCE_TEXTURE
 				shaderInputData.texReflectance = TO_CL_FLOAT3(
 					TextureShader(consts, &calcParam, &shaderInputData, renderData, objectData,
-						shaderInputData.material->reflectanceTextureIndex, 1.0));
+						shaderInputData.material->reflectanceTextureIndex, REALC(1.0)));
 #endif
 
 #ifdef USE_TRANSPARENCY_TEXTURE
 				shaderInputData.texTransparency = TO_CL_FLOAT3(
 					TextureShader(consts, &calcParam, &shaderInputData, renderData, objectData,
-						shaderInputData.material->transparencyTextureIndex, 1.0));
+						shaderInputData.material->transparencyTextureIndex, REALC(1.0)));
 #endif
 
 #ifdef USE_TRANSPARENCY_ALPHA_TEXTURE
 				shaderInputData.texTransparencyAlpha = TO_CL_FLOAT3(
 					TextureShader(consts, &calcParam, &shaderInputData, renderData, objectData,
-						shaderInputData.material->transparencyAlphaTextureIndex, 1.0));
+						shaderInputData.material->transparencyAlphaTextureIndex, REALC(1.0)));
 #endif
 #endif
 
@@ -867,9 +867,9 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 
 				sClGradientsCollection gradients;
 
-				specular = 0.0;
-				REAL alpha = 1.0;
-				REAL3 outLuminosityEmissive = 0.0;
+				specular = REALC(0.0);
+				REAL alpha = REALC(1.0);
+				REAL3 outLuminosityEmissive = REALC(0.0);
 				objectShader =
 					ObjectShader(consts, renderData, &shaderInputData, &calcParam, &objectColour, &specular,
 						&iridescence, &recursionOut.outShadow, &recursionOut.outAmbientOcclusion,
@@ -892,30 +892,30 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 				{
 					n1 =
 						shaderInputData.material->transparencyIndexOfRefraction; // reverse refractive indices
-					n2 = 1.0;
+					n2 = REALC(1.0);
 				}
 				else
 				{
-					n1 = 1.0;
+					n1 = REALC(1.0);
 					n2 = shaderInputData.material->transparencyIndexOfRefraction;
 				}
 
-				REAL reflectance = 1.0;
-				REAL reflectanceN = 1.0; // TODO to check if 1.0 is correct value
+				REAL reflectance = REALC(1.0);
+				REAL reflectanceN = REALC(1.0); // TODO to check if 1.0 is correct value
 
 				if (shaderInputData.material->fresnelReflectance)
 				{
 					reflectance = Reflectance(
 						shaderInputData.normal, rayStack[rayIndex].in.rayMarchingIn.direction, n1, n2);
-					if (reflectance < 0.0) reflectance = 0.0;
-					if (reflectance > 1.0) reflectance = 1.0;
-					reflectanceN = 1.0 - reflectance;
+					if (reflectance < REALC(0.0)) reflectance = REALC(0.0);
+					if (reflectance > REALC(1.0)) reflectance = REALC(1.0);
+					reflectanceN = REALC(1.0) - reflectance;
 				}
 
 				if (rayIndex == renderData->reflectionsMax)
 				{
-					reflectance = 0.0;
-					reflectanceN = 1.0;
+					reflectance = REALC(0.0);
+					reflectanceN = REALC(1.0);
 				}
 #endif
 
@@ -928,18 +928,18 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 						&& shaderInputData.material->transparencyGradientEnable
 						&& !shaderInputData.material->perlinNoiseTransparencyColorEnable)
 					transparentShader *= (REAL4){
-						gradients.transparency.s0, gradients.transparency.s1, gradients.transparency.s2, 1.0};
+						gradients.transparency.s0, gradients.transparency.s1, gradients.transparency.s2, REALC(1.0)};
 				else
 #endif // USE_TRANSPARENCY_GRADIENT
 					transparentShader *= (REAL4){shaderInputData.material->transparencyColor.s0,
 						shaderInputData.material->transparencyColor.s1,
-						shaderInputData.material->transparencyColor.s2, 1.0};
+						shaderInputData.material->transparencyColor.s2, REALC(1.0)};
 
 #ifdef USE_TRANSPARENCY_TEXTURE
 				if (shaderInputData.material->useTransparencyTexture)
 				{
 					REAL texTransInt = shaderInputData.material->transparencyTextureIntensity;
-					REAL texTransIntN = 1.0 - shaderInputData.material->transparencyTextureIntensity;
+					REAL texTransIntN = REALC(1.0) - shaderInputData.material->transparencyTextureIntensity;
 					REAL3 texTransparencyIntens = TO_REAL3(shaderInputData.texTransparency) * texTransInt
 													 + texTransIntN;
 					transparentShader *= (REAL4){texTransparencyIntens.s0, texTransparencyIntens.s1,
@@ -967,7 +967,7 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 
 #ifdef USE_DIFFUSION_TEXTURE
 					REAL diffusionIntensity = shaderInputData.material->diffusionTextureIntensity;
-					REAL diffusionIntensityN = 1.0 - diffusionIntensity;
+					REAL diffusionIntensityN = REALC(1.0) - diffusionIntensity;
 
 					reflectDiffused = reflect * shaderInputData.texDiffuse * diffusionIntensity
 														+ reflect * diffusionIntensityN;
@@ -985,7 +985,7 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 #ifdef USE_REFLECTANCE
 					REAL3 reflectDiffused = reflect;
 #else
-					REAL3 reflectDiffused = 0.0;
+					REAL3 reflectDiffused = REALC(0.0);
 #endif // USE_REFLECTANCE
 #endif // USE_DIFFUSION_TEXTURE
 
@@ -1005,7 +1005,7 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 					if (shaderInputData.material->useTransparencyAlphaTexture)
 					{
 						transparent = transparent
-													* (1.0
+													* (REALC(1.0)
 														 - shaderInputData.texTransparencyAlpha.s0
 																 * shaderInputData.material->transparencyAlphaTextureIntensity);
 					}
@@ -1017,16 +1017,16 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 							&& shaderInputData.material->perlinNoiseTransparencyAlphaEnable)
 					{
 						REAL alpha = (shaderInputData.material->perlinNoiseTransparencyAlphaInvert)
-														? 1.0 - shaderInputData.perlinNoise
+														? REALC(1.0) - shaderInputData.perlinNoise
 														: shaderInputData.perlinNoise;
 						alpha = clamp(
-							alpha * shaderInputData.material->perlinNoiseTransparencyAlphaIntensity, 0.0, 1.0);
-						transparent = transparent * (1.0 - alpha);
+							alpha * shaderInputData.material->perlinNoiseTransparencyAlphaIntensity, REALC(0.0), REALC(1.0));
+						transparent = transparent * (REALC(1.0) - alpha);
 					}
 #endif
 
 					resultShader = transparentShader * transparent * reflectanceN
-												 + (1.0 - transparent * reflectanceN) * resultShader;
+												 + (REALC(1.0) - transparent * reflectanceN) * resultShader;
 #endif // USE_REFRACTION
 
 #ifdef USE_REFLECTANCE
@@ -1034,7 +1034,7 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 					if (shaderInputData.material->useReflectanceTexture)
 					{
 						REAL texReflInt = shaderInputData.material->reflectanceTextureIntensity;
-						REAL texReflIntN = 1.0 - shaderInputData.material->reflectanceTextureIntensity;
+						REAL texReflIntN = REALC(1.0) - shaderInputData.material->reflectanceTextureIntensity;
 						reflectDiffused *=
 							TO_REAL3(shaderInputData.texReflectance) * texReflInt + texReflIntN;
 					}
@@ -1050,16 +1050,16 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 #endif // USE_PERLIN_NOISE
 
 					REAL reflectDiffusedAvg =
-						(reflectDiffused.s0 + reflectDiffused.s1 + reflectDiffused.s2) / 3.0;
+						(reflectDiffused.s0 + reflectDiffused.s1 + reflectDiffused.s2) / REALC(3.0);
 
 					REAL4 reflectDiffused4 =
-						(REAL4){reflectDiffused.s0, reflectDiffused.s1, reflectDiffused.s2, 1.0};
+						(REAL4){reflectDiffused.s0, reflectDiffused.s1, reflectDiffused.s2, REALC(1.0)};
 					resultShader = reflectShader * reflectDiffused4 * reflectance
-												 + (1.0 - reflectDiffusedAvg * reflectance) * resultShader;
+												 + (REALC(1.0) - reflectDiffusedAvg * reflectance) * resultShader;
 #endif // USE_REFLECTANCE
 				}
 #endif // USE_REFRACTION || USE_REFLECTANCE
-				resultShader = max(resultShader, 0.0);
+				resultShader = max(resultShader, REALC(0.0));
 				resultShader.w = alpha;
 			}
 			else
@@ -1067,17 +1067,17 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 				backgroundShader =
 					BackgroundShader(consts, renderData, image2dBackground, &shaderInputData);
 				resultShader.xyz = backgroundShader;
-				resultShader.w = 0.0;
-				rayMarchingOut.depth = 1e20;
+				resultShader.w = REALC(0.0);
+				rayMarchingOut.depth = REALC(1e20);
 				// same as the CPU engine: the background normal points back to the camera
 				shaderInputData.normal =
-					Matrix33MulFloat3(renderData->mRot, (REAL3){0.0, -1.0, 0.0});
-				recursionOut.outShadow = 1.0;
-				recursionOut.outAmbientOcclusion = 1.0;
-				recursionOut.outGlobalIllumination = 0.0;
+					Matrix33MulFloat3(renderData->mRot, (REAL3){REALC(0.0), -REALC(1.0), REALC(0.0)});
+				recursionOut.outShadow = REALC(1.0);
+				recursionOut.outAmbientOcclusion = REALC(1.0);
+				recursionOut.outGlobalIllumination = REALC(0.0);
 			}
 
-			REAL opacityOut = 0.0;
+			REAL opacityOut = REALC(0.0);
 
 #ifdef USE_REFRACTION
 
@@ -1088,11 +1088,11 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 
 				REAL delta = CalcDistThresh(shaderInputData.point, consts);
 				REAL depth = min(rayMarchingOut.depth, consts->params.viewDistanceMax);
-				REAL startStep = min(max(depth / 10.0, delta), delta * 100);
+				REAL startStep = min(max(depth / REALC(10.0), delta), delta * 100);
 				REAL endStep = shaderInputData.material->transparencyOfInterior * delta;
 				REAL step = startStep;
 
-				REAL scan = 0.0;
+				REAL scan = REALC(0.0);
 
 				for (int i = 0; i < MAX_RAYMARCHING; i++)
 				{
@@ -1100,11 +1100,11 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 
 					REAL4 transparentColor = (REAL4){shaderInputData.material->transparencyInteriorColor.s0,
 						shaderInputData.material->transparencyInteriorColor.s1,
-						shaderInputData.material->transparencyInteriorColor.s2, 0.0};
+						shaderInputData.material->transparencyInteriorColor.s2, REALC(0.0)};
 
 					REAL3 insidePoint = shaderInputData.point - shaderInputData.viewVector * scan;
 					input2.point = insidePoint;
-					REAL opacityGradient = 1.0;
+					REAL opacityGradient = REALC(1.0);
 
 #ifdef USE_INNER_COLORING
 					if (shaderInputData.material->insideColoringEnable)
@@ -1126,22 +1126,22 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 					if (shaderInputData.material->useTransparencyTexture)
 					{
 						REAL3 tex = TextureShader(consts, &calcParam, &input2, renderData, objectData,
-							shaderInputData.material->transparencyTextureIndex, 1.0);
-						REAL intensN = 1.0 - shaderInputData.material->transparencyTextureIntensityVol;
+							shaderInputData.material->transparencyTextureIndex, REALC(1.0));
+						REAL intensN = REALC(1.0) - shaderInputData.material->transparencyTextureIntensityVol;
 						transparentColor.xyz *=
 							tex * shaderInputData.material->transparencyTextureIntensityVol + intensN;
 					}
 #endif
 
-					REAL texOpacity = 0.0;
+					REAL texOpacity = REALC(0.0);
 #ifdef USE_TRANSPARENCY_ALPHA_TEXTURE
 					if (shaderInputData.material->useTransparencyAlphaTexture)
 					{
 						REAL3 tex = TextureShader(consts, &calcParam, &input2, renderData, objectData,
-							shaderInputData.material->transparencyAlphaTextureIndex, 1.0);
+							shaderInputData.material->transparencyAlphaTextureIndex, REALC(1.0));
 						texOpacity =
-							(1.0 - tex.s0) * shaderInputData.material->transparencyAlphaTextureIntensityVol
-							+ 1e-6;
+							(REALC(1.0) - tex.s0) * shaderInputData.material->transparencyAlphaTextureIntensityVol
+							+ REAL_EPS;
 					}
 #endif
 
@@ -1161,7 +1161,7 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 #endif // USE_PERLIN_NOISE
 
 					REAL opacityCollected =
-						shaderInputData.material->transparencyOfInterior * opacityGradient * (1.0 - texOpacity)
+						shaderInputData.material->transparencyOfInterior * opacityGradient * (REALC(1.0) - texOpacity)
 						+ texOpacity;
 
 #if defined(USE_PERLIN_NOISE) && defined(USE_PERLIN_NOISE_TRANSPARENCY_ALPHA)
@@ -1169,20 +1169,20 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 							&& shaderInputData.material->perlinNoiseTransparencyAlphaEnable)
 					{
 						REAL alpha = (shaderInputData.material->perlinNoiseTransparencyColorInvert)
-														? 1.0 - shaderInputData.perlinNoise
+														? REALC(1.0) - shaderInputData.perlinNoise
 														: input2.perlinNoise;
 						alpha =
 							clamp(alpha * shaderInputData.material->perlinNoiseTransparencyAlphaIntensityVol,
-								0.0, 1.0);
-						alpha = 1.0 - alpha;
-						opacityCollected = opacityCollected * (1.0 - alpha) + alpha + 1e-6;
+								REALC(0.0), REALC(1.0));
+						alpha = REALC(1.0) - alpha;
+						opacityCollected = opacityCollected * (REALC(1.0) - alpha) + alpha + REAL_EPS;
 					}
 #endif
 
-					REAL opacity = (-1.0 + 1.0 / opacityCollected) * step;
-					if (opacity > 1.0) opacity = 1.0;
+					REAL opacity = (-REALC(1.0) + REALC(1.0) / opacityCollected) * step;
+					if (opacity > REALC(1.0)) opacity = REALC(1.0);
 
-					REAL4 lightColor = 0.0;
+					REAL4 lightColor = REALC(0.0);
 
 #ifdef USE_SUBSURFACE_SCATTERING
 					if (shaderInputData.material->subsurfaceScattering)
@@ -1195,28 +1195,28 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 							__global sLightCl *light = &renderData->lights[i];
 							if (light->enabled)
 							{
-								REAL distanceLight = 0.0;
+								REAL distanceLight = REALC(0.0);
 
 								REAL3 lightVectorTemp =
 									CalculateLightVector(light, input2.point, input2.delta, consts->params.resolution,
 										consts->params.viewDistanceMax, &distanceLight, &input2.randomSeed);
 
-								REAL intensity = 0.0;
+								REAL intensity = REALC(0.0);
 								if (light->type == lightDirectional)
 									intensity = light->intensity;
 								else if (light->type == lightConical)
-									intensity = 10.0 * light->intensity;
+									intensity = REALC(10.0) * light->intensity;
 								else
-									intensity = 100.0 * light->intensity
-															/ LightDecay(distanceLight, light->decayFunction) / 6.0;
+									intensity = REALC(100.0) * light->intensity
+															/ LightDecay(distanceLight, light->decayFunction) / REALC(6.0);
 
 								REAL3 textureColor;
 								intensity *= CalculateLightCone(
 									light, renderData, input2.point, lightVectorTemp, &textureColor);
 
-								REAL3 lightShadow = 1.0;
+								REAL3 lightShadow = REALC(1.0);
 #ifdef SHADOWS
-								if (consts->params.iterFogShadows && light->castShadows && intensity > 1e-3)
+								if (consts->params.iterFogShadows && light->castShadows && intensity > REALC(1e-3))
 								{
 									calcParam.distThresh = input2.distThresh;
 									calcParam.detailSize = input2.distThresh;
@@ -1233,16 +1233,16 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 					else
 #endif // USE_SUBSURFACE_SCATTERING
 					{
-						lightColor = 1.0;
+						lightColor = REALC(1.0);
 					}
 
-					resultShader = opacity * lightColor * transparentColor + (1.0 - opacity) * resultShader;
+					resultShader = opacity * lightColor * transparentColor + (REALC(1.0) - opacity) * resultShader;
 
 					endStep = opacityCollected * CalcDistThresh(shaderInputData.point, consts);
 
-					step = max((endStep - startStep) * (scan / depth) + startStep, max(depth / 1000.0, 1e-6));
+					step = max((endStep - startStep) * (scan / depth) + startStep, max(depth / REALC(1000.0), REAL_EPS));
 #ifdef MONTE_CARLO
-					step *= (1.0 - Random(1000, &shaderInputData.randomSeed) / 4000.0);
+					step *= (REALC(1.0) - Random(1000, &shaderInputData.randomSeed) / REALC(4000.0));
 #endif
 
 					scan += step;

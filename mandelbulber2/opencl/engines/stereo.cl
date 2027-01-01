@@ -35,7 +35,7 @@
 REAL3 StereoCalcEyePosition(
 	REAL3 camera, REAL3 direction, REAL3 top, REAL distance, int eye, bool swapped)
 {
-	if (swapped) distance *= -1.0;
+	if (swapped) distance *= -REALC(1.0);
 	REAL3 eyePosition;
 	REAL3 sideVector = normalize(cross(direction, top));
 	if (eye == 0)
@@ -52,17 +52,17 @@ REAL3 StereoCalcEyePosition(
 void StereoViewVectorCorrection(REAL correction, const matrix33 *mRot, const matrix33 *mRotInv,
 	int eye, bool swapped, REAL3 *viewVector)
 {
-	if (swapped) correction *= -1.0;
+	if (swapped) correction *= -REALC(1.0);
 	REAL3 viewVectorTemp = *viewVector;
 
 #ifdef PERSP_THREE_POINT
 
 	viewVectorTemp = Matrix33MulFloat3(*mRotInv, viewVectorTemp);
 	REAL rxz2 = viewVectorTemp.x * viewVectorTemp.x + viewVectorTemp.z * viewVectorTemp.z;
-	REAL3 viewVectorCorrection = 0.0;
-	if (rxz2 < 1.0)
+	REAL3 viewVectorCorrection = REALC(0.0);
+	if (rxz2 < REALC(1.0))
 	{
-		viewVectorCorrection.x = correction / 10.0 * sqrt(1.0 - rxz2);
+		viewVectorCorrection.x = correction / REALC(10.0) * sqrt(REALC(1.0) - rxz2);
 	}
 
 	if (eye == 0)
@@ -86,14 +86,14 @@ void StereoViewVectorCorrection(REAL correction, const matrix33 *mRot, const mat
 	if (eye == 0)
 	{
 		viewVectorTemp = RotateAroundVectorByAngle(
-			viewVectorTemp, (REAL3){0.0, 0.0, 1.0}, correction / 10.0 / M_PI_F);
+			viewVectorTemp, (REAL3){REALC(0.0), REALC(0.0), REALC(1.0)}, correction / REALC(10.0) / M_PI_F);
 		viewVectorTemp = Matrix33MulFloat3(*mRot, viewVectorTemp);
 		*viewVector = viewVectorTemp;
 	}
 	else
 	{
 		viewVectorTemp = RotateAroundVectorByAngle(
-			viewVectorTemp, (REAL3){0.0, 0.0, 1.0}, -correction / 10.0 / M_PI_F);
+			viewVectorTemp, (REAL3){REALC(0.0), REALC(0.0), REALC(1.0)}, -correction / REALC(10.0) / M_PI_F);
 		viewVectorTemp = Matrix33MulFloat3(*mRot, viewVectorTemp);
 		*viewVector = viewVectorTemp;
 	}
@@ -105,11 +105,11 @@ REAL2 StereoModifyImagePoint(REAL2 imagePoint)
 	REAL2 newImagePoint = imagePoint;
 
 #ifdef STEREO_LEFTRIGHT
-	newImagePoint.x = fmod((imagePoint.x + 0.5) * 2.0, 1.0) - 0.5;
+	newImagePoint.x = fmod((imagePoint.x + REALC(0.5)) * REALC(2.0), REALC(1.0)) - REALC(0.5);
 	newImagePoint.y = imagePoint.y;
 #endif
 #ifdef STEREO_TOPBOTTOM
-	newImagePoint.y = -(fmod((-imagePoint.y + 0.5) * 2.0, 1.0) - 0.5);
+	newImagePoint.y = -(fmod((-imagePoint.y + REALC(0.5)) * REALC(2.0), REALC(1.0)) - REALC(0.5));
 	newImagePoint.x = imagePoint.x;
 #endif
 
@@ -121,11 +121,11 @@ int StereoWhichEye(REAL2 imagePoint)
 	int eye = 0;
 
 #ifdef STEREO_LEFTRIGHT
-	eye = imagePoint.x >= 0.0 ? 0 : 1;
+	eye = imagePoint.x >= REALC(0.0) ? 0 : 1;
 #endif
 
 #ifdef STEREO_TOPBOTTOM
-	eye = imagePoint.y >= 0.0 ? 0 : 1;
+	eye = imagePoint.y >= REALC(0.0) ? 0 : 1;
 #endif
 
 // eye 1 is the view shown on the left half of a left-right image
@@ -145,11 +145,11 @@ REAL StereoModifyAspectRatio(REAL aspectRatio)
 	REAL newAspectRatio = aspectRatio;
 
 #ifdef STEREO_LEFTRIGHT
-	newAspectRatio = aspectRatio * 0.5;
+	newAspectRatio = aspectRatio * REALC(0.5);
 #endif
 
 #ifdef STEREO_TOPBOTTOM
-	newAspectRatio = aspectRatio * 2.0;
+	newAspectRatio = aspectRatio * REALC(2.0);
 #endif
 
 	return newAspectRatio;

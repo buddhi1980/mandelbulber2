@@ -103,8 +103,8 @@ kernel void fractal3D(__global REAL *outDistance, __global char *inBuff,
 	calcParam.N = consts->params.N;
 	calcParam.normalCalculationMode = false;
 	calcParam.iterThreshMode = consts->params.iterThreshMode;
-	calcParam.distThresh = 1e-6;
-	calcParam.detailSize = 1e-6;
+	calcParam.distThresh = REAL_EPS;
+	calcParam.detailSize = REAL_EPS;
 
 	sRenderData renderData;
 	renderData.material = 0;

@@ -36,7 +36,7 @@
 
 REAL OrbitTrapShapeDistance(REAL4 z4, __constant sClInConstants *consts)
 {
-	REAL dist = 0.0;
+	REAL dist = REALC(0.0);
 	REAL3 z = z4.xyz;
 	REAL3 delta = z - consts->params.common.fakeLightsOrbitTrap;
 
@@ -47,9 +47,9 @@ REAL OrbitTrapShapeDistance(REAL4 z4, __constant sClInConstants *consts)
 #ifdef FAKE_LIGHTS_LINE
 	delta = Matrix33MulFloat3(consts->params.common.mRotFakeLightsRotation, delta);
 	// line length 0 means an infinite line, otherwise a segment centered on the trap point
-	REAL dx = 0.0;
+	REAL dx = REALC(0.0);
 	REAL lineLength = consts->params.common.fakeLightsOrbitTrapLineLength;
-	if (lineLength > 0.0) dx = max(fabs(delta.x) - 0.5 * lineLength, 0.0);
+	if (lineLength > REALC(0.0)) dx = max(fabs(delta.x) - REALC(0.5) * lineLength, REALC(0.0));
 	dist = length((REAL3){dx, delta.y, delta.z});
 #endif
 

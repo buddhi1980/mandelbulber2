@@ -37,32 +37,32 @@ REAL4 BoxFolding(REAL4 z, __constant sFractalFoldingsCl *foldings, sExtendedAuxC
 	if (z.x > foldings->boxLimit)
 	{
 		z.x = foldings->boxValue - z.x;
-		aux->color *= 0.9;
+		aux->color *= REALC(0.9);
 	}
 	else if (z.x < -foldings->boxLimit)
 	{
 		z.x = -foldings->boxValue - z.x;
-		aux->color *= 0.9;
+		aux->color *= REALC(0.9);
 	}
 	if (z.y > foldings->boxLimit)
 	{
 		z.y = foldings->boxValue - z.y;
-		aux->color *= 0.9;
+		aux->color *= REALC(0.9);
 	}
 	else if (z.y < -foldings->boxLimit)
 	{
 		z.y = -foldings->boxValue - z.y;
-		aux->color *= 0.9;
+		aux->color *= REALC(0.9);
 	}
 	if (z.z > foldings->boxLimit)
 	{
 		z.z = foldings->boxValue - z.z;
-		aux->color *= 0.9;
+		aux->color *= REALC(0.9);
 	}
 	else if (z.z < -foldings->boxLimit)
 	{
 		z.z = -foldings->boxValue - z.z;
-		aux->color *= 0.9;
+		aux->color *= REALC(0.9);
 	}
 	return z;
 }
@@ -78,14 +78,14 @@ REAL4 SphericalFolding(REAL4 z, __constant sFractalFoldingsCl *foldings, sExtend
 	{
 		z = z * fold_factor1_2;
 		aux->DE *= fold_factor1_2;
-		aux->color *= 0.9;
+		aux->color *= REALC(0.9);
 	}
 	else if (r2_2 < fR2_2)
 	{
 		REAL fold_factor2_2 = fR2_2 / r2_2;
 		z = z * fold_factor2_2;
 		aux->DE *= fold_factor2_2;
-		aux->color *= 0.9;
+		aux->color *= REALC(0.9);
 	}
 	return z;
 }

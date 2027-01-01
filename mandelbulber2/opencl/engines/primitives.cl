@@ -40,7 +40,7 @@ REAL PrimitivePlane(__global sPrimitiveCl *primitive, REAL3 _point)
 	REAL3 point = _point;
 	REAL dist = point.z;
 	dist = primitive->data.plane.empty ? fabs(dist) : dist;
-	dist = max(dist - primitive->object.wallThickness, 0.0);
+	dist = max(dist - primitive->object.wallThickness, REALC(0.0));
 	return dist;
 }
 #endif
@@ -50,24 +50,24 @@ REAL PrimitiveBox(__global sPrimitiveCl *primitive, REAL3 _point)
 {
 	REAL3 point = _point;
 
-	REAL boxDist = -1e6;
+	REAL boxDist = -REALC(1e6);
 	if (primitive->data.box.empty)
 	{
-		boxDist = max(fabs(point.x) - primitive->object.size.x * 0.5, boxDist);
-		boxDist = max(fabs(point.y) - primitive->object.size.y * 0.5, boxDist);
-		boxDist = max(fabs(point.z) - primitive->object.size.z * 0.5, boxDist);
+		boxDist = max(fabs(point.x) - primitive->object.size.x * REALC(0.5), boxDist);
+		boxDist = max(fabs(point.y) - primitive->object.size.y * REALC(0.5), boxDist);
+		boxDist = max(fabs(point.z) - primitive->object.size.z * REALC(0.5), boxDist);
 		boxDist = fabs(boxDist);
 	}
 	else
 	{
 		REAL3 boxTemp;
-		boxTemp.x = max(fabs(point.x) - primitive->object.size.x * 0.5, 0.0);
-		boxTemp.y = max(fabs(point.y) - primitive->object.size.y * 0.5, 0.0);
-		boxTemp.z = max(fabs(point.z) - primitive->object.size.z * 0.5, 0.0);
+		boxTemp.x = max(fabs(point.x) - primitive->object.size.x * REALC(0.5), REALC(0.0));
+		boxTemp.y = max(fabs(point.y) - primitive->object.size.y * REALC(0.5), REALC(0.0));
+		boxTemp.z = max(fabs(point.z) - primitive->object.size.z * REALC(0.5), REALC(0.0));
 		boxDist = length(boxTemp) - primitive->data.box.rounding;
 	}
 
-	boxDist = max(boxDist - primitive->object.wallThickness, 0.0);
+	boxDist = max(boxDist - primitive->object.wallThickness, REALC(0.0));
 
 	if (primitive->data.box.limitsEnable)
 	{
@@ -86,7 +86,7 @@ REAL PrimitiveSphere(__global sPrimitiveCl *primitive, REAL3 _point)
 	REAL3 point = _point;
 	REAL dist = length(point) - primitive->data.sphere.radius;
 	dist = primitive->data.sphere.empty ? fabs(dist) : dist;
-	dist = max(dist - primitive->object.wallThickness, 0.0);
+	dist = max(dist - primitive->object.wallThickness, REALC(0.0));
 
 	if (primitive->data.sphere.limitsEnable)
 	{
@@ -104,8 +104,8 @@ REAL PrimitiveRectangle(__global sPrimitiveCl *primitive, REAL3 _point)
 {
 	REAL3 point = _point;
 	REAL3 boxTemp;
-	boxTemp.x = max(fabs(point.x) - primitive->data.rectangle.width * 0.5, 0.0);
-	boxTemp.y = max(fabs(point.y) - primitive->data.rectangle.height * 0.5, 0.0);
+	boxTemp.x = max(fabs(point.x) - primitive->data.rectangle.width * REALC(0.5), REALC(0.0));
+	boxTemp.y = max(fabs(point.y) - primitive->data.rectangle.height * REALC(0.5), REALC(0.0));
 	boxTemp.z = fabs(point.z);
 	return length(boxTemp);
 }
@@ -118,9 +118,9 @@ REAL PrimitiveCylinder(__global sPrimitiveCl *primitive, REAL3 _point)
 	REAL2 cylTemp = (REAL2){point.x, point.y};
 	REAL dist = length(cylTemp) - primitive->data.cylinder.radius;
 	if (!primitive->data.cylinder.caps) dist = fabs(dist);
-	dist = max(fabs(point.z) - primitive->data.cylinder.height * 0.5, dist);
+	dist = max(fabs(point.z) - primitive->data.cylinder.height * REALC(0.5), dist);
 	dist = primitive->data.cylinder.empty ? fabs(dist) : dist;
-	dist = max(dist - primitive->object.wallThickness, 0.0);
+	dist = max(dist - primitive->object.wallThickness, REALC(0.0));
 
 	if (primitive->data.cylinder.limitsEnable)
 	{
@@ -155,7 +155,7 @@ REAL PrimitiveCone(__global sPrimitiveCl *primitive, REAL3 _point)
 	if (!primitive->data.cone.caps) dist = fabs(dist);
 	dist = max(-point.z - primitive->data.cone.height, dist);
 	dist = primitive->data.cone.empty ? fabs(dist) : dist;
-	dist = max(dist - primitive->object.wallThickness, 0.0);
+	dist = max(dist - primitive->object.wallThickness, REALC(0.0));
 
 	if (primitive->data.cone.limitsEnable)
 	{
@@ -176,55 +176,55 @@ REAL PrimitiveWater(__global sPrimitiveCl *primitive, REAL3 _point, REAL distanc
 	REAL length = primitive->data.water.length;
 	if (primitive->data.water.waveFromObjectsEnable)
 	{
-		point.x += length * 20.0 * exp(-distanceFromAnother / length / 5.0)
+		point.x += length * REALC(20.0) * exp(-distanceFromAnother / length / REALC(5.0))
 							 * primitive->data.water.waveFromObjectsRelativeAmplitude;
 	}
 
 	REAL amplitude = length * primitive->data.water.relativeAmplitude;
-	REAL objectWave = 0.0;
+	REAL objectWave = REALC(0.0);
 
 	REAL planeDistance = point.z;
-	if (planeDistance < amplitude * 10.0)
+	if (planeDistance < amplitude * REALC(10.0))
 	{
-		REAL phase = -primitive->data.water.animSpeed * primitive->data.water.animFrame * 0.1;
+		REAL phase = -primitive->data.water.animSpeed * primitive->data.water.animFrame * REALC(0.1);
 
 		if (primitive->data.water.waveFromObjectsEnable)
 		{
-			objectWave = sin(distanceFromAnother / length * 5.0 - phase * 2.0)
-									 * exp(-distanceFromAnother / length / 5.0)
+			objectWave = sin(distanceFromAnother / length * REALC(5.0) - phase * REALC(2.0))
+									 * exp(-distanceFromAnother / length / REALC(5.0))
 									 * primitive->data.water.waveFromObjectsRelativeAmplitude;
 		}
 
-		REAL k = 0.23;
+		REAL k = REALC(0.23);
 		REAL waveXTemp;
 		REAL waveYTemp;
 		REAL waveX = objectWave;
 		REAL waveY = -objectWave;
-		REAL p = 1.0;
-		REAL p2 = 0.05;
+		REAL p = REALC(1.0);
+		REAL p2 = REALC(0.05);
 
-		point.x += phase * 0.05 * (primitive->data.water.animProgressionSpeed * 3.0 - 3.0);
+		point.x += phase * REALC(0.05) * (primitive->data.water.animProgressionSpeed * REALC(3.0) - REALC(3.0));
 
 		for (int i = 1; i <= primitive->data.water.iterations; i++)
 		{
 			REAL p3 = p * p2;
-			REAL shift = phase / (i / 2.697 + 1.0);
-			waveXTemp = sin(i + 0.4 * (waveX)*p3 + sin(k * point.y / length * p3 + shift * 0.134 * p3)
+			REAL shift = phase / (i / REALC(2.697) + REALC(1.0));
+			waveXTemp = sin(i + REALC(0.4) * (waveX)*p3 + sin(k * point.y / length * p3 + shift * REALC(0.134) * p3)
 											+ point.x / length * p3 + shift * p3)
 									/ p;
-			waveYTemp = cos(i + 0.4 * (waveY)*p3 + sin(point.x / length * p3 + shift * 0.0179 * p3)
-											+ k * point.y / length * p3 + shift * 0.023 * p3)
+			waveYTemp = cos(i + REALC(0.4) * (waveY)*p3 + sin(point.x / length * p3 + shift * REALC(0.0179) * p3)
+											+ k * point.y / length * p3 + shift * REALC(0.023) * p3)
 									/ p;
 			waveX += waveXTemp;
 			waveY += waveYTemp;
-			p2 = p2 + (1.0 - p2 + 0.5 * sin(shift * 0.0323)) * 0.7;
-			p *= 1.872;
+			p2 = p2 + (REALC(1.0) - p2 + REALC(0.5) * sin(shift * REALC(0.0323))) * REALC(0.7);
+			p *= REALC(1.872);
 		}
 
 		planeDistance += (waveX + waveY) * amplitude;
 	}
 	planeDistance = primitive->data.water.empty ? fabs(planeDistance) : planeDistance;
-	planeDistance = max(planeDistance - primitive->object.wallThickness, 0.0);
+	planeDistance = max(planeDistance - primitive->object.wallThickness, REALC(0.0));
 
 	if (primitive->data.water.limitsEnable)
 	{
@@ -244,13 +244,13 @@ REAL PrimitiveTorus(__global sPrimitiveCl *primitive, REAL3 _point)
 
 	REAL2 pointXY = (REAL2){point.x, point.y};
 	REAL d1 =
-		LengthPow(pointXY, pow(2.0, primitive->data.torus.radiusLPow)) - primitive->data.torus.radius;
+		LengthPow(pointXY, pow(REALC(2.0), primitive->data.torus.radiusLPow)) - primitive->data.torus.radius;
 	REAL2 pointDZ = (REAL2){d1, point.z};
 
-	REAL dist = LengthPow(pointDZ, pow(2.0, primitive->data.torus.tubeRadiusLPow))
+	REAL dist = LengthPow(pointDZ, pow(REALC(2.0), primitive->data.torus.tubeRadiusLPow))
 							 - primitive->data.torus.tubeRadius;
 	dist = primitive->data.torus.empty ? fabs(dist) : dist;
-	dist = max(dist - primitive->object.wallThickness, 0.0);
+	dist = max(dist - primitive->object.wallThickness, REALC(0.0));
 
 	if (primitive->data.torus.limitsEnable)
 	{
@@ -276,7 +276,7 @@ REAL PrimitivePrism(__global sPrimitiveCl *primitive, REAL3 _point)
 			- primitive->data.prism.triangleHeight);
 
 	prismDistance = primitive->data.prism.empty ? fabs(prismDistance) : prismDistance;
-	prismDistance = max(prismDistance - primitive->object.wallThickness, 0.0);
+	prismDistance = max(prismDistance - primitive->object.wallThickness, REALC(0.0));
 
 	return prismDistance;
 }
@@ -289,10 +289,10 @@ REAL PrimitiveEllipsoid(__global sPrimitiveCl *primitive, REAL3 _point)
 
 	REAL k0 = length(point / primitive->object.size);
 	REAL k1 = length(point / (primitive->object.size * primitive->object.size));
-	REAL dist = k0 * (k0 - 1.0) / k1;
+	REAL dist = k0 * (k0 - REALC(1.0)) / k1;
 
 	dist = primitive->data.ellipsoid.empty ? fabs(dist) : dist;
-	dist = max(dist - primitive->object.wallThickness, 0.0);
+	dist = max(dist - primitive->object.wallThickness, REALC(0.0));
 
 	if (primitive->data.ellipsoid.limitsEnable)
 	{
@@ -307,7 +307,7 @@ REAL PrimitiveEllipsoid(__global sPrimitiveCl *primitive, REAL3 _point)
 
 REAL PrimitiveDistanceByType(__global sPrimitiveCl *primitive, REAL3 point, REAL distFromAnother)
 {
-	REAL distTemp = 0.0;
+	REAL distTemp = REALC(0.0);
 	switch (primitive->object.objectType)
 	{
 #ifdef USE_PRIMITIVE_PLANE

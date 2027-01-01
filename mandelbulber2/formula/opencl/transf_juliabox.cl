@@ -19,7 +19,7 @@
 
 REAL4 TransfJuliaboxIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
-	REAL colorAdd = 0.0;
+	REAL colorAdd = REALC(0.0);
 
 	REAL4 oldZ = z;
 	if (aux->i >= fractal->transformCommon.startIterationsB
@@ -36,8 +36,8 @@ REAL4 TransfJuliaboxIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAu
 	REAL4 zCol = z;
 
 	// spherical fold
-	REAL rrCol = 0.0;
-	REAL m = 1.0;
+	REAL rrCol = REALC(0.0);
+	REAL m = REALC(1.0);
 	if (aux->i >= fractal->transformCommon.startIterationsS
 			&& aux->i < fractal->transformCommon.stopIterationsS)
 	{
@@ -76,9 +76,9 @@ REAL4 TransfJuliaboxIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAu
 				&& aux->i < fractal->foldColor.stopIterationsA)
 		{
 			zCol = fabs(zCol - oldZ);
-			if (zCol.x > 0.0) colorAdd += fractal->foldColor.difs0000.x * zCol.x;
-			if (zCol.y > 0.0) colorAdd += fractal->foldColor.difs0000.y * zCol.y;
-			if (zCol.z > 0.0) colorAdd += fractal->foldColor.difs0000.z * zCol.z;
+			if (zCol.x > REALC(0.0)) colorAdd += fractal->foldColor.difs0000.x * zCol.x;
+			if (zCol.y > REALC(0.0)) colorAdd += fractal->foldColor.difs0000.y * zCol.y;
+			if (zCol.z > REALC(0.0)) colorAdd += fractal->foldColor.difs0000.z * zCol.z;
 		}
 		if (aux->i >= fractal->transformCommon.startIterationsK
 				&& aux->i < fractal->transformCommon.stopIterationsK)

@@ -26,7 +26,7 @@ REAL4 MsltoeSym3Mod5Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAu
 	}
 
 	REAL4 c = aux->const_c;
-	aux->DE = aux->DE * 2.0 * aux->r;
+	aux->DE = aux->DE * REALC(2.0) * aux->r;
 
 	REAL psi = fractal->transformCommon.int8Y;
 	if (fractal->transformCommon.functionEnabledBFalse
@@ -36,18 +36,18 @@ REAL4 MsltoeSym3Mod5Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAu
 		psi += fractal->transformCommon.int1;
 	}
 	psi = M_PI_F / psi;
-	psi = fabs(fmod(atan2(z.z, z.y) + M_PI_F + psi, 2.0 * psi) - psi);
+	psi = fabs(fmod(atan2(z.z, z.y) + M_PI_F + psi, REALC(2.0) * psi) - psi);
 	REAL len = native_sqrt(z.y * z.y + z.z * z.z);
 	z.y = native_cos(psi) * len;
 	z.z = native_sin(psi) * len;
 
 	REAL4 z2 = z * z;
 	REAL rr = z2.x + z2.y + z2.z;
-	REAL m = 1.0 - z2.z / rr;
+	REAL m = REALC(1.0) - z2.z / rr;
 	REAL4 temp;
 	temp.x = (z2.x - z2.y) * m * fractal->transformCommon.scaleB1;
-	temp.y = 2.0 * z.x * z.y * m * fractal->transformCommon.scale; // scaling y;
-	temp.z = 2.0 * z.z * native_sqrt(z2.x + z2.y);
+	temp.y = REALC(2.0) * z.x * z.y * m * fractal->transformCommon.scale; // scaling y;
+	temp.z = REALC(2.0) * z.z * native_sqrt(z2.x + z2.y);
 	temp.w = z.w;
 	z = temp + fractal->transformCommon.additionConstantNeg100;
 
@@ -67,7 +67,7 @@ REAL4 MsltoeSym3Mod5Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAu
 	}
 	REAL lengthTempZ = -length(z);
 	// if (lengthTempZ > -1e-21) lengthTempZ = -1e-21;   //  z is neg.)
-	z *= 1.0 + fractal->transformCommon.offset / lengthTempZ;
+	z *= REALC(1.0) + fractal->transformCommon.offset / lengthTempZ;
 	z *= fractal->transformCommon.scale1;
 	aux->DE *= fabs(fractal->transformCommon.scale1);
 
@@ -76,17 +76,17 @@ REAL4 MsltoeSym3Mod5Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAu
 			&& aux->i < fractal->transformCommon.stopIterationsA)
 	{
 		aux->r = length(z);
-		aux->DE = aux->DE * 2.0 * aux->r;
+		aux->DE = aux->DE * REALC(2.0) * aux->r;
 		z = (REAL4){z.x * z.x - z.y * z.y - z.z * z.z, z.x * z.y, z.x * z.z, z.w};
 		if (!fractal->transformCommon.functionEnabledTFalse)
 		{
-			z *= (REAL4){1.0, 2.0, 2.0, 1.0};
+			z *= (REAL4){REALC(1.0), REALC(2.0), REALC(2.0), REALC(1.0)};
 		}
 		else
 		{
 			REAL4 zCopy = z;
 			REAL tempL = length(zCopy);
-			z *= (REAL4){1.0, 2.0, 2.0, 1.0};
+			z *= (REAL4){REALC(1.0), REALC(2.0), REALC(2.0), REALC(1.0)};
 			// if (tempL < 1e-21)
 			//	tempL = 1e-21;
 			REAL avgScale = length(z) / tempL;

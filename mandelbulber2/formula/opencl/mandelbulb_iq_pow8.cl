@@ -18,7 +18,7 @@ REAL4 MandelbulbIqPow8Iteration(REAL4 z, __global sFractalCl *fractal, sExtended
 {
 	REAL tp = dot(z, z);
 	tp = tp * tp * tp * aux->r;
-	aux->DE = tp * aux->DE * 8.0 + 1.0;
+	aux->DE = tp * aux->DE * REALC(8.0) + REALC(1.0);
 
 	REAL4 z2 = z * z;
 	REAL4 z4 = z2 * z2;
@@ -28,15 +28,15 @@ REAL4 MandelbulbIqPow8Iteration(REAL4 z, __global sFractalCl *fractal, sExtended
 	REAL k2 = fractal->transformCommon.scaleA1 / native_sqrt(tp);
 	aux->DE *= fractal->transformCommon.scaleA1;
 	tp = z2.x * z2.y;
-	REAL k1 = z4.x + z4.y + z4.z - 6.0 * z2.z * k3 + 2.0 * tp;
+	REAL k1 = z4.x + z4.y + z4.z - REALC(6.0) * z2.z * k3 + REALC(2.0) * tp;
 	REAL k4 = k3 - z2.z;
 	REAL k12 = k1 * k2;
 
-	z.x = fractal->transformCommon.scale1 * 64.0 * z.x * z.y * z.z * k4 * (z2.x - z2.y)
-				* (z4.x - 6.0 * tp + z4.y) * k12;
-	z.y = -8.0 * z.z * k4
-				* (z4.x * z4.x - 28.0 * tp * (z4.x + z4.y) + 70.0 * z4.x * z4.y + z4.y * z4.y) * k12;
-	z.z = -16.0 * z2.z * k3 * k4 * k4 + k1 * k1;
+	z.x = fractal->transformCommon.scale1 * REALC(64.0) * z.x * z.y * z.z * k4 * (z2.x - z2.y)
+				* (z4.x - REALC(6.0) * tp + z4.y) * k12;
+	z.y = -REALC(8.0) * z.z * k4
+				* (z4.x * z4.x - REALC(28.0) * tp * (z4.x + z4.y) + REALC(70.0) * z4.x * z4.y + z4.y * z4.y) * k12;
+	z.z = -REALC(16.0) * z2.z * k3 * k4 * k4 + k1 * k1;
 	z.z *= fractal->transformCommon.scaleB1;
 	z += fractal->transformCommon.offset000;
 	return z;

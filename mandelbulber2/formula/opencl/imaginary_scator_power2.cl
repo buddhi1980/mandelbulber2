@@ -28,8 +28,8 @@ REAL4 ImaginaryScatorPower2Iteration(REAL4 z, __global sFractalCl *fractal, sExt
 	REAL z2 = z.z * z.z;
 
 	REAL newx = x2 - y2 - z2 + native_divide((y2 * z2), x2);
-	REAL newy = 2.0 * z.x * z.y * (1.0 - native_divide(z2, x2));
-	REAL newz = 2.0 * z.x * z.z * (1.0 - native_divide(y2, x2));
+	REAL newy = REALC(2.0) * z.x * z.y * (REALC(1.0) - native_divide(z2, x2));
+	REAL newz = REALC(2.0) * z.x * z.z * (REALC(1.0) - native_divide(y2, x2));
 
 	z.x = newx;
 	z.y = newy;

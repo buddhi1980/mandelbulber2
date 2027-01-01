@@ -41,7 +41,7 @@ REAL3 FastAmbientOcclusion(__constant sClInConstants *consts, sRenderData *rende
 	REAL delta = input->distThresh;
 	REAL aoTemp = 0;
 	REAL quality = consts->params.ambientOcclusionQuality;
-	REAL lastDist = 1e20;
+	REAL lastDist = REALC(1e20);
 	for (int i = 1; i < quality * quality; i++)
 	{
 		REAL scan = i * i * delta;
@@ -52,12 +52,12 @@ REAL3 FastAmbientOcclusion(__constant sClInConstants *consts, sRenderData *rende
 		outF = CalculateDistance(consts, pointTemp, calcParam, renderData);
 		REAL dist = outF.distance;
 
-		if (dist > lastDist * 2.0) dist = lastDist * 2.0;
+		if (dist > lastDist * REALC(2.0)) dist = lastDist * REALC(2.0);
 		lastDist = dist;
-		aoTemp += 1.0 / pow(2.0, i) * (scan - consts->params.ambientOcclusionFastTune * dist)
+		aoTemp += REALC(1.0) / pow(REALC(2.0), i) * (scan - consts->params.ambientOcclusionFastTune * dist)
 							/ input->distThresh;
 	}
-	REAL ao = 1.0 - 0.2 * aoTemp;
+	REAL ao = REALC(1.0) - REALC(0.2) * aoTemp;
 	if (ao < 0) ao = 0;
 	REAL3 output = (REAL3){ao, ao, ao};
 	return output;

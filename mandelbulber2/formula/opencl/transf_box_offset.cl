@@ -26,7 +26,7 @@ REAL4 TransfBoxOffsetIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 		REAL tempL = length(temp);
 		// if (tempL < 1e-21) tempL = 1e-21;
 		REAL avgScale = length(z) / tempL;
-		aux->DE = aux->DE * avgScale + 1.0;
+		aux->DE = aux->DE * avgScale + REALC(1.0);
 	}
 	return z;
 }

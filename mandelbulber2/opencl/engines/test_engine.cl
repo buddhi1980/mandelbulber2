@@ -38,9 +38,9 @@ REAL3 NormalVector(__constant sClInConstants *consts, REAL3 point, REAL mainDist
 	REAL distThresh, sClCalcParams *calcParam, sRenderData *renderData)
 {
 	REAL delta = distThresh;
-	REAL s1 = CalculateDistance(consts, point + (REAL3){delta, 0.0, 0.0}, calcParam, renderData).distance;
-	REAL s2 = CalculateDistance(consts, point + (REAL3){0.0, delta, 0.0}, calcParam, renderData).distance;
-	REAL s3 = CalculateDistance(consts, point + (REAL3){0.0, 0.0, delta}, calcParam, renderData).distance;
+	REAL s1 = CalculateDistance(consts, point + (REAL3){delta, REALC(0.0), REALC(0.0)}, calcParam, renderData).distance;
+	REAL s2 = CalculateDistance(consts, point + (REAL3){REALC(0.0), delta, REALC(0.0)}, calcParam, renderData).distance;
+	REAL s3 = CalculateDistance(consts, point + (REAL3){REALC(0.0), REALC(0.0), delta}, calcParam, renderData).distance;
 	REAL3 normal = (REAL3){s1 - mainDistance, s2 - mainDistance, s3 - mainDistance};
 	normal = normalize(normal);
 	return normal;
@@ -63,17 +63,17 @@ kernel void fractal3D(__global sClPixel *out, __global sClInBuff *inBuff,
 	REAL2 screenPoint = (REAL2){convert_float(imageX), convert_float(imageY)};
 	REAL width = convert_float(consts->params.imageWidth);
 	REAL height = convert_float(consts->params.imageHeight);
-	REAL resolution = 1.0 / width;
+	REAL resolution = REALC(1.0) / width;
 
 	// auxiliary vectors
-	const REAL3 one = (REAL3){1.0, 0.0, 0.0};
-	const REAL3 ones = 1.0;
+	const REAL3 one = (REAL3){REALC(1.0), REALC(0.0), REALC(0.0)};
+	const REAL3 ones = REALC(1.0);
 
 	// main rotation matrix
 	matrix33 rot;
-	rot.m1 = (REAL3){1.0, 0.0, 0.0};
-	rot.m2 = (REAL3){0.0, 1.0, 0.0};
-	rot.m3 = (REAL3){0.0, 0.0, 1.0};
+	rot.m1 = (REAL3){REALC(1.0), REALC(0.0), REALC(0.0)};
+	rot.m2 = (REAL3){REALC(0.0), REALC(1.0), REALC(0.0)};
+	rot.m3 = (REAL3){REALC(0.0), REALC(0.0), REALC(1.0)};
 
 	rot = RotateZ(rot, consts->params.viewAngle.x);
 	rot = RotateX(rot, consts->params.viewAngle.y);
@@ -85,9 +85,9 @@ kernel void fractal3D(__global sClPixel *out, __global sClInBuff *inBuff,
 	// view vector
 	REAL aspectRatio = width / height;
 	REAL x2, z2;
-	x2 = (screenPoint.x / width - 0.5) * aspectRatio;
-	z2 = -(screenPoint.y / height - 0.5);
-	REAL3 viewVector = (REAL3){x2 * consts->params.fov, 1.0, z2 * consts->params.fov};
+	x2 = (screenPoint.x / width - REALC(0.5)) * aspectRatio;
+	z2 = -(screenPoint.y / height - REALC(0.5));
+	REAL3 viewVector = (REAL3){x2 * consts->params.fov, REALC(1.0), z2 * consts->params.fov};
 	viewVector = Matrix33MulFloat3(rot, viewVector);
 
 	bool found = false;
@@ -96,11 +96,11 @@ kernel void fractal3D(__global sClPixel *out, __global sClInBuff *inBuff,
 	REAL3 point;
 	REAL scan, distThresh, distance;
 
-	scan = 1e-10;
+	scan = REAL_EPS_SMALL;
 
 	sClCalcParams calcParam;
 	calcParam.N = consts->params.N;
-	distThresh = 1e-6;
+	distThresh = REAL_EPS;
 
 	sRenderData renderData;
 	renderData.nodesData = 0;
@@ -115,7 +115,7 @@ kernel void fractal3D(__global sClPixel *out, __global sClInBuff *inBuff,
 	renderData.numberOfHybridSequences = 0;
 
 	formulaOut outF;
-	REAL step = 0.0;
+	REAL step = REALC(0.0);
 
 	// ray-marching
 	for (count = 0; count < MAX_RAYMARCHING && scan < consts->params.viewDistanceMax; count++)
@@ -132,17 +132,17 @@ kernel void fractal3D(__global sClPixel *out, __global sClInBuff *inBuff,
 			break;
 		}
 
-		step = (distance - 0.5 * distThresh) * consts->params.DEFactor;
+		step = (distance - REALC(0.5) * distThresh) * consts->params.DEFactor;
 		scan += step;
 	}
 
 	// final binary searching
 	if (found)
 	{
-		step *= 0.5;
+		step *= REALC(0.5);
 		for (int i = 0; i < 5; i++)
 		{
-			if (distance < distThresh && distance > distThresh * 0.95)
+			if (distance < distThresh && distance > distThresh * REALC(0.95))
 			{
 				break;
 			}
@@ -152,56 +152,56 @@ kernel void fractal3D(__global sClPixel *out, __global sClInBuff *inBuff,
 				{
 					point += viewVector * step;
 				}
-				else if (distance < distThresh * 0.95)
+				else if (distance < distThresh * REALC(0.95))
 				{
 					point -= viewVector * step;
 				}
 			}
 			outF = CalculateDistance(consts, point, &calcParam, &renderData);
 			distance = outF.distance;
-			step *= 0.5;
+			step *= REALC(0.5);
 		}
 	}
 
-	REAL3 colour = 0.7;
-	REAL3 surfaceColour = 1.0;
+	REAL3 colour = REALC(0.7);
+	REAL3 surfaceColour = REALC(1.0);
 	if (found)
 	{
 		REAL3 normal = NormalVector(consts, point, distance, distThresh, &calcParam, &renderData);
 
 		REAL3 lightVector = (REAL3){
-			cos(consts->params.mainLightAlpha - 0.5 * M_PI_F) * cos(-consts->params.mainLightBeta),
-			sin(consts->params.mainLightAlpha - 0.5 * M_PI_F) * cos(-consts->params.mainLightBeta),
+			cos(consts->params.mainLightAlpha - REALC(0.5) * M_PI_F) * cos(-consts->params.mainLightBeta),
+			sin(consts->params.mainLightAlpha - REALC(0.5) * M_PI_F) * cos(-consts->params.mainLightBeta),
 			sin(-consts->params.mainLightBeta)};
 		lightVector = Matrix33MulFloat3(rot, lightVector);
 		REAL shade = dot(lightVector, normal);
-		if (shade < 0.0) shade = 0.0;
+		if (shade < REALC(0.0)) shade = REALC(0.0);
 
 		REAL3 halfVector = lightVector - viewVector;
 		halfVector = fast_normalize(halfVector);
 		REAL specular = dot(normal, halfVector);
-		if (specular < 0.0) specular = 0.0;
-		specular = pown(specular, 30.0);
-		if (specular > 15.0) specular = 15.0;
+		if (specular < REALC(0.0)) specular = REALC(0.0);
+		specular = pown(specular, REALC(30.0));
+		if (specular > REALC(15.0)) specular = REALC(15.0);
 
 		colour = colour * (shade + specular);
 	}
 	else
 	{
-		colour = 0.0;
+		colour = REALC(0.0);
 	}
 
 	sClPixel pixel;
 
-	REAL glow = count / 100.0 * consts->params.DEFactor;
+	REAL glow = count / REALC(100.0) * consts->params.DEFactor;
 
 	pixel.R = colour.s0 + glow;
-	pixel.G = colour.s1 * glow * 10.0;
+	pixel.G = colour.s1 * glow * REALC(10.0);
 	pixel.B = colour.s2;
 	pixel.zBuffer = scan;
-	pixel.colR = 0.0;
-	pixel.colG = 0.0;
-	pixel.colB = 0.0;
+	pixel.colR = REALC(0.0);
+	pixel.colG = REALC(0.0);
+	pixel.colB = REALC(0.0);
 	pixel.opacity = 0;
 	pixel.alpha = 65535;
 

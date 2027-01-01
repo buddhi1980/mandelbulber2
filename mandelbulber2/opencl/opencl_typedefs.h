@@ -52,11 +52,19 @@ typedef uchar4 cl_uchar4;
 #define REAL2 float2
 #define REAL3 float3
 #define REAL4 float4
+#define REALC(x) x##f
+#define REAL_EPS 1e-6f
+#define REAL_EPS_SMALL 1e-10f
+#define REAL_EPS_TINY 1e-9f
 #else
 #define REAL double
 #define REAL2 double2
 #define REAL3 double3
 #define REAL4 double4
+#define REALC(x) x
+#define REAL_EPS 1e-15
+#define REAL_EPS_SMALL 1e-15
+#define REAL_EPS_TINY 1e-15
 #endif
 
 #ifdef DOUBLE_PRECISION

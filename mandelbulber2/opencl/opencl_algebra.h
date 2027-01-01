@@ -305,9 +305,9 @@ inline REAL3 Matrix33MulFloat3(matrix33 matrix, REAL3 vect)
 inline REAL3 Matrix44TransformPoint(matrix44 matrix, REAL3 point)
 {
 	REAL3 out;
-	out.x = dot((REAL4){point.x, point.y, point.z, 1.0}, matrix.r1);
-	out.y = dot((REAL4){point.x, point.y, point.z, 1.0}, matrix.r2);
-	out.z = dot((REAL4){point.x, point.y, point.z, 1.0}, matrix.r3);
+	out.x = dot((REAL4){point.x, point.y, point.z, REALC(1.0)}, matrix.r1);
+	out.y = dot((REAL4){point.x, point.y, point.z, REALC(1.0)}, matrix.r2);
+	out.z = dot((REAL4){point.x, point.y, point.z, REALC(1.0)}, matrix.r3);
 	return out;
 }
 
@@ -331,9 +331,9 @@ matrix33 RotateX(matrix33 m, REAL angle)
 	matrix33 out, rot;
 	REAL s = sin(angle);
 	REAL c = cos(angle);
-	rot.m1 = (REAL3){1.0, 0.0, 0.0};
-	rot.m2 = (REAL3){0.0, c, -s};
-	rot.m3 = (REAL3){0.0, s, c};
+	rot.m1 = (REAL3){REALC(1.0), REALC(0.0), REALC(0.0)};
+	rot.m2 = (REAL3){REALC(0.0), c, -s};
+	rot.m3 = (REAL3){REALC(0.0), s, c};
 	out = Matrix33MulMatrix33(m, rot);
 	return out;
 }
@@ -343,9 +343,9 @@ matrix33 RotateY(matrix33 m, REAL angle)
 	matrix33 out, rot;
 	REAL s = sin(angle);
 	REAL c = cos(angle);
-	rot.m1 = (REAL3){c, 0.0, s};
-	rot.m2 = (REAL3){0.0, 1.0, 0.0};
-	rot.m3 = (REAL3){-s, 0.0, c};
+	rot.m1 = (REAL3){c, REALC(0.0), s};
+	rot.m2 = (REAL3){REALC(0.0), REALC(1.0), REALC(0.0)};
+	rot.m3 = (REAL3){-s, REALC(0.0), c};
 	out = Matrix33MulMatrix33(m, rot);
 	return out;
 }
@@ -355,9 +355,9 @@ matrix33 RotateZ(matrix33 m, REAL angle)
 	matrix33 out, rot;
 	REAL s = sin(angle);
 	REAL c = cos(angle);
-	rot.m1 = (REAL3){c, -s, 0.0};
-	rot.m2 = (REAL3){s, c, 0.0};
-	rot.m3 = (REAL3){0.0, 0.0, 1.0};
+	rot.m1 = (REAL3){c, -s, REALC(0.0)};
+	rot.m2 = (REAL3){s, c, REALC(0.0)};
+	rot.m3 = (REAL3){REALC(0.0), REALC(0.0), REALC(1.0)};
 	out = Matrix33MulMatrix33(m, rot);
 	return out;
 }
@@ -366,7 +366,7 @@ REAL3 RotateAroundVectorByAngle(REAL3 origin, REAL3 axis, REAL angle)
 {
 	REAL3 vector = origin * cos(angle);
 	vector += cross(axis, origin) * sin(angle);
-	vector += axis * dot(axis, origin) * (1.0 - cos(angle));
+	vector += axis * dot(axis, origin) * (REALC(1.0) - cos(angle));
 	return vector;
 }
 
@@ -375,7 +375,7 @@ REAL4 RotateAroundVectorByAngle4(REAL4 origin4d, REAL3 axis, REAL angle)
 	REAL3 origin = origin4d.xyz;
 	REAL3 vector = origin * cos(angle);
 	vector += cross(axis, origin) * sin(angle);
-	vector += axis * dot(axis, origin) * (1.0 - cos(angle));
+	vector += axis * dot(axis, origin) * (REALC(1.0) - cos(angle));
 	return (REAL4){vector.x, vector.y, vector.z, origin4d.w};
 }
 
@@ -390,12 +390,12 @@ inline matrix33 TransposeMatrix(matrix33 m)
 
 REAL SmoothConditionAGreaterB(REAL a, REAL b, REAL sharpness)
 {
-	return native_recip(1.0 + native_exp(sharpness * (b - a)));
+	return native_recip(REALC(1.0) + native_exp(sharpness * (b - a)));
 }
 
 REAL SmoothConditionALessB(REAL a, REAL b, REAL sharpness)
 {
-	return native_recip(1.0 + native_exp(sharpness * (a - b)));
+	return native_recip(REALC(1.0) + native_exp(sharpness * (a - b)));
 }
 
 inline REAL3 wrap(REAL3 x, REAL3 a, REAL3 s)
@@ -411,8 +411,8 @@ inline REAL3 wrap(REAL3 x, REAL3 a, REAL3 s)
 // ref https://iquilezles.org/articles/distfunctions/
 inline REAL opSmoothUnion(REAL d1, REAL d2, REAL k)
 {
-	REAL h = clamp(0.5 + 0.5 * (d2 - d1) / k, 0.0, 1.0);
-	return mix(d2, d1, h) - k * h * (1.0 - h);
+	REAL h = clamp(REALC(0.5) + REALC(0.5) * (d2 - d1) / k, REALC(0.0), REALC(1.0));
+	return mix(d2, d1, h) - k * h * (REALC(1.0) - h);
 }
 
 inline REAL CalcRadius(REAL4 z)
@@ -420,7 +420,7 @@ inline REAL CalcRadius(REAL4 z)
 	const REAL r2 = dot(z, z);
 #ifdef DOUBLE_PRECISION
 #ifdef DOUBLE_FAST_RADIUS
-	if (r2 < 1.0e37) return convert_double(sqrt(convert_float(r2)));
+	if (r2 < REALC(1.0e37)) return convert_double(sqrt(convert_float(r2)));
 	return sqrt(r2);
 #else
 	return sqrt(r2);
@@ -462,28 +462,28 @@ uint RandomL(uint max, ulong *randomSeed)
 
 inline REAL3 vectorMod(REAL3 vector1, REAL3 vector2)
 {
-	return (REAL3){(vector2.x > 0.0 ? fmod(vector1.x, vector2.x) : vector1.x),
-		(vector2.y > 0.0 ? fmod(vector1.y, vector2.y) : vector1.y),
-		(vector2.z > 0.0 ? fmod(vector1.z, vector2.z) : vector1.z)};
+	return (REAL3){(vector2.x > REALC(0.0) ? fmod(vector1.x, vector2.x) : vector1.x),
+		(vector2.y > REALC(0.0) ? fmod(vector1.y, vector2.y) : vector1.y),
+		(vector2.z > REALC(0.0) ? fmod(vector1.z, vector2.z) : vector1.z)};
 }
 
 inline REAL3 modRepeat(REAL3 vector1, REAL3 repeat)
 {
-	if (length(repeat) == 0.0) return vector1;
-	return vectorMod((vectorMod((vector1 - repeat * 0.5), repeat) + repeat), repeat) - repeat * 0.5;
+	if (length(repeat) == REALC(0.0)) return vector1;
+	return vectorMod((vectorMod((vector1 - repeat * REALC(0.5)), repeat) + repeat), repeat) - repeat * REALC(0.5);
 }
 
 #ifdef ITERATION_WEIGHT
 REAL4 SmoothCVector(const REAL4 v1, const REAL4 v2, REAL k)
 {
 	REAL4 result;
-	REAL nk = 1.0 - k;
+	REAL nk = REALC(1.0) - k;
 
-	if (k <= 0.0)
+	if (k <= REALC(0.0))
 	{
 		result = v1;
 	}
-	else if (k >= 1.0)
+	else if (k >= REALC(1.0))
 	{
 		result = v2;
 	}
@@ -494,7 +494,7 @@ REAL4 SmoothCVector(const REAL4 v1, const REAL4 v2, REAL k)
 		REAL lenInterp = length1 * nk + length2 * k;
 		REAL4 vTemp = v1 * nk + v2 * k;
 		REAL lengthTemp = length(vTemp);
-		if (lengthTemp > 0.0)
+		if (lengthTemp > REALC(0.0))
 		{
 			result = (vTemp / lengthTemp) * lenInterp;
 		}
@@ -509,7 +509,7 @@ REAL4 SmoothCVector(const REAL4 v1, const REAL4 v2, REAL k)
 
 inline REAL LengthPow(REAL2 vect, REAL p)
 {
-	return pow(pow(vect.x, p) + pow(vect.y, p), 1.0 / p);
+	return pow(pow(vect.x, p) + pow(vect.y, p), REALC(1.0) / p);
 }
 
 inline REAL GetAlpha(REAL3 vect)

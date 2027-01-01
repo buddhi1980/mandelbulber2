@@ -30,12 +30,12 @@ REAL4 SpheretreeV2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 		REAL4 tt = fractal->transformCommon.offsetA000;
 		z -= tt;
 
-		REAL m = 1.0;
+		REAL m = REALC(1.0);
 		REAL rr = dot(z, z);
 		if (rr < fractal->transformCommon.invert0)
 			m = fractal->transformCommon.inv0;
 		else if (rr < fractal->transformCommon.invert1)
-			m = 1.0 / rr;
+			m = REALC(1.0) / rr;
 		else
 			m = fractal->transformCommon.inv1;
 
@@ -49,28 +49,28 @@ REAL4 SpheretreeV2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 
 	REAL Dd;
 	if (!fractal->transformCommon.functionEnabledByFalse)
-		Dd = 1.0;
+		Dd = REALC(1.0);
 	else
 		Dd = aux->DE;
 
 	REAL4 oldZ = z;
-	REAL4 ColV = (REAL4){0.0, 0.0, 0.0, 0.0};
+	REAL4 ColV = (REAL4){REALC(0.0), REALC(0.0), REALC(0.0), REALC(0.0)};
 
 	REAL t = fractal->transformCommon.minR06;
-	REAL4 t1 = (REAL4){SQRT_3_4_F, -0.5, 0.0, 0.0};
-	REAL4 t2 = (REAL4){-SQRT_3_4_F, -0.5, 0.0, 0.0};
+	REAL4 t1 = (REAL4){SQRT_3_4_F, -REALC(0.5), REALC(0.0), REALC(0.0)};
+	REAL4 t2 = (REAL4){-SQRT_3_4_F, -REALC(0.5), REALC(0.0), REALC(0.0)};
 
-	REAL4 n1 = (REAL4){-0.5, -SQRT_3_4_F, 0.0, 0.0};
-	REAL4 n2 = (REAL4){-0.5, SQRT_3_4_F, 0.0, 0.0};
+	REAL4 n1 = (REAL4){-REALC(0.5), -SQRT_3_4_F, REALC(0.0), REALC(0.0)};
+	REAL4 n2 = (REAL4){-REALC(0.5), SQRT_3_4_F, REALC(0.0), REALC(0.0)};
 
-	REAL scl = fractal->transformCommon.functionEnabledwFalse ? SQRT_3_F : 1.0;
+	REAL scl = fractal->transformCommon.functionEnabledwFalse ? SQRT_3_F : REALC(1.0);
 	REAL k = fractal->transformCommon.scaleA1;
 	REAL kk = k * k;
 	REAL innerScale = k * scl / (kk + scl);
-	REAL innerScaleB = innerScale * innerScale * 0.25;
-	REAL shift = (kk + scl) / (k * (1.0 + scl));
+	REAL innerScaleB = innerScale * innerScale * REALC(0.25);
+	REAL shift = (kk + scl) / (k * (REALC(1.0) + scl));
 	//	REAL mid = 0.5 * (k + 1.0) / 2.0;
-	REAL mid = 0.25 * (k + 1.0);
+	REAL mid = REALC(0.25) * (k + REALC(1.0));
 	// (k + 1.0) * .25 mmmmmmmmmmmmmmmmmmmmmmmmmmmm
 	REAL bufferRad = t * k;
 
@@ -78,17 +78,17 @@ REAL4 SpheretreeV2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 	{
 		if (!fractal->transformCommon.functionEnabledBxFalse)
 		{
-			REAL4 zB = z - (REAL4){0.0, 0.0, innerScale * 0.5, 0.0};
+			REAL4 zB = z - (REAL4){REALC(0.0), REALC(0.0), innerScale * REALC(0.5), REALC(0.0)};
 			if (dot(zB, zB) < innerScaleB) break; // definitely inside
 		}
 
-		REAL maxH = 0.4 * fractal->transformCommon.scaleG1;
-		if (n == 0) maxH = -100.0;
+		REAL maxH = REALC(0.4) * fractal->transformCommon.scaleG1;
+		if (n == 0) maxH = -REALC(100.0);
 
-		REAL4 zC = z - (REAL4){0.0, 0.0, bufferRad, 0.0};
+		REAL4 zC = z - (REAL4){REALC(0.0), REALC(0.0), bufferRad, REALC(0.0)};
 		if (z.z > maxH && dot(zC, zC) > bufferRad * bufferRad) break; // definitely outside
 
-		REAL4 zD = z - (REAL4){0.0, 0.0, mid, 0.0};
+		REAL4 zD = z - (REAL4){REALC(0.0), REALC(0.0), mid, REALC(0.0)};
 		REAL invSC = fractal->transformCommon.scaleF1 / dot(z, z);
 		// REAL invSC = 1.0 / dot(z, z) * fractal->transformCommon.scaleF1; // mmmmmmmmmmmmmmmmmmmmmmm
 		if (z.z < maxH && dot(zD, zD) > mid * mid)
@@ -96,16 +96,16 @@ REAL4 SpheretreeV2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 			// needs a sphere inverse
 			Dd *= invSC;
 			z *= invSC;
-			ColV.x += 1.0;
+			ColV.x += REALC(1.0);
 		}
 		else
 		{
 			// stretch onto a plane at zero
-			ColV.y += 1.0;
+			ColV.y += REALC(1.0);
 			Dd *= invSC;
 			z *= invSC;
 			z.z -= shift;
-			z.z *= -1.0;
+			z.z *= -REALC(1.0);
 			z *= scl;
 			Dd *= scl;
 			z.z += shift;
@@ -128,16 +128,16 @@ REAL4 SpheretreeV2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 		z *= fractal->transformCommon.scaleC1;
 		Dd *= fractal->transformCommon.scaleC1;
 
-		REAL x = dot(z, -1.0 * n2) * fractal->transformCommon.scaleA2 / SQRT_3_F;
-		REAL y = dot(z, -1.0 * n1) * fractal->transformCommon.scaleA2 / SQRT_3_F;
+		REAL x = dot(z, -REALC(1.0) * n2) * fractal->transformCommon.scaleA2 / SQRT_3_F;
+		REAL y = dot(z, -REALC(1.0) * n1) * fractal->transformCommon.scaleA2 / SQRT_3_F;
 		x = x - floor(x);
 		y = y - floor(y);
 
-		if (x + y > 1.0)
+		if (x + y > REALC(1.0))
 		{
-			x = 1.0 - x;
-			y = 1.0 - y;
-			ColV.z += 1.0;
+			x = REALC(1.0) - x;
+			y = REALC(1.0) - y;
+			ColV.z += REALC(1.0);
 		}
 
 		z = x * t1 - y * t2;
@@ -150,12 +150,12 @@ REAL4 SpheretreeV2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 
 		if (l1 < l0 && l1 < l2)
 		{
-			z -= t1 * (2.0 * dot(z, t1) - 1.0);
+			z -= t1 * (REALC(2.0) * dot(z, t1) - REALC(1.0));
 		}
 
 		else if (l2 < l0 && l2 < l1)
 		{
-			z -= t2 * (2.0 * dot(z, t2) + 1.0);
+			z -= t2 * (REALC(2.0) * dot(z, t2) + REALC(1.0));
 		}
 		z.z = h;
 		z *= fractal->transformCommon.scaleD1;
@@ -167,10 +167,10 @@ REAL4 SpheretreeV2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 	// aux->DE
 	aux->DE = Dd;
 
-	REAL4 len = z - (REAL4){0.0, 0.0, 0.5 * k, 0.0};
-	REAL d = (length(len) - 0.5 * k);
+	REAL4 len = z - (REAL4){REALC(0.0), REALC(0.0), REALC(0.5) * k, REALC(0.0)};
+	REAL d = (length(len) - REALC(0.5) * k);
 	ColV.w = d;
-	d /= fractal->analyticDE.scale1 * 2.0 * aux->DE;
+	d /= fractal->analyticDE.scale1 * REALC(2.0) * aux->DE;
 
 	if (!fractal->transformCommon.functionEnabledXFalse)
 		aux->dist = min(aux->dist, d);
@@ -182,7 +182,7 @@ REAL4 SpheretreeV2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 	// aux->color
 	if (fractal->foldColor.auxColorEnabled)
 	{
-		REAL colorAdd = 0.0;
+		REAL colorAdd = REALC(0.0);
 		colorAdd += colorAdd * fractal->foldColor.difs1;
 		colorAdd += ColV.x * fractal->foldColor.difs0000.x;
 		colorAdd += ColV.y * fractal->foldColor.difs0000.y;

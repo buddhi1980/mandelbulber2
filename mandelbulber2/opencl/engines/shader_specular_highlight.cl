@@ -38,9 +38,9 @@ REAL3 SpecularHighlight(sShaderInputDataCl *input, sClCalcParams *calcParam, REA
 	REAL3 halfVector = lightVector - input->viewVector;
 	halfVector = normalize(halfVector);
 	REAL specular = dot(input->normal, halfVector);
-	if (specular < 0.0) specular = 0.0;
+	if (specular < REALC(0.0)) specular = REALC(0.0);
 
-	REAL diffuse = 1.0;
+	REAL diffuse = REALC(1.0);
 
 #ifdef USE_ROUGHNESS_GRADIENT
 	if (input->material->useColorsFromPalette && input->material->roughnessGradientEnable)
@@ -53,12 +53,12 @@ REAL3 SpecularHighlight(sShaderInputDataCl *input, sClCalcParams *calcParam, REA
 	if (input->material->useDiffusionTexture)
 	{
 		diffuse *=
-			10.0
-			* (1.1
+			REALC(10.0)
+			* (REALC(1.1)
 				- input->material->diffusionTextureIntensity
 						* (TO_REAL3(input->texDiffuse).s0 + TO_REAL3(input->texDiffuse).s1
 								+ TO_REAL3(input->texDiffuse).s2)
-				/ 3.0);
+				/ REALC(3.0));
 	}
 #endif
 
@@ -66,18 +66,18 @@ REAL3 SpecularHighlight(sShaderInputDataCl *input, sClCalcParams *calcParam, REA
 	if (input->material->useColorsFromPalette && input->material->diffuseGradientEnable)
 	{
 		diffuse *=
-			10.0
-			* (1.1 - (gradients->diffuse.s0 + gradients->diffuse.s1 + gradients->diffuse.s2) / 3.0);
+			REALC(10.0)
+			* (REALC(1.1) - (gradients->diffuse.s0 + gradients->diffuse.s1 + gradients->diffuse.s2) / REALC(3.0));
 	}
 #endif
 
-	specular = pow(specular, 30.0 / specularWidth / diffuse) / diffuse;
+	specular = pow(specular, REALC(30.0) / specularWidth / diffuse) / diffuse;
 
-	if (roughness > 0.0)
+	if (roughness > REALC(0.0))
 	{
-		specular *= (1.0 + Random(1000, &calcParam->randomSeed) / 1000.0 * roughness);
+		specular *= (REALC(1.0) + Random(1000, &calcParam->randomSeed) / REALC(1000.0) * roughness);
 	}
-	if (specular > 15.0) specular = 15.0;
+	if (specular > REALC(15.0)) specular = REALC(15.0);
 	REAL3 out = specular;
 	out *= input->material->specularColor;
 	return out;

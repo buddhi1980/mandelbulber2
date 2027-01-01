@@ -32,7 +32,7 @@ REAL4 MsltoeToroidalV3Iteration(REAL4 z, __global sFractalCl *fractal, sExtended
 	REAL rr = (z.x - x1) * (z.x - x1) + (z.y - y1) * (z.y - y1);
 	REAL r = native_sqrt(rr + z.z * z.z);
 	REAL temp = r;
-	REAL phi = 0.0;
+	REAL phi = REALC(0.0);
 
 	if (!fractal->transformCommon.functionEnabledYFalse)
 	{
@@ -65,8 +65,8 @@ REAL4 MsltoeToroidalV3Iteration(REAL4 z, __global sFractalCl *fractal, sExtended
 
 	r = r + (aux->r - r) * fractal->transformCommon.offsetR0;
 
-	REAL rp = pow(r, fractal->bulb.power - 1.0) / fractal->transformCommon.scaleB1;
-	aux->DE = rp * aux->DE * (fractal->bulb.power + fractal->analyticDE.offset1) + 1.0;
+	REAL rp = pow(r, fractal->bulb.power - REALC(1.0)) / fractal->transformCommon.scaleB1;
+	aux->DE = rp * aux->DE * (fractal->bulb.power + fractal->analyticDE.offset1) + REALC(1.0);
 	rp *= r;
 
 	phi *= fractal->transformCommon.pwr8;
@@ -112,7 +112,7 @@ REAL4 MsltoeToroidalV3Iteration(REAL4 z, __global sFractalCl *fractal, sExtended
 	{
 		// REAL lengthTempZ = -length(z);
 		//  if (lengthTempZ > -1e-21) lengthTempZ = -1e-21;   //  z is neg.)
-		z *= 1.0 - fractal->transformCommon.offset / length(z);
+		z *= REALC(1.0) - fractal->transformCommon.offset / length(z);
 		// aux->DE = aux->DE * fabs(1.0 + fractal->transformCommon.offset / -length(z));
 		z *= fractal->transformCommon.scale;
 		aux->DE = aux->DE * fabs(fractal->transformCommon.scale);
@@ -126,11 +126,11 @@ REAL4 MsltoeToroidalV3Iteration(REAL4 z, __global sFractalCl *fractal, sExtended
 		aux->DE0 = length(z);
 		if (aux->DE0 > fractal->transformCommon.offsetA1)
 		{
-			aux->DE0 = 0.5 * log(aux->DE0) * aux->DE0 / aux->DE;
+			aux->DE0 = REALC(0.5) * log(aux->DE0) * aux->DE0 / aux->DE;
 		}
 		else
 		{
-			aux->DE0 = 0.0;
+			aux->DE0 = REALC(0.0);
 		}
 
 		if (!fractal->analyticDE.enabledFalse)
@@ -148,7 +148,7 @@ REAL4 MsltoeToroidalV3Iteration(REAL4 z, __global sFractalCl *fractal, sExtended
 		}
 		else
 		{
-			aux->dist = aux->DE0 * (1.0 - fractal->transformCommon.offset0)
+			aux->dist = aux->DE0 * (REALC(1.0) - fractal->transformCommon.offset0)
 									- min(aux->dist, aux->DE0) * fractal->transformCommon.offset0;
 		}
 		if (fractal->analyticDE.enabled) aux->dist = fabs(aux->dist);
@@ -165,7 +165,7 @@ REAL4 MsltoeToroidalV3Iteration(REAL4 z, __global sFractalCl *fractal, sExtended
 		// last two z lengths
 		if (fractal->transformCommon.functionEnabledPFalse)
 		{
-			REAL lastVec = 0.0;
+			REAL lastVec = REALC(0.0);
 			REAL4 oldPt = aux->old_z;
 			REAL lastZ = length(oldPt); // aux->old_r;
 			REAL newZ = length(z);

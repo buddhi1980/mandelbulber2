@@ -37,9 +37,9 @@ REAL3 RefractVector(const REAL3 normal, const REAL3 incident, REAL n1, REAL n2)
 {
 	const REAL n = n1 / n2;
 	const REAL cosI = -dot(normal, incident);
-	const REAL sinT2 = n * n * (1.0 - cosI * cosI);
-	if (sinT2 > 1.0) return (REAL3){0.0, 0.0, 0.0}; // total internal reflection
-	const REAL cosT = sqrt(1.0 - sinT2);
+	const REAL sinT2 = n * n * (REALC(1.0) - cosI * cosI);
+	if (sinT2 > REALC(1.0)) return (REAL3){REALC(0.0), REALC(0.0), REALC(0.0)}; // total internal reflection
+	const REAL cosT = sqrt(REALC(1.0) - sinT2);
 	return incident * n + normal * (n * cosI - cosT);
 }
 #endif
@@ -49,11 +49,11 @@ REAL Reflectance(const REAL3 normal, const REAL3 incident, REAL n1, REAL n2)
 {
 	const REAL n = n1 / n2;
 	const REAL cosI = -dot(normal, incident);
-	const REAL sinT2 = n * n * (1.0 - cosI * cosI);
-	if (sinT2 > 1.0) return 1.0; // total internal reflection
-	const REAL cosT = sqrt(1.0 - sinT2);
+	const REAL sinT2 = n * n * (REALC(1.0) - cosI * cosI);
+	if (sinT2 > REALC(1.0)) return REALC(1.0); // total internal reflection
+	const REAL cosT = sqrt(REALC(1.0) - sinT2);
 	const REAL r0rth = (n1 * cosI - n2 * cosT) / (n1 * cosI + n2 * cosT);
 	const REAL rPar = (n2 * cosI - n1 * cosT) / (n2 * cosI + n1 * cosT);
-	return (r0rth * r0rth + rPar * rPar) / 2.0;
+	return (r0rth * r0rth + rPar * rPar) / REALC(2.0);
 }
 #endif

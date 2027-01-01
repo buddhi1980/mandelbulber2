@@ -17,8 +17,8 @@
 
 REAL4 RiemannSphereMsltoeV2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
-	REAL theta = 0.0;
-	REAL phi = 0.0;
+	REAL theta = REALC(0.0);
+	REAL phi = REALC(0.0);
 	REAL rx;
 	REAL rz;
 	REAL r = aux->r;
@@ -32,21 +32,21 @@ REAL4 RiemannSphereMsltoeV2Iteration(REAL4 z, __global sFractalCl *fractal, sExt
 	// if (fabs(z.x) < 1e-21) z.x = 1e-21;
 	// if (fabs(z.z) < 1e-21) z.z = 1e-21;
 
-	rx = z.x / (z.y - 1.0);
-	theta = 8.0 * atan2(2.0 * rx, rx * rx - 1.0);
-	rz = z.z / (z.y - 1.0);
-	phi = 8.0 * atan2(2.0 * rz, rz * rz - 1.0);
+	rx = z.x / (z.y - REALC(1.0));
+	theta = REALC(8.0) * atan2(REALC(2.0) * rx, rx * rx - REALC(1.0));
+	rz = z.z / (z.y - REALC(1.0));
+	phi = REALC(8.0) * atan2(REALC(2.0) * rz, rz * rz - REALC(1.0));
 
 	theta *= fractal->transformCommon.scaleA1;
 	phi *= fractal->transformCommon.scaleB1;
 
-	rx = native_sin(theta) / (1.0 + native_cos(theta));
-	rz = native_sin(phi) / (1.0 + native_cos(phi));
+	rx = native_sin(theta) / (REALC(1.0) + native_cos(theta));
+	rz = native_sin(phi) / (REALC(1.0) + native_cos(phi));
 	REAL rXZ = rx * rx + rz * rz;
-	REAL d = 2.0 / (rXZ + 1.0);
+	REAL d = REALC(2.0) / (rXZ + REALC(1.0));
 
 	REAL a1 = rx * d;
-	REAL b1 = (rXZ - 1.0) * 0.5 * d;
+	REAL b1 = (rXZ - REALC(1.0)) * REALC(0.5) * d;
 	REAL c1 = rz * d;
 
 	REAL rrrr = r * r * r * r;
@@ -59,7 +59,7 @@ REAL4 RiemannSphereMsltoeV2Iteration(REAL4 z, __global sFractalCl *fractal, sExt
 
 	if (fractal->analyticDE.enabled)
 	{
-		aux->DE *= 8.0 * fractal->transformCommon.scale08 * length(z) / r;
+		aux->DE *= REALC(8.0) * fractal->transformCommon.scale08 * length(z) / r;
 		aux->DE = aux->DE * fractal->analyticDE.scale1 + fractal->analyticDE.offset1;
 	}
 	return z;

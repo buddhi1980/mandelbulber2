@@ -75,15 +75,13 @@ REAL CalcDistThresh(REAL3 point, __constant sClInConstants *consts)
 	}
 
 #if defined(PERSP_EQUIRECTANGULAR)
-	distThresh *= 0.5;
+	distThresh *= REALC(0.5);
 #endif
 
 #ifdef ADVANCED_QUALITY
 	distThresh = clamp(distThresh, consts->params.detailSizeMin, consts->params.detailSizeMax);
 #else
-#ifndef DOUBLE_PRECISION
-	distThresh = max(distThresh, 1e-6f);
-#endif
+	distThresh = max(distThresh, REAL_EPS);
 #endif
 
 	return distThresh;
@@ -96,12 +94,10 @@ REAL CalcDelta(REAL3 point, __constant sClInConstants *consts)
 	delta = length(consts->params.camera - point) * consts->params.resolution * consts->params.fov;
 
 #if defined(PERSP_EQUIRECTANGULAR)
-	delta *= 0.5;
+	delta *= REALC(0.5);
 #endif
 
-#ifndef DOUBLE_PRECISION
-	delta = max(delta, 1e-6f);
-#endif
+	delta = max(delta, REAL_EPS);
 	return delta;
 }
 
@@ -109,11 +105,11 @@ formulaOut CalculateDistanceSimple(__constant sClInConstants *consts, REAL3 poin
 	sClCalcParams *calcParam, sRenderData *renderData, int hybridSequenceIndex, int internalObjectId)
 {
 	formulaOut out;
-	out.z = (REAL4)(0.0, 0.0, 0.0, 0.0);
+	out.z = (REAL4)(REALC(0.0), REALC(0.0), REALC(0.0), REALC(0.0));
 	out.iters = 0;
-	out.distance = 0.0;
-	out.colorIndex = 0.0;
-	out.orbitTrapR = 0.0;
+	out.distance = REALC(0.0);
+	out.colorIndex = REALC(0.0);
+	out.orbitTrapR = REALC(0.0);
 	out.maxiter = false;
 	out.objectId = 0;
 
@@ -139,7 +135,7 @@ formulaOut CalculateDistanceSimple(__constant sClInConstants *consts, REAL3 poin
 		// never use maxiter if normal vectors are calculated
 		if (calcParam->normalCalculationMode) maxiter = false;
 
-		if (maxiter) out.distance = 0.0;
+		if (maxiter) out.distance = REALC(0.0);
 
 		if (out.iters < consts->params.minN && out.distance < calcParam->detailSize)
 			out.distance = calcParam->detailSize;
@@ -147,7 +143,7 @@ formulaOut CalculateDistanceSimple(__constant sClInConstants *consts, REAL3 poin
 #ifdef INTERIOR_MODE
 		if (!calcParam->normalCalculationMode)
 		{
-			if (out.distance < 0.5 * calcParam->detailSize || maxiter)
+			if (out.distance < REALC(0.5) * calcParam->detailSize || maxiter)
 			{
 				out.distance = calcParam->detailSize;
 				out.maxiter = false;
@@ -155,7 +151,7 @@ formulaOut CalculateDistanceSimple(__constant sClInConstants *consts, REAL3 poin
 		}
 		else
 		{
-			if (out.distance < 0.9 * calcParam->detailSize)
+			if (out.distance < REALC(0.9) * calcParam->detailSize)
 			{
 				out.distance = calcParam->detailSize - out.distance;
 				out.maxiter = false;
@@ -167,14 +163,14 @@ formulaOut CalculateDistanceSimple(__constant sClInConstants *consts, REAL3 poin
 		{
 			if (out.distance < calcParam->detailSize)
 			{
-				out.distance = calcParam->detailSize * 1.01;
+				out.distance = calcParam->detailSize * REALC(1.01);
 			}
 		}
 
-		if (isnan(out.distance)) out.distance = 0.0;
-		if (isinf(out.distance)) out.distance = 0.0;
-		if (out.distance < 0.0) out.distance = 0.0;
-		if (out.distance > 5.0) out.distance = 5.0;
+		if (isnan(out.distance)) out.distance = REALC(0.0);
+		if (isinf(out.distance)) out.distance = REALC(0.0);
+		if (out.distance < REALC(0.0)) out.distance = REALC(0.0);
+		if (out.distance > REALC(5.0)) out.distance = REALC(5.0);
 	}
 #endif // ANALYTIC_DE
 
@@ -188,11 +184,11 @@ formulaOut CalculateDistanceSimple(__constant sClInConstants *consts, REAL3 poin
 
 #ifdef ADVANCED_QUALITY
 		REAL delta =
-			max(length(point) * 1.0e-6, calcParam->detailSize * consts->params.deltaDERelativeDelta);
+			max(length(point) * REAL_EPS, calcParam->detailSize * consts->params.deltaDERelativeDelta);
 #else
-		REAL delta = max(length(point) * 1.0e-6, calcParam->detailSize * 0.1);
+		REAL delta = max(length(point) * REAL_EPS, calcParam->detailSize * REALC(0.1));
 #endif
-		REAL3 dr = 0.0;
+		REAL3 dr = REALC(0.0);
 
 		out = Fractal(consts, point, calcParam, calcModeDeltaDE1, NULL, internalObjectId, renderData,
 			hybridSequenceIndex, point, false);
@@ -211,12 +207,12 @@ formulaOut CalculateDistanceSimple(__constant sClInConstants *consts, REAL3 poin
 #endif
 
 		REAL3 deltas[6];
-		deltas[0] = (REAL3){delta, 0.0, 0.0};
-		deltas[1] = (REAL3){-delta, 0.0, 0.0};
-		deltas[2] = (REAL3){0.0, delta, 0.0};
-		deltas[3] = (REAL3){0.0, -delta, 0.0};
-		deltas[4] = (REAL3){0.0, 0.0, delta};
-		deltas[5] = (REAL3){0.0, 0.0, -delta};
+		deltas[0] = (REAL3){delta, REALC(0.0), REALC(0.0)};
+		deltas[1] = (REAL3){-delta, REALC(0.0), REALC(0.0)};
+		deltas[2] = (REAL3){REALC(0.0), delta, REALC(0.0)};
+		deltas[3] = (REAL3){REALC(0.0), -delta, REALC(0.0)};
+		deltas[4] = (REAL3){REALC(0.0), REALC(0.0), delta};
+		deltas[5] = (REAL3){REALC(0.0), REALC(0.0), -delta};
 
 		REAL rDelta[6];
 		for (int i = 0; i < 6; i++)
@@ -226,7 +222,7 @@ formulaOut CalculateDistanceSimple(__constant sClInConstants *consts, REAL3 poin
 					.z);
 			if (isnan(rDelta[i]) || isinf(rDelta[i]))
 			{
-				rDelta[i] = 0.0;
+				rDelta[i] = REALC(0.0);
 			}
 		}
 		dr.x = min(fabs(rDelta[0] - r), fabs(rDelta[1] - r)) / delta;
@@ -235,19 +231,19 @@ formulaOut CalculateDistanceSimple(__constant sClInConstants *consts, REAL3 poin
 
 		REAL d = length(dr);
 
-		if (isinf(r) || isinf(d) || isnan(r) || isnan(d) || d < 1e-10)
+		if (isinf(r) || isinf(d) || isnan(r) || isnan(d) || d < REAL_EPS_SMALL)
 		{
 			out.distance = calcParam->detailSize;
 		}
 		else
 		{
 #ifdef DELTA_LINEAR_DE
-			out.distance = 0.5 * r / d;
+			out.distance = REALC(0.5) * r / d;
 #elif DELTA_LOG_DE
-			out.distance = 0.5 * r * native_log(r) / d;
+			out.distance = REALC(0.5) * r * native_log(r) / d;
 #elif DELTA_PSEUDO_KLEINIAN_DE
 			REAL rxy = native_sqrt(out.z.x * out.z.x + out.z.y * out.z.y);
-			out.distance = max(rxy - 0.92784, fabs(rxy * out.z.z) / r) / d;
+			out.distance = max(rxy - REALC(0.92784), fabs(rxy * out.z.z) / r) / d;
 #elif DELTA_JOS_KLEINIAN_DE
 			REAL4 z = out.z;
 			REAL rxy = native_sqrt(z.x * z.x + z.z * z.z);
@@ -257,7 +253,7 @@ formulaOut CalculateDistanceSimple(__constant sClInConstants *consts, REAL3 poin
 			REAL4 absZ = fabs(zFromIters);
 			REAL maxZ = max(max(absZ.x, absZ.y), absZ.z);
 			REAL maxDr = max(max(fabs(dr.x), fabs(dr.y)), fabs(dr.z));
-			out.distance = 0.5 * maxZ / maxDr;
+			out.distance = REALC(0.5) * maxZ / maxDr;
 #endif
 		}
 
@@ -267,7 +263,7 @@ formulaOut CalculateDistanceSimple(__constant sClInConstants *consts, REAL3 poin
 		// never use maxiter if normal vectors are calculated
 		if (calcParam->normalCalculationMode) maxiter = false;
 
-		if (maxiter) out.distance = 0.0;
+		if (maxiter) out.distance = REALC(0.0);
 
 		if (out.iters < consts->params.minN && out.distance < calcParam->detailSize)
 			out.distance = calcParam->detailSize;
@@ -275,7 +271,7 @@ formulaOut CalculateDistanceSimple(__constant sClInConstants *consts, REAL3 poin
 #ifdef INTERIOR_MODE
 		if (!calcParam->normalCalculationMode)
 		{
-			if (out.distance < 0.5 * calcParam->detailSize || maxiter)
+			if (out.distance < REALC(0.5) * calcParam->detailSize || maxiter)
 			{
 				out.distance = calcParam->detailSize;
 				out.maxiter = false;
@@ -283,7 +279,7 @@ formulaOut CalculateDistanceSimple(__constant sClInConstants *consts, REAL3 poin
 		}
 		else
 		{
-			if (out.distance < 0.9 * calcParam->detailSize)
+			if (out.distance < REALC(0.9) * calcParam->detailSize)
 			{
 				out.distance = calcParam->detailSize - out.distance;
 				out.maxiter = false;
@@ -295,12 +291,12 @@ formulaOut CalculateDistanceSimple(__constant sClInConstants *consts, REAL3 poin
 		{
 			if (out.distance < calcParam->detailSize)
 			{
-				out.distance = calcParam->detailSize * 1.01;
+				out.distance = calcParam->detailSize * REALC(1.01);
 			}
 		}
 
-		if (out.distance < 0.0) out.distance = 0.0;
-		if (out.distance > 5.0) out.distance = 5.0;
+		if (out.distance < REALC(0.0)) out.distance = REALC(0.0);
+		if (out.distance > REALC(5.0)) out.distance = REALC(5.0);
 	}
 #endif // DELTA_DE
 
@@ -350,7 +346,7 @@ void mergeChildIntoParentCl(const ObjectTreeStackFrameCl *child, ObjectTreeStack
 		case nodeTypeBooleanSub:
 		{
 			// to preserve rendering of correct material (without noise)
-			if (childDistance < parent->detailSize * 1.5 * 1.5)
+			if (childDistance < parent->detailSize * REALC(1.5) * REALC(1.5))
 			{
 				parent->closestObjectId = child->closestObjectId;
 				parent->closestObjectSequence = child->closestObjectSequence;
@@ -358,7 +354,7 @@ void mergeChildIntoParentCl(const ObjectTreeStackFrameCl *child, ObjectTreeStack
 				parent->hasTransformedPoint = child->hasTransformedPoint;
 			}
 
-			if (parent->cumulativeDistance >= 1e19)
+			if (parent->cumulativeDistance >= REALC(1e19))
 			{
 				parent->cumulativeDistance = childDistance;
 				parent->closestObjectId = child->closestObjectId;
@@ -366,9 +362,9 @@ void mergeChildIntoParentCl(const ObjectTreeStackFrameCl *child, ObjectTreeStack
 				parent->transformedPoint = child->transformedPoint;
 				parent->hasTransformedPoint = child->hasTransformedPoint;
 			}
-			else if (parent->detailSize > 0.0 && childDistance < parent->detailSize * 1.5)
+			else if (parent->detailSize > REALC(0.0) && childDistance < parent->detailSize * REALC(1.5))
 			{
-				const REAL limitDist = parent->detailSize * 1.5;
+				const REAL limitDist = parent->detailSize * REALC(1.5);
 
 				if (childDistance < limitDist)
 				{
@@ -393,7 +389,7 @@ void mergeChildIntoParentCl(const ObjectTreeStackFrameCl *child, ObjectTreeStack
 				else
 				{
 					const REAL adjustedDistance = max(limitDist - childDistance, parent->cumulativeDistance);
-					parent->cumulativeDistance = (adjustedDistance < 0.0) ? 0.0 : adjustedDistance;
+					parent->cumulativeDistance = (adjustedDistance < REALC(0.0)) ? REALC(0.0) : adjustedDistance;
 					parent->closestObjectId = child->closestObjectId;
 					parent->closestObjectSequence = child->closestObjectSequence;
 					parent->transformedPoint = child->transformedPoint;
@@ -410,7 +406,7 @@ void mergeChildIntoParentCl(const ObjectTreeStackFrameCl *child, ObjectTreeStack
 			const bool smoothEnabled = child->smoothCombineEnable;
 			const REAL smoothDistance = child->smoothCombineDistance;
 
-			if (smoothEnabled && parent->cumulativeDistance < 1e19)
+			if (smoothEnabled && parent->cumulativeDistance < REALC(1e19))
 			{
 				const REAL parentDistanceBefore = parent->cumulativeDistance;
 				parent->cumulativeDistance =
@@ -440,15 +436,15 @@ formulaOut CalculateDistance(__constant sClInConstants *consts, REAL3 point,
 	sClCalcParams *calcParam, sRenderData *renderData)
 {
 	formulaOut out;
-	out.z = (REAL4)(0.0, 0.0, 0.0, 0.0);
+	out.z = (REAL4)(REALC(0.0), REALC(0.0), REALC(0.0), REALC(0.0));
 	out.iters = 0;
-	out.distance = 0.0;
-	out.colorIndex = 0.0;
-	out.orbitTrapR = 0.0;
+	out.distance = REALC(0.0);
+	out.colorIndex = REALC(0.0);
+	out.orbitTrapR = REALC(0.0);
 	out.maxiter = false;
 	out.objectId = 0;
 
-	REAL limitBoxDist = 0.0;
+	REAL limitBoxDist = REALC(0.0);
 	int totalIters = 0;
 
 #ifdef LIMITS_ENABLED
@@ -478,7 +474,7 @@ formulaOut CalculateDistance(__constant sClInConstants *consts, REAL3 point,
 	const int nodeCount = renderData->numberOfNodes;
 	const int numberOfObjects = renderData->numberOfObjects;
 
-	stack[0].cumulativeDistance = 1e20;
+	stack[0].cumulativeDistance = REALC(1e20);
 	stack[0].level = 0;
 	stack[0].closestObjectId = -1;
 	stack[0].closestObjectSequence = -1;
@@ -487,7 +483,7 @@ formulaOut CalculateDistance(__constant sClInConstants *consts, REAL3 point,
 	stack[0].transformedPoint = point;
 	stack[0].hasTransformedPoint = false;
 	stack[0].smoothCombineEnable = 0;
-	stack[0].smoothCombineDistance = 0.0;
+	stack[0].smoothCombineDistance = REALC(0.0);
 
 	int stackLevel = 0;
 	int numberOfFractalsToSkip = 0;
@@ -505,7 +501,7 @@ formulaOut CalculateDistance(__constant sClInConstants *consts, REAL3 point,
 		{
 			continue;
 		}
-		REAL distance = 1e20;
+		REAL distance = REALC(1e20);
 		int objectId = -1;
 		int sequenceIndex = -1;
 		int leafIters = 0;
@@ -523,15 +519,15 @@ formulaOut CalculateDistance(__constant sClInConstants *consts, REAL3 point,
 		const REAL detailMult = node->detailLevelMultiplier;
 		REAL savedDetailSize = calcParam->detailSize;
 
-		if (absNodeScale > 0.0 && detailMult > 0.0)
+		if (absNodeScale > REALC(0.0) && detailMult > REALC(0.0))
 		{
 			calcParam->detailSize = savedDetailSize / absNodeScale / detailMult;
 		}
-		else if (absNodeScale > 0.0)
+		else if (absNodeScale > REALC(0.0))
 		{
 			calcParam->detailSize = savedDetailSize / absNodeScale;
 		}
-		else if (detailMult > 0.0)
+		else if (detailMult > REALC(0.0))
 		{
 			calcParam->detailSize = savedDetailSize / detailMult;
 		}
@@ -575,12 +571,12 @@ formulaOut CalculateDistance(__constant sClInConstants *consts, REAL3 point,
 				if (objectId >= 0)
 				{
 #ifdef FRACTALIZE_TEXTURE
-					REAL reduceDisplacement = 1.0;
+					REAL reduceDisplacement = REALC(1.0);
 					REAL3 pointForDisplacement = FractalizeTexture(
 						point, consts, calcParam, renderData, objectId, sequenceIndex, &reduceDisplacement);
 #else
 #ifdef USE_DISPLACEMENT_TEXTURE
-					const REAL reduceDisplacement = 1.0;
+					const REAL reduceDisplacement = REALC(1.0);
 #endif
 					const REAL3 pointForDisplacement = point;
 #endif
@@ -602,7 +598,7 @@ formulaOut CalculateDistance(__constant sClInConstants *consts, REAL3 point,
 				if (primIdx >= 0 && primIdx < renderData->numberOfPrimitives)
 				{
 					__global sPrimitiveCl *primitive = &renderData->primitives[primIdx];
-					distance = PrimitiveDistanceByType(primitive, pointTransformed, 1e20);
+					distance = PrimitiveDistanceByType(primitive, pointTransformed, REALC(1e20));
 					distance *= absNodeScale;
 					objectId = node->internalObjectId;
 				}
@@ -611,7 +607,7 @@ formulaOut CalculateDistance(__constant sClInConstants *consts, REAL3 point,
 				if (objectId >= 0)
 				{
 #ifdef USE_DISPLACEMENT_TEXTURE
-					distance = DisplacementMap(distance, point, objectId, renderData, 1.0);
+					distance = DisplacementMap(distance, point, objectId, renderData, REALC(1.0));
 #endif
 #if defined(USE_PERLIN_NOISE) && defined(USE_PERLIN_NOISE_DISPLACEMENT)
 					distance = PerlinNoiseDisplacement(distance, point, renderData, objectId);
@@ -636,12 +632,12 @@ formulaOut CalculateDistance(__constant sClInConstants *consts, REAL3 point,
 				if (objectId >= 0)
 				{
 #ifdef FRACTALIZE_TEXTURE
-					REAL reduceDisplacement = 1.0;
+					REAL reduceDisplacement = REALC(1.0);
 					REAL3 pointForDisplacement = FractalizeTexture(
 						point, consts, calcParam, renderData, objectId, sequenceIndex, &reduceDisplacement);
 #else
 #ifdef USE_DISPLACEMENT_TEXTURE
-					const REAL reduceDisplacement = 1.0;
+					const REAL reduceDisplacement = REALC(1.0);
 #endif
 					const REAL3 pointForDisplacement = point;
 #endif
@@ -666,7 +662,7 @@ formulaOut CalculateDistance(__constant sClInConstants *consts, REAL3 point,
 				if (stackLevel < MAX_TREE_LEVELS)
 				{
 					stack[stackLevel].cumulativeDistance =
-						(node->type == nodeTypeBooleanMul) ? -1e20 : 1e20;
+						(node->type == nodeTypeBooleanMul) ? -REALC(1e20) : REALC(1e20);
 					stack[stackLevel].level = node->level;
 					stack[stackLevel].nodeType = node->type;
 					stack[stackLevel].closestObjectId = -1;
@@ -758,7 +754,7 @@ formulaOut CalculateDistance(__constant sClInConstants *consts, REAL3 point,
 		out.transformedPoint = point;
 	}
 
-	out.detailLevelMultiplier = 1.0;
+	out.detailLevelMultiplier = REALC(1.0);
 	if (stack[0].closestObjectId >= 0 && stack[0].closestObjectId < numberOfObjects)
 	{
 		out.detailLevelMultiplier =

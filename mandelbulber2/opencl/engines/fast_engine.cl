@@ -56,7 +56,7 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff,
 	REAL2 screenPoint = (REAL2){convert_float(imageX), convert_float(imageY)};
 	REAL width = convert_float(consts->params.imageWidth);
 	REAL height = convert_float(consts->params.imageHeight);
-	REAL resolution = 1.0 / height;
+	REAL resolution = REALC(1.0) / height;
 
 	//-------- decode data file ----------------
 	int primitivesMainOffset = GetInteger(3 * sizeof(int), inBuff);
@@ -191,30 +191,30 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff,
 	sClPixel pixel;
 
 #ifdef STEREO_REYCYAN
-	REAL3 pixelLeftColor = 0.0;
-	REAL3 pixelRightColor = 0.0;
+	REAL3 pixelLeftColor = REALC(0.0);
+	REAL3 pixelRightColor = REALC(0.0);
 	for (int eye = 0; eye < 2; eye++)
 	{
 #endif
 
 		// auxiliary vectors
-		const REAL3 one = (REAL3){1.0, 0.0, 0.0};
-		const REAL3 ones = 1.0;
+		const REAL3 one = (REAL3){REALC(1.0), REALC(0.0), REALC(0.0)};
+		const REAL3 ones = REALC(1.0);
 
 		// main rotation matrix
 		matrix33 rot;
-		rot.m1 = (REAL3){1.0, 0.0, 0.0};
-		rot.m2 = (REAL3){0.0, 1.0, 0.0};
-		rot.m3 = (REAL3){0.0, 0.0, 1.0};
+		rot.m1 = (REAL3){REALC(1.0), REALC(0.0), REALC(0.0)};
+		rot.m2 = (REAL3){REALC(0.0), REALC(1.0), REALC(0.0)};
+		rot.m3 = (REAL3){REALC(0.0), REALC(0.0), REALC(1.0)};
 
 		rot = RotateZ(rot, consts->params.viewAngle.x);
 		rot = RotateX(rot, consts->params.viewAngle.y);
 		rot = RotateY(rot, consts->params.viewAngle.z);
 
-		REAL lightAlpha = -45.0 / 180.0 * M_PI_F;
-		REAL lightBeta = 45.0 / 180.0 * M_PI_F;
-		REAL3 lightVector = (REAL3){cos(lightAlpha - 0.5 * M_PI_F) * cos(lightBeta),
-			sin(lightAlpha - 0.5 * M_PI_F) * cos(lightBeta), sin(lightBeta)};
+		REAL lightAlpha = -REALC(45.0) / REALC(180.0) * M_PI_F;
+		REAL lightBeta = REALC(45.0) / REALC(180.0) * M_PI_F;
+		REAL3 lightVector = (REAL3){cos(lightAlpha - REALC(0.5) * M_PI_F) * cos(lightBeta),
+			sin(lightAlpha - REALC(0.5) * M_PI_F) * cos(lightBeta), sin(lightBeta)};
 		lightVector = Matrix33MulFloat3(rot, lightVector);
 
 		rot = RotateZ(rot, -consts->params.sweetSpotHAngle);
@@ -225,7 +225,7 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff,
 
 // view vector
 #ifdef PERSP_EQUIRECTANGULAR
-		REAL aspectRatio = 2.0;
+		REAL aspectRatio = REALC(2.0);
 #else
 	REAL aspectRatio = width / height;
 #endif
@@ -239,9 +239,9 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff,
 #endif
 
 		REAL2 normalizedScreenPoint;
-		normalizedScreenPoint.x = (screenPoint.x / width - 0.5);
-		normalizedScreenPoint.y = -(screenPoint.y / height - 0.5);
-		if (consts->params.legacyCoordinateSystem) normalizedScreenPoint.y *= -1.0;
+		normalizedScreenPoint.x = (screenPoint.x / width - REALC(0.5));
+		normalizedScreenPoint.y = -(screenPoint.y / height - REALC(0.5));
+		if (consts->params.legacyCoordinateSystem) normalizedScreenPoint.y *= -REALC(1.0);
 
 #ifdef STEREOSCOPIC
 #ifndef STEREO_REYCYAN
@@ -258,9 +258,9 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff,
 #ifndef PERSP_FISH_EYE_CUT
 
 #ifdef PERSP_EQUIRECTANGULAR // reduce of stereo effect on poles
-		REAL stereoIntensity = 1.0 - pow(normalizedScreenPoint.y * 2.0, 10.0);
+		REAL stereoIntensity = REALC(1.0) - pow(normalizedScreenPoint.y * REALC(2.0), REALC(10.0));
 #else
-		REAL stereoIntensity = 1.0;
+		REAL stereoIntensity = REALC(1.0);
 #endif
 
 		start = StereoCalcEyePosition(start, viewVector, consts->params.topVector,
@@ -270,20 +270,20 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff,
 		StereoViewVectorCorrection(consts->params.stereoInfiniteCorrection * stereoIntensity, &rot,
 			&rotInv, eye, consts->params.stereoSwapEyes, &viewVector);
 #else // PERSP_FISH_EYE_CUT
-		REAL3 eyePosition = 0.0;
+		REAL3 eyePosition = REALC(0.0);
 		REAL3 sideVector = normalize(cross(viewVector, consts->params.topVector));
 		REAL3 rightVector =
 			normalize(cross(consts->params.target - consts->params.camera, consts->params.topVector));
 		REAL eyeDistance = consts->params.stereoEyeDistance;
-		if (consts->params.stereoSwapEyes) eyeDistance *= -1.0;
+		if (consts->params.stereoSwapEyes) eyeDistance *= -REALC(1.0);
 
 		if (eye == 0)
 		{
-			eyePosition = start + 0.5 * (rightVector * eyeDistance + sideVector * eyeDistance);
+			eyePosition = start + REALC(0.5) * (rightVector * eyeDistance + sideVector * eyeDistance);
 		}
 		else
 		{
-			eyePosition = start - 0.5 * (rightVector * eyeDistance + sideVector * eyeDistance);
+			eyePosition = start - REALC(0.5) * (rightVector * eyeDistance + sideVector * eyeDistance);
 		}
 		start = eyePosition;
 #endif
@@ -295,16 +295,16 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff,
 		REAL3 point;
 		REAL scan, distThresh, distance;
 
-		scan = 1e-10;
+		scan = REAL_EPS_SMALL;
 
 		sClCalcParams calcParam;
 		calcParam.N = consts->params.N;
 		calcParam.normalCalculationMode = false;
 		calcParam.iterThreshMode = consts->params.iterThreshMode;
-		distThresh = 1e-6;
+		distThresh = REAL_EPS;
 
 		formulaOut outF;
-		REAL step = 0.0;
+		REAL step = REALC(0.0);
 
 		// ray-marching
 		for (count = 0; count < MAX_RAYMARCHING && scan < consts->params.viewDistanceMax; count++)
@@ -322,13 +322,13 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff,
 				distThresh *= renderData.objectsData[outF.objectId].detailLevelMultiplier;
 			}
 
-			if (distance < distThresh * 0.95)
+			if (distance < distThresh * REALC(0.95))
 			{
 				found = true;
 				break;
 			}
 
-			step = (distance - 0.5 * distThresh) * consts->params.DEFactor;
+			step = (distance - REALC(0.5) * distThresh) * consts->params.DEFactor;
 
 #ifdef ADVANCED_QUALITY
 			step = clamp(step, consts->params.absMinMarchingStep, consts->params.absMaxMarchingStep);
@@ -344,10 +344,10 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff,
 		// final binary searching
 		if (found)
 		{
-			step *= 0.5;
+			step *= REALC(0.5);
 			for (int i = 0; i < 5; i++)
 			{
-				if (distance < distThresh && distance > distThresh * 0.95)
+				if (distance < distThresh && distance > distThresh * REALC(0.95))
 				{
 					break;
 				}
@@ -357,24 +357,24 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff,
 					{
 						point += viewVector * step;
 					}
-					else if (distance < distThresh * 0.95)
+					else if (distance < distThresh * REALC(0.95))
 					{
 						point -= viewVector * step;
 					}
 				}
 				outF = CalculateDistance(consts, point, &calcParam, &renderData);
 				distance = outF.distance;
-				step *= 0.5;
+				step *= REALC(0.5);
 			}
 		}
 		else
 		{
-			scan = 1e20;
+			scan = REALC(1e20);
 		}
 
-		REAL3 colour = 0.7;
-		REAL alpha = 0.0;
-		REAL3 surfaceColour = 1.0;
+		REAL3 colour = REALC(0.7);
+		REAL alpha = REALC(0.0);
+		REAL3 surfaceColour = REALC(1.0);
 		if (found)
 		{
 			distThresh = CalcDistThresh(point, consts);
@@ -383,33 +383,33 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff,
 				NormalVector(consts, &renderData, point, distance, distThresh, false, &calcParam);
 
 			REAL shade = dot(lightVector, normal);
-			if (shade < 0.0) shade = 0.0;
+			if (shade < REALC(0.0)) shade = REALC(0.0);
 
 			REAL3 halfVector = lightVector - viewVector;
 			halfVector = fast_normalize(halfVector);
 			REAL specular = dot(normal, halfVector);
-			if (specular < 0.0) specular = 0.0;
-			specular = pown(specular, 30.0);
-			if (specular > 15.0) specular = 15.0;
+			if (specular < REALC(0.0)) specular = REALC(0.0);
+			specular = pown(specular, REALC(30.0));
+			if (specular > REALC(15.0)) specular = REALC(15.0);
 
 			colour = colour * (shade + specular);
-			alpha = 1.0;
+			alpha = REALC(1.0);
 		}
 		else
 		{
 #ifdef STEREOSCOPIC
-			REAL grid = 0.5
-									 + 0.5 * sin(10.0 * sin(atan2(viewVector.y, viewVector.x) * 10.0))
-											 * sin(10.0 * sin(atan2(viewVector.z, length(viewVector.xy)) * 10.0));
+			REAL grid = REALC(0.5)
+									 + REALC(0.5) * sin(REALC(10.0) * sin(atan2(viewVector.y, viewVector.x) * REALC(10.0)))
+											 * sin(REALC(10.0) * sin(atan2(viewVector.z, length(viewVector.xy)) * REALC(10.0)));
 			grid *= grid;
 			colour = grid;
 #else	 // not STEREOSCOPIC
-		colour = (REAL3){0.0, 0.0, screenPoint.y / height};
-		alpha = 0.0;
+		colour = (REAL3){REALC(0.0), REALC(0.0), screenPoint.y / height};
+		alpha = REALC(0.0);
 #endif // STEREOSCOPIC
 		}
 
-		REAL glow = count / 500.0 * consts->params.DEFactor;
+		REAL glow = count / REALC(500.0) * consts->params.DEFactor;
 
 #ifdef STEREO_REYCYAN
 		if (eye == 0)
@@ -440,7 +440,7 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff,
 #else	 // no STEREO_REYCYAN
 
 	pixel.image.s0 = colour.s0 + glow;
-	pixel.image.s1 = colour.s1 * glow * 10.0;
+	pixel.image.s1 = colour.s1 * glow * REALC(10.0);
 	pixel.image.s2 = colour.s2;
 	pixel.zBuffer = scan;
 	pixel.color = 128;

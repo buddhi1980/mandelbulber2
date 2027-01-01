@@ -17,8 +17,8 @@
 
 REAL4 TransfPlatonicSolidIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
-	REAL platonicR = 0.0;
-	REAL rho = 0.0;
+	REAL platonicR = REALC(0.0);
+	REAL rho = REALC(0.0);
 	if (!fractal->transformCommon.functionEnabledFalse)
 	{
 		rho = native_sqrt(aux->r); // the radius
@@ -33,9 +33,9 @@ REAL4 TransfPlatonicSolidIteration(REAL4 z, __global sFractalCl *fractal, sExten
 	}
 	else
 	{
-		REAL rho1 = 0.0;
-		REAL rho2 = 0.0;
-		REAL rho3 = 0.0;
+		REAL rho1 = REALC(0.0);
+		REAL rho2 = REALC(0.0);
+		REAL rho3 = REALC(0.0);
 		if (fractal->transformCommon.functionEnabledx) rho1 = native_sqrt(aux->r);
 		if (fractal->transformCommon.functionEnabledyFalse) rho2 = aux->r;
 		if (fractal->transformCommon.functionEnabledzFalse) rho3 = aux->r * aux->r;

@@ -69,13 +69,13 @@ void PerlinNoiseForShaders(__constant sClInConstants *consts, sClCalcParams *cal
 
 		perlin += shaderInputData->material->perlinNoiseValueOffset;
 
-		if (shaderInputData->material->perlinNoiseAbs) perlin = fabs(perlin - 0.5) * 2.0;
-		perlin = clamp(perlin, 0.0, 1.0);
+		if (shaderInputData->material->perlinNoiseAbs) perlin = fabs(perlin - REALC(0.5)) * REALC(2.0);
+		perlin = clamp(perlin, REALC(0.0), REALC(1.0));
 		shaderInputData->perlinNoise = perlin;
 	}
 	else
 	{
-		shaderInputData->perlinNoise = 0.0;
+		shaderInputData->perlinNoise = REALC(0.0);
 	}
 }
 #endif // USE_PERLIN_NOISE
@@ -84,16 +84,16 @@ void PerlinNoiseForShaders(__constant sClInConstants *consts, sClCalcParams *cal
 REAL3 PerlinNoiseForReflectance(sShaderInputDataCl *shaderInputData, REAL3 reflectance)
 {
 	REAL perlin = (shaderInputData->material->perlinNoiseReflectanceInvert)
-									 ? 1.0 - shaderInputData->perlinNoise
+									 ? REALC(1.0) - shaderInputData->perlinNoise
 									 : shaderInputData->perlinNoise;
-	REAL3 reflectancePerlin = 1.0;
+	REAL3 reflectancePerlin = REALC(1.0);
 
 #ifdef USE_REFLECTANCE_GRADIENT
 	if (shaderInputData->material->reflectanceGradientEnable)
 	{
 		REAL colorPosition = fmod(
 			perlin * shaderInputData->material->coloring_speed + shaderInputData->material->paletteOffset,
-			1.0);
+			REALC(1.0));
 
 		REAL3 gradientColor =
 			GetColorFromGradient(colorPosition, false, shaderInputData->paletteReflectanceLength,
@@ -108,7 +108,7 @@ REAL3 PerlinNoiseForReflectance(sShaderInputDataCl *shaderInputData, REAL3 refle
 		reflectancePerlin = perlinCol;
 	}
 	REAL perlinRefInt = shaderInputData->material->perlinNoiseReflectanceIntensity;
-	REAL perlinRefIntN = 1.0 - shaderInputData->material->perlinNoiseReflectanceIntensity;
+	REAL perlinRefIntN = REALC(1.0) - shaderInputData->material->perlinNoiseReflectanceIntensity;
 	reflectance *= reflectancePerlin * perlinRefInt + perlinRefIntN;
 
 	return reflectance;
@@ -122,16 +122,16 @@ REAL3 PerlinNoiseForTransparency(
 	sShaderInputDataCl *shaderInputData, REAL3 transparency, bool volumeMode)
 {
 	REAL perlin = (shaderInputData->material->perlinNoiseTransparencyColorInvert)
-									 ? 1.0 - shaderInputData->perlinNoise
+									 ? REALC(1.0) - shaderInputData->perlinNoise
 									 : shaderInputData->perlinNoise;
-	REAL3 transparencyPerlin = 1.0;
+	REAL3 transparencyPerlin = REALC(1.0);
 
 #ifdef USE_TRANSPARENCY_GRADIENT
 	if (shaderInputData->material->transparencyGradientEnable)
 	{
 		REAL colorPosition = fmod(
 			perlin * shaderInputData->material->coloring_speed + shaderInputData->material->paletteOffset,
-			1.0);
+			REALC(1.0));
 
 		REAL3 gradientColor =
 			GetColorFromGradient(colorPosition, false, shaderInputData->paletteTransparencyLength,
@@ -151,7 +151,7 @@ REAL3 PerlinNoiseForTransparency(
 											: shaderInputData->material->perlinNoiseTransparencyColorIntensity;
 
 	REAL perlinRefInt = intensity;
-	REAL perlinRefIntN = 1.0 - intensity;
+	REAL perlinRefIntN = REALC(1.0) - intensity;
 	transparency *= transparencyPerlin * perlinRefInt + perlinRefIntN;
 
 	return transparency;
@@ -174,9 +174,9 @@ REAL PerlinNoiseDisplacement(REAL distance, REAL3 point, sRenderData *renderData
 
 		perlin += mat->perlinNoiseValueOffset;
 
-		if (mat->perlinNoiseAbs) perlin = fabs(perlin - 0.5) * 2.0;
-		if (mat->perlinNoiseDisplacementInvert) perlin = 1.0 - perlin;
-		perlin = clamp(perlin, 0.0, 1.0);
+		if (mat->perlinNoiseAbs) perlin = fabs(perlin - REALC(0.5)) * REALC(2.0);
+		if (mat->perlinNoiseDisplacementInvert) perlin = REALC(1.0) - perlin;
+		perlin = clamp(perlin, REALC(0.0), REALC(1.0));
 
 		distance -= perlin * mat->perlinNoiseDisplacementIntensity;
 	}

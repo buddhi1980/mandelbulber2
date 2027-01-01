@@ -22,20 +22,20 @@ REAL4 TransfFoldingTetra3dIteration(REAL4 z, __global sFractalCl *fractal, sExte
 
 	if (fractal->transformCommon.functionEnabledx)
 	{
-		REAL temp = 0.0;
-		if (z.x + z.y < 0.0)
+		REAL temp = REALC(0.0);
+		if (z.x + z.y < REALC(0.0))
 		{
 			temp = -z.y;
 			z.y = -z.x;
 			z.x = temp;
 		}
-		if (z.x + z.z < 0.0)
+		if (z.x + z.z < REALC(0.0))
 		{
 			temp = -z.z;
 			z.z = -z.x;
 			z.x = temp;
 		}
-		if (z.y + z.z < 0.0)
+		if (z.y + z.z < REALC(0.0))
 		{
 			temp = -z.z;
 			z.z = -z.y;
@@ -44,19 +44,19 @@ REAL4 TransfFoldingTetra3dIteration(REAL4 z, __global sFractalCl *fractal, sExte
 	}
 	if (fractal->transformCommon.functionEnabledy)
 	{
-		if (z.x - z.y < 0.0)
+		if (z.x - z.y < REALC(0.0))
 		{
 			REAL temp = z.y;
 			z.y = z.x;
 			z.x = temp;
 		}
-		if (z.x - z.z < 0.0)
+		if (z.x - z.z < REALC(0.0))
 		{
 			REAL temp = z.z;
 			z.z = z.x;
 			z.x = temp;
 		}
-		if (z.y - z.z < 0.0)
+		if (z.y - z.z < REALC(0.0))
 		{
 			REAL temp = z.z;
 			z.z = z.y;

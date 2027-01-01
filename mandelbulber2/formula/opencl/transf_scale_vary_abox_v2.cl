@@ -20,7 +20,7 @@ REAL4 TransfScaleVaryAboxV2Iteration(REAL4 z, __global sFractalCl *fractal, sExt
 			&& aux->i < fractal->transformCommon.stopIterations)
 	{
 		z *= aux->actualScale;
-		aux->DE = mad(aux->DE, fabs(aux->actualScale), 1.0);
+		aux->DE = mad(aux->DE, fabs(aux->actualScale), REALC(1.0));
 		aux->r_dz *= fabs(aux->actualScale);
 
 		REAL base = fractal->mandelbox.scale;
@@ -59,7 +59,7 @@ REAL4 TransfScaleVaryAboxV2Iteration(REAL4 z, __global sFractalCl *fractal, sExt
 	else
 	{
 		z *= fractal->mandelbox.scale;
-		aux->DE = mad(aux->DE, fabs(fractal->mandelbox.scale), 1.0);
+		aux->DE = mad(aux->DE, fabs(fractal->mandelbox.scale), REALC(1.0));
 		aux->r_dz *= fabs(fractal->mandelbox.scale);
 	}
 
@@ -89,7 +89,7 @@ double4 TransfScaleVaryAboxV2Iteration(
 			&& aux->i < fractal->transformCommon.stopIterations)
 	{
 		z *= aux->actualScale;
-		aux->DE = aux->DE * fabs(aux->actualScale) + 1.0;
+		aux->DE = aux->DE * fabs(aux->actualScale) + REALC(1.0);
 		aux->r_dz *= fabs(aux->actualScale);
 
 		double base = fractal->mandelbox.scale;
@@ -128,7 +128,7 @@ double4 TransfScaleVaryAboxV2Iteration(
 	else
 	{
 		z *= fractal->mandelbox.scale;
-		aux->DE = aux->DE * fabs(fractal->mandelbox.scale) + 1.0;
+		aux->DE = aux->DE * fabs(fractal->mandelbox.scale) + REALC(1.0);
 		aux->r_dz *= fabs(fractal->mandelbox.scale);
 	}
 

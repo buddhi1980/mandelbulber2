@@ -37,25 +37,25 @@ REAL3 GlobalIlumination(__constant sClInConstants *consts, sRenderData *renderDa
 	sShaderInputDataCl *input, sClCalcParams *calcParam, image2d_t image2dBackground,
 	REAL3 objectColor, bool volumetricMode)
 {
-	REAL3 out = 0.0;
+	REAL3 out = REALC(0.0);
 	sShaderInputDataCl inputCopy = *input;
 	REAL3 objectColorTemp = objectColor;
-	REAL totalOpacity = 0.0;
+	REAL totalOpacity = REALC(0.0);
 
 	bool finished = false;
 	int maxDepth = (volumetricMode) ? 2 : consts->params.reflectionsMax;
 
-	REAL lastReflectance = 0.0;
-	REAL3 lastReflectanceColor = 0.0;
-	REAL3 lastDirection = 0.0;
+	REAL lastReflectance = REALC(0.0);
+	REAL3 lastReflectanceColor = REALC(0.0);
+	REAL3 lastDirection = REALC(0.0);
 
 	for (int rayDepth = 0; rayDepth < maxDepth; rayDepth++)
 	{
 		REAL3 reflectedDirection = inputCopy.normal;
-		REAL randomX = (Random(20000, &calcParam->randomSeed) - 10000) / 10000.0;
-		REAL randomY = (Random(20000, &calcParam->randomSeed) - 10000) / 10000.0;
-		REAL randomZ = (Random(20000, &calcParam->randomSeed) - 10000) / 10000.0;
-		REAL3 randomVector = (REAL3){randomX * 1.2, randomY * 1.2, randomZ * 1.2};
+		REAL randomX = (Random(20000, &calcParam->randomSeed) - 10000) / REALC(10000.0);
+		REAL randomY = (Random(20000, &calcParam->randomSeed) - 10000) / REALC(10000.0);
+		REAL randomZ = (Random(20000, &calcParam->randomSeed) - 10000) / REALC(10000.0);
+		REAL3 randomVector = (REAL3){randomX * REALC(1.2), randomY * REALC(1.2), randomZ * REALC(1.2)};
 
 		REAL3 randomizedDirection;
 		if (volumetricMode && rayDepth == 0)
@@ -65,12 +65,12 @@ REAL3 GlobalIlumination(__constant sClInConstants *consts, sRenderData *renderDa
 		else
 		{
 #if defined(USE_REFLECTANCE) && defined(MC_GI_USE_REFLECTANCE)
-			if (lastReflectance > 0.0)
+			if (lastReflectance > REALC(0.0))
 			{
-				if (Random(1000, &calcParam->randomSeed) / 1000.0 < lastReflectance)
+				if (Random(1000, &calcParam->randomSeed) / REALC(1000.0) < lastReflectance)
 				{
 					randomizedDirection =
-						lastDirection - 2.0 * dot(lastDirection, inputCopy.normal) * inputCopy.normal;
+						lastDirection - REALC(2.0) * dot(lastDirection, inputCopy.normal) * inputCopy.normal;
 				}
 				else
 				{
@@ -85,11 +85,11 @@ REAL3 GlobalIlumination(__constant sClInConstants *consts, sRenderData *renderDa
 		}
 		inputCopy.viewVector = randomizedDirection;
 
-		REAL dist = 0.0;
+		REAL dist = REALC(0.0);
 		bool found = false;
 		int objectId = 0;
 
-		REAL4 resultShader = 0.0;
+		REAL4 resultShader = REALC(0.0);
 		REAL3 newColor = objectColor;
 
 		for (REAL scan = inputCopy.distThresh; scan < consts->params.viewDistanceMax;
@@ -114,7 +114,7 @@ REAL3 GlobalIlumination(__constant sClInConstants *consts, sRenderData *renderDa
 
 			if (dist < distThresh)
 			{
-				if (scan < distThresh * 2.0)
+				if (scan < distThresh * REALC(2.0))
 				{
 					return out;
 				}
@@ -184,17 +184,17 @@ REAL3 GlobalIlumination(__constant sClInConstants *consts, sRenderData *renderDa
 #if USE_TEXTURES
 #ifdef USE_COLOR_TEXTURE
 			inputCopy.texColor = TO_CL_FLOAT3(TextureShader(consts, calcParam, &inputCopy, renderData, objectData,
-				inputCopy.material->colorTextureIndex, 1.0));
+				inputCopy.material->colorTextureIndex, REALC(1.0)));
 #endif
 
 #ifdef USE_DIFFUSION_TEXTURE
 			inputCopy.texDiffuse = TO_CL_FLOAT3(TextureShader(consts, calcParam, &inputCopy, renderData, objectData,
-				inputCopy.material->diffusionTextureIndex, 1.0));
+				inputCopy.material->diffusionTextureIndex, REALC(1.0)));
 #endif
 
 #ifdef USE_LUMINOSITY_TEXTURE
 			inputCopy.texLuminosity = TO_CL_FLOAT3(TextureShader(consts, calcParam, &inputCopy, renderData, objectData,
-				inputCopy.material->luminosityTextureIndex, 0.0));
+				inputCopy.material->luminosityTextureIndex, REALC(0.0)));
 #endif
 #endif
 
@@ -204,10 +204,10 @@ REAL3 GlobalIlumination(__constant sClInConstants *consts, sRenderData *renderDa
 #endif
 
 			sClGradientsCollection gradients;
-			REAL alpha = 1.0;
+			REAL alpha = REALC(1.0);
 			REAL3 outShadow;
 			REAL3 outAmbientOcclusion;
-			REAL3 outLuminosityEmissive = 0.0;
+			REAL3 outLuminosityEmissive = REALC(0.0);
 
 			REAL3 objectShader = ObjectShader(consts, renderData, &inputCopy, calcParam, &objectColor,
 				&specular, &iridescence, &outShadow, &outAmbientOcclusion, &outLuminosityEmissive, &alpha,
@@ -232,22 +232,22 @@ REAL3 GlobalIlumination(__constant sClInConstants *consts, sRenderData *renderDa
 			finished = true;
 		}
 
-		REAL opacityOut = 0.0;
+		REAL opacityOut = REALC(0.0);
 
 #if defined(MC_GI_VOLUMETRIC) && !defined(MC_GI_FOG_ILLUMINATION)
 		resultShader = VolumetricShader(
 			consts, renderData, &inputCopy, calcParam, image2dBackground, resultShader, &opacityOut);
 #endif
 
-		REAL influence = clamp(1.0 - totalOpacity, 0.0, 1.0);
-		resultShader = clamp(resultShader, 0.0, consts->params.monteCarloGIRadianceLimit);
+		REAL influence = clamp(REALC(1.0) - totalOpacity, REALC(0.0), REALC(1.0));
+		resultShader = clamp(resultShader, REALC(0.0), consts->params.monteCarloGIRadianceLimit);
 		out +=
 			resultShader.xyz * (objectColorTemp + lastReflectance * lastReflectanceColor) * influence;
 
 		totalOpacity += opacityOut;
 		objectColorTemp = newColor;
 
-		if (finished || totalOpacity > 1.0) break;
+		if (finished || totalOpacity > REALC(1.0)) break;
 	}
 	return out;
 }

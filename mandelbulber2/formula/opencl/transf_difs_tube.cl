@@ -103,7 +103,7 @@ REAL4 TransfDIFSTubeIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAu
 	if (fractal->transformCommon.functionEnabledCx) t = max(fabs(t), fabs(zc.z));
 	if (fractal->transformCommon.functionEnabledDFalse) t = native_sqrt(t * t + zc.z * zc.z);
 	if (fractal->transformCommon.functionEnabledEFalse)
-		t = max(fabs(t) * SQRT_3_4_F + zc.z * 0.5, -zc.z);
+		t = max(fabs(t) * SQRT_3_4_F + zc.z * REALC(0.5), -zc.z);
 	if (fractal->transformCommon.functionEnabledFFalse)
 	{
 		REAL zA = zc.z;
@@ -120,7 +120,7 @@ REAL4 TransfDIFSTubeIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAu
 		if (fractal->transformCommon.functionEnabledCzFalse)
 			zB = -zB + fractal->transformCommon.offsetC0;
 
-		t = max(fabs(t) * SQRT_3_4_F + zA * 0.5, zB);
+		t = max(fabs(t) * SQRT_3_4_F + zA * REALC(0.5), zB);
 	}
 
 	t -= fractal->transformCommon.offset02;
@@ -134,10 +134,10 @@ REAL4 TransfDIFSTubeIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAu
 
 	REAL cylH = fabs(zc.y) - fractal->transformCommon.offsetA1;
 
-	cylR = max(cylR, 0.0);
-	cylH = max(cylH, 0.0);
+	cylR = max(cylR, REALC(0.0));
+	cylH = max(cylH, REALC(0.0));
 	REAL cylD = native_sqrt(cylR * cylR + cylH * cylH);
-	cylD = min(max(cylR, cylH), 0.0) + cylD;
+	cylD = min(max(cylR, cylH), REALC(0.0)) + cylD;
 
 	REAL colDist = aux->dist;
 	aux->dist = min(aux->dist, cylD / (aux->DE + fractal->analyticDE.offset1));

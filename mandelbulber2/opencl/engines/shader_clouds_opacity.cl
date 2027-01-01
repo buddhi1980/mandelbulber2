@@ -36,25 +36,25 @@
 REAL CloudOpacity(__constant sClInConstants *consts, __global uchar *perlinNoiseSeeds,
 	REAL3 point, REAL distance, REAL detailSize, REAL *distanceOut)
 {
-	REAL h = 1.0; // height factor
+	REAL h = REALC(1.0); // height factor
 	REAL3 point2;
-	REAL distToGeometry = 0.0;
-	REAL opacityOut = 0.0;
+	REAL distToGeometry = REALC(0.0);
+	REAL opacityOut = REALC(0.0);
 
 	if (consts->params.cloudsPlaneShape)
 	{
 		point2 =
 			Matrix33MulFloat3(consts->params.mRotCloudsRotation, point - consts->params.cloudsCenter);
 		// h = clamp(1.0 - fabs(2.0 / consts->params.cloudsHeight * (point2.z)), 0.0, 1.0);
-		h = clamp(1.0 / (pow(point2.z / consts->params.cloudsHeight * 2.0, 6.0) + 0.99) - 0.01,
-			0.0, 1.0);
+		h = clamp(REALC(1.0) / (pow(point2.z / consts->params.cloudsHeight * REALC(2.0), REALC(6.0)) + REALC(0.99)) - REALC(0.01),
+			REALC(0.0), REALC(1.0));
 
-		distToGeometry = max(fabs(point2.z) - consts->params.cloudsHeight * 2.0, 0.0)
+		distToGeometry = max(fabs(point2.z) - consts->params.cloudsHeight * REALC(2.0), REALC(0.0))
 										 * consts->params.cloudsDEApproaching;
 	}
 	else
 	{
-		h = 1.0;
+		h = REALC(1.0);
 		point2 = point;
 	}
 
@@ -66,34 +66,34 @@ REAL CloudOpacity(__constant sClInConstants *consts, __global uchar *perlinNoise
 		//
 		//			0.0, 1.0);
 
-		h = clamp(1.0
+		h = clamp(REALC(1.0)
 									/ (pow((distance - consts->params.cloudsDistance)
-													 / consts->params.cloudsDistanceLayer * 2.0,
-											 6.0)
-										 + 0.99)
-								- 0.01,
-			0.0, 1.0);
+													 / consts->params.cloudsDistanceLayer * REALC(2.0),
+											 REALC(6.0))
+										 + REALC(0.99))
+								- REALC(0.01),
+			REALC(0.0), REALC(1.0));
 
 		distToGeometry = max(distToGeometry, fabs(distance - consts->params.cloudsDistance)
-																					 - consts->params.cloudsDistanceLayer * 2.0)
+																					 - consts->params.cloudsDistanceLayer * REALC(2.0))
 										 * consts->params.cloudsDEApproaching;
 	}
 
 	REAL distToCloud = distToGeometry;
-	if (h > 0.0)
+	if (h > REALC(0.0))
 	{
 		REAL opacity = NormalizedOctavePerlinNoise3D_0_1(point2.x / consts->params.cloudsPeriod,
 			point2.y / consts->params.cloudsPeriod, point2.z / consts->params.cloudsPeriod,
 			consts->params.cloudsSpeed * consts->params.frameNo, consts->params.cloudsIterations,
 			perlinNoiseSeeds);
 
-		distToCloud = fabs(1.0 - opacity - consts->params.cloudsDensity) * 0.2
+		distToCloud = fabs(REALC(1.0) - opacity - consts->params.cloudsDensity) * REALC(0.2)
 									* consts->params.cloudsPeriod * consts->params.cloudsDEMultiplier;
 
-		opacity = clamp(opacity - 1.0 + consts->params.cloudsDensity * 2.0, 0.0, 1.0);
+		opacity = clamp(opacity - REALC(1.0) + consts->params.cloudsDensity * REALC(2.0), REALC(0.0), REALC(1.0));
 
 		if (consts->params.cloudsSharpEdges)
-			opacity = 0.5 * (1.0 + tanh((opacity - 0.5) * consts->params.cloudsSharpness));
+			opacity = REALC(0.5) * (REALC(1.0) + tanh((opacity - REALC(0.5)) * consts->params.cloudsSharpness));
 
 		opacity *= consts->params.cloudsOpacity;
 
@@ -102,8 +102,8 @@ REAL CloudOpacity(__constant sClInConstants *consts, __global uchar *perlinNoise
 
 	//*distanceOut = max(distToGeometry, distToCloud);
 	*distanceOut = max(max(distToGeometry, distToCloud),
-		max(consts->params.cloudsPeriod * 0.02 / consts->params.cloudsDetailAccuracy,
-			detailSize * 5.0 / consts->params.cloudsDetailAccuracy));
+		max(consts->params.cloudsPeriod * REALC(0.02) / consts->params.cloudsDetailAccuracy,
+			detailSize * REALC(5.0) / consts->params.cloudsDetailAccuracy));
 
 	return opacityOut;
 }

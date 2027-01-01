@@ -17,7 +17,7 @@
 REAL4 PseudoKleinianTrigV3Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 { // info amoser's complex sine formula, DE by amoser
 	REAL4 oldZ = z;
-	REAL temp = 0.0;
+	REAL temp = REALC(0.0);
 
 	// pi scale
 	if (fractal->transformCommon.functionEnabledTFalse
@@ -36,9 +36,9 @@ REAL4 PseudoKleinianTrigV3Iteration(REAL4 z, __global sFractalCl *fractal, sExte
 	{
 		z += fractal->mandelbox.offset;
 		z *= fractal->transformCommon.scale;
-		aux->DE = aux->DE * fabs(fractal->transformCommon.scale) + 1.0;
+		aux->DE = aux->DE * fabs(fractal->transformCommon.scale) + REALC(1.0);
 		// Combine the magnitude-based inversion
-		REAL invRR = 1.0 / dot(z, z);
+		REAL invRR = REALC(1.0) / dot(z, z);
 		z *= invRR;
 		aux->DE *= invRR;
 
@@ -64,15 +64,15 @@ REAL4 PseudoKleinianTrigV3Iteration(REAL4 z, __global sFractalCl *fractal, sExte
 	cy = native_cos(z.y);
 
 	REAL ez = exp(z.z);
-	REAL invEz = 1.0 / (ez);
-	REAL shz = 0.5 * (ez - invEz);
-	REAL chz = 0.5 * (ez + invEz);
+	REAL invEz = REALC(1.0) / (ez);
+	REAL shz = REALC(0.5) * (ez - invEz);
+	REAL chz = REALC(0.5) * (ez + invEz);
 
 	// 3. Pre-compute components for 'z' update
 	REAL sxchz = sx * chz;
 	REAL sychz = sy * chz;
 	REAL cxcy_shz = (cx * cy) * shz;
-	z = (REAL4){sxchz, sychz, cxcy_shz, 0.0};
+	z = (REAL4){sxchz, sychz, cxcy_shz, REALC(0.0)};
 
 	if (fractal->transformCommon.rotationEnabledFalse
 			&& aux->i >= fractal->transformCommon.startIterationsR
@@ -83,7 +83,7 @@ REAL4 PseudoKleinianTrigV3Iteration(REAL4 z, __global sFractalCl *fractal, sExte
 	if (fractal->transformCommon.functionEnabledHFalse)
 	{
 		// native_rsqrt is 3x faster
-		REAL reg = 1.0 / native_sqrt(1.0 + (sx * sx * sy * sy));
+		REAL reg = REALC(1.0) / native_sqrt(REALC(1.0) + (sx * sx * sy * sy));
 		z *= reg;
 		aux->DE *= reg;
 	}
@@ -98,12 +98,12 @@ REAL4 PseudoKleinianTrigV3Iteration(REAL4 z, __global sFractalCl *fractal, sExte
 	z -= fractal->transformCommon.offsetF000;
 
 	// Use Identity: native_sqrt(chz^2 + shz^2) = native_sqrt(0.5 * (ez^2 + invEz^2))
-	REAL stretch = 1.0;
+	REAL stretch = REALC(1.0);
 	if (fractal->transformCommon.functionEnabledNFalse)
 	{
 		REAL ez2 = ez * ez;
 		REAL invEz2 = invEz * invEz;
-		stretch = fractal->transformCommon.scaleF1 * native_sqrt(0.5 * (ez2 + invEz2));
+		stretch = fractal->transformCommon.scaleF1 * native_sqrt(REALC(0.5) * (ez2 + invEz2));
 		stretch = max(fractal->transformCommon.scaleA1, stretch);
 	}
 
@@ -120,7 +120,7 @@ REAL4 PseudoKleinianTrigV3Iteration(REAL4 z, __global sFractalCl *fractal, sExte
 		REAL B = cos_x2 * cos_y2;
 
 		// Combined math multiplication multipliers
-		REAL S = fractal->transformCommon.scaleG1 * (sinh_z2 * (2.0 + A - B) + A + B) * FRAC_1_3_F;
+		REAL S = fractal->transformCommon.scaleG1 * (sinh_z2 * (REALC(2.0) + A - B) + A + B) * FRAC_1_3_F;
 		//	S = max(S, 0.0); // nnnnnnnnn 0.5
 
 		aux->DE *= S;
@@ -129,7 +129,7 @@ REAL4 PseudoKleinianTrigV3Iteration(REAL4 z, __global sFractalCl *fractal, sExte
 		if (aux->i >= fractal->analyticDE.startIterationsA
 				&& aux->i < fractal->analyticDE.stopIterationsA)
 		{
-			aux->dist = 1.0 * 1.0 / native_sqrt(aux->DE0); // scale?
+			aux->dist = REALC(1.0) * REALC(1.0) / native_sqrt(aux->DE0); // scale?
 		}
 	}
 	else
@@ -144,7 +144,7 @@ REAL4 PseudoKleinianTrigV3Iteration(REAL4 z, __global sFractalCl *fractal, sExte
 		REAL addCol = fabs(z.x * z.y) * fractal->foldColor.difs0;
 		addCol += fractal->foldColor.difs0000.x * stretch + fractal->foldColor.difs0000.y * fabs(z.z)
 							+ fractal->foldColor.difs0000.w * fabs(oldZ.z - z.z);
-		if (fractal->foldColor.difs0000.z != 0.0)
+		if (fractal->foldColor.difs0000.z != REALC(0.0))
 			addCol += fractal->foldColor.difs0000.z * length(oldZ - z);
 
 		if (!fractal->foldColor.auxColorEnabledBFalse)

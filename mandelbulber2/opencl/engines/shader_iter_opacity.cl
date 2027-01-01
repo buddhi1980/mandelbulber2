@@ -39,14 +39,14 @@ REAL IterOpacity(
 	REAL opacity = (iters - trim) / maxN;
 	if (iters > trimHigh)
 	{
-		REAL trim2 = trimHigh + 1.0 - iters;
-		trim2 = max(trim2, 0.0);
+		REAL trim2 = trimHigh + REALC(1.0) - iters;
+		trim2 = max(trim2, REALC(0.0));
 		opacity *= trim2;
 	}
-	if (opacity < 0.0) opacity = 0.0;
+	if (opacity < REALC(0.0)) opacity = REALC(0.0);
 	opacity *= opacity;
 	opacity *= step * opacitySp;
-	if (opacity > 1.0) opacity = 1.0;
+	if (opacity > REALC(1.0)) opacity = REALC(1.0);
 	return opacity;
 }
 #endif // ITER_FOG

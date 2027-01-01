@@ -38,15 +38,15 @@ REAL3 AuxShadow(constant sClInConstants *consts, sRenderData *renderData,
 	sShaderInputDataCl *input, __global sLightCl *light, REAL distance, REAL3 lightVector,
 	sClCalcParams *calcParam, REAL intensity)
 {
-	REAL3 lightShaded = 1.0;
-	REAL totalOpacity = 0.0;
-	REAL shadowTemp = 1.0;
+	REAL3 lightShaded = REALC(1.0);
+	REAL totalOpacity = REALC(0.0);
+	REAL shadowTemp = REALC(1.0);
 
 	bool cloudMode = consts->params.cloudsEnable;
 
 	REAL DEFactor = consts->params.DEFactor;
 	if (consts->params.iterFogEnabled || consts->params.distanceFogShadows || light->volumetric)
-		DEFactor = 1.0;
+		DEFactor = REALC(1.0);
 #ifdef CLOUDS
 	DEFactor = consts->params.DEFactor * consts->params.volumetricLightDEFactor;
 #endif
@@ -76,20 +76,20 @@ REAL3 AuxShadow(constant sClInConstants *consts, sRenderData *renderData,
 	sShaderInputDataCl input2 = *input;
 #endif
 
-	REAL maxSoft = 0.0;
+	REAL maxSoft = REALC(0.0);
 
 	const bool bSoft = !goThrough && !cloudMode && !consts->params.iterFogEnabled
 										 && !consts->params.distanceFogShadows && !consts->params.fogCastShadows
 										 && !consts->params.common.iterThreshMode && !consts->params.interiorMode
-										 && softRange > 0.0
+										 && softRange > REALC(0.0)
 										 && !(consts->params.monteCarloSoftShadows && consts->params.DOFMonteCarlo);
 
 #ifdef MC_SOFT_SHADOWS
 	REAL3 randomVector;
-	randomVector.x = Random(10000, &input->randomSeed) / 5000.0 - 1.0;
-	randomVector.y = Random(10000, &input->randomSeed) / 5000.0 - 1.0;
-	randomVector.z = Random(10000, &input->randomSeed) / 5000.0 - 1.0;
-	REAL randomSphereRadius = pow(Random(10000, &input->randomSeed) / 10000.0, 1.0 / 3.0);
+	randomVector.x = Random(10000, &input->randomSeed) / REALC(5000.0) - REALC(1.0);
+	randomVector.y = Random(10000, &input->randomSeed) / REALC(5000.0) - REALC(1.0);
+	randomVector.z = Random(10000, &input->randomSeed) / REALC(5000.0) - REALC(1.0);
+	REAL randomSphereRadius = pow(Random(10000, &input->randomSeed) / REALC(10000.0), REALC(1.0) / REALC(3.0));
 	REAL3 randomSphere = randomVector * (softRange * randomSphereRadius / length(randomVector));
 	lightVector += randomSphere;
 	lightVector = fast_normalize(lightVector);
@@ -100,9 +100,9 @@ REAL3 AuxShadow(constant sClInConstants *consts, sRenderData *renderData,
 	bool wentThrough = false;
 #endif
 
-	REAL lastDistanceToClouds = 1e6;
+	REAL lastDistanceToClouds = REALC(1e6);
 	int count = 0;
-	REAL step = 0.0;
+	REAL step = REALC(0.0);
 
 	REAL3 point2 = input->point + start * lightVector;
 
@@ -156,11 +156,11 @@ REAL3 AuxShadow(constant sClInConstants *consts, sRenderData *renderData,
 		if (bSoft && !limitsAcheved)
 		{
 			REAL angle = (dist - dist_thresh) / i;
-			if (angle < 0.0) angle = 0.0;
-			if (dist < dist_thresh) angle = 0.0;
-			REAL softShadow = 1.0 - angle / softRange;
+			if (angle < REALC(0.0)) angle = REALC(0.0);
+			if (dist < dist_thresh) angle = REALC(0.0);
+			REAL softShadow = REALC(1.0) - angle / softRange;
 			if (light->penetrating) softShadow *= (distance - i) / distance;
-			if (softShadow < 0.0) softShadow = 0.0;
+			if (softShadow < REALC(0.0)) softShadow = REALC(0.0);
 			if (softShadow > maxSoft) maxSoft = softShadow;
 		}
 
@@ -184,8 +184,8 @@ REAL3 AuxShadow(constant sClInConstants *consts, sRenderData *renderData,
 			// #endif // USE_PRIMITIVES
 
 			opacity *= (distance - i) / distance;
-			opacity = min(opacity, 1.0);
-			totalOpacity = opacity + (1.0 - opacity) * totalOpacity;
+			opacity = min(opacity, REALC(1.0));
+			totalOpacity = opacity + (REALC(1.0) - opacity) * totalOpacity;
 		}
 #endif // ITER_FOG
 
@@ -210,8 +210,8 @@ REAL3 AuxShadow(constant sClInConstants *consts, sRenderData *renderData,
 			// #endif // USE_PRIMITIVES
 
 			opacity *= (distance - i) / distance;
-			opacity = min(opacity, 1.0);
-			totalOpacity = opacity + (1.0 - opacity) * totalOpacity;
+			opacity = min(opacity, REALC(1.0));
+			totalOpacity = opacity + (REALC(1.0) - opacity) * totalOpacity;
 		}
 #endif // VOL_OFG
 
@@ -234,16 +234,16 @@ REAL3 AuxShadow(constant sClInConstants *consts, sRenderData *renderData,
 			// #endif // USE_PRIMITIVES
 
 			opacity *= (distance - i) / distance;
-			opacity = min(opacity, 1.0);
-			totalOpacity = opacity + (1.0 - opacity) * totalOpacity;
+			opacity = min(opacity, REALC(1.0));
+			totalOpacity = opacity + (REALC(1.0) - opacity) * totalOpacity;
 		}
 #endif // BASIC_FOG
 
 #ifdef CLOUDS
 		{
-			REAL distanceToClouds = 0.0;
+			REAL distanceToClouds = REALC(0.0);
 			bool calculateClouds = true;
-			REAL opacity = 0.0;
+			REAL opacity = REALC(0.0);
 
 			// FIXME: it needs to be rewritten to work with ObjectsTree
 			// #if (defined(USE_PRIMITIVES) && defined(CLOUDS_SHAPE_FROM_PRIMITIVE))
@@ -274,8 +274,8 @@ REAL3 AuxShadow(constant sClInConstants *consts, sRenderData *renderData,
 
 			lastDistanceToClouds = distanceToClouds;
 			opacity *= (distance - i) / distance;
-			opacity = min(opacity, 1.0);
-			totalOpacity = opacity + (1.0 - opacity) * totalOpacity;
+			opacity = min(opacity, REALC(1.0));
+			totalOpacity = opacity + (REALC(1.0) - opacity) * totalOpacity;
 		}
 #endif // CLOUS
 
@@ -287,11 +287,11 @@ REAL3 AuxShadow(constant sClInConstants *consts, sRenderData *renderData,
 			{
 				wentThrough = true;
 				REAL3 randomVector;
-				randomVector.x = Random(10000, &input->randomSeed) / 5000.0 - 1.0;
-				randomVector.y = Random(10000, &input->randomSeed) / 5000.0 - 1.0;
-				randomVector.z = Random(10000, &input->randomSeed) / 5000.0 - 1.0;
-				REAL randomSphereRadius = pow(Random(10000, &input->randomSeed) / 10000.0, 1.0 / 3.0);
-				REAL3 randomSphere = randomVector * (0.95 * randomSphereRadius / length(randomVector));
+				randomVector.x = Random(10000, &input->randomSeed) / REALC(5000.0) - REALC(1.0);
+				randomVector.y = Random(10000, &input->randomSeed) / REALC(5000.0) - REALC(1.0);
+				randomVector.z = Random(10000, &input->randomSeed) / REALC(5000.0) - REALC(1.0);
+				REAL randomSphereRadius = pow(Random(10000, &input->randomSeed) / REALC(10000.0), REALC(1.0) / REALC(3.0));
+				REAL3 randomSphere = randomVector * (REALC(0.95) * randomSphereRadius / length(randomVector));
 				lightVector = lightVectorUnmodified + randomSphere;
 				lightVector = fast_normalize(lightVector);
 			}
@@ -299,7 +299,7 @@ REAL3 AuxShadow(constant sClInConstants *consts, sRenderData *renderData,
 			REAL opacityFactor = dot(lightVector, lightVectorUnmodified);
 #endif // MC_SOFT_SHADOWS
 
-			REAL opacityCollected = 1.0;
+			REAL opacityCollected = REALC(1.0);
 #if defined(USE_INNER_COLORING) && defined(USE_DIFFUSE_GRADIENT)
 			if (material->insideColoringEnable && material->diffuseGradientEnable)
 			{
@@ -311,15 +311,15 @@ REAL3 AuxShadow(constant sClInConstants *consts, sRenderData *renderData,
 			}
 #endif // USE_INNER_COLORING && USE_DIFFUSE_GRADIENT
 
-			REAL texOpacity = 0.0;
+			REAL texOpacity = REALC(0.0);
 #ifdef USE_TRANSPARENCY_ALPHA_TEXTURE
 			if (input->material->useTransparencyAlphaTexture)
 			{
 				REAL3 tex = TextureShader(consts, calcParam, &input2, renderData, objectData,
-					input2.material->transparencyAlphaTextureIndex, 1.0);
+					input2.material->transparencyAlphaTextureIndex, REALC(1.0));
 				texOpacity =
-					(1.0 - tex.s0) * input2.material->transparencyAlphaTextureIntensityVol + 1e-6;
-				opacityCollected = opacityCollected * (1.0 - texOpacity) + texOpacity;
+					(REALC(1.0) - tex.s0) * input2.material->transparencyAlphaTextureIntensityVol + REAL_EPS;
+				opacityCollected = opacityCollected * (REALC(1.0) - texOpacity) + texOpacity;
 			}
 #endif // USE_TRANSPARENCY_ALPHA_TEXTURE
 
@@ -328,25 +328,25 @@ REAL3 AuxShadow(constant sClInConstants *consts, sRenderData *renderData,
 			{
 				PerlinNoiseForShaders(consts, calcParam, &input2, renderData, point2);
 				REAL alpha = (input->material->perlinNoiseTransparencyColorInvert)
-												? 1.0 - input2.perlinNoise
+												? REALC(1.0) - input2.perlinNoise
 												: input2.perlinNoise;
 				alpha =
-					clamp(alpha * input->material->perlinNoiseTransparencyAlphaIntensityVol, 0.0, 1.0);
-				alpha = 1.0 - alpha;
-				opacityCollected = opacityCollected * (1.0 - alpha) + alpha + 1e-6;
+					clamp(alpha * input->material->perlinNoiseTransparencyAlphaIntensityVol, REALC(0.0), REALC(1.0));
+				alpha = REALC(1.0) - alpha;
+				opacityCollected = opacityCollected * (REALC(1.0) - alpha) + alpha + REAL_EPS;
 			}
 #endif
 
 			REAL opacity =
-				(-1.0 + 1.0 / (opacityCollected * input->material->transparencyOfInterior)) * step;
+				(-REALC(1.0) + REALC(1.0) / (opacityCollected * input->material->transparencyOfInterior)) * step;
 
 #ifdef MC_SOFT_SHADOWS
 			opacity *= opacityFactor;
 #endif
 
 			opacity *= (distance - i) / distance;
-			opacity = min(opacity, 1.0);
-			totalOpacity = opacity + (1.0 - opacity) * totalOpacity;
+			opacity = min(opacity, REALC(1.0));
+			totalOpacity = opacity + (REALC(1.0) - opacity) * totalOpacity;
 			dist = CalcDelta(point2, consts);
 		}
 		else
@@ -356,24 +356,24 @@ REAL3 AuxShadow(constant sClInConstants *consts, sRenderData *renderData,
 		}
 #endif // USE_SUBSURFACE_SCATTERING
 
-		shadowTemp = 1.0 - totalOpacity;
+		shadowTemp = REALC(1.0) - totalOpacity;
 
-		if ((!goThrough && (dist < dist_thresh || shadowTemp < 0.0))
-				|| (goThrough && shadowTemp < 0.0001))
+		if ((!goThrough && (dist < dist_thresh || shadowTemp < REALC(0.0)))
+				|| (goThrough && shadowTemp < REALC(0.0001)))
 		{
 			if (light->penetrating)
 			{
 				shadowTemp -= (distance - i) / distance;
-				if (shadowTemp < 0.0) shadowTemp = 0.0;
+				if (shadowTemp < REALC(0.0)) shadowTemp = REALC(0.0);
 			}
 			else
 			{
-				shadowTemp = 0.0;
+				shadowTemp = REALC(0.0);
 			}
 			break;
 		}
 		step = min(dist, lastDistanceToClouds) * DEFactor;
-		step = max(step, 1e-6);
+		step = max(step, REAL_EPS);
 
 		count++;
 		if (count > MAX_RAYMARCHING) break;
@@ -385,7 +385,7 @@ REAL3 AuxShadow(constant sClInConstants *consts, sRenderData *renderData,
 	}
 	else
 	{
-		lightShaded = 1.0 - maxSoft;
+		lightShaded = REALC(1.0) - maxSoft;
 	}
 
 	return lightShaded;

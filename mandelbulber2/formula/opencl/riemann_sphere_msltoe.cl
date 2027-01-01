@@ -24,11 +24,11 @@ REAL4 RiemannSphereMsltoeIteration(REAL4 z, __global sFractalCl *fractal, sExten
 	// if (r < 1e-21) r = 1e-21;
 	z *= fractal->transformCommon.scale / r;
 
-	REAL q = 1.0 / (1.0 - z.z);
+	REAL q = REALC(1.0) / (REALC(1.0) - z.z);
 	REAL s = z.x * q;
 	REAL t = z.y * q;
 
-	REAL p = 1.0 + s * s + t * t;
+	REAL p = REALC(1.0) + s * s + t * t;
 
 	s = fabs(native_sin(M_PI_F * s + fractal->transformCommon.offsetA0));
 	t = fabs(native_sin(M_PI_F * t + fractal->transformCommon.offsetB0));
@@ -38,12 +38,12 @@ REAL4 RiemannSphereMsltoeIteration(REAL4 z, __global sFractalCl *fractal, sExten
 	//	r = 1e-21;
 
 	if (p > 36) p = 36; // problem with pow()
-	r = -0.25 + pow(r, p);
+	r = -REALC(0.25) + pow(r, p);
 
-	z.x = 2.0 * s;
-	z.y = 2.0 * t;
-	z.z = -1.0 + s * s + t * t;
-	z *= r / (1.0 + s * s + t * t);
+	z.x = REALC(2.0) * s;
+	z.y = REALC(2.0) * t;
+	z.z = -REALC(1.0) + s * s + t * t;
+	z *= r / (REALC(1.0) + s * s + t * t);
 
 	z += fractal->transformCommon.additionConstant000;
 	return z;

@@ -26,7 +26,7 @@ REAL4 TransfSphericalFoldV1Iteration(REAL4 z, __global sFractalCl *fractal, sExt
 	REAL4 tt = z - fractal->mandelbox.offset;
 
 	REAL trr = dot(tt, tt);
-	REAL tp = min(max(1.0 / trr, 1.0), 1.0 / fractal->transformCommon.minR2p25);
+	REAL tp = min(max(REALC(1.0) / trr, REALC(1.0)), REALC(1.0) / fractal->transformCommon.minR2p25);
 
 	z *= tp;
 	aux->DE *= tp;

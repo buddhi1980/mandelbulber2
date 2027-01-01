@@ -67,12 +67,12 @@ REAL2 TextureMapping(REAL3 inPoint, REAL3 normalVector, __global sObjectDataCl *
 #ifdef USE_NORMAL_MAP_TEXTURE
 			if (textureVectorX && textureVectorY)
 			{
-				REAL3 texX = (REAL3){1.0, 0.0, 0.0};
+				REAL3 texX = (REAL3){REALC(1.0), REALC(0.0), REALC(0.0)};
 				texX = Matrix33MulFloat3(TransposeMatrix(objectData->rotationMatrix), texX);
 				texX = Matrix33MulFloat3(TransposeMatrix(material->rotMatrixTexture), texX);
 				*textureVectorX = texX;
 
-				REAL3 texY = (REAL3){0.0, -1.0, 0.0};
+				REAL3 texY = (REAL3){REALC(0.0), -REALC(1.0), REALC(0.0)};
 				texY = Matrix33MulFloat3(TransposeMatrix(objectData->rotationMatrix), texY);
 				texY = Matrix33MulFloat3(TransposeMatrix(material->rotMatrixTexture), texY);
 				*textureVectorY = texY;
@@ -85,8 +85,8 @@ REAL2 TextureMapping(REAL3 inPoint, REAL3 normalVector, __global sObjectDataCl *
 		case mappingCylindrical:
 		{
 #ifdef USE_CYLINDRICAL_MAPPING
-			REAL alphaTexture = fmod(GetAlpha(point) + 2.0 * M_PI_F, 2.0 * M_PI_F);
-			textureCoordinates.x = alphaTexture / (2.0 * M_PI_F);
+			REAL alphaTexture = fmod(GetAlpha(point) + REALC(2.0) * M_PI_F, REALC(2.0) * M_PI_F);
+			textureCoordinates.x = alphaTexture / (REALC(2.0) * M_PI_F);
 			textureCoordinates.y = -point.z;
 			textureCoordinates.x /= material->textureScale.x;
 			textureCoordinates.y /= material->textureScale.y;
@@ -96,7 +96,7 @@ REAL2 TextureMapping(REAL3 inPoint, REAL3 normalVector, __global sObjectDataCl *
 #ifdef USE_NORMAL_MAP_TEXTURE
 			if (textureVectorX && textureVectorY)
 			{
-				REAL3 texY = (REAL3){0.0, 0.0, 1.0};
+				REAL3 texY = (REAL3){REALC(0.0), REALC(0.0), REALC(1.0)};
 				REAL3 texX = cross(point, texY);
 				texX = Matrix33MulFloat3(TransposeMatrix(objectData->rotationMatrix), texX);
 				texX = Matrix33MulFloat3(TransposeMatrix(material->rotMatrixTexture), texX);
@@ -113,9 +113,9 @@ REAL2 TextureMapping(REAL3 inPoint, REAL3 normalVector, __global sObjectDataCl *
 		case mappingSpherical:
 		{
 #ifdef USE_SPHERICAL_MAPPING
-			REAL alphaTexture = fmod(GetAlpha(point) + 2.0 * M_PI_F, 2.0 * M_PI_F);
+			REAL alphaTexture = fmod(GetAlpha(point) + REALC(2.0) * M_PI_F, REALC(2.0) * M_PI_F);
 			REAL betaTexture = -GetBeta(point);
-			textureCoordinates.x = alphaTexture / (2.0 * M_PI_F);
+			textureCoordinates.x = alphaTexture / (REALC(2.0) * M_PI_F);
 			textureCoordinates.y = betaTexture / M_PI_F;
 			textureCoordinates.x /= material->textureScale.x;
 			textureCoordinates.y /= material->textureScale.y;
@@ -125,7 +125,7 @@ REAL2 TextureMapping(REAL3 inPoint, REAL3 normalVector, __global sObjectDataCl *
 #ifdef USE_NORMAL_MAP_TEXTURE
 			if (textureVectorX && textureVectorY)
 			{
-				REAL3 texY = (REAL3){0.0, 0.0, -1.0};
+				REAL3 texY = (REAL3){REALC(0.0), REALC(0.0), -REALC(1.0)};
 				REAL3 texX = cross(texY, point);
 				texX = normalize(texX);
 				texY = cross(texX, point);
@@ -154,7 +154,7 @@ REAL2 TextureMapping(REAL3 inPoint, REAL3 normalVector, __global sObjectDataCl *
 				if (fabs(normalVector.x) > fabs(normalVector.z))
 				{
 					// x
-					if (normalVector.x > 0.0)
+					if (normalVector.x > REALC(0.0))
 						textureCoordinates = (REAL2){point.y, -point.z};
 					else
 						textureCoordinates = (REAL2){-point.y, -point.z};
@@ -162,15 +162,15 @@ REAL2 TextureMapping(REAL3 inPoint, REAL3 normalVector, __global sObjectDataCl *
 #ifdef USE_NORMAL_MAP_TEXTURE
 					if (textureVectorX && textureVectorY)
 					{
-						if (normalVector.x > 0.0)
+						if (normalVector.x > REALC(0.0))
 						{
-							texX = (REAL3){0.0, -1.0, 0.0};
-							texY = (REAL3){0.0, 0.0, 1.0};
+							texX = (REAL3){REALC(0.0), -REALC(1.0), REALC(0.0)};
+							texY = (REAL3){REALC(0.0), REALC(0.0), REALC(1.0)};
 						}
 						else
 						{
-							texX = (REAL3)(0.0, 1.0, 0.0);
-							texY = (REAL3)(0.0, 0.0, 1.0);
+							texX = (REAL3)(REALC(0.0), REALC(1.0), REALC(0.0));
+							texY = (REAL3)(REALC(0.0), REALC(0.0), REALC(1.0));
 						}
 					}
 #endif
@@ -178,7 +178,7 @@ REAL2 TextureMapping(REAL3 inPoint, REAL3 normalVector, __global sObjectDataCl *
 				else
 				{
 					// z
-					if (normalVector.z > 0.0)
+					if (normalVector.z > REALC(0.0))
 						textureCoordinates = (REAL2){-point.x, point.y};
 					else
 						textureCoordinates = (REAL2){point.x, point.y};
@@ -186,15 +186,15 @@ REAL2 TextureMapping(REAL3 inPoint, REAL3 normalVector, __global sObjectDataCl *
 #ifdef USE_NORMAL_MAP_TEXTURE
 					if (textureVectorX && textureVectorY)
 					{
-						if (normalVector.z > 0.0)
+						if (normalVector.z > REALC(0.0))
 						{
-							texX = (REAL3){1.0, 0.0, 0.0};
-							texY = (REAL3){0.0, -1.0, 0.0};
+							texX = (REAL3){REALC(1.0), REALC(0.0), REALC(0.0)};
+							texY = (REAL3){REALC(0.0), -REALC(1.0), REALC(0.0)};
 						}
 						else
 						{
-							texX = (REAL3){-1.0, 0.0, 0.0};
-							texY = (REAL3){0.0, -1.0, 0.0};
+							texX = (REAL3){-REALC(1.0), REALC(0.0), REALC(0.0)};
+							texY = (REAL3){REALC(0.0), -REALC(1.0), REALC(0.0)};
 						}
 					}
 #endif
@@ -205,7 +205,7 @@ REAL2 TextureMapping(REAL3 inPoint, REAL3 normalVector, __global sObjectDataCl *
 				if (fabs(normalVector.y) > fabs(normalVector.z))
 				{
 					// y
-					if (normalVector.y > 0.0)
+					if (normalVector.y > REALC(0.0))
 						textureCoordinates = (REAL2){-point.x, -point.z};
 					else
 						textureCoordinates = (REAL2){point.x, -point.z};
@@ -213,15 +213,15 @@ REAL2 TextureMapping(REAL3 inPoint, REAL3 normalVector, __global sObjectDataCl *
 #ifdef USE_NORMAL_MAP_TEXTURE
 					if (textureVectorX && textureVectorY)
 					{
-						if (normalVector.y > 0.0)
+						if (normalVector.y > REALC(0.0))
 						{
-							texX = (REAL3){1.0, 0.0, 0.0};
-							texY = (REAL3){0.0, 0.0, 1.0};
+							texX = (REAL3){REALC(1.0), REALC(0.0), REALC(0.0)};
+							texY = (REAL3){REALC(0.0), REALC(0.0), REALC(1.0)};
 						}
 						else
 						{
-							texX = (REAL3){-1.0, 0.0, 0.0};
-							texY = (REAL3){0.0, 0.0, 1.0};
+							texX = (REAL3){-REALC(1.0), REALC(0.0), REALC(0.0)};
+							texY = (REAL3){REALC(0.0), REALC(0.0), REALC(1.0)};
 						}
 					}
 #endif
@@ -229,7 +229,7 @@ REAL2 TextureMapping(REAL3 inPoint, REAL3 normalVector, __global sObjectDataCl *
 				else
 				{
 					// z
-					if (normalVector.z > 0.0)
+					if (normalVector.z > REALC(0.0))
 						textureCoordinates = (REAL2){-point.x, point.y};
 					else
 						textureCoordinates = (REAL2){point.x, point.y};
@@ -237,15 +237,15 @@ REAL2 TextureMapping(REAL3 inPoint, REAL3 normalVector, __global sObjectDataCl *
 #ifdef USE_NORMAL_MAP_TEXTURE
 					if (textureVectorX && textureVectorY)
 					{
-						if (normalVector.z > 0.0)
+						if (normalVector.z > REALC(0.0))
 						{
-							texX = (REAL3){1.0, 0.0, 0.0};
-							texY = (REAL3){0.0, -1.0, 0.0};
+							texX = (REAL3){REALC(1.0), REALC(0.0), REALC(0.0)};
+							texY = (REAL3){REALC(0.0), -REALC(1.0), REALC(0.0)};
 						}
 						else
 						{
-							texX = (REAL3){-1.0, 0.0, 0.0};
-							texY = (REAL3){0.0, -1.0, 0.0};
+							texX = (REAL3){-REALC(1.0), REALC(0.0), REALC(0.0)};
+							texY = (REAL3){REALC(0.0), -REALC(1.0), REALC(0.0)};
 						}
 					}
 #endif
@@ -292,21 +292,21 @@ bool CubicTriplanarBasis(REAL3 inPoint, __global sObjectDataCl *objectData,
 	// Direction from position: continuous, needs no normal (which would require the
 	// displacement to be evaluated first - circular dependency, issue #824)
 	REAL len = length(point);
-	if (!isfinite(len) || len < 1e-9) return false;
+	if (!isfinite(len) || len < REAL_EPS_TINY) return false;
 	REAL3 dir = point / len;
 
 	// Same uv conventions as the mappingCubic case of TextureMapping()
 	REAL3 q = point / material->textureScale;
 	q -= material->textureCenter;
-	if (dir.x > 0.0)
+	if (dir.x > REALC(0.0))
 		uvs[0] = (REAL2){q.y, -q.z};
 	else
 		uvs[0] = (REAL2){-q.y, -q.z};
-	if (dir.y > 0.0)
+	if (dir.y > REALC(0.0))
 		uvs[1] = (REAL2){-q.x, -q.z};
 	else
 		uvs[1] = (REAL2){q.x, -q.z};
-	if (dir.z > 0.0)
+	if (dir.z > REALC(0.0))
 		uvs[2] = (REAL2){-q.x, q.y};
 	else
 		uvs[2] = (REAL2){q.x, q.y};

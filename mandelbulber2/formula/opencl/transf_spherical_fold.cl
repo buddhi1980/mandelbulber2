@@ -43,7 +43,7 @@ REAL4 TransfSphericalFoldIteration(REAL4 z, __global sFractalCl *fractal, sExten
 	z -= fractal->mandelbox.offset;
 	// Analytic DE tweak
 	if (!fractal->analyticDE.enabledFalse)
-		aux->DE = aux->DE * fabs(fractal->transformCommon.scale) + 1.0;
+		aux->DE = aux->DE * fabs(fractal->transformCommon.scale) + REALC(1.0);
 	else
 		aux->DE = aux->DE * fabs(fractal->transformCommon.scale) * fractal->analyticDE.scale1
 							+ fractal->analyticDE.offset0;

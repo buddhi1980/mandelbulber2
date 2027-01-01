@@ -57,7 +57,7 @@ kernel void fractal3D(__global REAL *outDistances, __global REAL *outColor,
 	REAL3 delta =
 		(meshConfig->limitMax - meshConfig->limitMin) / TO_REAL3(convert_float3(meshConfig->size));
 
-	REAL resolution = 1.0 / height;
+	REAL resolution = REALC(1.0) / height;
 
 	//-------- decode data file ----------------
 	// main offset for materials
@@ -173,7 +173,7 @@ kernel void fractal3D(__global REAL *outDistances, __global REAL *outColor,
 		0, point, false);
 	REAL color = outF.colorIndex;
 #else
-	REAL color = 0.0;
+	REAL color = REALC(0.0);
 #endif
 
 	outDistances[buffIndex] = distance;

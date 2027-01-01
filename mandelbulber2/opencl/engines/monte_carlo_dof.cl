@@ -38,10 +38,10 @@ inline void MonteCarloDOF(REAL3 *startRay, REAL3 *viewVector, __constant sClInCo
 	matrix33 mRot, int *randomSeed)
 {
 #ifdef PERSP_THREE_POINT
-	REAL randR = 0.0015 * consts->params.DOFRadius * consts->params.DOFFocus
-							 * sqrt(Random(65536, randomSeed) / 65536.0);
+	REAL randR = REALC(0.0015) * consts->params.DOFRadius * consts->params.DOFFocus
+							 * sqrt(Random(65536, randomSeed) / REALC(65536.0));
 	REAL randAngle = Random(65536, randomSeed);
-	REAL3 randVector = (REAL3){randR * sin(randAngle), 0.0, randR * cos(randAngle)};
+	REAL3 randVector = (REAL3){randR * sin(randAngle), REALC(0.0), randR * cos(randAngle)};
 	REAL3 randVectorRot = Matrix33MulFloat3(mRot, randVector);
 	REAL3 viewVectorTemp = *viewVector;
 	viewVectorTemp -= randVectorRot / consts->params.DOFFocus;
@@ -49,10 +49,10 @@ inline void MonteCarloDOF(REAL3 *startRay, REAL3 *viewVector, __constant sClInCo
 	*startRay = consts->params.camera + randVectorRot;
 #else
 	REAL3 viewVectorTemp = *viewVector;
-	REAL randR = 0.0015 * consts->params.DOFRadius * consts->params.DOFFocus
-							 * sqrt(Random(65536, randomSeed) / 65536.0);
+	REAL randR = REALC(0.0015) * consts->params.DOFRadius * consts->params.DOFFocus
+							 * sqrt(Random(65536, randomSeed) / REALC(65536.0));
 	REAL randAngle = Random(65536, randomSeed);
-	REAL3 randVector = (REAL3){randR * sin(randAngle), 0.0, randR * cos(randAngle)};
+	REAL3 randVector = (REAL3){randR * sin(randAngle), REALC(0.0), randR * cos(randAngle)};
 
 	REAL3 side = cross(viewVectorTemp, consts->params.topVector);
 	side = normalize(side);

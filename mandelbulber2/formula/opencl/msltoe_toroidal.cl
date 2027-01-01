@@ -45,7 +45,7 @@ REAL4 MsltoeToroidalIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAu
 	// DEcalc
 	if (!fractal->analyticDE.enabledFalse)
 	{
-		aux->DE = rp * aux->DE * (fractal->transformCommon.pwr4 + 1.0) + 1.0;
+		aux->DE = rp * aux->DE * (fractal->transformCommon.pwr4 + REALC(1.0)) + REALC(1.0);
 	}
 	else
 	{
@@ -58,7 +58,7 @@ REAL4 MsltoeToroidalIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAu
 	{
 		REAL lengthTempZ = -length(z);
 		// if (lengthTempZ > -1e-21) lengthTempZ = -1e-21;   //  z is neg.)
-		z *= 1.0 + fractal->transformCommon.offset / lengthTempZ;
+		z *= REALC(1.0) + fractal->transformCommon.offset / lengthTempZ;
 		z *= fractal->transformCommon.scale;
 		aux->DE = aux->DE * fabs(fractal->transformCommon.scale);
 	}

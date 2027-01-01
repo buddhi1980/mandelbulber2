@@ -26,7 +26,7 @@ REAL4 TransfSphericalInvCIteration(REAL4 z, __global sFractalCl *fractal, sExten
 		tempC *= fractal->transformCommon.constantMultiplier111;
 		rSqrL = dot(tempC, tempC);
 		// if (rSqrL < 1e-21) rSqrL = 1e-21;
-		rSqrL = 1.0 / rSqrL;
+		rSqrL = REALC(1.0) / rSqrL;
 		tempC *= rSqrL;
 	}
 	else
@@ -37,7 +37,7 @@ REAL4 TransfSphericalInvCIteration(REAL4 z, __global sFractalCl *fractal, sExten
 			tempC *= fractal->transformCommon.constantMultiplier111;
 			rSqrL = dot(tempC, tempC);
 			// if (rSqrL < 1e-21) rSqrL = 1e-21;
-			rSqrL = 1.0 / rSqrL;
+			rSqrL = REALC(1.0) / rSqrL;
 			tempC *= rSqrL;
 			aux->c = tempC;
 		}
@@ -45,7 +45,7 @@ REAL4 TransfSphericalInvCIteration(REAL4 z, __global sFractalCl *fractal, sExten
 		{
 			rSqrL = dot(tempC, tempC);
 			// if (rSqrL < 1e-21) rSqrL = 1e-21;
-			rSqrL = 1.0 / rSqrL;
+			rSqrL = REALC(1.0) / rSqrL;
 			tempC *= rSqrL;
 			aux->c = tempC;
 			tempC *= fractal->transformCommon.constantMultiplier111;
@@ -56,7 +56,7 @@ REAL4 TransfSphericalInvCIteration(REAL4 z, __global sFractalCl *fractal, sExten
 	{
 		rSqrL = dot(z, z);
 		// if (rSqrL < 1e-21) rSqrL = 1e-21;
-		rSqrL = 1.0 / rSqrL;
+		rSqrL = REALC(1.0) / rSqrL;
 		z *= rSqrL;
 		aux->DE *= rSqrL;
 		z += tempC;

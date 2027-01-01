@@ -26,7 +26,7 @@ REAL4 RiemannBulbMsltoeMod2Iteration(REAL4 z, __global sFractalCl *fractal, sExt
 	{
 		if (fractal->transformCommon.functionEnabled)
 			// smooth inside
-			z *= radius2 * ((rr * 0.1) + 0.4) * 1.18 * fractal->transformCommon.scaleA1 / rr;
+			z *= radius2 * ((rr * REALC(0.1)) + REALC(0.4)) * REALC(1.18) * fractal->transformCommon.scaleA1 / rr;
 		else
 		{
 			z *= fractal->transformCommon.constantMultiplier111;

@@ -27,8 +27,8 @@ REAL4 ScatorTestIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 	REAL z2 = z.z * z.z * fractal->transformCommon.scaleC1;
 
 	REAL newx = x2 + y2 + z2 + (y2 * z2) * fractal->transformCommon.scaleA1 / x2;
-	REAL newy = 2.0 * z.x * z.y * (1.0 + z2 / x2);
-	REAL newz = 2.0 * z.x * z.z * (1.0 + y2 / x2);
+	REAL newy = REALC(2.0) * z.x * z.y * (REALC(1.0) + z2 / x2);
+	REAL newz = REALC(2.0) * z.x * z.z * (REALC(1.0) + y2 / x2);
 
 	z.x = newx;
 	z.y = newy;

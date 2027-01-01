@@ -37,15 +37,15 @@
 REAL DistanceFogOpacity(REAL step, REAL distance, REAL volFogDistanceFromSurface,
 	REAL volFogDistanceFactor, REAL volFogDensity, REAL *distanceShifted)
 {
-	*distanceShifted = fabs(distance - volFogDistanceFromSurface) + 0.1 * volFogDistanceFromSurface;
+	*distanceShifted = fabs(distance - volFogDistanceFromSurface) + REALC(0.1) * volFogDistanceFromSurface;
 	REAL densityTemp =
 		step * volFogDistanceFactor
 		/ (*distanceShifted * *distanceShifted + volFogDistanceFactor * volFogDistanceFactor);
 
 	REAL distFogOpacity =
-		0.3 * volFogDensity * densityTemp / (1.0 + volFogDensity * densityTemp) - 0.001;
+		REALC(0.3) * volFogDensity * densityTemp / (REALC(1.0) + volFogDensity * densityTemp) - REALC(0.001);
 
-	distFogOpacity = clamp(distFogOpacity, 0.0, 1.0);
+	distFogOpacity = clamp(distFogOpacity, REALC(0.0), REALC(1.0));
 
 	return distFogOpacity;
 }

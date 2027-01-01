@@ -36,7 +36,7 @@
 REAL3 AmbientOcclusion(__constant sClInConstants *consts, sRenderData *renderData,
 	sShaderInputDataCl *input, sClCalcParams *calcParam)
 {
-	REAL3 AO = 0.0;
+	REAL3 AO = REALC(0.0);
 
 	REAL start_dist = input->distThresh;
 	REAL end_dist = input->delta / consts->params.resolution;
@@ -52,10 +52,10 @@ REAL3 AmbientOcclusion(__constant sClInConstants *consts, sRenderData *renderDat
 
 		REAL dist;
 
-		REAL opacity = 0.0;
-		REAL shadowTemp = 1.0;
+		REAL opacity = REALC(0.0);
+		REAL shadowTemp = REALC(1.0);
 
-		for (REAL r = start_dist; r < end_dist; r += dist * 2.0)
+		for (REAL r = start_dist; r < end_dist; r += dist * REALC(2.0))
 		{
 			REAL3 point2 = input->point + v.v * r;
 
@@ -82,7 +82,7 @@ REAL3 AmbientOcclusion(__constant sClInConstants *consts, sRenderData *renderDat
 
 #ifdef ITER_FOG
 			opacity =
-				IterOpacity(dist * 2.0, outF.iters, consts->params.N, consts->params.iterFogOpacityTrim,
+				IterOpacity(dist * REALC(2.0), outF.iters, consts->params.N, consts->params.iterFogOpacityTrim,
 					consts->params.iterFogOpacityTrimHigh, consts->params.iterFogOpacity);
 #endif
 
@@ -98,10 +98,10 @@ REAL3 AmbientOcclusion(__constant sClInConstants *consts, sRenderData *renderDat
 
 			shadowTemp -= opacity * (end_dist - r) / end_dist;
 
-			if (dist < dist_thresh || shadowTemp < 0.0)
+			if (dist < dist_thresh || shadowTemp < REALC(0.0))
 			{
 				shadowTemp -= (end_dist - r) / end_dist;
-				if (shadowTemp < 0.0) shadowTemp = 0.0;
+				if (shadowTemp < REALC(0.0)) shadowTemp = REALC(0.0);
 				break;
 			}
 		}

@@ -50,14 +50,14 @@ REAL3 BackgroundShader(__constant sClInConstants *consts, sRenderData *renderDat
 		Matrix33MulFloat3(consts->params.mRotBackgroundRotation, input->viewVector);
 
 	REAL alphaTexture =
-		fmod(-atan2(rotatedViewVector.y, rotatedViewVector.x) + 3.5 * M_PI_F, 2.0 * M_PI_F);
+		fmod(-atan2(rotatedViewVector.y, rotatedViewVector.x) + REALC(3.5) * M_PI_F, REALC(2.0) * M_PI_F);
 	REAL betaTexture = -atan2(rotatedViewVector.z, length(rotatedViewVector.xy));
-	if (betaTexture > 0.5 * M_PI_F) betaTexture = 0.5 * M_PI_F - betaTexture;
-	if (betaTexture < -0.5 * M_PI_F) betaTexture = -0.5 * M_PI_F + betaTexture;
+	if (betaTexture > REALC(0.5) * M_PI_F) betaTexture = REALC(0.5) * M_PI_F - betaTexture;
+	if (betaTexture < -REALC(0.5) * M_PI_F) betaTexture = -REALC(0.5) * M_PI_F + betaTexture;
 	REAL2 texCord;
-	texCord.x = alphaTexture / (2.0 * M_PI_F) / consts->params.backgroundHScale
+	texCord.x = alphaTexture / (REALC(2.0) * M_PI_F) / consts->params.backgroundHScale
 							+ consts->params.backgroundTextureOffsetX;
-	texCord.y = (betaTexture / (M_PI_F) + 0.5) / consts->params.backgroundVScale
+	texCord.y = (betaTexture / (M_PI_F) + REALC(0.5)) / consts->params.backgroundVScale
 							+ consts->params.backgroundTextureOffsetY;
 	float4 pixelTex = read_imagef(image2dBackground, sampler, convert_float2(texCord));
 
@@ -69,7 +69,7 @@ REAL3 BackgroundShader(__constant sClInConstants *consts, sRenderData *renderDat
 	vect = Matrix33MulFloat3(consts->params.mRotBackgroundRotation, vect);
 
 	REAL2 tex;
-	if (fabs(vect.y) > 1e-10)
+	if (fabs(vect.y) > REAL_EPS_SMALL)
 	{
 		tex.x =
 			vect.x / vect.y / consts->params.fov * consts->params.imageHeight / consts->params.imageWidth;
@@ -77,14 +77,14 @@ REAL3 BackgroundShader(__constant sClInConstants *consts, sRenderData *renderDat
 	}
 	else
 	{
-		tex.x = vect.x > 0.0 ? 1.0 : -1.0;
-		tex.y = vect.z > 0.0 ? -1.0 : 1.0;
+		tex.x = vect.x > REALC(0.0) ? REALC(1.0) : -REALC(1.0);
+		tex.y = vect.z > REALC(0.0) ? -REALC(1.0) : REALC(1.0);
 	}
 
 	tex.x =
-		(tex.x / consts->params.backgroundHScale) + 0.5 + consts->params.backgroundTextureOffsetX;
+		(tex.x / consts->params.backgroundHScale) + REALC(0.5) + consts->params.backgroundTextureOffsetX;
 	tex.y =
-		(tex.y / consts->params.backgroundVScale) + 0.5 + consts->params.backgroundTextureOffsetY;
+		(tex.y / consts->params.backgroundVScale) + REALC(0.5) + consts->params.backgroundTextureOffsetY;
 
 	float4 pixelTex = read_imagef(image2dBackground, sampler, convert_float2(tex));
 	pixel = TO_REAL3(pixelTex.xyz);
@@ -96,17 +96,17 @@ REAL3 BackgroundShader(__constant sClInConstants *consts, sRenderData *renderDat
 	REAL alphaTexture = atan2(rotatedViewVector.y, rotatedViewVector.x);
 	REAL betaTexture = atan2(rotatedViewVector.z, length(rotatedViewVector.xy));
 
-	REAL offset = 0.0;
-	if (betaTexture < 0.0)
+	REAL offset = REALC(0.0);
+	if (betaTexture < REALC(0.0))
 	{
 		betaTexture = -betaTexture;
 		alphaTexture = M_PI_F - alphaTexture;
-		offset = 0.5;
+		offset = REALC(0.5);
 	}
 
 	REAL2 tex;
-	tex.x = 0.25 + cos(alphaTexture) * (1.0 - betaTexture / (0.5 * M_PI_F)) * 0.25 + offset;
-	tex.y = 0.5 + sin(alphaTexture) * (1.0 - betaTexture / (0.5 * M_PI_F)) * 0.5;
+	tex.x = REALC(0.25) + cos(alphaTexture) * (REALC(1.0) - betaTexture / (REALC(0.5) * M_PI_F)) * REALC(0.25) + offset;
+	tex.y = REALC(0.5) + sin(alphaTexture) * (REALC(1.0) - betaTexture / (REALC(0.5) * M_PI_F)) * REALC(0.5);
 	float4 pixelTex = read_imagef(image2dBackground, sampler, convert_float2(tex));
 	pixel = TO_REAL3(pixelTex.xyz);
 
@@ -116,20 +116,20 @@ REAL3 BackgroundShader(__constant sClInConstants *consts, sRenderData *renderDat
 
 	if (consts->params.background3ColorsEnable)
 	{
-		REAL3 vector = (REAL3){0.0, 0.0, 1.0};
+		REAL3 vector = (REAL3){REALC(0.0), REALC(0.0), REALC(1.0)};
 		vector = normalize(vector);
-		REAL grad = dot(viewVectorNorm, vector) + 1.0;
+		REAL grad = dot(viewVectorNorm, vector) + REALC(1.0);
 
-		if (grad < 1.0)
+		if (grad < REALC(1.0))
 		{
-			REAL gradN = 1.0 - grad;
+			REAL gradN = REALC(1.0) - grad;
 			pixel = TO_REAL3(consts->params.background_color3) * gradN
 			+ TO_REAL3(consts->params.background_color2) * grad;
 		}
 		else
 		{
-			grad = grad - 1.0;
-			REAL gradN = 1.0 - grad;
+			grad = grad - REALC(1.0);
+			REAL gradN = REALC(1.0) - grad;
 			pixel = TO_REAL3(consts->params.background_color2) * gradN
 			+ TO_REAL3(consts->params.background_color1) * grad;
 		}
@@ -141,15 +141,15 @@ REAL3 BackgroundShader(__constant sClInConstants *consts, sRenderData *renderDat
 #endif // TEXTURED_BACKGROUND
 
 	pixel *= consts->params.background_brightness;
-	pixel = pow(pixel, 1.0 / consts->params.background_gamma);
+	pixel = pow(pixel, REALC(1.0) / consts->params.background_gamma);
 
 	for (int i = 0; i < renderData->numberOfLights; i++)
 	{
 		__global sLightCl *light = &renderData->lights[i];
 		if (light->enabled && light->type == lightDirectional)
 		{
-			REAL intensity = -(dot(viewVectorNorm, light->lightDirection) - 1.0) * 360.0 / light->size;
-			intensity = 1.0 / (1.0 + pow(intensity, 6.0 * light->contourSharpness)) * light->visibility
+			REAL intensity = -(dot(viewVectorNorm, light->lightDirection) - REALC(1.0)) * REALC(360.0) / light->size;
+			intensity = REALC(1.0) / (REALC(1.0) + pow(intensity, REALC(6.0) * light->contourSharpness)) * light->visibility
 									* light->intensity;
 			pixel += intensity * light->color;
 		}

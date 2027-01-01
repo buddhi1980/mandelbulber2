@@ -23,7 +23,7 @@ REAL4 TransfDIFSPiriformIteration(REAL4 z, __global sFractalCl *fractal, sExtend
 	{
 		z.y = fabs(z.y);
 		REAL psi = M_PI_F / fractal->transformCommon.int2;
-		psi = fabs(fmod(atan2(z.y, z.x) + psi, 2.0 * psi) - psi);
+		psi = fabs(fmod(atan2(z.y, z.x) + psi, REALC(2.0) * psi) - psi);
 		REAL len = native_sqrt(z.x * z.x + z.y * z.y);
 		z.x = native_cos(psi) * len;
 		z.y = native_sin(psi) * len;
@@ -63,9 +63,9 @@ REAL4 TransfDIFSPiriformIteration(REAL4 z, __global sFractalCl *fractal, sExtend
 
 	REAL u = pow(zc.x, fractal->transformCommon.scale2);
 	REAL r = u * zc.x + zc.y * zc.y + zc.z * zc.z + fractal->transformCommon.offsetB0;
-	r = (r < 0.0) ? 0.0 : native_sqrt(r);
+	r = (r < REALC(0.0)) ? REALC(0.0) : native_sqrt(r);
 	REAL t = u + fractal->transformCommon.offsetC0;
-	t = (t < 0.0) ? 0.0 : native_sqrt(t);
+	t = (t < REALC(0.0)) ? REALC(0.0) : native_sqrt(t);
 	t = r - t;
 
 	if (fractal->transformCommon.functionEnabledKFalse)

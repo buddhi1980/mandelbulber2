@@ -16,10 +16,10 @@
 
 REAL4 MengerV7Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
-	REAL t = 0.0;
-	REAL4 tV = (REAL4){0.0, 0.0, 0.0, 0.0};
+	REAL t = REALC(0.0);
+	REAL4 tV = (REAL4){REALC(0.0), REALC(0.0), REALC(0.0), REALC(0.0)};
 	REAL4 oldZ = z;
-	REAL col = 0.0;
+	REAL col = REALC(0.0);
 	REAL d;
 	REAL scale = fractal->transformCommon.scale3;
 	REAL4 ColV = tV;
@@ -27,7 +27,7 @@ REAL4 MengerV7Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *a
 	z *= fractal->transformCommon.scale015; // master scale
 	aux->DE *= fractal->transformCommon.scale015;
 
-	REAL minDist = 100000.0;
+	REAL minDist = REALC(100000.0);
 	for (int n = 0; n < fractal->transformCommon.int8X; n++)
 	{
 		z = fabs(z);
@@ -105,7 +105,7 @@ REAL4 MengerV7Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *a
 				&& n >= fractal->transformCommon.startIterationsI
 				&& n < fractal->transformCommon.stopIterationsI)
 		{
-			if (z.x <= 1.5)
+			if (z.x <= REALC(1.5))
 			{
 				// aux->dist = (z.x - 1.5) / aux->DE;
 				break;
@@ -121,31 +121,31 @@ REAL4 MengerV7Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *a
 		if (d1 < d2 && d1 < d3 && d1 < d4)
 		{
 			z = p1;
-			ColV.x = 1.0;
+			ColV.x = REALC(1.0);
 		}
 		else if (d2 < d1 && d2 < d3 && d2 < d4)
 		{
 			z = p2;
-			ColV.y = 1.0;
+			ColV.y = REALC(1.0);
 		}
 		else if (d3 < d1 && d3 < d2 && d3 < d4)
 		{
 			z = p3;
-			ColV.z = 1.0;
+			ColV.z = REALC(1.0);
 		}
 		else if (fractal->transformCommon.functionEnabledGFalse
 						 && n >= fractal->transformCommon.startIterationsG
 						 && n < fractal->transformCommon.stopIterationsG)
 		{
 			z = p4;
-			ColV.w = 1.0;
+			ColV.w = REALC(1.0);
 		}
 		else if (fractal->transformCommon.functionEnabledJFalse
 						 && n >= fractal->transformCommon.startIterationsJ
 						 && n < fractal->transformCommon.stopIterationsJ)
 		{
 			z = p4;
-			ColV.w = 1.0;
+			ColV.w = REALC(1.0);
 
 			z *= scale;
 			aux->DE *= scale;

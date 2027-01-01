@@ -38,7 +38,7 @@ REAL3 NormalVector(__constant sClInConstants *consts, sRenderData *renderData, R
 #ifndef SLOW_SHADING
 	REAL delta = distThresh * consts->params.smoothness;
 #ifdef INTERIOR_MODE
-	delta = calcParam->distThresh * 0.2 * consts->params.smoothness;
+	delta = calcParam->distThresh * REALC(0.2) * consts->params.smoothness;
 #endif
 
 	calcParam->distThresh = distThresh;
@@ -46,12 +46,12 @@ REAL3 NormalVector(__constant sClInConstants *consts, sRenderData *renderData, R
 	calcParam->normalCalculationMode = true;
 
 	REAL3 deltas[6];
-	deltas[0] = (REAL3){delta, 0.0, 0.0};
-	deltas[1] = (REAL3){-delta, 0.0, 0.0};
-	deltas[2] = (REAL3){0.0, delta, 0.0};
-	deltas[3] = (REAL3){0.0, -delta, 0.0};
-	deltas[4] = (REAL3){0.0, 0.0, delta};
-	deltas[5] = (REAL3){0.0, 0.0, -delta};
+	deltas[0] = (REAL3){delta, REALC(0.0), REALC(0.0)};
+	deltas[1] = (REAL3){-delta, REALC(0.0), REALC(0.0)};
+	deltas[2] = (REAL3){REALC(0.0), delta, REALC(0.0)};
+	deltas[3] = (REAL3){REALC(0.0), -delta, REALC(0.0)};
+	deltas[4] = (REAL3){REALC(0.0), REALC(0.0), delta};
+	deltas[5] = (REAL3){REALC(0.0), REALC(0.0), -delta};
 
 	REAL s[6];
 	for (int i = 0; i < 6; i++)
@@ -63,7 +63,7 @@ REAL3 NormalVector(__constant sClInConstants *consts, sRenderData *renderData, R
 	normal = normalize(normal);
 	calcParam->normalCalculationMode = false;
 
-	if (invertMode) normal *= -1.0;
+	if (invertMode) normal *= -REALC(1.0);
 
 	return normal;
 #else
@@ -75,37 +75,37 @@ REAL3 NormalVector(__constant sClInConstants *consts, sRenderData *renderData, R
 
 	REAL delta = calcParam->detailSize * consts->params.smoothness;
 #ifdef INTERIOR_MODE
-	delta = calcParam->distThresh * 0.2 * consts->params.smoothness;
+	delta = calcParam->distThresh * REALC(0.2) * consts->params.smoothness;
 #endif
 
 	formulaOut out;
-	out.z = (REAL4)(0.0, 0.0, 0.0, 0.0);
+	out.z = (REAL4)(REALC(0.0), REALC(0.0), REALC(0.0), REALC(0.0));
 	out.iters = 0;
-	out.distance = 0.0;
-	out.colorIndex = 0.0;
-	out.orbitTrapR = 0.0;
+	out.distance = REALC(0.0);
+	out.colorIndex = REALC(0.0);
+	out.orbitTrapR = REALC(0.0);
 	out.maxiter = false;
 	out.objectId = 0;
 
-	REAL3 normal = 0.0;
-	for (point2.x = -1.0; point2.x <= 1.0; point2.x += 0.2) //+0.2
+	REAL3 normal = REALC(0.0);
+	for (point2.x = -REALC(1.0); point2.x <= REALC(1.0); point2.x += REALC(0.2)) //+0.2
 	{
-		for (point2.y = -1.0; point2.y <= 1.0; point2.y += 0.2)
+		for (point2.y = -REALC(1.0); point2.y <= REALC(1.0); point2.y += REALC(0.2))
 		{
-			for (point2.z = -1.0; point2.z <= 1.0; point2.z += 0.2)
+			for (point2.z = -REALC(1.0); point2.z <= REALC(1.0); point2.z += REALC(0.2))
 			{
 				point3 = point + point2 * delta;
 
 				out = Fractal(
 					consts, point3, calcParam, calcModeNormal, NULL, -1, renderData, 0, point3, false);
-				REAL pseudoDistance = 1.0 + consts->params.N - out.iters;
+				REAL pseudoDistance = REALC(1.0) + consts->params.N - out.iters;
 				normal += point2 * pseudoDistance;
 			}
 		}
 	}
 	normal = normalize(normal);
 
-	if (invertMode) normal *= -1.0;
+	if (invertMode) normal *= -REALC(1.0);
 
 	return normal;
 #endif

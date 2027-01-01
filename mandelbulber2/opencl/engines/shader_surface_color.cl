@@ -35,7 +35,7 @@
 REAL3 GradientInterpolate(
 	int paletteIndex, REAL pos, bool smooth, int gradientSize, __global float4 *palette)
 {
-	REAL3 color = 0.0;
+	REAL3 color = REALC(0.0);
 	// if last element then just copy color value (no interpolation)
 	if (paletteIndex == gradientSize - 1)
 	{
@@ -50,13 +50,13 @@ REAL3 GradientInterpolate(
 		REAL pos2 = palette[paletteIndex + 1].w;
 
 		// relative delta
-		if (pos2 - pos1 > 0.0)
+		if (pos2 - pos1 > REALC(0.0))
 		{
 			REAL delta = (pos - pos1) / (pos2 - pos1);
 
-			if (smooth) delta = 0.5 * (1.0 - cos(delta * M_PI_F));
+			if (smooth) delta = REALC(0.5) * (REALC(1.0) - cos(delta * M_PI_F));
 
-			REAL nDelta = 1.0 - delta;
+			REAL nDelta = REALC(1.0) - delta;
 			color.s0 = color1.s0 * nDelta + color2.s0 * delta;
 			color.s1 = color1.s1 * nDelta + color2.s1 * delta;
 			color.s2 = color1.s2 * nDelta + color2.s2 * delta;
@@ -94,36 +94,36 @@ REAL3 SurfaceColor(__constant sClInConstants *consts, sRenderData *renderData,
 	calcParams->detailSize = input->delta;
 
 	formulaOut fout;
-	fout.z = 0.0;
+	fout.z = REALC(0.0);
 	fout.iters = 0;
-	fout.distance = 0.0;
-	fout.colorIndex = 0.0;
+	fout.distance = REALC(0.0);
+	fout.colorIndex = REALC(0.0);
 	fout.maxiter = false;
 
 #ifdef USE_SURFACE_GRADIENT
-	gradients->surface = 1.0;
+	gradients->surface = REALC(1.0);
 #endif
 #ifdef USE_SPECULAR_GRADIENT
-	gradients->specular = 1.0;
+	gradients->specular = REALC(1.0);
 #endif
 #ifdef USE_DIFFUSE_GRADIENT
-	gradients->diffuse = 1.0;
+	gradients->diffuse = REALC(1.0);
 #endif
 #ifdef USE_LUMINOSITY_GRADIENT
-	gradients->luminosity = 0.0;
+	gradients->luminosity = REALC(0.0);
 #endif
 #ifdef USE_ROUGHNESS_GRADIENT
-	gradients->roughness = 1.0;
+	gradients->roughness = REALC(1.0);
 #endif
 #ifdef USE_REFLECTANCE_GRADIENT
-	gradients->reflectance = 1.0;
+	gradients->reflectance = REALC(1.0);
 #endif
 #ifdef USE_TRANSPARENCY_GRADIENT
-	gradients->transparency = 1.0;
+	gradients->transparency = REALC(1.0);
 #endif
 
 	REAL3 pointTemp = input->point;
-	REAL3 color = (REAL3){1.0, 1.0, 1.0};
+	REAL3 color = (REAL3){REALC(1.0), REALC(1.0), REALC(1.0)};
 
 #if (defined(BOOLEAN_OPERATORS) || defined(USE_PRIMITIVES)) && defined(FULL_ENGINE)
 	enumObjectTypeCl objectType = renderData->objectsData[input->objectId].objectType;
@@ -143,11 +143,11 @@ REAL3 SurfaceColor(__constant sClInConstants *consts, sRenderData *renderData,
 
 				fout = Fractal(consts, pointForFractal, calcParams, calcModeColouring, input->material,
 					formulaIndex, renderData, input->sequenceIndex, input->transformedPoint, input->hasTransformedPoint);
-				REAL nCol = fmod(fabs(fout.colorIndex), 248.0 * 256.0);
+				REAL nCol = fmod(fabs(fout.colorIndex), REALC(248.0) * REALC(256.0));
 
 				REAL colorPosition = fmod(
-					nCol / 256.0 / 10.0 * input->material->coloring_speed + input->material->paletteOffset,
-					1.0);
+					nCol / REALC(256.0) / REALC(10.0) * input->material->coloring_speed + input->material->paletteOffset,
+					REALC(1.0));
 
 #ifdef USE_SURFACE_GRADIENT
 				if (input->material->surfaceGradientEnable)
@@ -230,7 +230,7 @@ REAL3 SurfaceColor(__constant sClInConstants *consts, sRenderData *renderData,
 		}
 		case objNone:
 		{
-			color = 0.0;
+			color = REALC(0.0);
 		}
 	}
 #endif

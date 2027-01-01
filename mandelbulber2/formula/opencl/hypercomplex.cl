@@ -20,11 +20,11 @@ REAL4 HypercomplexIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 {
 	(void)fractal;
 
-	aux->DE = aux->DE * 2.0 * aux->r;
+	aux->DE = aux->DE * REALC(2.0) * aux->r;
 	REAL newx = z.x * z.x - z.y * z.y - z.z * z.z - z.w * z.w;
-	REAL newy = 2.0 * z.x * z.y - 2.0 * z.w * z.z;
-	REAL newz = 2.0 * z.x * z.z - 2.0 * z.y * z.w;
-	REAL neww = 2.0 * z.x * z.w - 2.0 * z.y * z.z;
+	REAL newy = REALC(2.0) * z.x * z.y - REALC(2.0) * z.w * z.z;
+	REAL newz = REALC(2.0) * z.x * z.z - REALC(2.0) * z.y * z.w;
+	REAL neww = REALC(2.0) * z.x * z.w - REALC(2.0) * z.y * z.z;
 	z.x = newx;
 	z.y = newy;
 	z.z = newz;

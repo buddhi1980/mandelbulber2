@@ -44,8 +44,8 @@ REAL3 TextureShader(__constant sClInConstants *consts, sClCalcParams *calcParams
 
 	if (textureIndex >= 0)
 	{
-		REAL3 textureVectorX = 0.0;
-		REAL3 textureVectorY = 0.0;
+		REAL3 textureVectorX = REALC(0.0);
+		REAL3 textureVectorY = REALC(0.0);
 
 		REAL3 shaderPoint = input->point;
 		REAL3 pointModified = shaderPoint;
@@ -73,7 +73,7 @@ REAL3 TextureShader(__constant sClInConstants *consts, sClCalcParams *calcParams
 		REAL2 texturePoint = TextureMapping(
 			pointModified, input->normal, objectData, input->material, &textureVectorX, &textureVectorY);
 
-		texturePoint += (REAL2){0.5, 0.5};
+		texturePoint += (REAL2){REALC(0.5), REALC(0.5)};
 
 		int2 textureSize = renderData->textureSizes[textureIndex];
 		__global uchar4 *texture = renderData->textures[textureIndex];

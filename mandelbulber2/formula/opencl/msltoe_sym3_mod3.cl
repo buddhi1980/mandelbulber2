@@ -18,9 +18,9 @@
 REAL4 MsltoeSym3Mod3Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
 	REAL4 c = aux->const_c;
-	aux->DE = aux->DE * 2.0 * aux->r;
+	aux->DE = aux->DE * REALC(2.0) * aux->r;
 	REAL4 z1 = z;
-	REAL psi = atan2(z.z, z.y) + M_PI_F * 2.0;
+	REAL psi = atan2(z.z, z.y) + M_PI_F * REALC(2.0);
 	REAL psi2 = 0;
 	while (psi > M_PI_8_F)
 	{
@@ -39,11 +39,11 @@ REAL4 MsltoeSym3Mod3Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAu
 	//	zs2 = 1e-21;
 	REAL zs3 =
 		(zs2 + zs.z) + fractal->transformCommon.scale0 * fractal->transformCommon.scale0 * zs.y * zs.z;
-	REAL zsd = (1.0 - zs.z / zs3);
+	REAL zsd = (REALC(1.0) - zs.z / zs3);
 
 	z1.x = (zs.x - zs.y) * zsd;
-	z1.y = (2.0 * z.x * z.y) * zsd * fractal->transformCommon.scale; // scaling y;
-	z1.z = 2.0 * z.z * native_sqrt(zs2);
+	z1.y = (REALC(2.0) * z.x * z.y) * zsd * fractal->transformCommon.scale; // scaling y;
+	z1.z = REALC(2.0) * z.z * native_sqrt(zs2);
 	z.x = z1.x;
 	z.y = z1.y * cs + z1.z * sn;
 	z.z = -z1.y * sn + z1.z * cs;
@@ -63,7 +63,7 @@ REAL4 MsltoeSym3Mod3Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAu
 	REAL lengthTempZ = -length(z); // spherical offset
 	// if (lengthTempZ > -1e-21)
 	//	lengthTempZ = -1e-21;   //  z is neg.)
-	z *= 1.0 + fractal->transformCommon.offset / lengthTempZ;
+	z *= REALC(1.0) + fractal->transformCommon.offset / lengthTempZ;
 	z *= fractal->transformCommon.scale1;
 	aux->DE *= fabs(fractal->transformCommon.scale1);
 
@@ -72,13 +72,13 @@ REAL4 MsltoeSym3Mod3Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAu
 			&& aux->i < fractal->transformCommon.stopIterationsA)
 	{
 		aux->r = length(z);
-		aux->DE = aux->DE * 2.0 * aux->r;
+		aux->DE = aux->DE * REALC(2.0) * aux->r;
 		z = (REAL4){z.x * z.x - z.y * z.y - z.z * z.z, z.x * z.y, z.x * z.z, z.w};
 		if (fractal->analyticDE.enabledFalse)
 		{
 			REAL4 temp = z;
 			REAL tempL = length(temp);
-			z *= (REAL4){1.0, 2.0, 2.0, 1.0};
+			z *= (REAL4){REALC(1.0), REALC(2.0), REALC(2.0), REALC(1.0)};
 			// if (tempL < 1e-21)
 			//	tempL = 1e-21;
 			REAL avgScale = length(z) / tempL;
@@ -86,7 +86,7 @@ REAL4 MsltoeSym3Mod3Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAu
 		}
 		else
 		{
-			z *= (REAL4){1.0, 2.0, 2.0, 1.0};
+			z *= (REAL4){REALC(1.0), REALC(2.0), REALC(2.0), REALC(1.0)};
 		}
 	}
 	return z;

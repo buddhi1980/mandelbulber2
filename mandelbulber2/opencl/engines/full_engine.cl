@@ -66,7 +66,7 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff, __global ch
 	REAL2 screenPoint = (REAL2){convert_float(imageX), convert_float(imageY)};
 	REAL width = convert_float(consts->params.imageWidth);
 	REAL height = convert_float(consts->params.imageHeight);
-	REAL resolution = 1.0 / height;
+	REAL resolution = REALC(1.0) / height;
 
 	//-------- decode main data file ----------------
 	// main offset for materials
@@ -253,8 +253,8 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff, __global ch
 	pixelStats.hasHit = false;
 
 #ifdef STEREO_REYCYAN
-	REAL3 pixelLeftColor = 0.0;
-	REAL3 pixelRightColor = 0.0;
+	REAL3 pixelLeftColor = REALC(0.0);
+	REAL3 pixelRightColor = REALC(0.0);
 
 #ifdef STEREO_FORCEDEYELEFT
 	int eye = 0;
@@ -342,14 +342,14 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff, __global ch
 		//------------------ end of texture data -----------
 
 		// auxiliary vectors
-		const REAL3 one = (REAL3){1.0, 0.0, 0.0};
-		const REAL3 ones = 1.0;
+		const REAL3 one = (REAL3){REALC(1.0), REALC(0.0), REALC(0.0)};
+		const REAL3 ones = REALC(1.0);
 
 		// main rotation matrix
 		matrix33 rot;
-		rot.m1 = (REAL3){1.0, 0.0, 0.0};
-		rot.m2 = (REAL3){0.0, 1.0, 0.0};
-		rot.m3 = (REAL3){0.0, 0.0, 1.0};
+		rot.m1 = (REAL3){REALC(1.0), REALC(0.0), REALC(0.0)};
+		rot.m2 = (REAL3){REALC(0.0), REALC(1.0), REALC(0.0)};
+		rot.m3 = (REAL3){REALC(0.0), REALC(0.0), REALC(1.0)};
 
 		rot = RotateZ(rot, consts->params.viewAngle.x);
 		rot = RotateX(rot, consts->params.viewAngle.y);
@@ -368,7 +368,7 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff, __global ch
 
 // view vector
 #ifdef PERSP_EQUIRECTANGULAR
-		REAL aspectRatio = 2.0;
+		REAL aspectRatio = REALC(2.0);
 #else
 	REAL aspectRatio = width / height;
 #endif
@@ -382,9 +382,9 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff, __global ch
 #endif
 
 		REAL2 normalizedScreenPoint;
-		normalizedScreenPoint.x = (screenPoint.x / width - 0.5);
-		normalizedScreenPoint.y = -(screenPoint.y / height - 0.5);
-		if (consts->params.legacyCoordinateSystem) normalizedScreenPoint.y *= -1.0;
+		normalizedScreenPoint.x = (screenPoint.x / width - REALC(0.5));
+		normalizedScreenPoint.y = -(screenPoint.y / height - REALC(0.5));
+		if (consts->params.legacyCoordinateSystem) normalizedScreenPoint.y *= -REALC(1.0);
 
 #ifdef STEREOSCOPIC
 #ifndef STEREO_REYCYAN
@@ -397,8 +397,8 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff, __global ch
 
 #ifdef MONTE_CARLO_ANTI_ALIASING
 		normalizedScreenPoint.x +=
-			(Random(1000.0, &randomSeed) / 1000.0 - 0.5) / width * aspectRatio;
-		normalizedScreenPoint.y += (Random(1000.0, &randomSeed) / 1000.0 - 0.5) / height;
+			(Random(REALC(1000.0), &randomSeed) / REALC(1000.0) - REALC(0.5)) / width * aspectRatio;
+		normalizedScreenPoint.y += (Random(REALC(1000.0), &randomSeed) / REALC(1000.0) - REALC(0.5)) / height;
 #endif
 
 #ifdef ANTIALIASING
@@ -414,11 +414,11 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff, __global ch
 #endif
 
 #ifdef CHROMATIC_ABERRATION
-		REAL hue = Random(3600, &randomSeed) / 10.0;
+		REAL hue = Random(3600, &randomSeed) / REALC(10.0);
 		renderData.hue = hue;
-		REAL3 rgbFromHsv = TO_REAL3(Hsv2rgb(fmod(360.0 + hue - 60.0, 360.0), 1.0, 1.0)) * 2.0;
+		REAL3 rgbFromHsv = TO_REAL3(Hsv2rgb(fmod(REALC(360.0) + hue - REALC(60.0), REALC(360.0)), REALC(1.0), REALC(1.0))) * REALC(2.0);
 		REAL3 randVector =
-			(REAL3){0.0, hue / 20000.0 * consts->params.DOFMonteCarloCACameraDispersion, 0.0};
+			(REAL3){REALC(0.0), hue / REALC(20000.0) * consts->params.DOFMonteCarloCACameraDispersion, REALC(0.0)};
 		REAL3 randVectorRot = Matrix33MulFloat3(rot, randVector);
 		viewVector -= randVectorRot;
 		viewVector = normalize(viewVector);
@@ -428,9 +428,9 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff, __global ch
 #ifndef PERSP_FISH_EYE_CUT
 
 #ifdef PERSP_EQUIRECTANGULAR // reduce of stereo effect on poles
-		REAL stereoIntensity = 1.0 - pow(normalizedScreenPoint.y * 2.0, 10.0);
+		REAL stereoIntensity = REALC(1.0) - pow(normalizedScreenPoint.y * REALC(2.0), REALC(10.0));
 #else
-		REAL stereoIntensity = 1.0;
+		REAL stereoIntensity = REALC(1.0);
 #endif
 
 		start = StereoCalcEyePosition(start, viewVector, consts->params.topVector,
@@ -439,20 +439,20 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff, __global ch
 		StereoViewVectorCorrection(consts->params.stereoInfiniteCorrection * stereoIntensity, &rot,
 			&rotInv, eye, consts->params.stereoSwapEyes, &viewVector);
 #else	 // PERSP_FISH_EYE_CUT
-		REAL3 eyePosition = 0.0;
+		REAL3 eyePosition = REALC(0.0);
 		REAL3 sideVector = normalize(cross(viewVector, consts->params.topVector));
 		REAL3 rightVector =
 			normalize(cross(consts->params.target - consts->params.camera, consts->params.topVector));
 		REAL eyeDistance = consts->params.stereoEyeDistance;
-		if (consts->params.stereoSwapEyes) eyeDistance *= -1.0;
+		if (consts->params.stereoSwapEyes) eyeDistance *= -REALC(1.0);
 
 		if (eye == 0)
 		{
-			eyePosition = start + 0.5 * (rightVector * eyeDistance + sideVector * eyeDistance);
+			eyePosition = start + REALC(0.5) * (rightVector * eyeDistance + sideVector * eyeDistance);
 		}
 		else
 		{
-			eyePosition = start - 0.5 * (rightVector * eyeDistance + sideVector * eyeDistance);
+			eyePosition = start - REALC(0.5) * (rightVector * eyeDistance + sideVector * eyeDistance);
 		}
 		start = eyePosition;
 #endif // PERSP_FISH_EYE_CUT
@@ -460,30 +460,30 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff, __global ch
 
 #ifdef PERSP_FISH_EYE_CUT
 		bool hemisphereCut = false;
-		if (length(normalizedScreenPoint) > M_PI_F * 0.5 / consts->params.fov) hemisphereCut = true;
+		if (length(normalizedScreenPoint) > M_PI_F * REALC(0.5) / consts->params.fov) hemisphereCut = true;
 #endif
 
-		REAL4 color4 = 0.0;
+		REAL4 color4 = REALC(0.0);
 		REAL opacityOut;
-		REAL3 surfaceColor = 0.0;
+		REAL3 surfaceColor = REALC(0.0);
 
 		REAL3 point;
-		REAL depth = 0.0;
+		REAL depth = REALC(0.0);
 
 		int reflectionsMax = consts->params.reflectionsMax;
 		if (!consts->params.raytracedReflections) reflectionsMax = 0;
 		renderData.reflectionsMax = reflectionsMax;
 
-		REAL4 resultShader = 0.0;
-		REAL3 objectColour = 0.0;
+		REAL4 resultShader = REALC(0.0);
+		REAL3 objectColour = REALC(0.0);
 		REAL3 normal = viewVector;
-		REAL3 specularOut = 0.0;
-		REAL3 shadowOut = 0.0;
-		REAL3 globalIlluminationOut = 0.0;
-		REAL3 ambientOcclusionOut = 0.0;
-		REAL3 worldPositionRGB = 0.0;
+		REAL3 specularOut = REALC(0.0);
+		REAL3 shadowOut = REALC(0.0);
+		REAL3 globalIlluminationOut = REALC(0.0);
+		REAL3 ambientOcclusionOut = REALC(0.0);
+		REAL3 worldPositionRGB = REALC(0.0);
 
-		REAL opacity = 0.0;
+		REAL opacity = REALC(0.0);
 
 #ifdef PERSP_FISH_EYE_CUT
 		if (!hemisphereCut)
@@ -496,7 +496,7 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff, __global ch
 			rayMarchingIn.binaryEnable = true;
 			rayMarchingIn.direction = normalize(viewVector);
 			rayMarchingIn.maxScan = consts->params.viewDistanceMax;
-			rayMarchingIn.minScan = 0.0;
+			rayMarchingIn.minScan = REALC(0.0);
 			rayMarchingIn.start = start;
 			rayMarchingIn.invertMode = false;
 			recursionIn.rayMarchingIn = rayMarchingIn;
@@ -510,7 +510,7 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff, __global ch
 			resultShader = recursionOut.resultShader;
 			objectColour = recursionOut.objectColour;
 			depth = recursionOut.rayMarchingOut.depth;
-			if (!recursionOut.found) depth = 1e20;
+			if (!recursionOut.found) depth = REALC(1e20);
 			opacity = recursionOut.fogOpacity;
 			normal = recursionOut.normal;
 			shadowOut = recursionOut.outShadow;
@@ -558,7 +558,7 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff, __global ch
 			pixel.image.s1 = pixelLeftColor.s1;
 			pixel.image.s2 = pixelLeftColor.s2;
 			pixel.zBuffer = depth;
-			pixel.color = convert_uchar3(objectColour * 256.0);
+			pixel.color = convert_uchar3(objectColour * REALC(256.0));
 			pixel.opacity = opacity * 65535;
 			pixel.alpha = resultShader.s3 * 65535;
 			pixel.normalWorld = convert_float3(normalize(normal));
@@ -576,7 +576,7 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff, __global ch
 #endif
 
 	pixel.zBuffer = depth;
-	pixel.color = convert_uchar3(objectColour * 256.0);
+	pixel.color = convert_uchar3(objectColour * REALC(256.0));
 	pixel.opacity = opacity * 65535;
 	pixel.alpha = resultShader.s3 * 65535;
 	REAL3 pixelNormalWorld = normalize(normal);
@@ -584,9 +584,9 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff, __global ch
 
 #ifdef OPTIONAL_IMAGE_CHANNELS
 	REAL3 pixelNormalRotated = Matrix33MulFloat3(rotInv, pixelNormalWorld);
-	pixel.normal.s0 = (1.0 + pixelNormalRotated.x) / 2.0;
-	pixel.normal.s1 = (1.0 + pixelNormalRotated.z) / 2.0;
-	pixel.normal.s2 = (1.0 - pixelNormalRotated.y) / 2.0;
+	pixel.normal.s0 = (REALC(1.0) + pixelNormalRotated.x) / REALC(2.0);
+	pixel.normal.s1 = (REALC(1.0) + pixelNormalRotated.z) / REALC(2.0);
+	pixel.normal.s2 = (REALC(1.0) - pixelNormalRotated.y) / REALC(2.0);
 	pixel.specular = specularOut;
 	pixel.shadows = shadowOut;
 	pixel.globalIllumination = globalIlluminationOut;

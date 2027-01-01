@@ -20,7 +20,7 @@
 
 REAL4 MandelbulbPow2V4Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
-	REAL t = 0.0; // temp
+	REAL t = REALC(0.0); // temp
 	REAL r = aux->r;
 	REAL cosPhi;
 	REAL sinPhi;
@@ -29,37 +29,37 @@ REAL4 MandelbulbPow2V4Iteration(REAL4 z, __global sFractalCl *fractal, sExtended
 	REAL cosTheta;
 	REAL sinTheta;
 
-	if (z.x * z.x + z.y * z.y == 0.0)
+	if (z.x * z.x + z.y * z.y == REALC(0.0))
 	{
 		z.y = -z.z * z.z;
-		z.z = 0.0;
+		z.z = REALC(0.0);
 	}
 
 	// Undefined case in which x=y=0 (or x=y=z=0)
-	if (z.x == 0.0 && z.y == 0.0)
+	if (z.x == REALC(0.0) && z.y == REALC(0.0))
 	{
 		// Assign evaluated phi values
-		cosPhi = 1.0;
-		sinPhi = 0.0;
+		cosPhi = REALC(1.0);
+		sinPhi = REALC(0.0);
 
 		// Assign evaluated theta values if z=0
-		if (z.z == 0.0)
+		if (z.z == REALC(0.0))
 		{
-			cosTheta = 1.0;
-			sinTheta = 0.0;
+			cosTheta = REALC(1.0);
+			sinTheta = REALC(0.0);
 		}
 		// Assign evaluated theta values if z!=0
 		else
 		{
-			cosTheta = -1.0;
-			sinTheta = 0.0;
+			cosTheta = -REALC(1.0);
+			sinTheta = REALC(0.0);
 		}
 	}
 	// Remaining defined cases
 	else
 	{
 		REAL4 v = z / r;
-		REAL4 w = (REAL4){z.x, z.y, 0.0, 0.0};
+		REAL4 w = (REAL4){z.x, z.y, REALC(0.0), REALC(0.0)};
 		t = length(w);
 		w = w / t;
 		cosPhi = w.x * w.x - w.y * w.y;
@@ -97,7 +97,7 @@ REAL4 MandelbulbPow2V4Iteration(REAL4 z, __global sFractalCl *fractal, sExtended
 	{
 		// f = r * r * (REAL4) {-sinPhi * cosTheta, cosPhi * cosTheta, 0, 0.0};
 		// g = (REAL4) {-sinTheta / (cosPhi * cosTheta), 0, 1, 0.0};
-		z = r * r * (REAL4){cosPhi * cosTheta, sinPhi * cosTheta, sinTheta, 0.0};
+		z = r * r * (REAL4){cosPhi * cosTheta, sinPhi * cosTheta, sinTheta, REALC(0.0)};
 	}
 
 	// 2. f_A, g_A - aka sphercical representation 3D (inverted 3rd coordinate in g_A)
@@ -107,7 +107,7 @@ REAL4 MandelbulbPow2V4Iteration(REAL4 z, __global sFractalCl *fractal, sExtended
 	{
 		//	f = r * r * (REAL4) {-sinPhi * cosTheta, cosPhi * cosTheta, 0, 0.0};
 		//	g = (REAL4) {sinTheta / (cosPhi * cosTheta), 0, 1, 0.0};
-		z = r * r * (REAL4){cosPhi * cosTheta, sinPhi * cosTheta, -sinTheta, 0.0};
+		z = r * r * (REAL4){cosPhi * cosTheta, sinPhi * cosTheta, -sinTheta, REALC(0.0)};
 	}
 
 	/*		REAL rr = z.x * z.x + z.y * z.y;
@@ -140,7 +140,7 @@ REAL4 MandelbulbPow2V4Iteration(REAL4 z, __global sFractalCl *fractal, sExtended
 		//	f = (REAL4) {1, 1, 1, 0.0};
 		//	g = (REAL4) {native_cos(z.x), native_cos(z.y), native_cos(z.z), 0.0};
 		//	z = cross(f, g);
-		g = (REAL4){native_cos(z.x), native_cos(z.y), native_cos(z.z), 0.0};
+		g = (REAL4){native_cos(z.x), native_cos(z.y), native_cos(z.z), REALC(0.0)};
 		z.x = g.z - g.y;
 		z.y = g.x - g.z;
 		z.z = g.y - g.x;
@@ -151,8 +151,8 @@ REAL4 MandelbulbPow2V4Iteration(REAL4 z, __global sFractalCl *fractal, sExtended
 			&& aux->i >= fractal->transformCommon.startIterationsD
 			&& aux->i < fractal->transformCommon.stopIterationsD)
 	{
-		f = (REAL4){z.x * z.x, z.y * z.y, z.z * z.z, 0.0};
-		g = (REAL4){native_cos(z.x), native_cos(z.y), native_cos(z.z), 0.0};
+		f = (REAL4){z.x * z.x, z.y * z.y, z.z * z.z, REALC(0.0)};
+		g = (REAL4){native_cos(z.x), native_cos(z.y), native_cos(z.z), REALC(0.0)};
 
 		// z = cross(f, g);
 		z.x = f.y * g.z - f.z * g.y;
@@ -165,7 +165,7 @@ REAL4 MandelbulbPow2V4Iteration(REAL4 z, __global sFractalCl *fractal, sExtended
 			&& aux->i >= fractal->transformCommon.startIterationsE
 			&& aux->i < fractal->transformCommon.stopIterationsE)
 	{
-		z = r * r * (REAL4){cosPhi, sinPhi, 0.0, 0.0};
+		z = r * r * (REAL4){cosPhi, sinPhi, REALC(0.0), REALC(0.0)};
 	}
 
 	// 6. f_E, g_E - aka other forms
@@ -173,8 +173,8 @@ REAL4 MandelbulbPow2V4Iteration(REAL4 z, __global sFractalCl *fractal, sExtended
 			&& aux->i >= fractal->transformCommon.startIterationsF
 			&& aux->i < fractal->transformCommon.stopIterationsF)
 	{
-		f = (REAL4){z.x * z.x * z.y, z.y * z.y, z.z * z.z, 0.0};
-		g = (REAL4){1.0, native_cos(z.z), 1.0, 0.0};
+		f = (REAL4){z.x * z.x * z.y, z.y * z.y, z.z * z.z, REALC(0.0)};
+		g = (REAL4){REALC(1.0), native_cos(z.z), REALC(1.0), REALC(0.0)};
 
 		// z = cross(f, g);
 		// z.x = f.y * g.z - f.z * g.y;
@@ -201,14 +201,14 @@ REAL4 MandelbulbPow2V4Iteration(REAL4 z, __global sFractalCl *fractal, sExtended
 		//	z.x = f.y * g.z - f.z * g.y;
 		//	z.y = f.z * g.x - f.x * g.z;
 		//	z.z = f.x * g.y - f.y * g.x;
-		z = r * r * (REAL4){-cosPhi * cosTheta, sinPhi * cosTheta, sinTheta, 0.0};
+		z = r * r * (REAL4){-cosPhi * cosTheta, sinPhi * cosTheta, sinTheta, REALC(0.0)};
 	}
 
 	if (fractal->transformCommon.functionEnabledHFalse
 			&& aux->i >= fractal->transformCommon.startIterationsH
 			&& aux->i < fractal->transformCommon.stopIterationsH)
 	{
-		z = r * r * (REAL4){sinPhi * cosTheta, cosPhi * cosTheta, sinTheta, 0.0};
+		z = r * r * (REAL4){sinPhi * cosTheta, cosPhi * cosTheta, sinTheta, REALC(0.0)};
 	}
 	// Apply scheme
 
@@ -256,7 +256,7 @@ REAL4 MandelbulbPow2V4Iteration(REAL4 z, __global sFractalCl *fractal, sExtended
 		// last two z lengths
 		if (fractal->foldColor.auxColorEnabledAFalse)
 		{
-			REAL lastVec = 0.0;
+			REAL lastVec = REALC(0.0);
 			REAL4 oldPt = aux->old_z;
 			REAL lastZ = length(oldPt); // aux->old_r;
 			REAL newZ = length(z);

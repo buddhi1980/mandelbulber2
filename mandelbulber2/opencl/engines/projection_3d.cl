@@ -40,9 +40,9 @@ inline REAL3 CalculateViewVector(REAL2 normalizedPoint, REAL fov)
 #if defined(PERSP_FISH_EYE) || defined(PERSP_FISH_EYE_CUT)
 	REAL2 v = normalizedPoint;
 	REAL r = length(v);
-	if (r == 0.0)
+	if (r == REALC(0.0))
 	{
-		viewVector = 0.0;
+		viewVector = REALC(0.0);
 	}
 	else
 	{
@@ -54,7 +54,7 @@ inline REAL3 CalculateViewVector(REAL2 normalizedPoint, REAL fov)
 #endif
 
 #ifdef PERSP_EQUIRECTANGULAR
-	REAL2 v = normalizedPoint * 0.5;
+	REAL2 v = normalizedPoint * REALC(0.5);
 	viewVector.x = sin(fov * v.x) * cos(fov * v.y);
 	viewVector.z = sin(fov * v.y);
 	viewVector.y = cos(fov * v.x) * cos(fov * v.y);
@@ -63,7 +63,7 @@ inline REAL3 CalculateViewVector(REAL2 normalizedPoint, REAL fov)
 
 #ifdef PERSP_THREE_POINT
 	viewVector.x = normalizedPoint.x * fov;
-	viewVector.y = 1.0;
+	viewVector.y = REALC(1.0);
 	viewVector.z = normalizedPoint.y * fov;
 	viewVector = normalize(viewVector);
 #endif

@@ -64,7 +64,7 @@
 
 REAL PrelinFade(REAL t)
 {
-	return t * t * t * (t * (t * 6.0 - 15.0) + 10.0);
+	return t * t * t * (t * (t * REALC(6.0) - REALC(15.0)) + REALC(10.0));
 }
 
 REAL PerlinLerp(REAL t, REAL a, REAL b)
@@ -82,13 +82,13 @@ REAL PerlinGrad(uchar hash, REAL x, REAL y, REAL z)
 
 REAL PerlinWeight(int octaves)
 {
-	REAL amp = 1.0;
-	REAL value = 0.0;
+	REAL amp = REALC(1.0);
+	REAL value = REALC(0.0);
 
 	for (int i = 0; i < octaves; ++i)
 	{
 		value += amp;
-		amp /= 2.0;
+		amp /= REALC(2.0);
 	}
 
 	return value;
@@ -121,13 +121,13 @@ REAL PerlinNoise3D(REAL x, REAL y, REAL z, __global uchar *p)
 	int BB = p[B + 1] + Z;
 
 	return PerlinLerp(w,
-		PerlinLerp(v, PerlinLerp(u, PerlinGrad(p[AA], x, y, z), PerlinGrad(p[BA], x - 1.0, y, z)),
-			PerlinLerp(u, PerlinGrad(p[AB], x, y - 1.0, z), PerlinGrad(p[BB], x - 1.0, y - 1.0, z))),
+		PerlinLerp(v, PerlinLerp(u, PerlinGrad(p[AA], x, y, z), PerlinGrad(p[BA], x - REALC(1.0), y, z)),
+			PerlinLerp(u, PerlinGrad(p[AB], x, y - REALC(1.0), z), PerlinGrad(p[BB], x - REALC(1.0), y - REALC(1.0), z))),
 		PerlinLerp(v,
 			PerlinLerp(
-				u, PerlinGrad(p[AA + 1], x, y, z - 1.0), PerlinGrad(p[BA + 1], x - 1.0, y, z - 1.0)),
-			PerlinLerp(u, PerlinGrad(p[AB + 1], x, y - 1.0, z - 1.0),
-				PerlinGrad(p[BB + 1], x - 1.0, y - 1.0, z - 1.0))));
+				u, PerlinGrad(p[AA + 1], x, y, z - REALC(1.0)), PerlinGrad(p[BA + 1], x - REALC(1.0), y, z - REALC(1.0))),
+			PerlinLerp(u, PerlinGrad(p[AB + 1], x, y - REALC(1.0), z - REALC(1.0)),
+				PerlinGrad(p[BB + 1], x - REALC(1.0), y - REALC(1.0), z - REALC(1.0)))));
 }
 
 ///////////////////////////////////////
@@ -139,21 +139,21 @@ REAL PerlinNoise3D(REAL x, REAL y, REAL z, __global uchar *p)
 REAL AccumulatedOctavePerlinNoise3D(
 	REAL x, REAL y, REAL z, REAL3 shift, int octaves, __global uchar *p)
 {
-	REAL result = 0.0;
-	REAL amp = 1.0;
+	REAL result = REALC(0.0);
+	REAL amp = REALC(1.0);
 
 	for (int i = 0; i < octaves; ++i)
 	{
-		REAL3 shiftVector = shift * ((REAL)(octaves - i) / octaves + 1.13) * 0.597;
-		x -= shiftVector.x * 0.2;
-		y -= shiftVector.y * 0.2;
-		z -= shiftVector.z * 0.2;
+		REAL3 shiftVector = shift * ((REAL)(octaves - i) / octaves + REALC(1.13)) * REALC(0.597);
+		x -= shiftVector.x * REALC(0.2);
+		y -= shiftVector.y * REALC(0.2);
+		z -= shiftVector.z * REALC(0.2);
 
 		result += PerlinNoise3D(x - shiftVector.x, y - shiftVector.y, z - shiftVector.z, p) * amp;
-		x *= 2.0;
-		y *= 2.0;
-		z *= 2.0;
-		amp /= 2.0;
+		x *= REALC(2.0);
+		y *= REALC(2.0);
+		z *= REALC(2.0);
+		amp /= REALC(2.0);
 	}
 
 	return result; // unnormalized
@@ -178,7 +178,7 @@ REAL NormalizedOctavePerlinNoise3D(
 REAL NormalizedOctavePerlinNoise3D_0_1(
 	REAL x, REAL y, REAL z, REAL3 shift, int octaves, __global uchar *p)
 {
-	return NormalizedOctavePerlinNoise3D(x, y, z, shift, octaves, p) * 0.5 + 0.5;
+	return NormalizedOctavePerlinNoise3D(x, y, z, shift, octaves, p) * REALC(0.5) + REALC(0.5);
 }
 
 #endif // CLOUDS

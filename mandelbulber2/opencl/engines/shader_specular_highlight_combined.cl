@@ -35,16 +35,16 @@
 REAL3 SpecularHighlightCombined(sShaderInputDataCl *input, sClCalcParams *calcParam,
 	REAL3 lightVector, REAL3 surfaceColor, sClGradientsCollection *gradients)
 {
-	REAL3 specular = 0.0;
-	REAL3 specularPlastic = 0.0;
+	REAL3 specular = REALC(0.0);
+	REAL3 specularPlastic = REALC(0.0);
 	if (input->material->specularPlasticEnable)
 	{
 		specularPlastic = SpecularHighlight(
-			input, calcParam, lightVector, input->material->specularWidth, 0.0, gradients);
+			input, calcParam, lightVector, input->material->specularWidth, REALC(0.0), gradients);
 		specularPlastic *= input->material->specular;
 	}
 
-	REAL3 specularMetallic = 0.0;
+	REAL3 specularMetallic = REALC(0.0);
 	if (input->material->metallic)
 	{
 		specularMetallic =
