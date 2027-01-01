@@ -96,7 +96,9 @@ and wait on a `purge? y/n` prompt. For scripted test renders either set the para
 to collision-check a camera path before rendering. The interpolated positions themselves can now
 be exported headless too: `--export-camera-path <FILE.chan|csv>` (range respects `-s`/`-e`), which
 closes the loop save-keyframes → export → `-D` → correct without the GUI dock button or any
-spline re-implementation (see [01-keyframes.md](01-keyframes.md)).
+spline re-implementation (see [01-keyframes.md](01-keyframes.md)). The whole loop is automated
+by the repo tool `mandelbulber2/tools/fractal_flythrough.py` (DE grid + A* + repair + validated
+keyframes; documented in `mandelbulber2/tools/README.md`, section (8)).
 
 ## Background rendering via the system tray
 

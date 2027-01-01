@@ -354,7 +354,9 @@ each turn like an aircraft: animate `main_camera_top` as a track next to `main_c
 `main_target`, computing each key's up-vector with a **rotation-minimizing frame** (transport
 the previous up perpendicularly to the new forward; a naive world-`UP` construction degenerates
 when the path dives). Superimpose a bank angle proportional to the signed horizontal curvature
-(clamp ~25 deg, smooth along arc). Sign calibration verified empirically: tilting the top vector
+(clamp ~25 deg, smooth along arc). Measure the curvature with a lever window of ~0.1 arc
+units and pre-smooth the tangents if the corridor came from DE-probe repair — probe-level
+jitter otherwise dominates the bank signal and the tilt ends up uncorrelated with the turns. Sign calibration verified empirically: tilting the top vector
 toward the right vector exports a NEGATIVE roll column in the camera-path export. Audit such an
 animation directly from the tracks (`right = normalize(forward × top)`, compare its z-sign with
 the yaw rate) rather than from the exported roll numbers.

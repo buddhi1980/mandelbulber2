@@ -148,8 +148,10 @@ headless-only feature (`cCommandLineInterface::modeDistance` ->
   input columns and appends `distance;iters;object_id;inside`. Malformed rows are echoed with
   empty result columns (row-for-row correspondence is preserved).
 - **Algorithm**: per point it calls the same `CalculateDistance()` (`src/calculate_distance.cpp`)
-  that `cRenderWorker` uses for ray marching, with a per-point surface threshold mirroring
-  `cRenderWorker::CalcDistThresh()` for the scene camera; `inside` is `distance <= threshold`.
+  that `cRenderWorker` uses for ray marching. The `inside` flag is an ABSOLUTE test
+  `distance <= DE_thresh` (scene parameter, default 0.01; override with `-O "DE_thresh=..."`);
+  it deliberately does NOT mirror `CalcDistThresh()` (which depends on image resolution and
+  camera distance), so one points file certifies a path independently of output settings.
   The three heavy phases (CSV parse, DE queries, result formatting) run on a private
   QtConcurrent pool with work-stealing chunks (`runChunks`), not OpenMP - chosen because the
   OpenMP runtime is weak on Windows and because `QLocale::toDouble()` serializes across

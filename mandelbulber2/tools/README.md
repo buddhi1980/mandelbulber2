@@ -108,3 +108,31 @@ Optimize png images
   - .github/workflows/windows.yml
   - .github/workflows/macos.yml
   - .circleci/config.yml
+
+### (8) flythrough animation generator ###
+`mandelbulber2/tools/fractal_flythrough.py` plans a collision-free camera flythrough of any
+scene and writes it as a `[keyframes]` section (camera + target + camera_top, morphAkima,
+airplane-style banking into turns). It works entirely through the CLI: a clearance grid and all
+collision checks run through `-D/--distance-points` (with `-O DE_thresh=<v>` so the `inside`
+column is an absolute surface test), and every candidate animation is validated against its own
+`--export-camera-path` output, i.e. the real interpolated frames the renderer would see.
+
+- usage: `fractal_flythrough.py --scene in.fract --out fly.fract --start x,y,z --end x,y,z
+  --keys 120 --de-thresh 1e-5 --clearance 1.6e-3 [--inside-radius R] [--prefer-thin W]
+  [--lookahead 0.42] [--key-min-spacing 0.09 --key-max-spacing 0.34]
+  [--bank-strength 0.16 --bank-max 30] [--grid 176] [--workdir DIR] [--test-frames 0,6500]`
+- `--de-thresh` is the physical "never inside the material" criterion; `--clearance` is the
+  planned minimum DE (default 40x de-thresh). Tiny values thread the camera through slits.
+- the scene-shaping knobs are relative to the route geometry, not universal constants:
+  `--lookahead` ~1-2x the typical turn radius (long = smooth but sluggish view, short = snappy
+  but amplifies path jitter as angle ~ jitter/lookahead); `--key-max-spacing` controls how
+  tightly the Akima spline is pinned to the validated corridor (smaller = fewer corner cuts);
+  `--inside-radius`/`--prefer-thin` only make sense for bounded body fractals (boxes, sponges).
+- `--grid N` samples an N^3 DE cube (`--grid-bounds lo,hi`, default covers both endpoints);
+  heavy scenes: start with 128. `--workdir` keeps the grid cache between runs.
+- `--test-frames` renders the given animation frames to the workdir for visual checks.
+- parameter file: `--config FILE` (keys as long options without dashes, `key = value`, `#`
+  comments; command line overrides the file). `--make-template [FILE]` writes a commented
+  template with all current defaults, generated from the option definitions themselves.
+- needs mandelbulber2 >= 2.36 (set `MANDELBULBER2=/path/to/mandelbulber2`) and numpy.
+- the script exits non-zero when any rendered frame is inside the fractal.
