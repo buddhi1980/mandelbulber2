@@ -150,7 +150,15 @@ headless-only feature (`cCommandLineInterface::modeDistance` ->
 - **Algorithm**: per point it calls the same `CalculateDistance()` (`src/calculate_distance.cpp`)
   that `cRenderWorker` uses for ray marching, with a per-point surface threshold mirroring
   `cRenderWorker::CalcDistThresh()` for the scene camera; `inside` is `distance <= threshold`.
-  CPU/OpenMP only — no OpenCL path (unlike mesh/voxel export).
+  The three heavy phases (CSV parse, DE queries, result formatting) run on a private
+  QtConcurrent pool with work-stealing chunks (`runChunks`), not OpenMP - chosen because the
+  OpenMP runtime is weak on Windows and because `QLocale::toDouble()` serializes across
+  threads (Qt 6.11 holds an internal lock there: parsing 2M rows took 2 s single-threaded but
+  3.8 s wall / 90 s CPU on 24 threads). The numeric fast path uses C-locale `strtod_l`
+  (`_strtod_l` on MSVC) against the locale-normalized buffer; non-conforming strings fall
+  back to `QLocale`. CPU only - no OpenCL path (unlike mesh/voxel export). Measured (release,
+  24 threads): 4M points end-to-end ~1.1 s (~3.7 Mpts/s) versus ~9.4 s with the first
+  OpenMP-based version.
 - **Animation modes**: `still` (default; a frame column is warned about and ignored),
   `keyframe` (`-K`, frames interpolated via `cKeyframes::GetInterpolatedFrameAndConsolidate()`
   plus `cScripts::EvaluateAll()`, same steps as `cKeyframeAnimation::RenderKeyframes()`; the

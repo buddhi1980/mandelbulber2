@@ -60,7 +60,8 @@ struct sDistanceQueryRow
 	int frame = 0;
 	bool hasFrame = false; // true when the row carried a frame column
 	bool valid = false;		 // false when the row could not be parsed
-	QStringList rawFields; // trimmed input fields, echoed in the output CSV
+	QString rawLine;			 // trimmed input line, echoed in the output CSV
+	int fieldCount = 0;		 // number of ';' separated fields in rawLine
 	// results, valid after Process()
 	double distance = 0.0;
 	int iters = 0;
@@ -111,6 +112,13 @@ signals:
 	void finished();
 
 private:
+	// work sizes for the QtConcurrent chunking: lines per parse chunk, points
+	// per DE chunk (the DE cost per point varies a lot, so this stays small),
+	// and rows per formatted output block
+	static constexpr size_t kParseChunkLines = 4096;
+	static constexpr size_t kQueryChunkPoints = 32;
+	static constexpr size_t kFormatChunkRows = 16384;
+
 	// applies the animation state for one frame to the (already cloned) containers;
 	// returns false when the frame number is invalid for the selected mode
 	bool applyAnimationFrame(int frame, std::shared_ptr<cParameterContainer> par,
