@@ -75,6 +75,7 @@ private slots:
 	static void init();
 	static void cleanup();
 	void renderExamplesWrapper() const;
+	void unusedFormulaParameters() const;
 	void exportCameraPath() const;
 	void netrender();
 	void netRenderFileDestination() const;
@@ -85,7 +86,6 @@ private slots:
 	void testKeyframeWrapper() const;
 	void settingsAuthorText() const;
 	void settingsFramesColumns() const;
-	void unusedFormulaParameters() const;
 	void renderSimpleWrapper() const;
 	void randomLightsDistributionShape() const;
 	void testImageSaveWrapper() const;
