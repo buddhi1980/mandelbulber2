@@ -634,7 +634,7 @@ void DefineFractalList(QList<cAbstractFractal *> *fractals)
 	fractals->append(new cFractalEiffieCarV2());
 	fractals->append(new cFractalMsltoeToroidalV3());
 	fractals->append(new cFractalMandelbulbPow2V4());
-
+	fractals->append(new cFractalSierpHilbert());
 	fractals->append(new cFractalPseudoKleinianMod7());
 
 	fractals->append(new cFractalDualPowerMandelbox());

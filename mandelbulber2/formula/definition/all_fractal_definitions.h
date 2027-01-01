@@ -245,6 +245,9 @@ FRACTAL_CLASS(cFractalScatorPower2Imaginary)
 FRACTAL_CLASS(cFractalScatorPower2Real)
 FRACTAL_CLASS(cFractalScatorPower2StdR)
 FRACTAL_CLASS(cFractalScatorTest)
+
+FRACTAL_CLASS(cFractalSierpHilbert)
+
 FRACTAL_CLASS(cFractalSierpinski3d)
 FRACTAL_CLASS(cFractalSierpinski3dV2)
 FRACTAL_CLASS(cFractalSierpinski3dV3)
