@@ -6,8 +6,9 @@
  * The project is licensed under GPLv3,   -<>>=|><|||`    \____/ /_/   /_/
  * see also COPYING file in this folder.    ~+{i%+++
  *
- * Menger Sponge v5, based on :
- * http://www.fractalforums.com/fragmentarium/help-t22583/
+* sierpHilbert by DarkBeam
+* @reference
+* http://www.fractalforums.com/mandelbulb-3d/custom-formulas-and-transforms-release-t17106/
  */
 
 #include "all_fractal_definitions.h"
@@ -28,9 +29,8 @@ cFractalSierpHilbert::cFractalSierpHilbert() : cAbstractFractal()
 
 void cFractalSierpHilbert::FormulaCode(CVector4 &z, const sFractal *fractal, sExtendedAux &aux)
 {
-
 	// Apply Rotation1 (m0)
-	CVector4 rot1 = fractal->transformCommon.rotationMatrix.RotateVector(z);
+CVector4 rot1 = fractal->transformCommon.rotationMatrixXYZ.RotateVector(z);
 
 	double t1 = rot1.z;
 	double t2 = rot1.y;
@@ -52,17 +52,17 @@ void cFractalSierpHilbert::FormulaCode(CVector4 &z, const sFractal *fractal, sEx
 
 	// Reconstruct vector and apply Rotation2 (m1)
 	CVector4 v(t8, t13, t14, 0.0);
-	v = fractal->transformCommon.rotationMatrix2.RotateVector(v);
+v = fractal->transformCommon.rotationMatrix2XYZ.RotateVector(v);
 
 	// Scale and offset
 	double scale = fractal->transformCommon.scale3; // default 3.0
 	CVector4 cScale = fractal->transformCommon.constantMultiplier111; // default (1, 1, 1)
 
 	z = v * scale - (scale - 1.0) * cScale;
-	z.w = 0.0;
+//	z.w = 0.0;
 
 	// Analytic DE update (linear scale factor)
 	aux.DE = aux.DE * fabs(scale) * fractal->analyticDE.scale1 + fractal->analyticDE.offset1;
-	aux.dist = z.Length() / aux.DE;
+//	aux.dist = z.Length() / aux.DE;
 
 }

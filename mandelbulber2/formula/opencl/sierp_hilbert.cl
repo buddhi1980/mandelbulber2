@@ -16,42 +16,40 @@
 
 REAL4 SierpHilbertIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
-	// Apply Rotation1 (m0)
-	REAL4 rot1 = Matrix33MulFloat4(fractal->transformCommon.rotationMatrix, z);
-	REAL t1 = rot1.z;
-	REAL t2 = rot1.y;
-	REAL t3 = -rot1.x;
+// Apply Rotation1 (m0)
+REAL4 rot1 = Matrix33MulFloat4(fractal->transformCommon.rotationMatrixXYZ, z);
+REAL t1 = rot1.z;
+REAL t2 = rot1.y;
+REAL t3 = -rot1.x;
 
-	// Sorting network & conditional folds
-	REAL t5 = min(t2, t3);
-	REAL t10 = -max(t2, t3);
+// Sorting network & conditional folds
+REAL t5 = min(t2, t3);
+REAL t10 = -max(t2, t3);
+REAL t7 = min(t1, t5);
+REAL t9 = max(t1, t5);
+REAL t12 = min(t9, t10);
+REAL t14 = max(t9, t10);
 
-	REAL t7 = min(t1, t5);
-	REAL t9 = max(t1, t5);
+REAL edge2 = fractal->transformCommon.offset1; // default 1.0
+REAL edge1 = fractal->transformCommon.offset2; // default 2.0
 
-	REAL t12 = min(t9, t10);
-	REAL t14 = max(t9, t10);
+REAL t8 = (edge2 <= 0.0f) ? -t7 : edge2 - fabs(edge2 + t7);
+REAL t13 = (edge1 <= 0.0f) ? -t12 : edge1 - fabs(edge1 + t12);
 
-	REAL edge2 = fractal->transformCommon.offset1; // default 1.0
-	REAL edge1 = fractal->transformCommon.offset2; // default 2.0
+// Reconstruct vector and apply Rotation2 (m1)
+REAL4 v = (REAL4){t8, t13, t14, 0.0f};
+v = Matrix33MulFloat4(fractal->transformCommon.rotationMatrix2XYZ, v);
 
-	REAL t8 = (edge2 <= 0.0f) ? -t7 : edge2 - fabs(edge2 + t7);
-	REAL t13 = (edge1 <= 0.0f) ? -t12 : edge1 - fabs(edge1 + t12);
+// Scale and offset
+REAL scale = fractal->transformCommon.scale3; // default 3.0
+REAL4 cScale = fractal->transformCommon.constantMultiplier111; // default (1, 1, 1)
+z = v * scale - (scale - 1.0f) * cScale;
+// z.w = 0.0f;
 
-	// Reconstruct vector and apply Rotation2 (m1)
-	REAL4 v = (REAL4){t8, t13, t14, 0.0f};
-	v = Matrix33MulFloat4(fractal->transformCommon.rotationMatrix2, v);
+// Analytic DE update (linear scale factor)
+aux->DE = aux->DE * fabs(scale) * fractal->analyticDE.scale1 + fractal->analyticDE.offset1;
+//aux->dist = length(z) / aux->DE;
 
-	// Scale and offset
-	REAL scale = fractal->transformCommon.scale3; // default 3.0
-	REAL4 cScale = fractal->transformCommon.constantMultiplier111; // default (1, 1, 1)
-
-	z = v * scale - (scale - 1.0f) * cScale;
-	z.w = 0.0f;
-
-	// Analytic DE update (linear scale factor)
-	aux->DE = aux->DE * fabs(scale) * fractal->analyticDE.scale1 + fractal->analyticDE.offset1;
-	aux->dist = length(z) / aux->DE;
-
-	return z;
+return z;
 }
+
