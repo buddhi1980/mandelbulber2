@@ -222,6 +222,17 @@ cCommandLineInterface::cCommandLineInterface(QCoreApplication *_qApplication)
 			"  ply   - Polygon File Format (single 3d file)\n"),
 		QCoreApplication::translate("main", "FORMAT"));
 
+	const QCommandLineOption distanceOption(QStringList({"D", "distance-points"}),
+		QCoreApplication::translate("main",
+			"Instead of rendering images, computes the estimated distance to the scene surface\n"
+			"for every 3d point listed in the CSV <FILE> (columns: x;y;z;frame, the frame is\n"
+			"optional). Fields are separated by ';' so that the system locale decimal separator\n"
+			"works; numbers are read and written according to the system locale. Add -K or -F to\n"
+			"evaluate the points at keyframe or flight animation frames (the frame column selects\n"
+			"the frame). The results are written to the [output] file, or to <FILE>.distances.csv\n"
+			"next to the input file when no output is given."),
+		QCoreApplication::translate("main", "FILE"));
+
 	const QCommandLineOption statsOption(QStringList({"stats"}),
 		QCoreApplication::translate("main", "Shows statistics while rendering in CLI mode."));
 
@@ -266,6 +277,7 @@ cCommandLineInterface::cCommandLineInterface(QCoreApplication *_qApplication)
 	parser.addOption(regressionListOption);
 	parser.addOption(touchOption);
 	parser.addOption(voxelOption);
+	parser.addOption(distanceOption);
 	parser.addOption(overrideOption);
 	parser.addOption(statsOption);
 	parser.addOption(gpuOption);
@@ -304,6 +316,7 @@ cCommandLineInterface::cCommandLineInterface(QCoreApplication *_qApplication)
 	cliData.queue = parser.isSet(queueOption);
 	cliData.voxel = parser.isSet(voxelOption);
 	cliData.voxelFormat = parser.value(voxelOption);
+	cliData.distancePointsText = parser.value(distanceOption);
 	cliData.test = parser.isSet(testOption);
 	cliData.benchmark = parser.isSet(benchmarkOption);
 	cliData.regressionRenderText = parser.value(regressionRenderOption);
@@ -415,6 +428,9 @@ void cCommandLineInterface::ReadCLI()
 	// voxel export
 	if (cliData.voxel) handleVoxel();
 
+	// distance points export
+	if (cliData.distancePointsText != "") handleDistancePoints();
+
 	// folder for animation frames
 	if (cliData.outputText != "" && cliOperationalMode == modeFlight)
 	{
@@ -443,7 +459,8 @@ void cCommandLineInterface::ReadCLI()
 	}
 
 	if (cliData.nogui && cliOperationalMode != modeKeyframe && cliOperationalMode != modeFlight
-			&& cliOperationalMode != modeQueue && cliOperationalMode != modeVoxel)
+			&& cliOperationalMode != modeQueue && cliOperationalMode != modeVoxel
+			&& cliOperationalMode != modeDistance)
 	{
 		// creating output filename if it's not specified
 		if (cliData.outputText == "")
@@ -495,6 +512,13 @@ void cCommandLineInterface::ProcessCLI() const
 		{
 			gMainInterface->headless = new cHeadless(gMainInterface);
 			gMainInterface->headless->RenderVoxel(cliData.voxelFormat);
+			break;
+		}
+		case modeDistance:
+		{
+			gMainInterface->headless = new cHeadless(gMainInterface);
+			gMainInterface->headless->ProcessDistancePoints(
+				cliData.distancePointsText, cliData.distanceOutputText, cliData.distanceMode);
 			break;
 		}
 		case modeBootOnly:
@@ -551,6 +575,17 @@ void cCommandLineInterface::printExampleHelpAndExit()
 		"Renders the voxel volume in the bounding box of [x(-1 - 1); y(-1 - 1); z(-1 - 1)] "
 		"with a resolution of 200x200x200 in the ply format "
 		"and saves as working folder/slices/output.ply.")
+			<< "\n\n";
+
+	out << cHeadless::colorize(QObject::tr("Distance points export"), cHeadless::ansiBlue) << "\n";
+	out << cHeadless::colorize(
+		"mandelbulber2 -n -D points.csv -o results.csv path/to/fractal.fract", cHeadless::ansiYellow)
+			<< "\n";
+	out << QObject::tr(
+		"Computes the estimated distance to the scene surface for every point listed in "
+		"points.csv (columns x;y;z and an optional frame number). Add -K or -F to evaluate "
+		"the points at keyframe or flight animation frames. The ';' separator lets the "
+		"system locale decimal separator work.")
 			<< "\n\n";
 
 	out << cHeadless::colorize(QObject::tr("Queue render"), cHeadless::ansiBlue) << "\n";
@@ -1303,6 +1338,62 @@ void cCommandLineInterface::handleEndFrame()
 			parser.showHelp(cliErrorKeyframeEndFrameOutOfRange);
 		}
 	}
+}
+
+// validates the -D option: input file must exist, selects the animation mode from
+// the already-handled -K/-F flags and resolves the output CSV path
+void cCommandLineInterface::handleDistancePoints()
+{
+	const QString filename = cliData.distancePointsText;
+	if (!QFile::exists(filename))
+	{
+		cErrorMessage::showMessage(
+			QObject::tr("Cannot find the points file: %1").arg(filename), cErrorMessage::errorMessage);
+		parser.showHelp(cliErrorDistanceInputFileNotFound);
+	}
+
+	if (cliOperationalMode == modeKeyframe)
+		cliData.distanceMode = enumDistanceMode::keyframeMode;
+	else if (cliOperationalMode == modeFlight)
+		cliData.distanceMode = enumDistanceMode::flightMode;
+	else
+		cliData.distanceMode = enumDistanceMode::stillMode;
+
+	// -o gives the output file, or a folder to place the default-named result in
+	if (cliData.outputText != "")
+	{
+		if (QDir(cliData.outputText).exists())
+		{
+			cliData.distanceOutputText =
+				QDir(cliData.outputText)
+					.filePath(QFileInfo(filename).completeBaseName() + ".distances.csv");
+		}
+		else
+		{
+			// the folder of a new output file has to exist (same convention as images)
+			const QString targetFolder = QFileInfo(cliData.outputText).absolutePath();
+			if (!QDir(targetFolder).exists())
+			{
+				cErrorMessage::showMessage(
+					QObject::tr("Cannot write the results. The folder (%1) does not exist.")
+						.arg(targetFolder),
+					cErrorMessage::errorMessage);
+				parser.showHelp(cliErrorDistanceOutputFolderInvalid);
+			}
+			cliData.distanceOutputText = cliData.outputText;
+		}
+	}
+	else
+	{
+		cliData.distanceOutputText = QFileInfo(filename).absolutePath() + QDir::separator()
+																 + QFileInfo(filename).completeBaseName() + ".distances.csv";
+	}
+
+	WriteLogDouble(
+		"CommandLineInterface::handleDistancePoints(): mode", double(cliData.distanceMode), 3);
+	cliData.nogui = true;
+	systemData.noGui = true;
+	cliOperationalMode = modeDistance;
 }
 
 void cCommandLineInterface::handleVoxel()

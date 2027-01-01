@@ -38,6 +38,7 @@
 #include <QObject>
 #include <QString>
 
+#include "distance_points_export.hpp"
 #include "progress_text.hpp"
 #include "statistics.h"
 
@@ -64,6 +65,10 @@ public:
 	void RenderStillImage(QString filename, QString imageFileFormat);
 	[[noreturn]] static void RenderQueue();
 	void RenderVoxel(QString voxelFormat);
+	// computes distance estimates for points read from a CSV file and writes the
+	// results to a CSV file; the mode selects still/keyframe/flight evaluation
+	void ProcessDistancePoints(
+		const QString &inputFile, const QString &outputFile, enumDistanceMode mode);
 	void RenderFlightAnimation();
 	void RenderKeyframeAnimation();
 	static void RenderingProgressOutput(

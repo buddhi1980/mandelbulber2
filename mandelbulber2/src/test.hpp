@@ -60,8 +60,8 @@ private:
 	enumTestMode testMode;
 private slots:
 	void settingsIterationLimit() const;
-private:
 
+private:
 	/* difficulty for the benchmark: 1 -> very easy, > 20 -> very hard, 10 -> default */
 	int difficulty;
 
@@ -105,6 +105,7 @@ private slots:
 	void animatedFileName() const;
 	void numberLocale() const;
 	void ensureFileExtension() const;
+	void distancePointsCsv() const;
 	void animatedTextureFrames() const;
 	void textureBlend() const;
 	void schedulerLineNumberBounds() const;

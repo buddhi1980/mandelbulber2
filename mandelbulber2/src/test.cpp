@@ -49,6 +49,7 @@
 #include "camera_target.hpp"
 #include "cimage.hpp"
 #include "color_gradient.h"
+#include "distance_points_export.hpp"
 #include "files.h"
 #include "headless.h"
 #include "initparameters.hpp"
@@ -2087,4 +2088,80 @@ void Test::endOfAnimationRange() const
 	QCOMPARE(cAnimationFrames::EndOfRange(100, 101), 101);
 	// an end beyond the last frame index is clamped to the whole animation
 	QCOMPARE(cAnimationFrames::EndOfRange(150, 101), 101);
+}
+
+void Test::distancePointsCsv() const
+{
+	// the -D points file uses ';' as field separator so the locale decimal separator
+	// cannot collide with it; numbers are read with the system locale
+	const QLocale polish(QLocale::Polish, QLocale::Poland);
+
+	const QString fileName = testFolder() + QDir::separator() + "distance_points.csv";
+	{
+		QFile file(fileName);
+		QVERIFY(file.open(QIODevice::WriteOnly | QIODevice::Text));
+		QTextStream out(&file);
+		out << "# comment line\n";
+		out << "x;y;z;frame\n";
+		out << "1,5;-2,25;3,0;7\n";
+		out << "0;0;1\n";
+		out << "1;2;3;4;5\n";
+		out << "gg;hh;ii\n";
+	}
+
+	std::vector<sDistanceQueryRow> rows;
+	QStringList warnings;
+	QString error;
+	QVERIFY2(cDistancePointsExport::ParseInputCsv(fileName, polish, &rows, &warnings, &error),
+		qPrintable(error));
+	QCOMPARE(int(rows.size()), 4);
+	// comment and header are skipped; the data rows are kept in file order
+	QVERIFY(rows[0].valid);
+	QVERIFY(rows[0].hasFrame);
+	QCOMPARE(rows[0].frame, 7);
+	QVERIFY(qAbs(rows[0].point.x - 1.5) < 1e-12);
+	QVERIFY(qAbs(rows[0].point.y + 2.25) < 1e-12);
+	QVERIFY(rows[1].valid);
+	QVERIFY(!rows[1].hasFrame);
+	QCOMPARE(rows[1].frame, 0);
+	// too many columns and non-numeric coordinates are echoed with empty results
+	QVERIFY(!rows[2].valid);
+	QVERIFY(!rows[3].valid);
+	// header detection plus the two malformed rows
+	QCOMPARE(int(warnings.size()), 3);
+
+	// the same content written with the C locale decimal point
+	const QString cFileName = testFolder() + QDir::separator() + "distance_points_c.csv";
+	{
+		QFile file(cFileName);
+		QVERIFY(file.open(QIODevice::WriteOnly | QIODevice::Text));
+		QTextStream out(&file);
+		out << "1.5;-2.25;3.0\n";
+	}
+	std::vector<sDistanceQueryRow> cRows;
+	QVERIFY(cDistancePointsExport::ParseInputCsv(cFileName, QLocale::c(), &cRows, nullptr, &error));
+	QCOMPARE(int(cRows.size()), 1);
+	QVERIFY(cRows[0].valid);
+	QVERIFY(qAbs(cRows[0].point.z - 3.0) < 1e-12);
+
+	// numbers are written back with the locale decimal separator
+	QCOMPARE(cDistancePointsExport::formatNumber(1.5, polish), QString("1,5"));
+	QCOMPARE(cDistancePointsExport::formatNumber(1.5, QLocale::c()), QString("1.5"));
+
+	// a file without data rows is a fatal error
+	const QString emptyFileName = testFolder() + QDir::separator() + "distance_points_empty.csv";
+	{
+		QFile file(emptyFileName);
+		QVERIFY(file.open(QIODevice::WriteOnly | QIODevice::Text));
+		file.write("# nothing here\n");
+	}
+	std::vector<sDistanceQueryRow> emptyRows;
+	QVERIFY(
+		!cDistancePointsExport::ParseInputCsv(emptyFileName, polish, &emptyRows, nullptr, &error));
+	QVERIFY(!error.isEmpty());
+
+	// a missing input file is reported
+	QVERIFY(!cDistancePointsExport::ParseInputCsv(
+		testFolder() + QDir::separator() + "no_such_points.csv", polish, &emptyRows, nullptr, &error));
+	QVERIFY(!error.isEmpty());
 }

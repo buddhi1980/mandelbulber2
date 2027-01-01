@@ -232,6 +232,24 @@ void cHeadless::RenderVoxel(QString voxelFormat)
 	emit finished();
 }
 
+void cHeadless::ProcessDistancePoints(
+	const QString &inputFile, const QString &outputFile, enumDistanceMode mode)
+{
+	std::unique_ptr<cDistancePointsExport> exportPoints(
+		new cDistancePointsExport(inputFile, outputFile, mode, gKeyframes, gAnimFrames, this));
+	QObject::connect(exportPoints.get(),
+		SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)), this,
+		SLOT(slotUpdateProgressAndStatus(const QString &, const QString &, double)));
+	QString errorMessage;
+	if (!exportPoints->Process(&errorMessage))
+	{
+		cErrorMessage::showMessage(QObject::tr("Distance points export failed: %1").arg(errorMessage),
+			cErrorMessage::errorMessage);
+		exit(2);
+	}
+	emit finished();
+}
+
 void cHeadless::RenderFlightAnimation()
 {
 	std::shared_ptr<cImage> image(

@@ -11,6 +11,7 @@ the renderer.
 | FFT bins per frame | [`cAudioFFTData`](../../mandelbulber2/src/audio_fft_data.h) |
 | One track per animated parameter | [`cAudioTrackCollection`](../../mandelbulber2/src/audio_track_collection.h) |
 | Apply value each frame | `cAnimationFrames::ApplyAudioAnimation` |
+| Consumers of the curves | keyframe/flight rendering loops; CLI distance points export (`src/distance_points_export.cpp`, `-D`, calls `RefreshAllAudioTracks()` in keyframe mode) |
 | Editor dialog | [`qt/audio_selector.*`](../../mandelbulber2/qt/audio_selector.cpp) |
 | Waveform / curve / ruler widgets | [`qt/wave_form_view.*`](../../mandelbulber2/qt/wave_form_view.cpp), [`qt/anim_audio_view.*`](../../mandelbulber2/qt/anim_audio_view.cpp), [`qt/time_ruler.*`](../../mandelbulber2/qt/time_ruler.cpp) |
 | Per-row opener button | [`qt/pushbutton_anim_sound.*`](../../mandelbulber2/qt/pushbutton_anim_sound.cpp) |
