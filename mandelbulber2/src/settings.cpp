@@ -1142,9 +1142,13 @@ bool cSettings::DecodeOneLine(std::shared_ptr<cParameterContainer> par, QString 
 		if (!par->IfExists(parameterName))
 		{
 			int positionOfDash = parameterName.indexOf('_');
-			int matIndex = parameterName.mid(3, positionOfDash - 3).toInt();
+			// materials are numbered from 1 and CreateMaterialsVector() uses the number as
+			// an index of the materials vector, so a name carrying anything else is not a
+			// material parameter, the same test the node branch below applies
+			bool conversionOK = false;
+			int matIndex = parameterName.mid(3, positionOfDash - 3).toInt(&conversionOK);
 			QString shortName = parameterName.mid(positionOfDash + 1);
-			if (cMaterial::paramsList.indexOf(shortName) >= 0)
+			if (conversionOK && matIndex > 0 && cMaterial::paramsList.indexOf(shortName) >= 0)
 			{
 				InitMaterialParams(matIndex, par);
 				PreCompatibilityMaterials(matIndex, par);

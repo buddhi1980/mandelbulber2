@@ -2088,3 +2088,68 @@ void Test::endOfAnimationRange() const
 	// an end beyond the last frame index is clamped to the whole animation
 	QCOMPARE(cAnimationFrames::EndOfRange(150, 101), 101);
 }
+
+void Test::settingsMaterialIndex() const
+{
+	// CreateMaterialsVector() uses the number of a mat<N>_* parameter name as an index of the
+	// materials vector, and the vector is sized by the highest number it finds, so the decoder
+	// must not initialize a material under a number that is not one of those indices
+	auto decoded = [](const QString &line)
+	{
+		std::shared_ptr<cParameterContainer> testPar(new cParameterContainer);
+		std::shared_ptr<cFractalContainer> testParFractal(new cFractalContainer);
+
+		testPar->SetContainerName("main");
+		InitParams(testPar);
+		InitNodeParams(1, testPar);
+		InitMaterialParams(1, testPar);
+		for (int i = 0; i < testParFractal->size(); i++)
+		{
+			testParFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+			InitFractalParams(testParFractal->at(i));
+		}
+
+		// the header parser takes a plain number, so use MANDELBULBER_VERSION here,
+		// not MANDELBULBER_VERSION_STRING which carries the -dev suffix
+		const QString settings = QString(
+			"# Mandelbulber settings file\n# version %1\n"
+			"# all parameters\n[main_parameters]\n%2")
+															 .arg(QString::number(MANDELBULBER_VERSION), line);
+
+		cSettings parSettings(cSettings::formatFullText);
+		parSettings.BeQuiet(true);
+		parSettings.LoadFromString(settings);
+		parSettings.Decode(testPar, testParFractal);
+		return testPar;
+	};
+
+	// a number the materials vector covers is still initialized from the file
+	QVERIFY(decoded("mat2_is_defined true;\n")->IfExists("mat2_is_defined"));
+
+	// "mat-1" used to become the index -1 and "matx" the index 0 of that vector
+	const QString rejectedLines[] = {
+		"mat-1_is_defined true;\n",
+		"mat0_is_defined true;\n",
+		"matx_is_defined true;\n",
+	};
+	for (const QString &line : rejectedLines)
+	{
+		std::shared_ptr<cParameterContainer> par = decoded(line);
+		QVERIFY2(!par->IfExists("mat-1_is_defined"), qPrintable(line));
+		QVERIFY2(!par->IfExists("mat0_is_defined"), qPrintable(line));
+	}
+
+	// a container filled by another path keeps every write inside the vector
+	std::shared_ptr<cParameterContainer> par(new cParameterContainer);
+	par->SetContainerName("main");
+	InitParams(par);
+	InitMaterialParams(1, par);
+	par->Set("mat1_is_defined", true);
+	InitMaterialParams(-1, par);
+	par->Set("mat-1_is_defined", true);
+
+	std::vector<cMaterial> materials;
+	CreateMaterialsVector(par, &materials, false, true, false);
+	QCOMPARE(int(materials.size()), 2);
+	QCOMPARE(materials[1].id, 1);
+}

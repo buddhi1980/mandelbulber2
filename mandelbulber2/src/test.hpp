@@ -109,6 +109,7 @@ private slots:
 	void textureBlend() const;
 	void schedulerLineNumberBounds() const;
 	void colorGradientFromString() const;
+	void settingsMaterialIndex() const;
 };
 
 #endif /* MANDELBULBER2_SRC_TEST_HPP_ */
