@@ -128,6 +128,12 @@ column is an absolute surface test), and every candidate animation is validated 
   but amplifies path jitter as angle ~ jitter/lookahead); `--key-max-spacing` controls how
   tightly the Akima spline is pinned to the validated corridor (smaller = fewer corner cuts);
   `--inside-radius`/`--prefer-thin` only make sense for bounded body fractals (boxes, sponges).
+- flight speed is shaped, not stepped: keys are placed at UNIFORM arc spacing and the
+  per-key `framesPerKeyframe` column carries a speed profile derived from the smoothed local
+  clearance (`--speed-min`/`--speed-max` multipliers, `--speed-smooth` averaging arc). Open
+  volumes fly fast, tight passages crawl, transitions are gradual by construction. The report
+  shows `fpk_range` and the measured `max_speed_jump_fraction` (large values usually mean the
+  terminal ease-out, not a defect).
 - `--grid N` samples an N^3 DE cube (`--grid-bounds lo,hi`, default covers both endpoints);
   heavy scenes: start with 128. `--workdir` keeps the grid cache between runs.
 - `--test-frames` renders the given animation frames to the workdir for visual checks.

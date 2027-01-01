@@ -87,6 +87,18 @@ def build_parser():
     p.add_argument("--key-max-spacing", type=float, default=0.34,
                    help="longest keyframe spacing on straight runs; shorter pins the Akima "
                         "spline tighter to the validated corridor (fewer corner cuts)")
+    p.add_argument("--speed-min", type=float, default=0.35,
+                   help="flight speed multiplier in the tightest passages")
+    p.add_argument("--speed-max", type=float, default=1.8,
+                   help="flight speed multiplier in the widest passages")
+    p.add_argument("--speed-smooth", type=float, default=0.6,
+                   help="arc length (scene units) over which the clearance driving the speed "
+                        "profile is averaged; longer = gentler speed transitions")
+    p.add_argument("--fpk-min", type=int, default=15,
+                   help="lower clamp for per-key frames/sub-frames (upper end of slow flight)")
+    p.add_argument("--fpk-max", type=int, default=0,
+                   help="upper clamp for per-key frames/sub-frames (0 = no clamp; small = "
+                        "less time-resolution for speed control)")
     p.add_argument("--bank-strength", type=float, default=0.16,
                    help="bank radians per unit curvature (0 disables banking)")
     p.add_argument("--bank-max", type=float, default=30.0, help="max bank in degrees")
@@ -187,9 +199,20 @@ def parse_args():
 
 
 class Flythrough:
+    """State of one flythrough generation run.
+
+    All scene queries go through the mandelbulber2 binary (-D points export,
+    --export-camera-path), so the geometry truth is always exactly what a real
+    render would see; numpy is used only for the bookkeeping in between.
+    """
+
     def __init__(self, args):
         self.a = args
         self.mb = args.mandelbulber2
+        # de: the absolute "inside the material" threshold used for EVERY query
+        # (passed to -D via -O DE_thresh=...); clear: the clearance the planned
+        # path should keep, and margin: what the coarse grid A* is allowed to use
+        # (deliberately larger than clear so repair has room to work with)
         self.de = args.de_thresh
         self.clear = args.clearance if args.clearance else max(40 * self.de, 2e-4)
         self.wd = args.workdir or os.path.join(
@@ -197,8 +220,11 @@ class Flythrough:
         os.makedirs(self.wd, exist_ok=True)
         self.start = np.array([float(v) for v in args.start.split(",")])
         self.end = np.array([float(v) for v in args.end.split(",")])
+        # "inside the outline" is defined by a cube of max(|coord|) <= inside_r;
+        # default sits comfortably inside the corner formed by start/end
         corner = min(np.abs(self.start).max(), np.abs(self.end).max())
         self.inside_r = args.inside_radius if args.inside_radius is not None else 0.75 * corner
+        # A* passage-width cost saturation (see node_w)
         self.thin_w = args.prefer_thin if args.prefer_thin is not None else 2.5 * self.clear
         # the A* acceptance margin must sit ABOVE the repair clearance, otherwise the
         # route dives into passages the probe repair can never pull out of
@@ -210,7 +236,7 @@ class Flythrough:
             self.lo, self.hi = -ext, ext
         self.N = args.grid
         self.step = (self.hi - self.lo) / (self.N - 1)
-        self.DS = 0.0015  # dense corridor spacing
+        self.DS = 0.0015  # dense corridor spacing (points per unit arc = 1/DS)
         self.use_global_bias = True
 
     # ------------------------------------------------------------- plumbing
@@ -218,7 +244,14 @@ class Flythrough:
         return {"LC_ALL": "C", "HOME": os.environ.get("HOME", "/root"), "PATH": "/usr/bin:/bin"}
 
     def de_eval(self, points, tag):
-        """DE at arbitrary world points; -1 marks inside (DE <= de-thresh)"""
+        """DE (distance to the fractal surface) at arbitrary world points.
+
+        Runs the scene through 'mandelbulber2 -n -D' with our absolute DE_thresh
+        override, so the returned -1 marks points that are inside the material at
+        that threshold, while non-negative values are the raw DE estimates. The
+        DE is a conservative lower bound of the true distance - using it directly
+        as the clearance makes every decision biased AWAY from geometry.
+        """
         fn = os.path.join(self.wd, f"{tag}.csv")
         out = os.path.join(self.wd, f"{tag}_r.csv")
         with open(fn, "w") as f:
@@ -279,6 +312,13 @@ class Flythrough:
 
     # ------------------------------------------------------- stage 2: A*
     def node_w(self, t, c):
+        """A* node cost multiplier.
+
+        Thin preference: the cost GROWS with local clearance up to thin_w, so of
+        two equally short corridors the one threading tighter geometry is cheaper
+        (this is what turns "prefer small holes" into a shortest-path problem).
+        Inside bias: leaving the max(|coord|) <= inside_r cube is expensive but
+        allowed, so a sealed pinch can still be bypassed outside at a price."""
         w = 1.0
         if self.thin_w > 0:
             w *= 1.0 + 2.2 * min(c, self.thin_w) / self.thin_w
@@ -290,7 +330,11 @@ class Flythrough:
         return w
 
     def mid_clear(self, v, t):
-        """worst of the 8 nodes surrounding the edge midpoint (chord sag guard)"""
+        """Worst DE among the 8 cells around the midpoint of a diagonal edge.
+
+        The graph only knows cell centres, but the camera travels the CHORD
+        between them: a face/body diagonal can cut a corner its two endpoints
+        claim is free. Diagonal edges use this as an extra acceptance test."""
         hm = [(v[i] + t[i]) / 2.0 for i in range(3)]
         i0, j0, k0 = (int(np.floor(x)) for x in hm)
         best = 1e9
@@ -303,6 +347,14 @@ class Flythrough:
         return best
 
     def astar(self, s, e):
+        """26-connected A* over the clearance grid.
+
+        Reused for the global route (use_global_bias = True: cost shaping and the
+        diagonal chord guard) and for the small local grids of choke fixes (plain
+        uniform cost - the box is tiny and isotropic there). vz penalises purely
+        vertical steps: they create dives that later degenerate the up-vector and
+        make the camera roll through gimbal configurations.
+        """
         d = self.d
         m = self.margin
         h = lambda v: self.step * (abs(v[0] - e[0]) + abs(v[1] - e[1]) + abs(v[2] - e[2]))
@@ -343,6 +395,9 @@ class Flythrough:
         return out[::-1]
 
     def freest(self, seed):
+        """Nearest grid cell passing the margin test. The requested start/end may
+        be inside geometry or inside a wall (users type corners by hand), so the
+        anchor is projected onto the free space instead of failing."""
         if self.d[seed] >= self.margin:
             return seed
         for r in range(1, 16):
@@ -381,6 +436,16 @@ class Flythrough:
 
     # --------------------------------------------- stage 3: repair / chokes
     def repair(self):
+        """Pull the dense polyline out of geometry using probe clouds.
+
+        Every point whose DE is below `clear` gets a batch of candidate offsets
+        (a random direction star plus the 6 axes); the batch is evaluated in ONE
+        -D call together with the whole path. Points move to the best probe that
+        itself passes the clearance, then a light moving average runs along the
+        polyline. The loop is a fixed number of rounds because the smoothing
+        re-introduces small violations on purpose (they are re-pulled next round);
+        convergence means "bad count stopped dropping", checked by choke_fix after.
+        """
         X = self.resample(self.corridor, self.DS)
         dirs = np.random.default_rng(7).normal(size=(24, 3))
         dirs = np.concatenate([dirs, -dirs, np.eye(3), -np.eye(3)])
@@ -404,6 +469,13 @@ class Flythrough:
         self.corridor = X
 
     def choke_fix(self, rounds=5):
+        """Where probes fail, reroute locally.
+
+        Violations cluster into hot spots; each spot is replaced by a fresh A* on
+        a small dense DE grid (reroute_span). A spot that survives every box size
+        is a genuine passage limit at this threshold and is LEFT in place - the
+        spline validation in stage 5 then pins keys around it as tightly as the
+        geometry allows, which is exactly the "threading the needle" look."""
         X = self.corridor
         floor = 0.75 * self.clear
         for rnd in range(rounds):
@@ -427,6 +499,13 @@ class Flythrough:
         self.corridor = X
 
     def reroute_span(self, a, b2, floor):
+        """Replace corridor points around a hot spot with a local fine-grid route.
+
+        Anchors sit 30 dense points (~45 mm) before/after the spot so the splice
+        is C0-continuous with the untouched corridor. Box size grows (0.05 -> 0.40)
+        giving the mini-A* more room each attempt; the grid spacing (half/36) ends
+        up finer than the global grid, which is the whole point - thin necks only
+        become visible at this resolution."""
         X = self.corridor
         pre, post = max(a - 30, 1), min(b2 + 30, len(X) - 2)
         A, B = X[pre].copy(), X[post].copy()
@@ -487,6 +566,15 @@ class Flythrough:
 
     # ------------------------------------------------ stage 4: keys + tracks
     def compute_geometry(self):
+        """Tangent field, signed horizontal curvature and the bank signal.
+
+        The tangent is estimated with a lever window (symmetric difference over
+        ~0.1 arc units) and then pre-smoothed: on a corridor that came from probe
+        repair, the raw local turn direction is dominated by millimetre jitter,
+        and a bank signal built from it flips sign inside corners (observed: the
+        camera banks OUT of the turn). The lever must therefore exceed the jitter
+        scale while staying under the radius of the real turns.
+        """
         X = self.corridor
         n = len(X)
         lever = max(int(0.10 / self.DS), 4)
@@ -515,50 +603,81 @@ class Flythrough:
         wsm = np.ones(121) / 121.0
         roll = np.convolve(np.pad(roll, 60, mode="edge"), wsm, "valid")
         self.X, self.T, self.roll, self.sd, self.curv = X, T, roll, sd, curv
+        # dense clearance for the speed profile (-1 == inside -> treated as tightest)
+        cd = self.de_eval(X, "clrdense")
+        self.cdense = np.maximum(cd, 0.0)
 
     def place_keys(self):
-        X, curv = self.X, self.curv
+        """Uniform arc-length key spacing.
+
+        Speed is deliberately NOT encoded in the spacing (an earlier revision did
+        that and produced 20x velocity steps at section boundaries): keys are
+        evenly spaced for geometric fidelity, and the timing comes from the
+        per-key framesPerKeyframe values in speed_profile()."""
+        X = self.X
+        total = self.sd[-1]
+        ds = min(max(total / max(self.a.keys, 2), self.a.key_min_spacing),
+                 self.a.key_max_spacing)
         n = len(X)
-        MIN_SP, MAX_SP = self.a.key_min_spacing, self.a.key_max_spacing
         keys = [0]
         i = 0
-        safety = 0
         while i < n - 1:
-            safety += 1
-            if safety > 20 * n:
-                raise RuntimeError("key placement runaway")
-            step = MIN_SP
-            while True:
-                nxt = i + int(step / self.DS)
-                if nxt >= n - 1 or abs(curv[nxt]) >= 0.5 or step >= MAX_SP:
-                    break
-                j = nxt + max(int(0.10 / self.DS), 4)
-                if j < n:
-                    r = np.cross(self.T[nxt], UP)
-                    rn = np.linalg.norm(r)
-                    if rn > 1e-6 and abs(np.dot(self.T[j] - self.T[nxt], r / rn)) \
-                       / max(self.sd[j] - self.sd[nxt], 1e-6) > 0.5:
-                        break
-                step += 0.01
-            i += int(step / self.DS)
+            i += int(ds / self.DS)
             if i >= n - 2:
                 break
             keys.append(i)
         keys.append(n - 1)
-        self.Kidx = np.array(sorted(set(keys)))
-        self.cap_keys(self.a.keys * 1.4)
-        log(f"keys: {len(self.Kidx)} placed (target ~{self.a.keys})")
+        Kidx = np.array(sorted(set(keys)))
+        # merge degenerate head/tail pieces: a leftover segment far shorter than ds
+        # gets a clamped minimum sub-frame count and turns into a crawl right before
+        # the terminal ease-out (a visible speed jolt at frame 0 / the last frames)
+        min_arc = 0.4 * ds
+        if len(Kidx) > 2 and np.linalg.norm(X[Kidx[1]] - X[Kidx[0]]) < min_arc:
+            Kidx = np.delete(Kidx, 1)
+        if len(Kidx) > 2 and np.linalg.norm(X[Kidx[-1]] - X[Kidx[-2]]) < min_arc:
+            Kidx = np.delete(Kidx, -2)
+        self.Kidx = Kidx
+        log(f"keys: {len(self.Kidx)} placed (uniform spacing {ds:.3f})")
+        self.speed_profile()
 
-    def cap_keys(self, cap):
-        if len(self.Kidx) > cap:
-            cv = np.abs(self.curv[self.Kidx])
-            drop = {int(i) for i in range(1, len(self.Kidx) - 1) if cv[i] < 0.45}
-            keep = sorted(set(range(len(self.Kidx))) - drop)
-            if len(keep) > cap:
-                keep = np.linspace(0, len(self.Kidx) - 1, int(cap)).round().astype(int).tolist()
-            self.Kidx = np.unique(np.array([self.Kidx[i] for i in keep] + [0, len(self.X) - 1]))
+    def speed_profile(self):
+        """framesPerKeyframe per key so that the flight speed follows the local
+        clearance: slow in tight passages, fast in open ones. Keys are evenly
+        spaced in arc length, therefore the SPEED becomes the shaped quantity;
+        the profile is smooth because the underlying clearance is smoothed
+        along the arc (--speed-smooth)"""
+        cl = self.cdense.reshape(-1)
+        w = max(int(self.a.speed_smooth / self.DS), 1)
+        kern = np.ones(2 * w + 1) / (2 * w + 1)
+        csm = np.convolve(np.pad(cl, w, mode="edge"), kern, "valid")[:len(cl)]
+        # map clearance to a speed multiplier: clear (the tightest allowed) ->
+        # speed_min, c2 and wider -> speed_max; linear in between
+        c1 = self.clear
+        c2 = max(10 * self.clear, 5 * csm.max(), 1e-6)
+        u = np.clip((csm[self.Kidx] - c1) / (c2 - c1), 0.0, 1.0)
+        v = self.a.speed_min + (self.a.speed_max - self.a.speed_min) * u
+        v = v + 1e-9
+        arc = np.linalg.norm(self.X[self.Kidx[1:]] - self.X[self.Kidx[:-1]], axis=1)
+        # time per segment = length / local speed; rescale so that the total
+        # stays at the nominal (keys-1) x fpk frames regardless of the profile
+        seg_time = arc / (0.5 * (v[:-1] + v[1:]))       # frames ~ time per segment
+        total_target = (len(self.Kidx) - 1) * self.a.fpk
+        sub = np.round(total_target * seg_time / seg_time.sum()).astype(int)
+        np.clip(sub, self.a.fpk_min, self.a.fpk_max if self.a.fpk_max else 10 ** 6, out=sub)
+        self.subframes = sub
+        # per-frame speed profile for the report
+        self.seg_speed = arc / np.maximum(sub, 1)
 
     def tracks(self):
+        """Camera, target and camera_top key values.
+
+        The up-vector uses a rotation-minimizing frame: each key's base is the
+        previous base projected perpendicular to the current tangent, so it never
+        twists on its own; dives stay stable (a fixed world UP degenerates when
+        the tangent goes vertical). The airplane bank is then a small rotation of
+        that base toward the side vector, signed by the turn direction. The target
+        is a point on the corridor lookahead ahead, which also guarantees the view
+        direction aims through already-validated free space, never at a wall."""
         X, T, roll, Kidx = self.X, self.T, self.roll, self.Kidx
         n = len(X)
         TOP, TGT = [], []
@@ -597,6 +716,14 @@ class Flythrough:
 
     # ------------------------------------------- stage 5: validate with MB
     def write_fract(self, K, TGT, TOP, path):
+        """Append a [keyframes] section to a copy of the scene.
+
+        Format notes (see src/settings.cpp DecodeAnimationSection):
+        - vectors expand to one _x/_y/_z column per component, but the
+          interpolation row has ONE morph name per column group;
+        - frames must be numbered consecutively from 0;
+        - column 2 is the framesPerKeyframe of the segment to the NEXT key
+          (the value of the last row is ignored by the renderer)."""
         head = open(self.a.scene).read().rstrip("\n")
         lines = [head, "", "[keyframes]",
                  "frame;framesPerKeyframe;"
@@ -604,7 +731,8 @@ class Flythrough:
                  "main_target_x;main_target_y;main_target_z;"
                  "main_camera_top_x;main_camera_top_y;main_camera_top_z"]
         for k, (c, t, u) in enumerate(zip(K, TGT, TOP)):
-            cells = [str(k), str(self.a.fpk)] + ["%.15g" % v for v in list(c) + list(t) + list(u)]
+            sub = int(self.subframes[k]) if k < len(self.subframes) else self.a.fpk
+            cells = [str(k), str(sub)] + ["%.15g" % v for v in list(c) + list(t) + list(u)]
             lines.append(";".join(cells))
         lines.append("interpolation;morphAkima;morphAkima;morphAkima")
         lines.append("")
@@ -620,6 +748,14 @@ class Flythrough:
         return np.loadtxt(out)[:, 1:4]
 
     def validate_loop(self, K, TGT, TOP):
+        """Close the loop against the program itself.
+
+        Candidate .fract -> --export-camera-path (the REAL per-frame interpolation,
+        including the morph windowing quirks no local reimplementation is trusted
+        to reproduce) -> -D over every rendered frame -> if any frame is inside,
+        insert corridor keys at the violation spots (spacing gate relaxes each round)
+        and re-derive the speed profile. Repeat until clean or the key budget runs
+        out; the last validated set is what gets written to --out."""
         cand = os.path.join(self.wd, "candidate.fract")
         self.write_fract(K, TGT, TOP, cand)
         pos = self.export_path(cand, "path0")
@@ -650,6 +786,7 @@ class Flythrough:
                        all(abs(cand_i - e) > gate for e in new):
                         new.add(cand_i)
             self.Kidx = np.array(sorted(new))
+            self.speed_profile()
             K, TGT, TOP = self.tracks()
             self.write_fract(K, TGT, TOP, cand)
             pos = self.export_path(cand, f"path{rounds}")
@@ -675,7 +812,7 @@ class Flythrough:
         stats = {
             "keyframes": int(len(self.Kidx)),
             "frames": int(len(pos)),
-            "fpk": self.a.fpk,
+            "fpk_range": [int(self.subframes.min()), int(self.subframes.max())],
             "de_thresh": self.de,
             "inside_violations": int((cl < 0).sum()),
             "min_clearance": float(cl[cl >= 0].min()),
@@ -683,6 +820,12 @@ class Flythrough:
             "longest_inside_run_frames": int(max(runs)),
             "output": self.a.out,
         }
+        # measured flight speed from the real exported frames, and its smoothness
+        v = np.linalg.norm(np.diff(pos, axis=0), axis=1)
+        jump = float(np.abs(np.diff(v)).max() / max(v.mean(), 1e-12))
+        stats["speed_per_frame"] = [round(float(v.min()), 6), round(float(v.mean()), 6),
+                                    round(float(v.max()), 6)]
+        stats["max_speed_jump_fraction"] = round(jump, 3)
         log("\n== report ==")
         log(json.dumps(stats, indent=2))
         return stats
