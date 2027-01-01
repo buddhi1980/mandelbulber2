@@ -57,7 +57,8 @@ public:
 		modeStill,
 		modeQueue,
 		modeVoxel,
-		modeDistance
+		modeDistance,
+		modeCameraPath
 	};
 	enum cliErrors
 	{
@@ -85,6 +86,9 @@ public:
 
 		cliErrorDistanceInputFileNotFound = -80,
 		cliErrorDistanceOutputFolderInvalid = -81,
+
+		cliErrorCameraPathNoKeyframes = -90,
+		cliErrorCameraPathOutputFolderInvalid = -91,
 
 		cliErrorBenchmarkOutputFolderInvalid = -60,
 
@@ -125,6 +129,7 @@ private:
 	void handleEndFrame();
 	void handleVoxel();
 	void handleDistancePoints();
+	void handleCameraPathExport();
 	void handleGpu();
 	void handleGpuAll();
 
@@ -160,6 +165,8 @@ private:
 		QString distancePointsText;
 		QString distanceOutputText;
 		enumDistanceMode distanceMode = enumDistanceMode::stillMode;
+		QString exportCameraPathText;
+		QString cameraPathOutputText;
 		QString regressionRenderText;
 		QString regressionCompareText;
 		QString regressionShardText;

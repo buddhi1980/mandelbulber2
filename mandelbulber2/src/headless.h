@@ -69,6 +69,9 @@ public:
 	// results to a CSV file; the mode selects still/keyframe/flight evaluation
 	void ProcessDistancePoints(
 		const QString &inputFile, const QString &outputFile, enumDistanceMode mode);
+	// exports the interpolated camera of the keyframe animation frames to a Nuke .chan
+	// or CSV file; the frame range follows the keyframe_first/last_to_render parameters
+	void ProcessCameraPathExport(const QString &outputFile);
 	void RenderFlightAnimation();
 	void RenderKeyframeAnimation();
 	static void RenderingProgressOutput(

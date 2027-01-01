@@ -105,6 +105,15 @@ Notes taken from the code:
 - Booleans and `typeNull` are never interpolated — they always use `morphNone` behaviour.
 - Default morph types (from [`initparameters.cpp`](../../mandelbulber2/src/initparameters.cpp)):
   camera and target are `morphAkima`, `camera_rotation` is `morphAkimaAngle` (angle-aware).
+- GSL Akima is NOT exact on flat runs adjacent to a data step: for a window like `1,1,1,1,0,-1`
+  the "constant" segment between the two 1s bulges toward the drop (observed ~+15% on a 6-point
+  window; `gsl_interp_akima` only zeroes the slope when consecutive deltas strictly change sign).
+  For collision-critical camera paths this means the curve can wander up to ~0.1 units off a
+  straight corridor segment near a turn. Verify the interpolated path itself, not the waypoint
+  polyline: replicate `cMorph::Spline()` windowing (6 keys, x-domain from `numberOfSubFrames`,
+  last key added with subFrames=1) against the same libgsl the binary links, or render sample
+  frames — and feed the resulting points to `-D`/`--distance-points` (see
+  [04-automation.md](04-automation.md)).
 
 ## Per-parameter enable, empty cells, and value ranges
 
@@ -239,9 +248,11 @@ containers (see [Compatibility and import](../02-parameters-and-files/03-compati
   scalar column feeding a Vector3/Vector4 track broadcasts its value onto the components, while a
   scalar colour column (RGB track with no `_R/_G/_B` group) is left empty - no decoder path reads
   past the last cell of the row (verified by `Test::settingsFramesColumns`).
-- A trailing row starting with `interpolation;` records the morph type name per column
-  (`morphNone`, `morphLinear`, `morphCatMullRom`, `morphAkima`, `morphCubic`, `morphSteffen`, plus
-  `...Angle`).
+- A trailing row starting with `interpolation;` records the morph type name **per parameter
+  group** (one entry per header group, i.e. one for a merged `_x;_y;_z` vector column set, not one
+  per column; `parts.size()-1` must equal the group count or a ≥2.35 file fails with "Wrong number
+  of interpolation columns"). Names: `morphNone`, `morphLinear`, `morphCatMullRom`, `morphAkima`,
+  `morphCubic`, `morphSteffen`, plus `...Angle` variants.
 
 Because the file is **section-based**, animation parameters must be edited within the `[keyframes]`
 section (see the `.fract` article). When a file has a `[keyframes]` section but no animated
@@ -278,16 +289,19 @@ file carries only new-format column names (round-trip stable).
   `keyframe_collision_thresh` (default `1e-6`) — `CheckForCollisions` warns about frames where the
   camera intersects the fractal.
 
-## Exporting the camera path (PR #1159)
+## Exporting the camera path (PR #1159, CLI in 2.36)
 
 In the keyframe animation dock, under the **Export to Flight** button, there is a new
 **Export camera path...** button (`pushButton_export_camera_path`). It writes the interpolated
-camera of every animation frame to a Nuke `.chan` file or a `.csv` file. The export is
+camera of every animation frame to a Nuke `.chan` file or a `.csv` file. The same export is
+available headless from the CLI with `--export-camera-path <FILE>` (see below). The export is
 implemented in [`camera_path_export.hpp` / `camera_path_export.cpp`](../../mandelbulber2/src/camera_path_export.hpp):
 
 - `CalculateCameraPath()` walks every frame through the same steps as rendering:
   `GetInterpolatedFrameAndConsolidate` + `cScripts::EvaluateAll()`, then computes the camera
-  orientation via `cCameraTarget` (same as `cRenderWorker::PrepareMainVectors`).
+  orientation via `cCameraTarget` (same as `cRenderWorker::PrepareMainVectors`). Optional
+  `firstFrame`/`lastFrame` arguments restrict the export to a half-open frame range (used by
+  the CLI; the GUI call keeps the full range).
 - `ExportCameraPath()` writes the result in one of two formats:
   - `.chan` (Nuke camera channels): `frame x y z yaw pitch roll vfov`, one row per frame, no
     header, pure numbers with dot decimal separator (even for comma-locale scenes).
@@ -308,6 +322,20 @@ implemented in [`camera_path_export.hpp` / `camera_path_export.cpp`](../../mande
 - The slot (`slotExportCameraPath`) uses a private copy of the parameter containers so the
   original scene is not modified; it also calls `UpdateFramesIndexesTable()` and
   `ClearMorphCache()` so morphes are applied correctly.
+
+### CLI export (no GUI)
+
+`mandelbulber2 -n --export-camera-path <FILE> scene.fract` runs the same export headless
+(`cHeadless::ProcessCameraPathExport()` in `headless.cpp`):
+
+- `<FILE>` ending in `.csv` writes the CSV format, anything else the Nuke `.chan` rows; a bare
+  name gets `.chan` appended; an existing folder gets `<scene>_camera_path.chan` inside it.
+- The range follows `keyframe_first_to_render` / `keyframe_last_to_render` — i.e. exactly the
+  frames a `-K` render would produce; `-s`/`-e` set them (with or without `-K`).
+- The scene must contain keyframes (flight animation is rejected); failures exit with -90/-91.
+- Combined with `-D`: export positions → rewrite `x y z frame` into the `x;y;z;frame` CSV (mind
+  the system locale separator) → `mandelbulber2 -n -K -D points.csv scene.fract` gives per-frame
+  DE values, a cheap collision loop with no spline re-implementation needed.
 
 ## See also
 
