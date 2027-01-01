@@ -417,17 +417,7 @@ inline REAL opSmoothUnion(REAL d1, REAL d2, REAL k)
 
 inline REAL CalcRadius(REAL4 z)
 {
-	const REAL r2 = dot(z, z);
-#ifdef DOUBLE_PRECISION
-#ifdef DOUBLE_FAST_RADIUS
-	if (r2 < REALC(1.0e37)) return convert_double(sqrt(convert_float(r2)));
-	return sqrt(r2);
-#else
-	return sqrt(r2);
-#endif
-#else
-	return sqrt(r2);
-#endif
+	return sqrt(dot(z, z));
 }
 
 //********** Random ******************************

@@ -267,8 +267,7 @@ limits use `REAL_EPS`/`REAL_EPS_SMALL`/`REAL_EPS_TINY` (`1e-6f`, `1e-10f`, `1e-9
 precision; `1e-15` in double precision) and `REAL_DELTA_DE_EPS` (`1e-6f` / `1e-14` for the
 delta-DE perturbation step); authored formula guard constants stay as literals via `REALC(...)`
 to match the CPU formulas. `CalcRadius()` evaluates the iteration radius with
-`sqrt(dot(z, z))` and optionally uses the float sqrt path (`DOUBLE_FAST_RADIUS`) under
-fast-relaxed-math.
+`sqrt(dot(z, z))` in the active precision; double mode has no float-radius shortcut.
 
 **Underflow floor of `length()` (issue #1051).** With "Don't add C constant"
 (`dont_add_c_constant`) an orbit inside a bulb shrinks roughly as r^n each iteration, so in

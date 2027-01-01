@@ -469,12 +469,6 @@ bool cOpenClEngineRenderFractal::LoadSourcesAndCompile(
 	SetUseBuildCache(!params->Get<bool>("opencl_disable_build_cache"));
 	SetUseFastRelaxedMath(params->Get<bool>("opencl_use_fast_relaxed_math"));
 
-	if (GetDoublePrecision() && params->Get<bool>("opencl_use_fast_relaxed_math")
-			&& !definesCollector.contains("DOUBLE_FAST_RADIUS"))
-	{
-		definesCollector += " -DDOUBLE_FAST_RADIUS";
-	}
-
 	// building OpenCl kernel
 	QString errorString;
 	bool quiet = (compilerErrorOutput) ? true : false;

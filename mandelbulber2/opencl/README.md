@@ -176,11 +176,9 @@ that flag is omitted, because it would truncate every double literal to float.
 ## Double-precision hot loop
 
 `CalcRadius()` in `opencl/opencl_algebra.h` computes the iteration radius with
-`sqrt(dot(z, z))` instead of `length(z)`, which generates faster double code in
-the fractal iteration. When double mode runs with fast-relaxed-math enabled, the
-renderer adds `DOUBLE_FAST_RADIUS`, evaluating the radius sqrt in float and
-promoting the result while the iteration itself remains double. Disabling
-fast-relaxed-math gives the exact double sqrt.
+`sqrt(dot(z, z))` in the active `REAL` precision instead of `length(z)`, which
+generates faster double code in the fractal iteration while retaining full
+double precision. There is no float-radius shortcut in double mode.
 
 ## Generated headers
 
