@@ -573,29 +573,12 @@ bool cDistancePointsExport::computeFrame(const std::vector<size_t> &rowIndexes,
 			{
 				sDistanceQueryRow &row = (*rows)[rowIndexes[i]];
 
-				// the distance threshold mirrors cRenderWorker::CalcDistThresh() for the
-				// scene camera: it is the tolerance with which the ray marcher would call
-				// this point a surface hit
-				double distThresh;
-				if (params->iterThreshMode)
-					distThresh = (params->camera - row.point).Length() * params->resolution * params->fov;
-				else if (params->constantDEThreshold)
-					distThresh = params->DEThresh;
-				else
-					distThresh = (params->camera - row.point).Length() * params->resolution * params->fov
-											 / params->detailLevel;
-
-				if (params->perspectiveType == params::perspEquirectangular) distThresh *= 0.5;
-
-				if (params->advancedQuality)
-				{
-					if (distThresh > params->detailSizeMax) distThresh = params->detailSizeMax;
-					if (distThresh < params->detailSizeMin) distThresh = params->detailSizeMin;
-				}
-
-				// a point placed exactly in the camera would give a zero threshold, which
-				// would also disable the smooth-combination cutoffs; fall back to DE_thresh
-				if (!(distThresh > 0.0)) distThresh = params->DEThresh;
+				// the "inside" flag is deliberately an ABSOLUTE test: DE <= DE_thresh
+				// (scene parameter, default 0.01, range-limited to >0, overridable with
+				// -O). It intentionally does NOT mirror cRenderWorker::CalcDistThresh(),
+				// which depends on the image resolution and the camera distance; a points
+				// file should certify a flythrough path independently of output settings
+				const double distThresh = params->DEThresh;
 
 				sDistanceOut distanceOut;
 				const sDistanceIn distanceIn(row.point, distThresh, false);
@@ -786,7 +769,9 @@ bool cDistancePointsExport::Process(QString *errorMessage)
 	header += "# Mandelbulber distance points export\n";
 	header += ("# scene: " + systemData.lastSettingsFile + " mode: " + modeText + "\n").toUtf8();
 	header += "# distance: estimated distance to the surface (raw DE value, double precision)\n";
-	header += "# inside: 1 when distance <= the renderer surface threshold for that point\n";
+	header +=
+		"# inside: 1 when distance <= the DE_thresh scene parameter (absolute, resolution "
+		"independent)\n";
 	header += "x;y;z;frame;distance;iters;object_id;inside\n";
 	file.write(header);
 

@@ -230,7 +230,9 @@ cCommandLineInterface::cCommandLineInterface(QCoreApplication *_qApplication)
 			"works; numbers are read and written according to the system locale. Add -K or -F to\n"
 			"evaluate the points at keyframe or flight animation frames (the frame column selects\n"
 			"the frame). The results are written to the [output] file, or to <FILE>.distances.csv\n"
-			"next to the input file when no output is given."),
+			"next to the input file when no output is given. The 'inside' column is an absolute\n"
+			"test: it is 1 when the distance is below the DE_thresh scene parameter (default 0.01),\n"
+			"regardless of the image resolution."),
 		QCoreApplication::translate("main", "FILE"));
 
 	const QCommandLineOption exportCameraPathOption(QStringList({"export-camera-path"}),
