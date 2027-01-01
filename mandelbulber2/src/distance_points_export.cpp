@@ -196,8 +196,10 @@ double parseLocaleDouble(const QString &text, const sLocaleParser &parser, bool 
 	buf[m] = '\0';
 
 	char *end = nullptr;
+	// MSVC's UCRT names the locale handle _locale_t; the unadorned locale_t is the
+	// POSIX name available on glibc and mingw-w64 only
 #ifdef _MSC_VER
-	const double value = _strtod_l(buf, &end, (locale_t)cLocale);
+	const double value = _strtod_l(buf, &end, (_locale_t)cLocale);
 #else
 	const double value = strtod_l(buf, &end, (locale_t)cLocale);
 #endif
