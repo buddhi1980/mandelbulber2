@@ -47,6 +47,16 @@ typedef uchar cl_uchar;
 typedef uchar3 cl_uchar3;
 typedef uchar4 cl_uchar4;
 
+/*
+ * REALC(x) token-pastes an 'f' suffix in single mode and expands to x in double
+ * mode. The argument must be a single unsuffixed floating literal, e.g.
+ * REALC(1.0). It cannot wrap integers or expressions, so write -REALC(1.0) and
+ * REALC(1.0) / REALC(3.0).
+ *
+ * REAL_EPS* are precision-scaled safety limits; in double mode they all resolve
+ * to 1e-15. REAL_DELTA_DE_EPS is the delta-DE perturbation floor, which matches
+ * the CPU value in double mode.
+ */
 #ifndef DOUBLE_PRECISION
 #define REAL float
 #define REAL2 float2
@@ -56,6 +66,7 @@ typedef uchar4 cl_uchar4;
 #define REAL_EPS 1e-6f
 #define REAL_EPS_SMALL 1e-10f
 #define REAL_EPS_TINY 1e-9f
+#define REAL_DELTA_DE_EPS 1e-6f
 #else
 #define REAL double
 #define REAL2 double2
@@ -65,6 +76,7 @@ typedef uchar4 cl_uchar4;
 #define REAL_EPS 1e-15
 #define REAL_EPS_SMALL 1e-15
 #define REAL_EPS_TINY 1e-15
+#define REAL_DELTA_DE_EPS 1e-14
 #endif
 
 #ifdef DOUBLE_PRECISION

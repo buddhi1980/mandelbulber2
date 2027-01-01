@@ -93,11 +93,20 @@ OpenCL's `native_*` and `fast_*` functions are float-only. In double mode
 `opencl_typedefs.h` maps them to standard double-capable functions so formulas
 and engines do not silently evaluate geometry in single precision. Geometry
 floating-point literals use `REALC(x)`, which token-pastes an `f` suffix in
-single mode and expands to a plain literal in double mode.
+single mode and expands to a plain literal in double mode. Its argument must be
+a single unsuffixed floating literal (for example `REALC(1.0)`); it cannot wrap
+integer constants or expressions, so write `-REALC(1.0)` and
+`REALC(1.0) / REALC(3.0)`.
 
 Precision-dependent low limits use `REAL_EPS` (`1e-6f` single, `1e-15` double),
 `REAL_EPS_SMALL` (`1e-10f` / `1e-15`) and `REAL_EPS_TINY` (`1e-9f` / `1e-15`)
-from `opencl_typedefs.h`.
+from `opencl_typedefs.h`; all three collapse to `1e-15` in double mode. The
+delta-DE perturbation floor uses `REAL_DELTA_DE_EPS` (`1e-6f` single, `1e-14`
+double) to match the CPU delta-DE step in double mode. Authored formula guard
+constants (such as `REALC(1e-21)` or `REALC(1e-13)`) intentionally keep their
+literal values in both modes to match the CPU formulas; they are not engine
+precision floors. Safety constants that the CPU also fixes at `1e-6`, such as
+the transparency opacity guards, use `REALC(1e-6)` in both modes.
 
 The Nebula renderer always compiles without `DOUBLE_PRECISION`, even when the
 fractal renderer is in double mode.
@@ -115,7 +124,9 @@ delta = max(delta, 1e-6f);             // CalcDelta
 The floor is precision-scaled through `REAL_EPS`: `1e-6f` in single precision
 and `1e-15` in double precision. Keeping the single-precision floor in double
 mode makes the OpenCL ray marcher stop much earlier than the CPU in deep zooms,
-producing different hit points and palette indices.
+producing different hit points and palette indices. The separate delta-DE
+perturbation floor in `calculate_distance.cl` uses `REAL_DELTA_DE_EPS`
+(`1e-6f` single, `1e-14` double) to match the CPU delta-DE step.
 
 ## Host and kernel data layouts
 

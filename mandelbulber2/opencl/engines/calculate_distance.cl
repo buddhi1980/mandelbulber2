@@ -184,9 +184,9 @@ formulaOut CalculateDistanceSimple(__constant sClInConstants *consts, REAL3 poin
 
 #ifdef ADVANCED_QUALITY
 		REAL delta =
-			max(length(point) * REAL_EPS, calcParam->detailSize * consts->params.deltaDERelativeDelta);
+			max(length(point) * REAL_DELTA_DE_EPS, calcParam->detailSize * consts->params.deltaDERelativeDelta);
 #else
-		REAL delta = max(length(point) * REAL_EPS, calcParam->detailSize * REALC(0.1));
+		REAL delta = max(length(point) * REAL_DELTA_DE_EPS, calcParam->detailSize * REALC(0.1));
 #endif
 		REAL3 dr = REALC(0.0);
 

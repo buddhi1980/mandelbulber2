@@ -318,7 +318,7 @@ REAL3 AuxShadow(constant sClInConstants *consts, sRenderData *renderData,
 				REAL3 tex = TextureShader(consts, calcParam, &input2, renderData, objectData,
 					input2.material->transparencyAlphaTextureIndex, REALC(1.0));
 				texOpacity =
-					(REALC(1.0) - tex.s0) * input2.material->transparencyAlphaTextureIntensityVol + REAL_EPS;
+					(REALC(1.0) - tex.s0) * input2.material->transparencyAlphaTextureIntensityVol + REALC(1e-6);
 				opacityCollected = opacityCollected * (REALC(1.0) - texOpacity) + texOpacity;
 			}
 #endif // USE_TRANSPARENCY_ALPHA_TEXTURE
@@ -333,7 +333,7 @@ REAL3 AuxShadow(constant sClInConstants *consts, sRenderData *renderData,
 				alpha =
 					clamp(alpha * input->material->perlinNoiseTransparencyAlphaIntensityVol, REALC(0.0), REALC(1.0));
 				alpha = REALC(1.0) - alpha;
-				opacityCollected = opacityCollected * (REALC(1.0) - alpha) + alpha + REAL_EPS;
+				opacityCollected = opacityCollected * (REALC(1.0) - alpha) + alpha + REALC(1e-6);
 			}
 #endif
 

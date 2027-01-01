@@ -1141,7 +1141,7 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 							shaderInputData.material->transparencyAlphaTextureIndex, REALC(1.0));
 						texOpacity =
 							(REALC(1.0) - tex.s0) * shaderInputData.material->transparencyAlphaTextureIntensityVol
-							+ REAL_EPS;
+							+ REALC(1e-6);
 					}
 #endif
 
@@ -1175,7 +1175,7 @@ sRayRecursionOut RayRecursion(sRayRecursionIn in, sRenderData *renderData,
 							clamp(alpha * shaderInputData.material->perlinNoiseTransparencyAlphaIntensityVol,
 								REALC(0.0), REALC(1.0));
 						alpha = REALC(1.0) - alpha;
-						opacityCollected = opacityCollected * (REALC(1.0) - alpha) + alpha + REAL_EPS;
+						opacityCollected = opacityCollected * (REALC(1.0) - alpha) + alpha + REALC(1e-6);
 					}
 #endif
 

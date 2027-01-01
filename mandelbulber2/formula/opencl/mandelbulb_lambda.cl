@@ -56,8 +56,14 @@ REAL4 MandelbulbLambdaIteration(REAL4 z, __global sFractalCl *fractal, sExtended
 
 	// vec3 triMul(vec3 a, vec3 b) non-trig
 
-	if (lc.x > -REAL_EPS && lc.x < REAL_EPS) lc.x = (lc.x > 0) ? REAL_EPS : -REAL_EPS;
-	if (lc.y > -REAL_EPS && lc.y < REAL_EPS) lc.y = (lc.y > 0) ? REAL_EPS : -REAL_EPS;
+	// CPU uses 1e-21; keep the historical single-precision clamp at 1e-6f.
+#ifdef DOUBLE_PRECISION
+	REAL eps = 1e-21;
+#else
+	REAL eps = REALC(1e-6);
+#endif
+	if (lc.x > -eps && lc.x < eps) lc.x = (lc.x > 0) ? eps : -eps;
+	if (lc.y > -eps && lc.y < eps) lc.y = (lc.y > 0) ? eps : -eps;
 
 	REAL r1 = native_sqrt(z1.x * z1.x + z1.y * z1.y);
 	REAL r2 = native_sqrt(lc.x * lc.x + lc.y * lc.y);
