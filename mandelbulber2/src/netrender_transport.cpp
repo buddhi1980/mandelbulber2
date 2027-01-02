@@ -35,7 +35,10 @@
 
 #include "netrender_transport.hpp"
 
+#include <algorithm>
+
 #include <QDataStream>
+#include <QRegularExpression>
 
 #include "lzo_compression.h"
 #include "write_log.hpp"
@@ -170,4 +173,73 @@ bool cNetRenderTransport::CompareMajorVersion(qint32 version1, qint32 version2)
 	qint32 majorVersion1 = version1 / 10;
 	qint32 majorVersion2 = version2 / 10;
 	return majorVersion1 == majorVersion2;
+}
+
+void cNetRenderFrameTracker::StartJob(qint32 _jobId)
+{
+	if (jobId == _jobId) return;
+	*this = cNetRenderFrameTracker();
+	jobId = _jobId;
+}
+
+void cNetRenderFrameTracker::ConfirmRendered(int frame)
+{
+	assignedFrames.removeAll(frame);
+	confirmedFrames.append({frame, 0, QStringList()});
+}
+
+void cNetRenderFrameTracker::CloseFirstFrame(bool filesExpected, sFinishedFrames *finishedFrames)
+{
+	const sConfirmedFrame confirmed = confirmedFrames.takeFirst();
+	const bool complete =
+		confirmed.unsavedFiles.isEmpty() && (confirmed.savedFiles > 0 || !filesExpected);
+	(complete ? finishedFrames->saved : finishedFrames->lost).append(confirmed.frame);
+}
+
+cNetRenderFrameTracker::sFinishedFrames cNetRenderFrameTracker::FileStarted(const QString &fileName)
+{
+	sFinishedFrames finishedFrames;
+	currentFile = fileName;
+
+	const QRegularExpressionMatch match = QRegularExpression("frame_(\\d+)").match(fileName);
+	if (!match.hasMatch()) return finishedFrames;
+	const int frame = match.captured(1).toInt();
+	const bool isConfirmed = std::any_of(confirmedFrames.constBegin(), confirmedFrames.constEnd(),
+		[frame](const sConfirmedFrame &confirmed) { return confirmed.frame == frame; });
+	if (!isConfirmed) return finishedFrames;
+
+	while (confirmedFrames.first().frame != frame)
+		CloseFirstFrame(true, &finishedFrames);
+
+	QStringList &unsavedFiles = confirmedFrames.first().unsavedFiles;
+	if (!unsavedFiles.contains(fileName)) unsavedFiles.append(fileName);
+	return finishedFrames;
+}
+
+void cNetRenderFrameTracker::FileSaved()
+{
+	if (!confirmedFrames.isEmpty() && confirmedFrames.first().unsavedFiles.removeAll(currentFile) > 0)
+	{
+		confirmedFrames.first().savedFiles++;
+	}
+}
+
+cNetRenderFrameTracker::sFinishedFrames cNetRenderFrameTracker::ClientFinished(bool filesExpected)
+{
+	sFinishedFrames finishedFrames;
+	while (!confirmedFrames.isEmpty())
+		CloseFirstFrame(filesExpected, &finishedFrames);
+	finishedFrames.lost.append(assignedFrames);
+	assignedFrames.clear();
+	return finishedFrames;
+}
+
+QList<int> cNetRenderFrameTracker::TakeUnfinishedFrames()
+{
+	QList<int> frames = assignedFrames;
+	for (const sConfirmedFrame &confirmed : confirmedFrames)
+		frames.append(confirmed.frame);
+	assignedFrames.clear();
+	confirmedFrames.clear();
+	return frames;
 }

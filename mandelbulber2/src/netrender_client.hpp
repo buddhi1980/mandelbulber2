@@ -101,6 +101,7 @@ signals:
 	void UpdateFramesToDo(QList<int> listOfFrames);
 	// add file to file sender queue
 	void AddFileToSender(QString fileName);
+	void SetupArrived();
 	// request for file from server
 	void SignalRequestFileFromServer(QString filename, int frameIndex);
 	// stop rendering animation;

@@ -104,14 +104,19 @@ signals:
 	// send data of newly rendered lines to cRenderer
 	void NewLinesArrived(QList<int> lineNumbers, QList<QByteArray> lines);
 	void FinishedFrame(int clientIndex, int frameIndex, int sizeOfDoDoList);
-	void ReceivedFileHeader(int index, qint64 fileSize, QString fileName);
-	void ReceivedFileData(int index, int chunkIndex, QByteArray chunkData);
+	// all images of the frame are saved
+	void FrameSaved(int frameIndex);
+	// these frames will not be delivered by the client which should render them
+	void FramesReturned(QList<int> frames);
 
 private:
 	// process received data and send response if needed
 	void ProcessData(QTcpSocket *socket, sMessage *inMsg);
 
 	void ClientReceive(int index);
+	void SendFileAcknowledge(int index, bool saved);
+	void ReportFinishedFrames(const cNetRenderFrameTracker::sFinishedFrames &finishedFrames);
+	void ReturnFrames(const QList<int> &frames);
 
 	// Process methods
 	void ProcessRequestBad(sMessage *inMsg, int index, QTcpSocket *socket);
@@ -130,19 +135,21 @@ private:
 	sMessage msgCurrentJob;
 	qint32 actualId;
 	cNetRenderFileReceiver *fileReceiver;
+	int lastConnectionId = 0;
 
 public:
 	const QStringList listOfAppSettingToTransfer = {"opencl_mode", "color_enabled", "alpha_enabled",
 		"zbuffer_enabled", "normal_enabled", "normalWorld_enabled", "specular_enabled",
 		"diffuse_enabled", "world_enabled", "shadow_channel_enabled", "gi_channel_enabled",
 		"not_denoised_channel_enabled", "without_dof_channel_enabled", "ao_channel_enabled",
-		"ao_channel_quality", "ao_channel_postfix", "color_quality", "alpha_quality",
-		"zbuffer_quality", "shadow_channel_quality", "gi_channel_quality",
-		"not_denoised_channel_quality", "without_dof_channel_quality", "normal_postfix",
-		"specular_postfix", "diffuse_postfix", "world_postfix", "shadow_channel_postfix",
-		"gi_channel_postfix", "not_denoised_channel_postfix", "without_dof_channel_postfix",
-		"append_alpha_png", "linear_colorspace", "jpeg_quality", "png_compression_level",
-		"stereoscopic_in_separate_files", "save_channels_in_separate_folders",
+		"ao_channel_quality", "ao_channel_postfix", "color_quality", "alpha_quality", "zbuffer_quality",
+		"shadow_channel_quality", "gi_channel_quality", "not_denoised_channel_quality",
+		"without_dof_channel_quality", "normal_quality", "normalWorld_quality", "specular_quality",
+		"diffuse_quality", "world_quality", "color_postfix", "alpha_postfix", "zbuffer_postfix",
+		"normalWorld_postfix", "normal_postfix", "specular_postfix", "diffuse_postfix", "world_postfix",
+		"shadow_channel_postfix", "gi_channel_postfix", "not_denoised_channel_postfix",
+		"without_dof_channel_postfix", "append_alpha_png", "linear_colorspace", "jpeg_quality",
+		"png_compression_level", "stereoscopic_in_separate_files", "save_channels_in_separate_folders",
 		"optional_image_channels_enabled", "flight_animation_image_type",
 		"keyframe_animation_image_type", "zbuffer_logarithmic", "zbuffer_invert",
 		"zbuffer_constant_range", "zbuffer_max_depth", "zbuffer_min_depth"};

@@ -57,7 +57,7 @@ transfer for animations). All statements below were verified in these sources.
 | 7 | S->C | `STOP` | terminate current rendering (`StopAllClients`). |
 | 8 | C->S | `STATUS` | status update from client. |
 | 9 | S->C | `SETUP` | job id + starting line numbers assigned to this client. |
-| 10 | S->C | `ACK` | acknowledgment that previous `DATA`/file chunk arrived; gates further sends. |
+| 10 | S->C | `ACK` | acknowledgment that previous `DATA`/file chunk arrived; gates further sends. Not empty = the image file could not be saved. |
 | 11 | S->C | `KICK_AND_KILL` | client calls `QApplication::quit()` (operator escape hatch). |
 | 12 | S->C | `ASK_STATUS` | poll; client replies with `STATUS`. |
 | 13/14 | S->C | `ANIM_KEY` / `ANIM_FLIGHT` | keyframe/flight animation job with settings, starts `cKeyframeAnimation`/`cFlightAnimation` (also in noGui via `cHeadless`). |
@@ -122,6 +122,30 @@ are fetched on demand with `REQ_FILE` (cached under the MD4 hash of name+frame i
 the same cache folder, `GetFileFromNetRender`). `WaitForClientsFinished` /
 `WaitForFilesSent` (60 s progress-reset timeouts) and `IsReceivingFiles()` ensure
 nothing is lost before the server exits (used in headless mode).
+
+**When a frame counts as rendered**: only after all its images are saved in the output folder.
+`FRAME_DONE` comes before the images and does not tell their number, so the server follows every
+client with `cNetRenderFrameTracker` (`netrender_transport.*`): the images are sent one after
+another, therefore a frame is complete when the images of the next frame start to arrive or when the
+client reports `READY`. Frames of a client which has disconnected, whose image could not be saved or
+which it has not rendered go back to the list (`FramesReturned` -> `reservedFrames`), and the server
+renders them or gives them to another client. The same happens to frames of the server itself when
+their files are missing after saving (`ServerFrameNotSaved`); the animation ends with an error when
+61 savings in a row failed (with pauses of a second). When the server cannot write a part of an image, the
+`ACK` contains a number (it is empty otherwise, older clients ignore the content). The client keeps
+its file until the last chunk is acknowledged and sends it again from the beginning, up to 3 times.
+A header with file size 0 means that the client could not read the image. Unfinished transfers
+belong to `sClient::connectionId`, because the index of a client changes when another one
+disconnects. Test cases: `netRenderFileNotSaved`, `netRenderFramesOfClient`,
+`netRenderFileDestination`.
+
+**Stopping and restarting an animation while clients are connected**: a stop also reaches the
+clients when the server is only waiting for them in `WaitForClientsFinished`. `SETUP` with the
+new render id clears the file queue of the client, because files of the previous job are not
+acknowledged anymore. A new job waits in `cNetRender::BeginAnimationJob()` until the previous
+one has ended, and is dropped when it was stopped or replaced meanwhile. The number of the job
+(`IsAnimationJobCurrent()`) is checked again before a frame is rendered, saved and confirmed, because
+the renderer resets the stop flags; so a job stopped while its settings are decoded renders nothing.
 
 ### Client startup and modes
 

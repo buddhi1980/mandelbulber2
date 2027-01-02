@@ -34,6 +34,7 @@
 
 #include "netrender_file_receiver.hpp"
 
+#include <QCoreApplication>
 #include <QDebug>
 #include <QDir>
 
@@ -62,16 +63,27 @@ cNetRenderFileReceiver::~cNetRenderFileReceiver() = default;
  */
 bool cNetRenderFileReceiver::IsReceiving() const
 {
-	for (auto it = fileInfos.constBegin(); it != fileInfos.constEnd(); ++it)
-	{
-		if (it.value().receivingStarted) return true;
-	}
-	return false;
+	return !fileInfos.isEmpty();
 }
 
-void cNetRenderFileReceiver::ReceiveHeader(int clientIndex, qint64 _size, QString _fileName)
+void cNetRenderFileReceiver::ForgetClient(int connectionId)
 {
-	if (!fileInfos.contains(clientIndex)) fileInfos.insert(clientIndex, sFileInfo());
+	if (!fileInfos.contains(connectionId)) return;
+	const sFileInfo fileInfo = fileInfos.take(connectionId);
+	qCritical() << "NetRender - image was not received completely:" << fileInfo.fileName;
+	QFile::remove(fileInfo.fullFilePathInCache);
+}
+
+void cNetRenderFileReceiver::ForgetAll()
+{
+	const QList<int> connectionIds = fileInfos.keys();
+	for (int connectionId : connectionIds)
+		ForgetClient(connectionId);
+}
+
+bool cNetRenderFileReceiver::ReceiveHeader(int connectionId, qint64 _size, const QString &_fileName)
+{
+	ForgetClient(connectionId); // the data which follow don't belong to the previous file
 
 	QString receivedFileName = _fileName;
 
@@ -88,108 +100,129 @@ void cNetRenderFileReceiver::ReceiveHeader(int clientIndex, qint64 _size, QStrin
 	QString fileName = receivedFileName.mid(firstDash + 1);
 
 	// fileName and dirName come from the client and are appended to the NetRender folder here and
-	// to the destination folder in ReceiveChunk(), so both have to stay a single path component
+	// to the destination folder in SaveToDestination(), so both have to stay a single path component
 	if (!IsPlainPathComponent(fileName) || (!dirName.isEmpty() && !IsPlainPathComponent(dirName)))
 	{
 		qCritical() << "ReceiveHeader(): Rejected file name" << _fileName;
-		return;
+		return false;
 	}
 
+	// two clients can send the same frame, and two servers on one computer use the same cache, so
+	// every connection has its own files there
 	QString fullFilePath =
-		systemDirectories.GetNetrenderFolder() + QDir::separator() + dirName + fileName;
+		systemDirectories.GetNetrenderFolder() + QDir::separator()
+		+ QString("server%1_%2_").arg(QCoreApplication::applicationPid()).arg(connectionId) + dirName
+		+ fileName;
+
+	if (_size <= 0)
+	{
+		qCritical() << "ReceiveHeader(): the client could not read the file" << _fileName;
+		return false;
+	}
 
 	QFile file(fullFilePath);
-	if (file.open(QIODevice::WriteOnly))
-	{
-		sFileInfo fileInfo;
-
-		fileInfo.fileSize = _size;
-		fileInfo.receivingStarted = true;
-		fileInfo.dirName = dirName;
-		fileInfo.chunkIndex = 0;
-		fileInfo.fileName = fileName;
-		fileInfo.fullFilePathInCache = fullFilePath;
-
-		fileInfos[clientIndex] = fileInfo;
-
-		file.close();
-	}
-	else
+	if (!file.open(QIODevice::WriteOnly))
 	{
 		qCritical() << "Can't open file for write to NetRender cache " << fullFilePath;
+		return false;
 	}
+	file.close();
+
+	sFileInfo fileInfo;
+	fileInfo.fileSize = _size;
+	fileInfo.dirName = dirName;
+	fileInfo.chunkIndex = 0;
+	fileInfo.fileName = fileName;
+	fileInfo.fullFilePathInCache = fullFilePath;
+	fileInfos.insert(connectionId, fileInfo);
+	return true;
 }
 
-void cNetRenderFileReceiver::ReceiveChunk(int clientIndex, int chunkIndex, QByteArray data)
+bool cNetRenderFileReceiver::ReceiveChunk(int connectionId, int chunkIndex, const QByteArray &data)
 {
-	if (fileInfos.contains(clientIndex))
+	if (!fileInfos.contains(connectionId))
 	{
-		sFileInfo fileInfo = fileInfos[clientIndex];
-		if (chunkIndex == fileInfo.chunkIndex + 1)
+		qCritical() << "ReceiveChunk(): Unknown client" << connectionId;
+		return false;
+	}
+
+	sFileInfo &fileInfo = fileInfos[connectionId];
+	if (chunkIndex != fileInfo.chunkIndex + 1)
+	{
+		qCritical() << "ReceiveChunk(): Wrong chunk index" << chunkIndex;
+		ForgetClient(connectionId);
+		return false;
+	}
+
+	const qint64 bytesLeft =
+		fileInfo.fileSize - fileInfo.chunkIndex * cNetRenderFileReceiver::CHUNK_SIZE;
+	const qint64 expectedChunkSize = qMin(bytesLeft, cNetRenderFileReceiver::CHUNK_SIZE);
+	if (data.size() != expectedChunkSize)
+	{
+		qCritical() << "ReceiveChunk(): Wrong chunk size" << data.size() << expectedChunkSize;
+		ForgetClient(connectionId);
+		return false;
+	}
+
+	QFile file(fileInfo.fullFilePathInCache);
+	const bool written =
+		file.open(QIODevice::Append) && file.write(data) == data.size() && file.flush();
+	file.close();
+	if (!written)
+	{
+		qCritical() << "Can't write to file in NetRender cache " << fileInfo.fullFilePathInCache;
+		ForgetClient(connectionId);
+		return false;
+	}
+	fileInfo.chunkIndex++;
+
+	// last chunk
+	if (bytesLeft == expectedChunkSize)
+	{
+		if (!SaveToDestination(fileInfo))
 		{
-			qint64 bytesLeft =
-				fileInfo.fileSize - fileInfo.chunkIndex * cNetRenderFileReceiver::CHUNK_SIZE;
-			qint64 expectedChunkSize = qMin(bytesLeft, cNetRenderFileReceiver::CHUNK_SIZE);
-			if (data.size() == expectedChunkSize)
-			{
-				QFile file(fileInfo.fullFilePathInCache);
-
-				if (file.open(QIODevice::Append))
-				{
-					file.write(data);
-					file.close();
-					fileInfo.chunkIndex++;
-				}
-				else
-				{
-					qCritical() << "Can't open file for write to NetRender cache "
-											<< fileInfo.fullFilePathInCache;
-				}
-
-				// last chunk
-				if (bytesLeft == expectedChunkSize)
-				{
-					fileInfo.receivingStarted = false;
-
-					QString destFileName;
-					const QString destinationDir = gPar->Get<QString>(destinationDirParameter);
-
-					if (fileInfo.dirName.isEmpty())
-					{
-						destFileName = destinationDir + fileInfo.fileName;
-					}
-					else
-					{
-						QDir dir(destinationDir);
-						if (dir.exists())
-						{
-							if (!dir.exists(fileInfo.dirName))
-							{
-								dir.mkdir(fileInfo.dirName);
-							}
-						}
-						destFileName =
-							destinationDir + fileInfo.dirName + QDir::separator() + fileInfo.fileName;
-					}
-
-					file.copy(destFileName);
-					file.remove();
-				}
-			}
-			else
-			{
-				qCritical() << "ReceiveChunk(): Wrong chunk size" << data.size() << expectedChunkSize;
-			}
+			ForgetClient(connectionId);
+			return false;
 		}
-		else
-		{
-			qCritical() << "ReceiveChunk(): Wrong chunk index" << chunkIndex;
-		}
+		file.remove();
+		fileInfos.remove(connectionId);
+	}
+	return true;
+}
 
-		fileInfos[clientIndex] = fileInfo;
+bool cNetRenderFileReceiver::SaveToDestination(const sFileInfo &fileInfo) const
+{
+	if (QFileInfo(fileInfo.fullFilePathInCache).size() != fileInfo.fileSize)
+	{
+		qCritical() << "Wrong size of file in NetRender cache " << fileInfo.fullFilePathInCache;
+		return false;
+	}
+
+	const QString destinationDir = gPar->Get<QString>(destinationDirParameter);
+	QString destFileName;
+
+	if (fileInfo.dirName.isEmpty())
+	{
+		destFileName = destinationDir + fileInfo.fileName;
 	}
 	else
 	{
-		qCritical() << "ReceiveChunk(): Unknown client index" << clientIndex;
+		QDir dir(destinationDir);
+		if (dir.exists())
+		{
+			if (!dir.exists(fileInfo.dirName))
+			{
+				dir.mkdir(fileInfo.dirName);
+			}
+		}
+		destFileName = destinationDir + fileInfo.dirName + QDir::separator() + fileInfo.fileName;
 	}
+
+	// a frame which was rendered twice is already there
+	if (!QFile::exists(destFileName) && !QFile::copy(fileInfo.fullFilePathInCache, destFileName))
+	{
+		qCritical() << "Can't save image received from NetRender client " << destFileName;
+		return false;
+	}
+	return true;
 }

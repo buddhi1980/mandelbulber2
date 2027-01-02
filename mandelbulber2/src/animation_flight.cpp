@@ -161,7 +161,7 @@ cFlightAnimation::cFlightAnimation(cInterface *_interface,
 	connect(this, &cFlightAnimation::NetRenderConfirmRendered, gNetRender,
 		&cNetRender::ConfirmRenderedFrame);
 	connect(
-		this, &cFlightAnimation::NetRenderAddFileToSender, gNetRender, &cNetRender::AddFileToSender);
+		this, &cFlightAnimation::NetRenderAddFileToSender, gNetRender, &cNetRender::SendRenderedFile);
 	connect(
 		this, &cFlightAnimation::NetRenderNotifyClientStatus, gNetRender, &cNetRender::NotifyStatus);
 
@@ -172,6 +172,9 @@ cFlightAnimation::cFlightAnimation(cInterface *_interface,
 		&cNetRender::SendFramesToDoList);
 	connect(gNetRender, &cNetRender::UpdateFramesToDo, this,
 		&cFlightAnimation::slotNetRenderUpdateFramesToDo);
+	connect(gNetRender, &cNetRender::FrameSaved, this, &cFlightAnimation::slotNetRenderFrameSaved);
+	connect(
+		gNetRender, &cNetRender::FramesReturned, this, &cFlightAnimation::slotNetRenderFramesReturned);
 	connect(
 		this, &cFlightAnimation::NetRenderStopAllClients, gNetRender, &cNetRender::StopAllClients);
 	connect(gNetRender, &cNetRender::animationStopRequest, this,
@@ -820,8 +823,10 @@ void cFlightAnimation::CheckWhichFramesAreAlreadyRendered(const sFrameRanges &fr
 	for (int index = 0; index < frames->GetNumberOfFrames(); ++index)
 	{
 		const QString filename = GetFlightFilename(index, false);
+		// a client renders what the server asks for, its own folder can be a different one
+		const bool exists = !gNetRender->IsClient() && QFile(filename).exists();
 		alreadyRenderedFrames[index] =
-			QFile(filename).exists() || index < frameRanges.startFrame || index >= frameRanges.endFrame;
+			exists || index < frameRanges.startFrame || index >= frameRanges.endFrame;
 
 		if (gNetRender->IsClient())
 		{
@@ -895,6 +900,15 @@ bool cFlightAnimation::AllFramesAlreadyRendered(
 	return result;
 }
 
+void cFlightAnimation::ServerFrameNotSaved(int frameIndex)
+{
+	if (!animationIsRendered || frameIndex >= alreadyRenderedFrames.size()) return;
+	qCritical() << "NetRender server - images were not saved, frame" << frameIndex;
+	failedSavings++;
+	alreadyRenderedFrames[frameIndex] = false;
+	reservedFrames[frameIndex] = false; // it has to be rendered again
+}
+
 void cFlightAnimation::InitJobsForClients(const sFrameRanges &frameRanges)
 {
 	int numberOfFramesForNetRender;
@@ -922,26 +936,16 @@ void cFlightAnimation::InitJobsForClients(const sFrameRanges &frameRanges)
 		for (int frame = 0; frame < numberOfFramesForNetRender; frame++)
 		{
 			// looking for next unrendered frame
-			bool notFound = false;
-			while (alreadyRenderedFrames[frameIndex])
+			while (frameIndex < frameRanges.totalFrames && alreadyRenderedFrames[frameIndex])
 			{
 				frameIndex++;
-				if (frameIndex >= frameRanges.totalFrames)
-				{
-					notFound = true;
-					break;
-				}
 			}
-			if (notFound)
-			{
-				break;
-			}
-			else
-			{
-				startingFrames.append(frameIndex);
-				reservedFrames[frameIndex] = true;
-				frameIndex++;
-			}
+			// there can be less frames left than the clients can take
+			if (frameIndex >= frameRanges.totalFrames) break;
+
+			startingFrames.append(frameIndex);
+			reservedFrames[frameIndex] = true;
+			frameIndex++;
 		}
 		if (startingFrames.size() > 0)
 		{
@@ -993,12 +997,14 @@ void cFlightAnimation::UpdateCameraAndTarget()
 void cFlightAnimation::ConfirmAndSendRenderedFrames(
 	const int frameIndex, const QStringList &listOfSavedFiles)
 {
-	emit NetRenderConfirmRendered(frameIndex, netRenderListOfFramesToRender.size());
+	// the results are sent by another thread, which has to know the job they belong to
+	const int job = gNetRender->GetRunningAnimationJob();
+	emit NetRenderConfirmRendered(frameIndex, netRenderListOfFramesToRender.size(), job);
 	netRenderListOfFramesToRender.removeAll(frameIndex);
 	emit NetRenderNotifyClientStatus();
 	for (QString channelFileName : listOfSavedFiles)
 	{
-		emit NetRenderAddFileToSender(channelFileName);
+		emit NetRenderAddFileToSender(channelFileName, job);
 	}
 }
 
@@ -1081,6 +1087,7 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 		if (!result) throw false;
 
 		renderedFramesCount = 0;
+		failedSavings = 0;
 
 		if (gNetRender->IsServer())
 		{
@@ -1091,8 +1098,24 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 		cAnimationRenderTimes renderTimes(
 			cAnimationRenderTimes::animFlight, params->Get<QString>("anim_flight_dir"));
 
-		for (int index = 0; index < frames->GetNumberOfFrames(); ++index)
+		for (int index = 0;; ++index)
 		{
+			if (index >= frames->GetNumberOfFrames())
+			{
+				if (!gNetRender->IsServer()) break;
+				// The server usually finishes its own frames before the clients deliver theirs. When it
+				// doesn't wait, the last frames are lost if the application exits after the animation
+				// (which happens in noGui mode).
+				const bool finished =
+					gNetRender->WaitForClientsFinished(alreadyRenderedFrames, reservedFrames, stopRequest);
+				// stopped while waiting: the clients have to be stopped too
+				if (*stopRequest || systemData.globalStopRequest) throw false;
+				if (!finished) throw true;
+				// frames which a client could not deliver, for example because it has disconnected
+				index = reservedFrames.indexOf(false);
+				if (index < 0) break;
+			}
+
 			// skip already rendered frame
 			if (alreadyRenderedFrames[index]) continue;
 			if (reservedFrames[index]) continue;
@@ -1119,6 +1142,14 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 			UpadeProgressInformation(frameRanges, &progressText, index);
 
 			if (*stopRequest || systemData.globalStopRequest || animationStopRequest) throw false;
+			// the output folder can be unavailable for a while, but not for ever
+			if (failedSavings > 60) throw true;
+			for (int i = 0; failedSavings > 0 && i < 100; i++)
+			{
+				Wait(10);
+				gApplication->processEvents();
+			}
+			if (gNetRender->IsClient() && !gNetRender->IsAnimationJobCurrent()) throw false;
 
 			frames->GetFrameAndConsolidate(index, params, fractalParams);
 
@@ -1134,6 +1165,8 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 			renderTimes.StartFrame();
 			const int executeResult = renderJob->Execute();
 			if (!executeResult) throw false;
+			// stopped, but the renderer has reset the stop flag
+			if (gNetRender->IsClient() && !gNetRender->IsAnimationJobCurrent()) throw false;
 			renderTimes.FinishFrame(index);
 
 			// save frame
@@ -1142,6 +1175,15 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 			const ImageFileSave::enumImageFileType fileType =
 				ImageFileSave::enumImageFileType(params->Get<int>("flight_animation_image_type"));
 			listOfSavedFiles = SaveImage(filename, fileType, image, gMainInterface->mainWindow);
+			if (gNetRender->IsServer())
+			{
+				if (!AreFilesSaved(listOfSavedFiles))
+				{
+					ServerFrameNotSaved(index);
+					continue;
+				}
+				failedSavings = 0;
+			}
 
 			renderedFramesCount++;
 			alreadyRenderedFrames[index] = true;
@@ -1154,15 +1196,6 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 			}
 
 			gApplication->processEvents();
-		}
-
-		// The server usually finishes its own frames before the clients deliver theirs, so it
-		// has to wait for the confirmations and for the image files of the clients. Without this
-		// the last frames would be lost when the application exits just after the animation
-		// (which happens in noGui mode).
-		if (gNetRender->IsServer())
-		{
-			gNetRender->WaitForClientsFinished(alreadyRenderedFrames, stopRequest);
 		}
 
 		emit updateProgressAndStatus(QObject::tr("Animation finished"), progressText.getText(1.0), 1.0,
@@ -1183,8 +1216,6 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 			// the server may exit as soon as all frames are done, so the pending images have to
 			// be transferred before announcing that this client is ready
 			gNetRender->WaitForFilesSent(stopRequest);
-			gNetRender->SetStatus(netRenderSts_READY);
-			emit NetRenderNotifyClientStatus();
 		}
 
 		QString resultStatus = QObject::tr("Rendering terminated");
@@ -1214,8 +1245,6 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 		// the server may exit as soon as all frames are done, so the pending images have to be
 		// transferred before announcing that this client is ready
 		gNetRender->WaitForFilesSent(stopRequest);
-		gNetRender->SetStatus(netRenderSts_READY);
-		emit NetRenderNotifyClientStatus();
 	}
 
 	animationIsRendered = false;
@@ -1688,14 +1717,6 @@ void cFlightAnimation::SetNetRenderStartingFrames(const QVector<int> &startingFr
 void cFlightAnimation::slotNetRenderFinishedFrame(
 	int clientIndex, int frameIndex, int sizeOfToDoList)
 {
-	Q_UNUSED(frameIndex);
-
-	renderedFramesCount++;
-	if (frameIndex < alreadyRenderedFrames.size())
-	{
-		alreadyRenderedFrames[frameIndex] = true;
-	}
-
 	if (!animationStopRequest && animationIsRendered)
 	{
 		// qDebug() << "Server: got information about finished frame" << frameIndex << sizeOfToDoList;
@@ -1717,8 +1738,14 @@ void cFlightAnimation::slotNetRenderFinishedFrame(
 		{
 			QList<int> toDoList;
 
+			// The client goes through the frames only once and in ascending order, so returned frames
+			// which it has already passed are left for the others.
+			int firstFrame = frameIndex + 1;
+			for (int f : gNetRender->GetClient(clientIndex).frames.GetAssignedFrames())
+				firstFrame = qMax(firstFrame, f + 1);
+
 			// looking for not reserved frame
-			for (int f = 0; f < reservedFrames.size(); f++)
+			for (int f = firstFrame; f < reservedFrames.size(); f++)
 			{
 				if (!reservedFrames[f])
 				{
@@ -1730,6 +1757,25 @@ void cFlightAnimation::slotNetRenderFinishedFrame(
 			NetRenderSendFramesToDoList(clientIndex, toDoList);
 			// qDebug() << "Server: new toDo list" << toDoList;
 		}
+	}
+}
+
+void cFlightAnimation::slotNetRenderFrameSaved(int frameIndex)
+{
+	if (!animationIsRendered || frameIndex < 0 || frameIndex >= alreadyRenderedFrames.size()) return;
+	if (alreadyRenderedFrames[frameIndex]) return;
+	alreadyRenderedFrames[frameIndex] = true;
+	reservedFrames[frameIndex] = true;
+	renderedFramesCount++;
+}
+
+void cFlightAnimation::slotNetRenderFramesReturned(QList<int> listOfFrames)
+{
+	if (!animationIsRendered) return;
+	for (int frameIndex : listOfFrames)
+	{
+		if (frameIndex < 0 || frameIndex >= alreadyRenderedFrames.size()) continue;
+		if (!alreadyRenderedFrames[frameIndex]) reservedFrames[frameIndex] = false;
 	}
 }
 
@@ -1747,15 +1793,26 @@ void cFlightAnimation::slotAnimationStopRequest()
 	animationStopRequest = true;
 }
 
-cFligtAnimRenderThread::cFligtAnimRenderThread(QString &_settingsText) : QThread()
+cFligtAnimRenderThread::cFligtAnimRenderThread(
+	QString &_settingsText, const QVector<int> &_startingFrames)
+		: QThread()
 {
 	settingsText = _settingsText;
+	startingFrames = _startingFrames;
+	job = gNetRender->NewAnimationJob();
 	// name the thread for easier debugging
 	setObjectName("FlightAnimRender");
 }
 
 void cFligtAnimRenderThread::startAnimationRender()
 {
+	// the previous job of this client can still be on the way to its end
+	if (!gNetRender->BeginAnimationJob(job))
+	{
+		emit renderingFinished();
+		return;
+	}
+
 	cSettings parSettings(cSettings::formatFullText);
 	parSettings.BeQuiet(true);
 	parSettings.LoadFromString(settingsText);
@@ -1764,8 +1821,14 @@ void cFligtAnimRenderThread::startAnimationRender()
 	if (!parSettings.Decode(gPar, gParFractal, gAnimFrames, nullptr))
 	{
 		WriteLog("NetRender - failed to decode animation settings received from the server", 1);
+		gNetRender->EndAnimationJob();
+		emit renderingFinished();
+		return;
 	}
 	gNetRender->SetAnimation(true);
+	// not earlier, the previous job has used the list until its end
+	gFlightAnimation->SetNetRenderStartingFrames(startingFrames);
 	gFlightAnimation->RenderFlight(&gMainInterface->stopRequest);
+	gNetRender->EndAnimationJob();
 	emit renderingFinished();
 }

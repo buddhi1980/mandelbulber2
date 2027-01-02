@@ -40,11 +40,13 @@
 #include <QObject>
 #include <QQueue>
 #include <QString>
+#include <QTimer>
 
 class cNetRenderFileSender : public QObject
 {
 	Q_OBJECT
 	const qint64 CHUNK_SIZE = 1024 * 1024;
+	const int MAX_ATTEMPTS = 3;
 
 public:
 	cNetRenderFileSender(QObject *parent = nullptr);
@@ -58,10 +60,16 @@ public:
 
 public slots:
 	void AddFileToQueue(QString filename);
-	void AcknowledgeReceived();
+	// received is false when the server could not save the data
+	void AcknowledgeReceived(bool received);
+
+private slots:
+	void SendAgain();
 
 private:
 	void sendFileOverNetrender(const QString &file);
+	static QString NameForHeader(const QString &fileName);
+	void SendNextFile();
 	void SendDataChunk(); // after acknowledge
 
 	QQueue<QString> fileQueue;
@@ -72,6 +80,9 @@ private:
 	bool sendingInProgress;
 	bool lastChunk;
 	QFile actualFile;
+	bool isReadable = false;
+	int attempt = 0;
+	QTimer retryTimer;
 
 signals:
 	void NetRenderSendHeader(qint64 size, QString filename);

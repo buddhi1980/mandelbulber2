@@ -82,6 +82,8 @@ private slots:
 	void exportCameraPath() const;
 	void netrender();
 	void netRenderFileDestination() const;
+	void netRenderFileNotSaved() const;
+	void netRenderFramesOfClient() const;
 	void netRenderFileNameTraversal() const;
 	void customFormulaKleinianBailout() const;
 	void netRenderLineDataSize() const;

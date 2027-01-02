@@ -134,6 +134,8 @@ public slots:
 	void slotModifyKeyframe();
 	void slotNetRenderFinishedFrame(int clientIndex, int frameIndex, int sizeOfToDoList);
 	void slotNetRenderUpdateFramesToDo(QList<int> listOfFrames);
+	void slotNetRenderFrameSaved(int frameIndex);
+	void slotNetRenderFramesReturned(QList<int> listOfFrames);
 
 private slots:
 	void slotSelectKeyframeAnimImageDir() const;
@@ -183,6 +185,7 @@ private:
 	void CheckWhichFramesAreAlreadyRendered(const sFrameRanges &frameRanges);
 	bool AllFramesAlreadyRendered(const sFrameRanges &frameRanges, bool *startRenderKeyframesAgain);
 	void InitJobsForClients(const sFrameRanges &frameRanges);
+	void ServerFrameNotSaved(int frameIndex);
 	void UpdateCameraAndTarget();
 	void ConfirmAndSendRenderedFrames(const int frameIndex, const QStringList &listOfSavedFiles);
 	void UpadeProgressInformation(
@@ -209,6 +212,8 @@ private:
 	QList<int> netRenderListOfFramesToRender;
 	QVector<bool> alreadyRenderedFrames;
 	QVector<bool> reservedFrames;
+	int failedSavings = 0; // failed savings of the server since the last good one
+	int imagesBeingSaved = 0;
 	int renderedFramesCount = 0; // used for countig frames rendered with NetRender
 	const int maxFramesForNetRender = 20;
 	const int minFramesForNetRender = 10;
@@ -230,9 +235,9 @@ signals:
 	void SendNetRenderSetup(int clientIndex, QList<int> startingPositions);
 	void NetRenderCurrentAnimation(std::shared_ptr<const cParameterContainer> settings,
 		std::shared_ptr<const cFractalContainer> fractal, bool isFlight);
-	void NetRenderConfirmRendered(int frameIndex, int toDoListLength);
+	void NetRenderConfirmRendered(int frameIndex, int toDoListLength, int job);
 	void NetRenderSendFramesToDoList(int clientIndex, QList<int> frameNumbers);
-	void NetRenderAddFileToSender(QString);
+	void NetRenderAddFileToSender(QString fileName, int job);
 	void NetRenderStopAllClients();
 	void NetRenderNotifyClientStatus();
 };
@@ -244,13 +249,15 @@ class cKeyframeRenderThread : public QThread
 	Q_OBJECT;
 
 public:
-	cKeyframeRenderThread(QString &_settingsText);
+	cKeyframeRenderThread(QString &_settingsText, const QVector<int> &_startingFrames);
 
 public slots:
 	void startAnimationRender();
 
 private:
 	QString settingsText;
+	QVector<int> startingFrames;
+	int job;
 
 signals:
 	void renderingFinished();

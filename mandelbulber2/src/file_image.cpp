@@ -503,7 +503,9 @@ QStringList ImageFileSaveTIFF::SaveImage()
 		QString fullFilename =
 			CreateFullFileNameAndMakeDir(filename, currentChannelKey, channel.value().postfix, "tiff");
 
-		listOfSavedFiles.append(fullFilename);
+		// an alpha channel inside of the colour image has no file of its own
+		if (!appendAlpha || currentChannelKey != IMAGE_CONTENT_ALPHA)
+			listOfSavedFiles.append(fullFilename);
 
 		emit updateProgressAndStatus(getJobName(),
 			QObject::tr("Saving channel: %1").arg(ImageChannelName(currentChannelKey)),
@@ -618,7 +620,9 @@ QStringList ImageFileSaveJXL::SaveImage()
 		QString fullFilename =
 			CreateFullFileNameAndMakeDir(filename, currentChannelKey, channel.value().postfix, "jxl");
 
-		listOfSavedFiles.append(fullFilename);
+		// an alpha channel inside of the colour image has no file of its own
+		if (!appendAlpha || currentChannelKey != IMAGE_CONTENT_ALPHA)
+			listOfSavedFiles.append(fullFilename);
 
 		emit updateProgressAndStatus(getJobName(),
 			QObject::tr("Saving channel: %1").arg(ImageChannelName(currentChannelKey)),

@@ -34,6 +34,10 @@
 
 #include "render_queue.hpp"
 
+#include <QDateTime>
+#include <QHash>
+#include <QPair>
+
 #include "animation_flight.hpp"
 #include "animation_frames.hpp"
 #include "animation_keyframes.hpp"
@@ -230,6 +234,26 @@ bool cRenderQueue::RenderKeyframe(const cQueue::structQueueItem &queueItem) cons
 	return result;
 }
 
+// times and sizes of the files in the image folder and in the folders of the image channels
+static QHash<QString, QPair<QDateTime, qint64>> SavedImageFiles(const QString &imageFolder)
+{
+	QStringList folders(imageFolder);
+	if (gPar->Get<bool>("save_channels_in_separate_folders"))
+	{
+		for (const QString &channelName : ImageFileSave::ImageChannelNames())
+			folders.append(
+				imageFolder + QDir::separator() + gPar->Get<QString>(channelName + "_postfix"));
+	}
+
+	QHash<QString, QPair<QDateTime, qint64>> files;
+	for (const QString &folder : folders)
+	{
+		for (const QFileInfo &file : QDir(folder).entryInfoList(QDir::Files))
+			files.insert(QDir::cleanPath(file.absoluteFilePath()), {file.lastModified(), file.size()});
+	}
+	return files;
+}
+
 bool cRenderQueue::RenderStill(const cQueue::structQueueItem &queueItem)
 {
 	ImageFileSave::enumImageFileType imageFormat =
@@ -277,13 +301,32 @@ bool cRenderQueue::RenderStill(const cQueue::structQueueItem &queueItem)
 
 	QString fullSaveFilename =
 		gPar->Get<QString>("default_image_path") + QDir::separator() + saveFilename;
-	SaveImage(fullSaveFilename, imageFormat, image, this);
+	const auto oldFiles = SavedImageFiles(gPar->Get<QString>("default_image_path"));
+	const QStringList savedFiles = SaveImage(fullSaveFilename, imageFormat, image, this);
+
+	bool imageSaved = !savedFiles.isEmpty() && AreFilesSaved(savedFiles);
+	for (const QString &fileName : savedFiles)
+	{
+		// an image from an earlier render is no proof that the new one is saved
+		const QFileInfo file(fileName);
+		const auto oldFile = oldFiles.constFind(QDir::cleanPath(file.absoluteFilePath()));
+		if (oldFile != oldFiles.constEnd() && oldFile->first == file.lastModified()
+				&& oldFile->second == file.size())
+			imageSaved = false;
+	}
+	if (!imageSaved)
+	{
+		cErrorMessage::showMessage(
+			QObject::tr("The image %1 was not saved. The scene stays in the queue.")
+				.arg(fullSaveFilename),
+			cErrorMessage::errorMessage);
+		return false;
+	}
 
 	fullSaveFilename = gPar->Get<QString>("default_image_path") + QDir::separator()
 										 + QFileInfo(queueItem.filename).baseName() + ".fract";
 	cSettings parSettings(cSettings::formatCondensedText);
 	parSettings.CreateText(queuePar, queueParFractal);
-	parSettings.SaveToFile(fullSaveFilename);
-
-	return true;
+	// the message about an error is already shown
+	return parSettings.SaveToFile(fullSaveFilename);
 }
