@@ -67,6 +67,10 @@ private:
 
 	QString exampleOutputPath;
 
+private slots:
+	void scriptReferences() const;
+
+private:
 	void renderExamples() const;
 	void testFlight() const;
 	void testKeyframe() const;

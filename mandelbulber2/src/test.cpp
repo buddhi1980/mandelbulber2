@@ -69,6 +69,7 @@
 #include "render_image.hpp"
 #include "render_job.hpp"
 #include "rendering_configuration.hpp"
+#include "scripts.h"
 #include "scheduler.hpp"
 #include "settings.hpp"
 #include "system.hpp"
@@ -93,6 +94,51 @@ void Test::cleanup()
 }
 
 // start of test cases
+void Test::scriptReferences() const
+{
+	// wrong references in scripts of parameters give an error, they don't stop the program
+	auto evaluate = [](const QStringList &scripts, double *a, double *b)
+	{
+		std::shared_ptr<cParameterContainer> testPar(new cParameterContainer());
+		std::shared_ptr<cFractalContainer> testParFractal(new cFractalContainer());
+		testPar->SetContainerName("main");
+		testPar->addParam("a", 1.0, morphNone, paramStandard);
+		testPar->addParam("b", 2.0, morphNone, paramStandard);
+		testPar->addParam("c", 3.0, morphNone, paramStandard);
+		testPar->addParam("v", CVector3(4.0, 5.0, 6.0), morphNone, paramStandard);
+		const QStringList names({"a", "b", "c", "v"});
+		for (int i = 0; i < scripts.size(); i++)
+			testPar->SetScript(names.at(i), scripts.at(i));
+		const QString error = cScripts::EvaluateAll(testPar, testParFractal);
+		*a = testPar->Get<double>("a");
+		*b = testPar->Get<double>("b");
+		return error;
+	};
+	double a = 0.0;
+	double b = 0.0;
+
+	// a chain of scripts, also with the same parameter used twice
+	QVERIFY(evaluate({"'main_b'+'c'+'b'", "'c'*10", "", ""}, &a, &b).isEmpty());
+	QCOMPARE(a, 63.0);
+	QCOMPARE(b, 30.0);
+	QVERIFY(evaluate({"'v.y'", "", "", ""}, &a, &b).isEmpty());
+	QCOMPARE(a, 5.0);
+
+	// the parameter itself, and a loop of two parameters: the values are not changed
+	QVERIFY(evaluate({"'main_a'+1", "", "", ""}, &a, &b).contains("main_a -> main_a"));
+	QCOMPARE(a, 1.0);
+	QVERIFY(evaluate({"'b'+1", "'a'+1", "", ""}, &a, &b).contains("main_a -> main_b -> main_a"));
+	QCOMPARE(a, 1.0);
+	QCOMPARE(b, 2.0);
+	QVERIFY(!evaluate({"", "", "", "x:'v.y'+1"}, &a, &b).isEmpty());
+
+	// a component or a formula slot which doesn't exist
+	QVERIFY(evaluate({"'b.y'+1", "", "", ""}, &a, &b).contains("no component 'y'"));
+	QCOMPARE(a, 1.0);
+	QVERIFY(!evaluate({"'fractal99_bailout'+1", "", "", ""}, &a, &b).isEmpty());
+	QCOMPARE(a, 1.0);
+}
+
 void Test::renderExamplesWrapper() const
 {
 	if (IsBenchmarking())
