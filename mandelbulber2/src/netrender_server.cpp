@@ -476,6 +476,11 @@ void cNetRenderServer::ProcessRequestWorker(sMessage *inMsg, int index, QTcpSock
 	// client
 	if (msgCurrentJob.command != netRender_NONE)
 	{
+		// the client accepts the animation only after the setup with the id and the first frames
+		if (msgCurrentJob.command == netRenderCmd_ANIM_FLIGHT
+				|| msgCurrentJob.command == netRenderCmd_ANIM_KEY)
+			emit ClientNeedsFrames(index);
+
 		cNetRenderTransport::SendData(GetClient(index).socket, msgCurrentJob, actualId);
 		clients[index].itemsRendered = 0;
 		WriteLog("CNetRender::ProcessData(): Send data at reconnect", 2);

@@ -170,6 +170,8 @@ cFlightAnimation::cFlightAnimation(cInterface *_interface,
 		gNetRender, &cNetRender::FinishedFrame, this, &cFlightAnimation::slotNetRenderFinishedFrame);
 	connect(this, &cFlightAnimation::NetRenderSendFramesToDoList, gNetRender,
 		&cNetRender::SendFramesToDoList);
+	connect(gNetRender, &cNetRender::ClientNeedsFrames, this,
+		&cFlightAnimation::slotNetRenderClientNeedsFrames);
 	connect(gNetRender, &cNetRender::UpdateFramesToDo, this,
 		&cFlightAnimation::slotNetRenderUpdateFramesToDo);
 	connect(
@@ -1002,6 +1004,22 @@ void cFlightAnimation::ConfirmAndSendRenderedFrames(
 	}
 }
 
+// The server answers the confirmation of the last frame of the list with new frames or with an empty
+// list. A client which doesn't wait for it leaves the frames which are already reserved for it.
+// There is no answer when the animation of the server has already ended, so the wait has a limit.
+void cFlightAnimation::WaitForFramesToDo(const bool *stopRequest) const
+{
+	QElapsedTimer timer;
+	timer.start();
+	while (waitingForFramesToDo && timer.elapsed() < 60000 && !*stopRequest
+				 && !systemData.globalStopRequest && !animationStopRequest
+				 && gNetRender->GetStatus() != netRenderSts_ERROR)
+	{
+		gApplication->processEvents();
+		QThread::msleep(10);
+	}
+}
+
 bool cFlightAnimation::RenderFlight(bool *stopRequest)
 {
 	mainInterface->DisablePeriodicRefresh();
@@ -1150,7 +1168,10 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 
 			if (gNetRender->IsClient())
 			{
+				// has to be set before the confirmation, because the answer comes in another thread
+				waitingForFramesToDo = netRenderListOfFramesToRender.size() <= 1;
 				ConfirmAndSendRenderedFrames(index, listOfSavedFiles);
+				WaitForFramesToDo(stopRequest);
 			}
 
 			gApplication->processEvents();
@@ -1685,6 +1706,20 @@ void cFlightAnimation::SetNetRenderStartingFrames(const QVector<int> &startingFr
 	netRenderListOfFramesToRender.append(startingFrames.toList());
 }
 
+void cFlightAnimation::slotNetRenderClientNeedsFrames(int clientIndex)
+{
+	if (!animationIsRendered || animationStopRequest) return;
+
+	QList<int> startingFrames;
+	for (int f = 0; f < reservedFrames.size() && startingFrames.size() < minFramesForNetRender; f++)
+	{
+		if (reservedFrames[f] || alreadyRenderedFrames[f]) continue;
+		startingFrames.append(f);
+		reservedFrames[f] = true;
+	}
+	if (startingFrames.size() > 0) emit SendNetRenderSetup(clientIndex, startingFrames);
+}
+
 void cFlightAnimation::slotNetRenderFinishedFrame(
 	int clientIndex, int frameIndex, int sizeOfToDoList)
 {
@@ -1740,6 +1775,7 @@ void cFlightAnimation::slotNetRenderUpdateFramesToDo(QList<int> listOfFrames)
 		netRenderListOfFramesToRender.append(listOfFrames);
 		// qDebug() << "Client: got frames toDo:" << listOfFrames;
 	}
+	waitingForFramesToDo = false;
 }
 
 void cFlightAnimation::slotAnimationStopRequest()

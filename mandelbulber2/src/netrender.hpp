@@ -196,6 +196,8 @@ signals:
 	void ClientsChanged();
 	void ClientsChangedRow(int i);
 	void ClientsChangedCell(int i, int j);
+	// signal to animation about a client which has connected during the animation
+	void ClientNeedsFrames(int clientIndex);
 	// send data of newly rendered lines to cRenderer
 	void NewLinesArrived(QList<int> lineNumbers, QList<QByteArray> lines);
 	// signal to animation about finished frame

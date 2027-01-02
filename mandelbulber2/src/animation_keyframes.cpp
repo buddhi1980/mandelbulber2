@@ -234,6 +234,8 @@ cKeyframeAnimation::cKeyframeAnimation(cInterface *_interface, std::shared_ptr<c
 		gNetRender, &cNetRender::FinishedFrame, this, &cKeyframeAnimation::slotNetRenderFinishedFrame);
 	connect(this, &cKeyframeAnimation::NetRenderSendFramesToDoList, gNetRender,
 		&cNetRender::SendFramesToDoList);
+	connect(gNetRender, &cNetRender::ClientNeedsFrames, this,
+		&cKeyframeAnimation::slotNetRenderClientNeedsFrames);
 	connect(gNetRender, &cNetRender::UpdateFramesToDo, this,
 		&cKeyframeAnimation::slotNetRenderUpdateFramesToDo);
 	connect(
@@ -1023,6 +1025,22 @@ void cKeyframeAnimation::UpadeProgressInformation(
 		percentDoneFrame, cProgressText::progress_ANIMATION);
 }
 
+// The server answers the confirmation of the last frame of the list with new frames or with an empty
+// list. A client which doesn't wait for it leaves the frames which are already reserved for it.
+// There is no answer when the animation of the server has already ended, so the wait has a limit.
+void cKeyframeAnimation::WaitForFramesToDo(const bool *stopRequest) const
+{
+	QElapsedTimer timer;
+	timer.start();
+	while (waitingForFramesToDo && timer.elapsed() < 60000 && !*stopRequest
+				 && !systemData.globalStopRequest && !animationStopRequest
+				 && gNetRender->GetStatus() != netRenderSts_ERROR)
+	{
+		gApplication->processEvents();
+		QThread::msleep(10);
+	}
+}
+
 bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 {
 	mainInterface->DisablePeriodicRefresh();
@@ -1229,7 +1247,10 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 
 			if (gNetRender->IsClient())
 			{
+				// has to be set before the confirmation, because the answer comes in another thread
+				waitingForFramesToDo = netRenderListOfFramesToRender.size() <= 1;
 				ConfirmAndSendRenderedFrames(frameIndex, listOfSavedFiles);
+				WaitForFramesToDo(stopRequest);
 			}
 
 			gApplication->processEvents();
@@ -2179,6 +2200,20 @@ void cKeyframeAnimation::SetNetRenderStartingFrames(const QVector<int> &starting
 	netRenderListOfFramesToRender.append(startingFrames.toList());
 }
 
+void cKeyframeAnimation::slotNetRenderClientNeedsFrames(int clientIndex)
+{
+	if (!animationIsRendered || animationStopRequest) return;
+
+	QList<int> startingFrames;
+	for (int f = 0; f < reservedFrames.size() && startingFrames.size() < minFramesForNetRender; f++)
+	{
+		if (reservedFrames[f] || alreadyRenderedFrames[f]) continue;
+		startingFrames.append(f);
+		reservedFrames[f] = true;
+	}
+	if (startingFrames.size() > 0) emit SendNetRenderSetup(clientIndex, startingFrames);
+}
+
 void cKeyframeAnimation::slotNetRenderFinishedFrame(
 	int clientIndex, int frameIndex, int sizeOfToDoList)
 {
@@ -2221,10 +2256,8 @@ void cKeyframeAnimation::slotNetRenderFinishedFrame(
 				}
 				if (toDoList.size() >= numberOfNewFrames) break;
 			}
-			if (toDoList.size() > 0)
-			{
-				emit NetRenderSendFramesToDoList(clientIndex, toDoList);
-			}
+			// also an empty list, because the client waits for the answer
+			emit NetRenderSendFramesToDoList(clientIndex, toDoList);
 			// qDebug() << "Server: new toDo list" << toDoList;
 		}
 	}
@@ -2237,6 +2270,7 @@ void cKeyframeAnimation::slotNetRenderUpdateFramesToDo(QList<int> listOfFrames)
 		netRenderListOfFramesToRender.append(listOfFrames);
 		// qDebug() << "Client: got frames toDo:" << listOfFrames;
 	}
+	waitingForFramesToDo = false;
 }
 
 void cKeyframeAnimation::slotRandomize()

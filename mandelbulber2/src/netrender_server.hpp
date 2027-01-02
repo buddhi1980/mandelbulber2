@@ -101,6 +101,8 @@ signals:
 	void ClientsChanged();
 	void ClientsChangedRow(int i);
 	void ClientsChangedCell(int i, int j);
+	// a client has connected while an animation can be in progress and needs a list of frames
+	void ClientNeedsFrames(int clientIndex);
 	// send data of newly rendered lines to cRenderer
 	void NewLinesArrived(QList<int> lineNumbers, QList<QByteArray> lines);
 	void FinishedFrame(int clientIndex, int frameIndex, int sizeOfDoDoList);
