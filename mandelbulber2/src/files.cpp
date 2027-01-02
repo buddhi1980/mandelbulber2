@@ -42,6 +42,7 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QRegularExpression>
+#include <QSaveFile>
 
 #include "cimage.hpp"
 #include "crt_portable.hpp"
@@ -773,6 +774,25 @@ bool fileTouch(const QString &filePath)
 	file.write(QByteArray(1, '0'));
 	file.resize(size);
 	return true;
+}
+
+bool WriteFileSafely(
+	const QString &fileName, const QByteArray &data, QString *errorText, QIODevice::OpenMode textMode)
+{
+	QSaveFile file(fileName);
+	// Linux and macOS: in a folder where no new files can be created an existing file is written
+	// directly
+	file.setDirectWriteFallback(true);
+	bool result = file.open(QIODevice::WriteOnly | textMode);
+	// commit() doesn't notice when only a part of the data was written (full disk)
+	if (result) result = file.write(data) == data.size() && file.commit();
+	if (!result && errorText)
+	{
+		*errorText = file.error() == QFileDevice::NoError
+									 ? QString("Only a part of the file was written")
+									 : file.errorString();
+	}
+	return result;
 }
 
 QString EnsureFileExtension(const QString &fileName, const QString &extension)

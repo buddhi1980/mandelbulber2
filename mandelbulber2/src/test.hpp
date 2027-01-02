@@ -41,6 +41,9 @@
 class Test : public QObject
 {
 	Q_OBJECT
+private slots:
+	void settingsSaveKeepsOldFile() const;
+
 public:
 	enum enumTestMode
 	{

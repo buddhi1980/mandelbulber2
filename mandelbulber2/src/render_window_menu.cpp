@@ -846,7 +846,7 @@ void RenderWindow::slotMenuSaveSettings()
 		QString filename = QDir::toNativeSeparators(filenames.first());
 		if (AddAuthorTextToDescription())
 			parSettings.CreateText(gPar, gParFractal, gAnimFrames, gKeyframes);
-		parSettings.SaveToFile(filename);
+		if (!parSettings.SaveToFile(filename)) return;
 		systemData.lastSettingsFile = filename;
 		SaveSettingsToRecent(filename);
 		setWindowTitle(QString(MANDELBULBER_TITLE) + " (" + filename + ")");

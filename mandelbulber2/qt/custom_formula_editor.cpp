@@ -54,6 +54,7 @@
 #include "my_text_edit.h"
 
 #include "src/error_message.hpp"
+#include "src/files.h"
 #include "src/fractal_container.hpp"
 #include "src/initparameters.hpp"
 #include "src/interface.hpp"
@@ -632,12 +633,17 @@ void cCustomFormulaEditor::slotSave()
 	{
 		filenames = dialog.selectedFiles();
 		QString fileName = QDir::toNativeSeparators(filenames.first());
-		QFile file(fileName);
-		if (file.open(QIODevice::WriteOnly | QIODevice::Text))
+		QString errorText;
+		if (WriteFileSafely(
+					fileName, ui->textEdit_formula_code->toPlainText().toUtf8(), &errorText, QIODevice::Text))
 		{
-			file.write(ui->textEdit_formula_code->toPlainText().toUtf8());
 			actualFormulaFileName = fileName;
-			file.close();
+		}
+		else
+		{
+			cErrorMessage::showMessage(
+				QObject::tr("Formula code not saved!") + "\n" + fileName + "\n" + errorText,
+				cErrorMessage::errorMessage, this);
 		}
 	}
 };
