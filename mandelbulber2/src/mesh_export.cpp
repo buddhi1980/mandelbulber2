@@ -121,20 +121,21 @@ void cMeshExport::ProcessVolume()
 
 	// extension by one at each side
 	double extension = step + dist_thresh;
-	limitMax += CVector3(extension, extension, extension);
+	// fractal limits are at the selected box
+	params.get()->limitMin = limitMin;
+	params.get()->limitMax = limitMax;
+
 	limitMin -= CVector3(extension, extension, extension);
 
-	w = int(sizeX / step);
-	h = int(sizeY / step);
-	l = int(sizeZ / step);
+	// as many cells as needed for the extension on both sides
+	// (the small number is for rounding errors)
+	w = int(ceil((sizeX + 2.0 * extension) / step - 1e-6));
+	h = int(ceil((sizeY + 2.0 * extension) / step - 1e-6));
+	l = int(ceil((sizeZ + 2.0 * extension) / step - 1e-6));
 
 	limitMax.x = limitMin.x + w * step;
 	limitMax.y = limitMin.y + h * step;
 	limitMax.z = limitMin.z + l * step;
-
-	// update fractal limits to calculated box
-	params.get()->limitMin = limitMin + CVector3(extension, extension, extension);
-	params.get()->limitMax = limitMax - CVector3(extension, extension, extension);
 
 	progressText.ResetTimer();
 
