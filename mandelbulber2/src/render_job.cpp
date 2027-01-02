@@ -771,6 +771,23 @@ bool cRenderJob::Execute()
 }
 
 #ifdef USE_OPENCL
+cRenderJob::cOpenClUser::cOpenClUser()
+{
+	const QMutexLocker locker(&mutex);
+	count++;
+	busyOpenCl = true;
+}
+
+cRenderJob::cOpenClUser::~cOpenClUser()
+{
+	const QMutexLocker locker(&mutex);
+	count--;
+	busyOpenCl = count > 0;
+}
+
+QMutex cRenderJob::cOpenClUser::mutex;
+int cRenderJob::cOpenClUser::count = 0;
+
 void cRenderJob::RenderNebulaFractal(std::shared_ptr<sParamRender> params,
 	std::shared_ptr<cHybridFractalSequences> fractals, cProgressText *progressText, bool *result)
 {
@@ -785,7 +802,7 @@ void cRenderJob::RenderNebulaFractal(std::shared_ptr<sParamRender> params,
 		connect(gOpenCl->openclEngineRenderNebula, &cOpenClEngineRenderNebula::signalSmallPartRendered,
 			this, &cRenderJob::signalSmallPartRendered, Qt::UniqueConnection);
 
-		busyOpenCl = true;
+		const cOpenClUser openClUser;
 		gOpenCl->openclEngineRenderNebula->Lock();
 		gOpenCl->openclEngineRenderNebula->SetParameters(
 			paramsContainer, fractalContainer, params, fractals, renderData->hybridFractalSequences);
@@ -809,7 +826,6 @@ void cRenderJob::RenderNebulaFractal(std::shared_ptr<sParamRender> params,
 		}
 		gOpenCl->openclEngineRenderNebula->ReleaseMemory();
 		gOpenCl->openclEngineRenderNebula->Unlock();
-		busyOpenCl = false;
 
 		emit updateProgressAndStatus(
 			tr("OpenCl - rendering nebula finished"), progressText->getText(1.0), 1.0);
@@ -947,7 +963,7 @@ bool cRenderJob::RenderFractalWithOpenCl(std::shared_ptr<sParamRender> params,
 	emit updateProgressAndStatus(
 		tr("OpenCl - waiting for free GPU"), progressText->getText(0.0), 0.0);
 
-	busyOpenCl = true;
+	const cOpenClUser openClUser;
 	gOpenCl->openClEngineRenderFractal->Lock();
 	progressText->ResetTimer();
 	gOpenCl->openClEngineRenderFractal->SetParameters(
@@ -968,7 +984,6 @@ bool cRenderJob::RenderFractalWithOpenCl(std::shared_ptr<sParamRender> params,
 	gOpenCl->openClEngineRenderFractal->ReleaseMemory();
 	WriteLog("OpenCL memory released", 2);
 	gOpenCl->openClEngineRenderFractal->Unlock();
-	busyOpenCl = false;
 
 	emit updateProgressAndStatus(tr("OpenCl - rendering finished"), progressText->getText(1.0), 1.0);
 	return result;
@@ -993,7 +1008,7 @@ void cRenderJob::RenderSSAOWithOpenCl(std::shared_ptr<sParamRender> params,
 				SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)),
 				Qt::UniqueConnection);
 
-			busyOpenCl = true;
+			const cOpenClUser openClUser;
 			gOpenCl->openClEngineRenderSSAO->Lock();
 			gOpenCl->openClEngineRenderSSAO->SetParameters(params.get(), region);
 			gOpenCl->openClEngineRenderSSAO->settingsFile = renderData->settingsFile;
@@ -1042,7 +1057,6 @@ void cRenderJob::RenderSSAOWithOpenCl(std::shared_ptr<sParamRender> params,
 			}
 			gOpenCl->openClEngineRenderSSAO->ReleaseMemory();
 			gOpenCl->openClEngineRenderSSAO->Unlock();
-			busyOpenCl = false;
 
 			emit updateProgressAndStatus(
 				tr("OpenCl - rendering SSAO finished"), progressText->getText(1.0), 1.0);
@@ -1084,7 +1098,7 @@ void cRenderJob::RenderPostFiltersWithOpenCl(std::shared_ptr<sParamRender> param
 				}
 
 				if (skip) continue;
-				busyOpenCl = true;
+				const cOpenClUser openClUser;
 				gOpenCl->openclEngineRenderPostFilter->Lock();
 				gOpenCl->openclEngineRenderPostFilter->SetParameters(
 					params.get(), region, cOpenClEngineRenderPostFilter::enumPostEffectType(i));
@@ -1115,7 +1129,6 @@ void cRenderJob::RenderPostFiltersWithOpenCl(std::shared_ptr<sParamRender> param
 				}
 				gOpenCl->openclEngineRenderPostFilter->ReleaseMemory();
 				gOpenCl->openclEngineRenderPostFilter->Unlock();
-				busyOpenCl = false;
 			}
 			emit updateProgressAndStatus(
 				tr("OpenCl - rendering Post Filter finished"), progressText->getText(1.0), 1.0);

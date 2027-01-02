@@ -41,6 +41,7 @@
 
 #include <memory>
 
+#include <QMutex>
 #include <QObject>
 
 #include "camera_target.hpp"
@@ -123,6 +124,20 @@ private:
 	void ConnectNetRenderSignalsSlots(const cRenderer *renderer);
 
 #ifdef USE_OPENCL
+	// Exists as long as a job uses OpenCL or waits for it. OpenCL is busy until the last one is gone.
+	class cOpenClUser
+	{
+	public:
+		cOpenClUser();
+		~cOpenClUser();
+		cOpenClUser(const cOpenClUser &) = delete;
+		cOpenClUser &operator=(const cOpenClUser &) = delete;
+
+	private:
+		static QMutex mutex;
+		static int count;
+	};
+
 	bool RenderFractalWithOpenCl(std::shared_ptr<sParamRender> params,
 		std::shared_ptr<cHybridFractalSequences> fractals, cProgressText *progressText);
 	void RenderSSAOWithOpenCl(std::shared_ptr<sParamRender> params, const cRegion<int> &region,
