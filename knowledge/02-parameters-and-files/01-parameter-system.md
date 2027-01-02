@@ -213,7 +213,9 @@ window:
 | `keySequenceEdit_` | QKeySequenceEdit | shortcut strings (`key_*` params) |
 
 Modes: `qInterface::read` (widget → container) and `qInterface::write` (container → widget). Widgets
-holding keyboard focus are skipped on write so typing is not interrupted. The global flag
+holding keyboard focus are skipped on write so typing is not interrupted. Line edits show 15 digits;
+on read a field which still shows the value of its parameter leaves the parameter alone, so that it
+keeps the digits which are not shown. The global flag
 `gInterfaceReadyForSynchronization` suppresses reads while a settings file load is in progress.
 `cInterface::SynchronizeInterface()` (`src/interface.cpp`) applies the window walker to each dock
 (effects, image adjustments, navigation, rendering engine, queue, animation, measurement), the

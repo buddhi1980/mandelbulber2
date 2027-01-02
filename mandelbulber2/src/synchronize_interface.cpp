@@ -136,6 +136,13 @@ void SynchronizeInterfaceWindow(
 	WriteLog("cInterface::SynchronizeInterface: Done", 3);
 }
 
+// The fields show 15 digits, but a double can have 17. Reading an unchanged field back would round
+// the parameter, so that for example a camera very close to the target gets the same coordinates.
+static bool IsValueInField(const QLineEdit *lineEdit, double value)
+{
+	return lineEdit->text() == QString("%L1").arg(value, 0, 'g', 15);
+}
+
 // widget specific synchronization functions
 void SynchronizeInterfaceQLineEdit(
 	const QList<QLineEdit *> widgets, std::shared_ptr<cParameterContainer> par, enumReadWrite mode)
@@ -168,7 +175,10 @@ void SynchronizeInterfaceQLineEdit(
 					double value = systemData.locale.toDouble(lineEdit->text(), &ok);
 					if (ok)
 					{
-						SynchronizeInterfaceReadVect3d(nameVect, lastChar, value, par);
+						double current = value;
+						SynchronizeInterfaceWriteVect3d(nameVect, lastChar, current, par);
+						if (!IsValueInField(lineEdit, current))
+							SynchronizeInterfaceReadVect3d(nameVect, lastChar, value, par);
 					}
 					else
 					{
@@ -204,7 +214,10 @@ void SynchronizeInterfaceQLineEdit(
 					double value = systemData.locale.toDouble(lineEdit->text(), &ok);
 					if (ok)
 					{
-						SynchronizeInterfaceReadVect4d(nameVect, lastChar, value, par);
+						double current = value;
+						SynchronizeInterfaceWriteVect4d(nameVect, lastChar, current, par);
+						if (!IsValueInField(lineEdit, current))
+							SynchronizeInterfaceReadVect4d(nameVect, lastChar, value, par);
 					}
 					else
 					{
@@ -237,7 +250,8 @@ void SynchronizeInterfaceQLineEdit(
 					double value = systemData.locale.toDouble(lineEdit->text(), &ok);
 					if (ok)
 					{
-						par->Set(props.paramName, value);
+						if (!IsValueInField(lineEdit, par->Get<double>(props.paramName)))
+							par->Set(props.paramName, value);
 					}
 					else
 					{
