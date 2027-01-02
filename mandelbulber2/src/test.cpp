@@ -1992,6 +1992,20 @@ void Test::textureBlend() const
 		}
 	}
 
+	// a file which has been replaced is loaded again
+	QImage replacement(8, 8, QImage::Format_RGB888);
+	replacement.fill(colors[1]);
+	QVERIFY(replacement.save(firstName));
+	// both images are saved within a few milliseconds and can have the same size, so the time is set
+	QFile replacedFile(firstName);
+	QVERIFY(replacedFile.open(QIODevice::ReadWrite));
+	QVERIFY(replacedFile.setFileTime(
+		QDateTime::currentDateTime().addSecs(10), QFileDevice::FileModificationTime));
+	replacedFile.close();
+	const cTexture replaced(pattern, cTexture::useMipmaps, 0, true, false);
+	QCOMPARE(replaced.Width(), 8);
+	QCOMPARE(replaced.FastPixel(1, 1).B, second.FastPixel(1, 1).B);
+
 	// the same image (a texture which is not animated) is not changed
 	cTexture same = first;
 	same.Blend(first, 0.5f, cTexture::useMipmaps);

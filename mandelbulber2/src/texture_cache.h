@@ -50,8 +50,10 @@ public:
 	~cTextureCache();
 
 	void setMaxSize(size_t _maxSize);
-	void AddToCache(cTexture *tex);
-	cTexture *GetTexture(const QString &requestedFileName);
+	// a changed file gets another key, so its old content isn't used any more
+	static QString Key(const QString &fileName);
+	void AddToCache(const QString &key, cTexture *tex);
+	cTexture *GetTexture(const QString &key);
 
 	QCache<QString, cTexture> cache;
 	QMutex mutex;
