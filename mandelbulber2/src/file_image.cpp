@@ -49,6 +49,7 @@
 #include <half.h>
 #endif // USE_EXR
 // #include <libpng16/pngconf.h>
+#include <QApplication>
 #include <QByteArray>
 #include <QDebug>
 #include <QDir>
@@ -58,7 +59,9 @@
 #include <QIODevice>
 #include <QMap>
 #include <QStringList>
+#include <QThread>
 #include <QVector>
+#include <exception>
 #include <limits>
 #include <memory>
 #include "common_math.h"
@@ -66,6 +69,7 @@
 #include "crt_portable.hpp"
 #include "error_message.hpp"
 #include "files.h"
+#include "global_data.hpp"
 #include "initparameters.hpp"
 #include "parameters.hpp"
 #include "png_calls.h"
@@ -2276,6 +2280,18 @@ bool ImageFileSavePNG::SavePNGQtGreyscale(
 	return result;
 }
 
+// Shows that a file can't be saved. Frames of a keyframe animation are saved by another thread, but
+// a window can be opened only by the main thread. Without GUI the message is only printed, which is
+// done at once, because the program can end right after saving.
+static void ShowSaveError(const QString &text)
+{
+	if (qobject_cast<QApplication *>(gApplication)
+			&& QThread::currentThread() != gApplication->thread())
+		gErrorMessage->showMessageFromOtherThread(text, cErrorMessage::errorMessage);
+	else
+		cErrorMessage::showMessage(text, cErrorMessage::errorMessage);
+}
+
 #ifdef USE_EXR
 void ImageFileSaveEXR::SaveEXR(QString filename, std::shared_ptr<cImage> image,
 	QMap<enumImageContentType, structSaveImageChannel> imageConfig)
@@ -2503,14 +2519,23 @@ void ImageFileSaveEXR::SaveEXR(QString filename, std::shared_ptr<cImage> image,
 			i.key().toStdString().c_str(), Imf::StringAttribute(i.value().toStdString().c_str()));
 	}
 
-	Imf::OutputFile file(filename.toStdString().c_str(), header);
-	file.setFrameBuffer(frameBuffer);
-
-	for (uint64_t r = 0; r < height; r += SAVE_CHUNK_SIZE)
+	// the library reports errors as exceptions, for example when the folder does not exist
+	try
 	{
-		uint64_t currentChunkSize = std::min(height - r, SAVE_CHUNK_SIZE);
-		file.writePixels(currentChunkSize);
-		emit updateProgressAndStatus(getJobName(), QString("Saving all channels"), 1.0 * r / height);
+		Imf::OutputFile file(filename.toStdString().c_str(), header);
+		file.setFrameBuffer(frameBuffer);
+
+		for (uint64_t r = 0; r < height; r += SAVE_CHUNK_SIZE)
+		{
+			uint64_t currentChunkSize = std::min(height - r, SAVE_CHUNK_SIZE);
+			file.writePixels(currentChunkSize);
+			emit updateProgressAndStatus(getJobName(), QString("Saving all channels"), 1.0 * r / height);
+		}
+	}
+	catch (const std::exception &e)
+	{
+		ShowSaveError(QObject::tr("Can't save image to EXR file!\n") + filename + "\n"
+									+ QString::fromLocal8Bit(e.what()));
 	}
 }
 
@@ -2605,6 +2630,7 @@ bool ImageFileSaveTIFF::SaveTIFF(QString filenameInput, std::shared_ptr<cImage> 
 	if (!tiff)
 	{
 		qCritical() << "SaveTiff() cannot open file";
+		ShowSaveError(QObject::tr("Can't save image to TIFF file!\n") + filenameInput);
 		return false;
 	}
 

@@ -1317,6 +1317,20 @@ void Test::renderImageSave() const
 				SaveImage(folderName + QDir::separator() + "out", fileType, image, nullptr);
 			}
 		}
+
+		// a missing folder has to end with an error message and not with an exception
+		const QString missingFolder = testFolder() + QDir::separator() + "missing";
+		bool exception = false;
+		try
+		{
+			SaveImage(missingFolder + QDir::separator() + "out", fileType, image, nullptr);
+		}
+		catch (const std::exception &)
+		{
+			exception = true;
+		}
+		QVERIFY2(!exception, qPrintable(ImageFileSave::ImageFileExtension(fileType)));
+		QVERIFY(!QDir(missingFolder).exists());
 	}
 }
 
