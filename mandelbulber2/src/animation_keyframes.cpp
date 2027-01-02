@@ -2771,6 +2771,8 @@ void cKeyframeRenderThread::startAnimationRender()
 	emit renderingFinished();
 }
 
+std::atomic<int> cKeyframeSaveImageThread::numberOfImagesBeingSaved(0);
+
 cKeyframeSaveImageThread::cKeyframeSaveImageThread(std::shared_ptr<cImage> _image,
 	const QString &_filename, ImageFileSave::enumImageFileType _fileType)
 {
@@ -2779,10 +2781,12 @@ cKeyframeSaveImageThread::cKeyframeSaveImageThread(std::shared_ptr<cImage> _imag
 	fileType = _fileType;
 	// name the object for easier debugging
 	setObjectName("ImageSaving");
+	numberOfImagesBeingSaved++;
 }
 
 void cKeyframeSaveImageThread::startSaving()
 {
 	SaveImage(filename, fileType, image, nullptr);
+	numberOfImagesBeingSaved--;
 	emit savingFinished();
 }
