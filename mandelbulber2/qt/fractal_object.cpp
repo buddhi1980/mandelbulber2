@@ -182,7 +182,8 @@ void cFractalObject::slotChangedComboFractal(int indexInComboBox)
 				fractalWidget.reset(loader.load(&uiFile));
 
 				uiFile.close();
-				widgetLoaded = true;
+				// there is no widget when the file is damaged or empty
+				widgetLoaded = fractalWidget != nullptr;
 			}
 		}
 
