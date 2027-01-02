@@ -206,7 +206,8 @@ void cOpenClEngineRenderFractal::CreateListOfIncludes(const QStringList &clHeade
 			}
 		}
 	}
-	if (renderEngineMode != clRenderEngineTypeFast)
+	if (renderEngineMode != clRenderEngineTypeFast
+			|| definesCollector.contains("-DMESH_EXPORT_COLOR"))
 	{
 		// fractal coloring
 		programEngine.append(LoadUtf8TextFromFile(openclEnginePath + "fractal_coloring.cl"));
@@ -3026,6 +3027,9 @@ void cOpenClEngineRenderFractal::SetMeshExportParameters(const sClMeshExport *me
 	if (meshParams->coloredMesh)
 	{
 		definesCollector += " -DMESH_EXPORT_COLOR";
+		// the fast engine renders without fractal coloring, but the mesh needs it
+		if (!definesCollector.contains("-DUSE_FRACTAL_COLORING"))
+			definesCollector += " -DUSE_FRACTAL_COLORING";
 	}
 }
 

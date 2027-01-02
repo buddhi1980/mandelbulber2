@@ -75,6 +75,7 @@ private:
 	void regressionScenes() const;
 
 private slots:
+	void meshColorOfUnfinishedOrbits() const;
 	static void init();
 	void endOfAnimationRange() const;
 	static void cleanup();
