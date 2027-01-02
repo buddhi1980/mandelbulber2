@@ -401,12 +401,11 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 		QStringList({"point", "line", "circle", "square", "sphere", "cube"}));
 	par->addParam(
 		"fake_lights_orbit_rotation", CVector3(0.0, 0.0, 0.0), morphAkimaAngle, paramStandard);
-	par->addParam("fake_lights_orbit_trap_size", 1.0, 0.0, 1e15, morphAkimaAngle, paramStandard);
-	par->addParam(
-		"fake_lights_orbit_trap_line_length", 0.0, 0.0, 1e15, morphAkimaAngle, paramStandard);
+	par->addParam("fake_lights_orbit_trap_size", 1.0, 0.0, 1e15, morphAkima, paramStandard);
+	par->addParam("fake_lights_orbit_trap_line_length", 0.0, 0.0, 1e15, morphAkima, paramStandard);
 
-	par->addParam("rayleigh_scattering_blue", 0.0, 0.0, 1e15, morphAkimaAngle, paramStandard);
-	par->addParam("rayleigh_scattering_red", 0.0, 0.0, 1e15, morphAkimaAngle, paramStandard);
+	par->addParam("rayleigh_scattering_blue", 0.0, 0.0, 1e15, morphAkima, paramStandard);
+	par->addParam("rayleigh_scattering_red", 0.0, 0.0, 1e15, morphAkima, paramStandard);
 
 	par->addParam("all_primitives_position", CVector3(0.0, 0.0, 0.0), morphAkima, paramStandard);
 	par->addParam("all_primitives_rotation", CVector3(0.0, 0.0, 0.0), morphAkimaAngle, paramStandard);
@@ -1160,36 +1159,36 @@ void InitFractalParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam("transf_addition_constant_222", CVector3(2.0, 2.0, 2.0), morphAkima, paramStandard);
 	par->addParam(
 		"transf_addition_constant_neg100", CVector3(-1.0, 0.0, 0.0), morphAkima, paramStandard);
-	par->addParam("transf_constant_julia_c", CVector3(0.0, 0.0, 0.0), morphAkimaAngle, paramStandard);
+	par->addParam("transf_constant_julia_c", CVector3(0.0, 0.0, 0.0), morphAkima, paramStandard);
 	par->addParam("transf_constant_factor", CVector3(1.0, 2.0, 2.0), morphAkima, paramStandard);
 	par->addParam(
-		"transf_constant_multiplier_000", CVector3(0.0, 0.0, 0.0), morphAkimaAngle, paramStandard);
+		"transf_constant_multiplier_000", CVector3(0.0, 0.0, 0.0), morphAkima, paramStandard);
 	par->addParam(
-		"transf_constant_multiplier_001", CVector3(0.0, 0.0, 1.0), morphAkimaAngle, paramStandard);
+		"transf_constant_multiplier_001", CVector3(0.0, 0.0, 1.0), morphAkima, paramStandard);
 	par->addParam(
-		"transf_constant_multiplier_010", CVector3(0.0, 1.0, 0.0), morphAkimaAngle, paramStandard);
+		"transf_constant_multiplier_010", CVector3(0.0, 1.0, 0.0), morphAkima, paramStandard);
 	par->addParam(
-		"transf_constant_multiplier_100", CVector3(1.0, 0.0, 0.0), morphAkimaAngle, paramStandard);
+		"transf_constant_multiplier_100", CVector3(1.0, 0.0, 0.0), morphAkima, paramStandard);
 	par->addParam(
-		"transf_constant_multiplierA_100", CVector3(1.0, 0.0, 0.0), morphAkimaAngle, paramStandard);
+		"transf_constant_multiplierA_100", CVector3(1.0, 0.0, 0.0), morphAkima, paramStandard);
 	par->addParam(
-		"transf_constant_multiplier_111", CVector3(1.0, 1.0, 1.0), morphAkimaAngle, paramStandard);
+		"transf_constant_multiplier_111", CVector3(1.0, 1.0, 1.0), morphAkima, paramStandard);
 	par->addParam(
-		"transf_constant_multiplierA_111", CVector3(1.0, 1.0, 1.0), morphAkimaAngle, paramStandard);
+		"transf_constant_multiplierA_111", CVector3(1.0, 1.0, 1.0), morphAkima, paramStandard);
 	par->addParam(
-		"transf_constant_multiplierB_111", CVector3(1.0, 1.0, 1.0), morphAkimaAngle, paramStandard);
+		"transf_constant_multiplierB_111", CVector3(1.0, 1.0, 1.0), morphAkima, paramStandard);
 	par->addParam(
-		"transf_constant_multiplierC_111", CVector3(1.0, 1.0, 1.0), morphAkimaAngle, paramStandard);
+		"transf_constant_multiplierC_111", CVector3(1.0, 1.0, 1.0), morphAkima, paramStandard);
 	par->addParam(
 		"transf_constant_multiplier_121", CVector3(1.0, 2.0, 1.0), morphAkima, paramStandard);
 	par->addParam(
 		"transf_constant_multiplier_122", CVector3(1.0, 2.0, 2.0), morphAkima, paramStandard);
 	par->addParam(
-		"transf_constant_multiplier_221", CVector3(2.0, 2.0, 1.0), morphAkimaAngle, paramStandard);
+		"transf_constant_multiplier_221", CVector3(2.0, 2.0, 1.0), morphAkima, paramStandard);
 	par->addParam(
-		"transf_constant_multiplier_222", CVector3(2.0, 2.0, 2.0), morphAkimaAngle, paramStandard);
+		"transf_constant_multiplier_222", CVector3(2.0, 2.0, 2.0), morphAkima, paramStandard);
 	par->addParam(
-		"transf_constant_multiplier_441", CVector3(4.0, 4.0, 1.0), morphAkimaAngle, paramStandard);
+		"transf_constant_multiplier_441", CVector3(4.0, 4.0, 1.0), morphAkima, paramStandard);
 
 	par->addParam("transf_offset_000", CVector3(0.0, 0.0, 0.0), morphAkima, paramStandard);
 	par->addParam("transf_offsetA_000", CVector3(0.0, 0.0, 0.0), morphAkima, paramStandard);
@@ -1210,8 +1209,8 @@ void InitFractalParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam("transf_offset_222", CVector3(2.0, 2.0, 2.0), morphAkima, paramStandard);
 	par->addParam("transf_offsetA_222", CVector3(2.0, 2.0, 2.0), morphAkima, paramStandard);
 	par->addParam("transf_offset_333", CVector3(3.0, 3.0, 3.0), morphAkima, paramStandard);
-	par->addParam("transf_power_025", CVector3(0.25, 0.25, 0.25), morphAkimaAngle, paramStandard);
-	par->addParam("transf_power_8", CVector3(8.0, 8.0, 8.0), morphAkimaAngle, paramStandard);
+	par->addParam("transf_power_025", CVector3(0.25, 0.25, 0.25), morphAkima, paramStandard);
+	par->addParam("transf_power_8", CVector3(8.0, 8.0, 8.0), morphAkima, paramStandard);
 
 	par->addParam("transf_rotation", CVector3(0.0, 0.0, 0.0), morphAkimaAngle, paramStandard);
 	par->addParam("transf_rotation2", CVector3(0.0, 0.0, 0.0), morphAkimaAngle, paramStandard);

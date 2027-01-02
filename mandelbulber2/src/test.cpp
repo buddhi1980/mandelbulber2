@@ -576,6 +576,41 @@ void Test::testMorphSplineEnds() const
 	using namespace parameterContainer;
 	if (IsBenchmarking()) return;
 
+	// sizes and densities are not angles, they don't turn around at 180
+	{
+		std::shared_ptr<cParameterContainer> testPar(new cParameterContainer);
+		std::shared_ptr<cFractalContainer> testParFractal(new cFractalContainer);
+		testPar->SetContainerName("main");
+		InitParams(testPar);
+		for (int i = 0; i < testParFractal->size(); i++)
+		{
+			testParFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+			InitFractalParams(testParFractal->at(i));
+		}
+		const QStringList names = {"fake_lights_orbit_trap_size", "fake_lights_orbit_trap_line_length",
+			"rayleigh_scattering_blue", "rayleigh_scattering_red"};
+		for (const QString &name : names)
+		{
+			cKeyframes keyframes;
+			keyframes.AddAnimatedParameter("main_" + name, testPar, testParFractal);
+			for (int k = 0; k < 4; k++)
+			{
+				testPar->Set(name, 100.0 + 200.0 * k);
+				keyframes.AddFrame(testPar, testParFractal, 10);
+			}
+			keyframes.UpdateFramesIndexesTable();
+			for (int i = 0; i <= 30; i++)
+			{
+				const double value = keyframes.GetInterpolatedFrame(i, testPar, testParFractal)
+															 .parameters.Get<double>("main_" + name);
+				const double expected = 100.0 + 20.0 * i;
+				QVERIFY2(qAbs(value - expected) < 15.0,
+					qPrintable(
+						QString("%1, frame %2: %3 instead of %4").arg(name).arg(i).arg(value).arg(expected)));
+			}
+		}
+	}
+
 	const int subFrames = 100;
 	const QList<double> plainValues = {-1.0, 1.0, 4.0, 0.0, 3.0, -2.0, 1.0};
 	const QList<double> angleValues = {170.0, -170.0, -150.0, -120.0, -100.0, -90.0, -80.0};
