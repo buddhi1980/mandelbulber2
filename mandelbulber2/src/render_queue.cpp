@@ -127,6 +127,10 @@ void cRenderQueue::slotRenderQueue()
 	}
 	image->BlockImage();
 
+	// From here the application waits for the queue before it quits, also between the end of
+	// a render and the end of saving of its image and settings.
+	const cRenderJob::cRunningQueue runningQueue;
+
 	int queueFinished = 0;
 
 	WriteLog("cRenderQueue::slotRenderQueue()", 2);

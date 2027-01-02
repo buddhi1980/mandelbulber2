@@ -36,6 +36,7 @@
 
 #include <algorithm>
 
+#include <QThread>
 #include <QWidget>
 
 #include "ao_modes.h"
@@ -115,7 +116,8 @@ cRenderJob::cRenderJob(const std::shared_ptr<cParameterContainer> _params,
 	// qDebug() << "Id" << id;
 }
 int cRenderJob::id = 0;
-int cRenderJob::runningJobs = 0;
+std::atomic<int> cRenderJob::runningJobs(0);
+std::atomic<int> cRenderJob::runningQueues(0);
 bool cRenderJob::busyOpenCl = false;
 
 cRenderJob::~cRenderJob()
@@ -390,6 +392,7 @@ bool cRenderJob::Execute()
 	image->BlockImage();
 
 	runningJobs++;
+	waitingForStart.reset(); // now it counts as a render
 
 	bool result = false;
 
@@ -1237,6 +1240,16 @@ void cRenderJob::ReduceDetail() const
 	{
 		renderData->reduceDetail = 1.0;
 	}
+}
+
+void cRenderJob::StartInThread(QThread *thread)
+{
+	CountAsWaiting();
+	thread->start();
+
+	// When the thread runs, the job belongs to it and may be deleted already. When the thread could
+	// not be started, the render never starts, so nothing has to wait for it.
+	if (!thread->isRunning() && !thread->isFinished()) waitingForStart.reset();
 }
 
 void cRenderJob::slotExecute()

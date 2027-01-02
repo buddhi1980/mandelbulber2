@@ -742,7 +742,7 @@ void cInterface::StartRender(bool noUndo)
 	QObject::connect(thread, SIGNAL(finished()), thread, SLOT(deleteLater()));
 
 	thread->setObjectName("RenderJob");
-	thread->start();
+	renderJob->StartInThread(thread);
 
 	mainWindow->manipulations->DecreaseNumberOfStartedRenders();
 }
