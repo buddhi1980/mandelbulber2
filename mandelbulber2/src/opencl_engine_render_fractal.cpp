@@ -979,6 +979,38 @@ QMap<QString, int> cOpenClEngineRenderFractal::SetParametersAndDataForTextures(
 	return textureIndexes;
 }
 
+// Every thread of the GPU has its own stack of rays (rayStack in ray_recursion.cl) with one entry
+// per reflection. The driver reserves this memory for all threads at once and keeps it until the
+// program ends. With 1000 reflections it would be about 43 GB on a card with 10752 cores.
+void cOpenClEngineRenderFractal::LimitReflections(sParamRender *paramRender, bool quiet)
+{
+	const int maxStackSize = 32 * 1024; // bytes for each thread
+	const int stackEntrySize = 352;			// size of sRayStack with reflections and refractions
+	const int maxReflections = maxStackSize / stackEntrySize - 3; // REFLECTIONS_MAX + 2 entries
+
+	if (paramRender->reflectionsMax <= maxReflections)
+	{
+		lastTooManyReflections = 0;
+		return;
+	}
+
+	const QString message = QObject::tr(
+		"OpenCL can calculate at most %1 reflections, but the maximum number of reflections "
+		"is set to %2. The image is rendered with %1 reflections. To use more of them, "
+		"render the image without OpenCL.")
+														.arg(maxReflections)
+														.arg(paramRender->reflectionsMax);
+	WriteLog(message, 1);
+
+	// only once for all frames of an animation
+	if (!quiet && lastTooManyReflections != paramRender->reflectionsMax)
+	{
+		lastTooManyReflections = paramRender->reflectionsMax;
+		EmitErrorMessage(message, cErrorMessage::warningMessage, nullptr);
+	}
+	paramRender->reflectionsMax = maxReflections;
+}
+
 void cOpenClEngineRenderFractal::SetParametersAndDataForMaterials(
 	const QMap<QString, int> &textureIndexes, sRenderData *renderData, sParamRender *paramRender)
 {
@@ -1062,6 +1094,7 @@ void cOpenClEngineRenderFractal::SetParametersAndDataForMaterials(
 	if (((anyMaterialIsReflective || anyMaterialIsRefractive) && paramRender->raytracedReflections)
 			|| paramRender->DOFMonteCarloGlobalIllumination)
 	{
+		LimitReflections(paramRender, renderData->configuration.UseIgnoreErrors());
 		definesCollector += " -DREFLECTIONS_MAX=" + QString::number(paramRender->reflectionsMax + 1);
 	}
 	else
