@@ -403,6 +403,9 @@ void cCommandLineInterface::ReadCLI()
 	else if (cliData.host != "")
 	{
 		handleClient();
+		// the client is configured here completely, so the options for its GPUs cannot wait
+		if (cliData.gpu) handleGpu();
+		if (cliData.gpuAll) handleGpuAll();
 		return;
 	}
 
