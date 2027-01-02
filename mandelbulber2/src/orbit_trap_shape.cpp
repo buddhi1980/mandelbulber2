@@ -107,7 +107,7 @@ double OrbitTrapShapeDistance(CVector4 z4, const sCommonParams *par)
 			double dx_z = max(fabs(fabs(delta.y) - size), fabs(delta.x) - size);
 			double deltaRectYZ = min(dy_x, dz_x);
 			double distYZ = CVector2<double>(deltaRectYZ, fabs(fabs(delta.x) - size)).Length();
-			double distXZ = CVector2<double>(dx_z, fabs(fabs(z.z) - size)).Length();
+			double distXZ = CVector2<double>(dx_z, fabs(fabs(delta.z) - size)).Length();
 
 			dist = min(distYZ, distXZ);
 			break;

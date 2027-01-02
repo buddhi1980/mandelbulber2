@@ -1671,6 +1671,40 @@ void InitMaterialParams(int materialId, std::shared_ptr<cParameterContainer> par
 	par->addParam(cMaterial::Name("inside_coloring", materialId), false, morphLinear, paramStandard);
 	par->addParam(
 		cMaterial::Name("iridescence_enabled", materialId), false, morphLinear, paramStandard);
+	// orbit trap lights of the material, used instead of the common ones
+	par->addParam(
+		cMaterial::Name("fake_lights_enabled", materialId), false, morphLinear, paramStandard);
+	par->addParam(
+		cMaterial::Name("fake_lights_color_2_enabled", materialId), false, morphLinear, paramStandard);
+	par->addParam(
+		cMaterial::Name("fake_lights_color_3_enabled", materialId), false, morphLinear, paramStandard);
+	par->addParam(
+		cMaterial::Name("fake_lights_relative_center", materialId), false, morphLinear, paramStandard);
+	par->addParam(cMaterial::Name("fake_lights_intensity", materialId), 1.0, 0.0, 1e15, morphLinear,
+		paramStandard);
+	par->addParam(cMaterial::Name("fake_lights_thickness", materialId), 1.0, 1e-6, 1e15, morphLinear,
+		paramStandard);
+	par->addParam(cMaterial::Name("fake_lights_orbit_trap", materialId), CVector3(2.0, 0.0, 0.0),
+		morphLinear, paramStandard);
+	par->addParam(
+		cMaterial::Name("fake_lights_min_iter", materialId), 1, 0, 250, morphLinear, paramStandard);
+	par->addParam(
+		cMaterial::Name("fake_lights_max_iter", materialId), 2, 0, 250, morphLinear, paramStandard);
+	par->addParam(cMaterial::Name("fake_lights_color", materialId), sRGB(65535, 65535, 65535),
+		morphLinear, paramStandard);
+	par->addParam(cMaterial::Name("fake_lights_color_2", materialId), sRGB(65535, 65535, 65535),
+		morphLinear, paramStandard);
+	par->addParam(cMaterial::Name("fake_lights_color_3", materialId), sRGB(65535, 65535, 65535),
+		morphLinear, paramStandard);
+	par->addParam(cMaterial::Name("fake_lights_orbit_trap_shape", materialId), 0, morphNone,
+		paramStandard, QStringList({"point", "line", "circle", "square", "sphere", "cube"}));
+	par->addParam(cMaterial::Name("fake_lights_orbit_rotation", materialId), CVector3(0.0, 0.0, 0.0),
+		morphAkimaAngle, paramStandard);
+	par->addParam(cMaterial::Name("fake_lights_orbit_trap_size", materialId), 1.0, 0.0, 1e15,
+		morphAkima, paramStandard);
+	par->addParam(cMaterial::Name("fake_lights_orbit_trap_line_length", materialId), 0.0, 0.0, 1e15,
+		morphAkima, paramStandard);
+
 	par->addParam(cMaterial::Name("iridescence_intensity", materialId), 1.0, 1e-10, 1e15, morphAkima,
 		paramStandard);
 	par->addParam(cMaterial::Name("iridescence_subsurface_thickness", materialId), 1.0, 1e-10, 1e15,

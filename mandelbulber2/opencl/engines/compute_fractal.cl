@@ -163,30 +163,47 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 	float4 lastZ = 0.0f;
 	float4 lastLastZ = 0.0f;
 
-#ifdef FAKE_LIGHTS
+#ifdef ORBIT_TRAP_LIGHTS
 	// orbit trap lights initialization
-	int fakeLightsMinIter = consts->params.common.fakeLightsMinIter;
-	int fakeLightsMaxIter = consts->params.common.fakeLightsMaxIter;
+	int trapMinIter = consts->params.common.fakeLightsMinIter;
+	int trapMaxIter = consts->params.common.fakeLightsMaxIter;
+	bool trapColor2Enabled = consts->params.common.fakeLightsColor2Enabled;
+	bool trapColor3Enabled = consts->params.common.fakeLightsColor3Enabled;
+
+#ifdef FAKE_LIGHTS_PER_MATERIAL
+	// the material is given only when its own orbit trap lights are calculated
+	bool materialTrap = (mode == calcModeOrbitTrap && material != NULL);
+	if (materialTrap)
+	{
+		trapMinIter = material->fakeLights.minIter;
+		trapMaxIter = material->fakeLights.maxIter;
+		trapColor2Enabled = material->fakeLights.color2Enabled;
+		trapColor3Enabled = material->fakeLights.color3Enabled;
+	}
+#endif
+
+	int fakeLightsMinIter = trapMinIter;
+	int fakeLightsMaxIter = trapMaxIter;
 
 	if (mode == calcModeOrbitTrap)
 	{
 		if (calcParam->orbitTrapIndex == 0)
 		{
-			if (consts->params.common.fakeLightsColor2Enabled) fakeLightsMaxIter = fakeLightsMinIter;
+			if (trapColor2Enabled) fakeLightsMaxIter = fakeLightsMinIter;
 		}
 		else if (calcParam->orbitTrapIndex == 1)
 		{
-			fakeLightsMinIter = consts->params.common.fakeLightsMinIter + 1;
-			fakeLightsMaxIter = max(fakeLightsMinIter, consts->params.common.fakeLightsMaxIter);
-			if (consts->params.common.fakeLightsColor3Enabled) fakeLightsMaxIter = fakeLightsMinIter;
+			fakeLightsMinIter = trapMinIter + 1;
+			fakeLightsMaxIter = max(fakeLightsMinIter, trapMaxIter);
+			if (trapColor3Enabled) fakeLightsMaxIter = fakeLightsMinIter;
 		}
 		else if (calcParam->orbitTrapIndex == 2)
 		{
-			fakeLightsMinIter = consts->params.common.fakeLightsMinIter + 2;
-			fakeLightsMaxIter = max(fakeLightsMinIter, consts->params.common.fakeLightsMaxIter);
+			fakeLightsMinIter = trapMinIter + 2;
+			fakeLightsMaxIter = max(fakeLightsMinIter, trapMaxIter);
 		}
 	}
-#endif // FAKE_LIGHTS
+#endif // ORBIT_TRAP_LIGHTS
 
 	// loop
 	for (i = 0; i < maxN; i++)
@@ -431,12 +448,31 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 					// if (aux.r > 1e15f) break; // old
 				}
 			}
-#ifdef FAKE_LIGHTS
+#ifdef ORBIT_TRAP_LIGHTS
 			else if (mode == calcModeOrbitTrap)
 			{
-				float distance = (consts->params.common.fakeLightsRelativeCenter)
-													 ? OrbitTrapShapeDistance(z - aux.const_c, consts)
-													 : OrbitTrapShapeDistance(z, consts);
+				float distance = 1e10f;
+#ifdef FAKE_LIGHTS_PER_MATERIAL
+				if (materialTrap)
+				{
+					float4 trapZ = (material->fakeLights.relativeCenter) ? z - aux.const_c : z;
+					distance = OrbitTrapShapeDistance(trapZ, material->fakeLights.shape,
+						material->fakeLights.orbitTrap, material->fakeLights.mRotRotation,
+						material->fakeLights.size, material->fakeLights.lineLength,
+						material->fakeLights.thickness);
+				}
+				else
+#endif
+				{
+#ifdef FAKE_LIGHTS
+					float4 trapZ = (consts->params.common.fakeLightsRelativeCenter) ? z - aux.const_c : z;
+					distance = OrbitTrapShapeDistance(trapZ, FAKE_LIGHTS_SHAPE,
+						consts->params.common.fakeLightsOrbitTrap, consts->params.common.mRotFakeLightsRotation,
+						consts->params.common.fakeLightsOrbitTrapSize,
+						consts->params.common.fakeLightsOrbitTrapLineLength,
+						consts->params.common.fakeLightsThickness);
+#endif
+				}
 
 				if (i >= fakeLightsMinIter && i <= fakeLightsMaxIter)
 					orbitTrapTotal += (1.0f / (distance * distance));
@@ -446,7 +482,7 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 					break;
 				}
 			}
-#endif // FAKE_LIGHTS
+#endif // ORBIT_TRAP_LIGHTS
 #ifdef FRACTALIZE_TEXTURE
 			else if (mode == calcModeCubeOrbitTrap)
 			{

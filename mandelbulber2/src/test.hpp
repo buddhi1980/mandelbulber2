@@ -88,6 +88,8 @@ private slots:
 	void testFlightWrapper() const;
 	void testMorphSplineEnds() const;
 	void testKeyframeWrapper() const;
+	void materialOrbitTrapLights() const;
+	void orbitTrapCube() const;
 	void settingsAuthorText() const;
 	void migrateUnusedFormulaSlots() const;
 	void settingsFramesColumns() const;

@@ -42,12 +42,50 @@
 
 #include "color_gradient.h"
 #include "color_structures.hpp"
+#include "common_params.hpp"
 #include "fractal_coloring.hpp"
 #include "texture.hpp"
 #include "texture_enums.hpp"
 
 // forward declarations
 class cParameterContainer;
+
+// orbit trap lights of a material (names as in sCommonParams)
+struct sMaterialFakeLights
+{
+	bool enabled = false; // use these lights instead of the common ones
+	bool relativeCenter = false;
+	bool color2Enabled = false;
+	bool color3Enabled = false;
+	int minIter = 1;
+	int maxIter = 2;
+	params::enumFakeLightsShape shape = params::fakeLightsShapePoint;
+	double intensity = 1.0;
+	double size = 1.0;
+	double lineLength = 0.0;
+	double thickness = 1.0;
+	CVector3 orbitTrap;
+	CRotationMatrix mRotRotation;
+	sRGBFloat color;
+	sRGBFloat color2;
+	sRGBFloat color3;
+
+	// replaces the orbit trap of the common parameters
+	void ApplyTo(sCommonParams *common) const
+	{
+		common->fakeLightsRelativeCenter = relativeCenter;
+		common->fakeLightsColor2Enabled = color2Enabled;
+		common->fakeLightsColor3Enabled = color3Enabled;
+		common->fakeLightsMinIter = minIter;
+		common->fakeLightsMaxIter = maxIter;
+		common->fakeLightsOrbitTrapShape = shape;
+		common->fakeLightsOrbitTrapSize = size;
+		common->fakeLightsOrbitTrapLineLength = lineLength;
+		common->fakeLightsThickness = thickness;
+		common->fakeLightsOrbitTrap = orbitTrap;
+		common->mRotFakeLightsRotation = mRotRotation;
+	}
+};
 
 class cMaterial
 {
@@ -193,6 +231,7 @@ public:
 	bool transparencyGradientEnable;
 
 	sFractalColoring fractalColoring;
+	sMaterialFakeLights fakeLights;
 };
 
 void CreateMaterialsVector(const std::shared_ptr<cParameterContainer> params,

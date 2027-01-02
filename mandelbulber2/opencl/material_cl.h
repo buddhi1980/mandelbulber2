@@ -45,9 +45,32 @@
 
 #endif /* not OPENCL_KERNEL_CODE */
 
+// orbit trap lights of a material
+typedef struct
+{
+	matrix33 mRotRotation;
+	cl_float3 orbitTrap;
+	cl_float3 color;
+	cl_float3 color2;
+	cl_float3 color3;
+	cl_float intensity;
+	cl_float size;
+	cl_float lineLength;
+	cl_float thickness;
+	cl_int enabled;
+	cl_int relativeCenter;
+	cl_int color2Enabled;
+	cl_int color3Enabled;
+	cl_int minIter;
+	cl_int maxIter;
+	cl_int shape;
+	cl_int padding;
+} sMaterialFakeLightsCl;
+
 typedef struct
 {
 	sFractalColoringCl fractalColoring;
+	sMaterialFakeLightsCl fakeLights;
 	
 	matrix33 rotMatrixTexture;
 	matrix33 rotMatrixPerlinNoise;
@@ -166,7 +189,6 @@ typedef struct
 	cl_int transparencyGradientEnable;
 	
 	enumTextureMappingCl textureMappingType;
-
 
 } sMaterialCl;
 
@@ -292,6 +314,24 @@ sMaterialCl clCopySMaterialCl(const cMaterial &source)
 	target.roughnessTextureIndex = 0;
 
 	target.fractalColoring = clCopySFractalColoringCl(source.fractalColoring);
+
+	target.fakeLights.mRotRotation = toClMatrix33(source.fakeLights.mRotRotation);
+	target.fakeLights.orbitTrap = toClFloat3(source.fakeLights.orbitTrap);
+	target.fakeLights.color = toClFloat3(source.fakeLights.color);
+	target.fakeLights.color2 = toClFloat3(source.fakeLights.color2);
+	target.fakeLights.color3 = toClFloat3(source.fakeLights.color3);
+	target.fakeLights.intensity = source.fakeLights.intensity;
+	target.fakeLights.size = source.fakeLights.size;
+	target.fakeLights.lineLength = source.fakeLights.lineLength;
+	target.fakeLights.thickness = source.fakeLights.thickness;
+	target.fakeLights.enabled = source.fakeLights.enabled;
+	target.fakeLights.relativeCenter = source.fakeLights.relativeCenter;
+	target.fakeLights.color2Enabled = source.fakeLights.color2Enabled;
+	target.fakeLights.color3Enabled = source.fakeLights.color3Enabled;
+	target.fakeLights.minIter = source.fakeLights.minIter;
+	target.fakeLights.maxIter = source.fakeLights.maxIter;
+	target.fakeLights.shape = source.fakeLights.shape;
+	target.fakeLights.padding = 0;
 
 	return target;
 }

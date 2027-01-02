@@ -34,6 +34,7 @@
 #include "compute_fractal.hpp"
 #include "fractparams.hpp"
 #include "hybrid_fractal_sequences.h"
+#include "material.h"
 #include "object_data.hpp"
 #include "render_data.hpp"
 #include "render_worker.hpp"
@@ -45,9 +46,33 @@ sRGBAFloat cRenderWorker::FakeLights(
 	Q_UNUSED(surfaceColor);
 	sRGBAFloat fakeLights(0.0, 0.0, 0.0, 0.0);
 
+	// a material can have its own orbit trap lights, they are used instead of the common ones
+	const sMaterialFakeLights *ownLights =
+		(input.material && input.material->fakeLights.enabled) ? &input.material->fakeLights : nullptr;
+	*fakeSpec = sRGBAFloat();
+	if (!ownLights && !params->fakeLightsEnabled) return fakeLights;
+
+	sCommonParams common = params->common;
+	if (ownLights) ownLights->ApplyTo(&common);
+	const double intensity = ownLights ? ownLights->intensity : params->fakeLightsIntensity;
+	const sRGBFloat colors[3] = {ownLights ? ownLights->color : params->fakeLightsColor,
+		ownLights ? ownLights->color2 : params->fakeLightsColor2,
+		ownLights ? ownLights->color3 : params->fakeLightsColor3};
+
+	// own lights of a material follow only the fractal which was hit
+	int firstSequence = 0;
+	int lastSequence = data->hybridFractalSequences.GetNumberOfSequences() - 1;
+	if (ownLights)
+	{
+		// a primitive has no orbit
+		if (input.seqIndex < 0 || input.seqIndex > lastSequence) return fakeLights;
+		firstSequence = input.seqIndex;
+		lastSequence = input.seqIndex;
+	}
+
 	int fakeLightMaxLoop = 1;
-	if (params->common.fakeLightsColor2Enabled) fakeLightMaxLoop = 2;
-	if (params->common.fakeLightsColor3Enabled) fakeLightMaxLoop = 3;
+	if (common.fakeLightsColor2Enabled) fakeLightMaxLoop = 2;
+	if (common.fakeLightsColor3Enabled) fakeLightMaxLoop = 3;
 
 	// The orbit trap is evaluated in the object local space (the space in which the
 	// distance calculation iterates the fractal orbit). Passing the world space point
@@ -77,19 +102,18 @@ sRGBAFloat cRenderWorker::FakeLights(
 	{
 		sRGBAFloat fakeLightAccum(0.0, 0.0, 0.0, 0.0);
 
-		for (int s = 0; s < data->hybridFractalSequences.GetNumberOfSequences(); s++)
+		for (int s = firstSequence; s <= lastSequence; s++)
 		{
 			const auto *seq = data->hybridFractalSequences.GetSequence(s);
 			if (!seq) continue;
 
-			sFractalIn fractIn(
-				lightPoint, params->minN, -1, 1, fakeLightLoop, &params->common, -1, false);
+			sFractalIn fractIn(lightPoint, params->minN, -1, 1, fakeLightLoop, &common, -1, false);
 			sFractalOut fractOut;
 			Compute<fractal::calcModeOrbitTrap>(seq, fractIn, &fractOut);
 			double rr = fractOut.orbitTrapR;
 			double r = 1.0 / (rr + 1e-30);
 
-			double fakeLight = params->fakeLightsIntensity / r;
+			double fakeLight = intensity / r;
 
 			CVector3 deltaX(delta, 0.0, 0.0);
 			CVector3 deltaY(0.0, delta, 0.0);
@@ -124,21 +148,25 @@ sRGBAFloat cRenderWorker::FakeLights(
 			float fakeLight2 = fakeLight * shadingNormal.Dot(fakeLightNormal);
 			if (fakeLight2 < 0) fakeLight2 = 0;
 
-			sRGBFloat color;
-			switch (fakeLightLoop)
-			{
-				case 0: color = params->fakeLightsColor; break;
-				case 1: color = params->fakeLightsColor2; break;
-				case 2: color = params->fakeLightsColor3; break;
-				default: color = params->fakeLightsColor; break;
-			}
+			const sRGBFloat &color = colors[fakeLightLoop];
 
 			fakeLightAccum.R += fakeLight2 * color.R;
 			fakeLightAccum.G += fakeLight2 * color.G;
 			fakeLightAccum.B += fakeLight2 * color.B;
 		}
 
-		fakeLights = fakeLightAccum;
+		// The colors of a material are added like in OpenCL. For the common lights only the last color
+		// is used, this is kept to not change existing settings.
+		if (ownLights)
+		{
+			fakeLights.R += fakeLightAccum.R;
+			fakeLights.G += fakeLightAccum.G;
+			fakeLights.B += fakeLightAccum.B;
+		}
+		else
+		{
+			fakeLights = fakeLightAccum;
+		}
 
 		//		sRGBAfloat fakeSpecular =
 		//			SpecularHighlightCombined(input, fakeLightNormal, surfaceColor,

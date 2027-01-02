@@ -147,7 +147,7 @@ sRGBAFloat cRenderWorker::ObjectShader(const sShaderInputData &_input, sRGBAFloa
 	// fake orbit trap lights
 	sRGBAFloat fakeLights(0.0, 0.0, 0.0, 0.0);
 	sRGBAFloat fakeLightsSpecular(0.0, 0.0, 0.0, 0.0);
-	if (params->fakeLightsEnabled)
+	if (params->fakeLightsEnabled || mat->fakeLights.enabled)
 	{
 		fakeLights = FakeLights(input, colour, &fakeLightsSpecular);
 	}
