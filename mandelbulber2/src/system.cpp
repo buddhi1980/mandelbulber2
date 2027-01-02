@@ -416,7 +416,8 @@ bool CreateFolder(const QString &qName)
 	}
 	else
 	{
-		if (QDir().mkdir(qName))
+		// another program on this computer can create the same folder at this moment
+		if (QDir().mkdir(qName) || QDir(qName).exists())
 		{
 			WriteLogString("Directory created", qName, 2);
 			return true;
