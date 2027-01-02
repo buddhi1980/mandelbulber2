@@ -113,6 +113,13 @@ Two root locations are resolved at startup (`InitSystem`, `src/system.cpp` ~L80-
 - Other Help entries: About Mandelbulber (credits), News (reads `NEWS` file from docDir), Hot
   Keys (HTML cheat-sheet dialog generated in `slotMenuAboutHotKeys`, listing Ctrl+O/S, Alt+O/S,
   Ctrl+I and the navigation keys), About third-party libs.
+- All Help dialogs are plain `QMessageBox::about/aboutQt/warning` calls. `main()` sets
+  `Qt::AA_DontUseNativeDialogs` globally: the KDE plasma-integration platform theme
+  (<= 6.7.4, fixed upstream in 6.7.5) provides a native QMessageBox backend that Qt 6.11
+  double-hides when the box is closed with the window-manager X button, crashing in
+  `QDialogPrivate::setNativeDialogVisible` (use-after-free; KDE bug 523039, QTBUG-148568).
+  Keeping message boxes in-process also matches the rest of the app, which already requests
+  `DontUseNativeDialog` on its file and color dialogs.
 
 ## Tooltips conventions and `tooltips_images`
 
@@ -143,7 +150,7 @@ animation**, **Add to / Remove from keyframe animation**, **Edit script** (`qt/s
 | --- | --- | --- |
 | `MyGroupBox` (`qt/my_group_box.*`) | checkable group box | toggle **enables/hides the whole feature group**: `slotToggled` shows/hides direct children; context menu adds Reset-all-to-default / Save-from-this-groupbox / Load-to-this-groupbox / Randomize; its checked state binds to a parameter (name prefix `groupCheck_`) |
 | `MyDoubleSpinBox` / `MySpinBox` | numeric inputs | on focus they pop up `cFrameSliderPopup` (`qt/frame_slider_popup.*`): a floating slider (logarithmic options, precision levels `precisionSuperFine..Coarse`, fine/coarse buttons) - `spinboxd*` names get a dial instead of a slider; wheel edits value; context menu from the wrapper |
-| `MyLineEdit` (`logedit_*`) | free text / logarithmic values | accepts expressions; `logslidervect3_*`/`logvect3_*` triples bind to vector sliders |
+| `MyLineEdit` (`logedit_*`, `vect3_*`) | free text / logarithmic values | accepts expressions; `logslidervect3_*`/`logvect3_*` triples bind to vector sliders; on focus also pops up `cFrameSliderPopup` (any non-`text` object-name type) with **x2 / ÷2 / 0 / -1 / int / reset** buttons - each one changes the text and commits it like a real Enter press: `commitValue()` emits `returnPressed()` **and** `editingFinished()` (issue #1170 - `setText()` clears the `modified` flag, so without the explicit `editingFinished()` the new value would never reach the parameter-connected slots) |
 | `MyComboBox`, `MyCheckBox` | combo/checkbox | same wrapper context menu and parameter binding |
 | `cButtonSave/Load/Reset/RandomSettingsFromWidget` (`qt/buton_*.*`) | small per-group buttons | save/load/reset/randomize **only the parameters of the parent widget**; tooltip generated in `showEvent` from the parent object name |
 | `cPushButtonAnimSound` (`qt/pushbutton_anim_sound.*`) | sound assignment button | opens the audio selector for `animsound_*` parameters; text becomes bold while animate-by-sound is enabled for that parameter |

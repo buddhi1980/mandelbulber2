@@ -1,0 +1,44 @@
+# Mandelbulber settings file
+# version 2.35
+# only modified parameters
+[main_parameters]
+ambient_occlusion 1,2;
+ambient_occlusion_enabled true;
+ambient_occlusion_mode 1;
+antialiasing_enabled true;
+background_3_colors_enable false;
+background_color_1 2a00 3500 4300;
+background_color_2 0b00 0f00 1500;
+camera 1,64640167487695 -3,14280334975389 1,76880182713849;
+camera_distance_to_target 3,34983076557049;
+camera_rotation 26,565051177078 -26,0063309471487 0;
+camera_top -0,19608994966038 0,39217989932076 0,898745602610076;
+detail_level 4;
+flight_last_to_render 0;
+fov 30;
+glow_enabled false;
+hdr true;
+image_height 800;
+image_width 800;
+keyframe_last_to_render 0;
+light1_intensity 2,4;
+light1_is_defined true;
+light1_rotation -40 40 0;
+light2_cast_shadows false;
+light2_color 9f00 c400 ff00;
+light2_enabled true;
+light2_intensity 0,8;
+light2_is_defined true;
+light2_relative_position true;
+light2_rotation 115 15 0;
+light2_type directional;
+mat1_coloring_speed 0,3;
+mat1_is_defined true;
+mat1_metallic false;
+mat1_specular 0,6;
+mat1_specular_width 0,25;
+mat1_surface_color_gradient 0 7a3310 1800 c8742c 3600 e6b260 5000 f4ead2 6800 5fa3ad 8400 1f5870 9600 7a3310;
+node_0001_definition tilted_hopf_cubic 1,1,1,0,1;
+target 0,3 -0,45 0,3;
+[fractal_1]
+formula 328;

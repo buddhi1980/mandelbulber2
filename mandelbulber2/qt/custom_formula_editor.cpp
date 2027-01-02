@@ -39,6 +39,9 @@
 #include <QComboBox>
 #include <QDebug>
 #include <QFileDialog>
+#include <QResizeEvent>
+#include <QScrollArea>
+#include <QScrollBar>
 #include <QTextStream>
 #include <QVector>
 
@@ -118,12 +121,57 @@ void cCustomFormulaEditor::slotNewFormula()
 
 void cCustomFormulaEditor::slotTextChanged()
 {
-	// ui->textEdit_formula_code->setMinimumHeight(
-	//	ui->textEdit_formula_code->document()->size().height());
-	QWidget *parentWidget = qobject_cast<QWidget *>(parent()->parent()->parent()->parent());
-	int minimumHeight = parentWidget->height() * 3 / 4;
-	if (minimumHeight < 400) minimumHeight = 400;
-	ui->textEdit_formula_code->setMinimumHeight(minimumHeight);
+	AdjustEditorHeight();
+}
+
+void cCustomFormulaEditor::resizeEvent(QResizeEvent *event)
+{
+	QWidget::resizeEvent(event);
+	AdjustEditorHeight();
+}
+
+bool cCustomFormulaEditor::eventFilter(QObject *object, QEvent *event)
+{
+	// a change of the visible height doesn't resize this widget when it is longer than the area
+	if (event->type() == QEvent::Resize && object == visibleArea)
+	{
+		const auto *resize = static_cast<QResizeEvent *>(event);
+		if (resize->size().height() != resize->oldSize().height()) AdjustEditorHeight();
+	}
+	return QWidget::eventFilter(object, event);
+}
+
+void cCustomFormulaEditor::AdjustEditorHeight()
+{
+	// The height of the editor follows the length of the code, up to 3/4 of the visible area. Widgets
+	// inside of the scroll area can't be used as a limit, because they grow together with the editor.
+	int visibleHeight = 0;
+	for (const QWidget *widget = parentWidget(); widget; widget = widget->parentWidget())
+	{
+		if (const auto *scrollArea = qobject_cast<const QScrollArea *>(widget))
+		{
+			if (visibleArea != scrollArea->viewport())
+			{
+				if (visibleArea) visibleArea->removeEventFilter(this);
+				visibleArea = scrollArea->viewport();
+				visibleArea->installEventFilter(this);
+			}
+			visibleHeight = visibleArea->height();
+			break;
+		}
+	}
+	const int maximumHeight = qMax(visibleHeight * 3 / 4, 400);
+
+	const cMyTextEdit *editor = ui->textEdit_formula_code;
+	const int lineHeight = editor->fontMetrics().lineSpacing();
+	const int minimumNumberOfLines = 10;
+	const int codeHeight =
+		qMax(int(editor->document()->size().height()), lineHeight * minimumNumberOfLines);
+	// space for the frame, the horizontal scroll bar and one more line
+	const int additionalHeight =
+		2 * editor->frameWidth() + editor->horizontalScrollBar()->sizeHint().height() + lineHeight;
+
+	ui->textEdit_formula_code->setFixedHeight(qMin(codeHeight + additionalHeight, maximumHeight));
 }
 
 void cCustomFormulaEditor::slotLoadBuiltIn()

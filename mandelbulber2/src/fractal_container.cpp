@@ -36,6 +36,8 @@
 
 #include <QDebug>
 
+#include "initparameters.hpp"
+
 std::shared_ptr<cFractalContainer> gParFractal;
 
 cFractalContainer::cFractalContainer()
@@ -75,6 +77,13 @@ void cFractalContainer::ResetDataFrom(const cFractalContainer &other)
 	fractals.resize(other.size());
 	for (int i = 0; i < (int)other.size(); i++)
 	{
+		// When the record is larger than the live container (files with more than the
+		// historical 9 fractal slots), std::vector::resize leaves null shared_ptrs at the
+		// new positions; allocate them first, otherwise the copy below is undefined.
+		if (!fractals[i])
+		{
+			fractals[i] = std::make_shared<cParameterContainer>();
+		}
 		*fractals[i] = *other.fractals[i];
 	}
 }
@@ -147,6 +156,13 @@ void cFractalContainer::resize(int newSize)
 	for (int i = oldSize; i < newSize; i++)
 	{
 		fractals[i].reset(new cParameterContainer());
+		// A newly added fractal slot must be a fully valid parameter set, exactly like the
+		// ones initialized at startup. Settings files may contain more than the historical
+		// 9 [fractal_N] sections; the loader grows the container through ensureCapacity(),
+		// and without this initialization every parameter of section 10+ was rejected as
+		// "Unknown parameter", aborting the whole file load.
+		fractals[i]->SetContainerName(QString("fractal") + QString::number(i));
+		InitFractalParams(fractals[i]);
 	}
 }
 

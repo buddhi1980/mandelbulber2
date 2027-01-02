@@ -62,7 +62,7 @@ double CameraPathVerticalFov(double fovDegrees, params::enumPerspectiveType pers
 
 std::vector<sCameraPathFrame> CalculateCameraPath(std::shared_ptr<cKeyframes> keyframes,
 	std::shared_ptr<const cParameterContainer> params,
-	std::shared_ptr<const cFractalContainer> fractal)
+	std::shared_ptr<const cFractalContainer> fractal, int firstFrame, int lastFrame)
 {
 	std::vector<sCameraPathFrame> cameraPath;
 
@@ -74,10 +74,14 @@ std::vector<sCameraPathFrame> CalculateCameraPath(std::shared_ptr<cKeyframes> ke
 	keyframes->UpdateFramesIndexesTable();
 	keyframes->ClearMorphCache();
 
+	// clamp the requested range to the actual animation length; lastFrame < 0 means
+	// "up to the end" so the GUI default call exports every frame
 	const int numberOfFrames = keyframes->GetTotalNumberOfFrames();
-	cameraPath.reserve(numberOfFrames);
+	const int first = qBound(0, firstFrame, numberOfFrames);
+	const int last = lastFrame < 0 ? numberOfFrames : qBound(first, lastFrame, numberOfFrames);
+	cameraPath.reserve(last - first);
 
-	for (int frameIndex = 0; frameIndex < numberOfFrames; frameIndex++)
+	for (int frameIndex = first; frameIndex < last; frameIndex++)
 	{
 		// the same steps as in cKeyframeAnimation::RenderKeyframes()
 		tempPar->Set("frame_no", frameIndex);
