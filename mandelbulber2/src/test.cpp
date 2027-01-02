@@ -1391,6 +1391,46 @@ void Test::regressionScenes() const
 	}
 }
 
+void Test::regressionShapeComparison() const
+{
+	// tiny shapes may flicker, but a changed outline of a bigger shape has to be found
+	const auto shape = [](int width, int height)
+	{
+		QImage image(160, 120, QImage::Format_RGBA8888);
+		image.fill(Qt::transparent);
+		for (int y = 0; y < height; y++)
+			for (int x = 0; x < width; x++)
+				image.setPixelColor(40 + x, 30 + y, Qt::white);
+		return image;
+	};
+	const auto shapeFails = [&shape](const QSize &before, const QSize &repeat, const QSize &after)
+	{
+		const QImage beforeImage = shape(before.width(), before.height());
+		const sImageLimits limits = imageComparison::Limits(
+			imageComparison::Measure(beforeImage, shape(repeat.width(), repeat.height())));
+		const QStringList failures = imageComparison::Failures(
+			imageComparison::Measure(beforeImage, shape(after.width(), after.height())), limits);
+		return !failures.filter("shapeIoU").isEmpty();
+	};
+	QVERIFY(!shapeFails(QSize(7, 2), QSize(7, 2), QSize(2, 1))); // 14 and 2 pixels
+	QVERIFY(!shapeFails(QSize(60, 50), QSize(60, 50), QSize(60, 50)));
+	QVERIFY(shapeFails(QSize(60, 50), QSize(60, 50), QSize(60, 47)));
+	QVERIFY(shapeFails(QSize(10, 10), QSize(10, 10), QSize(9, 9)));
+	QVERIFY(shapeFails(QSize(7, 2), QSize(7, 2), QSize(0, 0))); // the shape is gone
+
+	// noise in the repeated render must not make the limit stricter
+	QVERIFY(!shapeFails(QSize(10, 10), QSize(9, 9), QSize(8, 9)));
+	QVERIFY(!shapeFails(QSize(7, 7), QSize(6, 7), QSize(5, 6)));
+
+	// an empty render information file makes every scene look new; that is not a passed comparison
+	const QDir folder(testFolder() + QDir::separator() + "empty-regression");
+	QVERIFY(QDir().mkpath(folder.path()));
+	QFile info(folder.filePath("render-info.txt"));
+	QVERIFY(info.open(QIODevice::WriteOnly));
+	info.close();
+	QVERIFY(cRegressionTest::Compare(folder.path(), folder.path(), folder.filePath("result")) != 0);
+}
+
 void Test::netRenderCacheCleanup() const
 {
 	// NetRender cache files not used for more than one hour are deleted (issue #766)

@@ -620,7 +620,11 @@ int cRegressionTest::Compare(
 	QString addedText = added > 0 ? QString(", %1 new and not compared").arg(added) : QString();
 	if (brokenInBoth > 0)
 		addedText += QString(", %1 not a valid render in either build").arg(brokenInBoth);
-	if (failed == 0)
+	// for example an empty render information file, which makes every scene look new
+	const bool nothingCompared = compared == 0;
+	if (nothingCompared)
+		report += QString("\nRESULT: FAIL (no scene was compared%1)\n").arg(addedText);
+	else if (failed == 0)
 		report += QString("\nRESULT: PASS (%1 of %1 scenes%2)\n").arg(compared).arg(addedText);
 	else
 		report += QString("\nRESULT: FAIL (%1 of %2 scenes failed%3)\n")
@@ -631,5 +635,5 @@ int cRegressionTest::Compare(
 	WriteTextFile(QDir(outputFolder).filePath(reportFileName), report);
 	out << report;
 	out.flush();
-	return failed > 0 ? 1 : 0;
+	return failed > 0 || nothingCompared ? 1 : 0;
 }

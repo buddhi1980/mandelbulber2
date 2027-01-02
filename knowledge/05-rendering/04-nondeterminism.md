@@ -150,7 +150,10 @@ double-render-baseline approach and are wired into the CLI:
 The measures (`sImageMeasures` in `src/image_comparison.hpp`) comparing *before vs after*:
 `meanShift` (largest RGB mean change), `meanAbsDiff` (+4×-downscaled variant),
 `bigDiffShare` (share of pixels differing by >32/255), `psnr` (+4×), `ssim` (+4×, luminance),
-`edgeF1` (Sobel edges matched within 1 px), `shapeIoU` (coverage-mask intersection/union).
+`edgeF1` (Sobel edges matched within 1 px), `shapeIoU` (coverage-mask intersection/union;
+a shape below 0.5% of the image may flicker a little, up to 0.1% of the image, less as it grows).
+The limit of `shapeIoU` comes from the noise without that tolerance (`shapeIoURaw`). A comparison in
+which no scene was compared fails.
 A measure fails when it exceeds `3 ×` the scene's own noise, floored by constants
 (`floorMeanAbsDiff` 1.0/255, `floorPsnr` 35 dB, `floorSsim` 0.98, ...). The margin is
 empirical: across ~30 ordered pairs of 6 reruns of 13 scenes on GCC/Linux and MSVC/Windows,

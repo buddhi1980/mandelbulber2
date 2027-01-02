@@ -54,6 +54,7 @@ struct sImageMeasures
 	double ssim4x = 1.0;				// the same, 4x downscaled
 	double edgeF1 = 1.0;				// F1 score of Sobel edges, matching within one pixel
 	double shapeIoU = 1.0;			// intersection over union of the coverage masks
+	double shapeIoURaw = 1.0;		// the same, with the flicker of tiny shapes; sets the limit
 };
 
 // Checks of one image on its own, used when no other build's render exists
@@ -108,6 +109,12 @@ constexpr double floorSsim = 0.98;					// a limit is never above this (noise: 0.
 constexpr double floorSsim4x = 0.99;
 constexpr double floorEdgeF1 = 0.94;
 constexpr double floorShapeIoU = 0.96;
+
+// A tiny shape may flicker without lowering the shape IoU: up to this share of the image is ignored
+// (19 pixels at 160x120). The share shrinks as the shape grows, and from tinyShapeCoverage on
+// (96 pixels at 160x120) every different pixel counts.
+constexpr double ignoredShapeDifference = 0.001;
+constexpr double tinyShapeCoverage = 0.005;
 
 // validity of a single image
 constexpr double minLumaStdDev = 2.0;		 // of 255; a flat image is below this
