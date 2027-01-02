@@ -123,9 +123,11 @@ camera is exactly at the target, the normal interpolation is used.
 Looped animations and different numbers of frames per keyframe are supported.
 
 When the camera flies forward and the next target is much further away (a keyframe made by a click on
-the view from close to the surface), the shortest path of the target goes back first. The reference
-Python of the paper does the same. `ChooseViewPoint()` therefore compares the path of the target with
-the path of the point as far behind the camera, and takes the clearly shorter one for this segment.
+the view from close to the surface), the shortest path of the target goes back first. The Catmull-Rom
+method of OptFlowCam goes back by nearly the same amount; this was calculated with its formulas
+rewritten, the program of its authors was not run. `ChooseViewPoint()` therefore compares the path of
+the target with the path of the point as far behind the camera, and takes the clearly shorter one for
+this segment.
 
 ## Per-parameter enable, empty cells, and value ranges
 
