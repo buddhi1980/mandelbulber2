@@ -97,6 +97,7 @@ private slots:
 	void renderSceneWithoutObjects() const;
 	void randomLightsDistributionShape() const;
 	void testImageSaveWrapper() const;
+	void renderStatistics() const;
 	void audioBufferToMono() const;
 	void beatDetection() const;
 	void audioSync() const;

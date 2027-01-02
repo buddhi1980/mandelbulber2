@@ -56,9 +56,22 @@ void cStatistics::Reset()
 	numberOfRaymarchings = 0;
 	numberOfRenderedPixels = 0;
 	totalNumberOfDOFRepeats = 0;
+	totalNoise = 0;
 	time = 0.0;
 	tilesDone = 0.0;
 	maskedPixels = 0.0;
 	histogramIterations.Clear();
 	histogramStepCount.Clear();
+}
+
+void cStatistics::Merge(const cStatistics &other)
+{
+	histogramIterations.Merge(other.histogramIterations);
+	histogramStepCount.Merge(other.histogramStepCount);
+	totalNumberOfIterations += other.totalNumberOfIterations;
+	missedDE += other.missedDE;
+	numberOfRaymarchings += other.numberOfRaymarchings;
+	numberOfRenderedPixels += other.numberOfRenderedPixels;
+	totalNumberOfDOFRepeats += other.totalNumberOfDOFRepeats;
+	totalNoise += other.totalNoise;
 }

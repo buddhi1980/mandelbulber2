@@ -83,6 +83,13 @@ public:
 		}
 	}
 
+	// Adds all samples of another histogram
+	void Merge(const cHistogram &other)
+	{
+		for (int i = 0; i <= other.histSize; i++)
+			AddWeighted(i, other.GetHist(i));
+	}
+
 	long GetHist(int index) const;
 	long long GetCount() const { return count; }
 	long long GetSum() const { return sum; }

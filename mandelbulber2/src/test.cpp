@@ -1320,6 +1320,64 @@ void Test::renderImageSave() const
 	}
 }
 
+void Test::renderStatistics() const
+{
+	// the statistics are collected by many render threads at the same time (issue #1178)
+	const QString exampleFileName =
+		QDir::toNativeSeparators(systemDirectories.sharedDir + QDir::separator() + "examples"
+														 + QDir::separator() + "mandelbox001.fract");
+
+	std::shared_ptr<cParameterContainer> testPar(new cParameterContainer());
+	std::shared_ptr<cFractalContainer> testParFractal(new cFractalContainer());
+	testPar->SetContainerName("main");
+	InitParams(testPar);
+	InitNodeParams(1, testPar);
+	InitMaterialParams(1, testPar);
+	for (int i = 0; i < testParFractal->size(); i++)
+	{
+		testParFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+		InitFractalParams(testParFractal->at(i));
+	}
+
+	cSettings parSettings(cSettings::formatFullText);
+	parSettings.BeQuiet(true);
+	parSettings.LoadFromFile(exampleFileName);
+	parSettings.Decode(testPar, testParFractal);
+	testPar->Set("image_width", 100);
+	testPar->Set("image_height", 100);
+	testPar->Set("opencl_enabled", false);
+
+	bool stopRequest = false;
+	std::shared_ptr<cImage> image(new cImage(100, 100));
+	cRenderingConfiguration config;
+	config.DisableRefresh();
+	config.DisableProgressiveRender();
+	cRenderJob renderJob(testPar, testParFractal, image, 1, &stopRequest);
+	QVERIFY(renderJob.Init(cRenderJob::still, config));
+	QVERIFY(renderJob.Execute());
+
+	const cStatistics statistics = renderJob.GetStatistics();
+	const cHistogram &histogram = statistics.histogramIterations;
+	long long samples = 0;
+	long long iterations = 0;
+	for (int i = 0; i <= histogram.GetSize(); i++)
+	{
+		samples += histogram.GetHist(i);
+		iterations += static_cast<long long>(i) * histogram.GetHist(i);
+	}
+	QVERIFY(samples > 0);
+	QCOMPARE(histogram.GetCount(), samples);
+	QCOMPARE(histogram.GetSum(), iterations);
+
+	// the histograms have one sample for each pixel where the primary ray hits a surface
+	QCOMPARE(statistics.numberOfRenderedPixels, size_t(100 * 100));
+	QVERIFY(samples <= 100 * 100);
+	QCOMPARE(statistics.histogramStepCount.GetCount(), samples);
+	QVERIFY(statistics.numberOfRaymarchings >= 100 * 100);
+	// all steps along the rays are counted, and not only the last ones
+	QVERIFY(statistics.totalNumberOfIterations > iterations);
+}
+
 void Test::audioBufferToMono() const
 {
 	// cAudioTrack reads QAudioDecoder buffers in whatever format the decoder delivers

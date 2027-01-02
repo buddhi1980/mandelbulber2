@@ -43,6 +43,7 @@
 #include "algebra.hpp"
 #include "calculate_distance.hpp"
 #include "color_structures.hpp"
+#include "statistics.h"
 #include "texture_enums.hpp"
 
 // forward declarations
@@ -133,7 +134,9 @@ private:
 		int seqIndex = -1;
 		bool hasTransformedPoint = false;
 		bool found = false;
-		;
+		// for the statistics, in the same way as in the OpenCL engine (sRaymarchStatsCl)
+		int steps = 0;		 // steps along the ray and of the binary search
+		int hitIters = -1; // iterations at the step where the surface was hit, -1 without a hit
 	};
 
 	enum enumRayBranch
@@ -308,6 +311,9 @@ private:
 	float actualHue;
 	int AOVectorsCount;
 	int reflectionsMax;
+	// Counters of this thread only. They are added to data->statistics after every line, because
+	// the common counters can't be changed by many threads at the same time.
+	mutable cStatistics workerStatistics;
 	bool stopRequest;
 
 	// allocated objects
