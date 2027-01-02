@@ -83,6 +83,8 @@ cDockImageAdjustments::~cDockImageAdjustments()
 
 void cDockImageAdjustments::slotDisableAutoRefresh()
 {
+	// loading of settings writes all fields, this is not a change made by the user
+	if (IsInterfaceBeingWritten()) return;
 	gMainInterface->DisablePeriodicRefresh();
 }
 
@@ -125,6 +127,10 @@ void cDockImageAdjustments::ConnectSignals() const
 		ui->spinbox_brightness, SIGNAL(valueChanged(double)), this, SLOT(slotDisableAutoRefresh()));
 	connect(ui->spinbox_contrast, SIGNAL(valueChanged(double)), this, SLOT(slotDisableAutoRefresh()));
 	connect(ui->spinbox_gamma, SIGNAL(valueChanged(double)), this, SLOT(slotDisableAutoRefresh()));
+	connect(ui->edit_black_point, SIGNAL(textChanged(const QString &)), this,
+		SLOT(slotDisableAutoRefresh()));
+	connect(ui->edit_white_point, SIGNAL(textChanged(const QString &)), this,
+		SLOT(slotDisableAutoRefresh()));
 	connect(ui->checkBox_hdr, SIGNAL(stateChanged(int)), this, SLOT(slotDisableAutoRefresh()));
 }
 

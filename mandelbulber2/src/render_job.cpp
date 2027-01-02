@@ -1498,6 +1498,8 @@ void cRenderJob::RefreshImageAdjustments()
 	{
 		// SynchronizeInterface(paramsContainer, paramsContainerFractal, qInterface::read);
 		sImageAdjustments imageAdjustments;
+		imageAdjustments.blackPoint = paramsContainer->Get<float>("black_point");
+		imageAdjustments.whitePoint = paramsContainer->Get<float>("white_point");
 		imageAdjustments.brightness = paramsContainer->Get<float>("brightness");
 		imageAdjustments.contrast = paramsContainer->Get<float>("contrast");
 		imageAdjustments.imageGamma = paramsContainer->Get<float>("gamma");

@@ -378,6 +378,12 @@ public:
 	void CalculateGammaTable();
 	sRGB16 CalculatePixel(sRGBFloat pixel);
 	/**
+	 * First step of the image adjustments: maps the range from the black point to the white point
+	 * to 0..1. Values outside of the range are kept (below 0 or above 1), they are handled by the
+	 * following steps.
+	 */
+	sRGBFloat ApplyBlackWhitePoint(const sRGBFloat &pixel) const;
+	/**
 	 * Same brightness/contrast/hdr/saturation/gamma chain as CalculatePixel (the one
 	 * used for the on screen image), but evaluated in full float precision and
 	 * without the [0,1] clamp, so float savers keep the highlights above the white

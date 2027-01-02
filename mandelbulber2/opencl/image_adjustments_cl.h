@@ -64,6 +64,8 @@ typedef struct ALIGN16
 	cl_float contrast;
 	cl_float imageGamma;
 	cl_float saturation;
+	cl_float blackPoint;
+	cl_float whitePoint;
 	cl_int hdrEnabled;
 } sImageAdjustmentsCl;
 
@@ -75,6 +77,8 @@ inline sImageAdjustmentsCl clCopySImageAdjustmentsCl(const sImageAdjustments &so
 	target.contrast = source.contrast;
 	target.imageGamma = source.imageGamma;
 	target.saturation = source.saturation;
+	target.blackPoint = source.blackPoint;
+	target.whitePoint = source.whitePoint;
 	target.hdrEnabled = source.hdrEnabled;
 	return target;
 }
