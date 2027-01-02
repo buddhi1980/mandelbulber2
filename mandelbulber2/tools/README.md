@@ -119,7 +119,8 @@ column is an absolute surface test), and every candidate animation is validated 
 
 - usage: `fractal_flythrough.py --scene in.fract --out fly.fract --start x,y,z --end x,y,z
   --keys 120 --de-thresh 1e-5 --clearance 1.6e-3 [--inside-radius R] [--prefer-thin W]
-  [--waypoints "x,y,z; x,y,z; ..."] [--wp-nudge 0.02] [--verbose 2] [--lookahead 0.42]
+  [--waypoints "x,y,z; x,y,z; ..."] [--wp-nudge 0.02] [--frame-clearance 1.5e-4]
+  [--nudge-radius 0.002] [--verbose 2] [--lookahead 0.42]
   [--key-min-spacing 0.09 --key-max-spacing 0.34] [--bank-strength 0.16 --bank-max 30]
   [--grid 176] [--workdir DIR] [--test-frames 0,6500]`
 - `--de-thresh` is the physical "never inside the material" criterion; `--clearance` is the
@@ -131,11 +132,17 @@ column is an absolute surface test), and every candidate animation is validated 
   `--export-camera-path -s/-e` - a few thousand frames instead of the whole animation, and
   strictly monotone progress. One final full-scope pass confirms the result. The program's
   own exported frames remain the only collision oracle throughout.
-- if short violation runs persist after insertion, they sit on corridor anchors kept at the
-  passage limit, so a second round greedily relocates anchors into probe-star directions
-  (radius ladder 1x/3x/9x, two nearest unpinned anchors per run), accepting a move only when
-  its local window export comes back clean; a round that does not improve the global count is
-  rolled back. Start/end/waypoint keys hold user coordinates and never move - unless
+- if short violation runs persist after insertion, they sit on whole SEGMENTS whose
+  corridor and chord cut a thin channel together: the reroute round splits each bracket
+  into ~10 mm sub-chords, re-searches every one with the same A* on a tiny local grid
+  whose resolution is derived from the frame margin (cell step ~= --frame-clearance,
+  plus one lattice step of Lipschitz headroom on the cell gate), and lays ~3 mm-spaced
+  keys along the new route so the spline can follow an mm-scale tube. A sub-reroute is
+  kept when the window export STRICTLY improves - partial progress is built upon by the
+  next round (an own-clean bar used to revert measured 10->8 gains). Then the nudge pass
+  relocates leftover single anchors with DE-gradient ascent (radius ladder via
+  --nudge-radius), two nearest unpinned anchors per run, window-verified, round-level
+  rollback. Start/end/waypoint keys hold user coordinates and never move - unless
   `--wp-nudge <r>` explicitly allows nudging a stubborn waypoint pin by up to r (the residual
   then appears in `waypoint_shift`, while `waypoint_hit_deviation` stays measured against the
   original request).
@@ -154,17 +161,33 @@ column is an absolute surface test), and every candidate animation is validated 
   but amplifies path jitter as angle ~ jitter/lookahead); `--key-max-spacing` controls how
   tightly the Akima spline is pinned to the validated corridor (smaller = fewer corner cuts);
   `--inside-radius`/`--prefer-thin` only make sense for bounded body fractals (boxes, sponges).
-- flight speed is shaped, not stepped: keys are placed at UNIFORM arc spacing and the
-  per-key `framesPerKeyframe` column carries a speed profile derived from the smoothed local
-  clearance (`--speed-min`/`--speed-max` multipliers, `--speed-smooth` averaging arc). Open
-  volumes fly fast, tight passages crawl, transitions are gradual by construction. The report
-  shows `fpk_range` and the measured `max_speed_jump_fraction` (large values usually mean the
-  terminal ease-out, not a defect).
+- flight speed is shaped, not stepped: keys are placed with CLEARANCE-ADAPTIVE spacing
+  (open voids sparse up to --key-max-spacing, tight passages dense down to --key-min-spacing,
+  total count anchored to --keys by scaling the profile) and the per-key `framesPerKeyframe`
+  column carries the speed profile. The profile reads a free-room signal - the clearance grid
+  dilated by --room-radius, combined as the geometric mean with the immediate DE - so the
+  camera accelerates in chambers even where prefer-thin deliberately hugs the wall; the
+  normalization uses the p90 of the observed signal, not its single maximum (one lucky void
+  used to flatten the whole profile to speed_min). Transitions are gradual by construction
+  (--speed-smooth). The report shows `fpk_range` and the measured `max_speed_jump_fraction`
+  (large values usually mean the terminal ease-out, not a defect).
+- waypoint approach is flattened BEFORE validation: a probe star fits the local DE gradient
+  at each pinned waypoint, the corridor's approach direction is projected onto the iso-DE
+  tangent plane, and both neighbour anchors are relocated onto that flat line (the pin never
+  moves; variants are judged by the program on the surrounding frame window). This removes
+  the dive-into-the-wall kink whose Akima overshoot grazed exactly at tight waypoints.
 - `--grid N` samples an N^3 DE cube (`--grid-bounds lo,hi`, default covers both endpoints);
   heavy scenes: start with 128. `--workdir` keeps the grid cache between runs; the cache file
   embeds N and the bounds (incompatible settings re-sample instead of silently mis-indexing),
   and a lock file refuses to run two flythroughs on one workdir (the scratch inputs -
   candidate.fract, the CSVs - have fixed names and would collide).
+- `--frame-clearance M` is the VISUAL collision margin: frames with DE below M count as
+  violations for the whole validation/repair stack even though they are not inside the
+  material. `--de-thresh` alone (e.g. 5e-5) lets the camera hug walls at microns, which on
+  paper-thin fractal folds renders as a fly-through (measured: a single frame at DE 5.1e-5
+  read as passing through the object). Pick M under the corridor ceiling reported by the
+  repair (`choke: clean (min ...)`); the report separates `inside_violations` (margin) from
+  `hard_penetrations` (de-thresh).
 - `--wp-nudge R` (default 0): when a violation run right at a pinned waypoint survives every
   neighbour fix, relocate the pin itself by up to R; the accepted shift is reported per
   waypoint in `waypoint_shift`, while `waypoint_hit_deviation` stays measured against the

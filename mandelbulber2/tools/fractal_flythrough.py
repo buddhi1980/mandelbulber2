@@ -17,11 +17,11 @@ Stages:
   3. polyline repair against the continuous DE + local A* reroute of chokes
   4. curvature-adaptive keyframe placement + target/up-vector tracks
   5. write a candidate .fract, export its REAL interpolated frames, verify and
-     insert keys at violations (insertions split the segment timing, so only the
-     affected frame windows are re-exported/re-probed each round); if short runs
-     persist, a second repair round nudges the offending corridor anchors into
-     locally free probe positions (always uses the program as the oracle, so no
-     spline reimplementation is needed)
+     repair at three granularities until clean: insert keys at violations
+     (segment-timing split, only the affected frame windows re-exported/re-probed),
+     re-plan persistent runs with local fine-grid A* + extra keys, then nudge
+     individual anchors up the DE gradient (always uses the program as the oracle,
+     so no spline reimplementation is needed)
   6. report; optionally render test frames
 
 The collision criterion is absolute: with `-O DE_thresh=<v>` the "inside"
@@ -90,6 +90,11 @@ def build_parser():
                         "waypoint cannot be cleared by moving its neighbour keys, allow "
                         "nudging the waypoint itself by up to this distance "
                         "(0 = waypoints are never moved; the report shows the residual)")
+    p.add_argument("--nudge-radius", type=float, default=None,
+                   help="base offset of the anchor-nudge probe star (the ladder tries it "
+                        "at 1x/3x/9x); default 2 x clearance but no less than 0.002 - "
+                        "lower it on dense-detail scenes where a full ladder step is "
+                        "itself a big geometric jump")
     p.add_argument("--keys", type=int, default=100, help="approximate keyframe count")
     p.add_argument("--fpk", type=int, default=100, help="frames per keyframe")
     p.add_argument("--de-thresh", type=float, default=1e-3,
@@ -97,6 +102,12 @@ def build_parser():
                         "'never inside the material' criterion of the whole pipeline")
     p.add_argument("--clearance", type=float, default=None,
                    help="target minimum DE of the final path (default 40 x de-thresh)")
+    p.add_argument("--frame-clearance", type=float, default=None,
+                   help="visual collision margin: frames with DE below this count as "
+                        "violations for the whole validation/repair stack even though "
+                        "they are not inside the material (0 = only de-thresh penetration "
+                        "counts). de_thresh alone lets the camera hug the surface at "
+                        "microns, which on paper-thin fractal folds looks like a fly-through")
     p.add_argument("--grid", type=int, default=176, help="clearance grid resolution per axis")
     p.add_argument("--grid-bounds", default=None,
                    help="optional 'lo,hi' override; default +/-1.2 x max corner "
@@ -122,6 +133,11 @@ def build_parser():
     p.add_argument("--speed-smooth", type=float, default=0.6,
                    help="arc length (scene units) over which the clearance driving the speed "
                         "profile is averaged; longer = gentler speed transitions")
+    p.add_argument("--room-radius", type=float, default=0.0,
+                   help="radius (scene units) of the free-room query that complements the "
+                        "raw DE in the speed profile: the camera accelerates where ROOM is "
+                        "available even when prefer-thin keeps the corridor hugging walls "
+                        "(0 = auto: 5 grid cells or 10x clearance, whichever is larger)")
     p.add_argument("--fpk-min", type=int, default=15,
                    help="lower clamp for per-key frames/sub-frames (upper end of slow flight)")
     p.add_argument("--fpk-max", type=int, default=0,
@@ -247,6 +263,9 @@ class Flythrough:
         # (deliberately larger than clear so repair has room to work with)
         self.de = args.de_thresh
         self.clear = args.clearance if args.clearance else max(40 * self.de, 2e-4)
+        # the frame-level bad predicate used by every validation stage: penetration
+        # (de_eval marks those -1) OR a visual hug below --frame-clearance
+        self.fbad = max(self.de, args.frame_clearance or 0.0)
         self.wd = args.workdir or os.path.join(
             os.environ.get("TMPDIR", "/tmp"), f"flythrough_{os.getpid()}")
         os.makedirs(self.wd, exist_ok=True)
@@ -738,23 +757,67 @@ class Flythrough:
         # dense clearance for the speed profile (-1 == inside -> treated as tightest)
         cd = self.de_eval(X, "clrdense")
         self.cdense = np.maximum(cd, 0.0)
+        # free-room signal: raw DE alone cannot see that a wall-hugging corridor is
+        # inside a big chamber (prefer-thin makes DE small there BY DESIGN), which is
+        # why speed never rose in open stretches. Dilate the clearance grid and take
+        # the geometric mean with the immediate DE: fast only when BOTH the point is
+        # free and volume is reachable around it.
+        rc = (max(2, int(round(self.a.room_radius / self.step))) if self.a.room_radius
+              else max(5, int(round(10 * self.clear / self.step))))
+        droom = self.room_field(rc)
+        ci = np.array([self.vox(p) for p in X])
+        room = droom[ci[:, 0], ci[:, 1], ci[:, 2]]
+        self.croom = np.sqrt(self.cdense * np.maximum(room, self.cdense))
+        vlog(1, f"geometry: room field radius {rc * self.step:.3f} "
+                f"({rc} cells), corridor room p50 {np.median(room):.4f} "
+                f"p90 {np.percentile(room, 90):.4f} vs DE p90 {np.percentile(self.cdense, 90):.4f}")
+
+    def room_field(self, rc):
+        """Box-max dilation of the clearance grid by +-rc cells (separable passes).
+        Reads as: how much free volume can be reached from a cell, not how free the
+        cell itself is. np.roll wraps at the borders - harmless, the outer rim is a
+        20% padding ring of the sampling volume."""
+        d = self.d
+        for axis in range(3):
+            acc = d
+            for s in range(1, rc + 1):
+                acc = np.maximum(acc, np.roll(d, s, axis=axis))
+                acc = np.maximum(acc, np.roll(d, -s, axis=axis))
+            d = acc
+        return d
 
     def place_keys(self):
-        """Uniform arc-length key spacing.
+        """Clearance-adaptive key spacing.
 
-        Speed is deliberately NOT encoded in the spacing (an earlier revision did
-        that and produced 20x velocity steps at section boundaries): keys are
-        evenly spaced for geometric fidelity, and the timing comes from the
-        per-key framesPerKeyframe values in speed_profile()."""
+        Sparse keys in open voids, dense keys in tight passages: the local step
+        interpolates key_min_spacing (clearance at the hard limit) to
+        key_max_spacing (widest void), driven by the same smoothed clearance
+        signal that shapes the speed profile. --keys stays the budget the
+        validation insertions may grow into. Speed is deliberately NOT encoded
+        in the spacing (an earlier revision did that and produced 20x velocity
+        steps at section boundaries): timing still comes from speed_profile()."""
         X = self.X
-        total = self.sd[-1]
-        ds = min(max(total / max(self.a.keys, 2), self.a.key_min_spacing),
-                 self.a.key_max_spacing)
         n = len(X)
+        w = max(int(self.a.speed_smooth / self.DS), 1)
+        kern = np.ones(2 * w + 1) / (2 * w + 1)
+        csm = np.convolve(np.pad(self.croom, w, mode="edge"), kern, "valid")[:n]
+        c1 = self.clear
+        # p90, not 5*max: on a slit-threaded corridor the raw maximum is one lucky
+        # void and the old scale pinned u~0 everywhere, collapsing the placement to
+        # "uniform at key_min_spacing" (observed: 466 keys at keys=300)
+        c2 = max(10 * self.clear, float(np.percentile(csm, 90)), 1e-6)
+        u = np.clip((csm - c1) / (c2 - c1), 0.0, 1.0)
+        shape = self.a.key_min_spacing + (self.a.key_max_spacing - self.a.key_min_spacing) * u
+        # relative profile scaled so the EXPECTED count is --keys: open stretches
+        # lengthen and tight ones shorten around the same total, which keeps the
+        # spacing window honest only as the min/max ratio, not as the absolute cost
+        k = self.DS * float((1.0 / shape).sum()) / max(self.a.keys, 2)
+        step = np.clip(shape * k, self.a.key_min_spacing, self.a.key_max_spacing)
+        ds = float(np.median(step))  # nominal spacing, only for the head/tail merge
         keys = [0]
         i = 0
         while i < n - 1:
-            i += int(ds / self.DS)
+            i += max(int(step[i] / self.DS), 4)
             if i >= n - 2:
                 break
             keys.append(i)
@@ -776,7 +839,8 @@ class Flythrough:
         if len(Kidx) > 2 and np.linalg.norm(X[Kidx[-1]] - X[Kidx[-2]]) < min_arc:
             Kidx = np.delete(Kidx, -2)
         self.Kidx = Kidx
-        log(f"keys: {len(self.Kidx)} placed (uniform spacing {ds:.3f})")
+        log(f"keys: {len(self.Kidx)} placed (adaptive spacing {step.min():.3f}-{step.max():.3f}, "
+            f"median {np.median(step):.3f})")
         self.speed_profile()
 
     def speed_profile(self):
@@ -785,14 +849,17 @@ class Flythrough:
         spaced in arc length, therefore the SPEED becomes the shaped quantity;
         the profile is smooth because the underlying clearance is smoothed
         along the arc (--speed-smooth)"""
-        cl = self.cdense.reshape(-1)
+        cl = self.croom.reshape(-1)
         w = max(int(self.a.speed_smooth / self.DS), 1)
         kern = np.ones(2 * w + 1) / (2 * w + 1)
         csm = np.convolve(np.pad(cl, w, mode="edge"), kern, "valid")[:len(cl)]
-        # map clearance to a speed multiplier: clear (the tightest allowed) ->
-        # speed_min, c2 and wider -> speed_max; linear in between
+        # map room signal to a speed multiplier: clear (the tightest allowed) ->
+        # speed_min, c2 and wider -> speed_max; linear in between. c2 is the p90 of
+        # the ACTUAL signal, not a multiple of its max: one lucky void used to
+        # inflate the scale and clamp the whole corridor to speed_min (observed as
+        # flat framesPerKeyframe ~44-46 in open stretches)
         c1 = self.clear
-        c2 = max(10 * self.clear, 5 * csm.max(), 1e-6)
+        c2 = max(10 * self.clear, float(np.percentile(csm, 90)), 1e-6)
         u = np.clip((csm[self.Kidx] - c1) / (c2 - c1), 0.0, 1.0)
         v = self.a.speed_min + (self.a.speed_max - self.a.speed_min) * u
         v = v + 1e-9
@@ -953,6 +1020,272 @@ class Flythrough:
                 out.append((lo, hi))
         return out
 
+    def flatten_approach(self, cand):
+        """Re-shape the corridor around each waypoint pin so the camera MEETS the
+        tight waypoint flat, not head-on into the wall.
+
+        The failure this fixes: repair() pushes the corridor's neighbourhood off the
+        geometry (DE >= clear), the pin drags one key back to the requested point -
+        the polyline dives into the pinch and out again. Akima then overshoots on
+        both sides of that kink and the frames graze exactly where the user asked to
+        fly through (observed for waypoints within ~1e-3 of the surface).
+
+        Method: fit the local DE gradient at the pin from a probe star, project the
+        corridor's own approach direction onto the iso-DE TANGENT plane, and relocate
+        the neighbour anchors onto that flat line at a few fractions of their current
+        span (both senses) - first the plain pair, then, if the bend only shifted one
+        chord downstream, a triple that extends the flat line past the exit neighbour.
+        The pin never moves. Each variant is judged by the program on the surrounding
+        frame window; the best variant stays, otherwise everything is restored."""
+        cum = np.concatenate([[0], np.cumsum(self.subframes)])
+        for i, w in enumerate(self.wps):
+            if not self.wp_free[i]:
+                continue
+            j = int(np.argmin(np.abs(self.Kidx - self.wp_keys[i])))
+            if j == 0 or j == len(self.Kidx) - 1:
+                continue
+            idx_p, idx_n = int(self.Kidx[j - 1]), int(self.Kidx[j + 1])
+            old_p, old_n = self.X[idx_p].copy(), self.X[idx_n].copy()
+            r0 = self.a.nudge_radius if self.a.nudge_radius else max(2 * self.clear, 0.002)
+            vals = self.de_eval(np.vstack([w, w + r0 * self.probe_dirs]), f"flg{i}")
+            if vals[0] < 0:
+                continue
+            g = 3.0 * ((np.maximum(vals[1:], 0.0) - vals[0])[:, None] * self.probe_dirs).mean(0)
+            gn = float(np.linalg.norm(g))
+            if gn < 1e-9:
+                continue
+            gh = g / gn
+            a = old_n - old_p
+            t = a - np.dot(a, gh) * gh
+            tn = float(np.linalg.norm(t))
+            if tn < 1e-6:
+                continue
+            th = t / tn
+            span = 0.5 * (np.linalg.norm(old_p - w) + np.linalg.norm(old_n - w))
+            lo = max(int(cum[j - 1]) - self.a.fpk, 0)
+            hi = min(int(cum[min(j + 2, len(cum) - 1)]) + self.a.fpk, cum[-1] - 1)
+            self.write_fract(*self.tracks(), cand)
+            bcl = self.de_eval(self.export_path(cand, f"flb{i}", lo, hi), f"flbd{i}")
+            base = int((bcl < self.fbad).sum())
+            if base == 0:
+                vlog(2, f"flatten: waypoint {i + 1} window already clean")
+                continue
+            idx_n2 = int(self.Kidx[j + 2]) if j + 2 < len(self.Kidx) else None
+            orig = {idx_p: old_p, idx_n: old_n}
+            if idx_n2 is not None:
+                orig[idx_n2] = self.X[idx_n2].copy()
+            best, best_move = base, None
+            # first the plain pair; if the bend merely moved to the next chord
+            # (observed at wp2: pair flattened 4->3, frames 0.02 downstream still
+            # grazing), extend the flat line one key past the exit neighbour
+            for wide in (False, True):
+                if wide and idx_n2 is None:
+                    continue
+                for s in (0.7, 1.0, 1.4):
+                    for sgn in (1, -1):
+                        mv = {idx_p: w - sgn * th * span * s,
+                              idx_n: w + sgn * th * span * s}
+                        if wide:
+                            mv[idx_n2] = w + sgn * th * span * s * 2.0
+                        for k2, v2 in mv.items():
+                            self.X[k2] = v2
+                        self.write_fract(*self.tracks(), cand)
+                        lc = self.de_eval(self.export_path(cand, f"flw{i}", lo, hi),
+                                          f"flwd{i}")
+                        n1 = int((lc < self.fbad).sum())
+                        vlog(2, f"   flatten wp{i + 1} wide={wide} s={s:.1f} sign={sgn}: "
+                                f"window inside {base}->{n1}")
+                        if n1 < best:
+                            best, best_move = n1, dict(mv)
+                        if best == 0:
+                            break
+                    if best == 0:
+                        break
+                if best == 0:
+                    break
+            for k2, v2 in orig.items():
+                self.X[k2] = v2
+            if best_move is not None:
+                for k2, v2 in best_move.items():
+                    self.X[k2] = v2
+                log(f"flatten: waypoint {i + 1} approach flattened "
+                    f"(wide={len(best_move) > 2}), window inside {base}->{best}")
+
+    def sample_local(self, center, half, n):
+        """DE grid over a cube of side 2*half around center (n^3 samples, written in
+        the same x-outer/y/z-inner order that the flat reshape below relies on)."""
+        st = 2 * half / (n - 1)
+        ax = center[0] + np.linspace(-half, half, n)
+        ay = center[1] + np.linspace(-half, half, n)
+        az = center[2] + np.linspace(-half, half, n)
+        fn = os.path.join(self.wd, "loc.csv")
+        out = os.path.join(self.wd, "loc_r.csv")
+        with open(fn, "w") as f:
+            for x in ax:
+                for y in ay:
+                    f.write("".join(f"{x:.7f};{y:.7f};{z:.7f}\n" for z in az))
+        self._call([self.mb, "-n", "-D", fn, "-o", out, self.a.scene,
+                    "-O", f"DE_thresh={self.de}"], f"local grid {half:.3f} ({n ** 3:,} pts)")
+        d = np.zeros((n, n, n), dtype=np.float32)
+        i = 0
+        with open(out) as f:
+            for line in f:
+                if line.startswith("#") or line.startswith("x;"):
+                    continue
+                p = line.strip().split(";")
+                d.reshape(-1)[i] = (float(p[DEP_COL])
+                                    if p[DEP_COL] and int(p[INSIDE_COL]) == 0 else 0.0)
+                i += 1
+        os.remove(fn)
+        os.remove(out)
+        return d, center - half, st
+
+    def reroute_between(self, i0, i1, floor, half, n=121):
+        """Fine-grid local A* between the FIXED corridor anchors X[i0], X[i1]:
+        the same 26-connected search that built the global route, run on a small
+        high-resolution box (no cost shaping, margin = floor). The found route is
+        spliced into X[i0:i1+1] at the same index count, so every Kidx entry stays
+        valid and the timing split below stays meaningful. Anchors only need the
+        corridor clearance; the interior must pass `floor` (the visual margin)."""
+        X = self.X
+        A, B = X[i0].copy(), X[i1].copy()
+        center = (A + B) / 2
+        d, lo, st = self.sample_local(center, half, n)
+
+        def vi(p):
+            return tuple(min(max(int(round((v - lo[c]) / st)), 0), n - 1)
+                         for c, v in enumerate(p))
+        s, e = vi(A), vi(B)
+        # anchors only have to be out of the material: the pocket they connect can be
+        # narrower than --clearance (measured near wp2: corridor anchors sit at ~1.8e-4
+        # while threading), and interior cells still face the full margin in astar
+        if d[s] <= 0 or d[e] <= 0:
+            return None
+        saved = self.d, self.N, self.step, self.use_global_bias, self.margin
+        self.d, self.N, self.step, self.use_global_bias, self.margin = d, n, st, False, floor
+        try:
+            route = self.astar(s, e)
+        finally:
+            self.d, self.N, self.step, self.use_global_bias, self.margin = saved
+        if route is None:
+            return None
+        W = np.array([lo + st * np.array(v) for v in route])
+        W[0], W[-1] = A, B
+        new = self.resample(W, st * 0.5)
+        m = i1 - i0 + 1
+        u = np.linspace(0, 1, m)
+        nn = np.stack([np.interp(u, np.linspace(0, 1, len(new)), new[:, c])
+                       for c in range(3)], axis=1)
+        X[i0:i1 + 1] = nn
+        return nn
+
+    def reroute_round(self, cand, cl, pos, tag):
+        """Local re-planning pass for the persistent violation runs - the repair at
+        the granularity the failures actually have. Key insertion only shortens the
+        offending chord; nudge relocates single anchors; a run that survives both is
+        a SEGMENT problem: the corridor and the chord between its keys cut across a
+        ridge together. For every such run (largest first) the segment between the
+        bracketing keys is re-searched on a fine local grid at the visual margin;
+        on success two extra keyframes are taken from the new route so the spline
+        actually follows the re-planned corridor, and the change stays only if the
+        surrounding window export proves the improvement. Pinned corridor indices
+        (start/end/waypoints) never land inside a replaced range - they split it.
+        Runs are attempted worst-DE-first, short brackets included."""
+        bad = np.where(cl < self.fbad)[0]
+        runs = []
+        g = [int(bad[0])]
+        for i in bad[1:]:
+            if i - g[-1] <= 12:
+                g.append(int(i))
+            else:
+                runs.append((g[0], g[-1]))
+                g = [int(i)]
+        runs.append((g[0], g[-1]))
+        # priority is what the EYE reports, not what a length sort finds: order the
+        # runs by their worst DE (hard penetration -1 first, deepest hug next) and do
+        # not skip short brackets - a one-frame graze at a pin is exactly the case a
+        # local re-plan wins at (measured near wp1: 2 mm of offset buys 9e-4 of room)
+        runs.sort(key=lambda r: float(cl[r[0]:r[1] + 1].min()))
+        pinned = sorted({int(self.Kidx[0]), int(self.Kidx[-1])} |
+                        {int(self.wp_keys[i]) for i in range(len(self.wps))
+                         if self.wp_free[i]})
+        starts = np.concatenate([[0], np.cumsum(self.subframes)])
+        accepted = 0
+        for (a, b2) in runs[:12]:
+            mid = (a + b2) // 2
+            q = int(np.searchsorted(starts, mid, side="right")) - 1
+            q = min(max(q, 0), len(self.Kidx) - 2)
+            i0, i1 = int(self.Kidx[q]), int(self.Kidx[q + 1])
+            for p in pinned:
+                if i0 < p < i1:
+                    if (p - i0) <= (i1 - p):
+                        i0 = p
+                    else:
+                        i1 = p
+            if i1 - i0 < 2:
+                continue
+            Xb = self.X[i0:i1 + 1].copy()
+            oldk, olds = self.Kidx.copy(), self.subframes.copy()
+            new = set(oldk.tolist())
+            # micro-reroute: the thin channels at issue here are millimetre-scale
+            # (measured between keys 72/73: a 3e-4 pocket 2 mm off the chord, wall
+            # elsewhere), so one A* over the whole bracket needs a lattice finer
+            # than any feasible box allows. Split into sub-chords of ~10 mm arc,
+            # each re-planned in its own tiny box with resolution derived from the
+            # margin itself (cell step ~= fbad), and take keys at the sub boundaries.
+            ns = max(2, int(round((i1 - i0) * self.DS / 0.010)))
+            cuts = np.unique(np.linspace(i0, i1, ns + 1).astype(int))
+            ok = True
+            for sa, sb in zip(cuts[:-1], cuts[1:]):
+                if sb - sa < 2:
+                    continue
+                dist = float(np.linalg.norm(self.X[sb] - self.X[sa]))
+                half = max(8 * self.fbad, dist * 0.9)
+                n = int(np.clip(round(2 * half / max(self.fbad, 4e-5)), 41, 181) | 1)
+                # +st headroom: DE is 1-Lipschitz, so cell centres must clear the
+                # margin by one lattice step for the edges between them to still
+                # (approximately) clear it - the window check is the final judge
+                if self.reroute_between(sa, sb, self.fbad + (2 * half / (n - 1)),
+                                        half, n) is None:
+                    ok = False
+                    break
+                for jn in range(sa + 1, sb, 2):
+                    # ~3 mm key spacing along the replanned micro-channel: a 1.5e-4
+                    # wide tube bends at mm radius, and sparser chords (the old two
+                    # per sub) still corner-cut past the margin (measured: own 3->3
+                    # with routes that existed)
+                    if all(abs(jn - e) > 1 for e in new):
+                        new.add(jn)
+            if ok:
+                self.Kidx = np.array(sorted(new))
+                self.subframes, _ = self.split_segments(oldk, self.Kidx, olds)
+                K, TGT, TOP = self.tracks()
+                self.write_fract(K, TGT, TOP, cand)
+                lo = max(a - 3 * self.a.fpk, 0)
+                hi = min(b2 + 3 * self.a.fpk, len(pos) - 1)
+                lp = self.export_path(cand, f"rrw{tag}_{a}", lo, hi)
+                lc = self.de_eval(lp, f"rrv{tag}_{a}")
+                own = lc[max(a - 2 - lo, 0):b2 + 3 - lo]
+                base = int((cl[lo:hi + 1] < self.fbad).sum())
+                n1 = int((lc < self.fbad).sum())
+                vlog(2, f"   reroute run {a}-{b2} micro ({ns} cells): window "
+                        f"{base}->{n1}, own {(own < self.fbad).sum()}")
+                # any strict window improvement is kept and built on by the next
+                # round; the all-or-nothing own-clean bar used to throw away real
+                # progress (measured: run 3076-3082 went 10->8 and was reverted)
+                if n1 < base:
+                    log(f"  reroute: run {a}-{b2} micro-replanned ({ns} sub-boxes), "
+                        f"window {base}->{n1}")
+                    accepted += 1
+                else:
+                    self.X[i0:i1 + 1] = Xb
+                    self.Kidx, self.subframes = oldk, olds
+            else:
+                self.X[i0:i1 + 1] = Xb
+                self.Kidx, self.subframes = oldk, olds
+                vlog(1, f"   reroute: run {a}-{b2}: no local route at this margin")
+        return accepted
+
     def validate_loop(self, K, TGT, TOP):
         """Close the loop against the program itself.
 
@@ -970,16 +1303,21 @@ class Flythrough:
         anchors that sit at the passage limit. The last validated set is what gets
         written to --out."""
         cand = os.path.join(self.wd, "candidate.fract")
+        # pre-pass: shape the spline's entry and exit at each waypoint pin flat
+        # against the local surface before anything else touches the tracks
+        if self.wps:
+            self.flatten_approach(cand)
+            K, TGT, TOP = self.tracks()
         self.write_fract(K, TGT, TOP, cand)
         pos = self.export_path(cand, "path0")
         cl = self.de_eval(pos, "val0")
-        log(f"validate: {len(pos)} frames, inside={int((cl < 0).sum())}, "
+        log(f"validate: {len(pos)} frames, inside={int((cl < self.fbad).sum())}, "
             f"min={cl[cl >= 0].min():.6f}")
         rounds = 0
         cap = self.a.keys * 1.8
-        while (cl < 0).any() and rounds < 8 and len(self.Kidx) < cap:
+        while (cl < self.fbad).any() and rounds < 12 and len(self.Kidx) < cap:
             rounds += 1
-            bad = np.where(cl < 0)[0]
+            bad = np.where(cl < self.fbad)[0]
             ranges = []
             b, p0 = int(bad[0]), int(bad[0])
             for i in bad[1:]:
@@ -988,14 +1326,29 @@ class Flythrough:
                     b = i
                 p0 = i
             ranges.append((b, p0))
-            gate = max(int((0.015, 0.015, 0.008, 0.008, 0.005, 0.005, 0.003, 0.003)[rounds - 1]
-                           / self.DS), 3)
+            # the gate is LOCAL: the old fixed arc table was tuned for uniform ~0.1
+            # placement and killed insertion outright on an adaptively placed dense
+            # corridor (a candidate mid-segment sits exactly half the span from both
+            # neighbours, so a 0.015 gate never passed). Fraction of the containing
+            # segment's span, relaxing each round.
+            coef = (0.9, 0.9, 0.8, 0.8, 0.7, 0.7, 0.5, 0.5, 0.35, 0.35, 0.2, 0.2)[rounds - 1]
             old = self.Kidx
             new = set(old.tolist())
             added = []
+            starts = np.concatenate([[0], np.cumsum(self.subframes)])
             for (a, c2) in ranges:
                 mid = pos[(a + c2) // 2]
-                j = int(np.argmin(np.linalg.norm(self.X - mid, axis=1)))
+                # the corridor point nearest a violating frame must be taken ONLY
+                # between the two keys bracketing that frame: a corridor that detours
+                # around a ridge runs near the offending chord again on the far side,
+                # and the global argmin happily inserts the key on the wrong branch
+                q = int(np.searchsorted(starts, (a + c2) // 2, side="right")) - 1
+                q = min(max(q, 0), len(old) - 2)
+                w0, w1 = int(old[q]), int(old[q + 1])
+                seg = self.X[w0:w1 + 1]
+                j = w0 + int(np.argmin(np.linalg.norm(seg - mid, axis=1)))
+                span = max(w1 - w0, 4)
+                gate = max(3, int(span * coef / 2))
                 for cand_i in (j, j - gate, j + gate):
                     if 0 < cand_i < len(self.X) - 1 and \
                        all(abs(cand_i - e) > gate for e in new):
@@ -1008,7 +1361,7 @@ class Flythrough:
             self.subframes, seg_rows = self.split_segments(old, self.Kidx, self.subframes)
             K, TGT, TOP = self.tracks()
             self.write_fract(K, TGT, TOP, cand)
-            tot0 = int((cl < 0).sum())
+            tot0 = int((cl < self.fbad).sum())
             checked = 0
             for (lo, hi) in self.affected_windows(seg_rows):
                 lp = self.export_path(cand, f"ins{rounds}_{lo}", lo, hi)
@@ -1017,13 +1370,26 @@ class Flythrough:
                 cl[lo:hi + 1] = lc
                 checked += hi - lo + 1
             log(f"  insert round {rounds}: +{len(added)} keys (total {len(self.Kidx)}), "
-                f"inside {tot0}->{int((cl < 0).sum())} "
+                f"inside {tot0}->{int((cl < self.fbad).sum())} "
                 f"[windowed: {checked}/{len(pos)} frames], min={cl[cl >= 0].min():.6f}")
         # full-scope confirmation of the windowed rounds (Akima locality guard)
         if rounds:
             pos = self.export_path(cand, "pathF")
             cl = self.de_eval(pos, "valF")
-            log(f"validate: full check: {len(pos)} frames, inside={int((cl < 0).sum())}, "
+            log(f"validate: full check: {len(pos)} frames, inside={int((cl < self.fbad).sum())}, "
+                f"min={cl[cl >= 0].min():.6f}")
+        # segment-granularity repair (before nudging points): persistent runs are
+        # corridor+chord problems, re-search them locally at the visual margin
+        for k in range(3):
+            if (cl >= self.fbad).all():
+                break
+            if not self.reroute_round(cand, cl, pos, k):
+                break
+            K, TGT, TOP = self.tracks()
+            self.write_fract(K, TGT, TOP, cand)
+            pos = self.export_path(cand, f"rpf{k}")
+            cl = self.de_eval(pos, f"rpv{k}")
+            log(f"  reroute round {k}: inside={int((cl < self.fbad).sum())} "
                 f"min={cl[cl >= 0].min():.6f}")
         # second repair round (key granularity): insertion fixed what it could; the
         # residual runs sit on corridor anchors that choke_fix deliberately kept at
@@ -1033,10 +1399,10 @@ class Flythrough:
         # interpolated frames, just clipped to the neighbourhood) comes back clean.
         # The timing (subframes) is deliberately frozen during this pass: re-deriving
         # it reshuffles the sampling phase and trades fixed grazes for new ones.
-        for k in range(4):
-            if (cl >= 0).all():
+        for k in range(6):
+            if (cl >= self.fbad).all():
                 break
-            n0 = int((cl < 0).sum())
+            n0 = int((cl < self.fbad).sum())
             moves = self.nudge_round(cand, cl, pos, k)
             if not moves:
                 break
@@ -1044,7 +1410,7 @@ class Flythrough:
             self.write_fract(K, TGT, TOP, cand)
             pos = self.export_path(cand, f"npa{k}")
             cl = self.de_eval(pos, f"nudval{k}")
-            n1 = int((cl < 0).sum())
+            n1 = int((cl < self.fbad).sum())
             if n1 >= n0:
                 for idx, old, wp_i, old_w in moves:
                     self.X[idx] = old
@@ -1070,7 +1436,7 @@ class Flythrough:
         confirms the run became collision-free. If nothing clears the run and
         --wp-nudge is set, the waypoint pin is offered as the last resort. Returns
         [(anchor idx, old anchor, wp index or None, old wp), ...]."""
-        bad = np.where(cl < 0)[0]
+        bad = np.where(cl < self.fbad)[0]
         runs = []
         g = [int(bad[0])]
         for i in bad[1:]:
@@ -1083,7 +1449,7 @@ class Flythrough:
         pinned = {0, len(self.Kidx) - 1}
         for wk in getattr(self, "wp_keys", []):
             pinned.add(int(np.argmin(np.abs(self.Kidx - wk))))
-        r0 = max(2 * self.clear, 0.002)
+        r0 = self.a.nudge_radius if self.a.nudge_radius else max(2 * self.clear, 0.002)
         win = 3 * self.a.fpk
         moves = []
         for n, (a, b2) in enumerate(runs):
@@ -1092,7 +1458,7 @@ class Flythrough:
             # neighbouring runs may share this window, so "window clean" is not the
             # bar: the run's own frames must end collision-free and the window must
             # not collect more violations than it had before the move
-            base = int((cl[lo:hi + 1] < 0).sum())
+            base = int((cl[lo:hi + 1] < self.fbad).sum())
             order = np.argsort(np.linalg.norm(self.X[self.Kidx] - mid, axis=1))
             slots = [int(j) for j in order if int(j) not in pinned][:2]
             accepted = False
@@ -1115,26 +1481,43 @@ class Flythrough:
         return moves
 
     def _probe_move(self, cand, n, tag, idx, a, b2, lo, hi, base, r):
-        """Offer X[idx] relocated by r along the probe star; verify each candidate on
-        the real frames of the local window. First candidate whose run goes clean and
-        whose window does not worsen wins; otherwise X[idx] is restored."""
+        """Offer X[idx] relocated along the locally analysed clearance field, then
+        verify each candidate on the real frames of the local window. The star around
+        the anchor is sampled once; from the symmetric samples the local DE gradient
+        is fitted (least squares over directional derivatives), so the first moves
+        go UP the clearance hill instead of trusting one lucky star direction, and a
+        second, longer ascent step refines from the new point. Raw best-star probes
+        stay as fallback candidates - they catch free pockets the linear model misses
+        (concave alcoves). First candidate whose run goes clean and whose window does
+        not worsen wins; otherwise X[idx] is restored."""
         old = self.X[idx].copy()
-        d = self.de_eval(old + r * self.probe_dirs, f"ndp{n}{tag}")
+        vals = self.de_eval(np.vstack([old, old + r * self.probe_dirs]), f"ndp{n}{tag}")
+        d0, d = max(vals[0], 0.0), np.maximum(vals[1:], 0.0)
+        # isotropic unit-star identity: E[(DE_i - DE_0) * u_i] = g/3, so g = 3*mean(...)
+        g = 3.0 * ((d - d0)[:, None] * self.probe_dirs).mean(axis=0)
+        gn = float(np.linalg.norm(g))
+        cands = []
+        if gn > 1e-12:
+            u = g / gn
+            cands += [old + r * u, old + 2.0 * r * u]
+            vlog(2, f"   nudge run {n} r={r:.5f}: |grad DE| {gn / r:.3f}/unit toward "
+                    f"{np.round(u, 2)}")
         for pi in np.argsort(-d)[:2]:
-            if d[pi] < self.clear:
-                break
-            self.X[idx] = old + r * self.probe_dirs[pi]
+            if vals[1 + int(pi)] >= self.clear:
+                cands.append(old + r * self.probe_dirs[pi])
+        for new in cands:
+            self.X[idx] = new
             K, TGT, TOP = self.tracks()
             self.write_fract(K, TGT, TOP, cand)
             lp = self.export_path(cand, f"ndl{n}{tag}", lo, hi)
             lc = self.de_eval(lp, f"ndlv{n}{tag}")
             own = lc[max(a - 2 - lo, 0):b2 + 3 - lo]
-            nok = int((lc < 0).sum())
-            vlog(2, f"   nudge run {n} r={r:.5f} probe {int(pi)} (de {d[pi]:.6f}): "
-                    f"window inside {base}->{nok}, own {(own < 0).sum()}")
-            if (own < 0).sum() == 0 and nok <= base:
-                vlog(1, f"   nudge: run {a}-{b2} cleared, anchor {idx} shifted {r:.5f} "
-                        f"(probe de {d[pi]:.6f})")
+            nok = int((lc < self.fbad).sum())
+            vlog(2, f"   nudge run {n} cand {np.round(new - old, 5)}: "
+                    f"window inside {base}->{nok}, own {(own < self.fbad).sum()}")
+            if (own < self.fbad).sum() == 0 and nok <= base:
+                vlog(1, f"   nudge: run {a}-{b2} cleared, anchor {idx} shifted "
+                        f"{np.linalg.norm(new - old):.5f} up the clearance gradient")
                 return (idx, old, None, None)
         self.X[idx] = old
         return None
@@ -1163,11 +1546,11 @@ class Flythrough:
                 lp = self.export_path(cand, f"ndwl{n}{tag}", lo, hi)
                 lc = self.de_eval(lp, f"ndwlv{n}{tag}")
                 own = lc[max(a - 2 - lo, 0):b2 + 3 - lo]
-                nok = int((lc < 0).sum())
+                nok = int((lc < self.fbad).sum())
                 vlog(2, f"   nudge run {n} WPIN{i + 1} r={self.a.wp_nudge:.5f} probe "
                         f"{int(pi)} (de {d[pi]:.6f}): window inside {base}->{nok}, "
-                        f"own {(own < 0).sum()}")
-                if (own < 0).sum() == 0 and nok <= base:
+                        f"own {(own < self.fbad).sum()}")
+                if (own < self.fbad).sum() == 0 and nok <= base:
                     log(f"   nudge: waypoint {i + 1} moved by "
                         f"{np.linalg.norm(new - w):.5f} to clear run {a}-{b2}")
                     return (idx, w.copy()), i, w.copy()
@@ -1194,7 +1577,9 @@ class Flythrough:
             "waypoints_pinned": int(sum(bool(f) for f in getattr(self, "wp_free", []))),
             "fpk_range": [int(self.subframes.min()), int(self.subframes.max())],
             "de_thresh": self.de,
-            "inside_violations": int((cl < 0).sum()),
+            "inside_violations": int((cl < self.fbad).sum()),
+            "validation_margin": self.fbad,
+            "hard_penetrations": int((cl < 0).sum()),
             "min_clearance": float(cl[cl >= 0].min()),
             "inside_fraction": round(inside_frac, 3),
             "longest_inside_run_frames": int(max(runs)),

@@ -99,11 +99,13 @@ closes the loop save-keyframes → export → `-D` → correct without the GUI d
 spline re-implementation (see [01-keyframes.md](01-keyframes.md)). The whole loop is automated
 by the repo tool `mandelbulber2/tools/fractal_flythrough.py` (DE grid + A* + repair + validated
 keyframes; documented in `mandelbulber2/tools/README.md`, section (8)). The tool supports
-`--waypoints "x,y,z; ..."` (chained route through pinned keyframes at the exact coordinates,
-with `--wp-nudge` as an explicit opt-in to move a stubborn pin by a measured residual) and a
-two-stage validated repair: key INSERTION that splits the segment timing so `--export-camera-path
--s/-e` frame-window re-checks are sound (morphAkima locality), followed by a greedy anchor-NUDGE
-round verified on the same clipped exports. `--verbose 1/2` exposes the per-decision log
+`--waypoints "x,y,z; ..."` (chained route, pins at the exact coordinates, `--wp-nudge` as an
+opt-in escape hatch for a stubborn pin), a VISUAL validation margin `--frame-clearance`
+(frames hugging the surface below it count as collisions - de-thresh alone renders as a
+fly-through on thin folds), and a three-granularity repair: timing-split key insertion with
+`--export-camera-path -s/-e` window re-checks, micro-reroute (bracket segments split into
+~10 mm sub-chords re-A*-ed on local grids at margin-derived resolution, then densified keys),
+and DE-gradient anchor nudging. `--verbose 1/2` exposes the per-decision log
 (subprocess timings, route detours, choke boxes, probe candidates).
 
 ## Background rendering via the system tray
