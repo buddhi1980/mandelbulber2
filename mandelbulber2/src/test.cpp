@@ -329,6 +329,23 @@ void Test::keyframeLoopFrames() const
 	QCOMPARE(numberOfFrames(true), 9);
 	QCOMPARE(numberOfFrames(false), 6);
 
+	// the numbers of frames of the keyframes keep their proportions
+	cKeyframes scaled(keyframes);
+	const auto framesOfKeyframes = [&scaled]()
+	{
+		return QList<int>({scaled.GetFramesPerKeyframe(0), scaled.GetFramesPerKeyframe(1),
+			scaled.GetFramesPerKeyframe(2)});
+	};
+	QVERIFY(!scaled.MultiplyFramesPerKeyframe(1.0));
+	QVERIFY(scaled.MultiplyFramesPerKeyframe(10.0));
+	QCOMPARE(framesOfKeyframes(), QList<int>({20, 30, 40}));
+	scaled.UpdateLoopAndFramesIndexes(par);
+	QCOMPARE(scaled.GetTotalNumberOfFrames(), 51);
+	QVERIFY(scaled.MultiplyFramesPerKeyframe(0.1));
+	QCOMPARE(framesOfKeyframes(), QList<int>({2, 3, 4}));
+	QVERIFY(scaled.MultiplyFramesPerKeyframe(0.001));
+	QCOMPARE(framesOfKeyframes(), QList<int>({1, 1, 1}));
+
 	// ranges without any frame
 	QVERIFY(keyframes.CheckFrameRange(0, 0).isEmpty());
 	QVERIFY(keyframes.CheckFrameRange(5, 9999999).isEmpty());

@@ -64,6 +64,9 @@ public:
 	void GetInterpolatedFrameAndConsolidate(int index, std::shared_ptr<cParameterContainer> params,
 		std::shared_ptr<cFractalContainer> fractal);
 	int GetFramesPerKeyframe(int keyframeIndex) const;
+	// Makes all keyframes longer or shorter by the same factor. Returns true if any number of frames
+	// has changed. A keyframe with frames keeps at least one, so it doesn't get lost.
+	bool MultiplyFramesPerKeyframe(double multiplier);
 	void ChangeMorphType(int parameterIndex, parameterContainer::enumMorphType morphType);
 	void ClearMorphCache() { morph.clear(); }
 	void AddAnimatedParameter(const QString &parameterName, const cOneParameter &defaultValue,

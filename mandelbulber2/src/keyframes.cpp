@@ -363,6 +363,26 @@ int cKeyframes::GetFramesPerKeyframe(int keyframeIndex) const
 	return frames.at(keyframeIndex).numberOfSubFrames;
 }
 
+bool cKeyframes::MultiplyFramesPerKeyframe(double multiplier)
+{
+	const double highest = 99999.0; // limit of frames_per_keyframe
+	bool changed = false;
+	for (sAnimationFrame &frame : frames)
+	{
+		if (frame.numberOfSubFrames <= 0) continue; // skipped keyframe
+		const int numberOfSubFrames =
+			qRound(qBound(1.0, frame.numberOfSubFrames * multiplier, highest));
+		if (numberOfSubFrames != frame.numberOfSubFrames) changed = true;
+		frame.numberOfSubFrames = numberOfSubFrames;
+	}
+	if (changed)
+	{
+		qDeleteAll(morph);
+		morph.clear();
+	}
+	return changed;
+}
+
 int cKeyframes::GetKeyframeIndex(int frameIndex) const
 {
 	if (frameIndex < static_cast<int>(keyframesIndexesTable.size()))

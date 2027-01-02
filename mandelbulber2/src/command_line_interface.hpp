@@ -122,6 +122,7 @@ private:
 	void handleOverrideParameters() const;
 	void handleResolution();
 	void handleFpk();
+	void handleFpkMultiplier();
 	void handleImageFileFormat();
 	void handleFlight();
 	void handleKeyframe();
@@ -159,6 +160,7 @@ private:
 		QString imageFileFormat;
 		QString resolution;
 		QString fpkText;
+		QString fpkMultiplierText;
 		QString host;
 		QString portText;
 		QString outputText;

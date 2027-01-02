@@ -127,6 +127,13 @@ cCommandLineInterface::cCommandLineInterface(QCoreApplication *_qApplication)
 			"main", "Overrides image resolution. Specify as width and height separated by 'x'"),
 		QCoreApplication::translate("main", "WxH"));
 
+	const QCommandLineOption fpkMultiplierOption("fpk-multiplier",
+		QCoreApplication::translate("main",
+			"Multiplies the number of frames of every keyframe by <X>, so the animation gets longer or "
+			"shorter and keeps its timing. Values below 1 divide it, for example 0.5 renders half of "
+			"the frames. The options -s and -e count the frames of the changed animation."),
+		QCoreApplication::translate("main", "X"));
+
 	const QCommandLineOption fpkOption("fpk",
 		QCoreApplication::translate("main", "Overrides frames per key parameter."),
 		QCoreApplication::translate("main", "N"));
@@ -276,6 +283,7 @@ cCommandLineInterface::cCommandLineInterface(QCoreApplication *_qApplication)
 	parser.addOption(formatOption);
 	parser.addOption(resOption);
 	parser.addOption(fpkOption);
+	parser.addOption(fpkMultiplierOption);
 	parser.addOption(serverOption);
 	parser.addOption(hostOption);
 	parser.addOption(portOption);
@@ -322,6 +330,7 @@ cCommandLineInterface::cCommandLineInterface(QCoreApplication *_qApplication)
 	cliData.imageFileFormat = parser.value(formatOption);
 	cliData.resolution = parser.value(resOption);
 	cliData.fpkText = parser.value(fpkOption);
+	cliData.fpkMultiplierText = parser.value(fpkMultiplierOption);
 	cliData.server = parser.isSet(serverOption);
 	cliData.host = parser.value(hostOption);
 	cliData.portText = parser.value(portOption);
@@ -420,6 +429,7 @@ void cCommandLineInterface::ReadCLI()
 
 	// specified frames per keyframe
 	if (cliData.fpkText != "") handleFpk();
+	if (cliData.fpkMultiplierText != "") handleFpkMultiplier();
 
 	// specified image file format
 	if (cliData.imageFileFormat != "")
@@ -1209,25 +1219,28 @@ void cCommandLineInterface::handleFpk()
 {
 	bool checkParse = true;
 	const int fpk = cliData.fpkText.toInt(&checkParse);
-	const int highestFpk = 99999; // limit of frames_per_keyframe
-	if (!checkParse || fpk <= 0 || fpk > highestFpk)
+	if (!checkParse || fpk <= 0)
 	{
 		cErrorMessage::showMessage(QObject::tr("Specified frames per key not valid\n"
-																					 "need to be > 0")
-																 + QString(", <= %1").arg(highestFpk),
+																					 "need to be > 0"),
 			cErrorMessage::errorMessage);
 		parser.showHelp(cliErrorFPKInvalid);
 	}
 	gPar->Set("frames_per_keyframe", fpk);
+}
 
-	// every keyframe has its own number of frames, which is used for rendering
-	for (int i = 0; i < gKeyframes->GetNumberOfFrames(); i++)
+void cCommandLineInterface::handleFpkMultiplier()
+{
+	bool checkParse = true;
+	const double multiplier = cliData.fpkMultiplierText.toDouble(&checkParse);
+	if (!checkParse || !(multiplier > 0.0))
 	{
-		cAnimationFrames::sAnimationFrame frame = gKeyframes->GetFrame(i);
-		if (frame.numberOfSubFrames != fpk) framesPerKeyframeChanged = true;
-		frame.numberOfSubFrames = fpk;
-		gKeyframes->ModifyFrame(i, frame);
+		cErrorMessage::showMessage(QObject::tr("Specified multiplier of frames per key not valid\n"
+																					 "need to be > 0"),
+			cErrorMessage::errorMessage);
+		parser.showHelp(cliErrorFPKInvalid);
 	}
+	framesPerKeyframeChanged = gKeyframes->MultiplyFramesPerKeyframe(multiplier);
 }
 
 void cCommandLineInterface::handleImageFileFormat()
