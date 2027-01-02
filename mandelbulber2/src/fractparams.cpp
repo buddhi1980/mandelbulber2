@@ -338,7 +338,9 @@ sParamRender::sParamRender(const std::shared_ptr<cParameterContainer> container,
 	}
 
 	common.fakeLightsColor2Enabled = container->Get<bool>("fake_lights_color_2_enabled");
-	common.fakeLightsColor3Enabled = container->Get<bool>("fake_lights_color_3_enabled");
+	// color 3 is an option inside of color 2, so it's off together with color 2
+	common.fakeLightsColor3Enabled =
+		common.fakeLightsColor2Enabled && container->Get<bool>("fake_lights_color_3_enabled");
 	common.fakeLightsMaxIter = container->Get<int>("fake_lights_max_iter");
 	common.fakeLightsMinIter = container->Get<int>("fake_lights_min_iter");
 	common.fakeLightsOrbitTrap = container->Get<CVector3>("fake_lights_orbit_trap");

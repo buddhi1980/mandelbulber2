@@ -1081,6 +1081,9 @@ void Test::renderSceneWithoutObjects() const
 
 void Test::randomLightsDistributionShape() const
 {
+	void TestOrbitTrapColor3(); // switches of orbit trap lights, in test_orbit_trap_color.cpp
+	TestOrbitTrapColor3();
+
 	// shapes of the volume where random lights are placed (issue #941)
 	using shape = cLights::enumRandomLightsDistributionShape;
 	const int count = 5000;
