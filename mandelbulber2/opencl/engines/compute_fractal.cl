@@ -313,6 +313,22 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 		}
 #endif
 
+		// Numbers in single precision overflow in the first iteration when the point is very far from
+		// the fractal (in local units, so earlier for small objects). It is not a hit. For a power
+		// formula which escaped after one iteration the distance is r * log(r) / 2 for every power, so
+		// the step stays short near the surface. The bits are compared, which also finds infinity and
+		// NaN: fast relaxed math assumes that all numbers are finite.
+		if (i == 0 && mode == calcModeNormal && (as_uint(length(z)) & 0x7fffffffu) > as_uint(1e30f)
+				&& length(point) > 1.0f)
+		{
+			const float pointRadius = length(point);
+			out.maxiter = false;
+			out.distance = 0.5f * pointRadius * min(native_log(pointRadius), 1.0f);
+			out.iters = 1;
+			out.z = z;
+			return out;
+		}
+
 		// calculate r
 
 		aux.r = length(z);
