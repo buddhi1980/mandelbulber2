@@ -178,6 +178,17 @@ public:
 		return sRGBFloat(clPixel.s0, clPixel.s1, clPixel.s2);
 	}
 
+	// Average depth of the samples of a pixel. Samples of the background (depth 1e20) are left out,
+	// because they would move the edge of an object to a multiple of its distance.
+	static inline float MixDepth(float oldDepth, float newDepth, int sampleNumber)
+	{
+		const float background = 1e19f;
+		if (sampleNumber == 1 || oldDepth > background) return newDepth;
+		if (newDepth > background) return oldDepth;
+		const float weight = 1.0f / sampleNumber;
+		return 1.0f / (1.0f / oldDepth * (1.0f - weight) + 1.0f / newDepth * weight);
+	}
+
 private:
 	const int outputIndex = 0;
 	const int outputMeshDistancesIndex = 0;

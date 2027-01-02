@@ -115,6 +115,9 @@ void cDenoiser::Denoise(int boxX, int boxY, int boxWidth, int boxHeight, bool pr
 {
 	// lens blur
 
+	// pixels without an object have the depth 1e20
+	const float backgroundZ = 1e19f;
+
 	// Qt Concurrect is not used because this module is not available in ppa:beiner repository
 
 	// #pragma omp parallel for schedule(dynamic, 1)
@@ -157,6 +160,7 @@ void cDenoiser::Denoise(int boxX, int boxY, int boxWidth, int boxHeight, bool pr
 			float averageZ = 0.0f;
 
 			float totalWeight = 0.0f;
+			float totalWeightZ = 0.0f;
 
 			// for each pixel in filter area
 			for (int dy = -delta; dy <= delta; dy++)
@@ -239,7 +243,12 @@ void cDenoiser::Denoise(int boxX, int boxY, int boxWidth, int boxHeight, bool pr
 							averagePixel.G += inputPixel.G * fweight;
 							averagePixel.B += inputPixel.B * fweight;
 
-							averageZ += 1.0 / inputZ * fweight;
+							// the background would move the edge of an object far behind the object
+							if (inputZ < backgroundZ)
+							{
+								averageZ += 1.0 / inputZ * fweight;
+								totalWeightZ += fweight;
+							}
 
 							totalWeight += fweight;
 						}
@@ -256,9 +265,13 @@ void cDenoiser::Denoise(int boxX, int boxY, int boxWidth, int boxHeight, bool pr
 
 				image->PutPixelImage(xx, yy, averagePixel);
 
-				averageZ = 1.0 / averageZ * totalWeight;
+				// background stays background
+				if (blurZBuffer[xx + yy * width] < backgroundZ && totalWeightZ > 0.0f)
+				{
+					averageZ = 1.0 / averageZ * totalWeightZ;
 
-				image->PutPixelZBuffer(xx, yy, averageZ);
+					image->PutPixelZBuffer(xx, yy, averageZ);
+				}
 			}
 		} // for x
 	} // for y
