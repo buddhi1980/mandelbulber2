@@ -67,7 +67,7 @@ flag** — the real animation/automation options are:
 | `-o`, `--output <file/dir>` | image / animation-frame target (folder must already exist) |
 | `-f`, `--format FMT` | jpg/png/exr/tiff/jxl/hdr (plus `png16`, `png16alpha` legacy) |
 | `-r`, `--res WxH` | override resolution |
-| `-O`, `--override K=V[#K2=V2]` | override settings (`fractalN_KEY=V` for fractal params) |
+| `-O`, `--override K=V[#K2=V2]` | override settings (`fractalN_KEY=V` for fractal params); choices can be given by name (`opencl_mode=full`), a value which the parameter can't store is refused with exit code -18 |
 | `-L`, `--list` | print every valid parameter key + default (then exit) |
 | `settings_file` (positional) | one or many scenes; a list is possible (`--help-input`); `-` reads from stdin |
 | `-n`, `--nogui` | run without GUI (implied by `-K/-F/-q/-L/-t/-b` and by the extended-help options `--help-input/--help-examples/--help-opencl`, so they work over SSH without a display; PR #1188) |
