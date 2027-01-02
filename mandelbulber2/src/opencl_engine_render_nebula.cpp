@@ -61,6 +61,7 @@ void cOpenClEngineRenderNebula::SetParameters(
 
 	listOfUsedFormulas.clear();
 	customFormulaCodes.clear();
+	customFormulasValid = true;
 
 	int formulaIndex = 0;
 	for (int s = 0; s < hybridSequences.GetNumberOfSequences(); s++)
@@ -84,22 +85,16 @@ void cOpenClEngineRenderNebula::SetParameters(
 					formulaCode =
 						formulaCode.replace("CustomIteration", QString("Custom%1Iteration").arg(formulaIndex));
 					formulaCode.replace("__constant sFractalCl *fractal", "__global sFractalCl *fractal");
-					QFile qFile(
-						systemDirectories.GetOpenCLTempFolder() + QDir::separator() + formulaName + ".cl");
-					if (qFile.open(QIODevice::WriteOnly))
-					{
-						qFile.write(formulaCode.toUtf8());
-						qFile.close();
-					}
+					customFormulaCodes.insert(formulaName, formulaCode);
 				}
 				else
 				{
+					customFormulasValid = false;
 					emit EmitErrorMessage(
 						QObject::tr("Custom formula %1 has missing function name CustomIteration()!")
 							.arg(formulaIndex),
 						cErrorMessage::errorMessage, nullptr);
 				}
-				customFormulaCodes.append(formulaCode);
 			}
 
 			listOfUsedFormulas.append(formulaName);
@@ -222,6 +217,8 @@ bool cOpenClEngineRenderNebula::LoadSourcesAndCompile(
 {
 	programsLoaded = false;
 	readyForRendering = false;
+
+	if (!customFormulasValid) return false; // the error was already shown
 
 	QByteArray programEngine;
 	try
@@ -725,8 +722,8 @@ void cOpenClEngineRenderNebula::CreateListOfIncludes(const QStringList &clHeader
 		{
 			if (formulaName.startsWith("custom"))
 			{
-				programEngine.append(LoadUtf8TextFromFile(
-					systemDirectories.GetOpenCLTempFolder() + QDir::separator() + formulaName + ".cl"));
+				// taken from the memory, a file could still contain an older formula
+				programEngine.append(customFormulaCodes.value(formulaName).toUtf8());
 				programEngine.append("\n");
 			}
 			else
