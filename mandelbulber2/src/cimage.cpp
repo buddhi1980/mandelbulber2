@@ -1212,6 +1212,9 @@ void cImage::GetStereoLeftRightImages(std::shared_ptr<cImage> left, std::shared_
 		quint64 halfWidth = width / 2;
 		left->ChangeSize(halfWidth, height, opt);
 		right->ChangeSize(halfWidth, height, opt);
+		// float formats are calculated from postImageFloat with these adjustments when they are saved
+		left->SetImageParameters(adj);
+		right->SetImageParameters(adj);
 
 		for (quint64 y = 0; y < height; y++)
 		{

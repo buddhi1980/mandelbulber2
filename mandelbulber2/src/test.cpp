@@ -1174,7 +1174,9 @@ void Test::testImageSaveWrapper() const
 	}
 	else
 	{
+		extern void TestFloatImageValues(const QString &folder); // in test_float_image.cpp
 		renderImageSave();
+		TestFloatImageValues(testFolder());
 	}
 }
 
