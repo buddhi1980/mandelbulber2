@@ -1055,8 +1055,10 @@ cRenderWorker::sRayRecursionOut cRenderWorker::RayRecursion(
 
 			RayMarching(rayStack[rayIndex].in.rayMarchingIn, &inOut.rayMarchingInOut, &rayMarchingOut);
 
-			// The histograms show only the points where the primary rays hit a surface, like with OpenCL
-			if (rayIndex == 0 && rayMarchingOut.hitIters >= 0)
+			// The histograms show only the points where the primary rays hit a surface, like with OpenCL.
+			// After a reflection the same ray is traced again for the refraction, this isn't a new sample.
+			if (rayIndex == 0 && rayStack[rayIndex].rayBranch == rayBranchReflection
+					&& rayMarchingOut.hitIters >= 0)
 			{
 				workerStatistics.histogramIterations.Add(rayMarchingOut.hitIters);
 				workerStatistics.histogramStepCount.Add(rayMarchingOut.steps);
