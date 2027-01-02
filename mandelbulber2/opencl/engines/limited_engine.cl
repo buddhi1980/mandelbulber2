@@ -415,6 +415,14 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff,
 			float searchAccuracy = 0.001f * consts->params.detailLevel;
 			float searchLimit = 1.0f - searchAccuracy;
 
+			// Result of the last sample which resolved an object. A sample in empty space has no
+			// object, so it must not define the surface that is colored (same rule as RayMarching()).
+			formulaOut hit;
+			hit.objectId = 0;
+			hit.sequenceIndex = -1;
+			hit.transformedPoint = start;
+			hit.hasTransformedPoint = false;
+
 			// ray-marching
 			for (count = 0; count < MAX_RAYMARCHING && scan < consts->params.viewDistanceMax; count++)
 			{
@@ -424,6 +432,7 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff,
 				calcParam.detailSize = distThresh;
 				outF = CalculateDistance(consts, point, &calcParam, &renderData);
 				distance = outF.distance;
+				if (outF.hasTransformedPoint || outF.sequenceIndex >= 0) hit = outF;
 
 				// Apply per-object detailLevelMultiplier to distThresh dynamically
 				if (outF.objectId >= 0 && outF.objectId < renderData.numberOfObjects)
@@ -483,6 +492,7 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff,
 					}
 					outF = CalculateDistance(consts, point, &calcParam, &renderData);
 					distance = outF.distance;
+					if (outF.hasTransformedPoint || outF.sequenceIndex >= 0) hit = outF;
 					step *= 0.5f;
 				}
 			}
@@ -502,6 +512,16 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff,
 			shaderInputData.delta = calcParam.detailSize;
 			shaderInputData.depth = scan;
 			shaderInputData.invertMode = false;
+
+			// Fractals are colored in their own space. Primitives keep the colors of the first fractal
+			// at the point of the scene.
+			shaderInputData.objectId = clamp(hit.objectId, 0, max(renderData.numberOfObjects - 1, 0));
+			bool fractalHit = hit.hasTransformedPoint
+												&& objectsData[shaderInputData.objectId].objectType == objFractal;
+			shaderInputData.sequenceIndex = fractalHit ? hit.sequenceIndex : -1;
+			shaderInputData.transformedPoint = fractalHit ? hit.transformedPoint : point;
+			shaderInputData.hasTransformedPoint = fractalHit;
+
 			shaderInputData.material = material;
 			shaderInputData.palette = palette;
 #ifdef USE_SURFACE_GRADIENT
