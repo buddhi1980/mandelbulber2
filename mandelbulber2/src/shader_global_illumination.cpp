@@ -135,14 +135,17 @@ sRGBFloat cRenderWorker::GlobalIlumination(
 			sRGBFloat outAmbientOcclusion;
 			sRGBFloat outLuminosityEmissive;
 
-			// objectData snapshot kept for debugging; GI now uses material pointer directly
-			[[maybe_unused]] cObjectData objectData = data->objectData[inputCopy.objectId];
 			// material pointer pre-resolved at setup time – direct access, no map
-			// lookup
-			inputCopy.material =
-				(inputCopy.objectId >= 0 && inputCopy.objectId < static_cast<int>(data->objectData.size()))
-					? &data->materials[data->objectData[inputCopy.objectId].materialId]
-					: nullptr;
+			// lookup. materialId comes from the scene file (node_<id>_material) and is not
+			// restricted to the materials really present, so it needs the same range test as
+			// the other shaders (see cRenderWorker::RayRecursion()).
+			inputCopy.material = nullptr;
+			if (inputCopy.objectId >= 0 && inputCopy.objectId < static_cast<int>(data->objectData.size()))
+			{
+				const int matId = data->objectData[inputCopy.objectId].materialId;
+				if (matId >= 0 && matId < static_cast<int>(data->materials.size()))
+					inputCopy.material = &data->materials[matId];
+			}
 			if (!inputCopy.material) return out; // materialId == -1: render black (skip GI)
 
 			// letting colors from textures (before normal map shader)
