@@ -71,6 +71,7 @@
 #include "rendering_configuration.hpp"
 #include "scheduler.hpp"
 #include "settings.hpp"
+#include "stereo.h"
 #include "system.hpp"
 #include "system_directories.hpp"
 #include "texture.hpp"
@@ -1028,6 +1029,43 @@ void Test::renderSimple() const
 		renderJob->Execute();
 	else
 		QVERIFY2(renderJob->Execute(), "example render failed.");
+
+	// red-cyan images with DOF or screen space ambient occlusion are rendered separately for each
+	// eye. Stopping the first render has to stop the whole image.
+	{
+		if (IsBenchmarking()) return;
+		testPar->Set("image_width", 64);
+		testPar->Set("image_height", 64);
+		testPar->Set("opencl_enabled", false);
+		testPar->Set("stereo_enabled", true);
+		testPar->Set("stereo_mode", int(cStereo::stereoRedCyan));
+		testPar->Set("DOF_enabled", true);
+		testPar->Set("DOF_monte_carlo", false);
+
+		for (const int stopInPass : {0, 1, 2})
+		{
+			bool stopRequest = false;
+			int startedPasses = 0;
+			int fullyRendered = 0;
+			std::shared_ptr<cImage> image(new cImage(64, 64));
+			cRenderJob renderJob(testPar, testParFractal, image, 1, &stopRequest);
+			connect(&renderJob, &cRenderJob::updateProgressAndStatus, this,
+				[&](const QString &, const QString &progressText)
+				{
+					// the request of the user comes when the render of the pass is already running
+					if (progressText == QObject::tr("Starting rendering of image"))
+						startedPasses++;
+					else if (stopInPass > 0 && startedPasses == stopInPass)
+						stopRequest = true;
+				});
+			connect(&renderJob, &cRenderJob::fullyRendered, this, [&]() { fullyRendered++; });
+			QVERIFY(renderJob.Init(cRenderJob::still, config));
+			const bool result = renderJob.Execute();
+			QCOMPARE(startedPasses, stopInPass == 1 ? 1 : 2);
+			QCOMPARE(result, stopInPass == 0);
+			QCOMPARE(fullyRendered, stopInPass == 0 ? 1 : 0);
+		}
+	}
 }
 
 void Test::renderSceneWithoutObjects() const
