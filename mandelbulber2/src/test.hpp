@@ -71,6 +71,10 @@ private:
 	void testFlight() const;
 	void testKeyframe() const;
 	void renderSimple() const;
+private slots:
+	void flatImagePreview() const;
+
+private:
 	void renderImageSave() const;
 	void regressionScenes() const;
 
