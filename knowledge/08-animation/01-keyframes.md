@@ -115,6 +115,29 @@ Notes taken from the code:
   frames — and feed the resulting points to `-D`/`--distance-points` (see
   [04-automation.md](04-automation.md)).
 
+### Optical flow camera path
+
+With `keyframe_optical_flow_camera` (checkbox "Steady camera path for zooms", off by default)
+`cKeyframes::InterpolateCamera()` replaces the interpolated `camera`, `target` and `camera_top` by a
+path on which the image changes with a steady speed, also when the distances to the target differ by
+many orders of magnitude (issue #961). The morph types of these three tracks are not used then.
+
+[`camera_path_interpolation.cpp`](../../mandelbulber2/src/camera_path_interpolation.cpp) treats
+(2 * target, distance to the target) as a point of the hyperbolic half-space. Between two keyframes
+the path is a geodesic; with more keyframes it is a Bezier curve made of geodesics, so the speed
+doesn't jump at the keyframes. The rotation is interpolated with quaternions in the same way. The
+speed at a keyframe is limited like in the monotone interpolation of Fritsch and Carlson, so a long
+segment after a short one doesn't swing back or beyond the keyframes. Between keyframes where the
+camera is exactly at the target, the normal interpolation is used.
+Looped animations and different numbers of frames per keyframe are supported.
+
+When the camera flies forward and the next target is much further away (a keyframe made by a click on
+the view from close to the surface), the shortest path of the target goes back first. The Catmull-Rom
+method of OptFlowCam goes back by nearly the same amount; this was calculated with its formulas
+rewritten, the program of its authors was not run. `ChooseViewPoint()` therefore compares the path of
+the target with the path of the point as far behind the camera, and takes the clearly shorter one for
+this segment.
+
 ## Per-parameter enable, empty cells, and value ranges
 
 `cOneParameter` ([`one_parameter.hpp`](../../mandelbulber2/src/one_parameter.hpp)) does **not**
@@ -292,6 +315,8 @@ file carries only new-format column names (round-trip stable).
   avoid the 360° wrap-around jerk.
 - Enable `keyframe_spline_ends_extrapolate` when the first/last segment flattens; it stops the spline
   from pinning a zero slope at the ends.
+- Enable `keyframe_optical_flow_camera` for deep zooms, where the other interpolations reach the small
+  detail only in the last frames before the keyframe.
 - Keep `frames_per_keyframe` consistent for even timing; uneven per-key values are honoured by the
   spline x-domain but change the pacing (watch the `Camera speed` row).
 - For camera animations run **auto-validate** (`keyframe_auto_validate`) with a small

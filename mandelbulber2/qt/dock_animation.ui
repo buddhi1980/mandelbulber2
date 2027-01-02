@@ -1444,6 +1444,22 @@
                         </property>
                        </widget>
                       </item>
+                      <item row="8" column="0" colspan="3">
+                       <widget class="MyCheckBox" name="checkBox_keyframe_optical_flow_camera">
+                        <property name="sizePolicy">
+                         <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
+                          <horstretch>0</horstretch>
+                          <verstretch>0</verstretch>
+                         </sizepolicy>
+                        </property>
+                        <property name="toolTip">
+                         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Moves the camera and the target on a path where the image changes with a steady speed, also when the distances between the keyframes are very different. Recommended for deep zooms.&lt;/p&gt;&lt;p&gt;The interpolation types of camera, target and camera top are not used then.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                        </property>
+                        <property name="text">
+                         <string>Steady camera path for zooms (optical flow)</string>
+                        </property>
+                       </widget>
+                      </item>
                      </layout>
                     </item>
                    </layout>
