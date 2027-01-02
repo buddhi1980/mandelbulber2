@@ -716,6 +716,8 @@ void Test::testKeyframeWrapper() const
 	else
 	{
 		testKeyframe();
+		void TestOpenClSelectedDevice(); // in test_opencl_selected_device.cpp
+		TestOpenClSelectedDevice();
 	}
 }
 
