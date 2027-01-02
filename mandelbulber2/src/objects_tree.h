@@ -10,6 +10,7 @@
 
 #include <QString>
 #include <QHash>
+#include <QSet>
 #include <memory>
 #include <vector>
 #include "object_node_type.h"
@@ -118,6 +119,11 @@ public:
 	// Returns the list of node IDs (int) for all nodes that have a "node_XXXX_definition" parameter
 	// in the given parameter container.
 	static QList<int> GetDefinedNodeIds(std::shared_ptr<const cParameterContainer> params);
+
+	// Returns the numbers which follow the prefix ("node_", "light", "primitive_sphere_") in the
+	// animated parameters. Tracks of a removed object stay until the animation table is refreshed,
+	// so a new object must not get one of these numbers.
+	static QSet<int> GetAnimatedNumbers(const QString &prefix);
 
 	// Returns a flat list of all tree nodes parsed from "node_XXXX_definition" parameters.
 	// The list is sorted in tree display order (displayOrder, then node ID as tiebreaker)

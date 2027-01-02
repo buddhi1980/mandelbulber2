@@ -424,6 +424,7 @@ int cObjectsTreeWidget::findNextAvailableNodeId() const
 		int nodeId = item->data(treeData::nodeId, Qt::UserRole).toInt();
 		if (nodeId > 0) usedIds.insert(nodeId);
 	}
+	usedIds.unite(cObjectsTree::GetAnimatedNumbers("node_"));
 
 	int newId = 1;
 	while (usedIds.contains(newId))
@@ -495,11 +496,17 @@ int cObjectsTreeWidget::findNextAvailableLightNumber() const
 		int objectId = item->data(treeData::objectId, Qt::UserRole).toInt();
 		if (objectId > 0) usedNumbers.insert(objectId);
 	}
+	return GetFreeLightNumber(usedNumbers, params);
+}
 
+int cObjectsTreeWidget::GetFreeLightNumber(
+	QSet<int> usedNumbers, std::shared_ptr<cParameterContainer> params)
+{
 	// Light parameter sets that exist without a node (legacy dev-tree scenes) are also
 	// reserved so a new light never silently redefines them.
 	for (int index : cLights::GetListOfLights(params))
 		usedNumbers.insert(index);
+	usedNumbers.unite(cObjectsTree::GetAnimatedNumbers("light"));
 
 	int newNumber = 1;
 	while (usedNumbers.contains(newNumber))
@@ -1799,6 +1806,9 @@ int cObjectsTreeWidget::DuplicateNodesInParams(const QList<sDuplicateNodeInfo> &
 		}
 	}
 
+	usedNodeIds.unite(cObjectsTree::GetAnimatedNumbers("node_"));
+	usedLightNumbers.unite(cObjectsTree::GetAnimatedNumbers("light"));
+
 	// Build ID mappings: oldId -> newId
 	QMap<int, int> nodeIdMap;
 	QMap<int, int> fractalObjectIdMap;
@@ -1856,6 +1866,8 @@ int cObjectsTreeWidget::DuplicateNodesInParams(const QList<sDuplicateNodeInfo> &
 		else if (info.nodeType == int(enumNodeType::light) && info.objectId > 0)
 		{
 			lightObjectIdMap[info.objectId] = nextLightNumber++;
+			while (usedLightNumbers.contains(nextLightNumber))
+				++nextLightNumber;
 		}
 	}
 

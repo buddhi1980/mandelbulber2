@@ -8,6 +8,7 @@
 #ifndef MANDELBULBER2_QT_OBJECTS_TREE_WIDGET_H_
 #define MANDELBULBER2_QT_OBJECTS_TREE_WIDGET_H_
 
+#include <QSet>
 #include <QWidget>
 #include <QComboBox>
 #include <QLabel>
@@ -64,6 +65,11 @@ public:
 	// Returns the new root node ID, or -1 on failure.
 	static int DuplicateNodesInParams(const QList<sDuplicateNodeInfo> &nodes,
 		std::shared_ptr<cParameterContainer> params, std::shared_ptr<cFractalContainer> fractalParams);
+
+	// Returns the smallest light number which is not in the list, not defined in the parameters
+	// and not animated.
+	static int GetFreeLightNumber(
+		QSet<int> usedNumbers, std::shared_ptr<cParameterContainer> params);
 
 	void UpdateTree(
 		std::shared_ptr<cParameterContainer> params, std::shared_ptr<cFractalContainer> fractalParams);

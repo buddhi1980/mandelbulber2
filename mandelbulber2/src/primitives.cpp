@@ -359,13 +359,15 @@ int cPrimitives::NewPrimitiveIndex(
 
 	int newId = 0;
 
+	const QSet<int> animatedIds = cObjectsTree::GetAnimatedNumbers(primitiveName + "_");
+
 	// look for the lowest free id
 	bool occupied = true;
 
 	while (occupied)
 	{
 		newId++;
-		occupied = false;
+		occupied = animatedIds.contains(newId);
 		for (const auto &primitiveItem : listOfPrimitives)
 		{
 			if (objectType == primitiveItem.type && newId == primitiveItem.id) occupied = true;
