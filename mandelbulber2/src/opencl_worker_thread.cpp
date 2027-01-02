@@ -91,6 +91,21 @@ bool cOpenClWorkerThread::checkErr(cl_int err, QString functionName)
 
 void cOpenClWorkerThread::ProcessRenderingLoop()
 {
+	// an exception which leaves the thread would end the whole program
+	try
+	{
+		RenderTiles();
+	}
+	catch (const std::bad_alloc &)
+	{
+		outOfMemory = true;
+		finishedWithSuccess = false;
+		emit finished();
+	}
+}
+
+void cOpenClWorkerThread::RenderTiles()
+{
 	int startTile = deviceIndex;
 	if (startTile >= scheduler->getTileSequence()->length())
 	{
@@ -142,7 +157,7 @@ void cOpenClWorkerThread::ProcessRenderingLoop()
 			//			qDebug() << "starting tile" << tile << gridX << gridY << jobX << jobY << jobWidth
 			//							 << jobHeight;
 
-			if (*stopRequest || systemData.globalStopRequest)
+			if (*stopRequest || abortRequest || systemData.globalStopRequest)
 			{
 				emit finished();
 				finishedWithSuccess = false;
@@ -206,7 +221,7 @@ void cOpenClWorkerThread::ProcessRenderingLoop()
 			}
 		} // next tile
 
-		if (*stopRequest || systemData.globalStopRequest)
+		if (*stopRequest || abortRequest || systemData.globalStopRequest)
 		{
 			emit finished();
 			finishedWithSuccess = false;

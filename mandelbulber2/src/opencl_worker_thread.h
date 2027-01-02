@@ -37,6 +37,7 @@
 
 #ifdef USE_OPENCL
 
+#include <atomic>
 #include <memory>
 
 #include <QObject>
@@ -91,8 +92,12 @@ public:
 	void setMaxWorkgroupSize(int _maxWorkgroupSize) { this->maxWorkgroupSize = _maxWorkgroupSize; }
 	void setSettingsFile(const QString &_settingsFile) { settingsFile = _settingsFile; }
 	bool wasFishedWithSuccess() { return finishedWithSuccess; }
+	bool wasOutOfMemory() const { return outOfMemory; }
+	// ends only this worker, without a change of the stop request, which belongs to the user
+	void Abort() { abortRequest = true; }
 
 private:
+	void RenderTiles();
 	bool ProcessClQueue(
 		quint64 jobX, quint64 jobY, quint64 pixelsLeftX, quint64 pixelsLeftY, quint64 seqienceSize);
 	static bool checkErr(cl_int err, QString functionName);
@@ -126,6 +131,8 @@ private:
 	double reservedGpuTime;
 	int maxMonteCarloSamples;
 	bool finishedWithSuccess;
+	bool outOfMemory = false;
+	std::atomic<bool> abortRequest{false};
 	int antiAliasingDepth;
 	int isFullEngine;
 	int maxWorkgroupSize;
