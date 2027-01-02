@@ -50,6 +50,7 @@ typedef struct
 	sFractalColoringCl fractalColoring;
 	
 	matrix33 rotMatrixTexture;
+	matrix33 rotMatrixColorTexture;
 	matrix33 rotMatrixPerlinNoise;
 	
 	cl_float3 specularColor;
@@ -57,6 +58,8 @@ typedef struct
 	
 	cl_float3 textureCenter;
 	cl_float3 textureScale;
+	cl_float3 colorTextureCenter;
+	cl_float3 colorTextureScale;
 	cl_float3 perlinNoisePeriod;
 	cl_float3 perlinNoisePositionOffset;
 	
@@ -130,6 +133,7 @@ typedef struct
 	cl_int perlinNoiseTransparencyAlphaInvert;
 
 	cl_int useColorTexture;
+	cl_int colorTextureOwnMapping;
 	cl_int useDiffusionTexture;
 	cl_int useLuminosityTexture;
 	cl_int luminosityTextureMultiply;
@@ -227,10 +231,13 @@ sMaterialCl clCopySMaterialCl(const cMaterial &source)
 
 	target.textureCenter = toClFloat3(source.textureCenter);
 	target.textureScale = toClFloat3(source.textureScale);
+	target.colorTextureCenter = toClFloat3(source.colorTextureCenter);
+	target.colorTextureScale = toClFloat3(source.colorTextureScale);
 	target.perlinNoisePeriod = toClFloat3(source.perlinNoisePeriod);
 	target.perlinNoisePositionOffset = toClFloat3(source.perlinNoisePositionOffset);
 
 	target.rotMatrixTexture = toClMatrix33(source.rotMatrixTexture);
+	target.rotMatrixColorTexture = toClMatrix33(source.rotMatrixColorTexture);
 	target.rotMatrixPerlinNoise = toClMatrix33(source.rotMatrixPerlinNoise);
 
 	target.textureMappingType = static_cast<enumTextureMappingCl>(source.textureMappingType);
@@ -256,6 +263,7 @@ sMaterialCl clCopySMaterialCl(const cMaterial &source)
 	target.perlinNoiseTransparencyAlphaInvert = source.perlinNoiseTransparencyAlphaInvert;
 
 	target.useColorTexture = source.useColorTexture;
+	target.colorTextureOwnMapping = source.colorTextureOwnMapping;
 	target.useDiffusionTexture = source.useDiffusionTexture;
 	target.useLuminosityTexture = source.useLuminosityTexture;
 	target.luminosityTextureMultiply = source.luminosityTextureMultiply;

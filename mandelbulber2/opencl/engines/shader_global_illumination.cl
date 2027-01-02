@@ -184,17 +184,17 @@ float3 GlobalIlumination(__constant sClInConstants *consts, sRenderData *renderD
 #if USE_TEXTURES
 #ifdef USE_COLOR_TEXTURE
 			inputCopy.texColor = TextureShader(consts, calcParam, &inputCopy, renderData, objectData,
-				inputCopy.material->colorTextureIndex, 1.0f);
+				inputCopy.material->colorTextureIndex, 1.0f, true);
 #endif
 
 #ifdef USE_DIFFUSION_TEXTURE
 			inputCopy.texDiffuse = TextureShader(consts, calcParam, &inputCopy, renderData, objectData,
-				inputCopy.material->diffusionTextureIndex, 1.0f);
+				inputCopy.material->diffusionTextureIndex, 1.0f, false);
 #endif
 
 #ifdef USE_LUMINOSITY_TEXTURE
 			inputCopy.texLuminosity = TextureShader(consts, calcParam, &inputCopy, renderData, objectData,
-				inputCopy.material->luminosityTextureIndex, 0.0f);
+				inputCopy.material->luminosityTextureIndex, 0.0f, false);
 #endif
 #endif
 

@@ -75,22 +75,23 @@ sRGBFloat cRenderWorker::TextureShader(
 		pointModified = params->common.mRotFractalRotation.RotateVector(pointModified);
 	}
 
-	CVector2<float> texPoint =
-		TextureMapping(pointModified, input.normal, objectData, mat, &textureVectorX, &textureVectorY)
-		+ CVector2<float>(0.5, 0.5);
+	const bool colorTexture = (texSelect == texture::texColor);
+	CVector2<float> texPoint = TextureMapping(pointModified, input.normal, objectData, mat,
+															 &textureVectorX, &textureVectorY, colorTexture)
+														 + CVector2<float>(0.5, 0.5);
 
 	if (textureSeq == nullptr)
 	{
 		// mipmapping - calculation of texture pixel size
 		float delta = CalcDelta(input.point);
-		float deltaTexX =
-			(TextureMapping(pointModified + textureVectorX * delta, input.normal, objectData, mat)
-				+ CVector2<float>(0.5, 0.5) - texPoint)
-				.Length();
-		float deltaTexY =
-			(TextureMapping(pointModified + textureVectorY * delta, input.normal, objectData, mat)
-				+ CVector2<float>(0.5, 0.5) - texPoint)
-				.Length();
+		float deltaTexX = (TextureMapping(pointModified + textureVectorX * delta, input.normal,
+												 objectData, mat, nullptr, nullptr, colorTexture)
+											 + CVector2<float>(0.5, 0.5) - texPoint)
+												.Length();
+		float deltaTexY = (TextureMapping(pointModified + textureVectorY * delta, input.normal,
+												 objectData, mat, nullptr, nullptr, colorTexture)
+											 + CVector2<float>(0.5, 0.5) - texPoint)
+												.Length();
 
 		if (deltaTexX > 0.5) deltaTexX = 1.0 - deltaTexX;
 		if (deltaTexY > 0.5) deltaTexY = 1.0 - deltaTexY;
