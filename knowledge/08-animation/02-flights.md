@@ -100,7 +100,8 @@ renderJob->UpdateParameters(...); renderJob->Execute();
 SaveImage(GetFlightFilename(index, ...), ...);
 ```
 
-`GetFlightFilename` produces `<anim_flight_dir>frame_0000123.<ext>` (7-digit zero-padded). A resume
+`GetFlightFilename` produces `<anim_flight_dir>frame_0000123.<ext>` (7-digit zero-padded).
+`FolderWithSeparator()` adds the separator when the folder has none at its end. A resume
 pass (`CheckWhichFramesAreAlreadyRendered`) skips frames whose file already exists, so an interrupted
 flight render can continue. NetRender distribution (server assigns ranges of recorded frames to
 clients) is handled through the `NetRender*` signals of the class.

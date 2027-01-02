@@ -69,6 +69,11 @@ private:
 
 	void renderExamples() const;
 	void testFlight() const;
+
+private slots:
+	void animationFolderSeparator() const;
+
+private:
 	void testKeyframe() const;
 	void renderSimple() const;
 	void renderImageSave() const;

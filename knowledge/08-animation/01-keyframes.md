@@ -235,6 +235,8 @@ Frame names come from `GetKeyframeFilename(index, subIndex, netRenderCache)`:
 <anim_keyframe_dir>frame_0000123.<ext>     // 7-digit zero-padded, or netrender cache dir
 ```
 
+`FolderWithSeparator()` adds the separator when the folder has none at its end.
+
 `cAnimationRenderTimes` (guarded by `anim_save_render_times`) times every frame and writes a
 `render_times.csv` + a min/mean/max/total summary. Looping (`keyframe_animation_loop`) makes the
 morph cache wrap around; `keyframe_constant_target_distance` keeps the camera→target distance fixed.

@@ -79,5 +79,7 @@ sAnimatedTextureFrames AnimatedTextureFrames(int frameNo, double speed, bool ble
 bool fileTouch(const QString &filePath);
 // file name with ".extension" appended unless it already ends with it (any letter case)
 QString EnsureFileExtension(const QString &fileName, const QString &extension);
+// folder with a separator at the end, so a file name can be put after it; an empty text stays empty
+QString FolderWithSeparator(const QString &folder);
 
 #endif /* MANDELBULBER2_SRC_FILES_H_ */

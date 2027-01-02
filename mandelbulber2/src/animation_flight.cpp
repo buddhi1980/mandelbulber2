@@ -897,6 +897,10 @@ bool cFlightAnimation::AllFramesAlreadyRendered(
 
 void cFlightAnimation::InitJobsForClients(const sFrameRanges &frameRanges)
 {
+	// names of the files received from the clients are put directly after the text of the parameter
+	params->Set("anim_flight_dir", FolderWithSeparator(params->Get<QString>("anim_flight_dir")));
+	if (ui) ui->text_anim_flight_dir->setText(params->Get<QString>("anim_flight_dir"));
+
 	int numberOfFramesForNetRender;
 	if (gNetRender->GetClientCount() == 0)
 	{
@@ -1604,7 +1608,7 @@ QString cFlightAnimation::GetFlightFilename(int index, bool netRenderCache) cons
 	}
 	else
 	{
-		dir = params->Get<QString>("anim_flight_dir");
+		dir = FolderWithSeparator(params->Get<QString>("anim_flight_dir"));
 	}
 
 	QString filename = dir + "frame_" + QString("%1").arg(index, 7, 10, QChar('0'));
