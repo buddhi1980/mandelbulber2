@@ -199,6 +199,8 @@ void cSettingsCleaner::runCleaner()
 	std::shared_ptr<cImage> actualImage = ui->previewwidget_actual->GetImage();
 	std::shared_ptr<cImage> cleanedImage = ui->previewwidget_cleaned->GetImage();
 	double referenceNoise = cleanedImage->VisualCompare(actualImage, false);
+	const bool referenceFailed =
+		ui->previewwidget_actual->IsRenderingFailed() || ui->previewwidget_cleaned->IsRenderingFailed();
 	double referenceDistane =
 		gMainInterface->GetDistanceForPoint(actualParams->Get<CVector3>("camera"));
 
@@ -299,7 +301,9 @@ void cSettingsCleaner::runCleaner()
 			cleanedImage = ui->previewwidget_cleaned->GetImage();
 			double diff = cleanedImage->VisualCompare(actualImage, false);
 
-			if (diff > 1.5 * referenceNoise || changedDistance)
+			// after a render error the pictures can't be compared, so the parameter is kept
+			if (diff > 1.5 * referenceNoise || changedDistance || referenceFailed
+					|| ui->previewwidget_cleaned->IsRenderingFailed())
 			{
 				container->SetFromOneParameter(parameterName, settingBeforeClean);
 				listOfKeptParameters.append(par);

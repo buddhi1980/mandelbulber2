@@ -156,6 +156,7 @@ bool cThumbnailWidget::AssignParameters(std::shared_ptr<const cParameterContaine
 	std::shared_ptr<const cFractalContainer> _fractal, bool respectThumbnailsPreference)
 {
 	isFullyRendered = false;
+	renderingFailed = false;
 	if (image)
 	{
 		params.reset(new cParameterContainer);
@@ -368,6 +369,20 @@ void cThumbnailWidget::slotRender()
 
 		WriteLog(QString("Starting rendering of %1").arg(renderJob->settingsFile), 1);
 		renderJob->Init(cRenderJob::still, config);
+
+		const int thisRender = ++renderNumber;
+		renderingFailed = false;
+		connect(renderJob, &cRenderJob::finished, this,
+			[this, thisRender]()
+			{
+				if (thisRender != renderNumber || isFullyRendered || stopRequest) return;
+				// Rendering ended with an error, so fullyRendered() wasn't emitted. Without this the code
+				// which waits for IsRendered() would never continue.
+				renderingFailed = true;
+				isRendered = true;
+				isFullyRendered = true;
+				hash.clear(); // the same parameters can be rendered again
+			});
 
 		QThread *thread = new QThread;
 		renderJob->moveToThread(thread);

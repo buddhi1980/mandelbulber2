@@ -1405,7 +1405,10 @@ void cRandomizerDialog::slotCleanUp()
 		double diff = cleanedImage->VisualCompare(actualImage, false);
 
 		// retrieve randomized parameter because change was significant
-		if (diff > referenceNoise * 3)
+		// or can't be measured, because one of the pictures is missing after a render error
+		if (diff > referenceNoise * 3 || cleanedPreview->IsRenderingFailed()
+				|| referenceNoisePreview->IsRenderingFailed()
+				|| ui->previewwidget_actual->IsRenderingFailed())
 		{
 			cOneParameter parameterActual = containerActual->GetAsOneParameter(parameterName);
 			containerCleaned->SetFromOneParameter(parameterName, parameterActual);

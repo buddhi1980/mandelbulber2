@@ -78,6 +78,8 @@ public:
 	void DisableThumbnailCache() { disableThumbnailCache = true; }
 	void SetSettingsFile(const QString &file) { settingsFile = file; }
 	bool IsRendered() const { return isFullyRendered; }
+	// true if the last rendering ended with an error, so the picture is not usable
+	bool IsRenderingFailed() const { return renderingFailed; }
 	std::shared_ptr<cImage> GetImage() { return image; };
 	QString GetThumbnailFileName() const;
 	void StopRequest() { stopRequest = true; }
@@ -130,6 +132,8 @@ private:
 	// timer for random trigger for rendering (renders thumbnail even when is not visible)
 	QTimer *timer;
 	QElapsedTimer renderingTimeTimer;
+	bool renderingFailed = false;
+	int renderNumber = 0; // to ignore the end of an older render job
 
 protected:
 	double lastRenderTime;
