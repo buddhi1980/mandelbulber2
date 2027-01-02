@@ -226,7 +226,7 @@ void cHeadless::RenderVoxel(QString voxelFormat)
 			std::unique_ptr<cMeshExport> meshExport(new cMeshExport(
 				samplesX, samplesY, samplesZ, limitMin, limitMax, fileString, maxIter, meshConfig));
 			QObject::connect(meshExport.get(),
-				SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)), this,
+				SIGNAL(signalUpdateProgressAndStatus(const QString &, const QString &, double)), this,
 				SLOT(slotUpdateProgressAndStatus(const QString &, const QString &, double)));
 			meshExport->ProcessVolume();
 		}

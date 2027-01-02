@@ -58,6 +58,9 @@ sliceWidth/Height,maxiter,distThresh,coloredMesh})` selects `slicer_engine.cl`
 (`-DMESH_EXPORT`, `opencl/engines/slicer_engine.cl`), whose `fractal3D` kernel maps
 (pixelX, pixelY, sliceIndex) to grid points and writes distance+color arrays; CPU side still does
 the cubes traversal. The same GPU path serves voxel export.
+`slicesAlongZ` in `sClMeshExport` selects the slice axis: x for the mesh, z for the voxel export. The
+vectors have to stay at the beginning of this structure, because MSVC doesn't always align them to 16
+bytes and the layouts of the host and OpenCL would differ.
 
 ## Mesh export: formats and options
 

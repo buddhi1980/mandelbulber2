@@ -47,6 +47,7 @@ public:
 	cMeshExport(int w, int h, int l, CVector3 limitMin, CVector3 limitMax, QString outputFileName,
 		int maxIter, MeshFileSave::structSaveMeshConfig meshConfig);
 	~cMeshExport() override;
+	bool IsCompleted() const { return completed; } // the file with the complete mesh was written
 
 signals:
 	void signalUpdateProgressAndStatus(
@@ -65,6 +66,7 @@ private:
 	QString outputFileName;
 	int maxIter;
 	bool stop;
+	bool completed = false;
 	cProgressText progressText;
 	MeshFileSave::structSaveMeshConfig meshConfig;
 };

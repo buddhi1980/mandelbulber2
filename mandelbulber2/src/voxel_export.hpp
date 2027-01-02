@@ -41,9 +41,13 @@
 #define MANDELBULBER2_SRC_VOXEL_EXPORT_HPP_
 
 #include <QDir>
+#include <memory>
+
 #include <QObject>
+#include <QTemporaryDir>
 
 #include "algebra.hpp"
+#include "error_message.hpp"
 
 class cVoxelExport : public QObject
 {
@@ -53,6 +57,8 @@ public:
 	cVoxelExport(int w, int h, int l, CVector3 limitMin, CVector3 limitMax, QDir folder, int maxIter,
 		bool greyscale);
 	~cVoxelExport() override;
+	bool IsCompleted() const { return completed; } // all slices were written
+	static QStringList FindLayers(const QDir &folder);
 
 signals:
 	void updateProgressAndStatus(const QString &text, const QString &progressText, double progress);
@@ -64,15 +70,21 @@ public slots:
 
 private:
 	bool StoreLayer(int z) const;
+	bool PrepareFolder();
+	bool MoveLayersFromTemporaryFolder();
+	void ShowMessage(const QString &text, cErrorMessage::enumMessageType type) const;
 
 	std::vector<unsigned char> voxelLayer;
 	long long w, h, l;
 	CVector3 limitMin;
 	CVector3 limitMax;
-	QDir folder;
+	QDir folder; // where layers are written
+	QDir finalFolder;
+	std::unique_ptr<QTemporaryDir> temporaryFolder; // used when the final folder has older slices
 	int maxIter;
 	bool greyscale;
 	bool stop;
+	bool completed = false;
 };
 
 #endif /* MANDELBULBER2_SRC_VOXEL_EXPORT_HPP_ */
