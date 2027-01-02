@@ -519,6 +519,8 @@ void Test::testFlightWrapper() const
 	else
 	{
 		testFlight();
+		void TestOpenClIdenticalDevices(); // in test_opencl_identical_devices.cpp
+		TestOpenClIdenticalDevices();
 	}
 }
 

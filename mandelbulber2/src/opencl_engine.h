@@ -104,6 +104,7 @@ protected:
 	static bool checkErr(cl_int err, QString functionName);
 	bool Build(const QByteArray &programString, QString *errorText, bool quiet);
 	bool CreateKernels();
+	bool UseProgramOfIdenticalDevice(int d);
 	void InitOptimalJob(std::shared_ptr<const cParameterContainer> params);
 	void UpdateOptimalJobStart(quint64 pixelsLeft);
 	void UpdateOptimalJobEnd();
