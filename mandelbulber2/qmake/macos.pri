@@ -11,7 +11,7 @@ openClFiles.files = $$ROOT/opencl
 openClFiles.path = Contents/Resources
 QMAKE_BUNDLE_DATA += openClFiles
 
-openSharedFiles.files = $$SHARED/examples $$SHARED/materials $$SHARED/icons $$SHARED/sounds $$SHARED/textures $$SHARED/toolbar $$SHARED/data
+openSharedFiles.files = $$SHARED/examples $$SHARED/materials $$SHARED/icons $$SHARED/sounds $$SHARED/textures $$SHARED/toolbar $$SHARED/data $$SHARED/scripts
 openSharedFiles.path = Contents/Resources
 QMAKE_BUNDLE_DATA += openSharedFiles
 
