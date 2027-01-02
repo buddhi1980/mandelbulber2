@@ -100,8 +100,8 @@ public:
 	};
 
 private:
-	bool PrepareEndExtrapolation(
-		int key, int keySlot, int count, const double *x, sEndExtrapolation *out) const;
+	bool PrepareEndExtrapolation(int key, int keySlot, int count, const double *x, int firstKey,
+		int lastKey, sEndExtrapolation *out) const;
 
 	bool extrapolateEnds = false;
 	int listSize;

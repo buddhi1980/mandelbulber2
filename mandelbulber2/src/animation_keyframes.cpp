@@ -2279,7 +2279,7 @@ void cKeyframeAnimation::InsertKeyframeInBetween(int index)
 
 		// add new frame to container
 		keyframes->AddFrame(
-			tempPar, tempFractPar, keyframes->GetFramesPerKeyframe(index - 1) / 2, index);
+			tempPar, tempFractPar, qMax(1, keyframes->GetFramesPerKeyframe(index - 1) / 2), index);
 		keyframes->UpdateFramesIndexesTable();
 
 		params->Set("frame_no", keyframes->GetFrameIndexForKeyframe(index));
@@ -2300,7 +2300,7 @@ void cKeyframeAnimation::InsertKeyframeInBetween(int index)
 
 		// change frames per keyframe in previous keyframe
 		cAnimationFrames::sAnimationFrame frame = keyframes->GetFrame(index - 1);
-		frame.numberOfSubFrames = frame.numberOfSubFrames / 2;
+		frame.numberOfSubFrames = qMax(1, frame.numberOfSubFrames / 2);
 		keyframes->ModifyFrame(index - 1, frame);
 
 		keyframes->UpdateFramesIndexesTable();
@@ -2501,6 +2501,7 @@ void cKeyframeAnimation::ModifyValueInCells(
 				frame.numberOfSubFrames *= modifier;
 			else if (mode == modifyModeIncrease)
 				frame.numberOfSubFrames += modifier;
+			if (frame.numberOfSubFrames < 1) frame.numberOfSubFrames = 1;
 
 			keyframes->ModifyFrame(index, frame);
 		}

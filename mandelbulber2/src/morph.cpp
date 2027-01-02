@@ -303,21 +303,20 @@ cOneParameter cMorph::Linear(const int key, const double factor, const bool angu
 }
 
 // Finds the slots of the interpolation window which lie before the first or after the last
-// keyframe. keySlot is the slot of 'key', x[] the positions of the slots. Returns false when
-// there is nothing to extrapolate.
-bool cMorph::PrepareEndExtrapolation(
-	int key, int keySlot, int count, const double *x, sEndExtrapolation *out) const
+// keyframe (firstKey, lastKey). keySlot is the slot of 'key', x[] the positions of the slots.
+// Returns false when there is nothing to extrapolate.
+bool cMorph::PrepareEndExtrapolation(int key, int keySlot, int count, const double *x, int firstKey,
+	int lastKey, sEndExtrapolation *out) const
 {
-	const int lastKey = dataSets.size() - 1;
-	if (!extrapolateEnds || lastKey < 1) return false;
+	if (!extrapolateEnds || lastKey <= firstKey) return false;
 
 	bool any = false;
 	for (int s = 0; s < count; s++)
 	{
 		const int virtualKey = key + s - keySlot;
-		if (virtualKey < 0)
+		if (virtualKey < firstKey)
 		{
-			out[s].endSlot = keySlot - key;
+			out[s].endSlot = keySlot + firstKey - key;
 			out[s].adjSlot = out[s].endSlot + 1;
 		}
 		else if (virtualKey > lastKey)
@@ -362,7 +361,7 @@ cOneParameter cMorph::CatmullRom(int const key, double const factor, bool const 
 
 	const double xSlots[4] = {0.0, 1.0, 2.0, 3.0};
 	sEndExtrapolation ext[4];
-	const bool extrapolate = PrepareEndExtrapolation(key, 1, 4, xSlots, ext);
+	const bool extrapolate = PrepareEndExtrapolation(key, 1, 4, xSlots, 0, dataSets.size() - 1, ext);
 
 	cOneParameter interpolated = dataSets[key].parameter;
 	cMultiVal val;
@@ -475,50 +474,40 @@ cOneParameter cMorph::CatmullRom(int const key, double const factor, bool const 
 cOneParameter cMorph::Spline(
 	int const key, double const factor, gslSplineType type, bool const angular)
 {
+	// A keyframe with 0 frames is at the same position as the next one, so the value jumps there.
+	// The keyframes behind such a jump are not used, the same as behind the ends of the animation.
+	const int lastDataSet = dataSets.size() - 1;
+	int firstKey = key;
+	while (firstKey > 0 && dataSets[firstKey - 1].numberOfSubFrames > 0)
+		firstKey--;
+	int lastKey = qMin(key + 1, lastDataSet);
+	while (lastKey < lastDataSet && dataSets[lastKey].numberOfSubFrames > 0)
+		lastKey++;
+
 	int k[6];
+	for (int i = 0; i < 6; i++)
+		k[i] = qBound(firstKey, key + i - 2, lastKey);
 
-	if (key >= 2)
-		k[0] = key - 2;
-	else
-		k[0] = 0;
-
-	if (key >= 1)
-		k[1] = key - 1;
-	else
-		k[1] = 0;
-
-	k[2] = key;
-
-	if (key < dataSets.size() - 1)
-		k[3] = key + 1;
-	else
-		k[3] = dataSets.size() - 1;
-
-	if (key < dataSets.size() - 2)
-		k[4] = key + 2;
-	else
-		k[4] = dataSets.size() - 1;
-
-	if (key < dataSets.size() - 3)
-		k[5] = key + 3;
-	else
-		k[5] = dataSets.size() - 1;
-
-	double baseFramesPerKeyframe = double(dataSets[k[2]].numberOfSubFrames);
+	const double baseFramesPerKeyframe = qMax(1, dataSets[k[2]].numberOfSubFrames);
+	const auto frames = [&](int index)
+	{
+		const int numberOfFrames = dataSets[k[index]].numberOfSubFrames;
+		return numberOfFrames > 0 ? double(numberOfFrames) : baseFramesPerKeyframe;
+	};
 	double x[6];
 
 	x[2] = 0.0;
 	x[3] = 1.0;
-	x[4] = x[3] + dataSets[k[3]].numberOfSubFrames / baseFramesPerKeyframe;
-	x[5] = x[4] + dataSets[k[4]].numberOfSubFrames / baseFramesPerKeyframe;
+	x[4] = x[3] + frames(3) / baseFramesPerKeyframe;
+	x[5] = x[4] + frames(4) / baseFramesPerKeyframe;
 
-	x[1] = x[2] - dataSets[k[1]].numberOfSubFrames / baseFramesPerKeyframe;
-	x[0] = x[1] - dataSets[k[0]].numberOfSubFrames / baseFramesPerKeyframe;
+	x[1] = x[2] - frames(1) / baseFramesPerKeyframe;
+	x[0] = x[1] - frames(0) / baseFramesPerKeyframe;
 
 	// double x[] = {-2, -1, 0, 1, 2, 3};
 
 	sEndExtrapolation ext[6];
-	const bool extrapolate = PrepareEndExtrapolation(key, 2, 6, x, ext);
+	const bool extrapolate = PrepareEndExtrapolation(key, 2, 6, x, firstKey, lastKey, ext);
 
 	cOneParameter interpolated = dataSets[key].parameter;
 	cMultiVal val;

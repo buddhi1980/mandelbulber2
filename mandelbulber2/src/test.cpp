@@ -702,6 +702,70 @@ void Test::testMorphSplineEnds() const
 				.toStdString()
 				.c_str());
 	}
+
+	// a keyframe with 0 frames makes a jump: the animation before it doesn't affect the frames after
+	// it, and the spline functions get no equal positions
+	{
+		std::shared_ptr<cParameterContainer> testPar(new cParameterContainer);
+		std::shared_ptr<cFractalContainer> testParFractal(new cFractalContainer);
+		testPar->SetContainerName("main");
+		InitParams(testPar);
+		for (int i = 0; i < testParFractal->size(); i++)
+		{
+			testParFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+			InitFractalParams(testParFractal->at(i));
+		}
+		using namespace parameterContainer;
+		const QList<QList<int>> durations = {{10, 0, 10, 10}, {0, 10, 10, 10}, {10, 10, 0, 10},
+			{10, 0, 0, 10}, {0, 0, 0, 10}, {10, 10, 10, 0}};
+		const double values[] = {1.0, 2.0, 10.0, 12.0};
+
+		for (const enumMorphType type : {morphLinear, morphAkima, morphAkimaAngle, morphCubic,
+					 morphCubicAngle, morphSteffen, morphSteffenAngle})
+		{
+			for (const bool extrapolate : {false, true})
+			{
+				testPar->Set("keyframe_spline_ends_extrapolate", extrapolate);
+				for (const QList<int> &frames : durations)
+				{
+					cKeyframes keyframes;
+					keyframes.AddAnimatedParameter("main_fov", testPar, testParFractal);
+					for (int k = 0; k < 4; k++)
+					{
+						testPar->Set("fov", values[k]);
+						keyframes.AddFrame(testPar, testParFractal, frames[k]);
+					}
+					keyframes.ChangeMorphType(0, type);
+					keyframes.UpdateFramesIndexesTable();
+
+					int frameIndex = 0;
+					for (int k = 0; k < 3; k++)
+					{
+						for (int i = 0; i < frames[k]; i++, frameIndex++)
+						{
+							const double value =
+								keyframes.GetInterpolatedFrame(frameIndex, testPar, testParFractal)
+									.parameters.Get<double>("main_fov");
+							if (i == 0) QVERIFY(qAbs(value - values[k]) < 1e-9);
+							// cubic splines go beyond the values of the keyframes
+							const double margin = 0.4 * (values[k + 1] - values[k]);
+							QVERIFY2(value > values[k] - margin && value < values[k + 1] + margin,
+								qPrintable(QString("type %1, keyframe %2, frame %3: %4")
+										.arg(int(type))
+										.arg(k)
+										.arg(frameIndex)
+										.arg(value)));
+						}
+					}
+					QCOMPARE(keyframes.GetTotalNumberOfFrames(), frameIndex + 1);
+					QVERIFY(qAbs(keyframes.GetInterpolatedFrame(frameIndex, testPar, testParFractal)
+												 .parameters.Get<double>("main_fov")
+											 - values[3])
+									< 1e-9);
+				}
+			}
+		}
+	}
 }
 
 void Test::testKeyframeWrapper() const
