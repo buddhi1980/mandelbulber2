@@ -55,6 +55,9 @@ public:
 	}
 	bool IsBenchmarking() const { return testMode == enumTestMode::benchmarkTestMode; }
 
+private slots:
+	void meshFilePly() const;
+
 private:
 	static QString testFolder();
 	enumTestMode testMode;

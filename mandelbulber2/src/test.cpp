@@ -53,6 +53,7 @@
 #include "files.h"
 #include "headless.h"
 #include "initparameters.hpp"
+#include "file_mesh.hpp"
 #include "interface.hpp"
 #include "keyframes.hpp"
 #include "lights.hpp"
@@ -1160,6 +1161,96 @@ void Test::randomLightsDistributionShape() const
 		else
 			QVERIFY(minRadius < 0.2); // points close to the centre as well
 		QVERIFY(maxRadius > 0.9);
+	}
+}
+
+void Test::meshFilePly() const
+{
+	// a mesh written as PLY file has to contain the same data in the binary and in the text format
+	std::vector<double> vertices = {0.0, 0.0, 0.0, 1.5, 0.0, 0.0, 0.0, 2.5, 0.0, 0.0, 0.0, -3.5};
+	std::vector<long long> polygons = {0, 1, 2, 1, 2, 3};
+	std::vector<sRGB8> colors = {
+		sRGB8(200, 10, 20), sRGB8(1, 2, 3), sRGB8(255, 254, 253), sRGB8(7, 8, 9)};
+	const MeshFileSave::structSaveMeshData meshData(&vertices, &polygons, &colors);
+
+	for (auto fileMode : {MeshFileSave::MESH_ASCII, MeshFileSave::MESH_BINARY})
+	{
+		for (bool withColor : {false, true})
+		{
+			const QString fileName = testFolder() + QDir::separator() + "mesh.ply";
+			QList<MeshFileSave::enumMeshContentType> content({MeshFileSave::MESH_CONTENT_GEOMETRY});
+			if (withColor) content << MeshFileSave::MESH_CONTENT_COLOR;
+			MeshFileSavePLY(fileName,
+				MeshFileSave::structSaveMeshConfig(MeshFileSave::MESH_FILE_TYPE_PLY, content, fileMode),
+				meshData)
+				.SaveMesh();
+
+			QFile file(fileName);
+			QVERIFY(file.open(QIODevice::ReadOnly));
+			QByteArray data = file.readAll();
+			const QByteArray endOfHeader("end_header\n");
+			const auto headerSize = data.indexOf(endOfHeader);
+			QVERIFY(headerSize > 0);
+			data = data.mid(headerSize + endOfHeader.size());
+
+			// all numbers of the file in their order
+			QList<double> numbers;
+			if (fileMode == MeshFileSave::MESH_ASCII)
+			{
+				const QStringList words = QString::fromLatin1(data).simplified().split(' ');
+				for (const QString &word : words)
+				{
+					bool ok = false;
+					numbers << word.toDouble(&ok);
+					QVERIFY2(ok, qPrintable(QString("not a number: ") + word));
+				}
+			}
+			else
+			{
+				QDataStream stream(data);
+				stream.setByteOrder(QDataStream::LittleEndian);
+				for (size_t i = 0; i < colors.size(); i++)
+				{
+					for (int j = 0; j < 5; j++)
+					{
+						double value = 0.0;
+						stream >> value;
+						numbers << value;
+					}
+					for (int j = 0; j < (withColor ? 3 : 0); j++)
+					{
+						quint8 value = 0;
+						stream >> value;
+						numbers << value;
+					}
+				}
+				for (size_t i = 0; i < polygons.size() / 3; i++)
+				{
+					quint8 size = 0;
+					stream >> size;
+					numbers << size;
+					for (int j = 0; j < 3; j++)
+					{
+						qint32 index = 0;
+						stream >> index;
+						numbers << index;
+					}
+				}
+				QCOMPARE(stream.status(), QDataStream::Ok);
+				QVERIFY(stream.atEnd());
+			}
+
+			QList<double> expected;
+			for (size_t i = 0; i < colors.size(); i++)
+			{
+				expected << vertices[i * 3] << vertices[i * 3 + 1] << vertices[i * 3 + 2];
+				expected << colors[i].R << 1.0;
+				if (withColor) expected << colors[i].R << colors[i].G << colors[i].B;
+			}
+			for (size_t i = 0; i < polygons.size(); i += 3)
+				expected << 3.0 << polygons[i + 2] << polygons[i + 1] << polygons[i];
+			QCOMPARE(numbers, expected);
+		}
 	}
 }
 
