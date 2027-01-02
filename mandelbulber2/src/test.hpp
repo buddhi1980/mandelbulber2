@@ -79,6 +79,7 @@ private slots:
 	void endOfAnimationRange() const;
 	static void cleanup();
 	void renderExamplesWrapper() const;
+	void unusedFormulaParameters() const;
 	void exportCameraPath() const;
 	void netrender();
 	void netRenderFileDestination() const;

@@ -68,6 +68,7 @@
 #include "system_data.hpp"
 #include "system_directories.hpp"
 #include "undo.h"
+#include "unused_animation_parameters.h"
 #include "write_log.hpp"
 
 #include "qt/dock_animation.h"
@@ -117,7 +118,7 @@ cKeyframeAnimation::cKeyframeAnimation(cInterface *_interface, std::shared_ptr<c
 		connect(ui->pushButton_show_keyframe_animation, &QPushButton::clicked, this,
 			&cKeyframeAnimation::slotShowAnimation);
 		connect(ui->pushButton_refresh_keyframe_table, &QPushButton::clicked, this,
-			&cKeyframeAnimation::slotRefreshTable);
+			&cKeyframeAnimation::slotRefreshTableButton);
 		connect(ui->pushButton_keyframe_to_flight_export, &QPushButton::clicked, this,
 			&cKeyframeAnimation::slotExportKeyframesToFlight);
 		connect(ui->pushButton_export_camera_path, &QPushButton::clicked, this,
@@ -1689,6 +1690,24 @@ void cKeyframeAnimation::InterpolateForward(int row, int column)
 		newCell->setText(newCellText);
 		newCell->setForeground(QBrush(Qt::black));
 	}
+}
+
+void cKeyframeAnimation::slotRefreshTableButton()
+{
+	mainInterface->SynchronizeInterface(params, fractalParams, qInterface::read);
+	const QStringList unused = AskToRemoveUnusedFormulaParameters(
+		*keyframes, params, fractalParams, mainInterface->mainWindow->GetCentralWidget());
+	if (!unused.isEmpty())
+	{
+		// both states are stored, so that Undo brings the parameters and their sounds back
+		gUndo->Store(params, fractalParams, nullptr, keyframes);
+		gUndo->FinishStore();
+		for (const QString &name : unused)
+			keyframes->RemoveAnimatedParameter(name);
+		gUndo->Store(params, fractalParams, nullptr, keyframes);
+		gUndo->FinishStore();
+	}
+	slotRefreshTable();
 }
 
 void cKeyframeAnimation::CopyToAllKeyframes(int row, int column)
