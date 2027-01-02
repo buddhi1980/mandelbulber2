@@ -227,19 +227,23 @@ bool cFlightAnimation::slotRenderFlight()
 	parSettings.CreateText(gPar, gParFractal, gAnimFrames, gKeyframes);
 	parSettings.SaveToFile(systemDirectories.GetHistoryFileName());
 
+	// there is no main window when the program runs without GUI
+	QWidget *errParent =
+		mainInterface->mainWindow ? mainInterface->mainWindow->GetCentralWidget() : nullptr;
+
 	if (frames)
 	{
 		if (frames->GetNumberOfFrames() == 0)
 		{
-			emit showErrorMessage(QObject::tr("No frames to render"), cErrorMessage::errorMessage,
-				mainInterface->mainWindow->GetCentralWidget());
+			emit showErrorMessage(
+				QObject::tr("No frames to render"), cErrorMessage::errorMessage, errParent);
 		}
 		else if (!QDir(params->Get<QString>("anim_flight_dir")).exists())
 		{
 			emit showErrorMessage(
 				QObject::tr("The folder %1 does not exist. Please specify a valid location.")
 					.arg(params->Get<QString>("anim_flight_dir")),
-				cErrorMessage::errorMessage, mainInterface->mainWindow->GetCentralWidget());
+				cErrorMessage::errorMessage, errParent);
 		}
 		else
 		{
