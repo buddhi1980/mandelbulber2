@@ -263,6 +263,15 @@ bool cQueue::Get(std::shared_ptr<cParameterContainer> par,
 	return false;
 }
 
+bool cQueue::IsFileOnList(const QString &filename) const
+{
+	for (const auto &item : queueListFromFile)
+	{
+		if (item.filename == filename) return true;
+	}
+	return false;
+}
+
 QStringList cQueue::RemoveOrphanedFiles()
 {
 	// find and delete files which are not on the list
@@ -270,8 +279,7 @@ QStringList cQueue::RemoveOrphanedFiles()
 	QStringList removeList;
 	for (int i = 0; i < queueListFileSystem.size(); i++)
 	{
-		structQueueItem queueItem = structQueueItem(queueListFileSystem.at(i), queue_STILL);
-		if (!queueListFromFile.contains(queueItem))
+		if (!IsFileOnList(queueListFileSystem.at(i)))
 		{
 			removeList << queueListFileSystem[i];
 			RemoveFromFileSystem(queueListFileSystem[i]);
@@ -290,11 +298,10 @@ QStringList cQueue::AddOrphanedFilesToList()
 	QStringList appendList;
 	for (int i = 0; i < queueListFileSystem.size(); i++)
 	{
-		structQueueItem queueItem = structQueueItem(queueListFileSystem.at(i), queue_STILL);
-		if (!queueListFromFile.contains(queueItem))
+		if (!IsFileOnList(queueListFileSystem.at(i)))
 		{
 			appendList << queueListFileSystem.at(i);
-			queueListFromFile << queueItem;
+			queueListFromFile << structQueueItem(queueListFileSystem.at(i), queue_STILL);
 		}
 	}
 	mutex.unlock();

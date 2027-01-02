@@ -166,6 +166,8 @@ private slots:
 	void slotShowQueueThumbsChanges(int state);
 
 private:
+	// tells if the list has an entry of any type for the file (the mutex has to be locked)
+	bool IsFileOnList(const QString &filename) const;
 	// add filename to the end of list
 	void AddToList(const structQueueItem &queueItem);
 	// remove queue file from filesystem
