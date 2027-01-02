@@ -389,6 +389,69 @@ void Test::exportCameraPath() const
 							.arg(expected[i], 0, 'g', 15)));
 		}
 	}
+
+	// when the cells of the last keyframes are empty, the last keyframe gets the last
+	// defined value
+	{
+		std::shared_ptr<cParameterContainer> testPar(new cParameterContainer);
+		std::shared_ptr<cFractalContainer> testParFractal(new cFractalContainer);
+		testPar->SetContainerName("main");
+		InitParams(testPar);
+		for (int i = 0; i < testParFractal->size(); i++)
+		{
+			testParFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+			InitFractalParams(testParFractal->at(i));
+		}
+		using namespace parameterContainer;
+		for (const enumMorphType type :
+			{morphNone, morphLinear, morphCatMullRom, morphAkima, morphSteffen})
+		{
+			for (const int definedKeyframes : {1, 2, 3, 4})
+			{
+				cKeyframes keyframes;
+				keyframes.AddAnimatedParameter("main_fov", testPar, testParFractal);
+				for (int k = 0; k < 4; k++)
+				{
+					testPar->Set("fov", 10.0 + k);
+					keyframes.AddFrame(testPar, testParFractal, 4 + k);
+				}
+				keyframes.ChangeMorphType(0, type);
+				for (int k = definedKeyframes; k < 4; k++)
+				{
+					cAnimationFrames::sAnimationFrame frame = keyframes.GetFrame(k);
+					cOneParameter parameter = frame.parameters.GetAsOneParameter("main_fov");
+					parameter.SetEmpty();
+					frame.parameters.SetFromOneParameter("main_fov", parameter);
+					keyframes.ModifyFrame(k, frame);
+				}
+				keyframes.UpdateFramesIndexesTable();
+				keyframes.ClearMorphCache();
+				QCOMPARE(keyframes.GetTotalNumberOfFrames(), 4 + 5 + 6 + 1);
+
+				for (int i = 0; i < keyframes.GetTotalNumberOfFrames(); i++)
+				{
+					const cOneParameter parameter = keyframes.GetInterpolatedFrame(i, testPar, testParFractal)
+																						.parameters.GetAsOneParameter("main_fov");
+					const double value = parameter.Get<double>(valueActual);
+					const int lastDefined = keyframes.GetFrameIndexForKeyframe(definedKeyframes - 1);
+					if (i >= lastDefined)
+					{
+						QVERIFY(!parameter.IsEmpty());
+						QVERIFY2(qAbs(value - (9.0 + definedKeyframes)) < 0.1,
+							qPrintable(QString("type %1, defined keyframes %2, frame %3: %4")
+									.arg(int(type))
+									.arg(definedKeyframes)
+									.arg(i)
+									.arg(value)));
+					}
+					else
+					{
+						QVERIFY(value > 9.9 && value < 9.1 + definedKeyframes);
+					}
+				}
+			}
+		}
+	}
 }
 
 void Test::netrender()
