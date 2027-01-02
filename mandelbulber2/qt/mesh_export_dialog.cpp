@@ -46,6 +46,7 @@
 #include "src/interface.hpp"
 #include "src/mesh_export.hpp"
 #include "src/system.hpp"
+#include "src/volume_limits.hpp"
 
 cMeshExportDialog::cMeshExportDialog(QWidget *parent)
 		: QDialog(parent), ui(new Ui::cMeshExportDialog)
@@ -70,6 +71,13 @@ void cMeshExportDialog::on_pushButton_start_render_layers_clicked()
 	if (!slicerBusy)
 	{
 		SynchronizeInterfaceWindow(this, gPar, qInterface::read);
+		const QString limitsError = VolumeLimitsError(gPar, true);
+		if (!limitsError.isEmpty())
+		{
+			cErrorMessage::showMessage(limitsError, cErrorMessage::errorMessage);
+			return;
+		}
+
 		CVector3 limitMin;
 		CVector3 limitMax;
 		if (gPar->Get<bool>("voxel_custom_limit_enabled"))

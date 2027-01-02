@@ -81,6 +81,7 @@ public:
 		cliErrorKeyframeEndFrameSmallerStartFrame = -42,
 		cliErrorKeyframeEndFrameOutOfRange = -43,
 
+		cliErrorVoxelLimitsInvalid = -53,
 		cliErrorVoxelOutputFolderDoesNotExists = -50,
 		cliErrorVoxelOutputFormatInvalid = -51,
 

@@ -59,6 +59,7 @@
 #include "system_data.hpp"
 #include "system_directories.hpp"
 #include "test.hpp"
+#include "volume_limits.hpp"
 #include "write_log.hpp"
 
 cCommandLineInterface::cCommandLineInterface(QCoreApplication *_qApplication)
@@ -1510,6 +1511,13 @@ void cCommandLineInterface::handleVoxel()
 			cErrorMessage::errorMessage);
 		parser.showHelp(cliErrorVoxelOutputFolderDoesNotExists);
 	}
+	const QString limitsError = VolumeLimitsError(gPar, cliData.voxelFormat == "ply");
+	if (!limitsError.isEmpty())
+	{
+		cErrorMessage::showMessage(limitsError, cErrorMessage::errorMessage);
+		parser.showHelp(cliErrorVoxelLimitsInvalid);
+	}
+
 	cliOperationalMode = modeVoxel;
 	cliData.nogui = true;
 	systemData.noGui = true;
