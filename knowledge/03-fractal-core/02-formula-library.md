@@ -100,7 +100,9 @@ compiled at runtime, so editing them needs no rebuild. The GPU structs mirror th
 ## The UI description (`formula/ui/*.ui`)
 
 Each Qt Designer form defines the per-formula parameter panel that `cFractalObject` loads at
-runtime with `MyUiLoader` (QUiLoader). Two examples:
+runtime with `MyUiLoader` (QUiLoader). After loading, `MyUiLoader::SetTabOrderFromLayout()` makes the
+Tab key follow the layout (grid cells by row and column), so the order of the items in the file and
+its `<tabstops>` don't matter. Two examples:
 
 * `mandelbulb.ui` (265 lines) — widgets: `spinbox_power` (0 … 99.99, step 0.1),
   `spinboxd_alpha_angle_offset` and `spinboxd_beta_angle_offset` (±36000, 0.1°); an

@@ -46,6 +46,13 @@ public:
 
 	QWidget *createWidget(
 		const QString &className, QWidget *parent = nullptr, const QString &name = QString()) override;
+
+	// makes the Tab key follow the layout of a loaded panel: rows from top to bottom, each one from
+	// left to right
+	static void SetTabOrderFromLayout(const QWidget *panel);
+
+private:
+	static void CollectWidgetsInLayoutOrder(const QLayout *layout, QList<QWidget *> *widgets);
 };
 
 #endif /* MANDELBULBER2_SRC_MY_UI_LOADER_H_ */
