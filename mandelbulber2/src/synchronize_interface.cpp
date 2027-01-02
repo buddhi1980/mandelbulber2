@@ -278,6 +278,16 @@ void SynchronizeInterfaceQLineEdit(
 	} // end foreach
 }
 
+// A value from the settings can be outside of the range of the edit field. The field would change
+// it and the changed value would be read back, so the range is extended as for the integer spin
+// boxes.
+static void SetValueInRange(QDoubleSpinBox *spinbox, double value)
+{
+	if (value > spinbox->maximum()) spinbox->setMaximum(value);
+	if (value < spinbox->minimum()) spinbox->setMinimum(value);
+	spinbox->setValue(value);
+}
+
 void SynchronizeInterfaceQDoubleSpinBox(
 	QList<QDoubleSpinBox *> widgets, std::shared_ptr<cParameterContainer> par, enumReadWrite mode)
 {
@@ -308,7 +318,7 @@ void SynchronizeInterfaceQDoubleSpinBox(
 				else if (mode == qInterface::write)
 				{
 					double value = par->Get<double>(props.paramName);
-					spinbox->setValue(value);
+					SetValueInRange(spinbox, value);
 					if (props.className == QString("MyDoubleSpinBox"))
 					{
 						MyDoubleSpinBox *myDoubleSpinBox = static_cast<MyDoubleSpinBox *>(*it);
@@ -329,7 +339,7 @@ void SynchronizeInterfaceQDoubleSpinBox(
 				{
 					double value = 0;
 					SynchronizeInterfaceWriteVect3d(nameVect, lastChar, value, par);
-					spinbox->setValue(value);
+					SetValueInRange(spinbox, value);
 					if (props.className == QString("MyDoubleSpinBox"))
 					{
 						MyDoubleSpinBox *myDoubleSpinBox = static_cast<MyDoubleSpinBox *>(*it);
@@ -350,7 +360,7 @@ void SynchronizeInterfaceQDoubleSpinBox(
 				{
 					double value = 0;
 					SynchronizeInterfaceWriteVect4d(nameVect, lastChar, value, par);
-					spinbox->setValue(value);
+					SetValueInRange(spinbox, value);
 					if (props.className == QString("MyDoubleSpinBox"))
 					{
 						MyDoubleSpinBox *myDoubleSpinBox = static_cast<MyDoubleSpinBox *>(*it);
