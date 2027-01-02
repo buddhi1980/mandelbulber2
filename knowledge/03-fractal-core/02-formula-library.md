@@ -188,6 +188,7 @@ plus 159 standalone transforms, 47 dIFS transforms, 14 dIFS fractals, 5 testing 
 | Pseudo Kleinian | pseudo_kleinian | pseudoKleinian | 100 | analyticDE tweaks |
 | JosLeys-Kleinian | jos_kleinian | josKleinian | 10 | analyticDE.tweak005/offset1 |
 | Buffalo | buffalo | logarithmic | 10 | preabs x/y/z flags |
+| Escape time - sine 3D | escape_time_sine | logarithmic | 100 | base, factor, angle multiplier; the set has no end, use limits |
 
 ### New formulas of 2.36 (IDs 300 and up)
 
