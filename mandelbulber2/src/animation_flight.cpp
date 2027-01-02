@@ -241,6 +241,15 @@ bool cFlightAnimation::slotRenderFlight()
 					.arg(params->Get<QString>("anim_flight_dir")),
 				cErrorMessage::errorMessage, mainInterface->mainWindow->GetCentralWidget());
 		}
+		else if (const auto imageType =
+							 ImageFileSave::enumImageFileType(params->Get<int>("flight_animation_image_type"));
+			!ImageFileSave::IsSupported(imageType))
+		{
+			emit showErrorMessage(QString("This build of the program can't save images in the format %1.")
+															.arg(ImageFileSave::ImageFileExtension(imageType)),
+				cErrorMessage::errorMessage,
+				mainInterface->mainWindow ? mainInterface->mainWindow->GetCentralWidget() : nullptr);
+		}
 		else
 		{
 			return RenderFlight(&gMainInterface->stopRequest);

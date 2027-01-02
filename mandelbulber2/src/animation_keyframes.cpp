@@ -450,6 +450,14 @@ bool cKeyframeAnimation::slotRenderKeyframes()
 					.arg(params->Get<QString>("anim_keyframe_dir")),
 				cErrorMessage::errorMessage, errParent);
 		}
+		else if (const auto imageType =
+							 ImageFileSave::enumImageFileType(params->Get<int>("keyframe_animation_image_type"));
+			!ImageFileSave::IsSupported(imageType))
+		{
+			emit showErrorMessage(QString("This build of the program can't save images in the format %1.")
+															.arg(ImageFileSave::ImageFileExtension(imageType)),
+				cErrorMessage::errorMessage, errParent);
+		}
 		else
 		{
 			return RenderKeyframes(&gMainInterface->stopRequest);

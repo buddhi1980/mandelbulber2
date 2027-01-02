@@ -258,6 +258,14 @@ QStringList SaveImage(QString filename, ImageFileSave::enumImageFileType fileTyp
 {
 	QStringList listOfSavedFiles;
 
+	// the format can come from a settings file of another computer
+	if (!ImageFileSave::IsSupported(fileType))
+	{
+		qCritical() << "This build of the program can't save images in the format"
+								<< ImageFileSave::ImageFileExtension(fileType);
+		return listOfSavedFiles;
+	}
+
 	ImageFileSave::ImageConfig imageConfig;
 	QStringList imageChannelNames = ImageFileSave::ImageChannelNames();
 
