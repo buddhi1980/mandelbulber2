@@ -916,6 +916,9 @@ void Test::migrateUnusedFormulaSlots() const
 
 void Test::settingsFramesColumns() const
 {
+	void TestParameterKeys(); // in test_parameter_keys.cpp
+	TestParameterKeys();
+
 	// the [keyframes] decoder must never read a row past its last column: column widths come
 	// from the header and rows whose cell count does not match the header are rejected.
 	// These cases used to run past the end of the cell list in the old DecodeFramesLine

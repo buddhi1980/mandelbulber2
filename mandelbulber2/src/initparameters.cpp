@@ -706,6 +706,7 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam("key_roll_right", QString("."), morphNone, paramApp);
 	par->addParam("key_add_keyframe", QString("K"), morphNone, paramApp);
 	par->addParam("key_modify_keyframe", QString("M"), morphNone, paramApp);
+	par->addParam("parameter_keys", QString(""), morphNone, paramApp);
 
 	WriteLog("Parameters initialization finished", 3);
 }
