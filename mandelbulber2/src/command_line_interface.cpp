@@ -402,6 +402,8 @@ void cCommandLineInterface::ReadCLI()
 		handleServer();
 	else if (cliData.host != "")
 	{
+		// before the address of the server, the options -H and -p are stronger
+		if (cliData.overrideParametersText != "") handleOverrideParameters();
 		handleClient();
 		return;
 	}
