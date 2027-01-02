@@ -232,6 +232,7 @@ private:
 	QWidget *currentEditorWidget = nullptr;
 	QVBoxLayout *editorLayout = nullptr; // layout below the tree for dynamic editors
 	int lastSelectedNodeId = -1;
+	void LockToCamera(int nodeId, bool lock);
 
 	// Identity of the node the currently open editor is bound to. Used to detect a stale
 	// editor: after loading a different scene (File -> New, settings load) the editor may

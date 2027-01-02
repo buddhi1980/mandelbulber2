@@ -322,7 +322,9 @@ void SynchronizeInterfaceQDoubleSpinBox(
 				QString nameVect = props.nameVect();
 				if (mode == qInterface::read)
 				{
-					double value = spinbox->value();
+					// rotations have only 2 visible decimals
+					const MyDoubleSpinBox *myDoubleSpinBox = qobject_cast<MyDoubleSpinBox *>(*it);
+					double value = myDoubleSpinBox ? myDoubleSpinBox->GetExactValue() : spinbox->value();
 					SynchronizeInterfaceReadVect3d(nameVect, lastChar, value, par);
 				}
 				else if (mode == qInterface::write)
@@ -333,6 +335,7 @@ void SynchronizeInterfaceQDoubleSpinBox(
 					if (props.className == QString("MyDoubleSpinBox"))
 					{
 						MyDoubleSpinBox *myDoubleSpinBox = static_cast<MyDoubleSpinBox *>(*it);
+						myDoubleSpinBox->SetExactValue(value);
 						myDoubleSpinBox->UpdateScriptAppearance(par->HasScript(nameVect));
 					}
 				}

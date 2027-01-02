@@ -1203,7 +1203,7 @@ bool cSettings::DecodeOneLine(std::shared_ptr<cParameterContainer> par, QString 
 						"repeat", "material", "enabled", "detail_level_multiplier", "julia_mode", "julia_c",
 						"fractal_constant_factor", "initial_waxis", "smooth_de_combine_enable",
 						"smooth_de_combine_distance", "smooth_de_combine_type", "smooth_de_combine_weight",
-						"formula_maxiter", "formula_stop_iteration"};
+						"formula_maxiter", "formula_stop_iteration", "lock_to_camera"};
 					QString shortName = split.mid(2).join('_');
 					if (validNodeParams.contains(shortName))
 					{

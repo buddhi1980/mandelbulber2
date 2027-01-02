@@ -87,6 +87,7 @@ private slots:
 	void netRenderLineDataSize() const;
 	void testFlightWrapper() const;
 	void testMorphSplineEnds() const;
+	void lockNodeToCamera() const;
 	void testKeyframeWrapper() const;
 	void settingsAuthorText() const;
 	void migrateUnusedFormulaSlots() const;

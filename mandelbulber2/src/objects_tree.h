@@ -17,6 +17,8 @@
 
 class cParameterContainer;
 class cFractalContainer;
+class cAnimationFrames;
+class cKeyframes;
 
 class cObjectsTree
 {
@@ -36,6 +38,7 @@ public:
 		double scale;
 		int material;
 		bool enabled = true;
+		bool lockToCamera = false; // the transform is relative to the camera, not to the parent
 		double detailLevelMultiplier = 1.0;
 		// Common fractal parameters shared by all node types (including boolean groups)
 		bool juliaMode = false;
@@ -128,15 +131,38 @@ public:
 	// position/rotation/scale parameters: p_parent = R * (s * p_local) + t
 	static CMatrix44 NodeLocalToWorldMatrix(const sNodeData &nodeData);
 
+	// Local-to-world matrix of the camera: X axis to the right, Y forward, Z to the top.
+	// It takes the place of the parent's matrix for nodes which are locked to the camera.
+	static CMatrix44 CameraToWorldMatrix(std::shared_ptr<const cParameterContainer> params);
+
+	// Changes "lock_to_camera" of the node and converts its position, rotation and scale
+	// to the new coordinate system, so the object doesn't move. Values which are animated are
+	// converted in every frame with the camera of this frame. Changes nothing and returns false when
+	// it's not possible, for example when the camera has no valid direction.
+	static bool SetLockToCamera(std::shared_ptr<cParameterContainer> params, int nodeId, bool lock);
+	static bool SetLockToCamera(std::shared_ptr<cParameterContainer> params,
+		std::shared_ptr<cFractalContainer> fractalParams, std::shared_ptr<cAnimationFrames> frames,
+		std::shared_ptr<cKeyframes> keyframes, int nodeId, bool lock);
+	// position, rotation or scale of the node is animated
+	static bool IsTransformAnimated(const cAnimationFrames &frames, int nodeId);
+
 	// Returns the accumulated local-to-world transform matrix of the parent of the node
-	// with the given ID (identity matrix for root-level nodes). The node's own "position"
+	// with the given ID (identity matrix for root-level nodes, matrix of the camera for nodes
+	// locked to the camera). The node's own "position"
 	// parameter is expressed in this coordinate system, so a world point must be converted
 	// by the inverse of this matrix before writing it to node_XXXX_position.
 	// Requires CreateNodeDataFromParameters() to be called first.
 	CMatrix44 GetParentWorldMatrix(int nodeId) const;
 
 private:
+	static bool ConvertForLock(
+		std::shared_ptr<const cParameterContainer> params, int nodeId, bool lock, sNodeData &converted);
+	static bool ConvertFramesForLock(std::shared_ptr<const cParameterContainer> params,
+		std::shared_ptr<const cFractalContainer> fractalParams, cAnimationFrames &frames,
+		cKeyframes *keyframes, int nodeId, bool lock);
+
 	nodeData_t nodeDataMap;
+	CMatrix44 cameraToWorldMatrix;
 };
 
 #endif /* MANDELBULBER2_SRC_OBJECTS_TREE_H_ */

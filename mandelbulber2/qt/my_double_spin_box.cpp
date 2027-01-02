@@ -53,6 +53,8 @@ MyDoubleSpinBox::MyDoubleSpinBox(QWidget *parent)
 	valueBeforeSliderDrag = 0.0;
 	precision = enumSliderPrecision::precisionNormal;
 	defaultSingleStep = 1.0;
+	connect(this, static_cast<void (QDoubleSpinBox::*)(double)>(&QDoubleSpinBox::valueChanged), this,
+		[this]() { exactValueKnown = false; });
 };
 
 MyDoubleSpinBox::~MyDoubleSpinBox()
@@ -100,6 +102,14 @@ double MyDoubleSpinBox::GetDefault()
 		defaultSingleStep = singleStep();
 	}
 	return defaultValue;
+}
+
+void MyDoubleSpinBox::SetExactValue(double value)
+{
+	setValue(value);
+	exactValue = value;
+	// a value outside of the limits is not kept
+	exactValueKnown = value >= minimum() && value <= maximum();
 }
 
 void MyDoubleSpinBox::resetToDefault()
