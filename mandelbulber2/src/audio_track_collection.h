@@ -35,10 +35,13 @@
 #ifndef MANDELBULBER2_SRC_AUDIO_TRACK_COLLECTION_H_
 #define MANDELBULBER2_SRC_AUDIO_TRACK_COLLECTION_H_
 
+#include <functional>
 #include <memory>
 
 #include <QMap>
 #include <QString>
+
+#include "audio_sync.h"
 
 // forward declarations
 class cAudioTrack;
@@ -68,6 +71,9 @@ public:
 	void LoadAllAudioFiles(
 		std::shared_ptr<cParameterContainer> params, bool reportMissingFiles = false);
 	void RefreshAllAudioTracks(std::shared_ptr<cParameterContainer> params);
+	// fullName gives the name of a parameter for the name of a setting
+	static sAudioSyncSettings ReadSyncSettings(std::shared_ptr<cParameterContainer> params,
+		const std::function<QString(const QString &)> &fullName);
 	void SetPrefix(QString _prefix) { prefix = _prefix; }
 
 private:

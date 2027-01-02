@@ -58,7 +58,10 @@ public:
 private:
 	static QString testFolder();
 	enumTestMode testMode;
+private slots:
+	void settingsIterationLimit() const;
 
+private:
 	/* difficulty for the benchmark: 1 -> very easy, > 20 -> very hard, 10 -> default */
 	int difficulty;
 
@@ -73,28 +76,37 @@ private:
 
 private slots:
 	static void init();
+	void endOfAnimationRange() const;
 	static void cleanup();
 	void renderExamplesWrapper() const;
 	void exportCameraPath() const;
 	void netrender();
 	void netRenderFileDestination() const;
 	void netRenderFileNameTraversal() const;
+	void customFormulaKleinianBailout() const;
 	void netRenderLineDataSize() const;
 	void testFlightWrapper() const;
 	void escapeTimeSineFormula() const;
 	void testMorphSplineEnds() const;
 	void testKeyframeWrapper() const;
 	void settingsAuthorText() const;
+	void migrateUnusedFormulaSlots() const;
 	void settingsFramesColumns() const;
 	void renderSimpleWrapper() const;
+	void newFormulas_data() const;
+	void newFormulas() const;
+	void renderSceneWithoutObjects() const;
 	void randomLightsDistributionShape() const;
 	void testImageSaveWrapper() const;
 	void audioBufferToMono() const;
+	void beatDetection() const;
+	void audioSync() const;
 	void regressionScenesWrapper() const;
 	void netRenderCacheCleanup() const;
 	void animatedFileName() const;
 	void numberLocale() const;
 	void ensureFileExtension() const;
+	void distancePointsCsv() const;
 	void animatedTextureFrames() const;
 	void textureBlend() const;
 	void schedulerLineNumberBounds() const;

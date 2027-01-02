@@ -70,6 +70,16 @@ int main(int argc, char *argv[])
 	QGuiApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
 #endif
 
+	// Disable platform dialog helpers globally. Mandelbulber already requests
+	// DontUseNativeDialog for its file and color dialogs; this additionally keeps
+	// QMessageBox away from platform backends. The KDE plasma-integration theme
+	// (versions up to 6.7.4, fixed in 6.7.5) installs a native message box helper
+	// which Qt 6.11 double-hides when the box is closed with the window manager
+	// close button: the second hide() runs on an already deleted helper object
+	// and crashes in QDialogPrivate::setNativeDialogVisible (KDE bug 523039,
+	// QTBUG-148568). The in-process Qt widget message box has no such problem.
+	QCoreApplication::setAttribute(Qt::AA_DontUseNativeDialogs, true);
+
 	QCoreApplication *gCoreApplication = new QCoreApplication(argc, argv);
 	gCoreApplication->setOrganizationName("Mandelbulber");
 	gCoreApplication->setApplicationName("Mandelbulber");
@@ -147,6 +157,9 @@ int main(int argc, char *argv[])
 	gPar->SetContainerName("main");
 	InitParams(gPar);
 	InitNodeParams(1, gPar);
+	// the historical default scene: one directional light (#1) with its objects-tree node;
+	// safe from the later application-settings load, which no longer resets scene parameters
+	InitDefaultSceneLight(gPar);
 	for (int i = 0; i < gParFractal->size(); i++)
 	{
 		gParFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
@@ -226,6 +239,14 @@ int main(int argc, char *argv[])
 		gMainInterface->ComboMouseClickUpdate();
 		gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::write);
 		gMainInterface->ComboMouseClickUpdate();
+		// a scene given on the command line was decoded before the animation editors existed,
+		// so their tables are still empty; build them the same way the menu load does,
+		// otherwise adding a keyframe crashes and the frame range fields show no left-out count
+		if (systemData.settingsLoadedFromCLI)
+		{
+			gFlightAnimation->RefreshTable();
+			gKeyframeAnimation->RefreshTable();
+		}
 		// dataFoldersUpdated = gMainInterface->DataFolderUpgrade(); //obsolete function
 		bool recovered = gMainInterface->AutoRecovery();
 		if (!recovered) gMainInterface->LoadDefaultSettings();

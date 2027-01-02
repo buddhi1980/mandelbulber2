@@ -329,10 +329,14 @@ enum enumFractalFormula
 	pseudoKleinianTrigV2 = 284, // todo
 	pseudoKleinianTrigV3 = 285, // todo
 	escapeTimeSine = 291, // 2.36
-	aboxMod1V2 = 286,
-	dualPowerMandelbox = 287,
-	chebyshevBulb = 288,
-	eiffieCarV2 = 289,
+	aboxMod1V2 = 286, // todo
+	dualPowerMandelbox = 287, // todo
+	chebyshevBulb = 288, // todo
+	eiffieCarV2 = 289, // todo
+
+	// 2.36
+	sierpHilbert = 290,
+
 
 
 
@@ -353,6 +357,37 @@ enum enumFractalFormula
 	dIFSGreekIfs = 613,
 
 	mandelbulbEye = 800,
+
+	// 2.36, new formulas
+	platonicBulb = 300,
+	morphBulb = 301,
+	lattesBulb = 302,
+	mcmullenBulb = 303,
+	blaschkeBulb = 304,
+	cyclicQuadratic = 305,
+	chiralSeedPod = 306,
+	quasicrystalChambers = 307,
+	chebyshevChambers = 308,
+	capsuleRelief = 309,
+	romanesco = 310,
+	antoineNecklace = 311,
+	spherePacking = 312,
+	hornedSphere = 313,
+	coilOfCoils = 314,
+	layeredCube = 315,
+	twindragonSolid = 316,
+	hilbertFilament = 317,
+	porousReef = 318,
+	borromeanGalleries = 319,
+	wedgeCrystal = 320,
+	hyperbolicBeadwork = 321,
+	sixMirrors = 322,
+	carvedShells = 323,
+	bicomplexNewton = 324,
+	hopfIris = 325,
+	spiralBulb = 326,
+	radiusMemoryBulb = 327,
+	tiltedHopfCubic = 328,
 
 	transfAddConstant = 1001,
 	transfRotation = 1002,
