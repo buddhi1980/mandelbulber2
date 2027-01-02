@@ -767,6 +767,65 @@ void Test::testKeyframe() const
 		QVERIFY2(testKeyframeAnimation->slotRenderKeyframes(), "keyframe render failed.");
 }
 
+void Test::settingsSoundAnimationRemoved() const
+{
+	// issue #610: settings of a sound animation were saved without keyframes and could not be loaded
+	std::shared_ptr<cParameterContainer> par(new cParameterContainer());
+	par->SetContainerName("main");
+	InitParams(par);
+	std::shared_ptr<cFractalContainer> parFractal(new cFractalContainer());
+	for (int i = 0; i < parFractal->size(); i++)
+	{
+		parFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+		InitFractalParams(parFractal->at(i));
+	}
+	std::shared_ptr<cAnimationFrames> frames(new cAnimationFrames());
+	std::shared_ptr<cKeyframes> keyframes(new cKeyframes());
+
+	keyframes->AddAnimatedParameter("main_DE_factor", par, parFractal);
+	keyframes->AddFrame(par, parFractal, 10);
+	par->Set("animsound_enable_main_DE_factor", true);
+	for (const cSettings::enumFormat format :
+		{cSettings::formatCondensedText, cSettings::formatFullText})
+	{
+		cSettings settings(format);
+		settings.CreateText(par, parFractal, frames, keyframes);
+		QVERIFY(settings.GetSettingsText().contains("animsound_enable_main_DE_factor"));
+	}
+
+	keyframes->DeleteFrames(0, 0);
+	QCOMPARE(keyframes->GetNumberOfFrames(), 0);
+	for (const cSettings::enumFormat format :
+		{cSettings::formatCondensedText, cSettings::formatFullText})
+	{
+		cSettings settings(format);
+		settings.CreateText(par, parFractal, frames, keyframes);
+		QVERIFY(!settings.GetSettingsText().contains("animsound_"));
+	}
+
+	// the camera is animated by default, its sound can be prepared before adding the first keyframe
+	for (const char *name : {"main_camera", "main_target", "main_camera_top"})
+		QVERIFY(keyframes->AddAnimatedParameter(name, par, parFractal));
+	par->Set("animsound_sounddelay_main_camera_x", 7.0);
+	for (const cSettings::enumFormat format :
+		{cSettings::formatCondensedText, cSettings::formatFullText})
+	{
+		cSettings settings(format);
+		settings.CreateText(par, parFractal, frames, keyframes);
+		QVERIFY(!settings.GetSettingsText().contains("main_DE_factor"));
+
+		std::shared_ptr<cParameterContainer> loadedPar(new cParameterContainer());
+		loadedPar->SetContainerName("main");
+		InitParams(loadedPar);
+		std::shared_ptr<cKeyframes> loadedKeyframes(new cKeyframes());
+		std::shared_ptr<cAnimationFrames> loadedFrames(new cAnimationFrames());
+		cSettings loadedSettings(format);
+		loadedSettings.LoadFromString(settings.GetSettingsText());
+		QVERIFY(loadedSettings.Decode(loadedPar, parFractal, loadedFrames, loadedKeyframes));
+		QCOMPARE(loadedPar->Get<double>("animsound_sounddelay_main_camera_x"), 7.0);
+	}
+}
+
 void Test::settingsAuthorText() const
 {
 	// author text added to the description of saved settings (issue #299)
