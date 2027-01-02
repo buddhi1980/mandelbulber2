@@ -81,6 +81,7 @@ private slots:
 	void renderExamplesWrapper() const;
 	void exportCameraPath() const;
 	void netrender();
+	void netRenderSoundFile();
 	void netRenderFileDestination() const;
 	void netRenderFileNameTraversal() const;
 	void customFormulaKleinianBailout() const;

@@ -413,6 +413,47 @@ void Test::netrender()
 		QString("client not connected to server.").toStdString().c_str());
 }
 
+void Test::netRenderSoundFile()
+{
+	if (IsBenchmarking()) return;
+	// a client gets a sound file also from the sounds folder of the server (issue #910), and
+	// nothing from there when it asks for a texture
+	const QString oldSharedDir = systemDirectories.sharedDir;
+	systemDirectories.sharedDir = testFolder() + QDir::separator();
+	QVERIFY(QDir().mkpath(systemDirectories.sharedDir + "sounds"));
+	const QByteArray content("test sound");
+	QFile file(systemDirectories.sharedDir + "sounds" + QDir::separator() + "netrender_test.wav");
+	QVERIFY(file.open(QIODevice::WriteOnly));
+	file.write(content);
+	file.close();
+
+	std::unique_ptr<cNetRender> server(new cNetRender(this));
+	std::unique_ptr<cNetRender> client(new cNetRender(this));
+	server->SetServer(5557);
+	client->SetClient("127.0.0.1", 5557);
+	const bool connected =
+		QTest::qWaitFor([&client]() { return client->GetStatus() == netRenderSts_READY; }, 5000);
+
+	// returns the content of the file in the cache of the client
+	const auto request = [&client](bool isSoundFile)
+	{
+		QFile received(
+			client->GetFileFromNetRender("/missing_folder/netrender_test.wav", -1, isSoundFile));
+		const QByteArray data =
+			received.open(QIODevice::ReadOnly) ? received.readAll() : QByteArray("nothing");
+		received.close();
+		received.remove();
+		return data;
+	};
+	const QByteArray sound = connected ? request(true) : QByteArray();
+	const QByteArray texture = connected ? request(false) : QByteArray();
+	systemDirectories.sharedDir = oldSharedDir;
+
+	QVERIFY(connected);
+	QCOMPARE(sound, content);
+	QCOMPARE(texture, QByteArray("nothing"));
+}
+
 void Test::netRenderFileDestination() const
 {
 	if (IsBenchmarking()) return;

@@ -177,7 +177,8 @@ public slots:
 	// notify server that frame was just rendered
 	void ConfirmRenderedFrame(int frameIndex, int sizeOfToDoList);
 	// get file from NetRender cache or from server (returns file path in cache)
-	QString GetFileFromNetRender(QString requiredFileName, int frameIndex);
+	// sound files are searched in other folders of the server than textures
+	QString GetFileFromNetRender(QString requiredFileName, int frameIndex, bool isSoundFile = false);
 
 	//------------------- private slots ------------------
 private slots:
