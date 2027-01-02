@@ -104,6 +104,7 @@ private slots:
 	void netRenderCacheCleanup() const;
 	void animatedFileName() const;
 	void numberLocale() const;
+	void boolFromText() const;
 	void ensureFileExtension() const;
 	void distancePointsCsv() const;
 	void animatedTextureFrames() const;

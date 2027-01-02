@@ -70,6 +70,7 @@ public:
 		cliErrorFPKInvalid = -15,
 		cliErrorImageFileFormatInvalid = -16,
 		cliErrorSettingsFileNotSpecified = -17,
+		cliErrorOverrideInvalid = -18,
 
 		cliErrorFlightNoFrames = -30,
 		cliErrorFlightStartFrameOutOfRange = -31,
@@ -119,7 +120,7 @@ private:
 	void handleClient();
 	void handleQueue();
 	void handleArgs();
-	void handleOverrideParameters() const;
+	void handleOverrideParameters();
 	void handleResolution();
 	void handleFpk();
 	void handleImageFileFormat();
