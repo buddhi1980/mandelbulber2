@@ -138,6 +138,12 @@ public:
 	~cOpenClEngineRenderFractal() override;
 
 #ifdef USE_OPENCL
+	// mixes the optional channels of a new sample with the ones in the image;
+	// has to be called before the depth of the new sample is written to the image
+	static void MixChannels(const cOpenCLWorkerOutputQueue::sClSingleOutput &output,
+		const sClPixel &pixelCl, std::shared_ptr<cImage> image, quint64 xx, quint64 yy,
+		const sRGBFloat &pixel, bool useOptionalChannels);
+
 	bool LoadSourcesAndCompile(std::shared_ptr<const cParameterContainer> params,
 		QString *compilerErrorOutput = nullptr) override;
 	void SetParameters(std::shared_ptr<const cParameterContainer> paramContainer,
@@ -222,10 +228,6 @@ private:
 		const sRGBFloat &normal, const sRGBFloat &specular, const sRGBFloat &world,
 		const sRGBFloat &shadows, const sRGBFloat &gi, const sRGBFloat &ao,
 		const sRGBFloat &notDenoised, std::shared_ptr<cImage> &image);
-	static void MixChannels(const cOpenCLWorkerOutputQueue::sClSingleOutput &output,
-		const sClPixel &pixelCl, std::shared_ptr<cImage> image, quint64 xx, quint64 yy,
-		const sRGBFloat &pixel, bool useOptionalChannels);
-	;
 
 	int PeriodicRefreshOfTiles(int lastRefreshTime, QElapsedTimer &timerImageRefresh,
 		std::shared_ptr<cImage> image, QList<QRect> &lastRenderedRects,

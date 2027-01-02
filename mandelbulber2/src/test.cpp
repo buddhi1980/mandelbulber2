@@ -1324,6 +1324,10 @@ void Test::audioBufferToMono() const
 {
 	// cAudioTrack reads QAudioDecoder buffers in whatever format the decoder delivers
 	if (IsBenchmarking()) return;
+
+	extern void TestOpenClWorldPosition(); // in test_opencl_world_position.cpp
+	TestOpenClWorldPosition();
+
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
 	QSKIP("needs Qt 6 sample formats");
 #else
