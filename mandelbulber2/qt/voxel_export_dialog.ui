@@ -469,6 +469,16 @@
         </widget>
        </item>
        <item>
+        <widget class="QPushButton" name="pushButton_set_limits_from_view">
+         <property name="toolTip">
+          <string>&lt;p&gt;Sets the custom limits to a cube around the camera target. The cube is as big as the visible area at the distance of the target, but it never includes the camera, so the edges of a wide view are cut off.&lt;/p&gt;</string>
+         </property>
+         <property name="text">
+          <string>Set custom limits from the current view</string>
+         </property>
+        </widget>
+       </item>
+       <item>
         <layout class="QHBoxLayout" name="horizontalLayout">
          <item>
           <widget class="QPushButton" name="pushButton_start_render_layers">

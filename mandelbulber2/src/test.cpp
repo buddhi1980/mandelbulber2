@@ -452,6 +452,66 @@ void Test::netRenderFileDestination() const
 	QVERIFY(!receiver.IsReceiving());
 }
 
+void Test::exportLimitsFromView() const
+{
+	if (IsBenchmarking()) return;
+	std::shared_ptr<cParameterContainer> par(new cParameterContainer());
+	par->SetContainerName("main");
+	InitParams(par);
+	const CVector3 oldMin(-0.25, -0.5, -0.75);
+	const CVector3 oldMax(0.25, 0.5, 0.75);
+	par->Set("voxel_custom_limit_enabled", false);
+	par->Set("voxel_limit_min", oldMin);
+	par->Set("voxel_limit_max", oldMax);
+	auto cubeSize = [&]()
+	{
+		const CVector3 size =
+			par->Get<CVector3>("voxel_limit_max") - par->Get<CVector3>("voxel_limit_min");
+		return qAbs(size.x - size.y) + qAbs(size.x - size.z) < 1e-6 * size.x ? size.x : -1.0;
+	};
+
+	// without a view the limits are kept
+	const CVector3 target(1.0, 2.0, 3.0);
+	par->Set("target", target);
+	for (double distance : {0.0, 1e-14})
+	{
+		par->Set("camera", target - CVector3(0.0, distance, 0.0));
+		QVERIFY(!cInterface::SetExportLimitsFromView(par));
+		QVERIFY(!par->Get<bool>("voxel_custom_limit_enabled"));
+		QVERIFY(par->Get<CVector3>("voxel_limit_min") == oldMin);
+		QVERIFY(par->Get<CVector3>("voxel_limit_max") == oldMax);
+	}
+
+	// also when a coordinate isn't a finite number or is too big to calculate with
+	for (double coordinate : {qQNaN(), qInf(), 1e308})
+	{
+		par->Set("camera", CVector3(coordinate, 0.0, 0.0));
+		QVERIFY(!cInterface::SetExportLimitsFromView(par));
+		QVERIFY(par->Get<CVector3>("voxel_limit_min") == oldMin);
+		QVERIFY(par->Get<CVector3>("voxel_limit_max") == oldMax);
+	}
+
+	// as big as the view at the target
+	par->Set("perspective_type", int(params::perspThreePoint));
+	par->Set("fov", 30.0);
+	par->Set("image_width", 800);
+	par->Set("image_height", 600);
+	const double viewWidth = 2.0 * tan(15.0 / 180.0 * M_PI) * 800.0 / 600.0;
+	for (double distance : {4.0, 1e-8})
+	{
+		par->Set("camera", target - CVector3(0.0, distance, 0.0));
+		QVERIFY(cInterface::SetExportLimitsFromView(par));
+		QVERIFY(par->Get<bool>("voxel_custom_limit_enabled"));
+		QVERIFY(qAbs(cubeSize() / (viewWidth * distance) - 1.0) < 1e-6);
+	}
+
+	// the camera stays outside of the cube when the view is wide
+	par->Set("fov", 120.0);
+	par->Set("camera", target - CVector3(0.0, 4.0, 0.0));
+	QVERIFY(cInterface::SetExportLimitsFromView(par));
+	QVERIFY(qAbs(cubeSize() - 4.0) < 1e-9);
+}
+
 void Test::netRenderLineDataSize() const
 {
 	// a NetRender client declares the length of every rendered line it sends, and the server

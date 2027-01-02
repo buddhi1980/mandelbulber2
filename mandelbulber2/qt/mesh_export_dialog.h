@@ -58,6 +58,7 @@ public slots:
 	void on_pushButton_start_render_layers_clicked();
 	void on_pushButton_stop_render_layers_clicked() const;
 	void on_pushButton_select_image_path_clicked();
+	void on_pushButton_set_limits_from_view_clicked();
 	void slotUpdateProgressAndStatus(
 		const QString &text, const QString &progressText, double progress) const;
 	void slotSlicerFinished();
