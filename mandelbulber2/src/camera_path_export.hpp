@@ -60,10 +60,12 @@ struct sCameraPathFrame
 double CameraPathVerticalFov(double fovDegrees, params::enumPerspectiveType perspectiveType);
 
 // interpolates every animation frame the same way as keyframe rendering does and returns
-// the camera of each frame. params and fractal are not modified.
+// the camera of each frame. params and fractal are not modified. The optional half-open
+// range [firstFrame, lastFrame) restricts the export to a subset of frames, as used by
+// the CLI with -s/-e; the default exports every frame (the GUI behavior)
 std::vector<sCameraPathFrame> CalculateCameraPath(std::shared_ptr<cKeyframes> keyframes,
 	std::shared_ptr<const cParameterContainer> params,
-	std::shared_ptr<const cFractalContainer> fractal);
+	std::shared_ptr<const cFractalContainer> fractal, int firstFrame = 0, int lastFrame = -1);
 
 // writes the camera path to a file: CSV with a header when the file name ends with .csv,
 // otherwise Nuke .chan rows (frame x y z yaw pitch roll vfov)

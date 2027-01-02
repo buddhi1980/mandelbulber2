@@ -37,7 +37,9 @@
 #include <memory>
 
 #include "animation_flight.hpp"
+#include "animation_frames.hpp"
 #include "animation_keyframes.hpp"
+#include "camera_path_export.hpp"
 #include "cimage.hpp"
 #include "error_message.hpp"
 #include "file_image.hpp"
@@ -229,6 +231,73 @@ void cHeadless::RenderVoxel(QString voxelFormat)
 			meshExport->ProcessVolume();
 		}
 	}
+	emit finished();
+}
+
+void cHeadless::ProcessDistancePoints(
+	const QString &inputFile, const QString &outputFile, enumDistanceMode mode)
+{
+	std::unique_ptr<cDistancePointsExport> exportPoints(
+		new cDistancePointsExport(inputFile, outputFile, mode, gKeyframes, gAnimFrames, this));
+	QObject::connect(exportPoints.get(),
+		SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)), this,
+		SLOT(slotUpdateProgressAndStatus(const QString &, const QString &, double)));
+	QString errorMessage;
+	if (!exportPoints->Process(&errorMessage))
+	{
+		cErrorMessage::showMessage(QObject::tr("Distance points export failed: %1").arg(errorMessage),
+			cErrorMessage::errorMessage);
+		exit(2);
+	}
+	emit finished();
+}
+
+void cHeadless::ProcessCameraPathExport(const QString &outputFile)
+{
+	// clone the containers so the global scene state is not modified by the frame
+	// interpolation (same approach as cDistancePointsExport::Process())
+	auto par = std::make_shared<cParameterContainer>();
+	*par = *gPar;
+	auto fractalPar = std::make_shared<cFractalContainer>();
+	*fractalPar = *gParFractal;
+
+	gKeyframes->UpdateFramesIndexesTable();
+	gKeyframes->ClearMorphCache();
+	// prepare the sound-driven parameters the same way as cKeyframeAnimation::RenderKeyframes()
+	// does before its frame loop, otherwise getAnimation() returns 0 everywhere
+	gKeyframes->RefreshAllAudioTracks(par);
+
+	// export exactly the frames that a keyframe render would produce
+	const int totalFrames = gKeyframes->GetTotalNumberOfFrames();
+	const int endFrame =
+		cAnimationFrames::EndOfRange(par->Get<int>("keyframe_last_to_render"), totalFrames);
+	const int firstFrame = qBound(0, par->Get<int>("keyframe_first_to_render"), endFrame);
+	if (firstFrame >= endFrame)
+	{
+		cErrorMessage::showMessage(QObject::tr("There is no frame to export: first frame to render "
+																					 "and last frame to render are equal."),
+			cErrorMessage::errorMessage);
+		exit(2);
+	}
+
+	const std::vector<sCameraPathFrame> cameraPath =
+		CalculateCameraPath(gKeyframes, par, fractalPar, firstFrame, endFrame);
+
+	QString errorMessage;
+	if (!ExportCameraPath(outputFile, cameraPath,
+				params::enumPerspectiveType(par->Get<int>("perspective_type")), &errorMessage))
+	{
+		cErrorMessage::showMessage(
+			QObject::tr("Camera path export failed: %1").arg(errorMessage), cErrorMessage::errorMessage);
+		exit(2);
+	}
+
+	QTextStream out(stdout);
+	out << QObject::tr("Camera path exported: %1 frames written to %2")
+					 .arg(cameraPath.size())
+					 .arg(outputFile)
+			<< "\n";
+	out.flush();
 	emit finished();
 }
 

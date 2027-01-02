@@ -419,10 +419,16 @@ bool cOpenClEngineRenderFractal::LoadSourcesAndCompile(
 
 		if (meshExportMode) clHeaderFiles.append("mesh_export_data_cl.h");
 
-		// generate dynamically formula switch code from pre-dedup list
+		// generate dynamically formula switch code from pre-dedup list.
+		// The objects tree can create more than one formula slot even without any hybrid
+		// or boolean group node: several standalone fractals directly under the implicit
+		// World root each own a single-formula sequence. The iteration loop must still
+		// dispatch by globalSequence in that case; collapsing it to a direct call of the
+		// first formula would run every object through the first node's iteration function
+		// (e.g. a Menger sponge rendered with the Mandelbulb formula as a featureless ball).
 		QByteArray formulaSwitchCode;
 		GenerateFormulaSwitchCode(m_allFormulasPreDedup, m_allFormulasPreDedup.size(),
-			m_isHybrid || hasBooleanNodes, formulaSwitchCode);
+			m_isHybrid || hasBooleanNodes || m_allFormulasPreDedup.size() > 1, formulaSwitchCode);
 
 		// pass through define constants
 		programEngine.append("#define USE_OPENCL 1\n");
@@ -515,6 +521,7 @@ void cOpenClEngineRenderFractal::SetParametersForDistanceEstimationMethod(
 	bool hasBooleanSub = false;
 	bool hasBooleanMul = false;
 	bool hasHybridNodes = false;
+	bool hasMorphUnion = false;
 
 	for (int s = 0; s < fractals->GetNumberOfSequences(); s++)
 	{
@@ -573,6 +580,13 @@ void cOpenClEngineRenderFractal::SetParametersForDistanceEstimationMethod(
 			{
 				hasHybridNodes = true;
 			}
+			// heavy cbrt-bisection morph union kernel code is needed only when at least one
+			// node actually requests it (enabled + weight morph type); otherwise the whole
+			// smoothMorphUnion() block stays out of the compiled kernel
+			if (node.smoothDECombineEnable && node.smoothDECombineType == 1)
+			{
+				hasMorphUnion = true;
+			}
 		}
 	}
 
@@ -581,6 +595,7 @@ void cOpenClEngineRenderFractal::SetParametersForDistanceEstimationMethod(
 
 	if (hasBooleanSub) definesCollector += " -DBOOLEAN_SUB";
 	if (hasBooleanMul) definesCollector += " -DBOOLEAN_MUL";
+	if (hasMorphUnion) definesCollector += " -DSMOOTH_MORPH_UNION";
 
 	if (useDeltaDEType) definesCollector += " -DDELTA_DE";
 

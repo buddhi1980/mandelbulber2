@@ -663,7 +663,7 @@
                       <number>0</number>
                      </property>
                      <property name="maximum">
-                      <number>99999</number>
+                      <number>9999999</number>
                      </property>
                      <property name="singleStep">
                       <number>1</number>
@@ -684,11 +684,14 @@
                      <property name="toolTip">
                       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Limits range of frames to render&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
                      </property>
+                     <property name="specialValueText">
+                      <string>all</string>
+                     </property>
                      <property name="minimum">
                       <number>0</number>
                      </property>
                      <property name="maximum">
-                      <number>99999</number>
+                      <number>9999999</number>
                      </property>
                      <property name="singleStep">
                       <number>1</number>
@@ -1266,11 +1269,14 @@
                         <property name="toolTip">
                          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Limits range of frames to render&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
                         </property>
+                        <property name="specialValueText">
+                         <string>all</string>
+                        </property>
                         <property name="minimum">
                          <number>0</number>
                         </property>
                         <property name="maximum">
-                         <number>99999</number>
+                         <number>9999999</number>
                         </property>
                         <property name="singleStep">
                          <number>1</number>
@@ -1369,7 +1375,7 @@
                          <number>0</number>
                         </property>
                         <property name="maximum">
-                         <number>99999</number>
+                         <number>9999999</number>
                         </property>
                         <property name="singleStep">
                          <number>1</number>

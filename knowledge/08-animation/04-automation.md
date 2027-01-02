@@ -86,6 +86,19 @@ The "render animation" flow reuses the same classes as the GUI: `headless.cpp` c
 `slotRenderKeyframes()` / `slotRenderFlight()`. Output numbering: single images use the `-o` name;
 animation frames are `<anim_keyframe_dir|anim_flight_dir>frame_%07d.<ext>`. Re-running the same
 command **skips already-rendered frames** (resume), so a crashed batch can simply be re-launched.
+Pitfall (verified while building a keyframe flythrough): `-o` does NOT redirect keyframe output —
+the frames go to the `anim_keyframe_dir` parameter (from the scene file / user ini), so an old
+animation sitting there makes the run print "The animation has already been rendered completely"
+and wait on a `purge? y/n` prompt. For scripted test renders either set the parameter in the
+`.fract` (`anim_keyframe_dir "/path/to/fresh/dir";`) or override it with
+`-O "anim_keyframe_dir=/path/to/fresh/dir"`. The same `-K` flag selects keyframe mode for
+`-D`/`--distance-points`, which evaluates the DE with each animation frame applied — a cheap way
+to collision-check a camera path before rendering. The interpolated positions themselves can now
+be exported headless too: `--export-camera-path <FILE.chan|csv>` (range respects `-s`/`-e`), which
+closes the loop save-keyframes → export → `-D` → correct without the GUI dock button or any
+spline re-implementation (see [01-keyframes.md](01-keyframes.md)). The whole loop is automated
+by the repo tool `mandelbulber2/tools/fractal_flythrough.py` (DE grid + A* + repair + validated
+keyframes; documented in `mandelbulber2/tools/README.md`, section (8)).
 
 ## Background rendering via the system tray
 
@@ -147,6 +160,14 @@ wrapped to `-180..180`, vectors per component, RGB per channel, integers within 
 `randomizer_only_floats` (skip booleans), `randomizer_dont_randomize_camera` (skip camera/target),
 `randomizer_preview_size` / `randomizer_preview_quality`. `qt/buton_random_settings_from_widget.*`
 provides an inline "randomize these parameters" button for other dialogs.
+
+Initialization compares candidates against the scene's sky, so `RefreshReferenceSkyImage()` sets
+every `node_XXXX_enabled` to false and renders that empty scene as a reference preview, blocking in
+a `while (!IsRendered())` loop. A scene whose objects tree yields no enabled node is therefore
+rendered normally and shows the background only - `cRenderJob::Execute()` must not skip it, or the
+`fullyRendered` signal never arrives and the randomizer hangs at "Initializing Randomizer" forever
+(issue #1177, fixed by PR #1196; regression-covered by the `Test::renderSceneWithoutObjects` unit
+test run via `mandelbulber2 -t renderSceneWithoutObjects`).
 
 ## Gamepad flight control
 

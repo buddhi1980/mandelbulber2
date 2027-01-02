@@ -68,6 +68,7 @@ typedef struct ALIGN16
 	cl_float detailLevelMultiplier;
 	cl_float initial_waxis;
 	cl_float smooth_de_combine_distance;
+	cl_float smooth_de_combine_weight;
 
 	cl_int id;
 	cl_int parentId;
@@ -82,6 +83,7 @@ typedef struct ALIGN16
 	// Common fractal parameters shared by all node types (including boolean groups)
 	cl_int julia_mode;
 	cl_int smooth_de_combine_enable;
+	cl_int smooth_de_combine_type; // 0 polynomial smin, 1 weight morph (power-3 smooth min)
 
 	cl_int formula_maxiter;
 
