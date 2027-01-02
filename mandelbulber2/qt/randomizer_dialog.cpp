@@ -1365,6 +1365,15 @@ void cRandomizerDialog::slotCleanUp()
 
 	QList<QString> list = actualListOfChangedParameters.keys();
 
+	// two pictures can be very similar by chance, so take the highest noise of several comparisons
+	double highestNoise = referenceNoise;
+	for (int i = 0; i < 3 && !stopRequest; i++)
+	{
+		CalcReferenceNoise();
+		highestNoise = qMax(highestNoise, referenceNoise);
+	}
+	referenceNoise = highestNoise;
+
 	std::unique_ptr<cThumbnailWidget> cleanedPreview(new cThumbnailWidget());
 	cleanedPreview->SetSize(previewWidth, previewHeight, qualityMultiplier);
 	cleanedPreview->DisableThumbnailCache();
