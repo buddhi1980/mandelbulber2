@@ -49,6 +49,7 @@
 #include "initparameters.hpp"
 #include "interface.hpp"
 #include "mesh_export.hpp"
+#include "netrender.hpp"
 #include "opencl_engine_render_fractal.h"
 #include "opencl_engine_render_ssao.h"
 #include "opencl_global.h"
@@ -350,26 +351,53 @@ void cHeadless::RenderKeyframeAnimation()
 void cHeadless::slotNetRender()
 {
 	gMainInterface->stopRequest = true;
-	std::shared_ptr<cImage> image(
-		new cImage(gPar->Get<int>("image_width"), gPar->Get<int>("image_height")));
-	std::unique_ptr<cRenderJob> renderJob(
-		new cRenderJob(gPar, gParFractal, image, 1, &gMainInterface->stopRequest));
-	renderJob->settingsFile = QFileInfo(systemData.lastSettingsFile).fileName();
-	QObject::connect(renderJob.get(),
-		SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)), this,
-		SLOT(slotUpdateProgressAndStatus(const QString &, const QString &, double)));
-	QObject::connect(renderJob.get(), SIGNAL(updateStatistics(cStatistics)), this,
-		SLOT(slotUpdateStatistics(cStatistics)));
 
-	cRenderingConfiguration config;
-	config.DisableRefresh();
-	config.DisableProgressiveRender();
-	config.EnableNetRender();
+	// The next job can arrive while the previous one is processing events. Only one job can use
+	// NetRender, so the previous one has to end first, otherwise the new one would not send any line.
+	if (netRenderJobRunning)
+	{
+		emit finished();
+		return;
+	}
+	netRenderJobRunning = true;
 
-	WriteLog(QString("Starting rendering of %1").arg(renderJob->settingsFile), 1);
-	renderJob->Init(cRenderJob::still, config);
-	renderJob->Execute();
+	while (gNetRender->TakeStillJob())
+	{
+		// it can still be set from an animation, and then no lines are sent
+		gNetRender->SetAnimation(false);
 
+		std::shared_ptr<cImage> image(
+			new cImage(gPar->Get<int>("image_width"), gPar->Get<int>("image_height")));
+		std::unique_ptr<cRenderJob> renderJob(
+			new cRenderJob(gPar, gParFractal, image, 1, &gMainInterface->stopRequest));
+		renderJob->settingsFile = QFileInfo(systemData.lastSettingsFile).fileName();
+		QObject::connect(renderJob.get(),
+			SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)), this,
+			SLOT(slotUpdateProgressAndStatus(const QString &, const QString &, double)));
+		QObject::connect(renderJob.get(), SIGNAL(updateStatistics(cStatistics)), this,
+			SLOT(slotUpdateStatistics(cStatistics)));
+
+		cRenderingConfiguration config;
+		config.DisableRefresh();
+		config.DisableProgressiveRender();
+		config.EnableNetRender();
+
+		// the end of the previous job has set the status to ready, and then no lines are sent
+		gNetRender->SetStatus(netRenderSts_WORKING);
+		gNetRender->NotifyStatus();
+
+		WriteLog(QString("Starting rendering of %1").arg(renderJob->settingsFile), 1);
+		renderJob->Init(cRenderJob::still, config);
+		renderJob->Execute();
+	}
+
+	netRenderJobRunning = false;
+	// also when the job was stopped before it has started
+	if (gNetRender->GetStatus() == netRenderSts_WORKING)
+	{
+		gNetRender->SetStatus(netRenderSts_READY);
+		gNetRender->NotifyStatus();
+	}
 	emit finished();
 }
 

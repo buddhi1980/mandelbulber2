@@ -46,6 +46,7 @@
 #include "headless.h"
 #include "initparameters.hpp"
 #include "interface.hpp"
+#include "netrender.hpp"
 #include "netrender_file_sender.hpp"
 #include "render_window.hpp"
 #include "settings.hpp"
@@ -159,6 +160,7 @@ void CNetRenderClient::ServerDisconnected()
 {
 	emit changeClientStatus(netRenderSts_ERROR);
 
+	gNetRender->CancelStillJob();
 	gMainInterface->stopRequest = true;
 
 	// if reconnect timer is null, the client has been disabled
@@ -200,6 +202,8 @@ QByteArray *CNetRenderClient::GetTexture(const QString &textureName, int frameNo
 void CNetRenderClient::SendRenderedLines(
 	const QList<int> &lineNumbers, const QList<QByteArray> &lines)
 {
+	if (!gNetRender->IsRenderedStillJobCurrent()) return;
+
 	sMessage msg;
 	msg.command = netRenderCmd_DATA;
 	QDataStream stream(&msg.payload, QIODevice::WriteOnly);
@@ -289,6 +293,7 @@ void CNetRenderClient::ProcessRequestStop(sMessage *inMsg)
 {
 	Q_UNUSED(inMsg);
 	// status = netRender_READY;
+	gNetRender->CancelStillJob();
 	gMainInterface->stopRequest = true;
 	// NotifyStatus();
 	emit animationStopRequest();
@@ -371,12 +376,28 @@ void CNetRenderClient::ProcessRequestJob(sMessage *inMsg)
 		}
 
 		WriteLog("NetRender - ProcessData(), command JOB, starting rendering", 2);
+		gNetRender->AddStillJob();
 
 		if (!systemData.noGui)
 		{
 			gMainInterface->SynchronizeInterface(gPar, gParFractal, qInterface::write);
 			gInterfaceReadyForSynchronization = true;
-			gMainInterface->StartRender(true);
+
+			const bool isFree = !gMainInterface->mainImage->IsUsed() || gMainInterface->StopRender();
+			while (isFree && gMainInterface->mainImage->IsUsed())
+			{
+				gMainInterface->stopRequest = true;
+				Wait(10);
+			}
+			// lines of the previous job which are still in the queue must not be sent for the new one
+			QCoreApplication::sendPostedEvents(gNetRender, QEvent::MetaCall);
+			// the job can be stopped or replaced while the program asks if a long render can be aborted
+			if (gNetRender->TakeStillJob() && isFree)
+			{
+				// the end of the previous job has set the status to ready, and then no lines are sent
+				emit changeClientStatus(netRenderSts_WORKING);
+				gMainInterface->StartRender(true);
+			}
 		}
 		else
 		{
@@ -436,6 +457,8 @@ void CNetRenderClient::ProcessRequestRender(sMessage *inMsg)
 void CNetRenderClient::ProcessRequestSetup(sMessage *inMsg)
 {
 	WriteLog("NetRender - ProcessData(), command SETUP", 2);
+	// it belongs to the job which comes next
+	gNetRender->CancelStillJob();
 	QDataStream stream(&inMsg->payload, QIODevice::ReadOnly);
 
 	stream >> actualId;

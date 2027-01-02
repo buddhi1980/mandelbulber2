@@ -113,6 +113,7 @@ private:
 	// resolutionReduceFactor; must be re-applied after every parameters copy
 	void ApplyResolutionReduction() const;
 	void PrepareData();
+	void StopCancelledNetRenderJob() const;
 	void ReduceDetail() const;
 	QStringList CreateListOfUsedTextures() const;
 	int GetNumberOfRepeatsOfStereoLoop(bool *twoPassStereo);
@@ -153,6 +154,7 @@ private:
 	std::shared_ptr<sRenderData> renderData;
 	bool *stopRequest;
 	bool canUseNetRender;
+	int netRenderJobNumber;
 
 	static int id; // global identifier of actual rendering job
 	static int runningJobs;
