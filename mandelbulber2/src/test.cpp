@@ -296,6 +296,153 @@ void Test::renderExamples() const
 	}
 }
 
+void Test::keyframeLoopFrames() const
+{
+	std::shared_ptr<cParameterContainer> par(new cParameterContainer());
+	par->SetContainerName("main");
+	InitParams(par);
+	std::shared_ptr<cFractalContainer> parFractal(new cFractalContainer());
+
+	cKeyframes keyframes;
+	keyframes.AddAnimatedParameter("main_DE_factor", par, parFractal);
+	auto addKeyframe = [&](double value, int numberOfSubFrames)
+	{
+		par->Set("DE_factor", value);
+		keyframes.AddFrame(par, parFractal, numberOfSubFrames);
+	};
+	auto numberOfFrames = [&](bool loop)
+	{
+		par->Set("keyframe_animation_loop", loop);
+		keyframes.UpdateLoopAndFramesIndexes(par);
+		return keyframes.GetTotalNumberOfFrames();
+	};
+
+	// the last keyframe is a single frame, an animation can be looped with at least 3 keyframes
+	addKeyframe(1.0, 2);
+	addKeyframe(2.0, 3);
+	QCOMPARE(numberOfFrames(false), 3);
+	QCOMPARE(numberOfFrames(true), 3);
+
+	// in a loop the last keyframe is followed by the frames on the way to the first one
+	addKeyframe(3.0, 4);
+	QCOMPARE(numberOfFrames(false), 6);
+	QCOMPARE(numberOfFrames(true), 9);
+	QCOMPARE(numberOfFrames(false), 6);
+
+	// the numbers of frames of the keyframes keep their proportions
+	cKeyframes scaled(keyframes);
+	const auto framesOfKeyframes = [&scaled]()
+	{
+		return QList<int>({scaled.GetFramesPerKeyframe(0), scaled.GetFramesPerKeyframe(1),
+			scaled.GetFramesPerKeyframe(2)});
+	};
+	QVERIFY(!scaled.MultiplyFramesPerKeyframe(1.0));
+	QVERIFY(scaled.MultiplyFramesPerKeyframe(10.0));
+	QCOMPARE(framesOfKeyframes(), QList<int>({20, 30, 40}));
+	scaled.UpdateLoopAndFramesIndexes(par);
+	QCOMPARE(scaled.GetTotalNumberOfFrames(), 51);
+	QVERIFY(scaled.MultiplyFramesPerKeyframe(0.1));
+	QCOMPARE(framesOfKeyframes(), QList<int>({2, 3, 4}));
+	QVERIFY(scaled.MultiplyFramesPerKeyframe(0.001));
+	QCOMPARE(framesOfKeyframes(), QList<int>({1, 1, 1}));
+
+	// ranges without any frame
+	QVERIFY(keyframes.CheckFrameRange(0, 0).isEmpty());
+	QVERIFY(keyframes.CheckFrameRange(5, 9999999).isEmpty());
+	QVERIFY(!keyframes.CheckFrameRange(6, 9999999).isEmpty());
+	QVERIFY(!keyframes.CheckFrameRange(6, 0).isEmpty());
+	QVERIFY(!keyframes.CheckFrameRange(-1, 3).isEmpty());
+	QVERIFY(!keyframes.CheckFrameRange(4, 3).isEmpty());
+	QVERIFY(!keyframes.CheckFrameRange(6, 6).isEmpty());
+	// the last frame is included
+	QVERIFY(keyframes.CheckFrameRange(3, 3).isEmpty());
+	QVERIFY(keyframes.CheckFrameRange(5, 5).isEmpty());
+	QVERIFY(keyframes.CheckFrameRange(3, 0).isEmpty());
+
+	// in a loop, an empty cell is between the defined ones, also over the end of the animation
+	const auto valuesInLoop = [&](const std::vector<double> &values)
+	{
+		cKeyframes loop;
+		loop.AddAnimatedParameter("main_DE_factor", par, parFractal);
+		loop.ChangeMorphType(0, parameterContainer::morphLinear);
+		for (size_t i = 0; i < values.size(); i++)
+		{
+			par->Set("DE_factor", values[i] > 0.0 ? values[i] : 77.0);
+			loop.AddFrame(par, parFractal, int(i) + 2);
+			cAnimationFrames::sAnimationFrame frame = loop.GetFrame(int(i));
+			cOneParameter parameter = frame.parameters.GetAsOneParameter("main_DE_factor");
+			parameter.SetMorphType(parameterContainer::morphLinear);
+			if (values[i] == 0.0) parameter.SetEmpty();
+			frame.parameters.SetFromOneParameter("main_DE_factor", parameter);
+			loop.ModifyFrame(int(i), frame);
+		}
+		par->Set("keyframe_animation_loop", true);
+		loop.UpdateLoopAndFramesIndexes(par);
+		std::vector<double> result;
+		for (int i = 0; i < loop.GetTotalNumberOfFrames(); i++)
+			result.push_back(
+				loop.GetInterpolatedFrame(i, par, parFractal).parameters.Get<double>("main_DE_factor"));
+		return result;
+	};
+	const auto verifyLoop = [&](
+														const std::vector<double> &values, const std::vector<double> &expected)
+	{
+		const std::vector<double> result = valuesInLoop(values);
+		bool equal = result.size() == expected.size();
+		for (size_t i = 0; equal && i < result.size(); i++)
+			equal = qAbs(result[i] - expected[i]) < 1e-9;
+		if (!equal) qWarning() << QVector<double>(result.begin(), result.end());
+		return equal;
+	};
+	// 2, 3 and 4 frames
+	QVERIFY(verifyLoop({1.0, 3.0, 6.0}, {1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 4.75, 3.5, 2.25}));
+	for (const std::vector<double> &single :
+		{std::vector<double>{5.0, 0.0, 0.0}, {0.0, 5.0, 0.0}, {0.0, 0.0, 5.0}})
+		QVERIFY(verifyLoop(single, std::vector<double>(9, 5.0)));
+	QVERIFY(verifyLoop({0.0, 7.0, 1.0}, {5.0, 6.0, 7.0, 5.0, 3.0, 1.0, 2.0, 3.0, 4.0}));
+	QVERIFY(verifyLoop({0.0, 5.0, 0.0, 0.0}, std::vector<double>(14, 5.0)));
+
+	// a keyframe with 0 frames is skipped, an animation without any frame is refused
+	const auto setNumberOfFrames = [](cKeyframes *frames, int index, int numberOfSubFrames)
+	{
+		cAnimationFrames::sAnimationFrame frame = frames->GetFrame(index);
+		frame.numberOfSubFrames = numberOfSubFrames;
+		frames->ModifyFrame(index, frame);
+	};
+	for (const bool loop : {false, true})
+	{
+		cKeyframes jump;
+		jump.AddAnimatedParameter("main_DE_factor", par, parFractal);
+		for (const double value : {1.0, 3.0, 6.0})
+		{
+			par->Set("DE_factor", value);
+			jump.AddFrame(par, parFractal, 4);
+		}
+		jump.ChangeMorphType(0, parameterContainer::morphLinear);
+		setNumberOfFrames(&jump, 0, 2);
+		setNumberOfFrames(&jump, 1, 0);
+		par->Set("keyframe_animation_loop", loop);
+		jump.UpdateLoopAndFramesIndexes(par);
+		QVERIFY(jump.CheckFrameRange(0, 0).isEmpty());
+		const std::vector<double> expected = loop ? std::vector<double>{1.0, 2.0, 6.0, 4.75, 3.5, 2.25}
+																							: std::vector<double>{1.0, 2.0, 6.0};
+		QCOMPARE(jump.GetTotalNumberOfFrames(), int(expected.size()));
+		for (int i = 0; i < jump.GetTotalNumberOfFrames(); i++)
+		{
+			const double value =
+				jump.GetInterpolatedFrame(i, par, parFractal).parameters.Get<double>("main_DE_factor");
+			QVERIFY2(qAbs(value - expected[i]) < 1e-9, qPrintable(QString("%1: %2").arg(i).arg(value)));
+		}
+		if (loop)
+		{
+			setNumberOfFrames(&jump, 0, 0);
+			setNumberOfFrames(&jump, 2, 0);
+			jump.UpdateLoopAndFramesIndexes(par);
+			QVERIFY(!jump.CheckFrameRange(0, 0).isEmpty());
+		}
+	}
+}
+
 void Test::exportCameraPath() const
 {
 	// the exported camera path has one row per animation frame with the camera interpolated

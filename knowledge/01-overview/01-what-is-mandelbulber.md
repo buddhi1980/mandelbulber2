@@ -163,7 +163,7 @@ Real options of `mandelbulber2 --help` (from `src/command_line_interface.cpp`):
 | `-r, --res WxH` | override image resolution |
 | `-O, --override KEY=VALUE` | override parameters (`#`-separated; `fractal<N>_KEY` for formula params) |
 | `-K, --keyframe` / `-F, --flight` | render keyframe / flight animation |
-| `-s, --start N` / `-e, --end N` / `--fpk N` | frame range and frames-per-keyframe |
+| `-s, --start N` / `-e, --end N` / `--fpk N` / `--fpk-multiplier X` | frame range and frames-per-keyframe |
 | `-q, --queue` | render everything from the queue |
 | `-S, --server` / `-H, --host ADDR` / `-p, --port N` | netrender server / client (default port 5555) |
 | `-g, --gpu` / `-G, --gpuall` | select first / all OpenCL GPU devices |

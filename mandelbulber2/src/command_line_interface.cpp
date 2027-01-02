@@ -91,7 +91,8 @@ cCommandLineInterface::cCommandLineInterface(QCoreApplication *_qApplication)
 		QCoreApplication::translate("main", "N"));
 
 	const QCommandLineOption endOption(QStringList({"e", "end"}),
-		QCoreApplication::translate("main", "Stops rendering on frame number <N>."),
+		QCoreApplication::translate("main",
+			"Last frame to render, frame number <N> is included. 0 renders to the end of the animation."),
 		QCoreApplication::translate("main", "N"));
 
 	const QCommandLineOption overrideOption(QStringList({"O", "override"}),
@@ -125,6 +126,13 @@ cCommandLineInterface::cCommandLineInterface(QCoreApplication *_qApplication)
 		QCoreApplication::translate(
 			"main", "Overrides image resolution. Specify as width and height separated by 'x'"),
 		QCoreApplication::translate("main", "WxH"));
+
+	const QCommandLineOption fpkMultiplierOption("fpk-multiplier",
+		QCoreApplication::translate("main",
+			"Multiplies the number of frames of every keyframe by <X>, so the animation gets longer or "
+			"shorter and keeps its timing. Values below 1 divide it, for example 0.5 renders half of "
+			"the frames. The options -s and -e count the frames of the changed animation."),
+		QCoreApplication::translate("main", "X"));
 
 	const QCommandLineOption fpkOption("fpk",
 		QCoreApplication::translate("main", "Overrides frames per key parameter."),
@@ -275,6 +283,7 @@ cCommandLineInterface::cCommandLineInterface(QCoreApplication *_qApplication)
 	parser.addOption(formatOption);
 	parser.addOption(resOption);
 	parser.addOption(fpkOption);
+	parser.addOption(fpkMultiplierOption);
 	parser.addOption(serverOption);
 	parser.addOption(hostOption);
 	parser.addOption(portOption);
@@ -321,6 +330,7 @@ cCommandLineInterface::cCommandLineInterface(QCoreApplication *_qApplication)
 	cliData.imageFileFormat = parser.value(formatOption);
 	cliData.resolution = parser.value(resOption);
 	cliData.fpkText = parser.value(fpkOption);
+	cliData.fpkMultiplierText = parser.value(fpkMultiplierOption);
 	cliData.server = parser.isSet(serverOption);
 	cliData.host = parser.value(hostOption);
 	cliData.portText = parser.value(portOption);
@@ -419,6 +429,7 @@ void cCommandLineInterface::ReadCLI()
 
 	// specified frames per keyframe
 	if (cliData.fpkText != "") handleFpk();
+	if (cliData.fpkMultiplierText != "") handleFpkMultiplier();
 
 	// specified image file format
 	if (cliData.imageFileFormat != "")
@@ -444,6 +455,7 @@ void cCommandLineInterface::ReadCLI()
 
 	// end frame of animation
 	if (cliData.endFrameText != "") handleEndFrame();
+	if (cliOperationalMode == modeKeyframe) checkKeyframeRange();
 
 	// voxel export
 	if (cliData.voxel) handleVoxel();
@@ -460,6 +472,7 @@ void cCommandLineInterface::ReadCLI()
 	{
 		gPar->Set("anim_keyframe_dir", cliData.outputText);
 	}
+	if (cliOperationalMode == modeKeyframe) warnAboutOldFrames();
 
 	// gpu
 	if (cliData.gpu) handleGpu();
@@ -1216,6 +1229,20 @@ void cCommandLineInterface::handleFpk()
 	gPar->Set("frames_per_keyframe", fpk);
 }
 
+void cCommandLineInterface::handleFpkMultiplier()
+{
+	bool checkParse = true;
+	const double multiplier = cliData.fpkMultiplierText.toDouble(&checkParse);
+	if (!checkParse || !(multiplier > 0.0))
+	{
+		cErrorMessage::showMessage(QObject::tr("Specified multiplier of frames per key not valid\n"
+																					 "need to be > 0"),
+			cErrorMessage::errorMessage);
+		parser.showHelp(cliErrorFPKInvalid);
+	}
+	framesPerKeyframeChanged = gKeyframes->MultiplyFramesPerKeyframe(multiplier);
+}
+
 void cCommandLineInterface::handleImageFileFormat()
 {
 	QStringList allowedImageFileFormat(
@@ -1283,9 +1310,18 @@ void cCommandLineInterface::handleStartFrame()
 {
 	bool checkParse = true;
 	const int startFrame = cliData.startFrameText.toInt(&checkParse);
+	const bool isAnimation = cliOperationalMode == modeFlight || cliOperationalMode == modeKeyframe;
+	if (isAnimation && (!checkParse || startFrame < 0))
+	{
+		cErrorMessage::showMessage(
+			QObject::tr("Start frame is not valid: %1").arg(cliData.startFrameText),
+			cErrorMessage::errorMessage);
+		parser.showHelp(cliOperationalMode == modeFlight ? cliErrorFlightStartFrameOutOfRange
+																										 : cliErrorKeyframeStartFrameOutOfRange);
+	}
 	if (cliOperationalMode == modeFlight)
 	{
-		if (startFrame <= gAnimFrames->GetNumberOfFrames())
+		if (startFrame < gAnimFrames->GetNumberOfFrames())
 		{
 			gPar->Set("flight_first_to_render", startFrame);
 		}
@@ -1300,11 +1336,11 @@ void cCommandLineInterface::handleStartFrame()
 
 	if (cliOperationalMode == modeKeyframe || cliOperationalMode == modeCameraPath)
 	{
-		int numberOfFrames =
-			(gKeyframes->GetNumberOfFrames() - 1) * gPar->Get<int>("frames_per_keyframe");
-		if (numberOfFrames < 0) numberOfFrames = 0;
+		// keyframes can have different numbers of frames
+		gKeyframes->UpdateLoopAndFramesIndexes(gPar);
+		const int numberOfFrames = gKeyframes->GetTotalNumberOfFrames();
 
-		if (startFrame <= numberOfFrames)
+		if (startFrame < numberOfFrames)
 		{
 			gPar->Set("keyframe_first_to_render", startFrame);
 		}
@@ -1321,18 +1357,29 @@ void cCommandLineInterface::handleEndFrame()
 {
 	bool checkParse = true;
 	const int endFrame = cliData.endFrameText.toInt(&checkParse);
+	const bool isAnimation = cliOperationalMode == modeFlight || cliOperationalMode == modeKeyframe;
+	if (isAnimation && (!checkParse || endFrame < 0))
+	{
+		cErrorMessage::showMessage(QObject::tr("End frame is not valid: %1").arg(cliData.endFrameText),
+			cErrorMessage::errorMessage);
+		parser.showHelp(cliOperationalMode == modeFlight ? cliErrorFlightEndFrameOutOfRange
+																										 : cliErrorKeyframeEndFrameOutOfRange);
+	}
+
+	// The end frame is the index of the last rendered frame, 0 means all frames. The number of frames
+	// is still accepted for the whole animation, because it was the end in older versions.
 	if (cliOperationalMode == modeFlight)
 	{
 		if (endFrame <= gAnimFrames->GetNumberOfFrames())
 		{
-			if (endFrame > gPar->Get<int>("flight_first_to_render"))
+			if (endFrame == 0 || endFrame >= gPar->Get<int>("flight_first_to_render"))
 			{
 				gPar->Set("flight_last_to_render", endFrame);
 			}
 			else
 			{
 				cErrorMessage::showMessage(
-					QObject::tr("End frame has to be greater than start frame which is %1")
+					QObject::tr("End frame can't be smaller than start frame which is %1")
 						.arg(gPar->Get<int>("flight_first_to_render")),
 					cErrorMessage::errorMessage);
 				parser.showHelp(cliErrorFlightEndFrameSmallerStartFrame);
@@ -1349,20 +1396,28 @@ void cCommandLineInterface::handleEndFrame()
 
 	if (cliOperationalMode == modeKeyframe || cliOperationalMode == modeCameraPath)
 	{
-		int numberOfFrames =
-			(gKeyframes->GetNumberOfFrames() - 1) * gPar->Get<int>("frames_per_keyframe");
-		if (numberOfFrames < 0) numberOfFrames = 0;
+		// keyframes can have different numbers of frames
+		gKeyframes->UpdateLoopAndFramesIndexes(gPar);
+		const int numberOfFrames = gKeyframes->GetTotalNumberOfFrames();
 
 		if (endFrame <= numberOfFrames)
 		{
-			if (endFrame > gPar->Get<int>("keyframe_first_to_render"))
+			if (endFrame == 0 || endFrame >= gPar->Get<int>("keyframe_first_to_render"))
 			{
 				gPar->Set("keyframe_last_to_render", endFrame);
+				// a very long animation can have more frames than the parameter can store
+				const int highest = gPar->Get<int>("keyframe_last_to_render");
+				if (highest != endFrame)
+				{
+					cErrorMessage::showMessage(QObject::tr("End frame can't be greater than %1").arg(highest),
+						cErrorMessage::errorMessage);
+					parser.showHelp(cliErrorKeyframeEndFrameOutOfRange);
+				}
 			}
 			else
 			{
 				cErrorMessage::showMessage(
-					QObject::tr("End frame has to be greater than start frame which is %1")
+					QObject::tr("End frame can't be smaller than start frame which is %1")
 						.arg(gPar->Get<int>("keyframe_first_to_render")),
 					cErrorMessage::errorMessage);
 				parser.showHelp(cliErrorKeyframeEndFrameSmallerStartFrame);
@@ -1375,6 +1430,32 @@ void cCommandLineInterface::handleEndFrame()
 			parser.showHelp(cliErrorKeyframeEndFrameOutOfRange);
 		}
 	}
+}
+
+void cCommandLineInterface::checkKeyframeRange()
+{
+	// also the range from the settings file can be outside of the animation
+	gKeyframes->UpdateLoopAndFramesIndexes(gPar);
+	const QString error = gKeyframes->CheckFrameRange(
+		gPar->Get<int>("keyframe_first_to_render"), gPar->Get<int>("keyframe_last_to_render"));
+	if (!error.isEmpty())
+	{
+		cErrorMessage::showMessage(error, cErrorMessage::errorMessage);
+		parser.showHelp(cliErrorKeyframeStartFrameOutOfRange);
+	}
+}
+
+void cCommandLineInterface::warnAboutOldFrames() const
+{
+	if (!framesPerKeyframeChanged) return;
+	const QDir folder(gPar->Get<QString>("anim_keyframe_dir"));
+	if (folder.entryList({"frame_*"}, QDir::Files).isEmpty()) return;
+	cErrorMessage::showMessage(
+		QObject::tr(
+			"The folder %1 already contains frames, which will not be rendered again. Delete them "
+			"if they were rendered with other numbers of frames per keyframe.")
+			.arg(folder.path()),
+		cErrorMessage::warningMessage);
 }
 
 // validates the -D option: input file must exist, selects the animation mode from

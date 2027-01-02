@@ -122,11 +122,14 @@ private:
 	void handleOverrideParameters() const;
 	void handleResolution();
 	void handleFpk();
+	void handleFpkMultiplier();
 	void handleImageFileFormat();
 	void handleFlight();
 	void handleKeyframe();
 	void handleStartFrame();
 	void handleEndFrame();
+	void checkKeyframeRange();
+	void warnAboutOldFrames() const;
 	void handleVoxel();
 	void handleDistancePoints();
 	void handleCameraPathExport();
@@ -157,6 +160,7 @@ private:
 		QString imageFileFormat;
 		QString resolution;
 		QString fpkText;
+		QString fpkMultiplierText;
 		QString host;
 		QString portText;
 		QString outputText;
@@ -179,6 +183,7 @@ private:
 	QStringList args;
 	cliOperationalMode cliOperationalMode;
 	bool settingsSpecified;
+	bool framesPerKeyframeChanged = false;
 	QCoreApplication *qApplication;
 };
 

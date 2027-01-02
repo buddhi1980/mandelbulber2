@@ -43,6 +43,8 @@
 #include <memory>
 #include <vector>
 
+#include <QObject>
+
 #include "animation_frames.hpp"
 #include "morph.hpp"
 
@@ -62,6 +64,9 @@ public:
 	void GetInterpolatedFrameAndConsolidate(int index, std::shared_ptr<cParameterContainer> params,
 		std::shared_ptr<cFractalContainer> fractal);
 	int GetFramesPerKeyframe(int keyframeIndex) const;
+	// Makes all keyframes longer or shorter by the same factor. Returns true if any number of frames
+	// has changed. A keyframe with frames keeps at least one, so it doesn't get lost.
+	bool MultiplyFramesPerKeyframe(double multiplier);
 	void ChangeMorphType(int parameterIndex, parameterContainer::enumMorphType morphType);
 	void ClearMorphCache() { morph.clear(); }
 	void AddAnimatedParameter(const QString &parameterName, const cOneParameter &defaultValue,
@@ -72,7 +77,13 @@ public:
 	void RemoveAnimatedParameter(const QString &fullParameterName) override;
 	void setAudioParameterPrefix() override;
 	void UpdateFramesIndexesTable();
+	// sets the loop from the settings (it needs at least 3 keyframes) and updates the table of frames
+	void UpdateLoopAndFramesIndexes(const std::shared_ptr<const cParameterContainer> &params);
 	int GetTotalNumberOfFrames() const;
+	// Returns a message for the user when no frame can be rendered, otherwise an empty text. Takes
+	// the values of keyframe_first_to_render and keyframe_last_to_render: indexes of the first and of
+	// the last rendered frame, last 0 means all frames.
+	QString CheckFrameRange(int firstToRender, int lastToRender) const;
 	int GetKeyframeIndex(int frameIndex) const;
 	std::vector<int> GetKeyframesIndexesTable() const { return keyframesIndexesTable; }
 	int GetFrameIndexForKeyframe(int keyframeIndex) const;
@@ -89,6 +100,8 @@ private:
 	std::vector<int> framesIndexesTable;
 	bool looped = false;
 	int frameIndexOffsetForLoop = 0;
+
+	void AddLoopedMorphData(cMorph *morphData, const QString &fullParameterName) const;
 };
 
 extern std::shared_ptr<cKeyframes> gKeyframes;

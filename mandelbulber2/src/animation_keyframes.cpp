@@ -787,15 +787,12 @@ bool cKeyframeAnimation::InitFrameRanges(sFrameRanges *frameRanges)
 	if (frameRanges->totalFrames < 1) frameRanges->totalFrames = 1;
 	frameRanges->endFrame = cAnimationFrames::EndOfRange(
 		params->Get<int>("keyframe_last_to_render"), frameRanges->totalFrames);
-	// a range which starts after its end is empty
-	frameRanges->startFrame = qMin(frameRanges->startFrame, frameRanges->endFrame);
 
-	if (frameRanges->startFrame == frameRanges->endFrame)
+	const QString error = keyframes->CheckFrameRange(
+		frameRanges->startFrame, params->Get<int>("keyframe_last_to_render"));
+	if (!error.isEmpty())
 	{
-		emit showErrorMessage(
-			QObject::tr(
-				"There is no frame to render: first frame to render and last frame to render are equals."),
-			cErrorMessage::warningMessage);
+		emit showErrorMessage(error, cErrorMessage::warningMessage);
 		return false;
 	}
 	return true;
@@ -1058,7 +1055,8 @@ bool cKeyframeAnimation::RenderKeyframes(bool *stopRequest)
 	cProgressText progressText;
 	progressText.ResetTimer();
 
-	keyframes->UpdateFramesIndexesTable();
+	// without the window the loop option is not set anywhere else
+	keyframes->UpdateLoopAndFramesIndexes(params);
 
 	// range of keyframes to render
 	sFrameRanges frameRanges;

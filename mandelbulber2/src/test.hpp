@@ -102,6 +102,7 @@ private slots:
 	void audioSync() const;
 	void regressionScenesWrapper() const;
 	void netRenderCacheCleanup() const;
+	void keyframeLoopFrames() const;
 	void animatedFileName() const;
 	void numberLocale() const;
 	void ensureFileExtension() const;
