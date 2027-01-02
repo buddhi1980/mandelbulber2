@@ -42,11 +42,14 @@
 #include "animation_flight.hpp"
 #include "animation_frames.hpp"
 #include "animation_keyframes.hpp"
+#include <algorithm>
+#include "audio_fft_data.h"
 #include "audio_track.h"
 #include "camera_path_export.hpp"
 #include "camera_target.hpp"
 #include "cimage.hpp"
 #include "color_gradient.h"
+#include "distance_points_export.hpp"
 #include "files.h"
 #include "headless.h"
 #include "initparameters.hpp"
@@ -803,6 +806,114 @@ void Test::settingsAuthorText() const
 	QCOMPARE(cSettings::AddAuthorTextToDescription(cc, "[CC BY 4.0]", second), cc);
 }
 
+void Test::migrateUnusedFormulaSlots() const
+{
+	// without hybrid and boolean mode only the first slot was rendered, but the settings of the
+	// other slots must not be lost (issue #1043)
+	std::shared_ptr<cParameterContainer> testPar(new cParameterContainer());
+	std::shared_ptr<cFractalContainer> testParFractal(new cFractalContainer());
+	testPar->SetContainerName("main");
+	InitParams(testPar);
+	InitMaterialParams(1, testPar);
+	for (int i = 0; i < testParFractal->size(); i++)
+	{
+		testParFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+		InitFractalParams(testParFractal->at(i));
+	}
+
+	cSettings settings(cSettings::formatCondensedText);
+	settings.BeQuiet(true);
+	settings.LoadFromString(
+		"# Mandelbulber settings file\n"
+		"# version 2.34\n"
+		"# only modified parameters\n"
+		"[main_parameters]\n"
+		"formula_1 2;\n"
+		"formula_2 8;\n"
+		"formula_3 10;\n"
+		"fractal_position 9 8 7;\n"
+		"fractal_rotation 10 20 30;\n"
+		"formula_position_2 1 2 3;\n"
+		"fractal_enable_2 false;\n"
+		"primitive_box_1_enabled true;\n"
+		"[fractal_2]\n"
+		"power 5;\n");
+	QVERIFY(settings.Decode(testPar, testParFractal));
+
+	QMap<int, int> nodeOfSlot;
+	for (int nodeId : cObjectsTree::GetDefinedNodeIds(testPar))
+	{
+		const QStringList definition =
+			testPar->Get<QString>(QString("node_%1_definition").arg(nodeId, 4, 10, QChar('0')))
+				.split(',');
+		QVERIFY(definition.size() >= 5);
+		if (definition.at(2).toInt() == int(enumNodeType::fractal))
+			nodeOfSlot.insert(definition.at(4).toInt(), nodeId);
+	}
+	QCOMPARE(nodeOfSlot.keys(), QList<int>({1, 2, 3}));
+
+	auto nodeName = [&nodeOfSlot](int slot, const char *parameter)
+	{ return QString("node_%1_%2").arg(nodeOfSlot[slot], 4, 10, QChar('0')).arg(parameter); };
+	QVERIFY(testPar->Get<bool>(nodeName(1, "enabled")));
+	QVERIFY(!testPar->Get<bool>(nodeName(2, "enabled")));
+	QVERIFY(!testPar->Get<bool>(nodeName(3, "enabled")));
+	// the global transform belongs to the used formula, a transform stored in an unused slot stays
+	QCOMPARE(testPar->Get<CVector3>(nodeName(1, "position")).z, 7.0);
+	QCOMPARE(testPar->Get<CVector3>(nodeName(2, "position")).z, 3.0);
+	QCOMPARE(testPar->Get<CVector3>(nodeName(1, "rotation")).z, 30.0);
+	QCOMPARE(testParFractal->at(1)->Get<double>("power"), 5.0);
+
+	// only the first formula and the primitive are rendered
+	cObjectsTree objectsTree;
+	objectsTree.CreateNodeDataFromParameters(testPar);
+	int leaves = 0;
+	for (const cObjectsTree::sNodeDataForRendering &node : objectsTree.GetNodeDataListForRendering())
+	{
+		if (node.type == enumNodeType::fractal) QCOMPARE(node.userObjectId, 1);
+		if (node.type == enumNodeType::fractal || node.type == enumNodeType::primitive) leaves++;
+	}
+	QCOMPARE(leaves, 2);
+
+	// the animation of N belongs to the formula which was used, in any order of the columns
+	for (const char *columns : {"main_N;main_formula_maxiter_1", "main_formula_maxiter_1;main_N"})
+	{
+		const bool nIsFirst = QString(columns).startsWith("main_N");
+		std::shared_ptr<cAnimationFrames> animFrames(new cAnimationFrames());
+		std::shared_ptr<cKeyframes> keyframes(new cKeyframes());
+		cSettings animated(cSettings::formatCondensedText);
+		animated.BeQuiet(true);
+		animated.LoadFromString(
+			QString("# Mandelbulber settings file\n"
+							"# version 2.34\n"
+							"# only modified parameters\n"
+							"[main_parameters]\n"
+							"formula_1 2;\n"
+							"formula_2 8;\n"
+							"formula_maxiter_2 5;\n"
+							"formula_position_2 1 2 3;\n"
+							"[keyframes]\n"
+							"frame;framesPerKeyframe;%1;main_fractal_position_x;"
+							"main_fractal_position_y;main_fractal_position_z\n"
+							"0;10;%2;9;8;7\n"
+							"1;10;%2;9;8;7\n")
+				.arg(columns)
+				.arg(nIsFirst ? "100;7" : "7;100"));
+		QVERIFY(animated.Decode(testPar, testParFractal, animFrames, keyframes));
+		QCOMPARE(keyframes->GetNumberOfFrames(), 2);
+		keyframes->GetFrameAndConsolidate(1, testPar, testParFractal);
+
+		for (int nodeId : cObjectsTree::GetDefinedNodeIds(testPar))
+		{
+			const QString prefix = QString("node_%1_").arg(nodeId, 4, 10, QChar('0'));
+			const QStringList definition = testPar->Get<QString>(prefix + "definition").split(',');
+			if (definition.at(2).toInt() != int(enumNodeType::fractal)) continue;
+			const bool isUsed = definition.at(4) == "1";
+			QCOMPARE(testPar->Get<int>(prefix + "formula_maxiter"), isUsed ? 100 : 5);
+			QCOMPARE(testPar->Get<CVector3>(prefix + "position").z, isUsed ? 7.0 : 3.0);
+		}
+	}
+}
+
 void Test::settingsFramesColumns() const
 {
 	// the [keyframes] decoder must never read a row past its last column: column widths come
@@ -1317,6 +1428,314 @@ void Test::netRenderCacheCleanup() const
 	QDir(dir).removeRecursively();
 }
 
+void Test::beatDetection() const
+{
+	if (IsBenchmarking()) return;
+	// bass drum at the first beat of every bar, snare drum at the others, quieter hi-hat between the
+	// beats and some noise (issue #629)
+	const int sampleRate = 22050;
+	const double lengthInSeconds = 40.0;
+	struct sCase
+	{
+		double bpmAtStart;
+		double bpmAtEnd;
+		double firstBeat;
+		int beatsPerBar;
+		double pauseFrom; // there is no sound in the pause
+		double pauseTo;
+	};
+	for (const sCase &testCase :
+		{sCase{145.0, 145.0, 0.31, 4, 0.0, 0.0}, sCase{90.0, 90.0, 0.1, 3, 0.0, 0.0},
+			sCase{85.0, 135.0, 0.2, 4, 0.0, 0.0}, sCase{120.0, 120.0, 0.25, 4, 16.0, 24.0}})
+	{
+		std::vector<float> samples(size_t(sampleRate * lengthInSeconds));
+		unsigned int random = 1;
+		auto noise = [&random]()
+		{
+			random = random * 1103515245u + 12345u;
+			return float((random >> 16) & 0x7fff) / 16384.0f - 1.0f;
+		};
+		auto inPause = [&testCase](double time)
+		{ return time >= testCase.pauseFrom && time < testCase.pauseTo; };
+		for (size_t i = 0; i < samples.size(); i++)
+		{
+			if (!inPause(double(i) / sampleRate)) samples[i] = 0.01f * noise();
+		}
+		auto addSound = [&](double time, bool bass, double volume, double decay)
+		{
+			if (inPause(time)) return;
+			const size_t start = size_t(time * sampleRate);
+			for (size_t i = 0; i < size_t(sampleRate / 7) && start + i < samples.size(); i++)
+			{
+				const double t = double(i) / sampleRate;
+				samples[start + i] +=
+					float(volume * exp(-decay * t) * (bass ? sin(2.0 * M_PI * 60.0 * t) : double(noise())));
+			}
+		};
+		std::vector<double> expected;
+		std::vector<double> expectedBars;
+		double time = testCase.firstBeat;
+		for (int beat = 0; time < lengthInSeconds - 0.3; beat++)
+		{
+			const double period =
+				60.0
+				/ (testCase.bpmAtStart
+					 + (testCase.bpmAtEnd - testCase.bpmAtStart) * time / lengthInSeconds);
+			const bool firstOfBar = beat % testCase.beatsPerBar == 0;
+			addSound(time, firstOfBar, firstOfBar ? 0.8 : 0.4, firstOfBar ? 25.0 : 30.0);
+			addSound(time + period / 2.0, false, 0.1, 90.0);
+			if (!inPause(time)) expected.push_back(time);
+			if (!inPause(time) && firstOfBar) expectedBars.push_back(time);
+			time += period;
+		}
+
+		const sBeats beats = DetectBeats(samples, sampleRate);
+		std::vector<double> bars;
+		for (size_t i = 0; i < beats.times.size(); i++)
+		{
+			if (beats.positionInBar[i] == 0) bars.push_back(beats.times[i]);
+		}
+		// number of times which have a partner closer than 30 ms
+		auto matches = [](const std::vector<double> &times, const std::vector<double> &partners)
+		{
+			int count = 0;
+			for (double a : times)
+			{
+				count += std::any_of(
+					partners.begin(), partners.end(), [a](double b) { return qAbs(a - b) < 0.03; });
+			}
+			return count;
+		};
+		const QString name = QString("%1-%2 bpm: ").arg(testCase.bpmAtStart).arg(testCase.bpmAtEnd);
+		QVERIFY2(matches(expected, beats.times) >= int(expected.size()) - 1
+							 && matches(beats.times, expected) >= int(beats.times.size()) - 2,
+			qPrintable(name
+								 + QString("%1 of %2 beats found, %3 detected")
+									 .arg(matches(expected, beats.times))
+									 .arg(expected.size())
+									 .arg(beats.times.size())));
+		QCOMPARE(beats.beatsPerBar, testCase.beatsPerBar);
+		QVERIFY2(matches(expectedBars, bars) >= int(expectedBars.size()) - 1
+							 && matches(bars, expectedBars) >= int(bars.size()) - 2,
+			qPrintable(name + "wrong first beats of the bars"));
+
+		const sConstantTempo tempo = FitConstantTempo(beats);
+		if (testCase.bpmAtStart == testCase.bpmAtEnd)
+		{
+			QVERIFY2(qAbs(tempo.bpm - testCase.bpmAtStart) < 0.1
+								 && qAbs(tempo.firstBeat - testCase.firstBeat) < 0.02 && tempo.accuracy > 0.9,
+				qPrintable(name + QString("%1 bpm, %2 s").arg(tempo.bpm).arg(tempo.firstBeat)));
+		}
+		else
+		{
+			QVERIFY(tempo.accuracy < 0.8);
+		}
+	}
+
+	// Bass drum at every third sixteenth note, so the accents repeat with 4/3 of the tempo. The snare
+	// drum is at the beats 2 and 4, and the hi-hat is quiet.
+	{
+		const double bpm = 82.0;
+		const double firstBar = 0.2;
+		const double sixteenth = 60.0 / bpm / 4.0;
+		const QString bassDrum = "x..x..x...x..x..";
+		std::vector<float> samples(size_t(sampleRate * lengthInSeconds));
+		unsigned int random = 1;
+		auto noise = [&random]()
+		{
+			random = random * 1103515245u + 12345u;
+			return float((random >> 16) & 0x7fff) / 16384.0f - 1.0f;
+		};
+		for (float &sample : samples)
+			sample = 0.01f * noise();
+		auto addSound = [&](double time, bool bass, double volume, double decay)
+		{
+			const size_t start = size_t(time * sampleRate);
+			for (size_t i = 0; i < size_t(sampleRate / 7) && start + i < samples.size(); i++)
+			{
+				const double t = double(i) / sampleRate;
+				samples[start + i] +=
+					float(volume * exp(-decay * t) * (bass ? sin(2.0 * M_PI * 60.0 * t) : double(noise())));
+			}
+		};
+		int numberOfBars = 0;
+		for (int i = 0; firstBar + i * sixteenth < lengthInSeconds - 0.3; i++)
+		{
+			const double time = firstBar + i * sixteenth;
+			const int position = i % 16;
+			if (bassDrum[position] == 'x') addSound(time, true, position == 0 ? 0.8 : 0.6, 25.0);
+			if (position == 4 || position == 12) addSound(time, false, 0.3, 30.0);
+			if (position % 2 == 0) addSound(time, false, 0.05, 90.0);
+			if (position == 0) numberOfBars++;
+		}
+		const sBeats beats = DetectBeats(samples, sampleRate);
+		const sConstantTempo tempo = FitConstantTempo(beats);
+		QVERIFY2(qAbs(tempo.bpm - bpm) < 0.1 && qAbs(tempo.firstBeat - firstBar) < 0.02,
+			qPrintable(QString("syncopated: %1 bpm, %2 s").arg(tempo.bpm).arg(tempo.firstBeat)));
+		int barsFound = 0;
+		for (size_t i = 0; i < beats.times.size(); i++)
+		{
+			const double bar = (beats.times[i] - firstBar) / (16.0 * sixteenth);
+			if (beats.positionInBar[i] == 0 && qAbs(bar - round(bar)) < 0.01) barsFound++;
+		}
+		QVERIFY2(barsFound >= numberOfBars - 1,
+			qPrintable(QString("syncopated: %1 of %2 bars").arg(barsFound).arg(numberOfBars)));
+	}
+
+	// silence, noise and very short tracks have no beats
+	std::vector<float> noise(size_t(sampleRate) * 20);
+	unsigned int random = 1;
+	for (float &sample : noise)
+	{
+		random = random * 1103515245u + 12345u;
+		sample = float((random >> 16) & 0x7fff) / 32768.0f - 0.5f;
+	}
+	QVERIFY(DetectBeats(noise, sampleRate).times.empty());
+	QVERIFY(DetectBeats(std::vector<float>(size_t(sampleRate) * 10, 0.0f), sampleRate).times.empty());
+	QVERIFY(DetectBeats(std::vector<float>(100, 0.5f), sampleRate).times.empty());
+	QVERIFY(DetectBeats(std::vector<float>(), sampleRate).times.empty());
+
+	// the end of a long recording with a high sample rate, more than 2^31 / 100 samples
+	const int highRate = 96000;
+	std::vector<float> longTrack(size_t(highRate) * 240, 0.0f);
+	for (int beat = 0; beat < 480; beat++)
+	{
+		for (int i = 0; i < highRate / 20; i++)
+			longTrack[size_t(beat) * highRate / 2 + i] =
+				float(0.8 * exp(-25.0 * i / highRate) * sin(2.0 * M_PI * 60.0 * i / highRate));
+	}
+	const sBeats longBeats = DetectBeats(longTrack, highRate);
+	const auto lateBeats = std::count_if(longBeats.times.begin(), longBeats.times.end(),
+		[](double time) { return time > 225.0 && qAbs(time * 2.0 - round(time * 2.0)) < 0.06; });
+	QVERIFY2(lateBeats >= 27, qPrintable(QString("%1 beats after 225 s").arg(lateBeats)));
+}
+
+void Test::audioSync() const
+{
+	if (IsBenchmarking()) return;
+	auto near = [](double a, double b) { return qAbs(a - b) < 1e-4; };
+
+	sBeats beats;
+	beats.beatsPerBar = 4;
+	beats.bpm = 120.0;
+	for (int i = 0; i < 9; i++)
+	{
+		beats.times.push_back(0.5 + 0.5 * i);
+		beats.positionInBar.push_back((i + 3) % 4); // the bars start at 1.0 and 3.0 seconds
+	}
+
+	// selection of the beats
+	sAudioSyncSettings settings;
+	settings.useBeats = true;
+	QCOMPARE(SelectBeats(settings, beats, 5.0).size(), size_t(9));
+	settings.firstBeatsOfBars = true;
+	QCOMPARE(SelectBeats(settings, beats, 5.0), std::vector<double>({1.0, 3.0}));
+	settings.beatLevel = sAudioSyncSettings::halfTempo;
+	QCOMPARE(SelectBeats(settings, beats, 5.0), std::vector<double>({1.0, 3.0}));
+	settings.firstBeatsOfBars = false;
+	QCOMPARE(SelectBeats(settings, beats, 5.0), std::vector<double>({1.0, 2.0, 3.0, 4.0}));
+	settings.beatLevel = sAudioSyncSettings::doubleTempo;
+	QCOMPARE(SelectBeats(settings, beats, 5.0).size(), size_t(17));
+	settings.beatSource = sAudioSyncSettings::constantTempo;
+	settings.bpm = 60.0;
+	settings.firstBeat = -1.5;
+	settings.everyNthBeat = 2;
+	QCOMPARE(SelectBeats(settings, beats, 5.0), std::vector<double>({0.5, 2.5, 4.5}));
+
+	// a beat without release is one frame long
+	const std::vector<float> impulses = BeatCurve(settings, {0.5, 2.5}, 100, 25.0);
+	QCOMPARE(std::count(impulses.begin(), impulses.end(), 1.0f), std::ptrdiff_t(2));
+	QCOMPARE(std::count(impulses.begin(), impulses.end(), 0.0f), std::ptrdiff_t(98));
+	QCOMPARE(impulses[13], 1.0f);
+
+	// attack and release have the same times with every frame rate
+	settings.useMotion = true;
+	settings.attack = 0.1;
+	settings.release = 0.4;
+	const std::vector<float> slow = BeatCurve(settings, {1.0}, 50, 10.0);
+	const std::vector<float> fast = BeatCurve(settings, {1.0}, 200, 40.0);
+	QVERIFY(near(slow[10], 1.0) && near(slow[9], exp(-1.0)) && near(slow[14], exp(-1.0)));
+	for (int i = 0; i < 50; i++)
+		QVERIFY(near(slow[i], fast[4 * i]));
+
+	// beats exactly at the start of frames, their times have rounding errors: 3 * 0.4 > 36 / 30.0
+	sAudioSyncSettings exact;
+	exact.useBeats = true;
+	exact.useMotion = true;
+	exact.beatSource = sAudioSyncSettings::constantTempo;
+	exact.bpm = 150.0;
+	exact.release = 0.04;
+	const std::vector<float> exactCurve =
+		BeatCurve(exact, SelectBeats(exact, sBeats(), 60.0), 1800, 30.0);
+	for (int i = 0; i < 1800; i++)
+	{
+		const double expected = exp(-(i % 12) / 30.0 / 0.04);
+		QVERIFY2(near(exactCurve[i], expected),
+			qPrintable(QString("frame %1: %2, expected %3").arg(i).arg(exactCurve[i]).arg(expected)));
+	}
+
+	settings.beatShape = sAudioSyncSettings::beatSwing;
+	const std::vector<float> swing = BeatCurve(settings, {1.0, 2.0, 3.0, 8.0}, 90, 10.0);
+	QVERIFY(near(swing[10], 1.0) && near(swing[15], 0.0) && near(swing[12], swing[18]));
+	// no jump at the start and nothing in the pause
+	QVERIFY(near(swing[4], 0.0) && near(swing[8], swing[12]));
+	QVERIFY(near(swing[36], 0.0) && near(swing[50], 0.0) && near(swing[74], 0.0));
+
+	std::vector<float> level(21, 0.0f);
+	level[10] = 1.0f;
+	ApplyAttackAndRelease(level, 10.0, 0.1, 0.4);
+	QVERIFY(near(level[10], 1.0) && near(level[9], exp(-1.0)) && near(level[14], exp(-1.0)));
+
+	// quiet and loud parts give the same motion, silence stays silent
+	std::vector<float> music(6000, 0.0f);
+	for (int i = 0; i < 4000; i++)
+		music[i] = (i < 2000 ? 0.1f : 1.0f) * float(0.5 + 0.5 * sin(0.3 * i));
+	MakeLevelRelative(music, 30.0);
+	const float quietPeak = *std::max_element(music.begin() + 500, music.begin() + 1500);
+	const float loudPeak = *std::max_element(music.begin() + 2500, music.begin() + 3500);
+	QVERIFY(quietPeak > 0.8f && loudPeak > 0.9f && loudPeak <= 1.0f);
+	QCOMPARE(music[5000], 0.0f);
+
+	// one second with the value 1 gives 1
+	std::vector<float> constant(60, 1.0f);
+	Accumulate(constant, 30.0);
+	QVERIFY(near(constant[29], 1.0) && near(constant[59], 2.0));
+
+#ifdef USE_SNDFILE
+	// tracks around the length of one FFT window (2048 samples)
+	for (const int samples : {1, 2000, 2048, 2049, 4000})
+	{
+		QByteArray wave;
+		QDataStream stream(&wave, QIODevice::WriteOnly);
+		stream.setByteOrder(QDataStream::LittleEndian);
+		stream.writeRawData("RIFF", 4);
+		stream << quint32(36 + samples * 2);
+		stream.writeRawData("WAVEfmt ", 8);
+		stream << quint32(16) << quint16(1) << quint16(1) << quint32(44100) << quint32(88200)
+					 << quint16(2) << quint16(16);
+		stream.writeRawData("data", 4);
+		stream << quint32(samples * 2);
+		for (int i = 0; i < samples; i++)
+			stream << qint16(10000.0 * sin(0.1 * i));
+		const QString fileName = testFolder() + QDir::separator() + QString("short%1.wav").arg(samples);
+		QFile file(fileName);
+		QVERIFY(file.open(QIODevice::WriteOnly));
+		file.write(wave);
+		file.close();
+
+		cAudioTrack track;
+		track.LoadAudio(fileName);
+		QVERIFY(track.isLoaded());
+		track.setFramesPerSecond(30.0);
+		track.calculateFFT();
+		track.calculateAnimation(700.0, 200.0, false);
+		track.getFFTSample(0);
+		QCOMPARE(track.getNumberOfFrames(), samples * 30 / 44100);
+		if (track.getNumberOfFrames() > 0) QCOMPARE(track.getAnimation(0) > 0.0f, samples > 2048);
+	}
+#endif
+}
+
 void Test::animatedFileName() const
 {
 	// an animated texture (file name with %) loops over the sequence of files which exists,
@@ -1415,6 +1834,66 @@ void Test::ensureFileExtension() const
 	QCOMPARE(EnsureFileExtension("my.ply.d/mesh", "ply"), QString("my.ply.d/mesh.ply"));
 	QCOMPARE(EnsureFileExtension("mesh_ply", "ply"), QString("mesh_ply.ply"));
 	QCOMPARE(EnsureFileExtension("", "ply"), QString(""));
+}
+
+void Test::customFormulaKleinianBailout() const
+{
+#ifndef USE_OPENCL
+	QSKIP("Custom formulas need OpenCL.");
+#endif
+	// the selected DE function belongs to a custom formula when it is the only one (issue #1193)
+	std::shared_ptr<cParameterContainer> par(new cParameterContainer());
+	par->SetContainerName("main");
+	InitParams(par);
+	par->Set("delta_DE_function", int(fractal::pseudoKleinianDEFunction));
+	std::shared_ptr<cFractalContainer> parFractal(new cFractalContainer());
+	parFractal->ensureCapacity(2);
+	for (int i = 0; i < 2; i++)
+	{
+		parFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+		InitFractalParams(parFractal->at(i));
+	}
+	parFractal->at(0)->Set("formula", int(fractal::custom));
+	for (int i = 1; i <= 3; i++)
+	{
+		InitNodeParams(i, par);
+		// the default is a fractal with the id 1 for every node
+		par->Set(QString("node_000%1_definition").arg(i), QString());
+	}
+	const QString node("node %1,%1,%2,%3,%4,%1");
+
+	// second formula of the hybrid (-1: only one formula), is the selected function used
+	struct sCase
+	{
+		bool hybrid;
+		int secondFormula;
+		bool expected;
+	};
+	for (const sCase &testCase : {sCase{false, -1, true}, sCase{true, -1, true},
+				 sCase{true, int(fractal::none), true}, sCase{true, int(fractal::pseudoKleinian), false}})
+	{
+		const bool second = testCase.secondFormula >= 0;
+		if (second) parFractal->at(1)->Set("formula", testCase.secondFormula);
+		par->Set("node_0001_definition", node.arg(1).arg(int(enumNodeType::fractal)).arg(0).arg(1));
+		if (testCase.hybrid)
+		{
+			par->Set("node_0001_definition", node.arg(1).arg(int(enumNodeType::hybrid)).arg(0).arg(-1));
+			par->Set("node_0002_definition", node.arg(2).arg(int(enumNodeType::fractal)).arg(1).arg(1));
+		}
+		if (second)
+			par->Set("node_0003_definition", node.arg(3).arg(int(enumNodeType::fractal)).arg(1).arg(2));
+
+		cObjectsTree tree;
+		tree.CreateNodeDataFromParameters(par);
+		std::vector<cObjectsTree::sNodeDataForRendering> nodes = tree.GetNodeDataListForRendering();
+		cHybridFractalSequences sequences;
+		sequences.CreateSequences(par, parFractal, nodes);
+		QCOMPARE(sequences.GetNumberOfSequences(), 1);
+		const cHybridFractalSequences::sSequence *sequence = sequences.GetSequence(0);
+		QCOMPARE(sequence->isHybrid, testCase.hybrid);
+		QCOMPARE(int(sequence->fractData.size()), second ? 2 : 1);
+		QCOMPARE(sequence->fractData[0].useAdditionalBailoutCond, testCase.expected);
+	}
 }
 
 void Test::animatedTextureFrames() const
@@ -1582,4 +2061,107 @@ void Test::colorGradientFromString() const
 	QCOMPARE(first.R, 0xdb);
 	QCOMPARE(first.G, 0x8f);
 	QCOMPARE(first.B, 0x34);
+}
+
+void Test::endOfAnimationRange() const
+{
+	for (const QString name : {"keyframe_last_to_render", "flight_last_to_render"})
+	{
+		// "all" follows the number of frames
+		auto testPar = std::make_shared<cParameterContainer>();
+		testPar->SetContainerName("main");
+		InitParams(testPar);
+		QCOMPARE(testPar->Get<int>(name), 0);
+		QCOMPARE(cAnimationFrames::EndOfRange(0, 10), 10);
+		QCOMPARE(cAnimationFrames::EndOfRange(0, 12), 12);
+		// the default of older versions, still written in settings
+		testPar->Set(name, 9999999);
+		QCOMPARE(cAnimationFrames::EndOfRange(testPar->Get<int>(name), 10), 10);
+	}
+
+	// the entered end is the index of the last rendered frame (inclusive); it stays
+	// untouched when the animation gets shorter and longer again, only clamping applies
+	QCOMPARE(cAnimationFrames::EndOfRange(8, 10), 9);
+	QCOMPARE(cAnimationFrames::EndOfRange(8, 7), 7);
+	QCOMPARE(cAnimationFrames::EndOfRange(9, 10), 10);
+	// first=0 last=100 in a 101-frame animation renders [0..100]
+	QCOMPARE(cAnimationFrames::EndOfRange(100, 101), 101);
+	// an end beyond the last frame index is clamped to the whole animation
+	QCOMPARE(cAnimationFrames::EndOfRange(150, 101), 101);
+}
+
+void Test::distancePointsCsv() const
+{
+	// the -D points file uses ';' as field separator so the locale decimal separator
+	// cannot collide with it; numbers are read with the system locale
+	const QLocale polish(QLocale::Polish, QLocale::Poland);
+
+	const QString fileName = testFolder() + QDir::separator() + "distance_points.csv";
+	{
+		QFile file(fileName);
+		QVERIFY(file.open(QIODevice::WriteOnly | QIODevice::Text));
+		QTextStream out(&file);
+		out << "# comment line\n";
+		out << "x;y;z;frame\n";
+		out << "1,5;-2,25;3,0;7\n";
+		out << "0;0;1\n";
+		out << "1;2;3;4;5\n";
+		out << "gg;hh;ii\n";
+	}
+
+	std::vector<sDistanceQueryRow> rows;
+	QStringList warnings;
+	QString error;
+	QVERIFY2(cDistancePointsExport::ParseInputCsv(fileName, polish, &rows, &warnings, &error),
+		qPrintable(error));
+	QCOMPARE(int(rows.size()), 4);
+	// comment and header are skipped; the data rows are kept in file order
+	QVERIFY(rows[0].valid);
+	QVERIFY(rows[0].hasFrame);
+	QCOMPARE(rows[0].frame, 7);
+	QVERIFY(qAbs(rows[0].point.x - 1.5) < 1e-12);
+	QVERIFY(qAbs(rows[0].point.y + 2.25) < 1e-12);
+	QVERIFY(rows[1].valid);
+	QVERIFY(!rows[1].hasFrame);
+	QCOMPARE(rows[1].frame, 0);
+	// too many columns and non-numeric coordinates are echoed with empty results
+	QVERIFY(!rows[2].valid);
+	QVERIFY(!rows[3].valid);
+	// header detection plus the two malformed rows
+	QCOMPARE(int(warnings.size()), 3);
+
+	// the same content written with the C locale decimal point
+	const QString cFileName = testFolder() + QDir::separator() + "distance_points_c.csv";
+	{
+		QFile file(cFileName);
+		QVERIFY(file.open(QIODevice::WriteOnly | QIODevice::Text));
+		QTextStream out(&file);
+		out << "1.5;-2.25;3.0\n";
+	}
+	std::vector<sDistanceQueryRow> cRows;
+	QVERIFY(cDistancePointsExport::ParseInputCsv(cFileName, QLocale::c(), &cRows, nullptr, &error));
+	QCOMPARE(int(cRows.size()), 1);
+	QVERIFY(cRows[0].valid);
+	QVERIFY(qAbs(cRows[0].point.z - 3.0) < 1e-12);
+
+	// numbers are written back with the locale decimal separator
+	QCOMPARE(cDistancePointsExport::formatNumber(1.5, polish), QString("1,5"));
+	QCOMPARE(cDistancePointsExport::formatNumber(1.5, QLocale::c()), QString("1.5"));
+
+	// a file without data rows is a fatal error
+	const QString emptyFileName = testFolder() + QDir::separator() + "distance_points_empty.csv";
+	{
+		QFile file(emptyFileName);
+		QVERIFY(file.open(QIODevice::WriteOnly | QIODevice::Text));
+		file.write("# nothing here\n");
+	}
+	std::vector<sDistanceQueryRow> emptyRows;
+	QVERIFY(
+		!cDistancePointsExport::ParseInputCsv(emptyFileName, polish, &emptyRows, nullptr, &error));
+	QVERIFY(!error.isEmpty());
+
+	// a missing input file is reported
+	QVERIFY(!cDistancePointsExport::ParseInputCsv(
+		testFolder() + QDir::separator() + "no_such_points.csv", polish, &emptyRows, nullptr, &error));
+	QVERIFY(!error.isEmpty());
 }

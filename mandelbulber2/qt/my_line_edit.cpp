@@ -387,10 +387,23 @@ void MyLineEdit::slotResetToDefault()
 	emit returnPressed();
 }
 
+// Sets the text and commits the change the same way a real Enter key press does.
+// QLineEdit emits returnPressed() and then editingFinished() on Enter, but a manual
+// emit returnPressed() triggers only that one signal. The widgets connected to the
+// parameters (e.g. the camera distance and rotation fields) listen to editingFinished(),
+// so without emitting it the new text stays uncommitted. Focus loss does not commit it
+// either, because setText() resets the modified() flag and editingFinished() is emitted
+// on focus out only for a modified field (issue #1170, popup x2 and /2 buttons).
+void MyLineEdit::commitValue(const QString &text)
+{
+	setText(text);
+	emit returnPressed();
+	emit editingFinished();
+}
+
 void MyLineEdit::slotZeroValue()
 {
-	setText("0");
-	emit returnPressed();
+	commitValue("0");
 }
 
 void MyLineEdit::slotDoubleValue()
@@ -399,8 +412,7 @@ void MyLineEdit::slotDoubleValue()
 	const double value = systemData.locale.toDouble(text(), &ok);
 	if (!ok) return; // not a number (e.g. blank field)
 	const QString text = QString("%L1").arg(value * 2.0, 0, 'g', 15);
-	setText(text);
-	emit returnPressed();
+	commitValue(text);
 }
 
 void MyLineEdit::slotHalfValue()
@@ -409,8 +421,7 @@ void MyLineEdit::slotHalfValue()
 	const double value = systemData.locale.toDouble(text(), &ok);
 	if (!ok) return; // not a number (e.g. blank field)
 	const QString text = QString("%L1").arg(value * 0.5, 0, 'g', 15);
-	setText(text);
-	emit returnPressed();
+	commitValue(text);
 }
 
 void MyLineEdit::slotRoundValue()
@@ -419,8 +430,7 @@ void MyLineEdit::slotRoundValue()
 	const double value = systemData.locale.toDouble(text(), &ok);
 	if (!ok) return; // not a number (e.g. blank field)
 	const QString text = QString("%L1").arg(MagicRound(value, 0.05), 0, 'g', 15);
-	setText(text);
-	emit returnPressed();
+	commitValue(text);
 }
 
 void MyLineEdit::slotInvertSign()
@@ -429,8 +439,7 @@ void MyLineEdit::slotInvertSign()
 	const double value = systemData.locale.toDouble(text(), &ok);
 	if (!ok) return; // not a number (e.g. blank field)
 	const QString text = QString("%L1").arg(value * (-1.0), 0, 'g', 15);
-	setText(text);
-	emit returnPressed();
+	commitValue(text);
 }
 
 void MyLineEdit::wheelEvent(QWheelEvent *event)
@@ -458,8 +467,7 @@ void MyLineEdit::wheelEvent(QWheelEvent *event)
 		double multiplier = (1.0 + change * dPrecision);
 
 		const QString text = QString("%L1").arg(value * multiplier, 0, 'g', 15);
-		setText(text);
-		emit returnPressed();
+		commitValue(text);
 		event->accept();
 	}
 }
@@ -571,8 +579,7 @@ void MyLineEdit::keyPressEvent(QKeyEvent *event)
 			{
 				value *= (1.0 + change);
 			}
-			setText(QString("%L1").arg(value, 0, 'g', 15));
-			emit returnPressed();
+			commitValue(QString("%L1").arg(value, 0, 'g', 15));
 			event->accept();
 			return;
 		}
@@ -586,8 +593,7 @@ void MyLineEdit::keyPressEvent(QKeyEvent *event)
 			{
 				value *= (1.0 - change);
 			}
-			setText(QString("%L1").arg(value, 0, 'g', 15));
-			emit returnPressed();
+			commitValue(QString("%L1").arg(value, 0, 'g', 15));
 			event->accept();
 			return;
 		}

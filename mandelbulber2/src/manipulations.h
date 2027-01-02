@@ -136,6 +136,7 @@ public:
 	void CameraOrTargetEdited();
 	void RotationEdited();
 	void CameraDistanceEdited();
+	void ApplyEditedCameraView();
 	void MovementStepModeChanged(int mode);
 
 	void SetByMouse(

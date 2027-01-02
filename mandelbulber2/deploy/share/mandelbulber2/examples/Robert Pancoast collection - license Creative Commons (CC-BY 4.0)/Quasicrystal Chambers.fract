@@ -1,0 +1,47 @@
+# Mandelbulber settings file
+# version 2.35
+# only modified parameters
+[main_parameters]
+ambient_occlusion 0.9;
+ambient_occlusion_enabled true;
+ambient_occlusion_mode 1;
+background_color_1 3c00 4200 4d00;
+background_color_2 2a00 2e00 3600;
+background_color_3 1800 1a00 1f00;
+camera 0.946590107547 -4.59772337951 4.32726906307;
+camera_distance_to_target 6.38438334144;
+camera_rotation 11.6336339989 -42.6711603974 0;
+camera_top -0.13667826608 0.663865863815 0.735255851009;
+fill_light_color 0a00 0b00 0d00;
+fov 30;
+glow_enabled false;
+hdr true;
+image_height 800;
+light1_color ff00 f600 ea00;
+light1_intensity 1.3;
+light1_is_defined true;
+light1_rotation -45 40 0;
+light1_soft_shadow_cone 2;
+light2_cast_shadows false;
+light2_color 8000 a800 ff00;
+light2_enabled true;
+light2_intensity 0.5;
+light2_is_defined true;
+light2_relative_position true;
+light2_rotation 120 20 0;
+light2_type directional;
+mat1_is_defined true;
+mat1_metallic false;
+mat1_specular 0.35;
+mat1_specular_width 0.3;
+mat1_surface_color_gradient 0 ffb347 1600 e2703a 2900 a8475c 3900 2f6f8f 4300 dfe9e6 9900 ffb347;
+node_0001_definition quasicrystal_chambers 1,1,1,0,1,0;
+node_0002_definition Light #1 2,2,3,0,1,1;
+node_0002_material -1;
+node_0003_definition Light #2 3,3,3,0,2,2;
+node_0003_material -1;
+[fractal_1]
+formula 307;
+transf_int_2 3;
+transf_offset_p1 0.08;
+transf_scale_5 16;

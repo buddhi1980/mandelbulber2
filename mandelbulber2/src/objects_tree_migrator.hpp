@@ -221,6 +221,11 @@ private:
 	// Registers a legacy parameter as dropped (no destination in 2.35+).
 	void addNoTargetMove(const QString &oldContainer, const QString &oldName);
 
+	// Drops the destinations of an already registered legacy parameter.
+	void removeMove(const QString &oldContainer, const QString &oldName);
+	void removeMoveToContainer(
+		const QString &oldContainer, const QString &oldName, const QString &targetContainer);
+
 	// Convenience: the "node_XXXX_*" parameters all live in the main container.
 	static sAnimTarget nodeTarget(
 		int nodeId, const QString &parameterName, eAnimValueConv valueConv = eAnimValueConv::identity);

@@ -75,7 +75,7 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 
 	// flight animation
 	par->addParam("flight_first_to_render", 0, 0, 9999999, morphNone, paramStandard);
-	par->addParam("flight_last_to_render", 9999999, 0, 9999999, morphNone, paramStandard);
+	par->addParam("flight_last_to_render", 0, 0, 9999999, morphNone, paramStandard);
 
 	par->addParam("frame_no", 0, 0, 99999, morphNone, paramOnlyForNet);
 	par->addParam("flight_speed", 0.01, -1000.0, 1000.0, morphLinear, paramStandard);
@@ -98,7 +98,7 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam("frames_per_keyframe", 100, 1, 99999, morphNone, paramStandard);
 	par->addParam("keyframe_frames_per_second", 30.0, 0.01, 1000.0, morphNone, paramStandard);
 	par->addParam("keyframe_first_to_render", 0, 0, 9999999, morphNone, paramStandard);
-	par->addParam("keyframe_last_to_render", 9999999, 0, 9999999, morphNone, paramStandard);
+	par->addParam("keyframe_last_to_render", 0, 0, 9999999, morphNone, paramStandard);
 	par->addParam("show_keyframe_thumbnails", false, morphNone, paramApp);
 	par->addParam("keyframe_animation_image_type", 0, morphNone, paramApp, qslImageType);
 	par->addParam("anim_keyframe_dir", systemDirectories.GetAnimationFolder() + QDir::separator(),
@@ -528,7 +528,8 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 
 	par->addParam("auto_refresh", false, morphNone, paramApp);
 	par->addParam("auto_refresh_period", 0.1, 0.02, 10.0, morphNone, paramApp);
-	par->addParam("connect_detail_level", false, morphNone, paramNoSave);
+	// two checkboxes for the same option, the second one is a copy which is not saved
+	par->addParam("connect_detail_level", false, morphNone, paramStandard);
 	par->addParam("connect_detail_level_2", false, morphNone, paramNoSave);
 
 	par->addParam("julia_preview_distance", 3.0, 1e-10, 1000.0, morphNone, paramApp);
@@ -750,7 +751,7 @@ void InitFractalParams(std::shared_ptr<cParameterContainer> par)
 
 	par->addParam("dont_add_c_constant", false, morphLinear, paramStandard);
 	par->addParam("check_for_bailout", true, morphLinear, paramStandard);
-	par->addParam("formula_maxiter", 250, 1, 9999, morphLinear, paramStandard);
+	par->addParam("formula_maxiter", 250, 1, 99999, morphLinear, paramStandard);
 
 	par->addParam("power", 9.0, morphAkima, paramStandard);
 	par->addParam("alpha_angle_offset", 0.0, morphAkimaAngle, paramStandard);
@@ -2164,7 +2165,11 @@ void InitNodeParams(int nodeId, std::shared_ptr<cParameterContainer> par)
 	par->addParam(prefix + "initial_waxis", 0.0, morphAkima, paramStandard);
 	par->addParam(prefix + "smooth_de_combine_enable", false, morphLinear, paramStandard);
 	par->addParam(prefix + "smooth_de_combine_distance", 0.1, 1e-15, 1e4, morphAkima, paramStandard);
-	par->addParam(prefix + "formula_maxiter", 250, 1, 9999, morphLinear, paramStandard);
+	// union blend kernel: 0 = polynomial smin, 1 = weight morph (power-3 smooth min);
+	// weight = the object's influence share in mode 1 (0 excludes it from the union)
+	par->addParam(prefix + "smooth_de_combine_type", 0, 0, 1, morphNone, paramStandard);
+	par->addParam(prefix + "smooth_de_combine_weight", 1.0, 0.0, 1e4, morphAkima, paramStandard);
+	par->addParam(prefix + "formula_maxiter", 250, 1, 99999, morphLinear, paramStandard);
 	par->addParam(prefix + "formula_stop_iteration", 250, 0, 9999, morphAkima, paramStandard);
 }
 

@@ -117,6 +117,13 @@ void cUndo::Store(std::shared_ptr<cParameterContainer> par,
 	WriteLog("cUndo::Store() finished", 2);
 }
 
+void cUndo::FinishStore()
+{
+	if (!timer->isActive()) return;
+	timer->stop();
+	slotDelayedStore();
+}
+
 bool cUndo::Undo(std::shared_ptr<cParameterContainer> par,
 	std::shared_ptr<cFractalContainer> parFractal, std::shared_ptr<cAnimationFrames> frames,
 	std::shared_ptr<cKeyframes> keyframes, bool *refreshFrames, bool *refreshKeyframes)
@@ -164,6 +171,7 @@ bool cUndo::Undo(std::shared_ptr<cParameterContainer> par,
 				if (frames && record.hasFrames)
 				{
 					*frames = *record.animationFrames;
+					frames->RegenerateAudioTracks(par);
 					*refreshFrames = true;
 				}
 				if (keyframes && record.hasKeyframes)
@@ -200,6 +208,7 @@ bool cUndo::Redo(std::shared_ptr<cParameterContainer> par,
 			if (frames && record.hasFrames)
 			{
 				*frames = *record.animationFrames;
+				frames->RegenerateAudioTracks(par);
 				*refreshFrames = true;
 			}
 			if (keyframes && record.hasKeyframes)
@@ -220,6 +229,34 @@ bool cUndo::Redo(std::shared_ptr<cParameterContainer> par,
 		cErrorMessage::showMessage(QObject::tr("No more redo"), cErrorMessage::warningMessage);
 		return false;
 	}
+}
+
+bool cUndo::IsLastState(std::shared_ptr<cParameterContainer> par,
+	std::shared_ptr<cFractalContainer> parFractal, std::shared_ptr<cAnimationFrames> frames,
+	std::shared_ptr<cKeyframes> keyframes) const
+{
+	if (level < 1 || level > undoBuffer.size()) return false;
+	const sUndoRecord &last = undoBuffer.at(level - 1);
+	if (!last.isLoaded || !last.hasFrames || !last.hasKeyframes) return false;
+
+	const auto stateAsText =
+		[](std::shared_ptr<cParameterContainer> p, std::shared_ptr<cFractalContainer> f,
+			std::shared_ptr<cAnimationFrames> flight, std::shared_ptr<cKeyframes> keys)
+	{
+		cSettings settings(cSettings::formatCondensedText);
+		settings.CreateText(p, f, flight, keys);
+		QString text = settings.GetHashCode();
+		// animated parameters are not in the settings when there are no frames
+		for (const auto &parameter : flight->GetListOfParameters())
+			text += " " + parameter.containerName + "_" + parameter.parameterName;
+		text += ";";
+		for (const auto &parameter : keys->GetListOfParameters())
+			text += " " + parameter.containerName + "_" + parameter.parameterName;
+		return text;
+	};
+	return stateAsText(
+					 last.mainParams, last.fractParams, last.animationFrames, last.animationKeyframes)
+				 == stateAsText(par, parFractal, frames, keyframes);
 }
 
 void cUndo::slotDelayedStore()

@@ -82,6 +82,10 @@ struct widgetProperties
 void SynchronizeInterfaceWindow(
 	QWidget *window, std::shared_ptr<cParameterContainer> par, qInterface::enumReadWrite mode);
 
+// True while parameters are written to the widgets. Signals which are sent by the widgets at this
+// time are not changes made by the user.
+bool IsInterfaceBeingWritten();
+
 // widget specific synchronization functions
 void SynchronizeInterfaceQLineEdit(QList<QLineEdit *> widgets,
 	std::shared_ptr<cParameterContainer> par, qInterface::enumReadWrite mode);

@@ -232,6 +232,21 @@ private:
 	QWidget *currentEditorWidget = nullptr;
 	QVBoxLayout *editorLayout = nullptr; // layout below the tree for dynamic editors
 	int lastSelectedNodeId = -1;
+
+	// Identity of the node the currently open editor is bound to. Used to detect a stale
+	// editor: after loading a different scene (File -> New, settings load) the editor may
+	// still reference node_XXXX_/primitive_* parameters which the load removed, and syncing
+	// it would warn on every field.
+	int currentEditorNodeId = -1;
+	int currentEditorNodeType = -1;
+	int currentEditorObjectId = -1;
+
+	// Destroys the open editor without pushing its values into the parameter containers.
+	void discardEditorWidget();
+
+	// True when the editor's bound node still exists in the tree with the same type and
+	// object id; false for editors of nodes removed or repurposed by a scene load.
+	bool editorMatchesCurrentTree() const;
 	int currentFractalIndex =
 		-1; // index into gParFractal for the currently edited fractal (-1 if none)
 
