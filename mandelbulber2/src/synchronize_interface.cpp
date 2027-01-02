@@ -67,11 +67,21 @@
 
 using namespace qInterface;
 
+static bool interfaceIsBeingWritten = false;
+
+bool IsInterfaceBeingWritten()
+{
+	return interfaceIsBeingWritten;
+}
+
 // Reading ad writing parameters from/to selected widget to/from parameters container
 void SynchronizeInterfaceWindow(
 	QWidget *window, std::shared_ptr<cParameterContainer> par, enumReadWrite mode)
 {
 	if (!gInterfaceReadyForSynchronization && mode == qInterface::read) return;
+
+	const bool wasBeingWritten = interfaceIsBeingWritten;
+	if (mode == qInterface::write) interfaceIsBeingWritten = true;
 
 	WriteLog("cInterface::SynchronizeInterface: QLineEdit", 3);
 	SynchronizeInterfaceQLineEdit(window->findChildren<QLineEdit *>(), par, mode);
@@ -118,6 +128,8 @@ void SynchronizeInterfaceWindow(
 	//	WriteLog("cInterface::SynchronizeInterface: cObjectsTreeWidget", 3);
 	//	SynchronizeInterfaceObjectsTreeWidget(window->findChildren<cObjectsTreeWidget *>(), par,
 	//mode);
+
+	interfaceIsBeingWritten = wasBeingWritten;
 
 	WriteLog("cInterface::SynchronizeInterface: Done", 3);
 

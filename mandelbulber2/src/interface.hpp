@@ -154,8 +154,9 @@ public:
 	QWidget *scrollAreaMaterialEditor;
 	cSystemTray *systemTray;
 
-	CVector2<int> lockedImageResolution;
-	double lockedDetailLevel;
+	// reference for the "connect detail level with image resolution" option
+	mutable CVector2<int> lockedImageResolution;
+	mutable double lockedDetailLevel;
 	int lastSelectedMaterial;
 
 	bool stopRequest;

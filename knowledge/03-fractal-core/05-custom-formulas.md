@@ -161,6 +161,14 @@ dIFS) instead of relying on the linear-DE assumption baked into `cFractalCustom`
   otherwise surfaces vanish or the raymarcher overshoots. Forcing
   `delta_DE_method = forceDeltaDEMethod` (or using `aux->dist` with a dIFS-style DE) is the
   common escape hatch.
+* **Kleinian DE must be selected in the settings** — a custom formula has no built-in DE
+  function, so loading a kleinian formula (e.g. `pseudo_kleinian_mod5`) as custom iterated
+  differently from the built-in one until PR #1200: now, when the custom formula is the only
+  real formula of its object, selecting *pseudo-Kleinian* / *Jos-Kleinian* as
+  `delta_DE_function` makes `CollectSequenceData()` set `useAdditionalBailoutCond` just like
+  for the built-in formula (see [distance estimator](01-distance-estimator.md), "Bailout
+  radius"). In a hybrid with a second real formula the selection is ignored — no formula to
+  attribute it to.
 * **Keep `aux->r` meaningful** — the engine recomputes `length(z)` after the call, but bailout
   checks during the call see whatever you left there.
 * **Parameter visibility depends on `parameterNames.txt`** — a member not in the generated

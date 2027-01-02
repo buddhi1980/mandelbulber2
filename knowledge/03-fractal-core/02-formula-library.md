@@ -2,7 +2,7 @@
 
 Every fractal surface in Mandelbulber is produced by a *formula*: a small piece of code that
 maps an orbit point `z` one step forward (`z ← f(z)`) while maintaining the distance-estimator
-auxiliary values. The library is huge and strictly organized: **464 registered classes**
+auxiliary values. The library is huge and strictly organized: **493 registered classes**
 (CPU), each with an OpenCL twin (`.cl`) and a UI description (`.ui`). This document explains
 how a formula is defined and registered, what the catalogue contains, and how formulas are
 selected and parameterized. The iteration engine around them is described in
@@ -38,7 +38,7 @@ void cFractalMandelbulb::FormulaCode(CVector4 &z, const sFractal *fractal, sExte
 generates the class declaration. All classes are declared in
 `formula/definition/all_fractal_definitions.h` and instantiated by
 `DefineFractalList(QList<cAbstractFractal*>*)` in `all_fractal_list.cpp`, which fills the
-global `newFractalList` (464 appends; the `custom` formula object is appended only under
+global `newFractalList` (493 appends; the `custom` formula object is appended only under
 `#ifdef USE_OPENCL`). List order defines the combo box order; section comments in the file
 group entries by DE type ("ANALYTIC DE FORMULAS", Logarithmic/Linear/etc.).
 `CheckForErrors()` validates that mandatory metadata (bailout, DE function, coloring
@@ -49,10 +49,10 @@ function) is set.
 
 | Artifact | Path | Count (2026) |
 | --- | --- | --- |
-| CPU class | `formula/definition/fractal_<name>.cpp` | 464 |
-| GPU twin | `formula/opencl/<name>.cl` | 466 |
-| UI page | `formula/ui/<name>.ui` | 475 |
-| Icon (+ preview `.fract`) | `formula/img/<name>.png` | 473 png / 110 fract |
+| CPU class | `formula/definition/fractal_<name>.cpp` | 493 |
+| GPU twin | `formula/opencl/<name>.cl` | 495 |
+| UI page | `formula/ui/<name>.ui` | 504 |
+| Icon (+ preview `.fract`) | `formula/img/<name>.png` | 502 png / 110 fract |
 
 ### Enum of formula types
 
@@ -63,6 +63,8 @@ comments `// V2.08 … // 2.35`). Reserved numeric ranges:
 | Range | Content |
 | --- | --- |
 | 1–289 | fractal formulas and inline transforms (`none = 0`, `mandelbulb = 2`, `mandelbox = 8`, …) |
+| 290–299 | left free for in-flight PRs (#1235 takes 290, #1236 takes 291) |
+| 300–328 | 2.36 additions (the 29 Robert Pancoast formulas from #1455, `platonicBulb = 300` … `tiltedHopfCubic = 328`) |
 | 600–613 | dIFS fractals (`dIFSBoxV1` … `dIFSGreekIfs`, 14) |
 | 800 | `mandelbulbEye` |
 | 1001–1158 | transformation "formulas" (`transf*`, 159) |
@@ -135,7 +137,7 @@ derived from `ui_colorize_random_seed`. It also caches its arguments (`fractalLi
 
 ```
 formula/ui/<name>.ui widget  ──(spinbox_power ↔ parameter "power")──►  cParameterContainer "fractalN"
-    saved to .fract as [fractal_N] section line "power 9.0"           (cFractalContainer: 9 containers)
+    saved to .fract as [fractal_N] section line "power 9.0"           (cFractalContainer: growable, default 9)
 sFractal(container) ctor (src/fractal.cpp)  maps names → struct fields:
     bulb.power ← "power"; mandelbox.scale ← "mandelbox_scale"; IFS.* ← "IFS_*";
     transformCommon.<field> ← "transf_<param>"; analyticDE.* ← "analyticDE_*"
@@ -155,11 +157,12 @@ fractal0, `fractal::none` for the others).
 
 ## Catalogue overview
 
-Of the 464 registered classes: **450 use analytic DE, 14 use delta-DE** (Aexion Octopus Mod,
+Of the 493 registered classes: **479 use analytic DE, 14 use delta-DE** (Aexion Octopus Mod,
 Box Fold Bulb Pow 2, Ides, Ides 2, Mandelbulb Tails V1/V2, Msltoe Donut, Newton Pow3,
 Riemann Bulb/Sphere Msltoe ×3, Scator Power 2 Imaginary/Real, Scator Test). Split by declared
-`DEAnalyticFunction`: logarithmic 106, linear 56, IFS 34, custom-DE 93 (mostly dIFS),
-pseudo-Kleinian 6, Jos-Kleinian 2, none 167 (transforms & special cases).
+`DEAnalyticFunction` per `deploy/formulaData.csv` (491 rows): logarithmic 115, linear 56,
+IFS 34, custom-DE 113 (dIFS plus the 2026 non-dIFS solids from #1455), pseudo-Kleinian 5,
+Jos-Kleinian 2, none 166 (transforms & special cases).
 
 Category sizes (by name pattern in the registered set — approximate, families overlap):
 mandelbulb ~38, menger ~33, abox ~25, msltoe ~20, kleinian ~17, amazing surf ~10,
@@ -185,6 +188,40 @@ plus 159 standalone transforms, 47 dIFS transforms, 14 dIFS fractals, 5 testing 
 | Pseudo Kleinian | pseudo_kleinian | pseudoKleinian | 100 | analyticDE tweaks |
 | JosLeys-Kleinian | jos_kleinian | josKleinian | 10 | analyticDE.tweak005/offset1 |
 | Buffalo | buffalo | logarithmic | 10 | preabs x/y/z flags |
+
+### New formulas of 2.36 (IDs 300 and up)
+
+| Formula | internal name | DE function | Bailout | Controls |
+| --- | --- | --- | --- | --- |
+| Platonic Bulb | platonic_bulb | Logarithmic | 10 | solid, power, sign, rotation |
+| Morph Bulb | morph_bulb | Logarithmic | 10 | a and b change the shape |
+| Lattes Bulb | lattes_bulb | Logarithmic | 10 | power, rotation |
+| McMullen Bulb | mcmullen_bulb | Logarithmic | 10 | n, complex lambda, power |
+| Blaschke Bulb | blaschke_bulb | Logarithmic | 10 | n, q, power |
+| Cyclic Quadratic | cyclic_quadratic | Logarithmic | 10 | cyclic quadratic in x, y and z |
+| Chiral Seed Pod | chiral_seed_pod | CustomDE | 100 | direction of twist, bud size |
+| Quasicrystal Chambers | quasicrystal_chambers | CustomDE | 100 | phase, threshold |
+| Chebyshev Chambers | chebyshev_chambers | CustomDE | 100 | degree, aperture |
+| Capsule Relief | capsule_relief | CustomDE | 100 | strength, detail, grain angle, levels |
+| Romanesco | romanesco | CustomDE | 100 | depth, bud size, angle |
+| Antoine Necklace | antoine_necklace | CustomDE | 100 | links, link size, thickness, depth |
+| Sphere Packing | sphere_packing | CustomDE | 100 | depth, inversions |
+| Horned Sphere | horned_sphere | CustomDE | 100 | depth, thickness |
+| Coil of Coils | coil_of_coils | CustomDE | 100 | turns per level, radii |
+| Layered Cube | layered_cube | CustomDE | 100 | depth, layer rule |
+| Twindragon Solid | twindragon_solid | CustomDE | 100 | depth |
+| Hilbert Filament | hilbert_filament | CustomDE | 100 | order, radius |
+| Porous Reef | porous_reef | CustomDE | 100 | size and bias of the pores |
+| Borromean Galleries | borromean_galleries | CustomDE | 100 | levels, thickness |
+| Wedge Crystal | wedge_crystal | CustomDE | 100 | depth, gap |
+| Hyperbolic Beadwork | hyperbolic_beadwork | CustomDE | 100 | position of the view, bead size |
+| Six Mirrors | six_mirrors | CustomDE | 100 | twist parameters, depth |
+| Carved Shells | carved_shells | CustomDE | 100 | complex lambda, thickness |
+| Bicomplex Newton Chambers | bicomplex_newton | CustomDE | 100 | cut, roots |
+| Hopf Iris | hopf_iris | CustomDE | 100 | layers, rings, thickness |
+| Spiral Bulb | spiral_bulb | Logarithmic | 10 | power, winding |
+| Radius Memory Bulb | radius_memory_bulb | Logarithmic | 10 | power, memory |
+| Tilted Hopf Cubic | tilted_hopf_cubic | Logarithmic | 10 | tilt |
 
 ## The classic Mandelbulb math
 
