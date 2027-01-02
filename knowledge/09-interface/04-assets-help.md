@@ -40,7 +40,7 @@ Two root locations are resolved at startup (`InitSystem`, `src/system.cpp` ~L80-
 | `sounds/` | small `.ogg` pool (Musopen tracks) | used by the audio-track selector (`qt/audio_selector.*`) for animate-by-sound keyframes |
 | `toolbar/` | 9 `.fract` presets (dodecahedron, mandelbulb_power_2, ...) | copied to hidden user toolbar folder; `RenderWindow::slotPopulateToolbar` turns each file in that folder into a toolbar action (load/save/remove via dynamic `QSignalMapper`s), size `toolbar_icon_size` |
 | `data/` | `mandelbulber_1.21_defaults.fract` (baseline for legacy conversion, `src/old_settings.cpp` L72), `parameterNames.txt` (keyword list for the custom formula editor, `qt/custom_formula_editor.cpp` L309) | read by import/editor code paths |
-| `scripts/` | `mbsettings.py` + examples - Python class to rewrite `.fract` files offline | external tooling, not loaded by the app |
+| `scripts/` | `mbsettings.py` + examples - Python class to rewrite `.fract` files offline; `mbrender.py` - renders a `.fract` file from Python through the command line | external tooling, not loaded by the app |
 | `icons/` | app icons (`mandelbulber.png`, 128px variant) | window/taskbar icons |
 | `doc/` (installed from `deploy/doc`) | generated HTML manual `index.html` (+ `css/`, referenced `img/`), legacy `Mandelbulber_Manual.pdf`, NEWS | see Help section |
 
