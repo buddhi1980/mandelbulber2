@@ -119,10 +119,36 @@ column is an absolute surface test), and every candidate animation is validated 
 
 - usage: `fractal_flythrough.py --scene in.fract --out fly.fract --start x,y,z --end x,y,z
   --keys 120 --de-thresh 1e-5 --clearance 1.6e-3 [--inside-radius R] [--prefer-thin W]
-  [--lookahead 0.42] [--key-min-spacing 0.09 --key-max-spacing 0.34]
-  [--bank-strength 0.16 --bank-max 30] [--grid 176] [--workdir DIR] [--test-frames 0,6500]`
+  [--waypoints "x,y,z; x,y,z; ..."] [--wp-nudge 0.02] [--verbose 2] [--lookahead 0.42]
+  [--key-min-spacing 0.09 --key-max-spacing 0.34] [--bank-strength 0.16 --bank-max 30]
+  [--grid 176] [--workdir DIR] [--test-frames 0,6500]`
 - `--de-thresh` is the physical "never inside the material" criterion; `--clearance` is the
   planned minimum DE (default 40x de-thresh). Tiny values thread the camera through slits.
+- validation is a two-stage repair: stage-5 rounds INSERT keys at violation spots, but the
+  insertion SPLITS the containing segment's frame budget instead of re-deriving the timing,
+  so global frame alignment is preserved and morphAkima locality (a knot moves at most two
+  neighbouring segments) lets each round re-check only the affected frame windows through
+  `--export-camera-path -s/-e` - a few thousand frames instead of the whole animation, and
+  strictly monotone progress. One final full-scope pass confirms the result. The program's
+  own exported frames remain the only collision oracle throughout.
+- if short violation runs persist after insertion, they sit on corridor anchors kept at the
+  passage limit, so a second round greedily relocates anchors into probe-star directions
+  (radius ladder 1x/3x/9x, two nearest unpinned anchors per run), accepting a move only when
+  its local window export comes back clean; a round that does not improve the global count is
+  rolled back. Start/end/waypoint keys hold user coordinates and never move - unless
+  `--wp-nudge <r>` explicitly allows nudging a stubborn waypoint pin by up to r (the residual
+  then appears in `waypoint_shift`, while `waypoint_hit_deviation` stays measured against the
+  original request).
+- `--verbose 0|1|2` raises log detail: 1 adds subprocess timings, route segments with detour
+  lengths, choke box results and accepted nudge moves; 2 adds every probe candidate, insertion
+  decision, repair round statistics and waypoint pin offsets.
+- `--waypoints` forces the camera through intermediate points, in the given order: the route
+  is chained start -> wp1 -> ... -> wpN -> end on the coarse grid, the exact coordinates are
+  spliced into the dense corridor before repair, and every collision-free waypoint becomes a
+  pinned keyframe. A waypoint inside the material is reported and the corridor only passes as
+  close as safely possible. The report shows `waypoints_pinned` and the per-waypoint
+  `waypoint_hit_deviation` — the distance of the real interpolated path to each requested
+  point, measured from the `--export-camera-path` frames.
 - the scene-shaping knobs are relative to the route geometry, not universal constants:
   `--lookahead` ~1-2x the typical turn radius (long = smooth but sluggish view, short = snappy
   but amplifies path jitter as angle ~ jitter/lookahead); `--key-max-spacing` controls how
@@ -135,7 +161,14 @@ column is an absolute surface test), and every candidate animation is validated 
   shows `fpk_range` and the measured `max_speed_jump_fraction` (large values usually mean the
   terminal ease-out, not a defect).
 - `--grid N` samples an N^3 DE cube (`--grid-bounds lo,hi`, default covers both endpoints);
-  heavy scenes: start with 128. `--workdir` keeps the grid cache between runs.
+  heavy scenes: start with 128. `--workdir` keeps the grid cache between runs; the cache file
+  embeds N and the bounds (incompatible settings re-sample instead of silently mis-indexing),
+  and a lock file refuses to run two flythroughs on one workdir (the scratch inputs -
+  candidate.fract, the CSVs - have fixed names and would collide).
+- `--wp-nudge R` (default 0): when a violation run right at a pinned waypoint survives every
+  neighbour fix, relocate the pin itself by up to R; the accepted shift is reported per
+  waypoint in `waypoint_shift`, while `waypoint_hit_deviation` stays measured against the
+  original request.
 - `--test-frames` renders the given animation frames to the workdir for visual checks.
 - parameter file: `--config FILE` (keys as long options without dashes, `key = value`, `#`
   comments; command line overrides the file). `--make-template [FILE]` writes a commented

@@ -98,7 +98,13 @@ be exported headless too: `--export-camera-path <FILE.chan|csv>` (range respects
 closes the loop save-keyframes → export → `-D` → correct without the GUI dock button or any
 spline re-implementation (see [01-keyframes.md](01-keyframes.md)). The whole loop is automated
 by the repo tool `mandelbulber2/tools/fractal_flythrough.py` (DE grid + A* + repair + validated
-keyframes; documented in `mandelbulber2/tools/README.md`, section (8)).
+keyframes; documented in `mandelbulber2/tools/README.md`, section (8)). The tool supports
+`--waypoints "x,y,z; ..."` (chained route through pinned keyframes at the exact coordinates,
+with `--wp-nudge` as an explicit opt-in to move a stubborn pin by a measured residual) and a
+two-stage validated repair: key INSERTION that splits the segment timing so `--export-camera-path
+-s/-e` frame-window re-checks are sound (morphAkima locality), followed by a greedy anchor-NUDGE
+round verified on the same clipped exports. `--verbose 1/2` exposes the per-decision log
+(subprocess timings, route detours, choke boxes, probe candidates).
 
 ## Background rendering via the system tray
 
