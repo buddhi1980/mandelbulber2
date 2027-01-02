@@ -48,6 +48,7 @@ class cTextureCache
 public:
 	cTextureCache();
 	~cTextureCache();
+	void Remove(const QString &fileName);
 
 	void setMaxSize(size_t _maxSize);
 	void AddToCache(cTexture *tex);

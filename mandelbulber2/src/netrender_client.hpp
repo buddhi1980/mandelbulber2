@@ -35,6 +35,8 @@
 #ifndef MANDELBULBER2_SRC_NETRENDER_CLIENT_HPP_
 #define MANDELBULBER2_SRC_NETRENDER_CLIENT_HPP_
 
+#include <atomic>
+
 #include <QTcpServer>
 #include <QTcpSocket>
 
@@ -59,6 +61,8 @@ public:
 	QByteArray *GetTexture(const QString &textureName, int frameNo);
 	// get line numbers which should be rendered first
 	QVector<int> GetStartingPositions() { return startingPositions; }
+	// counts the jobs received from the server
+	int GetJobNumber() const { return jobNumber; }
 	// send to server a list of numbers and image data of already rendered lines
 	void SendRenderedLines(const QList<int> &lineNumbers, const QList<QByteArray> &lines);
 	// get name of the connected server
@@ -131,6 +135,7 @@ private:
 
 	qint32 actualId;
 	QVector<int> startingPositions;
+	std::atomic<int> jobNumber{0};
 	QList<int> framesToRender;
 	QMap<QString, QByteArray> textures;
 	cNetRenderFileSender *fileSender;

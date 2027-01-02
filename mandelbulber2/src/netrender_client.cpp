@@ -451,6 +451,7 @@ void CNetRenderClient::ProcessRequestSetup(sMessage *inMsg)
 		WriteLog(
 			QString("NetRender - ProcessData(), command SETUP, start line %1 = %2").arg(i).arg(line), 2);
 	}
+	++jobNumber;
 }
 
 void CNetRenderClient::ProcessRequestAck(sMessage *inMsg)

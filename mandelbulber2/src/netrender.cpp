@@ -39,6 +39,8 @@
 #include <QElapsedTimer>
 #include <QHostInfo>
 #include <QMutex>
+#include <QScopeGuard>
+#include <QSet>
 
 #include "error_message.hpp"
 #include "fractal_container.hpp"
@@ -52,6 +54,7 @@
 #include "system_data.hpp"
 #include "system_directories.hpp"
 #include "texture.hpp"
+#include "texture_cache.h"
 #include "wait.hpp"
 #include "write_log.hpp"
 
@@ -425,7 +428,18 @@ QString cNetRender::GetFileFromNetRender(QString requiredFileName, int frameInde
 	// can delete it
 	static QMutex cacheMutex;
 	QMutexLocker locker(&cacheMutex);
-	if (QFile::exists(fileInCache))
+	// the file can have changed on the server since the previous job, so each job gets it once
+	static int jobOfFiles = 0;
+	static QSet<QString> filesOfJob;
+	const int job = netRenderClient->GetJobNumber();
+	if (job != jobOfFiles)
+	{
+		filesOfJob.clear();
+		jobOfFiles = job;
+	}
+	// without a connection the old file is used at once, there is nobody to send another one
+	const bool isConnected = status == netRenderSts_READY || status == netRenderSts_WORKING;
+	if ((filesOfJob.contains(fileInCache) || !isConnected) && QFile::exists(fileInCache))
 	{
 		MarkFileAsUsed(fileInCache);
 		return fileInCache;
@@ -434,6 +448,25 @@ QString cNetRender::GetFileFromNetRender(QString requiredFileName, int frameInde
 	{
 		// delete cached files not used for more than one hour (e.g. old frames of animated textures)
 		DeleteFilesNotUsedFor(systemDirectories.GetNetrenderFolder(), 3600);
+
+		const auto contentHash = [&fileInCache]()
+		{
+			QFile file(fileInCache);
+			QCryptographicHash hash(QCryptographicHash::Md4);
+			return file.open(QIODevice::ReadOnly) && hash.addData(&file) ? hash.result() : QByteArray();
+		};
+		const QByteArray oldContent = contentHash();
+		// runs after the request; when the server has no such file, the old one is still better than
+		// nothing
+		const auto afterRequest = qScopeGuard(
+			[&]()
+			{
+				locker.relock();
+				if (!QFile::exists(fileInCache)) return;
+				if (job == jobOfFiles) filesOfJob.insert(fileInCache);
+				if (!oldContent.isEmpty() && contentHash() != oldContent)
+					gTextureCache->Remove(fileInCache);
+			});
 		locker.unlock();
 
 		netRenderClient->RequestFileFromServer(requiredFileName, frameIndex);
