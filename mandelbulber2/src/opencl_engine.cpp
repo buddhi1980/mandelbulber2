@@ -43,6 +43,7 @@
 #include <QDebug>
 #include <QDir>
 #include <QElapsedTimer>
+#include <QSaveFile>
 
 #include "error_message.hpp"
 #include "opencl_hardware.h"
@@ -171,6 +172,7 @@ bool cOpenClEngine::Build(const QByteArray &programString, QString *errorText, b
 														+ programBuildCacheHashString + QString("%1").arg(d));
 
 					// try to load program from cache
+					bool loadedFromCache = false;
 					if (CurrentFile.open(QIODevice::ReadOnly))
 					{
 						QByteArray dataFile = CurrentFile.readAll();
@@ -178,15 +180,28 @@ bool cOpenClEngine::Build(const QByteArray &programString, QString *errorText, b
 						binaries.push_back({dataFile.data(), dataFile.length()});
 						std::vector<cl_int> binaryStatus;
 
-						clPrograms[d] = std::shared_ptr<cl::Program>(
+						std::shared_ptr<cl::Program> cachedProgram(
 							new cl::Program(*hardware->getContext(d), oneDevice, binaries, &binaryStatus, &err));
+
+						if (err == CL_SUCCESS) err = cachedProgram->build(oneDevice);
+						// an incomplete file can be accepted by the driver, but then the kernel is missing
+						if (err == CL_SUCCESS)
+							cl::Kernel(*cachedProgram, GetKernelName().toLatin1().constData(), &err);
 
 						if (err == CL_SUCCESS)
 						{
-							err = clPrograms[d]->build(oneDevice);
+							clPrograms[d] = cachedProgram;
+							loadedFromCache = true;
+						}
+						else
+						{
+							WriteLogString("OpenCL program in cache is not usable, it is compiled again",
+								CurrentFile.fileName(), 1);
+							CurrentFile.remove();
 						}
 					}
-					else // if not in cache then compile
+
+					if (!loadedFromCache)
 					{
 						err = clPrograms[d]->build(oneDevice, buildParams.c_str());
 					}
@@ -209,11 +224,14 @@ bool cOpenClEngine::Build(const QByteArray &programString, QString *errorText, b
 						clGetProgramInfo(
 							(*prog)(), CL_PROGRAM_BINARIES, sizeof(binariesData), binariesData, nullptr);
 						QByteArray openclBinary(binariesData[0], sizes[0]);
-						QFile newFile(systemDirectories.GetOpenCLCacheFolder() + QDir().separator()
-													+ programBuildCacheHashString + QString("%1").arg(d));
-						if (newFile.open(QIODevice::WriteOnly))
+						// another instance of the program can read the file at the same time, so it must never
+						// be there with only a part of the data
+						QSaveFile newFile(systemDirectories.GetOpenCLCacheFolder() + QDir().separator()
+															+ programBuildCacheHashString + QString("%1").arg(d));
+						if (!newFile.open(QIODevice::WriteOnly)
+								|| newFile.write(openclBinary) != openclBinary.size() || !newFile.commit())
 						{
-							newFile.write(openclBinary);
+							WriteLogString("Cannot save OpenCL program to cache", newFile.errorString(), 1);
 						}
 						delete[] binariesData[0];
 						delete[] binariesData;
