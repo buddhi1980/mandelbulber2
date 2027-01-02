@@ -410,6 +410,29 @@
             </widget>
            </item>
            <item>
+            <widget class="MyCheckBox" name="checkBox_placement_grid">
+             <property name="toolTip">
+              <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Shows a 3D grid, which helps to place objects. The lines are red along the x axis, green along the y axis and blue along the z axis.&lt;/p&gt;&lt;p&gt;Move the mouse over a line to see its coordinates.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+             </property>
+             <property name="text">
+              <string>3D grid</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QToolButton" name="toolButton_placement_grid">
+             <property name="toolTip">
+              <string>Settings of the 3D grid</string>
+             </property>
+             <property name="text">
+              <string>...</string>
+             </property>
+             <property name="popupMode">
+              <enum>QToolButton::InstantPopup</enum>
+             </property>
+            </widget>
+           </item>
+           <item>
             <spacer name="horizontalSpacer">
              <property name="orientation">
               <enum>Qt::Horizontal</enum>

@@ -35,6 +35,8 @@
 
 #include "rendered_image_widget.hpp"
 
+#include <cmath>
+
 #include <QApplication>
 #include <QKeyEvent>
 #include <QMouseEvent>
@@ -126,6 +128,11 @@ void RenderedImage::paintEvent(QPaintEvent *event)
 				DisplayAllPrimitives();
 			}
 
+			if (placementGrid.visible)
+			{
+				DisplayPlacementGrid();
+			}
+
 			if (cursorVisible && isFocus)
 			{
 				if (z < 1e10 || enumClickMode(clickModeData.at(0).toInt()) == clickFlightSpeedControl)
@@ -164,6 +171,11 @@ void RenderedImage::paintEvent(QPaintEvent *event)
 			{
 				DisplayCoordinates();
 			}
+		}
+
+		if (params && placementGrid.visible && isFocus)
+		{
+			DisplayPlacementGridCoordinates();
 		}
 
 		if (params && cursorVisible && clickMode != clickFlightSpeedControl)
@@ -1193,6 +1205,83 @@ void RenderedImage::SetGridType(enumGridType _gridType)
 {
 	gridType = _gridType;
 	update();
+}
+
+void RenderedImage::SetPlacementGrid(const sPlacementGridSettings &settings)
+{
+	placementGrid = settings;
+	update();
+}
+
+void RenderedImage::DisplayPlacementGrid()
+{
+	if (!cPlacementGridView::IsPossible(params)) return;
+	const CVector3 camera = params->Get<CVector3>("camera");
+	const CVector3 target = params->Get<CVector3>("target");
+	const cPlacementGridView view(params, image->GetPreviewWidth(), image->GetPreviewHeight());
+
+	const sRGB8 colors[3] = {sRGB8(255, 60, 60), sRGB8(60, 220, 60), sRGB8(80, 130, 255)};
+	for (const sPlacementGridLine &line : PlacementGridLines(placementGrid, camera, target))
+	{
+		const float opacity = line.throughOrigin ? 0.9f : 0.5f;
+		for (const cPlacementGridView::sSegment &segment : view.Segments(line))
+		{
+			image->AntiAliasedLine(segment.screen1.x, segment.screen1.y, segment.screen2.x,
+				segment.screen2.y, segment.screen1.z, segment.screen2.z, colors[line.axis],
+				sRGBFloat(opacity, opacity, opacity), line.throughOrigin ? 2.0 : 1.0, 1);
+		}
+	}
+}
+
+// shows the coordinates of the grid line which is under the mouse pointer
+void RenderedImage::DisplayPlacementGridCoordinates()
+{
+	if (!cPlacementGridView::IsPossible(params)) return;
+	const CVector3 camera = params->Get<CVector3>("camera");
+	const CVector3 target = params->Get<CVector3>("target");
+	const int width = image->GetPreviewWidth();
+	const int height = image->GetPreviewHeight();
+	if (lastMousePosition.x < 0 || lastMousePosition.y < 0 || lastMousePosition.x >= width
+			|| lastMousePosition.y >= height)
+		return;
+
+	const double dpiScale = image->GetDpiScale();
+	const double previewScale = image->GetPreviewScale();
+	auto getDepth = [&](int x, int y)
+	{ return image->GetPixelZBuffer(int(x / previewScale), int(y / previewScale)); };
+
+	CVector3 nearestPoint;
+	if (!cPlacementGridView(params, width, height)
+				.FindNearestPoint(PlacementGridLines(placementGrid, camera, target),
+					CVector2<double>(lastMousePosition.x, lastMousePosition.y), 5.0 * dpiScale, getDepth,
+					&nearestPoint))
+		return;
+
+	// digits which are not more precise than the grid
+	const double spacing = PlacementGridSpacing(placementGrid, camera, target);
+	const int decimals = qBound(0, int(ceil(-log10(spacing))) + 2, 15);
+	auto toString = [&](double value)
+	{
+		const double unit = pow(10.0, -decimals);
+		return QString::number(floor(value / unit + 0.5) * unit + 0.0, 'f', decimals);
+	};
+	const QString text = tr("grid") + "\nx: " + toString(nearestPoint.x)
+											 + "\ny: " + toString(nearestPoint.y) + "\nz: " + toString(nearestPoint.z);
+
+	QPainter painter(this);
+	painter.setRenderHints(QPainter::Antialiasing | QPainter::SmoothPixmapTransform);
+	QRect textRect = painter.boundingRect(QRect(), Qt::AlignTop | Qt::AlignLeft, text);
+	textRect.setHeight(textRect.height() + 2);
+	// on the left side, because the coordinates of the surface are shown on the right side
+	textRect.moveTopRight(
+		QPoint(lastMousePosition.x / dpiScale - 30, lastMousePosition.y / dpiScale + 3));
+	if (textRect.left() < 0) textRect.moveLeft(lastMousePosition.x / dpiScale + 30);
+	if (textRect.bottom() > height / dpiScale) textRect.moveBottom(int(height / dpiScale) - 1);
+	painter.setOpacity(0.8);
+	painter.setPen(QPen(Qt::white, 1, Qt::SolidLine));
+	painter.setBrush(QBrush(QColor(0, 60, 0)));
+	painter.drawRoundedRect(textRect, 3, 3);
+	painter.drawText(textRect, Qt::AlignTop | Qt::AlignLeft, text);
 }
 
 void RenderedImage::SetAnimationPath(const sAnimationPathData &_animationPath)

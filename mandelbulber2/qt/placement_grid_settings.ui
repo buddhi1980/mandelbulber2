@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>cPlacementGridSettings</class>
+ <widget class="QWidget" name="cPlacementGridSettings">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>260</width>
+    <height>240</height>
+   </rect>
+  </property>
+  <layout class="QGridLayout" name="gridLayout">
+   <item row="0" column="0" colspan="2">
+    <widget class="MyCheckBox" name="checkBox_placement_grid_xy">
+     <property name="toolTip">
+      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Shows the horizontal plane, which goes through the origin of the grid.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+     </property>
+     <property name="text">
+      <string>Plane x-y (horizontal)</string>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="0" colspan="2">
+    <widget class="MyCheckBox" name="checkBox_placement_grid_xz">
+     <property name="toolTip">
+      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Shows the vertical plane parallel to the x axis, which goes through the origin of the grid.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+     </property>
+     <property name="text">
+      <string>Plane x-z</string>
+     </property>
+    </widget>
+   </item>
+   <item row="2" column="0" colspan="2">
+    <widget class="MyCheckBox" name="checkBox_placement_grid_yz">
+     <property name="toolTip">
+      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Shows the vertical plane parallel to the y axis, which goes through the origin of the grid.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+     </property>
+     <property name="text">
+      <string>Plane y-z</string>
+     </property>
+    </widget>
+   </item>
+   <item row="3" column="0">
+    <widget class="QLabel" name="label_spacing">
+     <property name="text">
+      <string>Spacing (0 = automatic):</string>
+     </property>
+    </widget>
+   </item>
+   <item row="3" column="1">
+    <widget class="MyLineEdit" name="logedit_placement_grid_spacing">
+     <property name="toolTip">
+      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Distance between the lines. With 0 it is calculated from the distance between the camera and the target.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+     </property>
+    </widget>
+   </item>
+   <item row="4" column="0">
+    <widget class="QLabel" name="label_origin_x">
+     <property name="text">
+      <string>Origin x:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="4" column="1">
+    <widget class="MyLineEdit" name="vect3_placement_grid_origin_x">
+     <property name="toolTip">
+      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Position of the origin of the grid. The planes go through this point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+     </property>
+    </widget>
+   </item>
+   <item row="5" column="0">
+    <widget class="QLabel" name="label_origin_y">
+     <property name="text">
+      <string>Origin y:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="5" column="1">
+    <widget class="MyLineEdit" name="vect3_placement_grid_origin_y">
+     <property name="toolTip">
+      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Position of the origin of the grid. The planes go through this point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+     </property>
+    </widget>
+   </item>
+   <item row="6" column="0">
+    <widget class="QLabel" name="label_origin_z">
+     <property name="text">
+      <string>Origin z:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="6" column="1">
+    <widget class="MyLineEdit" name="vect3_placement_grid_origin_z">
+     <property name="toolTip">
+      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Position of the origin of the grid. The planes go through this point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+     </property>
+    </widget>
+   </item>
+   <item row="7" column="0" colspan="2">
+    <widget class="QPushButton" name="pushButton_origin_at_target">
+     <property name="toolTip">
+      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Moves the origin of the grid to the target of the camera.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+     </property>
+     <property name="text">
+      <string>Origin at camera target</string>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>MyCheckBox</class>
+   <extends>QCheckBox</extends>
+   <header>my_check_box.h</header>
+  </customwidget>
+  <customwidget>
+   <class>MyLineEdit</class>
+   <extends>QLineEdit</extends>
+   <header>my_line_edit.h</header>
+  </customwidget>
+ </customwidgets>
+ <tabstops>
+  <tabstop>checkBox_placement_grid_xy</tabstop>
+  <tabstop>checkBox_placement_grid_xz</tabstop>
+  <tabstop>checkBox_placement_grid_yz</tabstop>
+  <tabstop>logedit_placement_grid_spacing</tabstop>
+  <tabstop>vect3_placement_grid_origin_x</tabstop>
+  <tabstop>vect3_placement_grid_origin_y</tabstop>
+  <tabstop>vect3_placement_grid_origin_z</tabstop>
+  <tabstop>pushButton_origin_at_target</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>

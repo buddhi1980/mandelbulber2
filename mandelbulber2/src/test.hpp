@@ -106,6 +106,8 @@ private slots:
 	void numberLocale() const;
 	void ensureFileExtension() const;
 	void distancePointsCsv() const;
+	void placementGrid() const;
+	void placementGridProjection() const;
 	void animatedTextureFrames() const;
 	void textureBlend() const;
 	void schedulerLineNumberBounds() const;

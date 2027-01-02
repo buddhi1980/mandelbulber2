@@ -87,6 +87,7 @@
 #include "qt/material_editor.h"
 #include "qt/my_group_box.h"
 #include "qt/my_progress_bar.h"
+#include "qt/placement_grid_settings.h"
 #include "qt/player_widget.hpp"
 #include "qt/preview_file_dialog.h"
 #include "qt/settings_cleaner.h"
@@ -362,6 +363,22 @@ void cInterface::ConnectSignals() const
 
 	connect(mainWindow->ui->comboBox_grid_type, SIGNAL(currentIndexChanged(int)), mainWindow,
 		SLOT(slotChangedComboGridType(int)));
+
+	// settings of the placement grid are shown in a popup of the button
+	QMenu *placementGridMenu = new QMenu(mainWindow->ui->toolButton_placement_grid);
+	QWidgetAction *placementGridAction = new QWidgetAction(placementGridMenu);
+	cPlacementGridSettings *placementGridSettings = new cPlacementGridSettings(placementGridMenu);
+	placementGridAction->setDefaultWidget(placementGridSettings);
+	placementGridMenu->addAction(placementGridAction);
+	mainWindow->ui->toolButton_placement_grid->setMenu(placementGridMenu);
+	auto updatePlacementGrid = [this, placementGridSettings]()
+	{
+		sPlacementGridSettings settings = placementGridSettings->GetSettings();
+		settings.visible = mainWindow->ui->checkBox_placement_grid->isChecked();
+		renderedImage->SetPlacementGrid(settings);
+	};
+	connect(placementGridSettings, &cPlacementGridSettings::signalChanged, this, updatePlacementGrid);
+	connect(mainWindow->ui->checkBox_placement_grid, &QCheckBox::toggled, this, updatePlacementGrid);
 
 	connect(mainWindow, SIGNAL(AppendToLog(const QString &)), mainWindow->ui->log_text,
 		SLOT(appendMessage(const QString &)));

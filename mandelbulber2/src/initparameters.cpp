@@ -538,6 +538,12 @@ void InitParams(std::shared_ptr<cParameterContainer> par)
 	par->addParam("image_detached", false, morphNone, paramApp);
 
 	par->addParam("grid_type", 0, morphNone, paramApp);
+	par->addParam("placement_grid", false, morphNone, paramApp);
+	par->addParam("placement_grid_xy", true, morphNone, paramApp);
+	par->addParam("placement_grid_xz", false, morphNone, paramApp);
+	par->addParam("placement_grid_yz", false, morphNone, paramApp);
+	par->addParam("placement_grid_spacing", 0.0, 0.0, 1e15, morphNone, paramApp);
+	par->addParam("placement_grid_origin", CVector3(0.0, 0.0, 0.0), morphNone, paramApp);
 	par->addParam("show_wireframe_lights", false, morphNone, paramApp);
 	par->addParam("show_wireframe_primitives", false, morphNone, paramApp);
 

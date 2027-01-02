@@ -63,6 +63,7 @@
 #include "objects_tree.h"
 #include "opencl_global.h"
 #include "opencl_hardware.h"
+#include "placement_grid.h"
 #include "random.hpp"
 #include "regression_test.hpp"
 #include "render_data.hpp"
@@ -1821,6 +1822,172 @@ void Test::numberLocale() const
 		QVERIFY2(vector == CVector3(0.25, -1e-15, 1234567.5),
 			qPrintable(QString("%1: %2 parsed wrong").arg(locale.name(), text)));
 	}
+}
+
+void Test::placementGrid() const
+{
+	if (IsBenchmarking()) return;
+	sPlacementGridSettings settings;
+	const CVector3 target(3.26, -1.1, 7.0);
+
+	// automatic spacing is 1, 2 or 5 times a power of 10
+	auto spacing = [&](double distance)
+	{ return PlacementGridSpacing(settings, target - CVector3(0.0, distance, 0.0), target); };
+	QVERIFY(qAbs(spacing(5.0) - 1.0) < 1e-9);
+	QVERIFY(qAbs(spacing(12.0) - 2.0) < 1e-9);
+	QVERIFY(qAbs(spacing(49.0) - 5.0) < 1e-9);
+	QVERIFY(qAbs(spacing(6e-9) - 1e-9) < 1e-18);
+	QCOMPARE(spacing(0.0), 1.0);
+
+	settings.spacing = 0.5;
+	settings.origin = CVector3(0.1, 0.2, 0.3);
+	QCOMPARE(spacing(5.0), 0.5);
+	QCOMPARE(int(PlacementGridLines(settings, CVector3(), target).size()), 42);
+	settings.planeXZ = true;
+	settings.planeYZ = true;
+	const std::vector<sPlacementGridLine> lines = PlacementGridLines(settings, CVector3(), target);
+	QCOMPARE(int(lines.size()), 126);
+	for (const sPlacementGridLine &line : lines)
+	{
+		// parallel to the axis, and at multiples of the spacing from the origin
+		const CVector3 direction = line.point2 - line.point1;
+		QVERIFY(qAbs(direction.Length() - 10.0) < 1e-9);
+		const double component =
+			line.axis == 0 ? direction.x : (line.axis == 1 ? direction.y : direction.z);
+		QVERIFY(qAbs(component - 10.0) < 1e-9);
+		const CVector3 steps = (line.point1 - settings.origin) / settings.spacing;
+		for (double step : {steps.x, steps.y, steps.z})
+			QVERIFY(qAbs(step - floor(step + 0.5)) < 1e-9);
+	}
+}
+
+void Test::placementGridProjection() const
+{
+	if (IsBenchmarking()) return;
+	std::shared_ptr<cParameterContainer> par(new cParameterContainer());
+	par->SetContainerName("main");
+	InitParams(par);
+	const double width = 800.0;
+	const double height = 600.0;
+	const CVector3 camera(1.0, -3.0, 0.5);
+	const CVector3 rotation(20.0, -35.0, 10.0);
+	par->Set("camera", camera);
+	par->Set("target", CVector3(1.0, 2.0, 0.5));
+	par->Set("camera_rotation", rotation);
+
+	for (int type : {params::perspThreePoint, params::perspFishEye, params::perspEquirectangular,
+				 params::perspFishEyeCut})
+	{
+		const params::enumPerspectiveType perspectiveType = params::enumPerspectiveType(type);
+		const double fovDegrees = type == params::perspThreePoint ? 70.0 : 180.0;
+		par->Set("perspective_type", type);
+		par->Set("fov", fovDegrees);
+		for (int variant = 0; variant < 4; variant++)
+		{
+			const bool legacy = variant & 1;
+			const double sweetSpot = (variant & 2) ? 15.0 : 0.0;
+			par->Set("legacy_coordinate_system", legacy);
+			par->Set("sweet_spot_horizontal_angle", sweetSpot);
+			par->Set("sweet_spot_vertical_angle", 0.5 * sweetSpot);
+			const cPlacementGridView view(par, width, height);
+
+			// the ray of a pixel, calculated like in the renderer, has to give the same pixel back
+			CRotationMatrix mRot;
+			mRot.RotateZ(rotation.x / 180.0 * M_PI);
+			mRot.RotateX(rotation.y / 180.0 * M_PI);
+			mRot.RotateY(rotation.z / 180.0 * M_PI);
+			mRot.RotateZ(-sweetSpot / 180.0 * M_PI);
+			mRot.RotateX(0.5 * sweetSpot / 180.0 * M_PI);
+			const double aspectRatio = type == params::perspEquirectangular ? 2.0 : width / height;
+			for (const CVector2<double> &pixel : {CVector2<double>(400.0, 300.0),
+						 CVector2<double>(300.0, 420.0), CVector2<double>(560.0, 180.0)})
+			{
+				CVector2<double> imagePoint((pixel.x / width - 0.5) * aspectRatio, 0.5 - pixel.y / height);
+				if (legacy) imagePoint.y *= -1.0;
+				const CVector3 ray = CalculateViewVector(
+					imagePoint, CalcFOV(fovDegrees, perspectiveType), perspectiveType, mRot);
+				CVector3 screen;
+				QVERIFY(view.Project(camera + ray * 2.5, &screen));
+				QVERIFY(qAbs(screen.x - pixel.x) < 1e-6);
+				QVERIFY(qAbs(screen.y - pixel.y) < 1e-6);
+				QVERIFY(qAbs(screen.z - 2.5) < 1e-9);
+			}
+		}
+	}
+
+	// a point exactly in front of a fisheye camera is in the middle of the image
+	par->Set("legacy_coordinate_system", false);
+	par->Set("sweet_spot_horizontal_angle", 0.0);
+	par->Set("sweet_spot_vertical_angle", 0.0);
+	par->Set("camera", CVector3(0.0, -5.0, 0.0));
+	par->Set("target", CVector3(0.0, 0.0, 0.0));
+	par->Set("camera_rotation", CVector3(0.0, 0.0, 0.0));
+	par->Set("perspective_type", int(params::perspFishEye));
+	CVector3 screen;
+	QVERIFY(cPlacementGridView(par, width, height).Project(CVector3(0.0, 0.0, 0.0), &screen));
+	QVERIFY(qAbs(screen.x - 400.0) < 1e-9 && qAbs(screen.y - 300.0) < 1e-9);
+
+	// All segments have finite positions, also when lines go through the camera or behind it. The
+	// lines are visible in a deep zoom too.
+	sPlacementGridSettings settings;
+	settings.planeXZ = true;
+	settings.planeYZ = true;
+	for (int type : {params::perspThreePoint, params::perspFishEye, params::perspEquirectangular,
+				 params::perspFishEyeCut})
+	{
+		for (double distance : {5.0, 6e-9})
+		{
+			const CVector3 target(0.0, 0.0, 0.0);
+			const CVector3 position(0.0, -distance, 0.0);
+			par->Set("perspective_type", type);
+			par->Set("fov", type == params::perspThreePoint ? 70.0 : 180.0);
+			par->Set("camera", position);
+			const cPlacementGridView view(par, width, height);
+			int visible = 0;
+			for (const sPlacementGridLine &line : PlacementGridLines(settings, position, target))
+			{
+				for (const cPlacementGridView::sSegment &segment : view.Segments(line))
+				{
+					QVERIFY(std::isfinite(segment.screen1.x) && std::isfinite(segment.screen1.y));
+					QVERIFY(std::isfinite(segment.screen2.x) && std::isfinite(segment.screen2.y));
+					QVERIFY(segment.screen1.z > 0.0 && segment.screen2.z > 0.0);
+					if (segment.screen1.x > 0.0 && segment.screen1.x < width && segment.screen1.y > 0.0
+							&& segment.screen1.y < height)
+						visible++;
+				}
+			}
+			QVERIFY(visible > 50);
+		}
+	}
+
+	// A surface covers the left half of the image in front of the grid. The nearest line point is
+	// taken only when it isn't hidden, no matter what is under the mouse pointer.
+	par->Set("perspective_type", int(params::perspThreePoint));
+	par->Set("fov", 70.0);
+	par->Set("camera", CVector3(0.0, -5.0, 0.0));
+	const cPlacementGridView view(par, width, height);
+	sPlacementGridLine line;
+	line.point1 = CVector3(-0.01, 0.0, -10.0);
+	line.point2 = CVector3(-0.01, 0.0, 10.0);
+	line.axis = 2;
+	line.throughOrigin = false;
+	QVERIFY(view.Project(CVector3(-0.01, 0.0, 0.0), &screen));
+	auto isFound = [&](double mouseX, double edge)
+	{
+		CVector3 point;
+		const bool found = view.FindNearestPoint(
+			{line}, CVector2<double>(mouseX, 300.0), 5.0,
+			[&](int x, int) { return x < edge ? 1.0 : 1e20; }, &point);
+		return found && qAbs(point.x + 0.01) < 1e-9 && qAbs(point.z) < 0.02;
+	};
+	QVERIFY(!isFound(screen.x + 3.0, screen.x + 1.5)); // line hidden, mouse beside the surface
+	QVERIFY(isFound(screen.x - 3.0, screen.x - 1.5));	 // line visible, mouse on the surface
+	QVERIFY(!isFound(screen.x + 6.0, 0.0));						 // too far away
+
+	// an image with both eyes has no grid
+	QVERIFY(cPlacementGridView::IsPossible(par));
+	par->Set("stereo_enabled", true);
+	QVERIFY(!cPlacementGridView::IsPossible(par));
 }
 
 void Test::ensureFileExtension() const
