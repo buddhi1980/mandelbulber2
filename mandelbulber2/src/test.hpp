@@ -85,6 +85,8 @@ private slots:
 	void netRenderFileNameTraversal() const;
 	void customFormulaKleinianBailout() const;
 	void netRenderLineDataSize() const;
+	void loadAudioFormats_data() const;
+	void loadAudioFormats() const;
 	void testFlightWrapper() const;
 	void testMorphSplineEnds() const;
 	void testKeyframeWrapper() const;

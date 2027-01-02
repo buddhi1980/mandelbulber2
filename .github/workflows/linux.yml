@@ -132,6 +132,23 @@ jobs:
             --output appimage \
             --desktop-file appdir/usr/share/applications/*.desktop
           
+          # The AppImage has to bring its own audio decoders. The runner has them installed, so
+          # the test runs in a clean system which has only the libraries an AppImage never
+          # contains (OpenGL, fonts, sound server). A skipped format is an error here.
+          docker run --rm -v "$PWD":/work:ro ubuntu:26.04 bash -eo pipefail -c '
+            apt-get -qq update
+            apt-get -qq install -y libgl1 libegl1 libopengl0 libfontconfig1 libfreetype6 \
+              libharfbuzz0b libfribidi0 libx11-6 libx11-xcb1 libxcb1 libasound2t64 libgomp1 \
+              libsm6 libice6 libdrm2 libgbm1 libexpat1 libusb-1.0-0 >/dev/null
+            cp /work/Mandelbulber*.AppImage /tmp/program.AppImage
+            cd /tmp
+            QT_QPA_PLATFORM=offscreen ./program.AppImage --appimage-extract-and-run \
+              --test loadAudioFormats 2>&1 | tee audio.log
+            grep -q "PASS.*loadAudioFormats(m4a)" audio.log
+            grep -q "PASS.*loadAudioFormats(mp3)" audio.log
+            grep -q "PASS.*loadAudioFormats(ogg)" audio.log
+          '
+          
           # 4. Corrected community uploadtool link
           wget -c -nv "https://github.com/probonopd/uploadtool/raw/master/upload.sh"
           export UPLOADTOOL_ISPRERELEASE=true
