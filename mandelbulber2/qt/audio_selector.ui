@@ -334,6 +334,225 @@
            </layout>
           </item>
           <item>
+           <widget class="MyGroupBox" name="groupCheck_animsound_beatmode">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Uses the beats of the music as the sound value instead of the amplitude of the selected frequencies. The sound value is 1 at a beat.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
+            <property name="title">
+             <string>B&amp;eats</string>
+            </property>
+            <property name="checkable">
+             <bool>true</bool>
+            </property>
+            <layout class="QVBoxLayout" name="verticalLayout_beat">
+             <property name="spacing">
+              <number>2</number>
+             </property>
+             <property name="leftMargin">
+              <number>2</number>
+             </property>
+             <property name="topMargin">
+              <number>2</number>
+             </property>
+             <property name="rightMargin">
+              <number>2</number>
+             </property>
+             <property name="bottomMargin">
+              <number>2</number>
+             </property>
+             <item>
+              <layout class="QGridLayout" name="gridLayout_beat">
+               <item row="0" column="0">
+                <widget class="QLabel" name="label_beat_source">
+                 <property name="text">
+                  <string>Beats from:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="MyComboBox" name="comboBox_animsound_beatsource">
+                 <property name="toolTip">
+                  <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Beats of the music&lt;/b&gt;: the beats are found in the audio file and followed when the tempo changes. There are no beats in long pauses.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Constant tempo&lt;/b&gt;: beats with a fixed distance.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                 </property>
+                 <item>
+                  <property name="text">
+                   <string>Beats of the music</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Constant tempo</string>
+                  </property>
+                 </item>
+                </widget>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="label_beat_level">
+                 <property name="text">
+                  <string>Tempo:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="MyComboBox" name="comboBox_animsound_beatlevel">
+                 <property name="toolTip">
+                  <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Many pieces of music can be counted slowly or fast. Use half or double tempo when the found beats are too fast or too slow.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                 </property>
+                 <item>
+                  <property name="text">
+                   <string>Half</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>As found</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Double</string>
+                  </property>
+                 </item>
+                </widget>
+               </item>
+               <item row="2" column="0" colspan="2">
+                <widget class="MyCheckBox" name="checkBox_animsound_beatbars">
+                 <property name="toolTip">
+                  <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Uses only the beats at which a bar starts. They are found from accents, the bass and changes of the harmony.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                 </property>
+                 <property name="text">
+                  <string>Only the first beat of every bar</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="0">
+                <widget class="QLabel" name="label_beat_bpm">
+                 <property name="text">
+                  <string>Beats per minute:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="1">
+                <widget class="MyDoubleSpinBox" name="spinbox_animsound_beatbpm">
+                 <property name="toolTip">
+                  <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tempo of the music in beats per minute (BPM).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                 </property>
+                 <property name="decimals">
+                  <number>3</number>
+                 </property>
+                 <property name="minimum">
+                  <double>1.000000000000000</double>
+                 </property>
+                 <property name="maximum">
+                  <double>1000.000000000000000</double>
+                 </property>
+                 <property name="singleStep">
+                  <double>1.000000000000000</double>
+                 </property>
+                 <property name="value">
+                  <double>120.000000000000000</double>
+                 </property>
+                </widget>
+               </item>
+               <item row="4" column="0">
+                <widget class="QLabel" name="label_beat_offset">
+                 <property name="text">
+                  <string>First beat [s]:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="4" column="1">
+                <widget class="MyDoubleSpinBox" name="spinbox_animsound_beatoffset">
+                 <property name="toolTip">
+                  <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Time of the first beat in seconds from the beginning of the audio file.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                 </property>
+                 <property name="decimals">
+                  <number>3</number>
+                 </property>
+                 <property name="minimum">
+                  <double>-1000.000000000000000</double>
+                 </property>
+                 <property name="maximum">
+                  <double>1000.000000000000000</double>
+                 </property>
+                 <property name="singleStep">
+                  <double>0.010000000000000</double>
+                 </property>
+                 <property name="value">
+                  <double>0.000000000000000</double>
+                 </property>
+                </widget>
+               </item>
+               <item row="5" column="0">
+                <widget class="QLabel" name="label_beat_divider">
+                 <property name="text">
+                  <string>Use every n-th beat:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="5" column="1">
+                <widget class="MySpinBox" name="spinboxInt_animsound_beatdivider">
+                 <property name="toolTip">
+                  <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;With 1 every selected beat is used, with 2 every second one and so on.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                 </property>
+                 <property name="minimum">
+                  <number>1</number>
+                 </property>
+                 <property name="maximum">
+                  <number>1000</number>
+                 </property>
+                </widget>
+               </item>
+               <item row="6" column="0">
+                <widget class="QLabel" name="label_beat_shape">
+                 <property name="text">
+                  <string>Shape:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="6" column="1">
+                <widget class="MyComboBox" name="comboBox_animsound_beatshape">
+                 <property name="toolTip">
+                  <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Impulse&lt;/b&gt;: the sound value is 1 at the beat. Attack and release of the motion settings define how it rises before and falls after the beat.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Swing&lt;/b&gt;: the sound value moves smoothly between 1 at the beat and 0 in the middle between two beats.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                 </property>
+                 <item>
+                  <property name="text">
+                   <string>Impulse</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Swing</string>
+                  </property>
+                 </item>
+                </widget>
+               </item>
+               <item row="7" column="0" colspan="2">
+                <widget class="QPushButton" name="pushButton_detect_beat">
+                 <property name="toolTip">
+                  <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Finds the constant tempo and the first beat which fit best to the loaded audio file.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                 </property>
+                 <property name="text">
+                  <string>Detect tempo</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="8" column="0" colspan="2">
+                <widget class="QLabel" name="label_beat_info">
+                 <property name="text">
+                  <string/>
+                 </property>
+                 <property name="wordWrap">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
            <widget class="MyGroupBox" name="groupCheck_animsound_binaryfilter">
             <property name="toolTip">
              <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This option enables the binary filter.&lt;/p&gt;&lt;p&gt;The addition of the sound value to the parameter value is triggered when the sound rises above the threshold and ceases when the sound drops below the threshold, (unless the minimum duration is extended past that frame point.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
@@ -591,6 +810,118 @@
                  </property>
                  <property name="value">
                   <double>1.000000000000000</double>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="MyGroupBox" name="groupCheck_animsound_motion">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Makes the movement follow the music without nervous jumps. It is applied after all other filters.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
+            <property name="title">
+             <string>&amp;Motion</string>
+            </property>
+            <property name="checkable">
+             <bool>true</bool>
+            </property>
+            <layout class="QVBoxLayout" name="verticalLayout_motion">
+             <property name="spacing">
+              <number>2</number>
+             </property>
+             <property name="leftMargin">
+              <number>2</number>
+             </property>
+             <property name="topMargin">
+              <number>2</number>
+             </property>
+             <property name="rightMargin">
+              <number>2</number>
+             </property>
+             <property name="bottomMargin">
+              <number>2</number>
+             </property>
+             <item>
+              <layout class="QGridLayout" name="gridLayout_motion">
+               <item row="0" column="0" colspan="2">
+                <widget class="MyCheckBox" name="checkBox_animsound_motionrelative">
+                 <property name="toolTip">
+                  <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Relates the sound to the average level of the seconds around it, so quiet and loud parts of the music give the same motion. It has no effect on beats.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                 </property>
+                 <property name="text">
+                  <string>Relative to the loudness around</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="label_motion_attack">
+                 <property name="text">
+                  <string>Attack [s]:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="MyDoubleSpinBox" name="spinbox_animsound_motionattack">
+                 <property name="toolTip">
+                  <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Time in which the motion rises before a beat or a loud sound. The whole track is known, so the peak is still reached exactly in time. With 0 it starts suddenly.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                 </property>
+                 <property name="decimals">
+                  <number>3</number>
+                 </property>
+                 <property name="minimum">
+                  <double>0.000000000000000</double>
+                 </property>
+                 <property name="maximum">
+                  <double>100.000000000000000</double>
+                 </property>
+                 <property name="singleStep">
+                  <double>0.010000000000000</double>
+                 </property>
+                 <property name="value">
+                  <double>0.040000000000000</double>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="0">
+                <widget class="QLabel" name="label_motion_release">
+                 <property name="text">
+                  <string>Release [s]:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="1">
+                <widget class="MyDoubleSpinBox" name="spinbox_animsound_motionrelease">
+                 <property name="toolTip">
+                  <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Time in which the motion fades out after a beat or a loud sound. It should be longer than the attack.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                 </property>
+                 <property name="decimals">
+                  <number>3</number>
+                 </property>
+                 <property name="minimum">
+                  <double>0.000000000000000</double>
+                 </property>
+                 <property name="maximum">
+                  <double>100.000000000000000</double>
+                 </property>
+                 <property name="singleStep">
+                  <double>0.050000000000000</double>
+                 </property>
+                 <property name="value">
+                  <double>0.250000000000000</double>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="0" colspan="2">
+                <widget class="MyCheckBox" name="checkBox_animsound_motionaccumulate">
+                 <property name="toolTip">
+                  <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Adds up the sound value over the time. The parameter always moves in one direction, faster with loud music and slower with quiet music, and never jumps back. Good for rotations and camera paths.&lt;/p&gt;&lt;p&gt;With an addition factor of 1 a sound value of 1 changes the parameter by 1 in one second.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                 </property>
+                 <property name="text">
+                  <string>Accumulate (sound controls the speed)</string>
                  </property>
                 </widget>
                </item>
@@ -924,6 +1255,15 @@
   <tabstop>spinboxInt_animsound_midichannel</tabstop>
   <tabstop>checkBox_animsound_negative</tabstop>
   <tabstop>checkBox_animsound_pitchmode</tabstop>
+  <tabstop>groupCheck_animsound_beatmode</tabstop>
+  <tabstop>comboBox_animsound_beatsource</tabstop>
+  <tabstop>comboBox_animsound_beatlevel</tabstop>
+  <tabstop>checkBox_animsound_beatbars</tabstop>
+  <tabstop>spinbox_animsound_beatbpm</tabstop>
+  <tabstop>spinbox_animsound_beatoffset</tabstop>
+  <tabstop>spinboxInt_animsound_beatdivider</tabstop>
+  <tabstop>comboBox_animsound_beatshape</tabstop>
+  <tabstop>pushButton_detect_beat</tabstop>
   <tabstop>groupCheck_animsound_binaryfilter</tabstop>
   <tabstop>spinbox_animsound_binarythresh</tabstop>
   <tabstop>spinbox_animsound_binarylength</tabstop>
@@ -931,6 +1271,11 @@
   <tabstop>spinbox_animsound_decaystrength</tabstop>
   <tabstop>groupCheck_animsound_smoothfilter</tabstop>
   <tabstop>spinbox_animsound_smoothstrength</tabstop>
+  <tabstop>groupCheck_animsound_motion</tabstop>
+  <tabstop>checkBox_animsound_motionrelative</tabstop>
+  <tabstop>spinbox_animsound_motionattack</tabstop>
+  <tabstop>spinbox_animsound_motionrelease</tabstop>
+  <tabstop>checkBox_animsound_motionaccumulate</tabstop>
   <tabstop>audio_position_slider</tabstop>
   <tabstop>scrollArea</tabstop>
  </tabstops>

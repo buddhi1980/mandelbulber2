@@ -29,6 +29,18 @@ Effects cell lists flags like SSAO, DoF, clouds, `sss`, `perlin`, `flight`, `key
   parent-folder button goes up; thumbnails are deleted on close (they are cache files keyed by
   the settings hash, see [04-assets-help.md](04-assets-help.md)).
 
+## Changed parameters — `qt/changed_parameters_dialog.*` (`cChangedParametersDialog`)
+
+Edit → *Changed parameters…* lists all parameters of the scene which differ from their default, with
+the current and the default value. It is not modal and reads the settings again when its window gets
+active. A value can be changed by double-click, reset, copied or added to an animation (context
+menu). Changes go into the program's common undo buffer (like any other scene change - so in a fresh
+session the very first change has no stored state to return to). A value which doesn't fit to the
+type of the parameter is refused
+with a message. Parameters with a script are listed also with their default value (the script is the
+tooltip); a reset removes the script, too. Definitions of objects, lights and materials,
+`node_XXXX_lock_to_camera` (needs a conversion of the object's place), `formula_code` and the calculated `camera_rotation` / `camera_distance_to_target` are read-only.
+
 ## Settings cleaner — `qt/settings_cleaner.*` (`cSettingsCleaner`)
 
 Invoked via **Edit → Clean up settings** → `cInterface::CleanSettings()` (asks for confirmation,
@@ -96,6 +108,16 @@ with the "empty sky" reference and with the other versions, using `cImage::Visua
 the measured reference noise; if too similar (or the camera ended inside geometry -
 `signalZeroDistance`) it is re-randomized up to 10 (or 100) times. The preview tooltip lists all
 changed parameters (`CreateTooltipText`), which is how the clean-up step knows what to test.
+
+**Stop** (`StopAll`): previews wait for their turn (`cThumbnailWidget::slotRender` tries again later when
+the GPU or the CPU is busy), so stopping the running jobs is not enough. `cThumbnailWidget::CancelRender()`
+also drops a rendering that didn't start yet, and the dialog puts back the parameters which belong to
+the image that is still shown (`RestorePreviousVersion`, for the large preview
+`RestorePreviousActualVersion`). The reference images and the clean-up render in
+`RenderAndWait`, which ends on a stop, because a stopped preview never becomes `IsRendered()`. The
+widget repeats the stop request until its render job ends, because a starting job clears it. The
+request belongs to the id of the job, so it never stops a later one. `AssignParameters()` returns
+false for unchanged parameters: they are not rendered, so they don't count as a running job.
 
 ## Image save dialog — `qt/image_save_dialog.*` (`cImageSaveDialog`)
 
@@ -175,7 +197,9 @@ source is now a `light` node in the objects tree (`cObjectsTreeWidget`, see
 global / random-lights / fake-lights controls. Selecting a light node shows a `cLightEditor`
 (`SetPlacementMode(true)` - node owns the placement unless the restored camera-relative or
 absolute-target-point switches are set) below the tree; the "Place light #N" click mode and the wireframe overlay
-(`show_wireframe_lights`, now driven by the tree's combined wire-frame checkbox) still work.
+(`show_wireframe_lights`, now driven by the tree's combined wire-frame checkbox, which is restored
+on startup in `cObjectsTreeWidget::AssignSpecialWidgets`) still work. Lights are drawn only by the
+dedicated overlay (`DisplayAllLights`); the generic primitive/origin-cross pass skips light nodes.
 Random lights configuration remains in `cDockEffects`. Cross-link:
 [../06-visual-effects/02-lights.md](../06-visual-effects/02-lights.md).
 
@@ -219,7 +243,12 @@ Editor tab shown when the formula = "custom" (created by `cFractalObject`,
 Check syntax / Insert parameter buttons, an errors list (click jumps to line), line/column label,
 and a dynamically built parameter panel (`BuildUI` from `sParameterDescripton` list in the code's
 declaration block). Auto-format uses the bundled clang-format config; syntax check reports parser
-errors of the custom-formula engine. Details:
+errors of the custom-formula engine. The code editor is sized by `slotTextChanged`/`resizeEvent`
+via `AdjustEditorHeight` (since PR #1212): its height follows the document (minimum 10 lines)
+up to 3/4 of the containing scroll-area viewport, with a 400 px floor; longer code scrolls
+inside the editor. The cap re-applies on window/viewport resizes through an event filter on the
+viewport (the editor itself does not resize when it is longer than the visible area). Previously
+the editor only grew (minimum 3/4 of a parent that grew together with it - issue #1181). Details:
 [../03-fractal-core/05-custom-formulas.md](../03-fractal-core/05-custom-formulas.md).
 
 ## Preferences

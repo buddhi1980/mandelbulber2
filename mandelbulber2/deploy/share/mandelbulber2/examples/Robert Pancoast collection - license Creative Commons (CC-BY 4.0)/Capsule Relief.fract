@@ -1,0 +1,48 @@
+# Mandelbulber settings file
+# version 2.35
+# only modified parameters
+[main_parameters]
+ambient_occlusion 0.9;
+ambient_occlusion_enabled true;
+ambient_occlusion_mode 1;
+background_color_1 3c00 4200 4d00;
+background_color_2 2a00 2e00 3600;
+background_color_3 1800 1a00 1f00;
+camera 2.32923249172 5.6936794242 2.8468397121;
+camera_distance_to_target 6.77848107857;
+camera_rotation 157.750976343 -24.8334480227 0;
+camera_top -0.159018961477 -0.388713016943 0.907532456913;
+fill_light_color 0a00 0b00 0d00;
+fov 30;
+glow_enabled false;
+hdr true;
+image_height 800;
+light1_color ff00 f600 ea00;
+light1_intensity 1.3;
+light1_is_defined true;
+light1_rotation -45 40 0;
+light1_soft_shadow_cone 2;
+light2_cast_shadows false;
+light2_color 8000 a800 ff00;
+light2_enabled true;
+light2_intensity 0.5;
+light2_is_defined true;
+light2_relative_position true;
+light2_rotation 120 20 0;
+light2_type directional;
+mat1_is_defined true;
+mat1_metallic false;
+mat1_specular 0.35;
+mat1_specular_width 0.3;
+mat1_surface_color_gradient 0 5b3a2e 400 6b4434 1500 b5683f 2800 e8b87a 4300 f7ecd2 9900 5b3a2e;
+node_0001_definition capsule_relief 1,1,1,0,1,0;
+node_0002_definition Light #1 2,2,3,0,1,1;
+node_0002_material -1;
+node_0003_definition Light #2 3,3,3,0,2,2;
+node_0003_material -1;
+[fractal_1]
+formula 309;
+transf_angle_0 40;
+transf_int_3 4;
+transf_scale_025 0.9;
+transf_scale_1 5;

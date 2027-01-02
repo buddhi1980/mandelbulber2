@@ -317,7 +317,35 @@ typedef struct
 	bool hasTransformedPoint;
 	cl_int smoothCombineEnable;
 	cl_float smoothCombineDistance;
+	cl_float smoothCombineWeight;
+	cl_int smoothCombineType;	 // 0 polynomial smin, 1 weight morph (power-3 smooth min)
+	cl_float cumulativeWeight; // weights merged into this frame so far (mode 1)
 } ObjectTreeStackFrameCl;
+
+// Degree-3 (cbrt) smooth min in the root form of the morphs custom formula:
+// returns the largest s >= 0 with cbrt((dP-s)/denomP) + cbrt((dC-s)/denomC) > 1.
+// The denominators carry the per-object weight asymmetry (reach ratio from
+// morphs.txt); 24 bisection steps match the original formula's precision.
+// Compiled only when some node selects the weight morph mode (-DSMOOTH_MORPH_UNION),
+// see SetDefines() in src/opencl_engine_render_fractal.cpp.
+#ifdef SMOOTH_MORPH_UNION
+static float smoothMorphUnion(float dP, float dC, float denomP, float denomC)
+{
+	if (cbrt(dP / denomP) + cbrt(dC / denomC) <= 1.0f) return 0.0f; // inside the fused body
+	float low = 0.0f;
+	float high = max(dP, dC);
+	for (int n = 0; n < 24 && high > 0.0f; n++)
+	{
+		const float mid = 0.5f * (low + high);
+		if (cbrt(fmax(dP - mid, 0.0f)) / cbrt(denomP) + cbrt(fmax(dC - mid, 0.0f)) / cbrt(denomC)
+				> 1.0f)
+			low = mid;
+		else
+			high = mid;
+	}
+	return low;
+}
+#endif // SMOOTH_MORPH_UNION
 
 void mergeChildIntoParentCl(const ObjectTreeStackFrameCl *child, ObjectTreeStackFrameCl *parent,
 	__global sObjectDataCl *objectsData, int numberOfObjects, float detailSize,
@@ -405,28 +433,73 @@ void mergeChildIntoParentCl(const ObjectTreeStackFrameCl *child, ObjectTreeStack
 		{
 			const bool smoothEnabled = child->smoothCombineEnable;
 			const float smoothDistance = child->smoothCombineDistance;
+			const float childWeight = child->smoothCombineWeight;
 
-			if (smoothEnabled && parent->cumulativeDistance < 1e19f)
+#ifdef SMOOTH_MORPH_UNION
+			if (smoothEnabled && child->smoothCombineType == 1)
 			{
+				// weight morph union (mirrors mergeChildIntoParent() on CPU):
+				// zero-weight or empty objects take no part in the union
+				if (childWeight <= 0.0f || childDistance >= 1e19f)
+				{
+					break;
+				}
 				const float parentDistanceBefore = parent->cumulativeDistance;
-				parent->cumulativeDistance =
-					opSmoothUnion(childDistance, parent->cumulativeDistance, smoothDistance);
-				if (childDistance < parentDistanceBefore)
+				const float parentWeight = parent->cumulativeWeight;
+				if (parentDistanceBefore < 1e19f && parentWeight > 0.0f && smoothDistance > 0.0f)
+				{
+					const float denomP = smoothDistance * childWeight / parentWeight;
+					const float denomC = smoothDistance * parentWeight / childWeight;
+					parent->cumulativeDistance = smoothMorphUnion(
+						fmax(parentDistanceBefore, 0.0f), fmax(childDistance, 0.0f), denomP, denomC);
+				}
+				else if (childDistance < parent->cumulativeDistance)
+				{
+					// first real child (or no blend radius): plain min
+					parent->cumulativeDistance = childDistance;
+				}
+				// shading identity: nearest object in the weight-normalized metric
+				const float cmpParent = parentDistanceBefore * childWeight;
+				const float cmpChild = childDistance * fmax(parent->cumulativeWeight, 0.0f);
+				if (childDistance < 1e19f && cmpChild < cmpParent)
 				{
 					parent->closestObjectId = child->closestObjectId;
 					parent->closestObjectSequence = child->closestObjectSequence;
 					parent->transformedPoint = child->transformedPoint;
 					parent->hasTransformedPoint = child->hasTransformedPoint;
 				}
+				parent->cumulativeWeight += childWeight;
 			}
-			else if (childDistance < parent->cumulativeDistance)
-			{
-				parent->cumulativeDistance = childDistance;
-				parent->closestObjectId = child->closestObjectId;
-				parent->closestObjectSequence = child->closestObjectSequence;
-				parent->transformedPoint = child->transformedPoint;
-				parent->hasTransformedPoint = child->hasTransformedPoint;
-			}
+			else
+#endif // SMOOTH_MORPH_UNION
+				if (smoothEnabled && parent->cumulativeDistance < 1e19f)
+				{
+					const float parentDistanceBefore = parent->cumulativeDistance;
+					parent->cumulativeDistance =
+						opSmoothUnion(childDistance, parent->cumulativeDistance, smoothDistance);
+					if (childDistance < parentDistanceBefore)
+					{
+						parent->closestObjectId = child->closestObjectId;
+						parent->closestObjectSequence = child->closestObjectSequence;
+						parent->transformedPoint = child->transformedPoint;
+						parent->hasTransformedPoint = child->hasTransformedPoint;
+					}
+					parent->cumulativeWeight += childWeight;
+				}
+				else if (childDistance < parent->cumulativeDistance)
+				{
+					parent->cumulativeDistance = childDistance;
+					parent->closestObjectId = child->closestObjectId;
+					parent->closestObjectSequence = child->closestObjectSequence;
+					parent->transformedPoint = child->transformedPoint;
+					parent->hasTransformedPoint = child->hasTransformedPoint;
+					parent->cumulativeWeight += childWeight;
+				}
+				else
+				{
+					// non-winning child: still counts as merged mass for the morph weights
+					parent->cumulativeWeight += childWeight;
+				}
 			break;
 		}
 	}
@@ -484,6 +557,9 @@ formulaOut CalculateDistance(__constant sClInConstants *consts, float3 point,
 	stack[0].hasTransformedPoint = false;
 	stack[0].smoothCombineEnable = 0;
 	stack[0].smoothCombineDistance = 0.0f;
+	stack[0].smoothCombineType = 0;
+	stack[0].smoothCombineWeight = 1.0f;
+	stack[0].cumulativeWeight = 0.0f;
 
 	int stackLevel = 0;
 	int numberOfFractalsToSkip = 0;
@@ -672,6 +748,9 @@ formulaOut CalculateDistance(__constant sClInConstants *consts, float3 point,
 					stack[stackLevel].hasTransformedPoint = false;
 					stack[stackLevel].smoothCombineEnable = node->smooth_de_combine_enable;
 					stack[stackLevel].smoothCombineDistance = node->smooth_de_combine_distance;
+					stack[stackLevel].smoothCombineType = node->smooth_de_combine_type;
+					stack[stackLevel].smoothCombineWeight = node->smooth_de_combine_weight;
+					stack[stackLevel].cumulativeWeight = 0.0f;
 				}
 				calcParam->detailSize = savedDetailSize;
 #endif // BOOLEAN_OPERATORS
@@ -692,6 +771,9 @@ formulaOut CalculateDistance(__constant sClInConstants *consts, float3 point,
 		leaf.hasTransformedPoint = (objectId >= 0);
 		leaf.smoothCombineEnable = node->smooth_de_combine_enable;
 		leaf.smoothCombineDistance = node->smooth_de_combine_distance;
+		leaf.smoothCombineType = node->smooth_de_combine_type;
+		leaf.smoothCombineWeight = node->smooth_de_combine_weight;
+		leaf.cumulativeWeight = 0.0f;
 		mergeChildIntoParentCl(&leaf, &stack[stackLevel], renderData->objectsData, numberOfObjects,
 			stack[stackLevel].detailSize, calcParam->normalCalculationMode);
 		totalIters += leafIters;

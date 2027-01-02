@@ -167,6 +167,17 @@ void DefineFractalList(QList<cAbstractFractal *> *fractals)
 	fractals->append(new cFractalXenodreambuieV2());
 	fractals->append(new cFractalXenodreambuieV3());
 
+	// new formulas of 2.36
+	fractals->append(new cFractalPlatonicBulb());
+	fractals->append(new cFractalMorphBulb());
+	fractals->append(new cFractalLattesBulb());
+	fractals->append(new cFractalMcmullenBulb());
+	fractals->append(new cFractalBlaschkeBulb());
+	fractals->append(new cFractalCyclicQuadratic());
+	fractals->append(new cFractalSpiralBulb());
+	fractals->append(new cFractalRadiusMemoryBulb());
+	fractals->append(new cFractalTiltedHopfCubic());
+
 	// ----- Linear -------
 
 	// Abox formulas
@@ -376,6 +387,28 @@ void DefineFractalList(QList<cAbstractFractal *> *fractals)
     fractals->append(new cFractalSpheretreeV5());
 	fractals->append(new cFractalTransfDEControls());
 	fractals->append(new cFractalTransfDELinearCube());
+
+	// new formulas of 2.36
+	fractals->append(new cFractalChiralSeedPod());
+	fractals->append(new cFractalQuasicrystalChambers());
+	fractals->append(new cFractalChebyshevChambers());
+	fractals->append(new cFractalCapsuleRelief());
+	fractals->append(new cFractalRomanesco());
+	fractals->append(new cFractalAntoineNecklace());
+	fractals->append(new cFractalSpherePacking());
+	fractals->append(new cFractalHornedSphere());
+	fractals->append(new cFractalCoilOfCoils());
+	fractals->append(new cFractalLayeredCube());
+	fractals->append(new cFractalTwindragonSolid());
+	fractals->append(new cFractalHilbertFilament());
+	fractals->append(new cFractalPorousReef());
+	fractals->append(new cFractalBorromeanGalleries());
+	fractals->append(new cFractalWedgeCrystal());
+	fractals->append(new cFractalHyperbolicBeadwork());
+	fractals->append(new cFractalSixMirrors());
+	fractals->append(new cFractalCarvedShells());
+	fractals->append(new cFractalBicomplexNewton());
+	fractals->append(new cFractalHopfIris());
 
 	//------------------------ DELTA DE FORMULAS ------------------------
 
@@ -601,7 +634,7 @@ void DefineFractalList(QList<cAbstractFractal *> *fractals)
 	fractals->append(new cFractalEiffieCarV2());
 	fractals->append(new cFractalMsltoeToroidalV3());
 	fractals->append(new cFractalMandelbulbPow2V4());
-
+	fractals->append(new cFractalSierpHilbert());
 	fractals->append(new cFractalPseudoKleinianMod7());
 
 	fractals->append(new cFractalDualPowerMandelbox());

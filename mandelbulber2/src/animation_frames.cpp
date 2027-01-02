@@ -41,6 +41,7 @@
 
 #include <QDir>
 #include <QDirIterator>
+#include <QSpinBox>
 
 #include "audio_track.h"
 #include "audio_track_collection.h"
@@ -554,9 +555,12 @@ T cAnimationFrames::ApplyAudioAnimationOneComponent(int frame, T oldVal,
 
 		int soundFrame = frame - soundDelay;
 
+		// an accumulated value stays after the end of the track, otherwise the parameter would jump
+		// back
 		if (soundFrame >= 0
-				&& soundFrame
-						 < audioTracks.GetAudioTrackPtr(fullParameterNameWithSuffix)->getNumberOfFrames())
+				&& (soundFrame
+							< audioTracks.GetAudioTrackPtr(fullParameterNameWithSuffix)->getNumberOfFrames()
+						|| audioTracks.GetAudioTrackPtr(fullParameterNameWithSuffix)->isAccumulated()))
 		{
 			const double animSound =
 				double(audioTracks.GetAudioTrackPtr(fullParameterNameWithSuffix)->getAnimation(soundFrame));
@@ -606,6 +610,31 @@ void cAnimationFrames::SetListOfParametersAndClear(
 	frames.clear();
 	audioTracks.DeleteAllAudioTracks(params);
 	RegenerateAudioTracks(params);
+}
+
+static const int allFramesInOlderSettings = 9999999;
+
+// converts the stored "last frame to render" value to the exclusive end of the range;
+// the entered value is the index of the actual last rendered frame (inclusive),
+// 0 is the sentinel meaning "all frames" (follows the animation length)
+int cAnimationFrames::EndOfRange(int lastToRender, int numberOfFrames)
+{
+	if (lastToRender == 0) return numberOfFrames;
+	return qMin(lastToRender + 1, numberOfFrames);
+}
+
+void cAnimationFrames::ShowEndOfRange(QSpinBox *lastToRender, int numberOfFrames)
+{
+	if (lastToRender->value() >= allFramesInOlderSettings) lastToRender->setValue(0);
+
+	// the last rendered frame is an index, so the highest meaningful value is
+	// numberOfFrames - 1; a value already in the box (e.g. loaded from an old scene)
+	// is kept and only caps the maximum, it is clamped when rendering
+	const int limit = qMax(numberOfFrames - 1, lastToRender->value());
+	if (lastToRender->maximum() != limit) lastToRender->setMaximum(limit);
+
+	const int leftOut = numberOfFrames - EndOfRange(lastToRender->value(), numberOfFrames);
+	lastToRender->setSuffix(leftOut > 0 ? QObject::tr(" (%1 left out)").arg(leftOut) : QString());
 }
 
 void cAnimationFrames::WipeFramesFromFolder(QString folder)

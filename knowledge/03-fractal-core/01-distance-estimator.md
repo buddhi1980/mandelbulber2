@@ -123,6 +123,15 @@ whose DE needs a higher escape value (Kleinians). The check itself:
 interior points are recognized. The coloring pass has its own pre-v2.15/v2.15 bailout
 variants (tracked by `colorPreV215False`).
 
+The flag was historically taken only from the DE function built into the formula
+(`getDeFunctionType()`). Since PR #1200 (issue #1193) a **custom formula** — which has no
+built-in DE — also gets `useAdditionalBailoutCond` when the DE function selected in the
+settings (`delta_DE_function` = `pseudoKleinian`/`josKleinian`) is kleinian, provided the
+custom formula is the only real formula of its object (alone, or the only one in a hybrid
+node; `fractal::custom` with all other sequence entries `none`). In a hybrid with several
+formulas the setting cannot be attributed to a specific formula, so nothing changes there,
+and `delta_DE_function = preferred` never triggers the override.
+
 ## DE functions and the scaling factor (dr)
 
 Analytic DE formulas track the growth of `|dz/dn|` in `aux.DE`. Each formula updates it
@@ -256,7 +265,8 @@ enum changes must be mirrored manually. Per-node data arrives as
 ## Fractal parameter containers and `container_selector`
 
 Every fractal in the scene owns its own `cParameterContainer`
-(`cFractalContainer` holds 9 of them, `src/fractal_container.cpp`). Parameter names in the
+(`cFractalContainer`, default 9 slots but growable via
+`ensureCapacity()` — sections `[fractal_10]` and higher just add initialized slots). Parameter names in the
 settings/keyframe world are fully qualified — `main_<name>` or `fractal<N>_<name>`.
 `src/container_selector.cpp` (namespace `parameterContainer`) resolves such a name:
 `ContainerSelector()` splits at the first underscore and returns either the global

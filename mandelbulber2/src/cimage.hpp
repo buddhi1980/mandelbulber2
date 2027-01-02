@@ -103,6 +103,9 @@ public:
 
 	~cImage();
 	bool IsAllocated() const { return isAllocated; }
+	// false as long as the allocation is put off (see _allocLater), when IsAllocated() is already
+	// true
+	bool HasPixels() const { return !image8.empty(); }
 	bool ChangeSize(quint64 w, quint64 h, sImageOptional optional);
 	void FastResize(quint64 w, quint64 h);
 	void ClearImage();

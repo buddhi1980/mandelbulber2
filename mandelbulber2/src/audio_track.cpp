@@ -93,6 +93,9 @@ void cAudioTrack::Clear()
 
 	animation.clear();
 	maxFftArray = cAudioFFTData();
+	beats = sBeats();
+	beatsDetected = false;
+	accumulated = false;
 }
 
 void cAudioTrack::LoadAudio(const QString &_filename)
@@ -522,7 +525,8 @@ void cAudioTrack::calculateFFT()
 
 cAudioFFTData cAudioTrack::getFFTSample(int frame) const
 {
-	if (isLoaded() && frame < numberOfFrames)
+	// there is no FFT data when the track is shorter than one FFT window
+	if (isLoaded() && frame < numberOfFrames && frame < int(fftAudio.size()))
 	{
 		return fftAudio[frame];
 	}
@@ -534,7 +538,7 @@ cAudioFFTData cAudioTrack::getFFTSample(int frame) const
 
 float cAudioTrack::getBand(int frame, double midFreq, double bandwidth, bool pitchMode) const
 {
-	if (isLoaded() && frame < numberOfFrames)
+	if (isLoaded() && frame < numberOfFrames && frame < int(fftAudio.size()))
 	{
 		const cAudioFFTData fft = fftAudio[frame];
 
@@ -645,6 +649,51 @@ void cAudioTrack::calculateAnimation(double midFreq, double bandwidth, bool pitc
 
 		animation.append(value);
 	}
+}
+
+const sBeats &cAudioTrack::getBeats()
+{
+	if (loaded && !beatsDetected)
+	{
+		beats = DetectBeats(rawAudio, sampleRate);
+		beatsDetected = true;
+	}
+	return beats;
+}
+
+void cAudioTrack::applySyncSource(const sAudioSyncSettings &settings)
+{
+	std::vector<float> values;
+	if (settings.useBeats)
+	{
+		const bool detect = settings.beatSource == sAudioSyncSettings::beatsOfMusic;
+		const std::vector<double> times =
+			SelectBeats(settings, detect ? getBeats() : sBeats(), double(length) / sampleRate);
+		values = BeatCurve(settings, times, numberOfFrames, framesPerSecond);
+	}
+	else if (settings.useMotion && settings.relativeLevel)
+	{
+		values.assign(animation.begin(), animation.end());
+		MakeLevelRelative(values, framesPerSecond);
+	}
+	else
+	{
+		return;
+	}
+	animation = QVector<float>(values.begin(), values.end());
+}
+
+void cAudioTrack::applySyncMotion(const sAudioSyncSettings &settings)
+{
+	accumulated = settings.useMotion && settings.accumulate;
+	if (!settings.useMotion) return;
+
+	std::vector<float> values(animation.begin(), animation.end());
+	// the curve of the beats already has attack and release
+	if (!settings.useBeats)
+		ApplyAttackAndRelease(values, framesPerSecond, settings.attack, settings.release);
+	if (settings.accumulate) Accumulate(values, framesPerSecond);
+	animation = QVector<float>(values.begin(), values.end());
 }
 
 void cAudioTrack::decayFilter(double strength)

@@ -208,6 +208,10 @@ void cObjectsTree::CreateNodeDataFromParameters(std::shared_ptr<const cParameter
 					params->Get<bool>("node" + suffix + "_smooth_de_combine_enable");
 				nodeData.smoothDECombineDistance =
 					params->Get<double>("node" + suffix + "_smooth_de_combine_distance");
+				nodeData.smoothDECombineType =
+					params->Get<int>("node" + suffix + "_smooth_de_combine_type");
+				nodeData.smoothDECombineWeight =
+					params->Get<double>("node" + suffix + "_smooth_de_combine_weight");
 				nodeData.formulaMaxiter = params->Get<int>("node" + suffix + "_formula_maxiter");
 
 				nodeDataMap.insert(nodeData.id, nodeData);
@@ -496,6 +500,8 @@ std::vector<cObjectsTree::sNodeDataForRendering> cObjectsTree::GetNodeDataListFo
 		nodeDataForRendering.initialWAxis = nodeData.initialWAxis;
 		nodeDataForRendering.smoothDECombineEnable = nodeData.smoothDECombineEnable;
 		nodeDataForRendering.smoothDECombineDistance = nodeData.smoothDECombineDistance;
+		nodeDataForRendering.smoothDECombineType = nodeData.smoothDECombineType;
+		nodeDataForRendering.smoothDECombineWeight = nodeData.smoothDECombineWeight;
 		nodeDataForRendering.formulaMaxiter = nodeData.formulaMaxiter;
 
 		// Pre-calculate the world-to-local transform matrix.
