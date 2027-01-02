@@ -47,6 +47,11 @@ public:
 		simpleTestMode,
 		benchmarkTestMode
 	};
+
+private slots:
+	void netRenderPercentFileName();
+
+public:
 	Test(enumTestMode _testMode, int _difficulty = 10, QString _exampleOutputPath = "")
 	{
 		testMode = _testMode;

@@ -648,7 +648,8 @@ void CNetRenderClient::ProcessRequestReceivedFile(sMessage *inMsg)
 
 			QCryptographicHash hashCrypt(QCryptographicHash::Md4);
 			hashCrypt.addData(requestedFileName.toLocal8Bit());
-			if (frameIndexForRequestedFile >= 0)
+			// the same name as in cNetRender::GetFileFromNetRender(), a sound file has the index -1
+			if (requestedFileName.contains('%'))
 			{
 				QString stringFrameNumber = QString::number(frameIndexForRequestedFile);
 				hashCrypt.addData(stringFrameNumber.toLocal8Bit());
