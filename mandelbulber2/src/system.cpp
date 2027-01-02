@@ -38,6 +38,7 @@
 
 #include <clocale>
 
+#include <QLockFile>
 #include <QTextStream>
 
 #include "crt_portable.hpp"
@@ -765,11 +766,58 @@ bool IsOutputTty()
 #endif
 }
 
+// Every running program keeps a lock file next to the NetRender cache folder. Returns true when
+// another program on this computer uses the same cache.
+static bool IsNetRenderCacheUsedByOthers(const QString &cacheFolder)
+{
+	const QFileInfo folderInfo(cacheFolder);
+	const QDir parentDir = folderInfo.dir();
+	const QString ownLockName =
+		QString("%1_%2.lock").arg(folderInfo.fileName()).arg(QCoreApplication::applicationPid());
+
+	// it is released when the program ends
+	static std::unique_ptr<QLockFile> ownLock;
+	if (!ownLock)
+	{
+		ownLock.reset(new QLockFile(parentDir.filePath(ownLockName)));
+		ownLock->setStaleLockTime(0); // valid as long as this program is running
+		ownLock->tryLock(0);
+	}
+
+	bool usedByOthers = false;
+	const QStringList lockNames =
+		parentDir.entryList({folderInfo.fileName() + "_*.lock"}, QDir::Files | QDir::Hidden);
+	for (const QString &lockName : lockNames)
+	{
+		if (lockName == ownLockName) continue;
+		QLockFile otherLock(parentDir.filePath(lockName));
+		otherLock.setStaleLockTime(0);
+		// the lock of a program which was terminated is free and is removed here
+		if (otherLock.tryLock(0))
+			otherLock.unlock();
+		else if (otherLock.error() == QLockFile::LockFailedError)
+			usedByOthers = true;
+	}
+	return usedByOthers;
+}
+
 void ClearNetRenderCache()
 {
-	QDir dir(systemDirectories.GetNetrenderFolder());
+	ClearNetRenderCache(systemDirectories.GetNetrenderFolder());
+}
+
+void ClearNetRenderCache(const QString &cacheFolder)
+{
+	QDir dir(cacheFolder);
 	if (dir.exists())
 	{
+		if (IsNetRenderCacheUsedByOthers(cacheFolder))
+		{
+			// a NetRender client can still have rendered frames here which are not sent yet
+			DeleteFilesNotUsedFor(cacheFolder, 3600);
+			return;
+		}
+
 		QDirIterator it(dir);
 		while (it.hasNext())
 		{
