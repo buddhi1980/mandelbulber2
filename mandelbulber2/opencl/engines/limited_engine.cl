@@ -534,6 +534,7 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff,
 #endif
 			shaderInputData.stepCount = count;
 			shaderInputData.randomSeed = randomSeed;
+			calcParam.randomSeed = randomSeed;
 
 			float3 normal =
 				NormalVector(consts, &renderData, point, distance, distThresh, false, &calcParam);
