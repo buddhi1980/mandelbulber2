@@ -51,6 +51,15 @@ cKeyframes::~cKeyframes()
 	morph.clear();
 }
 
+// the morph cache owns the cMorph objects it holds, so every place which empties it has to
+// delete them first; InterpolateSingleParameter() rebuilds an entry only when the list is
+// shorter than the parameter index, so dropping the pointers loses them for good
+void cKeyframes::ClearMorphCache()
+{
+	qDeleteAll(morph);
+	morph.clear();
+}
+
 cKeyframes::cKeyframes(const cKeyframes &source)
 {
 	*this = source;
@@ -256,20 +265,20 @@ void cKeyframes::ChangeMorphType(int parameterIndex, parameterContainer::enumMor
 void cKeyframes::AddAnimatedParameter(const QString &parameterName,
 	const cOneParameter &defaultValue, std::shared_ptr<cParameterContainer> params)
 {
-	morph.clear();
+	ClearMorphCache();
 	cAnimationFrames::AddAnimatedParameter(parameterName, defaultValue, params);
 }
 
 bool cKeyframes::AddAnimatedParameter(const QString &fullParameterName,
 	std::shared_ptr<cParameterContainer> param, std::shared_ptr<cFractalContainer> fractal)
 {
-	morph.clear();
+	ClearMorphCache();
 	return cAnimationFrames::AddAnimatedParameter(fullParameterName, param, fractal);
 }
 
 void cKeyframes::RemoveAnimatedParameter(const QString &fullParameterName)
 {
-	morph.clear();
+	ClearMorphCache();
 	cAnimationFrames::RemoveAnimatedParameter(fullParameterName);
 }
 
