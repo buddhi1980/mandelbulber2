@@ -37,6 +37,8 @@ matrix:
 
 # scripts to run before build
 before_build:
+# dates of the examples from the git history, so they can be sorted by age
+  - py -3 %APPVEYOR_BUILD_FOLDER%\mandelbulber2\tools\set_example_dates.py || echo dates of examples not set
 # packages from nuget
   - nuget restore %APPVEYOR_BUILD_FOLDER%\mandelbulber2\msvc\mandelbulber2.sln
 

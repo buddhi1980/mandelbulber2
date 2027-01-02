@@ -538,7 +538,8 @@ if [ "$DO_INSTALL" -eq 1 ]; then
 			die "Could not copy the compiled binary."
 		install_as_root chmod 755 "$PREFIX/bin/mandelbulber2"
 		install_as_root mkdir -p "$PREFIX/share"
-		install_as_root cp -auL "$PROJECT_ROOT/usr/share/." "$PREFIX/share/" ||
+		# without -u: the date of an example says when it was added, not whether its content is newer
+		install_as_root cp -aL "$PROJECT_ROOT/usr/share/." "$PREFIX/share/" ||
 			die "Could not copy the packaged data (usr/share)."
 		install_as_root mkdir -p "$PREFIX/share/applications"
 		install_as_root cp -u "$PROJECT_ROOT/mandelbulber2.desktop" "$PREFIX/share/applications/" ||

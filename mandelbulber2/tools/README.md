@@ -40,6 +40,10 @@ When a new version is prepared for release, the following steps should be taken:
     over several machines.
 - 6. Tag current point in master as release
 
+The build workflows run `mandelbulber2/tools/set_example_dates.py` before they package the program. It
+sets the dates of the examples from the git history, so users can sort them by age. Run it before
+packaging by hand; it needs a clone with the whole history.
+
 from here on only working on the tag:
 - 5. package binaries for different OS's and deploy to sourceforge / github
 - 6. contact package maintainer / mailing list / internal publish
