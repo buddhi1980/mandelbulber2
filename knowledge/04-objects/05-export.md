@@ -58,6 +58,9 @@ sliceWidth/Height,maxiter,distThresh,coloredMesh})` selects `slicer_engine.cl`
 (`-DMESH_EXPORT`, `opencl/engines/slicer_engine.cl`), whose `fractal3D` kernel maps
 (pixelX, pixelY, sliceIndex) to grid points and writes distance+color arrays; CPU side still does
 the cubes traversal. The same GPU path serves voxel export.
+`slicesAlongZ` in `sClMeshExport` selects the slice axis: x for the mesh, z for the voxel export. The
+vectors have to stay at the beginning of this structure, because MSVC doesn't always align them to 16
+bytes and the layouts of the host and OpenCL would differ.
 
 ## Mesh export: formats and options
 
@@ -175,6 +178,14 @@ headless-only feature (`cCommandLineInterface::modeDistance` ->
 - The run works on private copies of `gPar`/`gParFractal`, so the loaded scene state is not
   modified (same approach as `CalculateCameraPath()`, see
   [keyframes](../08-animation/01-keyframes.md)).
+
+## Mesh sequence of an animation
+
+`mandelbulber2 -n --voxel ply -K -s 0 -e 100 scene.fract` exports one mesh for each frame from 0
+to 100 of the keyframe animation (`cHeadless::RenderVoxelKeyframeAnimation()`). The last frame is
+included like in rendering of images, the end 0 means all frames. The frame number is added to
+`mesh_output_filename`. With `--voxel slice` every frame gets its own folder in `voxel_image_path`.
+All frames use the limits of the scene, so set custom limits which contain the whole animation.
 
 ## Mesh import?
 

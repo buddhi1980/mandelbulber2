@@ -83,6 +83,7 @@ public:
 
 		cliErrorVoxelOutputFolderDoesNotExists = -50,
 		cliErrorVoxelOutputFormatInvalid = -51,
+		cliErrorVoxelExportFailed = -52,
 
 		cliErrorDistanceInputFileNotFound = -80,
 		cliErrorDistanceOutputFolderInvalid = -81,
@@ -98,10 +99,12 @@ public:
 	};
 
 	void ReadCLI();
-	void ProcessCLI() const;
+	void ProcessCLI();
 	bool isNoGUI() const { return cliData.nogui; }
+	int getExitCode() const { return exitCode; }
 
 private:
+	int exitCode = 0;
 	// ## helper methods for ReadCLI
 	// arguments to cause print and exit
 	[[noreturn]] static void printExampleHelpAndExit();

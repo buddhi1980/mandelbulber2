@@ -107,6 +107,7 @@ private slots:
 	void ensureFileExtension() const;
 	void distancePointsCsv() const;
 	void animatedTextureFrames() const;
+	void incompleteVolumeExport() const;
 	void textureBlend() const;
 	void schedulerLineNumberBounds() const;
 	void colorGradientFromString() const;

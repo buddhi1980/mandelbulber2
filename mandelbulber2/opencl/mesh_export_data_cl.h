@@ -35,17 +35,20 @@
 #ifndef MANDELBULBER2_OPENCL_MESH_EXPORT_DATA_CL_H_
 #define MANDELBULBER2_OPENCL_MESH_EXPORT_DATA_CL_H_
 
-typedef struct
+// Vectors have to be first: MSVC doesn't always align cl_float3/cl_int3 to 16 bytes, so after a
+// scalar their position would not be the same in OpenCL and in all source files of the host
+typedef struct ALIGN16
 {
 	cl_float3 limitMin;
 	cl_float3 limitMax;
-	cl_float distThresh;
 	cl_int3 size;
+	cl_float distThresh;
 	cl_int maxiter;
 	cl_int sliceWidth;	// must be size.x + 1
 	cl_int sliceHeight; // must be size.y + 1
 	cl_int sliceIndex;
 	cl_int coloredMesh;
+	cl_int slicesAlongZ; // slices along the z axis (voxel export) instead of the x axis (mesh export)
 
 } sClMeshExport;
 

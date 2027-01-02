@@ -64,7 +64,9 @@ public:
 
 	void RenderStillImage(QString filename, QString imageFileFormat);
 	[[noreturn]] static void RenderQueue();
-	void RenderVoxel(QString voxelFormat);
+	bool RenderVoxel(QString voxelFormat);
+	// exports one mesh or one folder with slices for each frame of the keyframe animation
+	bool RenderVoxelKeyframeAnimation(const QString &voxelFormat);
 	// computes distance estimates for points read from a CSV file and writes the
 	// results to a CSV file; the mode selects still/keyframe/flight evaluation
 	void ProcessDistancePoints(
@@ -82,6 +84,11 @@ public:
 	static bool ConfirmMessage(QString message);
 	static void MoveCursor(int leftRight, int downUp);
 	static void EraseLine();
+
+private:
+	// returns false when the export is not complete
+	bool ExportVolume(const QString &voxelFormat, const QString &meshFileName,
+		const QString &slicesFolder, bool sequence = false);
 
 public slots:
 	void slotNetRender();

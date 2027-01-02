@@ -56,6 +56,8 @@
 #include "interface.hpp"
 #include "keyframes.hpp"
 #include "lights.hpp"
+#include "mesh_export.hpp"
+#include "voxel_export.hpp"
 #include "image_comparison.hpp"
 #include "multi_val.hpp"
 #include "netrender.hpp"
@@ -72,6 +74,7 @@
 #include "scheduler.hpp"
 #include "settings.hpp"
 #include "system.hpp"
+#include "system_data.hpp"
 #include "system_directories.hpp"
 #include "texture.hpp"
 #include "write_log.hpp"
@@ -1952,6 +1955,165 @@ void Test::animatedTextureFrames() const
 	frames = AnimatedTextureFrames(5, 0.0, true);
 	QCOMPARE(frames.first, 0);
 	QCOMPARE(frames.weight, 0.0);
+}
+
+void Test::incompleteVolumeExport() const
+{
+	// existing files are replaced only by a complete mesh or a complete set of slices
+	QTemporaryDir temporaryDir;
+	QVERIFY(temporaryDir.isValid());
+	QDir folder(temporaryDir.path());
+	const auto content = [&folder](const QString &name)
+	{
+		QFile file(folder.filePath(name));
+		return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
+	};
+	const auto writeOld = [&folder](const QStringList &names)
+	{
+		for (const QString &name : names)
+		{
+			QFile file(folder.filePath(name));
+			QVERIFY(file.open(QIODevice::WriteOnly));
+			file.write("old");
+		}
+	};
+	const auto unfinishedFolders = [&folder]()
+	{ return folder.entryList({"unfinished_*"}, QDir::Dirs | QDir::NoDotAndDotDot); };
+	const auto exportSlices = [&folder](int numberOfSlices)
+	{
+		cVoxelExport voxelExport(
+			8, 8, numberOfSlices, CVector3(-1.2, -1.2, -1.2), CVector3(1.2, 1.2, 1.2), folder, 10, false);
+		voxelExport.ProcessVolume();
+		return voxelExport.IsCompleted();
+	};
+	const auto exportMesh = [&folder]()
+	{
+		const MeshFileSave::structSaveMeshConfig config(MeshFileSave::MESH_FILE_TYPE_PLY,
+			{MeshFileSave::MESH_CONTENT_GEOMETRY}, MeshFileSave::MESH_ASCII);
+		cMeshExport meshExport(8, 8, 8, CVector3(-1.2, -1.2, -1.2), CVector3(1.2, 1.2, 1.2),
+			folder.filePath("mesh.ply"), 10, config);
+		meshExport.ProcessVolume();
+		return meshExport.IsCompleted();
+	};
+
+	const bool openClEnabled = gPar->Get<bool>("opencl_enabled");
+	gPar->Set("opencl_enabled", false);
+
+	// the program is closed during the export
+	const QStringList oldSlices = {
+		"layer_00000.png", "layer_00001.png", "layer_00002.png", "layer_00003.png"};
+	writeOld(oldSlices + QStringList("mesh.ply"));
+	systemData.globalStopRequest = true;
+	const bool meshOfStopped = exportMesh();
+	const bool slicesOfStopped = exportSlices(4);
+	systemData.globalStopRequest = false;
+	QVERIFY(!meshOfStopped);
+	QVERIFY(!slicesOfStopped);
+	for (const QString &name : oldSlices + QStringList("mesh.ply"))
+		QCOMPARE(content(name), QByteArray("old"));
+	QVERIFY(unfinishedFolders().isEmpty());
+
+	// a complete result replaces them, older slices with higher numbers are moved to another folder
+	QVERIFY(exportMesh());
+	QVERIFY(content("mesh.ply").startsWith("ply"));
+	QVERIFY(folder.entryList({"replaced_*"}, QDir::Dirs).isEmpty());
+	QVERIFY(exportSlices(2));
+	QVERIFY(content("layer_00000.png").startsWith("\x89PNG"));
+	QVERIFY(content("layer_00001.png").startsWith("\x89PNG"));
+	QCOMPARE(cVoxelExport::FindLayers(folder), oldSlices.mid(0, 2));
+	QVERIFY(!cVoxelExport::IsComplete(folder, 4)); // not a mixture of two volumes
+	const QStringList otherFolders = folder.entryList({"replaced_*"}, QDir::Dirs);
+	QCOMPARE(otherFolders.size(), 1);
+	QCOMPARE(cVoxelExport::FindLayers(QDir(folder.filePath(otherFolders[0]))), oldSlices.mid(2));
+	QCOMPARE(content(otherFolders[0] + "/layer_00003.png"), QByteArray("old"));
+	QVERIFY(QDir(folder.filePath(otherFolders[0])).removeRecursively());
+	QVERIFY(unfinishedFolders().isEmpty());
+
+	// new slices which can't be moved stay in their own folder
+	writeOld(oldSlices);
+	QVERIFY(folder.remove("layer_00002.png"));
+	QVERIFY(folder.mkdir("layer_00002.png"));
+	QVERIFY(!exportSlices(4));
+	for (const QString &name : {oldSlices[0], oldSlices[1], oldSlices[3]})
+		QCOMPARE(content(name), QByteArray("old"));
+	QVERIFY(folder.entryList({"replaced_*"}, QDir::Dirs).isEmpty());
+	QCOMPARE(unfinishedFolders().size(), 1);
+	QCOMPARE(cVoxelExport::FindLayers(QDir(folder.filePath(unfinishedFolders().first()))), oldSlices);
+
+	// the export ends at a slice which can't be written
+	for (const QString &name : oldSlices)
+		folder.remove(name);
+	QVERIFY(!exportSlices(4));
+	QCOMPARE(cVoxelExport::FindLayers(folder), oldSlices.mid(0, 2));
+
+	// only complete results are skipped when a sequence is continued
+	const QString meshFile = folder.filePath("mesh.ply");
+	QVERIFY(MeshFileSavePLY::IsComplete(meshFile));
+	for (int size : {int(QFileInfo(meshFile).size()) - 1, 300, 0})
+	{
+		QVERIFY(QFile::resize(meshFile, size));
+		QVERIFY(!MeshFileSavePLY::IsComplete(meshFile));
+	}
+	for (bool color : {false, true})
+	{
+		QList<MeshFileSave::enumMeshContentType> contents({MeshFileSave::MESH_CONTENT_GEOMETRY});
+		if (color) contents.append(MeshFileSave::MESH_CONTENT_COLOR);
+		const MeshFileSave::structSaveMeshConfig config(
+			MeshFileSave::MESH_FILE_TYPE_PLY, contents, MeshFileSave::MESH_BINARY);
+		cMeshExport meshExport(
+			8, 8, 8, CVector3(-1.2, -1.2, -1.2), CVector3(1.2, 1.2, 1.2), meshFile, 10, config);
+		meshExport.ProcessVolume();
+		QVERIFY(meshExport.IsCompleted());
+		QVERIFY(MeshFileSavePLY::IsComplete(meshFile));
+		QVERIFY(QFile::resize(meshFile, QFileInfo(meshFile).size() - 1));
+		QVERIFY(!MeshFileSavePLY::IsComplete(meshFile));
+	}
+
+	QVERIFY(folder.rmdir("layer_00002.png"));
+	for (const QString &name : cVoxelExport::FindLayers(folder))
+		folder.remove(name);
+	QVERIFY(exportSlices(3));
+	QVERIFY(cVoxelExport::IsComplete(folder, 3));
+	QVERIFY(!cVoxelExport::IsComplete(folder, 2));
+	QVERIFY(folder.remove("layer_00001.png"));
+	QVERIFY(!cVoxelExport::IsComplete(folder, 2)); // 00000 and 00002
+	writeOld({"layer_00001.png"});
+	QVERIFY(QFile::resize(folder.filePath("layer_00001.png"), 0));
+	QVERIFY(!cVoxelExport::IsComplete(folder, 3));
+
+	// a mesh sequence of an animation with 3 frames, the last chosen frame is included
+	const auto oldPar = gPar;
+	const auto oldKeyframes = gKeyframes;
+	gPar.reset(new cParameterContainer(*oldPar));
+	gKeyframes.reset(new cKeyframes());
+	gKeyframes->AddAnimatedParameter("main_fov", gPar, gParFractal);
+	gKeyframes->AddFrame(gPar, gParFractal, 2);
+	gKeyframes->AddFrame(gPar, gParFractal, 2);
+	gPar->Set("voxel_custom_limit_enabled", true);
+	for (const QString axis : {"x", "y", "z"})
+		gPar->Set("voxel_samples_" + axis, 8);
+	cHeadless headless(gMainInterface);
+	const auto framesOfSequence = [&](int first, int last)
+	{
+		const QString name = QString("sequence_%1_%2").arg(first).arg(last);
+		gPar->Set("mesh_output_filename", folder.filePath(name + ".ply"));
+		gPar->Set("keyframe_first_to_render", first);
+		gPar->Set("keyframe_last_to_render", last);
+		headless.RenderVoxelKeyframeAnimation("ply");
+		QString frames;
+		for (const QString &file : folder.entryList({name + "_*.ply"}, QDir::Files, QDir::Name))
+			frames += file.at(file.size() - 5);
+		return frames;
+	};
+	QStringList sequences;
+	for (const auto &range : QList<QPair<int, int>>(
+				 {{0, 0}, {0, 9999999}, {0, 1}, {1, 1}, {1, 2}, {2, 2}, {0, 3}, {2, 1}, {3, 3}}))
+		sequences.append(framesOfSequence(range.first, range.second));
+	gPar = oldPar;
+	gKeyframes = oldKeyframes;
+	QCOMPARE(sequences, QStringList({"012", "012", "01", "1", "12", "2", "012", "", ""}));
+
+	gPar->Set("opencl_enabled", openClEnabled);
 }
 
 void Test::textureBlend() const

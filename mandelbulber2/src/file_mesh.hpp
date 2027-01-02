@@ -110,7 +110,7 @@ public:
 	static enumMeshFileType MeshFileType(QString meshFileExtension);
 	static MeshFileSave *create(
 		QString filename, structSaveMeshConfig meshConfig, structSaveMeshData meshData);
-	virtual void SaveMesh() = 0;
+	virtual bool SaveMesh() = 0; // returns false when the file could not be written
 	virtual QString getJobName() = 0;
 
 protected:
@@ -132,9 +132,11 @@ public:
 			: MeshFileSave(filename, meshConfig, meshData)
 	{
 	}
-	void SaveMesh() override;
+	bool SaveMesh() override;
 	QString getJobName() override { return tr("Saving %1").arg("PLY"); }
-	void SavePLY();
+	bool SavePLY();
+	// true when the size of the file is the one which its header describes
+	static bool IsComplete(const QString &filename);
 };
 
 #endif /* MANDELBULBER2_SRC_FILE_MESH_HPP_ */
