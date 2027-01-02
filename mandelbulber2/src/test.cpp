@@ -1180,6 +1180,12 @@ void Test::testImageSaveWrapper() const
 
 void Test::renderImageSave() const
 {
+	if (!IsBenchmarking())
+	{
+		extern void TestAntialiasingChannels(); // in test_antialiasing_channels.cpp
+		TestAntialiasingChannels();
+	}
+
 	// this renders an example file in an "usual" resolution of 100x100 px
 	// and benchmarks the runtime, then saves each image type
 	const QString simpleExampleFileName =

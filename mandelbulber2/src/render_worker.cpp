@@ -201,6 +201,14 @@ void cRenderWorker::doWork()
 			sRGBFloat monteCarloDOFStdDevSum;
 			double monteCarloNoise = 0.0;
 
+			// sums of all samples for the optional image channels
+			CVector3 normal;
+			CVector3 normalSum;
+			CVector3 worldPositionSum;
+			sRGBFloat specularSum;
+			sRGBFloat shadowsSum;
+			int numberOfHits = 0;
+
 			CVector2<double> originalImagePoint = imagePoint;
 
 			// Sample accumulation loop: AA sub-pixel positions, MC DOF samples, or stereo eye passes.
@@ -312,8 +320,6 @@ void cRenderWorker::doWork()
 
 				sRGBAFloat resultShader;
 				sRGBAFloat objectColour;
-				CVector3 normal;
-				;
 
 				double opacity = 1.0;
 				depth = 1e20;
@@ -370,6 +376,19 @@ void cRenderWorker::doWork()
 					aoChannel.R += recursionOut.outAmbientOcclusion.R;
 					aoChannel.G += recursionOut.outAmbientOcclusion.G;
 					aoChannel.B += recursionOut.outAmbientOcclusion.B;
+
+					specularSum.R += specularFloat.R;
+					specularSum.G += specularFloat.G;
+					specularSum.B += specularFloat.B;
+					shadowsSum.R += shadowsChannel.R;
+					shadowsSum.G += shadowsChannel.G;
+					shadowsSum.B += shadowsChannel.B;
+					if (recursionOut.found)
+					{
+						normalSum += normal;
+						worldPositionSum += recursionOut.rayMarchingOut.point;
+						numberOfHits++;
+					}
 				}
 
 				finalPixel.R = resultShader.R;
@@ -407,27 +426,6 @@ void cRenderWorker::doWork()
 				colour.R = uchar(objectColour.R * 255);
 				colour.G = uchar(objectColour.G * 255);
 				colour.B = uchar(objectColour.B * 255);
-
-				// Write optional image channels (normals, depth, shadows, etc.).
-				// These are stored as separate floating-point textures for post-processing or export.
-				if (image->GetImageOptional()->optionalNormal)
-				{
-					CVector3 normalRotated = mRotInv.RotateVector(normal);
-					normalRotated.Normalize();
-					normalFloat.R = (1.0 + normalRotated.x) / 2.0;
-					normalFloat.G = (1.0 + normalRotated.z) / 2.0;
-					normalFloat.B = (1.0 - normalRotated.y) / 2.0; // <-- Also normalized B component.
-					// normalFloat.B = 1.0 - normalRotated.y;  // <-- old
-				}
-
-				if (image->GetImageOptional()->optionalNormalWorld)
-				{
-					CVector3 normalNormalized = normal;
-					normalNormalized.Normalize();
-					normalFloatWorld.R = normalNormalized.x;
-					normalFloatWorld.G = normalNormalized.y;
-					normalFloatWorld.B = normalNormalized.z;
-				}
 
 				// Accumulate samples for AA/MC averaging.
 				finalPixelDOF.R += finalPixel.R;
@@ -488,6 +486,45 @@ void cRenderWorker::doWork()
 			else if (data->stereo.isEnabled() && data->stereo.GetMode() == cStereo::stereoRedCyan)
 			{
 				finalPixel = data->stereo.MixColorsRedCyan(pixelLeftEye, pixelRightEye);
+			}
+
+			// The background has no normal and no position, so only the hits are averaged there.
+			if (monteCarlo || antiAliasing)
+			{
+				specularFloat.R = specularSum.R / repeats;
+				specularFloat.G = specularSum.G / repeats;
+				specularFloat.B = specularSum.B / repeats;
+				shadowsChannel.R = shadowsSum.R / repeats;
+				shadowsChannel.G = shadowsSum.G / repeats;
+				shadowsChannel.B = shadowsSum.B / repeats;
+				if (numberOfHits > 0)
+				{
+					if (normalSum.Length() > 0.0) normal = normalSum;
+					worldPositionRGB.R = worldPositionSum.x / numberOfHits;
+					worldPositionRGB.G = worldPositionSum.y / numberOfHits;
+					worldPositionRGB.B = worldPositionSum.z / numberOfHits;
+				}
+			}
+
+			// Write optional image channels (normals, depth, shadows, etc.).
+			// These are stored as separate floating-point textures for post-processing or export.
+			if (image->GetImageOptional()->optionalNormal)
+			{
+				CVector3 normalRotated = mRotInv.RotateVector(normal);
+				normalRotated.Normalize();
+				normalFloat.R = (1.0 + normalRotated.x) / 2.0;
+				normalFloat.G = (1.0 + normalRotated.z) / 2.0;
+				normalFloat.B = (1.0 - normalRotated.y) / 2.0; // <-- Also normalized B component.
+				// normalFloat.B = 1.0 - normalRotated.y;  // <-- old
+			}
+
+			if (image->GetImageOptional()->optionalNormalWorld)
+			{
+				CVector3 normalNormalized = normal;
+				normalNormalized.Normalize();
+				normalFloatWorld.R = normalNormalized.x;
+				normalFloatWorld.G = normalNormalized.y;
+				normalFloatWorld.B = normalNormalized.z;
 			}
 
 			// Write the final pixel to the image buffer.
