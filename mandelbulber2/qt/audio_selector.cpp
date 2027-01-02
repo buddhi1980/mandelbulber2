@@ -41,7 +41,9 @@
 
 #include "src/animation_frames.hpp"
 #include "src/audio_track.h"
+#include "src/audio_track_collection.h"
 #include "src/automated_widgets.hpp"
+#include "src/error_message.hpp"
 #include "src/initparameters.hpp"
 #include "src/keyframes.hpp"
 #include "src/synchronize_interface.hpp"
@@ -178,6 +180,29 @@ void cAudioSelector::ConnectSignals() const
 		ui->groupCheck_animsound_smoothfilter, SIGNAL(toggled(bool)), this, SLOT(slotFreqChanged()));
 	connect(
 		ui->groupCheck_animsound_binaryfilter, SIGNAL(toggled(bool)), this, SLOT(slotFreqChanged()));
+	connect(ui->pushButton_detect_beat, &QPushButton::clicked, this, &cAudioSelector::slotDetectBeat);
+	connect(ui->groupCheck_animsound_beatmode, SIGNAL(toggled(bool)), this, SLOT(slotFreqChanged()));
+	connect(
+		ui->spinbox_animsound_beatbpm, SIGNAL(valueChanged(double)), this, SLOT(slotFreqChanged()));
+	connect(
+		ui->spinbox_animsound_beatoffset, SIGNAL(valueChanged(double)), this, SLOT(slotFreqChanged()));
+	connect(
+		ui->spinboxInt_animsound_beatdivider, SIGNAL(valueChanged(int)), this, SLOT(slotFreqChanged()));
+	for (const QComboBox *comboBox : {ui->comboBox_animsound_beatsource,
+				 ui->comboBox_animsound_beatlevel, ui->comboBox_animsound_beatshape})
+	{
+		connect(comboBox, SIGNAL(currentIndexChanged(int)), this, SLOT(slotFreqChanged()));
+	}
+	for (const QCheckBox *checkBox : {ui->checkBox_animsound_beatbars,
+				 ui->checkBox_animsound_motionrelative, ui->checkBox_animsound_motionaccumulate})
+	{
+		connect(checkBox, SIGNAL(stateChanged(int)), this, SLOT(slotFreqChanged()));
+	}
+	connect(ui->groupCheck_animsound_motion, SIGNAL(toggled(bool)), this, SLOT(slotFreqChanged()));
+	connect(ui->spinbox_animsound_motionattack, SIGNAL(valueChanged(double)), this,
+		SLOT(slotFreqChanged()));
+	connect(ui->spinbox_animsound_motionrelease, SIGNAL(valueChanged(double)), this,
+		SLOT(slotFreqChanged()));
 	connect(ui->spinbox_animsound_decaystrength, SIGNAL(valueChanged(double)), this,
 		SLOT(slotFreqChanged()));
 	connect(ui->spinbox_animsound_smoothstrength, SIGNAL(valueChanged(double)), this,
@@ -216,6 +241,9 @@ void cAudioSelector::slotFreqChanged()
 		const double bandwidth = gPar->Get<double>(FullParameterName("bandwidth"));
 		const bool pitchMode = gPar->Get<bool>(FullParameterName("pitchmode"));
 		audio->calculateAnimation(midFreq, bandwidth, pitchMode);
+		const sAudioSyncSettings sync = cAudioTrackCollection::ReadSyncSettings(
+			gPar, [this](const QString &name) { return FullParameterName(name); });
+		audio->applySyncSource(sync);
 		if (gPar->Get<bool>(FullParameterName("binaryfilter")))
 		{
 			audio->binaryFilter(gPar->Get<double>(FullParameterName("binarythresh")),
@@ -229,10 +257,67 @@ void cAudioSelector::slotFreqChanged()
 		{
 			audio->smoothFilter(gPar->Get<double>(FullParameterName("smoothstrength")));
 		}
+		audio->applySyncMotion(sync);
+		UpdateBeatInfo(sync);
 
 		ui->animAudioView->UpdateChart(audio);
 		emit frequencyChanged(midFreq, bandwidth);
 	}
+}
+
+void cAudioSelector::slotDetectBeat()
+{
+	if (!audio || !audio->isLoaded()) return;
+
+	QApplication::setOverrideCursor(Qt::WaitCursor);
+	const sConstantTempo tempo = FitConstantTempo(audio->getBeats());
+	QApplication::restoreOverrideCursor();
+
+	if (tempo.bpm <= 0.0)
+	{
+		cErrorMessage::showMessage(
+			tr("No regular beat was found in this audio file."), cErrorMessage::warningMessage, this);
+		return;
+	}
+	ui->spinbox_animsound_beatbpm->setValue(tempo.bpm);
+	ui->spinbox_animsound_beatoffset->setValue(tempo.firstBeat);
+	if (tempo.accuracy < 0.8)
+	{
+		cErrorMessage::showMessage(
+			tr("The tempo of this music changes, so a constant tempo doesn't stay in time.\n"
+				 "Use \"Beats of the music\" instead."),
+			cErrorMessage::warningMessage, this);
+	}
+}
+
+void cAudioSelector::UpdateBeatInfo(const sAudioSyncSettings &sync)
+{
+	const bool music = sync.beatSource == sAudioSyncSettings::beatsOfMusic;
+	ui->label_beat_level->setVisible(music);
+	ui->comboBox_animsound_beatlevel->setVisible(music);
+	ui->checkBox_animsound_beatbars->setVisible(music);
+	ui->label_beat_info->setVisible(music);
+	ui->label_beat_bpm->setVisible(!music);
+	ui->spinbox_animsound_beatbpm->setVisible(!music);
+	ui->label_beat_offset->setVisible(!music);
+	ui->spinbox_animsound_beatoffset->setVisible(!music);
+	ui->pushButton_detect_beat->setVisible(!music);
+
+	if (!sync.useBeats || !music || !audio->isLoaded()) return;
+	const sBeats &beats = audio->getBeats();
+	if (beats.times.empty())
+	{
+		ui->label_beat_info->setText(tr("No regular beat was found in this audio file."));
+		return;
+	}
+	const QString reliability = beats.confidence > 0.7		? tr("reliable")
+															: beats.confidence > 0.45 ? tr("less reliable")
+																												: tr("uncertain");
+	ui->label_beat_info->setText(tr("%1 beats, typically %2 per minute, %3 in a bar (%4)")
+			.arg(beats.times.size())
+			.arg(beats.bpm, 0, 'f', 1)
+			.arg(beats.beatsPerBar)
+			.arg(reliability));
 }
 
 void cAudioSelector::slotPlaybackStart() const

@@ -44,6 +44,11 @@ public:
 		double initialWAxis = 0.0;
 		bool smoothDECombineEnable = false;
 		double smoothDECombineDistance = 0.1;
+		// union blend mode: 0 = polynomial smin (opSmoothUnion),
+		// 1 = weight morph (power-3 smooth min with per-object weights, morphs.txt style);
+		// weight is the object's influence share in mode 1 (0 excludes it from the union)
+		int smoothDECombineType = 0;
+		double smoothDECombineWeight = 1.0;
 		int formulaMaxiter = 250;
 	};
 
@@ -70,6 +75,9 @@ public:
 		double detailLevelMultiplier = 1.0;
 		bool smoothDECombineEnable = false;
 		double smoothDECombineDistance = 0.1;
+		// see sNodeData: union blend mode and per-object morph weight
+		int smoothDECombineType = 0;
+		double smoothDECombineWeight = 1.0;
 		// Common fractal parameters shared by all node types (including hybrid groups)
 		bool juliaMode = false;
 		CVector3 juliaConstant;

@@ -36,6 +36,9 @@
 
 #include <memory>
 
+#include <QApplication>
+#include <QLineEdit>
+
 #include "camera_movement_modes.h"
 #include "camera_target.hpp"
 #include "cimage.hpp"
@@ -363,6 +366,17 @@ void cManipulations::RotationEdited()
 	par->Set("camera", camera);
 	par->Set("target", target);
 	par->Set("camera_top", cameraTarget.GetTopVector());
+
+	// A pitch over 90 degrees is turned into another yaw and pitch. The field has to show the new
+	// pitch even when it has the focus, otherwise the old one would be applied again to the new yaw.
+	QLineEdit *field = qobject_cast<QLineEdit *>(QApplication::focusWidget());
+	if (fabs(rotation.y) > 0.5 * M_PI)
+	{
+		par->Set("camera_rotation", cameraTarget.GetRotation() * (180.0 / M_PI));
+		if (field && navigationWidget->isAncestorOf(field)
+				&& field->objectName() == "vect3_camera_rotation_y")
+			field->setText(QString("%L1").arg(cameraTarget.GetRotation().y * (180.0 / M_PI), 0, 'g', 15));
+	}
 	SynchronizeInterfaceWindow(navigationWidget, par, qInterface::write);
 }
 
@@ -381,6 +395,11 @@ void cManipulations::CameraDistanceEdited()
 
 	double distance = par->Get<double>("camera_distance_to_target");
 
+	// A distance of 0 is a normal intermediate state (e.g. while typing or after the popup
+	// zero button). Applying it would put the target exactly on the camera and corrupt the
+	// view vectors, so it is ignored.
+	if (distance <= 0.0) return;
+
 	enumCameraMovementMode movementMode =
 		enumCameraMovementMode(par->Get<int>("camera_movement_mode"));
 	if (movementMode == moveTarget)
@@ -397,6 +416,32 @@ void cManipulations::CameraDistanceEdited()
 	par->Set("target", target);
 	par->Set("camera_top", cameraTarget.GetTopVector());
 	SynchronizeInterfaceWindow(navigationWidget, par, qInterface::write);
+}
+
+void cManipulations::ApplyEditedCameraView()
+{
+	// The camera rotation and the distance to the target are calculated from the camera and target
+	// position at every start of rendering. When one of them was edited, but the edit field still
+	// has the focus, then the new value has to be applied before it's overwritten (issue #1170).
+	QLineEdit *field = qobject_cast<QLineEdit *>(QApplication::focusWidget());
+	if (!field || !navigationWidget->isAncestorOf(field)) return;
+	const bool rotationField = field->objectName().startsWith("vect3_camera_rotation_");
+	const bool distanceField = field->objectName() == "logedit_camera_distance_to_target";
+	if (!rotationField && !distanceField) return;
+
+	// Every edit is applied only once. A comparison of the values wouldn't work, because the distance
+	// calculated from the positions has rounding errors, which are big in deep zooms.
+	if (!field->isModified()) return;
+	field->setModified(false);
+
+	if (rotationField)
+	{
+		RotationEdited();
+	}
+	else if (par->Get<double>("camera_distance_to_target") > 0.0)
+	{
+		CameraDistanceEdited();
+	}
 }
 
 void cManipulations::MovementStepModeChanged(int mode)

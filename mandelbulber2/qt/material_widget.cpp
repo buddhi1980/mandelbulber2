@@ -163,7 +163,11 @@ void cMaterialWidget::InitializeData()
 					systemDirectories.sharedDir + "textures" + QDir::separator() + "grid.png"));
 			newParams->Set("mat1_texture_scale", CVector3(1.0, 1.0, 1.0));
 			newParams->Set("mat1_displacement_texture_height", 0.01);
-			newParams->Set("light1_is_defined", true);
+			// Since 2.36 a light contributes to the render only when a "light" node
+			// exists in the objects tree. Setting light1_is_defined alone produced an
+			// unlit (black) preview object, so use the canonical recipe which creates
+			// both the light1_* parameters and their tree node (node_0002 here).
+			InitDefaultSceneLight(newParams);
 		}
 		else
 		{

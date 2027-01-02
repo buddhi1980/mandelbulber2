@@ -527,6 +527,8 @@ void cInterface::ConnectSignals() const
 		&RenderWindow::slotMenuRandomizeAll);
 	connect(mainWindow->ui->actionCleanSettings, &QAction::triggered, mainWindow,
 		&RenderWindow::slotCleanSettings);
+	connect(mainWindow->ui->actionChangedParameters, &QAction::triggered, mainWindow,
+		&RenderWindow::slotShowChangedParameters);
 
 	connect(mainWindow->ui->actionProgramPreferences, &QAction::triggered, mainWindow,
 		&RenderWindow::slotMenuProgramPreferences);
@@ -609,6 +611,9 @@ void cInterface::SynchronizeInterface(std::shared_ptr<cParameterContainer> par,
 
 	if (!gInterfaceReadyForSynchronization && mode == qInterface::read) return;
 
+	if (mode == qInterface::write)
+		par->Set("connect_detail_level_2", par->Get<bool>("connect_detail_level"));
+
 	WriteLog("cInterface::SynchronizeInterface: dockWidget_effects", 3);
 	SynchronizeInterfaceWindow(mainWindow->ui->dockWidget_effects, par, mode);
 	WriteLog("cInterface::SynchronizeInterface: dockWidget_image_adjustments", 3);
@@ -635,6 +640,15 @@ void cInterface::SynchronizeInterface(std::shared_ptr<cParameterContainer> par,
 	}
 
 	mainWindow->ui->widgetDockFractal->SynchronizeInterfaceFractals(par, parFractal, mode);
+
+	// The detail level and the image size may have been changed together (e.g. by loading of
+	// settings), so they are the new reference for the connected detail level.
+	if (mode == qInterface::write && par == gPar)
+	{
+		lockedDetailLevel = par->Get<double>("detail_level");
+		lockedImageResolution =
+			CVector2<int>(par->Get<int>("image_width"), par->Get<int>("image_height"));
+	}
 }
 
 void cInterface::StartRender(bool noUndo)
@@ -1750,6 +1764,7 @@ void cInterface::PeriodicRefresh()
 		{
 			// check if something was changed in settings
 			SynchronizeInterface(gPar, gParFractal, qInterface::read);
+			mainWindow->manipulations->ApplyEditedCameraView();
 			cSettings tempSettings(cSettings::formatCondensedText);
 			tempSettings.CreateText(gPar, gParFractal);
 			QString newHash = tempSettings.GetHashCode();
