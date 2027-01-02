@@ -2061,6 +2061,10 @@ void Test::colorGradientFromString() const
 	QCOMPARE(first.R, 0xdb);
 	QCOMPARE(first.G, 0x8f);
 	QCOMPARE(first.B, 0x34);
+
+	// color of primitives from the fractal, see test_primitive_fractal_coloring.cpp
+	void TestPrimitiveFractalColoring();
+	TestPrimitiveFractalColoring();
 }
 
 void Test::endOfAnimationRange() const

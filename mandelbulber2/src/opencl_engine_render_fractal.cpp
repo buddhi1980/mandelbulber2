@@ -1241,6 +1241,19 @@ void cOpenClEngineRenderFractal::SetParameters(
 		dynamicData->BuildNodesData(&renderData->nodesDataForRendering);
 		dynamicData->BuildHybridSequencesData(&renderData->hybridFractalSequences);
 		dynamicData->BuildFractalData(&renderData->hybridFractalSequences);
+
+		// primitives with colors of the fractal
+		if (renderEngineMode == clRenderEngineTypeFull)
+		{
+			for (const auto &node : renderData->nodesDataForRendering)
+			{
+				if (node.type == enumNodeType::primitive && node.hybridSequenceIndex >= 0)
+				{
+					definesCollector += " -DUSE_PRIMITIVE_FRACTAL_COLORS";
+					break;
+				}
+			}
+		}
 	}
 
 	dynamicData->FillHeader();

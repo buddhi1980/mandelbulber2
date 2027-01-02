@@ -48,6 +48,7 @@
 #include "fractal_calculation_parameters.h"
 #include "material_widget.h"
 #include "light_editor.h"
+#include "my_check_box.h"
 #include "my_color_button.h"
 #include "src/light.h"
 #include "src/lights.hpp"
@@ -2234,6 +2235,18 @@ QWidget *cObjectsTreeWidget::buildPrimitiveEditor(QTreeWidgetItem *item, int obj
 
 	if (!primFullName.isEmpty())
 	{
+		// option which all types of primitives have, renamed below like the other widgets
+		if (primWidget->layout())
+		{
+			auto *checkBox = new MyCheckBox(primWidget);
+			checkBox->setObjectName("checkBox_fractal_coloring");
+			checkBox->setText(tr("Color from fractal"));
+			checkBox->setToolTip(
+				tr("The surface gets the color which the first fractal of the objects tree has at this "
+					 "place. The material has to use colors from gradients."));
+			primWidget->layout()->addWidget(checkBox);
+		}
+
 		// Rename child widgets: common ones are prefixed with "_" so the sync engine skips them;
 		// primitive-specific ones get the full primitive name inserted after the first underscore
 		// (e.g. "spinbox_x" → "spinbox_primitive_box_001_x") so they bind to the correct gPar key.

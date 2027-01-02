@@ -257,6 +257,7 @@ private:
 		float specularWidth, float roughness, sRGBFloat diffuseGradient) const;
 	sRGBAFloat SpecularHighlightCombined(const sShaderInputData &input, CVector3 lightVector,
 		sRGBAFloat surfaceColor, sRGBFloat diffuseGradient) const;
+	int ColorSequenceOfPrimitive(int objectId, CVector3 point, CVector3 *fractalPoint) const;
 	sRGBAFloat SurfaceColour(
 		CVector3 point, const sShaderInputData &input, sGradientsCollection *gradients) const;
 	sRGBAFloat FastAmbientOcclusion(const sShaderInputData &input) const;
