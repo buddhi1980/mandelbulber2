@@ -40,7 +40,14 @@ filters by node type so a light numbered N never hijacks fractal slot N
 
 There is also an implicit root: the UI shows a "World" sentinel item (nodeId 0) and any node with
 `parentId == 0` attaches to it. Nodes store no sibling pointers — the hierarchy is purely
-`id`/`parentId` references kept in a `QHash<int, sNodeData>`.
+`id`/`parentId` references kept in a `QHash<int, sNodeData>`. The World root behaves as a
+**booleanAdd group by default** (the evaluation stack's level-0 frame is initialized with
+`nodeType = booleanAdd` in both engines), even though no `node_0000_*` parameters exist and the
+scene therefore contains no explicit boolean node. The OpenCL kernel compile must account for
+that: several standalone fractal nodes directly under World mean several formula slots, so the
+`switch (globalSequence)` iteration dispatch is generated whenever more than one formula slot
+exists, not only for hybrid/boolean groups (fixed in 2.36 — previously the GPU ran every object
+through the first node's formula, rendering e.g. a Menger sponge as a ball).
 
 ## Node structure
 
@@ -122,7 +129,8 @@ box (`params.limitsEnabled`) early-outs outside the bounding box, mirroring the 
 The tree is flattened for evaluation with a stack of `ObjectTreeStackFrame`
 (`src/calculate_distance.hpp` ~L62): `{level, closestObjectId, closestObjectSequence,
 cumulativeDistance, detailSize, nodeType, transformedPoint, hasTransformedPoint,
-smoothCombineEnable, smoothCombineDistance}`.
+smoothCombineEnable, smoothCombineDistance, smoothCombineType, smoothCombineWeight,
+cumulativeWeight}`.
 
 - Boolean group nodes **push** a frame initialised to the operation identity: `+1e20` for
   add/sub, `-1e20` for mul (`stack[...]` sized by `GetObjectTreeRequiredStackDepth()` = max node
@@ -132,6 +140,19 @@ smoothCombineEnable, smoothCombineDistance}`.
   - `booleanMul` (intersection): keep the **max** distance.
   - `booleanAdd` (union): keep the **min**; when `smooth_de_combine_enable` is set, blend with
     `opSmoothUnion(a, b, smooth_de_combine_distance)` (iq/iquilezles smooth-min family).
+    With per-node `smooth_de_combine_type == 1` the blend switches to the **weight morph**
+    kernel: a degree-3 (cbrt) root-form smooth min solved by 24-step bisection
+    (`smoothMorphUnion` in `opencl/engines/calculate_distance.cl`), mirroring the solid
+    path of the morphs custom formula. On the GPU the heavy bisection code is compiled
+    only with `-DSMOOTH_MORPH_UNION` (set in `SetDefines()` of
+    `src/opencl_engine_render_fractal.cpp` when any node has the morph type enabled),
+    following the same pattern as `-DBOOLEAN_MUL`/`-DBOOLEAN_SUB`. Each child contributes
+    `smooth_de_combine_weight` (default 1); the merged-mass `cumulativeWeight` of the
+    parent frame sets the asymmetric reach denominators
+    (`denomP = C·kc/kP`, `denomC = C·kP/kc`, `C = smooth_de_combine_distance`), and the
+    shading identity (material/color) is won by the closest leaf in the weighted metric
+    `d_child/kc < d_parent/kP`. A child with weight 0 (or an empty distance) is skipped
+    by the union entirely; equal weights give a symmetric fusion.
   - `booleanSub`: the first child initializes the result; later children cut it out with a smooth
     transition inside `1.5 * detailSize` (`max(limitDist - childDist, parentDist)`), clamped to
     `limitDist` during ray-marching and sloped during normal computation (so the DE gradient stays
@@ -167,7 +188,7 @@ set of ordinary parameters named `node_XXXX_*`, where `XXXX` is the zero-padded 
 | `node_XXXX_enabled` | visibility flag (bool) |
 | `node_XXXX_detail_level_multiplier` | per-node LOD |
 | `node_XXXX_julia_mode` / `_julia_c` / `_fractal_constant_factor` / `_initial_waxis` / `_formula_maxiter` | fractal params owned by the node |
-| `node_XXXX_smooth_de_combine_enable` / `_distance` | blending of this node's result into its parent group |
+| `node_XXXX_smooth_de_combine_enable` / `_distance` / `_type` / `_weight` | blending of this node's result into its parent group (`_type`: 0 polynomial, 1 weight morph; `_weight`: morph influence share) |
 | `node_XXXX_formula_stop_iteration` | iteration-range restriction (used by hybrid sequences / migrated `repeat_from`) |
 
 All are registered by `InitNodeParams(nodeId, par)` (`src/initparameters.cpp` ~L2126); the UI's
@@ -254,6 +275,25 @@ Highlights (verified in code):
   (repeat fields hidden for boolean groups), calculation parameters, and for hybrids a **sequence
   preview** table (iteration number -> formula icon, generated with the real
   `cHybridFractalSequences` logic).
+  Editor bindings are plain widget object names (`node_XXXX_*`, `primitive_<type>_<n>_*`), so the
+  widget keeps its names even when the parameter set is gone. To protect against that the widget
+  stores the editor's bound node identity (`currentEditorNodeId/Type/ObjectId`) and
+  `cObjectsTreeWidget::SynchronizeInterface()` drops a **stale editor** (`discardEditorWidget()`,
+  validated by `editorMatchesCurrentTree()`): in write mode the tree is rebuilt first (UpdateTree)
+  and the editor is discarded if its node vanished or changed type/object id - this is what used to
+  flood the log with `Get()/HasScript()/Set(): element ' "node_0003_..." ' doesn't exists` warnings
+  after File -> New (or any settings load) while a box/primitive node from the previous scene was
+  selected. Read mode applies the same guard defensively before writing widget values back.
+ - **Tree rebuild and index widgets**: `UpdateTree()` attaches per-cell widgets (`cMaterialWidget`
+   thumbnails, type `QLabel`s, enable `QCheckBox`es) with `QTreeWidget::setItemWidget()`. Qt documents
+   the view as taking ownership, but `QTreeWidget::clear()` does not delete them - they remain children
+   of the tree's viewport. Because write-mode synchronization runs on **every animation frame**
+   (`UpdateCameraAndTarget` → `cInterface::SynchronizeInterface`), the orphaned widgets used to
+   accumulate linearly, slowing down widget-tree traversal (interface sync, event delivery, painting)
+   and leaking memory throughout a UI-mode animation. `UpdateTree()` therefore deletes the first-level
+   viewport children right after `clear()` (`qDeleteAll(viewport()->findChildren<QWidget*>(
+   Qt::FindDirectChildrenOnly))`; recursive deletion would double-free, since a parent cell widget
+   already deletes its own children).
 - **Viewport preview**: the rendered image widget overlays primitive wireframes (`wireFrameShape`,
   24 segments per circle) and object origin crosses for the selected node; light nodes get no
   generic gizmo (the per-light markers from `DisplayAllLights` already include their own wireframe

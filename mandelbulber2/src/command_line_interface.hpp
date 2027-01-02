@@ -38,6 +38,8 @@
 #include <QCommandLineParser>
 #include <QString>
 
+#include "distance_points_export.hpp"
+
 class QCoreApplication;
 
 class cCommandLineInterface
@@ -54,7 +56,9 @@ public:
 		modeFlight,
 		modeStill,
 		modeQueue,
-		modeVoxel
+		modeVoxel,
+		modeDistance,
+		modeCameraPath
 	};
 	enum cliErrors
 	{
@@ -79,6 +83,12 @@ public:
 
 		cliErrorVoxelOutputFolderDoesNotExists = -50,
 		cliErrorVoxelOutputFormatInvalid = -51,
+
+		cliErrorDistanceInputFileNotFound = -80,
+		cliErrorDistanceOutputFolderInvalid = -81,
+
+		cliErrorCameraPathNoKeyframes = -90,
+		cliErrorCameraPathOutputFolderInvalid = -91,
 
 		cliErrorBenchmarkOutputFolderInvalid = -60,
 
@@ -120,6 +130,8 @@ private:
 	void checkKeyframeRange();
 	void warnAboutOldFrames() const;
 	void handleVoxel();
+	void handleDistancePoints();
+	void handleCameraPathExport();
 	void handleGpu();
 	void handleGpuAll();
 
@@ -152,6 +164,11 @@ private:
 		QString outputText;
 		QString voxelFormat;
 		QString logFilepathText;
+		QString distancePointsText;
+		QString distanceOutputText;
+		enumDistanceMode distanceMode = enumDistanceMode::stillMode;
+		QString exportCameraPathText;
+		QString cameraPathOutputText;
 		QString regressionRenderText;
 		QString regressionCompareText;
 		QString regressionShardText;

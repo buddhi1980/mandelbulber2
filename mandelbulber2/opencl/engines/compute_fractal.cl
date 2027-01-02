@@ -317,6 +317,13 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 
 		aux.r = length(z);
 
+		// An orbit without the C constant can shrink to zero. In single precision length() is wrong
+		// below 1e-19, because the squares underflow. Then z / aux.r in the next iteration would be
+		// out of range or 0 / 0, and NaN would spread to the calculated distance (issue #1051).
+		// The new radius isn't too small for formulas which divide by its square. z isn't changed,
+		// because the next formula can enlarge it again.
+		if (aux.r < 1.1e-19f) aux.r = 1e-18f;
+
 		// escape conditions
 		if (fractDataArray[sequence].checkForBailout)
 		{
@@ -333,7 +340,9 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 				{
 					out.maxiter = false;
 					if (length(z - lastZ) / aux.r < 0.1f / fractDataArray[sequence].bailout) break;
-					if (length(z - lastLastZ) / aux.r < 0.1f / fractDataArray[sequence].bailout) break;
+					// lastLastZ has no value of the orbit before the second iteration
+					if (i > 0 && length(z - lastLastZ) / aux.r < 0.1f / fractDataArray[sequence].bailout)
+						break;
 				}
 			}
 			else if (mode == calcModeDeltaDE2)

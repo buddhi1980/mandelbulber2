@@ -223,6 +223,30 @@ cCommandLineInterface::cCommandLineInterface(QCoreApplication *_qApplication)
 			"  ply   - Polygon File Format (single 3d file)\n"),
 		QCoreApplication::translate("main", "FORMAT"));
 
+	const QCommandLineOption distanceOption(QStringList({"D", "distance-points"}),
+		QCoreApplication::translate("main",
+			"Instead of rendering images, computes the estimated distance to the scene surface\n"
+			"for every 3d point listed in the CSV <FILE> (columns: x;y;z;frame, the frame is\n"
+			"optional). Fields are separated by ';' so that the system locale decimal separator\n"
+			"works; numbers are read and written according to the system locale. Add -K or -F to\n"
+			"evaluate the points at keyframe or flight animation frames (the frame column selects\n"
+			"the frame). The results are written to the [output] file, or to <FILE>.distances.csv\n"
+			"next to the input file when no output is given. The 'inside' column is an absolute\n"
+			"test: it is 1 when the distance is below the DE_thresh scene parameter (default 0.01),\n"
+			"regardless of the image resolution."),
+		QCoreApplication::translate("main", "FILE"));
+
+	const QCommandLineOption exportCameraPathOption(QStringList({"export-camera-path"}),
+		QCoreApplication::translate("main",
+			"Instead of rendering images, exports the interpolated camera (the positions and\n"
+			"rotations used by the keyframe animation, not the keyframes themselves) of every\n"
+			"animation frame to the file <FILE>. Columns: frame x y z yaw pitch roll vfov.\n"
+			"When <FILE> ends with .csv the CSV format with a descriptive header is used,\n"
+			"otherwise Nuke .chan rows. <FILE> can also be an existing folder: the result is\n"
+			"written into it with a name derived from the settings file. Use -s and -e to export\n"
+			"only a frame range (the same frames that would be rendered)."),
+		QCoreApplication::translate("main", "FILE"));
+
 	const QCommandLineOption statsOption(QStringList({"stats"}),
 		QCoreApplication::translate("main", "Shows statistics while rendering in CLI mode."));
 
@@ -267,6 +291,8 @@ cCommandLineInterface::cCommandLineInterface(QCoreApplication *_qApplication)
 	parser.addOption(regressionListOption);
 	parser.addOption(touchOption);
 	parser.addOption(voxelOption);
+	parser.addOption(distanceOption);
+	parser.addOption(exportCameraPathOption);
 	parser.addOption(overrideOption);
 	parser.addOption(statsOption);
 	parser.addOption(gpuOption);
@@ -305,6 +331,8 @@ cCommandLineInterface::cCommandLineInterface(QCoreApplication *_qApplication)
 	cliData.queue = parser.isSet(queueOption);
 	cliData.voxel = parser.isSet(voxelOption);
 	cliData.voxelFormat = parser.value(voxelOption);
+	cliData.distancePointsText = parser.value(distanceOption);
+	cliData.exportCameraPathText = parser.value(exportCameraPathOption);
 	cliData.test = parser.isSet(testOption);
 	cliData.benchmark = parser.isSet(benchmarkOption);
 	cliData.regressionRenderText = parser.value(regressionRenderOption);
@@ -338,6 +366,7 @@ cCommandLineInterface::cCommandLineInterface(QCoreApplication *_qApplication)
 	if (cliData.regressionRenderText != "") cliData.nogui = true;
 	if (cliData.regressionCompareText != "") cliData.nogui = true;
 	if (cliData.regressionList) cliData.nogui = true;
+	if (cliData.exportCameraPathText != "") cliData.nogui = true;
 	cliOperationalMode = modeBootOnly;
 }
 
@@ -407,6 +436,10 @@ void cCommandLineInterface::ReadCLI()
 	// keyframe animation
 	if (cliData.keyframe) handleKeyframe();
 
+	// camera path export - handled before the start/end frame processing so that -s and -e
+	// restrict the exported frames to the range that would be rendered
+	if (cliData.exportCameraPathText != "") handleCameraPathExport();
+
 	// start frame of animation
 	if (cliData.startFrameText != "") handleStartFrame();
 
@@ -416,6 +449,9 @@ void cCommandLineInterface::ReadCLI()
 
 	// voxel export
 	if (cliData.voxel) handleVoxel();
+
+	// distance points export
+	if (cliData.distancePointsText != "") handleDistancePoints();
 
 	// folder for animation frames
 	if (cliData.outputText != "" && cliOperationalMode == modeFlight)
@@ -446,7 +482,8 @@ void cCommandLineInterface::ReadCLI()
 	}
 
 	if (cliData.nogui && cliOperationalMode != modeKeyframe && cliOperationalMode != modeFlight
-			&& cliOperationalMode != modeQueue && cliOperationalMode != modeVoxel)
+			&& cliOperationalMode != modeQueue && cliOperationalMode != modeVoxel
+			&& cliOperationalMode != modeDistance && cliOperationalMode != modeCameraPath)
 	{
 		// creating output filename if it's not specified
 		if (cliData.outputText == "")
@@ -498,6 +535,19 @@ void cCommandLineInterface::ProcessCLI() const
 		{
 			gMainInterface->headless = new cHeadless(gMainInterface);
 			gMainInterface->headless->RenderVoxel(cliData.voxelFormat);
+			break;
+		}
+		case modeDistance:
+		{
+			gMainInterface->headless = new cHeadless(gMainInterface);
+			gMainInterface->headless->ProcessDistancePoints(
+				cliData.distancePointsText, cliData.distanceOutputText, cliData.distanceMode);
+			break;
+		}
+		case modeCameraPath:
+		{
+			gMainInterface->headless = new cHeadless(gMainInterface);
+			gMainInterface->headless->ProcessCameraPathExport(cliData.cameraPathOutputText);
 			break;
 		}
 		case modeBootOnly:
@@ -554,6 +604,28 @@ void cCommandLineInterface::printExampleHelpAndExit()
 		"Renders the voxel volume in the bounding box of [x(-1 - 1); y(-1 - 1); z(-1 - 1)] "
 		"with a resolution of 200x200x200 in the ply format "
 		"and saves as working folder/slices/output.ply.")
+			<< "\n\n";
+
+	out << cHeadless::colorize(QObject::tr("Distance points export"), cHeadless::ansiBlue) << "\n";
+	out << cHeadless::colorize(
+		"mandelbulber2 -n -D points.csv -o results.csv path/to/fractal.fract", cHeadless::ansiYellow)
+			<< "\n";
+	out << QObject::tr(
+		"Computes the estimated distance to the scene surface for every point listed in "
+		"points.csv (columns x;y;z and an optional frame number). Add -K or -F to evaluate "
+		"the points at keyframe or flight animation frames. The ';' separator lets the "
+		"system locale decimal separator work.")
+			<< "\n\n";
+
+	out << cHeadless::colorize(QObject::tr("Camera path export"), cHeadless::ansiBlue) << "\n";
+	out << cHeadless::colorize(
+		"mandelbulber2 -n --export-camera-path camera_path.chan path/to/keyframe_fractal.fract",
+		cHeadless::ansiYellow)
+			<< "\n";
+	out << QObject::tr(
+		"Writes the interpolated camera of every keyframe animation frame to a Nuke .chan file "
+		"(columns: frame x y z yaw pitch roll vfov). Use a .csv file name for CSV with a "
+		"header. Add -s and -e to export only a frame range.")
 			<< "\n\n";
 
 	out << cHeadless::colorize(QObject::tr("Queue render"), cHeadless::ansiBlue) << "\n";
@@ -1249,7 +1321,7 @@ void cCommandLineInterface::handleStartFrame()
 		}
 	}
 
-	if (cliOperationalMode == modeKeyframe)
+	if (cliOperationalMode == modeKeyframe || cliOperationalMode == modeCameraPath)
 	{
 		// keyframes can have different numbers of frames
 		gKeyframes->UpdateLoopAndFramesIndexes(gPar);
@@ -1309,7 +1381,7 @@ void cCommandLineInterface::handleEndFrame()
 		}
 	}
 
-	if (cliOperationalMode == modeKeyframe)
+	if (cliOperationalMode == modeKeyframe || cliOperationalMode == modeCameraPath)
 	{
 		// keyframes can have different numbers of frames
 		gKeyframes->UpdateLoopAndFramesIndexes(gPar);
@@ -1371,6 +1443,115 @@ void cCommandLineInterface::warnAboutOldFrames() const
 			"if they were rendered with other numbers of frames per keyframe.")
 			.arg(folder.path()),
 		cErrorMessage::warningMessage);
+}
+
+// validates the -D option: input file must exist, selects the animation mode from
+// the already-handled -K/-F flags and resolves the output CSV path
+void cCommandLineInterface::handleDistancePoints()
+{
+	const QString filename = cliData.distancePointsText;
+	if (!QFile::exists(filename))
+	{
+		cErrorMessage::showMessage(
+			QObject::tr("Cannot find the points file: %1").arg(filename), cErrorMessage::errorMessage);
+		parser.showHelp(cliErrorDistanceInputFileNotFound);
+	}
+
+	if (cliOperationalMode == modeKeyframe)
+		cliData.distanceMode = enumDistanceMode::keyframeMode;
+	else if (cliOperationalMode == modeFlight)
+		cliData.distanceMode = enumDistanceMode::flightMode;
+	else
+		cliData.distanceMode = enumDistanceMode::stillMode;
+
+	// -o gives the output file, or a folder to place the default-named result in
+	if (cliData.outputText != "")
+	{
+		if (QDir(cliData.outputText).exists())
+		{
+			cliData.distanceOutputText =
+				QDir(cliData.outputText)
+					.filePath(QFileInfo(filename).completeBaseName() + ".distances.csv");
+		}
+		else
+		{
+			// the folder of a new output file has to exist (same convention as images)
+			const QString targetFolder = QFileInfo(cliData.outputText).absolutePath();
+			if (!QDir(targetFolder).exists())
+			{
+				cErrorMessage::showMessage(
+					QObject::tr("Cannot write the results. The folder (%1) does not exist.")
+						.arg(targetFolder),
+					cErrorMessage::errorMessage);
+				parser.showHelp(cliErrorDistanceOutputFolderInvalid);
+			}
+			cliData.distanceOutputText = cliData.outputText;
+		}
+	}
+	else
+	{
+		cliData.distanceOutputText = QFileInfo(filename).absolutePath() + QDir::separator()
+																 + QFileInfo(filename).completeBaseName() + ".distances.csv";
+	}
+
+	WriteLogDouble(
+		"CommandLineInterface::handleDistancePoints(): mode", double(cliData.distanceMode), 3);
+	cliData.nogui = true;
+	systemData.noGui = true;
+	cliOperationalMode = modeDistance;
+}
+
+// validates the --export-camera-path option: the scene must contain keyframes (a flight
+// animation is not supported) and resolves the output file path; -s/-e restrict the range
+// through the keyframe_first/last_to_render parameters
+void cCommandLineInterface::handleCameraPathExport()
+{
+	if (cliOperationalMode == modeFlight)
+	{
+		cErrorMessage::showMessage(
+			QObject::tr(
+				"The camera path can only be exported from a keyframe animation, not from a flight"),
+			cErrorMessage::errorMessage);
+		parser.showHelp(cliErrorCameraPathNoKeyframes);
+	}
+
+	// when -K was given, handleKeyframe() has already verified the keyframes
+	if (cliOperationalMode != modeKeyframe && gKeyframes->GetNumberOfFrames() == 0)
+	{
+		cErrorMessage::showMessage(QObject::tr("There are no keyframes in specified settings file"),
+			cErrorMessage::errorMessage);
+		parser.showHelp(cliErrorCameraPathNoKeyframes);
+	}
+
+	QString target = cliData.exportCameraPathText;
+	const QString defaultName =
+		QFileInfo(systemData.lastSettingsFile).completeBaseName() + "_camera_path.chan";
+	if (QDir(target).exists())
+	{
+		// an existing folder takes the default-named result (same convention as -o for -D)
+		target = QDir(target).filePath(defaultName);
+	}
+	else
+	{
+		// the folder of a new output file has to exist (same convention as images)
+		const QString targetFolder = QFileInfo(target).absolutePath();
+		if (!QDir(targetFolder).exists())
+		{
+			cErrorMessage::showMessage(
+				QObject::tr("Cannot write the camera path. The folder (%1) does not exist.")
+					.arg(targetFolder),
+				cErrorMessage::errorMessage);
+			parser.showHelp(cliErrorCameraPathOutputFolderInvalid);
+		}
+		// no extension: fall back to the Nuke .chan format, like the GUI dialog
+		if (QFileInfo(target).completeSuffix().isEmpty()) target += ".chan";
+	}
+
+	cliData.cameraPathOutputText = target;
+	WriteLogString("CommandLineInterface::handleCameraPathExport(): output", target, 3);
+	cliData.nogui = true;
+	systemData.noGui = true;
+	cliOperationalMode = modeCameraPath;
 }
 
 void cCommandLineInterface::handleVoxel()

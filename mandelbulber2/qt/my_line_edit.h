@@ -70,6 +70,10 @@ private:
 	double valueBeforeSliderDrag;
 	enumSliderPrecision precision;
 
+	// Commits a programmatic value change like a real Enter key press. See the
+	// definition in my_line_edit.cpp for why emitting only returnPressed() is not enough.
+	void commitValue(const QString &text);
+
 protected:
 	void contextMenuEvent(QContextMenuEvent *event) override;
 	void paintEvent(QPaintEvent *event) override;

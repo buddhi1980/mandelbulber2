@@ -182,7 +182,9 @@ static const QSet<QString> s_commonGeneralObjectWidgetNames = {"vect3_position_x
 	"spinboxd3_rotation_z", "vect3_repeat_x", "vect3_repeat_y", "vect3_repeat_z",
 	"materialselector_material_id", "logedit_scale", "groupBox_smooth_de_combine",
 	"checkBox_smooth_de_combine_enable", "label_smooth_de_combine_distance",
-	"spinbox_smooth_de_combine_distance"};
+	"spinbox_smooth_de_combine_distance", "label_smooth_de_combine_type",
+	"comboBox_smooth_de_combine_type", "label_smooth_de_combine_weight",
+	"spinbox_smooth_de_combine_weight"};
 
 // Minimal clickable QLabel used for the light color swatch in the tree's material column.
 // Deliberately plain (no Q_OBJECT) so it can live in the .cpp without moc; the click is
@@ -920,7 +922,18 @@ void cObjectsTreeWidget::UpdateTree(std::shared_ptr<cParameterContainer> paramCo
 		lastSelectedNodeId =
 			selectedBeforeRefresh.first()->data(treeData::nodeId, Qt::UserRole).toInt();
 
+	// QTreeWidget::clear() removes the items but does NOT delete the index
+	// widgets attached with setItemWidget(); they stay as children of the
+	// viewport. UpdateTree() runs on every animation frame (through
+	// SynchronizeInterface), so the stale material thumbnails, type labels and
+	// enable checkboxes used to accumulate frame by frame. The growing widget
+	// count made every interface sync and event delivery slower, which is what
+	// progressively slowed down long UI-mode animations. Delete the orphaned
+	// widgets right after the clear, only at the first viewport level (Qt
+	// deletes their own descendants transitively).
 	ui->treeWidget_objects->clear();
+	qDeleteAll(
+		ui->treeWidget_objects->viewport()->findChildren<QWidget *>(Qt::FindDirectChildrenOnly));
 
 	worldItem = new QTreeWidgetItem();
 	worldItem->setText(treeCol::name, tr("World"));
@@ -1602,12 +1615,7 @@ void cObjectsTreeWidget::slotDeleteObject()
 	lastSelectedNodeId = -1;
 
 	// Clear the editor panel before removing the item to avoid a dangling reference
-	if (currentEditorWidget)
-	{
-		editorLayout->removeWidget(currentEditorWidget);
-		delete currentEditorWidget;
-		currentEditorWidget = nullptr;
-	}
+	discardEditorWidget();
 
 	// Re-parent children to the deleted item's parent so they are not orphaned
 	QTreeWidgetItem *parent = item->parent();
@@ -1901,7 +1909,8 @@ int cObjectsTreeWidget::DuplicateNodesInParams(const QList<sDuplicateNodeInfo> &
 		// Copy all node parameters
 		QStringList nodeParams = {"position", "rotation", "repeat", "scale", "material", "enabled",
 			"detail_level_multiplier", "julia_mode", "julia_c", "fractal_constant_factor",
-			"initial_waxis", "smooth_de_combine_enable", "smooth_de_combine_distance", "formula_maxiter",
+			"initial_waxis", "smooth_de_combine_enable", "smooth_de_combine_distance",
+			"smooth_de_combine_type", "smooth_de_combine_weight", "formula_maxiter",
 			"formula_stop_iteration"};
 
 		for (const QString &paramName : nodeParams)
@@ -2525,9 +2534,7 @@ void cObjectsTreeWidget::slotItemSelectionChanged()
 	if (currentEditorWidget)
 	{
 		SynchronizeEditorWidget(currentEditorWidget, qInterface::read);
-		editorLayout->removeWidget(currentEditorWidget);
-		delete currentEditorWidget;
-		currentEditorWidget = nullptr;
+		discardEditorWidget();
 	}
 
 	QList<QTreeWidgetItem *> selected = ui->treeWidget_objects->selectedItems();
@@ -2542,6 +2549,12 @@ void cObjectsTreeWidget::slotItemSelectionChanged()
 	enumNodeType type = enumNodeType(item->data(treeData::nodeType, Qt::UserRole).toInt());
 	int objectId = item->data(treeData::objectId, Qt::UserRole).toInt();
 	int nodeId = item->data(treeData::nodeId, Qt::UserRole).toInt();
+
+	// Remember which node the editor we are about to build is bound to; SynchronizeInterface()
+	// uses this to detect a stale editor after a scene was loaded/reset.
+	currentEditorNodeId = nodeId;
+	currentEditorNodeType = int(type);
+	currentEditorObjectId = objectId;
 
 	// Wrapper widget so the whole editor area can be removed/replaced as a single unit
 	QWidget *editorContainer = new QWidget();
@@ -2689,30 +2702,72 @@ void cObjectsTreeWidget::SynchronizeEditorWidget(QWidget *widget, qInterface::en
 	}
 }
 
+// Destroys the currently open editor panel without pushing its values into the parameter
+// containers, and clears the sync targets so they never reference deleted widgets.
+void cObjectsTreeWidget::discardEditorWidget()
+{
+	if (currentEditorWidget)
+	{
+		editorLayout->removeWidget(currentEditorWidget);
+		delete currentEditorWidget;
+		currentEditorWidget = nullptr;
+	}
+	editorSyncTargets.clear();
+	currentEditorNodeId = -1;
+	currentEditorNodeType = -1;
+	currentEditorObjectId = -1;
+}
+
+// True when the open editor is still bound to a node that exists in the tree with the same
+// type and object id. After loading a different scene (File -> New, settings load) the old
+// editor may reference node_XXXX_/primitive_* parameters which the load removed; syncing it
+// then would Get/Set every missing parameter and flood the log with warnings.
+bool cObjectsTreeWidget::editorMatchesCurrentTree() const
+{
+	if (currentEditorNodeId <= 0) return false;
+	for (QTreeWidgetItem *item : collectAllTreeItems())
+	{
+		if (item->data(treeData::nodeId, Qt::UserRole).toInt() == currentEditorNodeId)
+		{
+			return item->data(treeData::nodeType, Qt::UserRole).toInt() == currentEditorNodeType
+						 && item->data(treeData::objectId, Qt::UserRole).toInt() == currentEditorObjectId;
+		}
+	}
+	return false;
+}
+
 void cObjectsTreeWidget::SynchronizeInterface(std::shared_ptr<cParameterContainer> paramContainer,
 	std::shared_ptr<cFractalContainer> fractalContainer, qInterface::enumReadWrite mode)
 {
-	if (!treeSyncBlocked)
-	{
-		SynchronizeEditorWidget(currentEditorWidget, mode);
-	}
-
 	if (mode == qInterface::write && !treeSyncBlocked)
 	{
+		// The parameter containers are now the source of truth (a scene was loaded or reset).
+		// Rebuild the tree first so the open editor can be validated against the new data
+		// before it is synchronized.
 		// Block itemSelectionChanged to prevent the editor from being destroyed and
 		// recreated during tree reconstruction, which causes blinking and focus loss.
 		ui->treeWidget_objects->blockSignals(true);
 		UpdateTree(paramContainer, fractalContainer);
 		ui->treeWidget_objects->blockSignals(false);
 
+		// An editor whose node disappeared (or changed type/object id) is stale - drop it
+		// instead of writing the previous scene's parameter names into the new container.
+		if (currentEditorWidget && !editorMatchesCurrentTree()) discardEditorWidget();
+
 		// Re-populate the existing editor widgets with the updated parameter values
 		// instead of rebuilding the whole editor from scratch.
 		SynchronizeEditorWidget(currentEditorWidget, qInterface::write);
+		return;
 	}
-	else
+
+	// Read mode (and blocked write mode): the tree keeps its current shape.
+	if (!treeSyncBlocked)
 	{
-		StoreTreeToParams(paramContainer, fractalContainer);
+		// Defensive: never sync an editor bound to a node that is gone from the tree.
+		if (currentEditorWidget && !editorMatchesCurrentTree()) discardEditorWidget();
+		SynchronizeEditorWidget(currentEditorWidget, mode);
 	}
+	StoreTreeToParams(paramContainer, fractalContainer);
 }
 
 // --- Drag-and-drop slots ---
