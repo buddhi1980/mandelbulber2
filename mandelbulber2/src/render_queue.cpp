@@ -57,6 +57,16 @@
 #include "wait.hpp"
 #include "write_log.hpp"
 
+// Takes an entry which can't be rendered from the list, so that the queue goes on with the next
+// one. The file itself is not deleted.
+static void SkipQueueItem(const cQueue::structQueueItem &queueItem, const QString &message)
+{
+	gErrorMessage->showMessageFromOtherThread(
+		message.arg(queueItem.filename) + "\n" + QObject::tr("It is removed from the queue."),
+		cErrorMessage::errorMessage);
+	gQueue->RemoveFromList(queueItem);
+}
+
 cRenderQueue::cRenderQueue(std::shared_ptr<cImage> _image, RenderedImage *widget) : QObject()
 {
 	image = _image;
@@ -146,8 +156,12 @@ void cRenderQueue::slotRenderQueue()
 		{
 			*queuePar = *gPar;
 			cSettings parSettings(cSettings::formatFullText);
-			parSettings.LoadFromFile(queueItem.filename);
-			parSettings.Decode(queuePar, queueParFractal, queueAnimFrames, queueKeyframes);
+			if (!parSettings.LoadFromFile(queueItem.filename)
+					|| !parSettings.Decode(queuePar, queueParFractal, queueAnimFrames, queueKeyframes))
+			{
+				SkipQueueItem(queueItem, QObject::tr("Cannot load the settings file %1"));
+				continue;
+			}
 
 			queuePar->Set("image_preview_scale", 0);
 			queuePar->Set("limit_CPU_cores", systemData.numberOfThreads);
@@ -173,8 +187,7 @@ void cRenderQueue::slotRenderQueue()
 		}
 		else
 		{
-			cErrorMessage::showMessage("Cannot load file!\n", cErrorMessage::errorMessage);
-			qCritical() << "\nSetting file " << queueItem.filename << " not found\n";
+			SkipQueueItem(queueItem, QObject::tr("Settings file %1 not found"));
 		}
 	}
 
