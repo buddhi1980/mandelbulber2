@@ -32,25 +32,25 @@ REAL4 HilbertFilamentIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 	int order = min(max(fractal->transformCommon.int3, 1), 7);
 	int last = (1 << order) - 1;	 // highest coordinate of the grid
 	int points = 1 << (3 * order); // number of the points
-	REAL step = 2.0f / last;			 // grid step, the curve fills the cube from -1 to 1
-	REAL radius = min(max(fractal->transformCommon.offset02, 0.0f), 0.45f); // in grid steps
-	REAL bend = min(max(fractal->transformCommon.offsetA05, 0.0f), 0.5f);		// in grid steps
+	REAL step = REALC(2.0) / last;			 // grid step, the curve fills the cube from -1 to 1
+	REAL radius = min(max(fractal->transformCommon.offset02, REALC(0.0)), REALC(0.45)); // in grid steps
+	REAL bend = min(max(fractal->transformCommon.offsetA05, REALC(0.0)), REALC(0.5));		// in grid steps
 
 	// far from the cube: distance to the cube
-	REAL dx = max(fabs(z.x) - 1.0f, 0.0f);
-	REAL dy = max(fabs(z.y) - 1.0f, 0.0f);
-	REAL dz = max(fabs(z.z) - 1.0f, 0.0f);
+	REAL dx = max(fabs(z.x) - REALC(1.0), REALC(0.0));
+	REAL dy = max(fabs(z.y) - REALC(1.0), REALC(0.0));
+	REAL dz = max(fabs(z.z) - REALC(1.0), REALC(0.0));
 	REAL outside = native_sqrt(dx * dx + dy * dy + dz * dz) / step;
 	REAL best = outside;
 
-	if (outside < 0.5f)
+	if (outside < REALC(0.5))
 	{
-		best = 0.5f;
+		best = REALC(0.5);
 
 		REAL p[3];
-		p[0] = (z.x + 1.0f) / step;
-		p[1] = (z.y + 1.0f) / step;
-		p[2] = (z.z + 1.0f) / step;
+		p[0] = (z.x + REALC(1.0)) / step;
+		p[1] = (z.y + REALC(1.0)) / step;
+		p[2] = (z.z + REALC(1.0)) / step;
 
 		// nearest point of the grid, and the next one in the other direction
 		int nearest[3];
@@ -59,18 +59,18 @@ REAL4 HilbertFilamentIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 		REAL other[3]; // the same for the next one
 		for (int i = 0; i < 3; i++)
 		{
-			nearest[i] = min(max((int)floor(p[i] + 0.5f), 0), last);
+			nearest[i] = min(max((int)floor(p[i] + REALC(0.5)), 0), last);
 			REAL d = p[i] - nearest[i];
-			side[i] = (d < 0.0f) ? -1 : 1;
+			side[i] = (d < REALC(0.0)) ? -1 : 1;
 			d = fabs(d);
-			same[i] = max(d - 0.5f, 0.0f) * max(d - 0.5f, 0.0f);
-			other[i] = max(0.5f - d, 0.0f) * max(0.5f - d, 0.0f);
+			same[i] = max(d - REALC(0.5), REALC(0.0)) * max(d - REALC(0.5), REALC(0.0));
+			other[i] = max(REALC(0.5) - d, REALC(0.0)) * max(REALC(0.5) - d, REALC(0.0));
 		}
 
 		for (int corner = 0; corner < 8; corner++)
 		{
 			int g[3];
-			REAL dist = 0.0f;
+			REAL dist = REALC(0.0);
 			bool valid = true;
 			for (int i = 0; i < 3; i++)
 			{
@@ -172,9 +172,9 @@ REAL4 HilbertFilamentIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 			}
 
 			// position in the plane of the turn: u along the previous edge, v along the next one
-			REAL u = 0.0f;
-			REAL v = 0.0f;
-			REAL square = 0.0f;
+			REAL u = REALC(0.0);
+			REAL v = REALC(0.0);
+			REAL square = REALC(0.0);
 			for (int i = 0; i < 3; i++)
 			{
 				REAL d = p[i] - g[i];
@@ -182,22 +182,22 @@ REAL4 HilbertFilamentIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 				v += d * after[i];
 				square += d * d;
 			}
-			REAL height = max(square - u * u - v * v, 0.0f); // squared distance to the plane
+			REAL height = max(square - u * u - v * v, REALC(0.0)); // squared distance to the plane
 
 			// a quarter of a circle with the radius bend, and a straight line on both sides
 			REAL cu = u - bend;
 			REAL cv = v - bend;
 			REAL halfArc = bend * M_PI_4_F;
-			REAL position = 0.0f; // along the curve, 0 at the middle of the turn
-			if (cu <= 0.0f && cv <= 0.0f)
+			REAL position = REALC(0.0); // along the curve, 0 at the middle of the turn
+			if (cu <= REALC(0.0) && cv <= REALC(0.0))
 			{
 				REAL ring = native_sqrt(cu * cu + cv * cv) - bend;
 				dist = ring * ring;
-				if (bend > 0.0f && cu + cv < 0.0f) position = (atan2(-cu, -cv) - M_PI_4_F) * bend;
+				if (bend > REALC(0.0) && cu + cv < REALC(0.0)) position = (atan2(-cu, -cv) - M_PI_4_F) * bend;
 			}
 			else
 			{
-				REAL along = min(max(u, v), 0.5f);
+				REAL along = min(max(u, v), REALC(0.5));
 				REAL du = max(u, v) - along;
 				REAL dv = min(u, v);
 				dist = du * du + dv * dv;
@@ -208,10 +208,10 @@ REAL4 HilbertFilamentIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 			if (dist < best)
 			{
 				best = dist;
-				position = (index + 0.5f + 0.5f * position / (halfArc + 0.5f - bend)) / points;
+				position = (index + REALC(0.5) + REALC(0.5) * position / (halfArc + REALC(0.5) - bend)) / points;
 				// 25.6f is the length of the palette
 				position = position * fractal->transformCommon.scale1 + fractal->transformCommon.offset0;
-				aux->color = 25.6f * (position - floor(position));
+				aux->color = REALC(25.6) * (position - floor(position));
 			}
 		}
 	}
@@ -219,6 +219,6 @@ REAL4 HilbertFilamentIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 	aux->dist = (best - radius) * step / aux->DE;
 
 	// a large z ends the iteration, so that the shape is calculated only once
-	z = (REAL4){1e10f, 0.0f, 0.0f, 0.0f};
+	z = (REAL4){REALC(1e10), REALC(0.0), REALC(0.0), REALC(0.0)};
 	return z;
 }

@@ -38,7 +38,7 @@ REAL4 TiltedHopfCubicIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 		z.y = z.y * tiltCos;
 	}
 
-	REAL n = 2.0f * floor(0.5f * fractal->transformCommon.int3) + 1.0f; // odd number
+	REAL n = REALC(2.0) * floor(REALC(0.5) * fractal->transformCommon.int3) + REALC(1.0); // odd number
 	REAL lengthA = native_sqrt(z.x * z.x + z.y * z.y);
 	REAL lengthB = native_sqrt(z.z * z.z + z.w * z.w);
 	REAL r = native_sqrt(lengthA * lengthA + lengthB * lengthB);
@@ -47,16 +47,16 @@ REAL4 TiltedHopfCubicIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 	REAL sinN = native_sin(n * t);
 	REAL angleA = n * atan2(z.y, z.x);
 	REAL angleB = n * atan2(z.w, z.z);
-	REAL rPower = (r > 1.0e-15f) ? pow(r, n - 1.0f) : 0.0f;
+	REAL rPower = (r > REALC(1.0e-15)) ? pow(r, n - REALC(1.0)) : REALC(0.0);
 
 	// Exact stretch of the step: n along r and t, and n * |new length| / |old length| along the
 	// two angles. For odd n the quotient is never larger than n.
-	REAL stretch = 1.0f;
-	if (lengthA > 1.0e-6f * r)
+	REAL stretch = REALC(1.0);
+	if (lengthA > REALC(1.0e-6) * r)
 		stretch = max(stretch, fabs(cosN) * r / lengthA);
 	else
 		stretch = n;
-	if (lengthB > 1.0e-6f * r)
+	if (lengthB > REALC(1.0e-6) * r)
 		stretch = max(stretch, fabs(sinN) * r / lengthB);
 	else
 		stretch = n;
@@ -64,8 +64,8 @@ REAL4 TiltedHopfCubicIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 
 	// Far away from the shape 0.5f * r * log(r) / DE is larger than the real distance. The first
 	// iteration makes DE larger there, like the limit for 2D Julia sets (Koebe 1/4 theorem).
-	if (aux->i == 0 && r > 1.5f) aux->DE *= max(1.0f, log(r) / (1.0f - 1.0f / (r * r)));
-	aux->DE = aux->DE * rPower * n * stretch + 1.0f;
+	if (aux->i == 0 && r > REALC(1.5)) aux->DE *= max(REALC(1.0), log(r) / (REALC(1.0) - REALC(1.0) / (r * r)));
+	aux->DE = aux->DE * rPower * n * stretch + REALC(1.0);
 	rPower *= r;
 	z.x = rPower * cosN * native_cos(angleA);
 	z.y = rPower * cosN * native_sin(angleA);

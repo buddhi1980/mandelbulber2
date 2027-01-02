@@ -36,17 +36,17 @@ REAL4 BicomplexNewtonIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 {
 	REAL r = native_sqrt(z.x * z.x + z.y * z.y + z.z * z.z);
 	REAL dist = r - fractal->transformCommon.offset105;
-	REAL col = 0.0f;
+	REAL col = REALC(0.0);
 
-	if (dist < 0.1f)
+	if (dist < REALC(0.1))
 	{
 		REAL cut = fractal->transformCommon.scale025;
 		int rootA = abs(fractal->transformCommon.intA) % 3;
 		int rootB = abs(fractal->transformCommon.int1) % 3;
 		REAL rootsY[3];
-		rootsY[0] = 0.0f;
-		rootsY[1] = 0.8660254038f;
-		rootsY[2] = -0.8660254038f;
+		rootsY[0] = REALC(0.0);
+		rootsY[1] = REALC(0.8660254038);
+		rootsY[2] = -REALC(0.8660254038);
 
 		for (int channel = 0; channel < 2; channel++)
 		{
@@ -54,24 +54,24 @@ REAL4 BicomplexNewtonIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 			REAL y = (channel == 0) ? z.y + z.z : z.y - z.z;
 			int selected = (channel == 0) ? rootA : rootB;
 
-			REAL derivative = 1.0f;
+			REAL derivative = REALC(1.0);
 			int last[3]; // number of iterations until the point stays on the side of the root
 			last[0] = 0;
 			last[1] = 0;
 			last[2] = 0;
 			int found = -1;
-			REAL e = 1.0f;
+			REAL e = REALC(1.0);
 			int n;
 			for (n = 0; n < 100; n++)
 			{
 				for (int k = 0; k < 3; k++)
 				{
-					REAL rootX = (k == 0) ? 1.0f : -0.5f;
-					if (x * rootX + y * rootsY[k] <= 0.0f) last[k] = n + 1;
+					REAL rootX = (k == 0) ? REALC(1.0) : -REALC(0.5);
+					if (x * rootX + y * rootsY[k] <= REALC(0.0)) last[k] = n + 1;
 					REAL ex = x - rootX;
 					REAL ey = y - rootsY[k];
 					REAL e2 = ex * ex + ey * ey;
-					if (e2 < 1.0e-4f)
+					if (e2 < REALC(1.0e-4))
 					{
 						found = k;
 						e = native_sqrt(e2);
@@ -80,37 +80,37 @@ REAL4 BicomplexNewtonIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 				if (found >= 0) break;
 
 				REAL r2 = x * x + y * y;
-				if (r2 < 1.0e-12f || derivative > 1.0e12f) break;
+				if (r2 < REALC(1.0e-12) || derivative > REALC(1.0e12)) break;
 				// 1 / u^2 and 1 / u^3
 				REAL ix = (x * x - y * y) / (r2 * r2);
-				REAL iy = -2.0f * x * y / (r2 * r2);
+				REAL iy = -REALC(2.0) * x * y / (r2 * r2);
 				REAL cx = (ix * x + iy * y) / r2;
 				REAL cy = (iy * x - ix * y) / r2;
-				derivative *= 0.6666666667f * native_sqrt((1.0f - cx) * (1.0f - cx) + cy * cy);
-				x = 0.6666666667f * x + 0.3333333333f * ix;
-				y = 0.6666666667f * y + 0.3333333333f * iy;
+				derivative *= REALC(0.6666666667) * native_sqrt((REALC(1.0) - cx) * (REALC(1.0) - cx) + cy * cy);
+				x = REALC(0.6666666667) * x + REALC(0.3333333333) * ix;
+				y = REALC(0.6666666667) * y + REALC(0.3333333333) * iy;
 			}
 
-			REAL d = 0.0f;
+			REAL d = REALC(0.0);
 			if (found >= 0 && found != selected)
 			{
 				// Koebe: (1 - |f|^2) / (4 * |f'|) with the conformal map f
-				REAL power = pow(0.5f, 1.0f * (n - last[found]));
-				REAL logF = power * log(max(e, 1.0e-10f));
+				REAL power = pow(REALC(0.5), REALC(1.0) * (n - last[found]));
+				REAL logF = power * log(max(e, REALC(1.0e-10)));
 				REAL f = exp(logF);
-				REAL df = power * derivative * exp(logF - log(max(e, 1.0e-10f)));
-				if (logF > -0.01f)
-					d = -0.5f * logF / df;
+				REAL df = power * derivative * exp(logF - log(max(e, REALC(1.0e-10))));
+				if (logF > -REALC(0.01))
+					d = -REALC(0.5) * logF / df;
 				else
-					d = 0.25f * (1.0f - f * f) / df;
-				d *= 0.69f; // 1 / native_sqrt(2) and 2 % for the end of the iteration
+					d = REALC(0.25) * (REALC(1.0) - f * f) / df;
+				d *= REALC(0.69); // 1 / native_sqrt(2) and 2 % for the end of the iteration
 			}
 			if (d > dist)
 			{
 				dist = d;
-				col = 4.0f * (channel + 1);
+				col = REALC(4.0) * (channel + 1);
 			}
-			col += 0.05f * n;
+			col += REALC(0.05) * n;
 		}
 	}
 
@@ -118,8 +118,8 @@ REAL4 BicomplexNewtonIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 	aux->color = col;
 
 	// one evaluation is enough: the point is moved behind the bailout radius
-	z.x = 1000.0f;
-	z.y = 0.0f;
-	z.z = 0.0f;
+	z.x = REALC(1000.0);
+	z.y = REALC(0.0);
+	z.z = REALC(0.0);
 	return z;
 }

@@ -15,14 +15,14 @@
 
 REAL4 MengerMiddleModIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
-	REAL4 Col = (REAL4){0.0f, 0.0f, 0.0f, 0.0f};
-	REAL t = 0.0f;
+	REAL4 Col = (REAL4){REALC(0.0), REALC(0.0), REALC(0.0), REALC(0.0)};
+	REAL t = REALC(0.0);
 	// sphere inversion
 	if (fractal->transformCommon.sphereInversionEnabledFalse
 			&& aux->i >= fractal->transformCommon.startIterationsD
 			&& aux->i < fractal->transformCommon.stopIterationsD1)
 	{
-		REAL rr = 1.0f;
+		REAL rr = REALC(1.0);
 		z += fractal->transformCommon.offset000;
 		rr = dot(z, z);
 		z *= fractal->transformCommon.maxR2d1 / rr;
@@ -40,21 +40,21 @@ REAL4 MengerMiddleModIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 		t = z.y;
 		z.y = z.x;
 		z.x = t;
-		Col.x = 1.0f;
+		Col.x = REALC(1.0);
 	}
 	if (z.x < z.z)
 	{
 		t = z.z;
 		z.z = z.x;
 		z.x = t;
-		Col.y = 1.0f;
+		Col.y = REALC(1.0);
 	}
 	if (z.y < z.z)
 	{
 		t = z.z;
 		z.z = z.y;
 		z.y = t;
-		Col.z = 1.0f;
+		Col.z = REALC(1.0);
 	}
 
 	if (fractal->mandelbox.mainRotationEnabled && aux->i >= fractal->transformCommon.startIterationsC
@@ -89,8 +89,8 @@ REAL4 MengerMiddleModIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 			&& aux->i >= fractal->transformCommon.startIterations
 			&& aux->i < fractal->transformCommon.stopIterations)
 	{ // fabsBoxFold
-		REAL4 tempA = (REAL4){0.0f, 0.0f, 0.0f, 0.0f};
-		REAL4 tempB = (REAL4){0.0f, 0.0f, 0.0f, 0.0f};
+		REAL4 tempA = (REAL4){REALC(0.0), REALC(0.0), REALC(0.0), REALC(0.0)};
+		REAL4 tempB = (REAL4){REALC(0.0), REALC(0.0), REALC(0.0), REALC(0.0)};
 
 		if (fractal->transformCommon.functionEnabledx)
 			tempA.x = fabs(z.x + fractal->transformCommon.additionConstant111.x);
@@ -118,7 +118,7 @@ REAL4 MengerMiddleModIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 		}
 	}
 	// menger scale
-	REAL useScale = 1.0f;
+	REAL useScale = REALC(1.0);
 	if (aux->i >= fractal->transformCommon.startIterationsS
 			&& aux->i < fractal->transformCommon.stopIterationsS)
 	{
@@ -127,7 +127,7 @@ REAL4 MengerMiddleModIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 		z *= useScale;
 
 		if (!fractal->analyticDE.enabledFalse)
-			aux->DE = aux->DE * fabs(useScale) + 1.0f;
+			aux->DE = aux->DE * fabs(useScale) + REALC(1.0);
 		else // testing for log
 			aux->DE = aux->DE * fabs(useScale) * fractal->analyticDE.scale1 + fractal->analyticDE.offset1;
 
@@ -146,19 +146,19 @@ REAL4 MengerMiddleModIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 	}
 
 	// menger offsets
-	z.x -= 2.0f * fractal->transformCommon.constantMultiplier111.x;
-	z.y -= 2.0f * fractal->transformCommon.constantMultiplier111.y;
+	z.x -= REALC(2.0) * fractal->transformCommon.constantMultiplier111.x;
+	z.y -= REALC(2.0) * fractal->transformCommon.constantMultiplier111.y;
 	if (fractal->transformCommon.functionEnabled)
 	{
-		if (z.z > 1.0f)
+		if (z.z > REALC(1.0))
 		{
-			z.z -= 2.0f * fractal->transformCommon.constantMultiplier111.z;
-			Col.w = 1.0f;
+			z.z -= REALC(2.0) * fractal->transformCommon.constantMultiplier111.z;
+			Col.w = REALC(1.0);
 		}
 	}
 	else
 	{
-		z.z -= 2.0f * fractal->transformCommon.constantMultiplier111.z;
+		z.z -= REALC(2.0) * fractal->transformCommon.constantMultiplier111.z;
 	}
 
 	if (fractal->transformCommon.addCpixelEnabledFalse) // addCpixel options

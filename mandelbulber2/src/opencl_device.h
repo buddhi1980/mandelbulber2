@@ -74,7 +74,14 @@ public:
 		QString deviceName;
 		QString deviceVersion;
 		QString driverVersion;
+		QString extensions;
 		QByteArray hash;
+
+		bool IsDoublePrecisionSupported() const
+		{
+			return extensions.contains("cl_khr_fp64", Qt::CaseInsensitive)
+							|| extensions.contains("cl_amd_fp64", Qt::CaseInsensitive);
+		}
 	};
 
 protected:

@@ -31,35 +31,35 @@
 
 REAL4 CapsuleReliefIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
-	REAL halfLength = max(fractal->transformCommon.minR2p25, 0.0f);
-	REAL strength = 0.25f * max(fractal->transformCommon.scale1, 0.0f);
-	REAL detail = max(fractal->transformCommon.scale025, 0.0f);
+	REAL halfLength = max(fractal->transformCommon.minR2p25, REALC(0.0));
+	REAL strength = REALC(0.25) * max(fractal->transformCommon.scale1, REALC(0.0));
+	REAL detail = max(fractal->transformCommon.scale025, REALC(0.0));
 	int levels = min(max(fractal->transformCommon.int3, 1), 8);
 
 	// distance to the capsule without relief, which is always inside of the shape
-	REAL dx = max(fabs(z.x) - halfLength, 0.0f);
-	REAL plain = native_sqrt(dx * dx + z.y * z.y + z.z * z.z) - 1.0f;
+	REAL dx = max(fabs(z.x) - halfLength, REALC(0.0));
+	REAL plain = native_sqrt(dx * dx + z.y * z.y + z.z * z.z) - REALC(1.0);
 
 	// limits of the height and of its slope, from the smallest detail to the largest
-	REAL top = log(1.0f + halfLength); // logarithm of the largest radius
+	REAL top = log(REALC(1.0) + halfLength); // logarithm of the largest radius
 	REAL slope = halfLength;
 	for (int n = 1; n < levels - 1; n++)
 	{
-		slope = halfLength + 4.0f * detail * slope;
-		top = log(1.0f + halfLength + detail * top);
+		slope = halfLength + REALC(4.0) * detail * slope;
+		top = log(REALC(1.0) + halfLength + detail * top);
 	}
-	REAL height = 0.0f;
+	REAL height = REALC(0.0);
 	if (levels > 1)
 	{
 		height = strength * top;
-		slope = halfLength + 4.0f * strength * slope;
-		if (!fractal->transformCommon.functionEnabledFalse) slope += 1.5f * height;
+		slope = halfLength + REALC(4.0) * strength * slope;
+		if (!fractal->transformCommon.functionEnabledFalse) slope += REALC(1.5) * height;
 	}
 
 	REAL dist = plain - height;
-	REAL color = 0.0f;
+	REAL color = REALC(0.0);
 
-	if (plain > 0.0f && dist < 0.3f)
+	if (plain > REALC(0.0) && dist < REALC(0.3))
 	{
 		REAL r = length(z);
 		REAL ux = z.x / r;
@@ -67,11 +67,11 @@ REAL4 CapsuleReliefIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAux
 		REAL uz = z.z / r;
 
 		// relief only on the side with positive y
-		REAL mask = 1.0f;
+		REAL mask = REALC(1.0);
 		if (!fractal->transformCommon.functionEnabledFalse)
 		{
-			mask = max(uy, 0.0f);
-			mask = mask * mask * (3.0f - 2.0f * mask);
+			mask = max(uy, REALC(0.0));
+			mask = mask * mask * (REALC(3.0) - REALC(2.0) * mask);
 		}
 
 		REAL angle = fractal->transformCommon.angle0 * M_PI_180_F;
@@ -85,15 +85,15 @@ REAL4 CapsuleReliefIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAux
 			for (int k = 0; k < 2; k++)
 			{
 				REAL real = ux * ux - uy * uy - uz * uz;
-				uy = 2.0f * ux * uy;
-				uz = 2.0f * ux * uz;
+				uy = REALC(2.0) * ux * uy;
+				uz = REALC(2.0) * ux * uz;
 				ux = real;
 			}
 			REAL temp = ux;
 			ux = uy;
 			uy = cosA * uz - sinA * temp;
 			uz = sinA * uz + cosA * temp;
-			REAL norm = 1.0f / native_sqrt(ux * ux + uy * uy + uz * uz);
+			REAL norm = REALC(1.0) / native_sqrt(ux * ux + uy * uy + uz * uz);
 			ux *= norm;
 			uy *= norm;
 			uz *= norm;
@@ -101,28 +101,28 @@ REAL4 CapsuleReliefIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAux
 		}
 
 		// from the smallest detail to the largest: a capsule with a radius from the level before
-		REAL surface = 1.0f;
+		REAL surface = REALC(1.0);
 		for (int n = levels - 1; n >= 0; n--)
 		{
-			REAL size = 1.0f;
+			REAL size = REALC(1.0);
 			if (n > 0)
 				size += detail * log(surface);
 			else
 				size += strength * mask * log(surface);
 			REAL t = axis[n];
-			REAL side = native_sqrt(max(1.0f - t * t, 0.0f));
+			REAL side = native_sqrt(max(REALC(1.0) - t * t, REALC(0.0)));
 			if (size * t <= halfLength * side)
 				surface = size / side;
 			else
 				surface = halfLength * t
-									+ native_sqrt(max(size * size - halfLength * halfLength * side * side, 0.0f));
-			if (n == 0 && height > 0.0f) color = 10.0f * (size - 1.0f) / height;
+									+ native_sqrt(max(size * size - halfLength * halfLength * side * side, REALC(0.0)));
+			if (n == 0 && height > REALC(0.0)) color = REALC(10.0) * (size - REALC(1.0)) / height;
 		}
 		// Near the surface only the scaled gap is used: the distance to the capsule around everything
 		// isn't scaled, so it would show as flat spots on the highest ridges.
-		dist = max(dist - 0.1f, (r - surface) / native_sqrt(1.0f + slope * slope));
+		dist = max(dist - REALC(0.1), (r - surface) / native_sqrt(REALC(1.0) + slope * slope));
 	}
-	dist = max(dist, 0.0f);
+	dist = max(dist, REALC(0.0));
 
 	// a preceding transform can have changed the scale
 	dist /= aux->DE;
@@ -133,6 +133,6 @@ REAL4 CapsuleReliefIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAux
 	}
 
 	// The shape is complete after one iteration, so leave the loop.
-	z.x = 1e16f;
+	z.x = REALC(1e16);
 	return z;
 }

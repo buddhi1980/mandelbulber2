@@ -37,17 +37,17 @@
 
 typedef struct
 {
-	float4 z;
-	float iters;
-	float distance;
-	float colorIndex;
-	float orbitTrapR;
+	REAL4 z;
+	REAL iters;
+	REAL distance;
+	REAL colorIndex;
+	REAL orbitTrapR;
 	int objectId;
 	int sequenceIndex;
 	bool maxiter;
-	float3 transformedPoint;
+	REAL3 transformedPoint;
 	bool hasTransformedPoint;
-	float detailLevelMultiplier;
+	REAL detailLevelMultiplier;
 } formulaOut;
 
 typedef enum
@@ -61,19 +61,19 @@ typedef enum
 	calcModeCubeOrbitTrap = 6
 } enumCalculationModeCl;
 
-float4 DummyIteration(float4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
+REAL4 DummyIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
-	aux->r = -1.0f; // signal for main loop to break;
-	return 0.0f;
+	aux->r = -REALC(1.0); // signal for main loop to break;
+	return REALC(0.0);
 }
 
-formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParams *calcParam,
+formulaOut Fractal(__constant sClInConstants *consts, REAL3 point, sClCalcParams *calcParam,
 	enumCalculationModeCl mode, __global sMaterialCl *material, int forcedFormulaIndex,
-	sRenderData *renderData, int hybridSequenceIndex, float3 pointTransformed,
+	sRenderData *renderData, int hybridSequenceIndex, REAL3 pointTransformed,
 	bool hasTransformedPoint)
 {
 	// begin
-	float dist = 0.0f;
+	REAL dist = REALC(0.0);
 
 	// get hybrid sequence data from renderData
 	int seqIdx = (hybridSequenceIndex >= 0) ? hybridSequenceIndex : 0;
@@ -94,9 +94,9 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 		seqTableLength = 1;
 	}
 
-	float4 point4D = (float4){point.x, point.y, point.z, 0.0f};
+	REAL4 point4D = (REAL4){point.x, point.y, point.z, REALC(0.0)};
 
-	float4 z;
+	REAL4 z;
 	z.x = point.x;
 	z.y = point.y;
 	z.z = point.z;
@@ -108,18 +108,18 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 	if (calcParam->normalCalculationMode && calcParam->iterThreshMode) maxN *= 5;
 	if (mode == calcModeColouring) maxN *= 4;
 
-	float initialWAxisColor = z.w;
+	REAL initialWAxisColor = z.w;
 
-	float4 c = z;
+	REAL4 c = z;
 	int i;
 
 	formulaOut out;
 	out.maxiter = true;
-	out.orbitTrapR = 0.0f;
-	out.colorIndex = 0.0f;
+	out.orbitTrapR = REALC(0.0);
+	out.colorIndex = REALC(0.0);
 
-	float colorMin = 1000.0;
-	float orbitTrapTotal = 0.0f;
+	REAL colorMin = REALC(1000.0);
+	REAL orbitTrapTotal = REALC(0.0);
 
 	// fractalIndex is the local index of the first formula in this sequence
 	// - used only for defaultFractal and initialScale, not updated per iteration
@@ -140,17 +140,17 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 	aux.c = c;
 	aux.const_c = c;
 	aux.old_z = z;
-	aux.pos_neg = 1.0f;
-	aux.r = length(z);
-	aux.DE = 1.0f;
-	aux.DE0 = 0.0;
-	aux.dist = 1000.0f;
-	aux.pseudoKleinianDE = 1.0f;
+	aux.pos_neg = REALC(1.0);
+	aux.r = CalcRadius(z);
+	aux.DE = REALC(1.0);
+	aux.DE0 = REALC(0.0);
+	aux.dist = REALC(1000.0);
+	aux.pseudoKleinianDE = REALC(1.0);
 	aux.actualScale = fractDataArray[fractalIndex].fractalParameters.mandelbox.scale;
-	aux.actualScaleA = 0.0f;
-	aux.color = 1.0f;
-	aux.colorHybrid = 0.0f;
-	aux.temp1000 = 1000.0f;
+	aux.actualScaleA = REALC(0.0);
+	aux.color = REALC(1.0);
+	aux.colorHybrid = REALC(0.0);
+	aux.temp1000 = REALC(1000.0);
 
 	int sequence = 0;
 	int globalSequence = 0;
@@ -160,8 +160,8 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 
 	__global sFractalColoringCl *fractalColoring = (material) ? &material->fractalColoring : NULL;
 
-	float4 lastZ = 0.0f;
-	float4 lastLastZ = 0.0f;
+	REAL4 lastZ = REALC(0.0);
+	REAL4 lastLastZ = REALC(0.0);
 
 #ifdef FAKE_LIGHTS
 	// orbit trap lights initialization
@@ -198,12 +198,12 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 			// old cNineFractals 'none' slot in the sequence table: terminate the orbit
 			// like the DummyIteration fallback (maxiter stays true -> ray marcher
 			// treats the point as a hit, identical to the old CPU and OpenCL behavior)
-			float high = fractDataArray[0].bailout * 10.0f;
+			REAL high = fractDataArray[0].bailout * REALC(10.0);
 			z = high;
-			out.distance = 10.0f;
+			out.distance = REALC(10.0);
 			out.iters = 1;
 			out.z = z;
-			out.colorIndex = 0.0f;
+			out.colorIndex = REALC(0.0);
 			return out;
 		}
 		globalSequence = sequence + seq->formulaBaseIndex;
@@ -221,18 +221,18 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 
 #ifdef BOX_FOLDING
 		z = BoxFolding(z, &consts->params.common.foldings, &aux);
-		aux.r = length(z);
+		aux.r = CalcRadius(z);
 #endif
 
 #ifdef SPHERICAL_FOLDING
 		z = SphericalFolding(z, &consts->params.common.foldings, &aux);
-		aux.r = length(z);
+		aux.r = CalcRadius(z);
 #endif
 
 		// temporary vector for weight function
-		float4 tempZ = z;
-		float tempAuxDE = aux.DE;
-		float tempAuxColor = aux.color;
+		REAL4 tempZ = z;
+		REAL tempAuxDE = aux.DE;
+		REAL tempAuxColor = aux.color;
 
 #ifdef ITERATION_WEIGHT
 		if (fractDataArray[sequence].formulaWeight > 0)
@@ -245,15 +245,15 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 		}
 #endif
 
-		if (aux.r < 0.0f) // if was run DummyIteration
+		if (aux.r < REALC(0.0)) // if was run DummyIteration
 		{
-			float high = fractDataArray[sequence].bailout * 10.0f;
+			REAL high = fractDataArray[sequence].bailout * REALC(10.0);
 			z = high;
-			aux.r = length(z);
-			out.distance = 10.0f;
+			aux.r = CalcRadius(z);
+			out.distance = REALC(10.0);
 			out.iters = 1;
 			out.z = z;
-			out.colorIndex = 0.0f;
+			out.colorIndex = REALC(0.0);
 			return out;
 		}
 
@@ -266,17 +266,17 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 				{
 					if (seq->juliaEnabled)
 					{
-						float4 juliaC =
-							(float4){seq->juliaConstant.x, seq->juliaConstant.y, seq->juliaConstant.z, 0.0f}
-							* (float4){seq->constantMultiplier.x, seq->constantMultiplier.y,
-								seq->constantMultiplier.z, 0.0f};
-						z += (float4){juliaC.y, juliaC.x, juliaC.z, juliaC.w};
+						REAL4 juliaC =
+							(REAL4){seq->juliaConstant.x, seq->juliaConstant.y, seq->juliaConstant.z, REALC(0.0)}
+							* (REAL4){seq->constantMultiplier.x, seq->constantMultiplier.y,
+								seq->constantMultiplier.z, REALC(0.0)};
+						z += (REAL4){juliaC.y, juliaC.x, juliaC.z, juliaC.w};
 					}
 					else
 					{
-						z += (float4){aux.const_c.y, aux.const_c.x, aux.const_c.z, aux.const_c.w}
-								 * (float4){seq->constantMultiplier.x, seq->constantMultiplier.y,
-									 seq->constantMultiplier.z, 0.0f};
+						z += (REAL4){aux.const_c.y, aux.const_c.x, aux.const_c.z, aux.const_c.w}
+								 * (REAL4){seq->constantMultiplier.x, seq->constantMultiplier.y,
+									 seq->constantMultiplier.z, REALC(0.0)};
 					}
 					break;
 				}
@@ -285,15 +285,15 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 				{
 					if (seq->juliaEnabled)
 					{
-						z += (float4){seq->juliaConstant.x, seq->juliaConstant.y, seq->juliaConstant.z, 0.0f}
-								 * (float4){seq->constantMultiplier.x, seq->constantMultiplier.y,
-									 seq->constantMultiplier.z, 0.0f};
+						z += (REAL4){seq->juliaConstant.x, seq->juliaConstant.y, seq->juliaConstant.z, REALC(0.0)}
+								 * (REAL4){seq->constantMultiplier.x, seq->constantMultiplier.y,
+									 seq->constantMultiplier.z, REALC(0.0)};
 					}
 					else
 					{
 						z += aux.const_c
-								 * (float4){seq->constantMultiplier.x, seq->constantMultiplier.y,
-									 seq->constantMultiplier.z, 1.0f};
+								 * (REAL4){seq->constantMultiplier.x, seq->constantMultiplier.y,
+									 seq->constantMultiplier.z, REALC(1.0)};
 					}
 				}
 			}
@@ -302,11 +302,11 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 #ifdef ITERATION_WEIGHT
 		if (seq->isHybrid)
 		{
-			float k = fractDataArray[sequence].formulaWeight;
-			if (k < 1.0f)
+			REAL k = fractDataArray[sequence].formulaWeight;
+			if (k < REALC(1.0))
 			{
 				z = SmoothCVector(tempZ, z, k);
-				float kn = 1.0f - k;
+				REAL kn = REALC(1.0) - k;
 				aux.DE = aux.DE * k + tempAuxDE * kn;
 				aux.color = aux.color * k + tempAuxColor * kn;
 			}
@@ -315,14 +315,16 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 
 		// calculate r
 
-		aux.r = length(z);
+		aux.r = CalcRadius(z);
 
+#ifndef DOUBLE_PRECISION
 		// An orbit without the C constant can shrink to zero. In single precision length() is wrong
 		// below 1e-19, because the squares underflow. Then z / aux.r in the next iteration would be
 		// out of range or 0 / 0, and NaN would spread to the calculated distance (issue #1051).
 		// The new radius isn't too small for formulas which divide by its square. z isn't changed,
 		// because the next formula can enlarge it again.
-		if (aux.r < 1.1e-19f) aux.r = 1e-18f;
+		if (aux.r < REALC(1.1e-19)) aux.r = REALC(1e-18);
+#endif
 
 		// escape conditions
 		if (fractDataArray[sequence].checkForBailout)
@@ -339,9 +341,9 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 				if (fractDataArray[sequence].useAdditionalBailoutCond)
 				{
 					out.maxiter = false;
-					if (length(z - lastZ) / aux.r < 0.1f / fractDataArray[sequence].bailout) break;
+					if (length(z - lastZ) / aux.r < REALC(0.1) / fractDataArray[sequence].bailout) break;
 					// lastLastZ has no value of the orbit before the second iteration
-					if (i > 0 && length(z - lastLastZ) / aux.r < 0.1f / fractDataArray[sequence].bailout)
+					if (i > 0 && length(z - lastLastZ) / aux.r < REALC(0.1) / fractDataArray[sequence].bailout)
 						break;
 				}
 			}
@@ -351,9 +353,9 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 			}
 			else if (mode == calcModeColouring)
 			{
-				float len = 0.0f;
-				float4 colorZ = z;
-				if (!fractalColoring->color4dEnabledFalse) colorZ.w = 0.0f;
+				REAL len = REALC(0.0);
+				REAL4 colorZ = z;
+				if (!fractalColoring->color4dEnabledFalse) colorZ.w = REALC(0.0);
 #ifdef USE_COLORING_MODES
 				switch (fractalColoring->coloringAlgorithm)
 				{
@@ -364,12 +366,12 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 					}
 					case fractalColoringCl_ZDotPoint:
 					{
-						len = fabs(dot((float4){point4D.x, point4D.y, point4D.z, initialWAxisColor}, colorZ));
+						len = fabs(dot((REAL4){point4D.x, point4D.y, point4D.z, initialWAxisColor}, colorZ));
 						break;
 					}
 					case fractalColoringCl_Sphere:
 					{
-						len = fabs(length(colorZ - (float4){point4D.x, point4D.y, point4D.z, initialWAxisColor})
+						len = fabs(length(colorZ - (REAL4){point4D.x, point4D.y, point4D.z, initialWAxisColor})
 											 - fractalColoring->sphereRadius);
 						break;
 					}
@@ -400,19 +402,19 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 						if (len < colorMin) colorMin = len;
 						if (aux.r > fractDataArray[sequence].bailout) break;
 						if (fractDataArray[sequence].useAdditionalBailoutCond
-								&& length(z - lastZ) / aux.r < 1e-15f)
+								&& length(z - lastZ) / aux.r < REALC(1e-15))
 							break;
 					}
 					else // for Mandelbox. Note in Normal Mode (abox_color) colorMin = 0, else has a value
 					{
 						if (fractalColoring->coloringAlgorithm == fractalColoringCl_Standard)
 						{
-							if (aux.r > 1e15f || length(z - lastZ) / aux.r < 1e-15f) break;
+							if (aux.r > REALC(1e15) || length(z - lastZ) / aux.r < REALC(1e-15)) break;
 						}
 						else
 						{
 							if (len < colorMin) colorMin = len; // colorMin for hybrid mode ??
-							if (aux.r > fractDataArray[sequence].bailout || length(z - lastZ) / aux.r < 1e-15f)
+							if (aux.r > fractDataArray[sequence].bailout || length(z - lastZ) / aux.r < REALC(1e-15))
 								break;
 						}
 					}
@@ -422,24 +424,24 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 					if (fractal->formula != 8) // if not mandelbox
 					{
 						if (len < colorMin) colorMin = len;
-						if (aux.r > 1e15f || length(z - lastZ) / aux.r < 1e-15f) break;
+						if (aux.r > REALC(1e15) || length(z - lastZ) / aux.r < REALC(1e-15)) break;
 					}
 					else
 					{
-						if (aux.r > 1e15f || length(z - lastZ) / aux.r < 1e-15f) break;
+						if (aux.r > REALC(1e15) || length(z - lastZ) / aux.r < REALC(1e-15)) break;
 					}
-					// if (aux.r > 1e15f) break; // old
+					// if (aux.r > 1e15) break; // old
 				}
 			}
 #ifdef FAKE_LIGHTS
 			else if (mode == calcModeOrbitTrap)
 			{
-				float distance = (consts->params.common.fakeLightsRelativeCenter)
+				REAL distance = (consts->params.common.fakeLightsRelativeCenter)
 													 ? OrbitTrapShapeDistance(z - aux.const_c, consts)
 													 : OrbitTrapShapeDistance(z, consts);
 
 				if (i >= fakeLightsMinIter && i <= fakeLightsMaxIter)
-					orbitTrapTotal += (1.0f / (distance * distance));
+					orbitTrapTotal += (REALC(1.0) / (distance * distance));
 				if (distance > fractDataArray[sequence].bailout)
 				{
 					out.orbitTrapR = orbitTrapTotal;
@@ -452,20 +454,20 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 			{
 				if (i >= material->textureFractalizeStartIteration)
 				{
-					float size = material->textureFractalizeCubeSize;
-					float3 zz = z.xyz - (hasTransformedPoint ? pointTransformed : point);
+					REAL size = material->textureFractalizeCubeSize;
+					REAL3 zz = z.xyz - (hasTransformedPoint ? pointTransformed : point);
 					if (zz.x > -size && zz.x < size && zz.y > -size && zz.y < size && zz.z > -size
 							&& zz.z < size)
 					{
-						out.colorIndex = (fabs(z.x - size) + fabs(z.y - size) + fabs(z.z - size)) * 100.0f;
+						out.colorIndex = (fabs(z.x - size) + fabs(z.y - size) + fabs(z.z - size)) * REALC(100.0);
 						out.iters = i + 1;
 						out.z = z;
 						return out;
 					}
 				}
-				if (aux.r > material->textureFractalizeCubeSize * 100.0f)
+				if (aux.r > material->textureFractalizeCubeSize * REALC(100.0))
 				{
-					out.colorIndex = 0.0f;
+					out.colorIndex = REALC(0.0);
 					out.iters = i + 1;
 					out.z = z / length(z);
 					return out;
@@ -479,17 +481,17 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 
 	if (mode == calcModeNormal)
 	{
-		if (aux.DE > 0.0)
+		if (aux.DE > REALC(0.0))
 		{
 			if (seq->isHybrid)
 			{
 #ifdef HYBRID_NODES
 				if (seq->DEFunctionType == logarithmicDEFunction)
 				{
-					if (aux.r > 1.0f)
-						dist = 0.5f * aux.r * native_log(aux.r) / fabs(aux.DE);
+					if (aux.r > REALC(1.0))
+						dist = REALC(0.5) * aux.r * native_log(aux.r) / fabs(aux.DE);
 					else
-						dist = 0.0f;
+						dist = REALC(0.0);
 				}
 				else if (seq->DEFunctionType == linearDEFunction)
 				{
@@ -497,7 +499,7 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 				}
 				else if (seq->DEFunctionType == pseudoKleinianDEFunction)
 				{
-					float rxy = length(z.xy);
+					REAL rxy = length(z.xy);
 					dist = max(rxy - aux.pseudoKleinianDE, fabs(rxy * z.z) / aux.r) / fabs(aux.DE);
 				}
 				else if (seq->DEFunctionType == josKleinianDEFunction)
@@ -514,8 +516,8 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 				}
 				else if (seq->DEFunctionType == maxAxisDEFunction)
 				{
-					float4 absZ = fabs(z);
-					float rd = max(absZ.x, max(absZ.y, absZ.z));
+					REAL4 absZ = fabs(z);
+					REAL rd = max(absZ.x, max(absZ.y, absZ.z));
 					dist = rd / fabs(aux.DE);
 				}
 #endif // HYBRID_NODES
@@ -526,10 +528,10 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 				{
 					case clAnalyticFunctionLogarithmic:
 					{
-						if (aux.r > 1.0f)
-							dist = 0.5f * aux.r * native_log(aux.r) / aux.DE;
+						if (aux.r > REALC(1.0))
+							dist = REALC(0.5) * aux.r * native_log(aux.r) / aux.DE;
 						else
-							dist = 0.0f;
+							dist = REALC(0.0);
 						break;
 					}
 					case clAnalyticFunctionLinear:
@@ -539,12 +541,12 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 					}
 					case clAnalyticFunctionIFS:
 					{
-						dist = (aux.r - 2.0) / aux.DE;
+						dist = (aux.r - REALC(2.0)) / aux.DE;
 						break;
 					}
 					case clAnalyticFunctionPseudoKleinian:
 					{
-						float rxy = length(z.xy);
+						REAL rxy = length(z.xy);
 						dist = max(rxy - aux.pseudoKleinianDE, fabs(rxy * z.z) / aux.r) / aux.DE;
 						break;
 					}
@@ -564,12 +566,12 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 					}
 					case clAnalyticFunctionMaxAxis:
 					{
-						float4 absZ = fabs(z);
-						float rd = max(absZ.x, max(absZ.y, absZ.z));
+						REAL4 absZ = fabs(z);
+						REAL rd = max(absZ.x, max(absZ.y, absZ.z));
 						dist = rd / aux.DE;
 						break;
 					}
-					case clAnalyticFunctionNone: dist = -1.0; break;
+					case clAnalyticFunctionNone: dist = -REALC(1.0); break;
 					case clAnalyticFunctionUndefined: dist = aux.r; break;
 				}
 			}
@@ -588,7 +590,7 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 #endif
 	else
 	{
-		dist = 0.0f;
+		dist = REALC(0.0);
 
 		// needed for JosKleinian fractal to calculate spheres in deltaDE mode
 		if (seq->DEFunctionType == josKleinianDEFunction)
@@ -600,7 +602,7 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 	}
 
 	// end
-	if (dist < 0.0f) dist = 0.0f;
+	if (dist < REALC(0.0)) dist = REALC(0.0);
 	out.distance = dist;
 	out.iters = i + 1;
 	out.z = z;

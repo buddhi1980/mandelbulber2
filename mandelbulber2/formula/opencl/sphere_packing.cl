@@ -33,8 +33,8 @@
 
 REAL4 SpherePackingIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
-	REAL size = min(max(fractal->transformCommon.scale1, 0.0f), 1.0f);
-	REAL maxBend = 1.0f / max(fractal->transformCommon.offsetp01, 0.0001f);
+	REAL size = min(max(fractal->transformCommon.scale1, REALC(0.0)), REALC(1.0));
+	REAL maxBend = REALC(1.0) / max(fractal->transformCommon.offsetp01, REALC(0.0001));
 	int depth = min(fractal->transformCommon.int8X, 16);
 
 	// center / radius and 1 / radius of the five spheres around the current gap. The first one is the
@@ -43,31 +43,31 @@ REAL4 SpherePackingIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAux
 	REAL sy[5];
 	REAL sz[5];
 	REAL bend[5];
-	REAL r4 = native_sqrt(6.0f) - 2.0f; // radius of the four equal spheres
-	REAL pos = (1.0f / r4 - 1.0f) * native_sqrt(1.0f / 3.0f);
+	REAL r4 = native_sqrt(REALC(6.0)) - REALC(2.0); // radius of the four equal spheres
+	REAL pos = (REALC(1.0) / r4 - REALC(1.0)) * native_sqrt(REALC(1.0) / REALC(3.0));
 	for (int n = 0; n < 5; n++)
 	{
 		sx[n] = (n == 1 || n == 2) ? pos : -pos;
 		sy[n] = (n == 1 || n == 3) ? pos : -pos;
 		sz[n] = (n == 1 || n == 4) ? pos : -pos;
-		bend[n] = 1.0f / r4;
+		bend[n] = REALC(1.0) / r4;
 	}
-	sx[0] = 0.0f;
-	sy[0] = 0.0f;
-	sz[0] = 0.0f;
-	bend[0] = -1.0f;
+	sx[0] = REALC(0.0);
+	sy[0] = REALC(0.0);
+	sz[0] = REALC(0.0);
+	bend[0] = -REALC(1.0);
 
 	REAL dist =
-		native_sqrt(z.x * z.x + z.y * z.y + z.z * z.z) - 1.0f; // from the sphere around everything
+		native_sqrt(z.x * z.x + z.y * z.y + z.z * z.z) - REALC(1.0); // from the sphere around everything
 	REAL foundRadius = r4;
 	int level = 0;
-	if (dist > 0.1f)
+	if (dist > REALC(0.1))
 	{
 		level = -1;
 	}
 	else
 	{
-		dist = 1.0e10f;
+		dist = REALC(1.0e10);
 		for (int n = 1; n < 5; n++)
 		{
 			REAL x = z.x - sx[n] * r4;
@@ -99,17 +99,17 @@ REAL4 SpherePackingIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAux
 			for (int n = 0; n < 5; n++)
 			{
 				int index = level * 5 + n;
-				gap[index] = 1.0e20f;
+				gap[index] = REALC(1.0e20);
 				if (level >= depth || n == replaced[level]) continue;
 				// the order a, b, a gives the same sphere as b, a, b
 				if (level > 1 && n == replaced[level - 1] && n > replaced[level]) continue;
-				REAL newBend = sumBend - 2.0f * bend[n];
+				REAL newBend = sumBend - REALC(2.0) * bend[n];
 				if (newBend > maxBend) continue;
 
-				REAL radius = 1.0f / newBend;
-				REAL x = z.x - (sumX - 2.0f * sx[n]) * radius;
-				REAL y = z.y - (sumY - 2.0f * sy[n]) * radius;
-				REAL h = z.z - (sumZ - 2.0f * sz[n]) * radius;
+				REAL radius = REALC(1.0) / newBend;
+				REAL x = z.x - (sumX - REALC(2.0) * sx[n]) * radius;
+				REAL y = z.y - (sumY - REALC(2.0) * sy[n]) * radius;
+				REAL h = z.z - (sumZ - REALC(2.0) * sz[n]) * radius;
 				REAL newDist = native_sqrt(x * x + y * y + h * h) - size * radius;
 				if (newDist < dist)
 				{
@@ -118,11 +118,11 @@ REAL4 SpherePackingIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAux
 				}
 
 				// the mirror sphere is the difference of both spheres
-				radius = 1.0f / (newBend - bend[n]);
-				x = z.x - (sumX - 3.0f * sx[n]) * radius;
-				y = z.y - (sumY - 3.0f * sy[n]) * radius;
-				h = z.z - (sumZ - 3.0f * sz[n]) * radius;
-				gap[index] = native_sqrt(x * x + y * y + h * h) - 2.0f * native_sqrt(3.0f) * radius;
+				radius = REALC(1.0) / (newBend - bend[n]);
+				x = z.x - (sumX - REALC(3.0) * sx[n]) * radius;
+				y = z.y - (sumY - REALC(3.0) * sy[n]) * radius;
+				h = z.z - (sumZ - REALC(3.0) * sz[n]) * radius;
+				gap[index] = native_sqrt(x * x + y * y + h * h) - REALC(2.0) * native_sqrt(REALC(3.0)) * radius;
 			}
 		}
 
@@ -140,17 +140,17 @@ REAL4 SpherePackingIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAux
 
 		if (next >= 0)
 		{
-			gap[level * 5 + next] = 1.0e20f;
+			gap[level * 5 + next] = REALC(1.0e20);
 			level++;
 			replaced[level] = next;
 			oldX[level] = sx[next];
 			oldY[level] = sy[next];
 			oldZ[level] = sz[next];
 			oldBend[level] = bend[next];
-			sx[next] = sx[0] + sx[1] + sx[2] + sx[3] + sx[4] - 2.0f * sx[next];
-			sy[next] = sy[0] + sy[1] + sy[2] + sy[3] + sy[4] - 2.0f * sy[next];
-			sz[next] = sz[0] + sz[1] + sz[2] + sz[3] + sz[4] - 2.0f * sz[next];
-			bend[next] = bend[0] + bend[1] + bend[2] + bend[3] + bend[4] - 2.0f * bend[next];
+			sx[next] = sx[0] + sx[1] + sx[2] + sx[3] + sx[4] - REALC(2.0) * sx[next];
+			sy[next] = sy[0] + sy[1] + sy[2] + sy[3] + sy[4] - REALC(2.0) * sy[next];
+			sz[next] = sz[0] + sz[1] + sz[2] + sz[3] + sz[4] - REALC(2.0) * sz[next];
+			bend[next] = bend[0] + bend[1] + bend[2] + bend[3] + bend[4] - REALC(2.0) * bend[next];
 			enter = true;
 		}
 		else
@@ -169,7 +169,7 @@ REAL4 SpherePackingIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAux
 	}
 
 	aux->dist = dist / aux->DE;
-	aux->color = 1.0f + 2.0f * log(r4 / foundRadius); // from the size of the sphere
-	z.x = 1000.0f;																		// the shape is complete after one iteration
+	aux->color = REALC(1.0) + REALC(2.0) * log(r4 / foundRadius); // from the size of the sphere
+	z.x = REALC(1000.0);																		// the shape is complete after one iteration
 	return z;
 }

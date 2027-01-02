@@ -50,28 +50,28 @@ REAL4 PlatonicBulbIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 	bool cube = (solid == multi_combo5Cl_type2);
 
 	// degree of the function, also the natural power of the solid (but two for the icosahedron)
-	REAL degree = 3.0f;
-	if (cube) degree = 4.0f;
-	if (solid == multi_combo5Cl_type3) degree = 5.0f;
-	if (solid == multi_combo5Cl_type4) degree = 7.0f;
-	if (solid == multi_combo5Cl_type5) degree = 11.0f;
-	bool fiveFold = degree > 6.0f;
+	REAL degree = REALC(3.0);
+	if (cube) degree = REALC(4.0);
+	if (solid == multi_combo5Cl_type3) degree = REALC(5.0);
+	if (solid == multi_combo5Cl_type4) degree = REALC(7.0);
+	if (solid == multi_combo5Cl_type5) degree = REALC(11.0);
+	bool fiveFold = degree > REALC(6.0);
 	REAL power = fractal->transformCommon.offset0;
-	if (power < 1.0f) power = (degree > 10.0f) ? 2.0f : degree;
+	if (power < REALC(1.0)) power = (degree > REALC(10.0)) ? REALC(2.0) : degree;
 
 	// direction as a complex number w = re + i * im
-	REAL re = 0.0f;
-	REAL im = 0.0f;
-	REAL side = 1.0f; // -1.0f in the lower half
-	if (r > 1.0e-15f)
+	REAL re = REALC(0.0);
+	REAL im = REALC(0.0);
+	REAL side = REALC(1.0); // -1.0f in the lower half
+	if (r > REALC(1.0e-15))
 	{
 		REAL x = z.x / r;
 		REAL y = z.y / r;
 		REAL h = z.z / r;
 		// The lower half is turned to the upper half by a symmetry of the solid, so there is no pole
 		// and |w| is never larger than one.
-		if (h < 0.0f) side = -1.0f;
-		REAL k = 1.0f / (1.0f + fabs(h));
+		if (h < REALC(0.0)) side = -REALC(1.0);
+		REAL k = REALC(1.0) / (REALC(1.0) + fabs(h));
 		re = x * k;
 		im = y * k;
 		if (fiveFold)
@@ -82,42 +82,42 @@ REAL4 PlatonicBulbIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 
 	// numerator and denominator of the function
 	REAL w2Re = re * re - im * im;
-	REAL w2Im = 2.0f * re * im;
+	REAL w2Im = REALC(2.0) * re * im;
 	REAL w4Re = w2Re * w2Re - w2Im * w2Im;
-	REAL w4Im = 2.0f * w2Re * w2Im;
+	REAL w4Im = REALC(2.0) * w2Re * w2Im;
 	REAL nRe, nIm, dRe, dIm;
 	// N' * D - N * D', only needed when the power is smaller than the degree
-	REAL jRe = 0.0f;
-	REAL jIm = 0.0f;
+	REAL jRe = REALC(0.0);
+	REAL jIm = REALC(0.0);
 	if (!fiveFold)
 	{
 		if (solid == multi_combo5Cl_type3)
 		{
-			nRe = re * (w4Re - 5.0f) - im * w4Im;
-			nIm = re * w4Im + im * (w4Re - 5.0f);
-			dRe = 1.0f - 5.0f * w4Re;
-			dIm = -5.0f * w4Im;
-			jRe = 5.0f * (w4Re * w4Re - w4Im * w4Im + 14.0f * w4Re + 1.0f);
-			jIm = 5.0f * (2.0f * w4Re * w4Im + 14.0f * w4Im);
+			nRe = re * (w4Re - REALC(5.0)) - im * w4Im;
+			nIm = re * w4Im + im * (w4Re - REALC(5.0));
+			dRe = REALC(1.0) - REALC(5.0) * w4Re;
+			dIm = -REALC(5.0) * w4Im;
+			jRe = REALC(5.0) * (w4Re * w4Re - w4Im * w4Im + REALC(14.0) * w4Re + REALC(1.0));
+			jIm = REALC(5.0) * (REALC(2.0) * w4Re * w4Im + REALC(14.0) * w4Im);
 		}
 		else if (cube)
 		{
-			REAL k = 2.0f * SQRT_3_F;
-			nRe = w4Re + 1.0f - k * w2Im;
+			REAL k = REALC(2.0) * SQRT_3_F;
+			nRe = w4Re + REALC(1.0) - k * w2Im;
 			nIm = w4Im + k * w2Re;
-			dRe = w4Re + 1.0f + k * w2Im;
+			dRe = w4Re + REALC(1.0) + k * w2Im;
 			dIm = w4Im - k * w2Re;
-			jRe = 4.0f * k * (re * (1.0f - w4Re) + im * w4Im);
-			jIm = 4.0f * k * (im * (1.0f - w4Re) - re * w4Im);
+			jRe = REALC(4.0) * k * (re * (REALC(1.0) - w4Re) + im * w4Im);
+			jIm = REALC(4.0) * k * (im * (REALC(1.0) - w4Re) - re * w4Im);
 		}
 		else
 		{
 			nRe = re * w2Re - im * (w2Im - SQRT_3_F);
 			nIm = re * (w2Im - SQRT_3_F) + im * w2Re;
-			dRe = -SQRT_3_F * w2Im - 1.0f;
+			dRe = -SQRT_3_F * w2Im - REALC(1.0);
 			dIm = SQRT_3_F * w2Re;
-			jRe = SQRT_3_F * (w4Re + 1.0f - 2.0f * SQRT_3_F * w2Im);
-			jIm = SQRT_3_F * (w4Im + 2.0f * SQRT_3_F * w2Re);
+			jRe = SQRT_3_F * (w4Re + REALC(1.0) - REALC(2.0) * SQRT_3_F * w2Im);
+			jIm = SQRT_3_F * (w4Im + REALC(2.0) * SQRT_3_F * w2Re);
 		}
 	}
 	else
@@ -125,33 +125,33 @@ REAL4 PlatonicBulbIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 		REAL w5Re = w4Re * re - w4Im * im;
 		REAL w5Im = w4Re * im + w4Im * re;
 		REAL w10Re = w5Re * w5Re - w5Im * w5Im;
-		REAL w10Im = 2.0f * w5Re * w5Im;
+		REAL w10Im = REALC(2.0) * w5Re * w5Im;
 		if (solid == multi_combo5Cl_type4)
 		{
 			REAL w7Re = w5Re * w2Re - w5Im * w2Im;
 			REAL w7Im = w5Re * w2Im + w5Im * w2Re;
-			nRe = w7Re - 7.0f * w5Re - 7.0f * w2Re - 1.0f;
-			nIm = w7Im - 7.0f * w5Im - 7.0f * w2Im;
-			dRe = w7Re + 7.0f * w5Re - 7.0f * w2Re + 1.0f;
-			dIm = w7Im + 7.0f * w5Im - 7.0f * w2Im;
-			REAL qRe = w10Re + 11.0f * w5Re - 1.0f;
-			REAL qIm = w10Im + 11.0f * w5Im;
-			jRe = 28.0f * (re * qRe - im * qIm);
-			jIm = 28.0f * (re * qIm + im * qRe);
+			nRe = w7Re - REALC(7.0) * w5Re - REALC(7.0) * w2Re - REALC(1.0);
+			nIm = w7Im - REALC(7.0) * w5Im - REALC(7.0) * w2Im;
+			dRe = w7Re + REALC(7.0) * w5Re - REALC(7.0) * w2Re + REALC(1.0);
+			dIm = w7Im + REALC(7.0) * w5Im - REALC(7.0) * w2Im;
+			REAL qRe = w10Re + REALC(11.0) * w5Re - REALC(1.0);
+			REAL qIm = w10Im + REALC(11.0) * w5Im;
+			jRe = REALC(28.0) * (re * qRe - im * qIm);
+			jIm = REALC(28.0) * (re * qIm + im * qRe);
 		}
 		else
 		{
-			REAL qRe = w10Re + 66.0f * w5Re - 11.0f;
-			REAL qIm = w10Im + 66.0f * w5Im;
+			REAL qRe = w10Re + REALC(66.0) * w5Re - REALC(11.0);
+			REAL qIm = w10Im + REALC(66.0) * w5Im;
 			nRe = re * qRe - im * qIm;
 			nIm = re * qIm + im * qRe;
-			dRe = 11.0f * w10Re + 66.0f * w5Re - 1.0f;
-			dIm = 11.0f * w10Im + 66.0f * w5Im;
+			dRe = REALC(11.0) * w10Re + REALC(66.0) * w5Re - REALC(1.0);
+			dIm = REALC(11.0) * w10Im + REALC(66.0) * w5Im;
 			// w^20 - 228 * w^15 + 494 * w^10 + 228 * w^5 + 1
-			REAL pRe = w10Re - 228.0f * w5Re + 494.0f;
-			REAL pIm = w10Im - 228.0f * w5Im;
-			jRe = 11.0f * (pRe * w10Re - pIm * w10Im + 228.0f * w5Re + 1.0f);
-			jIm = 11.0f * (pRe * w10Im + pIm * w10Re + 228.0f * w5Im);
+			REAL pRe = w10Re - REALC(228.0) * w5Re + REALC(494.0);
+			REAL pIm = w10Im - REALC(228.0) * w5Im;
+			jRe = REALC(11.0) * (pRe * w10Re - pIm * w10Im + REALC(228.0) * w5Re + REALC(1.0));
+			jIm = REALC(11.0) * (pRe * w10Im + pIm * w10Re + REALC(228.0) * w5Im);
 		}
 	}
 
@@ -159,9 +159,9 @@ REAL4 PlatonicBulbIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 	REAL nn = nRe * nRe + nIm * nIm;
 	REAL dd = dRe * dRe + dIm * dIm;
 	REAL sum = nn + dd;
-	REAL inv = (sum > 1.0e-30f) ? 1.0f / sum : 0.0f; // 0.0f where both are 0
-	REAL newX = 2.0f * (nRe * dRe + nIm * dIm) * inv;
-	REAL newY = 2.0f * (nIm * dRe - nRe * dIm) * inv;
+	REAL inv = (sum > REALC(1.0e-30)) ? REALC(1.0) / sum : REALC(0.0); // 0.0f where both are 0
+	REAL newX = REALC(2.0) * (nRe * dRe + nIm * dIm) * inv;
+	REAL newY = REALC(2.0) * (nIm * dRe - nRe * dIm) * inv;
 	REAL newZ = (nn - dd) * inv;
 	if (fiveFold)
 	{
@@ -175,20 +175,20 @@ REAL4 PlatonicBulbIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 	}
 
 	// rotation about an axis
-	if (fractal->transformCommon.angleDegA != 0.0f)
+	if (fractal->transformCommon.angleDegA != REALC(0.0))
 	{
 		REAL axisX = fractal->transformCommon.vec111.x;
 		REAL axisY = fractal->transformCommon.vec111.y;
 		REAL axisZ = fractal->transformCommon.vec111.z;
 		REAL axisLength = native_sqrt(axisX * axisX + axisY * axisY + axisZ * axisZ);
-		if (axisLength > 0.0f)
+		if (axisLength > REALC(0.0))
 		{
 			axisX /= axisLength;
 			axisY /= axisLength;
 			axisZ /= axisLength;
 			REAL c = fractal->transformCommon.cosA;
 			REAL s = fractal->transformCommon.sinA;
-			REAL t = (axisX * newX + axisY * newY + axisZ * newZ) * (1.0f - c);
+			REAL t = (axisX * newX + axisY * newY + axisZ * newZ) * (REALC(1.0) - c);
 			REAL rotX = newX * c + (axisY * newZ - axisZ * newY) * s + axisX * t;
 			REAL rotY = newY * c + (axisZ * newX - axisX * newZ) * s + axisY * t;
 			REAL rotZ = newZ * c + (axisX * newY - axisY * newX) * s + axisZ * t;
@@ -202,18 +202,18 @@ REAL4 PlatonicBulbIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 	// |N' * D - N * D'| * (1 + |w|^2) / (|N|^2 + |D|^2), which is never larger than the degree.
 	REAL stretch = power;
 	if (power < degree)
-		stretch = max(power, native_sqrt(jRe * jRe + jIm * jIm) * (1.0f + re * re + im * im) * inv);
+		stretch = max(power, native_sqrt(jRe * jRe + jIm * jIm) * (REALC(1.0) + re * re + im * im) * inv);
 
 	// The icosahedron uses the opposite direction. The original one gives a small ball with thin
 	// arms.
-	REAL direction = (degree > 10.0f) ? -1.0f : 1.0f;
+	REAL direction = (degree > REALC(10.0)) ? -REALC(1.0) : REALC(1.0);
 	if (fractal->transformCommon.functionEnabledFalse) direction = -direction;
 
 	// Far away from the shape 0.5f * r * log(r) / DE is larger than the real distance. The first
 	// iteration makes DE larger there, like the limit for 2D Julia sets (Koebe 1/4 theorem).
-	if (aux->i == 0 && r > 1.5f) aux->DE *= max(1.0f, log(r) / (1.0f - 1.0f / (r * r)));
-	REAL rPower = (r > 1.0e-15f) ? pow(r, power - 1.0f) : 0.0f;
-	aux->DE = aux->DE * rPower * stretch + 1.0f;
+	if (aux->i == 0 && r > REALC(1.5)) aux->DE *= max(REALC(1.0), log(r) / (REALC(1.0) - REALC(1.0) / (r * r)));
+	REAL rPower = (r > REALC(1.0e-15)) ? pow(r, power - REALC(1.0)) : REALC(0.0);
+	aux->DE = aux->DE * rPower * stretch + REALC(1.0);
 	rPower *= r * direction;
 	z.x = newX * rPower;
 	z.y = newY * rPower;

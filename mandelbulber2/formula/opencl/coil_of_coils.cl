@@ -34,53 +34,53 @@ REAL4 CoilOfCoilsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 	REAL radius1 = fractal->transformCommon.scale025;
 	REAL radius2 = fractal->transformCommon.offset01;
 	int turns3 = fractal->transformCommon.int8Z; // for one turn of the second coil, 0 = simple wire
-	REAL radius3 = (turns3 > 0) ? fabs(fractal->transformCommon.offsetp05) : 0.0f;
+	REAL radius3 = (turns3 > 0) ? fabs(fractal->transformCommon.offsetp05) : REALC(0.0);
 	REAL wire = fractal->transformCommon.offsetp01;
 	REAL tube = wire + radius3; // radius around the center line of the second coil
 
 	REAL slope = radius1 * turns1;
-	REAL stepAngle = 2.0f * M_PI_F / turns2; // angle around the ring for one turn of the second coil
+	REAL stepAngle = REALC(2.0) * M_PI_F / turns2; // angle around the ring for one turn of the second coil
 	// radius of a sphere around one turn of the second coil
 	REAL turnSize =
 		fabs(radius2)
-		+ 0.5f * stepAngle
-				* native_sqrt((1.0f + fabs(radius1)) * (1.0f + fabs(radius1)) + slope * slope);
+		+ REALC(0.5) * stepAngle
+				* native_sqrt((REALC(1.0) + fabs(radius1)) * (REALC(1.0) + fabs(radius1)) + slope * slope);
 
 	REAL rho = native_sqrt(z.x * z.x + z.y * z.y);
-	REAL theta = 0.0f;
-	if (rho > 0.0f) theta = atan2(z.y, z.x);
+	REAL theta = REALC(0.0);
+	if (rho > REALC(0.0)) theta = atan2(z.y, z.x);
 	REAL dist =
-		native_sqrt((rho - 1.0f) * (rho - 1.0f) + z.z * z.z) - fabs(radius1) - fabs(radius2) - tube;
-	REAL color = 1.0f;
-	if (dist < 0.2f)
+		native_sqrt((rho - REALC(1.0)) * (rho - REALC(1.0)) + z.z * z.z) - fabs(radius1) - fabs(radius2) - tube;
+	REAL color = REALC(1.0);
+	if (dist < REALC(0.2))
 	{
-		dist = 1.0e10f;
-		REAL nearest = floor(theta / stepAngle + 0.5f);
+		dist = REALC(1.0e10);
+		REAL nearest = floor(theta / stepAngle + REALC(0.5));
 		REAL delta = theta - nearest * stepAngle;
 		for (int n = 0; n < turns2; n++)
 		{
 			// turns in the order of the angle: the nearest one, then alternately on both sides
-			REAL side = floor(0.5f * n + 0.5f);
-			if ((n % 2 == 1) != (delta >= 0.0f)) side = -side;
+			REAL side = floor(REALC(0.5) * n + REALC(0.5));
+			if ((n % 2 == 1) != (delta >= REALC(0.0))) side = -side;
 			REAL angle = delta - side * stepAngle; // angle between the turn and the point
 			REAL cosAngle = native_cos(angle);
 			REAL sinAngle = native_sin(angle);
-			REAL away = cosAngle > 0.0f ? rho * fabs(sinAngle) : rho;
+			REAL away = cosAngle > REALC(0.0) ? rho * fabs(sinAngle) : rho;
 			if (away - turnSize - tube >= dist) break; // the other turns are even farther away
 
 			// position in the frame of the wire of the first coil
 			REAL turn = (nearest + side) / turns2;
 			REAL a = turns1 * turn;
-			a = 2.0f * M_PI_F * (a - floor(a));
+			a = REALC(2.0) * M_PI_F * (a - floor(a));
 			REAL ca = native_cos(a);
 			REAL sa = native_sin(a);
-			REAL q = 1.0f + radius1 * ca;
+			REAL q = REALC(1.0) + radius1 * ca;
 			REAL pr = rho * cosAngle - q;
 			REAL pt = rho * sinAngle;
 			REAL pz = z.z - radius1 * sa;
 			REAL gap = native_sqrt(pr * pr + pt * pt + pz * pz) - turnSize - tube;
 			if (gap >= dist) continue;
-			if (gap > 0.5f * turnSize)
+			if (gap > REALC(0.5) * turnSize)
 			{
 				dist = gap; // far away, the sphere around the turn is enough
 				continue;
@@ -93,17 +93,17 @@ REAL4 CoilOfCoilsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 			// Start: the angle b around the second coil which points to the point, or the nearest place
 			// along the wire of the first coil. The first one is better near the coil, the second one
 			// near the wire of the first coil.
-			REAL b = 0.0f;
-			if (u != 0.0f || v != 0.0f) b = atan2(v, u);
+			REAL b = REALC(0.0);
+			if (u != REALC(0.0) || v != REALC(0.0)) b = atan2(v, u);
 			REAL along = turns2 * (pt * q + w * slope) / speed2;
 			REAL stretch = speed2 / (turns2 * turns2);
-			REAL best = 1.0e10f;
+			REAL best = REALC(1.0e10);
 			REAL first = b;
 			for (int k = 0; k < 5; k++)
 			{
-				REAL test = first + (along - first) * 0.25f * k;
+				REAL test = first + (along - first) * REALC(0.25) * k;
 				REAL value = stretch * (test - along) * (test - along)
-										 - 2.0f * radius2 * (u * native_cos(test) + v * native_sin(test));
+										 - REALC(2.0) * radius2 * (u * native_cos(test) + v * native_sin(test));
 				if (value < best)
 				{
 					best = value;
@@ -112,12 +112,12 @@ REAL4 CoilOfCoilsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 			}
 
 			// Newton steps to the nearest point of this turn, then to the nearest point of the third coil
-			REAL length2 = 1.0e10f;
-			REAL change = 0.0f;
-			REAL newDist = 1.0e10f;
-			REAL secondStart = 0.0f;
-			REAL found = 1.0e10f; // of the first start
-			REAL foundPlace = 0.0f;
+			REAL length2 = REALC(1.0e10);
+			REAL change = REALC(0.0);
+			REAL newDist = REALC(1.0e10);
+			REAL secondStart = REALC(0.0);
+			REAL found = REALC(1.0e10); // of the first start
+			REAL foundPlace = REALC(0.0);
 			for (int step = 0; step < 18; step++)
 			{
 				REAL s = b / turns2;
@@ -125,7 +125,7 @@ REAL4 CoilOfCoilsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 				sa = native_sin(a + turns1 * s);
 				REAL cb = radius2 * native_cos(b);
 				REAL sb = radius2 * native_sin(b);
-				q = 1.0f + radius1 * ca;
+				q = REALC(1.0) + radius1 * ca;
 				REAL speed = native_sqrt(q * q + slope * slope);
 				REAL c = q / speed;
 				REAL d = slope / speed;
@@ -155,15 +155,15 @@ REAL4 CoilOfCoilsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 					if (newLength2 > length2)
 					{
 						// the step was too long
-						b -= 0.7f * change;
-						change *= 0.3f;
+						b -= REALC(0.7) * change;
+						change *= REALC(0.3);
 						continue;
 					}
 					length2 = newLength2;
 					// the main part of the second derivative points to the first coil
 					REAL curvature = k2 + turns2 * turns2 * (dx * ex + dy * ey + dz * eh);
-					change = turns2 * (dx * kx + dy * ky + dz * kz) / max(curvature, 0.1f * k2);
-					change = min(max(change, -1.5f), 1.5f);
+					change = turns2 * (dx * kx + dy * ky + dz * kz) / max(curvature, REALC(0.1) * k2);
+					change = min(max(change, -REALC(1.5)), REALC(1.5));
 					b += change;
 					continue;
 				}
@@ -171,7 +171,7 @@ REAL4 CoilOfCoilsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 				{
 					newDist = native_sqrt(min(length2, newLength2)) - tube;
 					// without the third coil or far away the tube around it is enough
-					if (turns3 == 0 || newDist > 2.0f * radius3 || newDist >= dist) break;
+					if (turns3 == 0 || newDist > REALC(2.0) * radius3 || newDist >= dist) break;
 				}
 
 				// position in the frame of the wire of the second coil: along, outward and across
@@ -184,7 +184,7 @@ REAL4 CoilOfCoilsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 				REAL ux = ex - dot * tx;
 				REAL uy = ey - dot * ty;
 				REAL uh = eh - dot * th;
-				REAL lengthU = native_sqrt(ux * ux + uy * uy + uh * uh) + 1.0e-20f;
+				REAL lengthU = native_sqrt(ux * ux + uy * uy + uh * uh) + REALC(1.0e-20);
 				ux /= lengthU;
 				uy /= lengthU;
 				uh /= lengthU;
@@ -197,19 +197,19 @@ REAL4 CoilOfCoilsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 				{
 					// start with the two lowest places of the third coil, seen as a straight one
 					along = phase + t / k;
-					best = 1.0e10f;
-					REAL second = 1.0e10f;
-					REAL value1 = 1.0e10f;
-					REAL value2 = 1.0e10f;
+					best = REALC(1.0e10);
+					REAL second = REALC(1.0e10);
+					REAL value1 = REALC(1.0e10);
+					REAL value2 = REALC(1.0e10);
 					for (int n3 = 0; n3 < 20; n3++)
 					{
-						REAL test = (n3 - 9.5f) * 0.4487989505128276f;
+						REAL test = (n3 - REALC(9.5)) * REALC(0.4487989505128276);
 						REAL value =
 							k * k * test * test
-							- 2.0f * radius3 * (u * native_cos(along + test) + v * native_sin(along + test));
+							- REALC(2.0) * radius3 * (u * native_cos(along + test) + v * native_sin(along + test));
 						if (value1 <= value2 && value1 < value)
 						{
-							REAL place = (along + test - 0.4487989505128276f) / turns3;
+							REAL place = (along + test - REALC(0.4487989505128276)) / turns3;
 							if (value1 < best)
 							{
 								second = best;
@@ -226,9 +226,9 @@ REAL4 CoilOfCoilsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 						value2 = value1;
 						value1 = value;
 					}
-					if (second > 1.0e9f) secondStart = b;
-					length2 = 1.0e10f;
-					change = 0.0f;
+					if (second > REALC(1.0e9)) secondStart = b;
+					length2 = REALC(1.0e10);
+					change = REALC(0.0);
 					continue;
 				}
 
@@ -237,8 +237,8 @@ REAL4 CoilOfCoilsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 					found = length2;
 					foundPlace = b;
 					b = secondStart;
-					length2 = 1.0e10f;
-					change = 0.0f;
+					length2 = REALC(1.0e10);
+					change = REALC(0.0);
 					continue;
 				}
 
@@ -247,8 +247,8 @@ REAL4 CoilOfCoilsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 				newLength2 = t * t + (u - cp) * (u - cp) + (v - sp) * (v - sp);
 				if (newLength2 > length2)
 				{
-					b -= 0.7f * change;
-					change *= 0.3f;
+					b -= REALC(0.7) * change;
+					change *= REALC(0.3);
 					continue;
 				}
 				length2 = newLength2;
@@ -256,27 +256,27 @@ REAL4 CoilOfCoilsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 				// derivative along the wire, with the rotation of the frame around the first coil
 				REAL wx = -slope * sa / speed;
 				REAL wh = slope * ca / speed;
-				REAL rate = 1.0f + (wx * tx + c * ty + wh * th) / turns3;
+				REAL rate = REALC(1.0) + (wx * tx + c * ty + wh * th) / turns3;
 				REAL bend = wx * (ty * uh - th * uy) + c * (th * ux - tx * uh) + wh * (tx * uy - ty * ux);
 				k -= cp * bend / turns3;
 				REAL inward = k * k + rate * rate * (u * cp + v * sp);
 				REAL kk = k * k + rate * rate * radius3 * radius3;
-				change = (t * k + rate * (v * cp - u * sp)) / max(inward, 0.1f * kk);
-				change = min(max(change, -1.0f), 1.0f) / turns3;
+				change = (t * k + rate * (v * cp - u * sp)) / max(inward, REALC(0.1) * kk);
+				change = min(max(change, -REALC(1.0)), REALC(1.0)) / turns3;
 				b += change;
 			}
 			if (newDist < dist)
 			{
 				if (found < length2) b = foundPlace;
 				dist = newDist;
-				color = 3.0f + 2.0f * native_cos(a + turns1 * b / turns2);
+				color = REALC(3.0) + REALC(2.0) * native_cos(a + turns1 * b / turns2);
 			}
 		}
-		dist *= 0.84f;
+		dist *= REALC(0.84);
 	}
 
 	aux->dist = dist / aux->DE;
 	aux->color = color;
-	z.x = 1000.0f; // the shape is complete after one iteration
+	z.x = REALC(1000.0); // the shape is complete after one iteration
 	return z;
 }

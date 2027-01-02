@@ -35,20 +35,20 @@ REAL4 SpiralBulbIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 	REAL k = fractal->transformCommon.scale5;
 	REAL m = fractal->transformCommon.offset0;
 
-	REAL newX = 0.0f;
-	REAL newY = 0.0f;
-	REAL newZ = 0.0f;
-	REAL rPower = 0.0f;
-	if (r > 1.0e-15f)
+	REAL newX = REALC(0.0);
+	REAL newY = REALC(0.0);
+	REAL newZ = REALC(0.0);
+	REAL rPower = REALC(0.0);
+	if (r > REALC(1.0e-15))
 	{
 		REAL logR = log(r);
 		REAL longitude = power * atan2(z.y, z.x) + k * logR;
-		REAL latitude = power * asin(max(-1.0f, min(1.0f, z.z / r))) + m * logR;
+		REAL latitude = power * asin(max(-REALC(1.0), min(REALC(1.0), z.z / r))) + m * logR;
 		REAL cosLatitude = native_cos(latitude);
 		newX = cosLatitude * native_cos(longitude);
 		newY = cosLatitude * native_sin(longitude);
 		newZ = native_sin(latitude);
-		rPower = pow(r, power - 1.0f);
+		rPower = pow(r, power - REALC(1.0));
 	}
 
 	// Largest change of the new radius (radial) and of the new point (total). The new radius does not
@@ -56,31 +56,31 @@ REAL4 SpiralBulbIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 	// Mandelbulb, the larger stretch along the longitude near the poles is not included, so it is
 	// not a proof.
 	REAL shear = native_sqrt(k * k + m * m);
-	REAL stretch = 0.5f * (shear + native_sqrt(shear * shear + 4.0f * power * power));
-	REAL oldTotal = aux->DE * max(1.0f, aux->pseudoKleinianDE);
+	REAL stretch = REALC(0.5) * (shear + native_sqrt(shear * shear + REALC(4.0) * power * power));
+	REAL oldTotal = aux->DE * max(REALC(1.0), aux->pseudoKleinianDE);
 	REAL turn = rPower * (power * oldTotal + shear * aux->DE);
-	REAL radial = min(power * rPower * aux->DE, 1.0e30f);
+	REAL radial = min(power * rPower * aux->DE, REALC(1.0e30));
 	REAL total = min(rPower * stretch * oldTotal, native_sqrt(radial * radial + turn * turn));
-	total = min(max(radial, total), 1.0e30f);
+	total = min(max(radial, total), REALC(1.0e30));
 
 	// Adding C turns the direction of the radius, so a part of the total stretch becomes radial.
 	// aux->const_c is not C in Julia mode, therefore at least 1.5.
 	REAL newR = rPower * r;
-	REAL sinC = 1.0f;
-	if (newR > 1.0e-15f) sinC = min(1.0f, max(1.5f, length(aux->const_c)) / newR);
-	REAL part = 1.0f;
-	if (total > 1.0e-15f) part = radial / total;
-	REAL cosC = native_sqrt(1.0f - sinC * sinC);
-	part = cosC * cosC * part * part + 2.0f * sinC * cosC * native_sqrt(max(0.0f, 1.0f - part * part))
+	REAL sinC = REALC(1.0);
+	if (newR > REALC(1.0e-15)) sinC = min(REALC(1.0), max(REALC(1.5), length(aux->const_c)) / newR);
+	REAL part = REALC(1.0);
+	if (total > REALC(1.0e-15)) part = radial / total;
+	REAL cosC = native_sqrt(REALC(1.0) - sinC * sinC);
+	part = cosC * cosC * part * part + REALC(2.0) * sinC * cosC * native_sqrt(max(REALC(0.0), REALC(1.0) - part * part))
 				 + sinC * sinC;
-	radial = total * native_sqrt(min(1.0f, part));
+	radial = total * native_sqrt(min(REALC(1.0), part));
 
 	// Far away from the shape 0.5f * r * log(r) / DE is larger than the real distance. The first
 	// iteration makes DE larger there, like the limit for 2D Julia sets (Koebe 1/4 theorem).
-	REAL farScale = 1.0f;
-	if (aux->i == 0 && r > 1.5f) farScale = max(1.0f, log(r) / (1.0f - 1.0f / (r * r)));
-	aux->DE = radial * farScale + 1.0f;
-	aux->pseudoKleinianDE = (total * farScale + 1.0f) / aux->DE;
+	REAL farScale = REALC(1.0);
+	if (aux->i == 0 && r > REALC(1.5)) farScale = max(REALC(1.0), log(r) / (REALC(1.0) - REALC(1.0) / (r * r)));
+	aux->DE = radial * farScale + REALC(1.0);
+	aux->pseudoKleinianDE = (total * farScale + REALC(1.0)) / aux->DE;
 	rPower *= r;
 	z.x = newX * rPower;
 	z.y = newY * rPower;

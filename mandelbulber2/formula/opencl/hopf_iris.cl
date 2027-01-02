@@ -36,24 +36,24 @@ REAL4 HopfIrisIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *a
 	REAL stepCos = native_cos(stepAngle);
 	REAL stepSin = native_sin(stepAngle);
 
-	REAL best = 1e20f;
+	REAL best = REALC(1e20);
 	for (int i = 0; i < layers; i++)
 	{
 		// angle between the rings and the x axis
-		REAL part = (layers > 1) ? (REAL)i / (layers - 1) : 0.0f;
+		REAL part = (layers > 1) ? (REAL)i / (layers - 1) : REALC(0.0);
 		REAL angle = fractal->transformCommon.angle45
 								 + (fractal->transformCommon.angle72 - fractal->transformCommon.angle45) * part;
 		// with 0 the rings would be infinitely large, with 90 all rings are the same circle
-		angle = min(max(angle, 3.0f), 90.0f) * M_PI_180_F;
+		angle = min(max(angle, REALC(3.0)), REALC(90.0)) * M_PI_180_F;
 		REAL s = native_sin(angle);
 		REAL c = native_cos(angle);
-		REAL ringRadius = 1.0f / s;
+		REAL ringRadius = REALC(1.0) / s;
 		REAL center = c / s;
 		REAL tube = thickness * ringRadius;
 
 		// every second layer is rotated by half a step
-		REAL ringCos = (i % 2 == 0) ? 1.0f : native_cos(0.5f * stepAngle);
-		REAL ringSin = (i % 2 == 0) ? 0.0f : native_sin(0.5f * stepAngle);
+		REAL ringCos = (i % 2 == 0) ? REALC(1.0) : native_cos(REALC(0.5) * stepAngle);
+		REAL ringSin = (i % 2 == 0) ? REALC(0.0) : native_sin(REALC(0.5) * stepAngle);
 
 		for (int j = 0; j < rings; j++)
 		{
@@ -62,13 +62,13 @@ REAL4 HopfIrisIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *a
 			// height above the plane of the ring and distance from its axis
 			REAL height = z.x * s - y * c * ringCos + w * c * ringSin;
 			REAL radial =
-				native_sqrt(max(z.x * z.x + y * y + w * w - height * height, 0.0f)) - ringRadius;
+				native_sqrt(max(z.x * z.x + y * y + w * w - height * height, REALC(0.0))) - ringRadius;
 			REAL dist = native_sqrt(radial * radial + height * height) - tube;
 			if (dist < best)
 			{
 				best = dist;
 				// one color for each layer, which can change from ring to ring
-				aux->color = 2.0f + 20.0f * part + 25.6f * fractal->transformCommon.scale0 * j / rings;
+				aux->color = REALC(2.0) + REALC(20.0) * part + REALC(25.6) * fractal->transformCommon.scale0 * j / rings;
 			}
 			REAL temp = ringCos * stepCos - ringSin * stepSin;
 			ringSin = ringSin * stepCos + ringCos * stepSin;
@@ -79,6 +79,6 @@ REAL4 HopfIrisIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *a
 	aux->dist = best / aux->DE;
 
 	// a large z ends the iteration, so that the shape is calculated only once
-	z = (REAL4){1e10f, 0.0f, 0.0f, 0.0f};
+	z = (REAL4){REALC(1e10), REALC(0.0), REALC(0.0), REALC(0.0)};
 	return z;
 }

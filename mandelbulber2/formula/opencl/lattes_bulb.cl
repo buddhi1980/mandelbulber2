@@ -40,62 +40,62 @@ REAL4 LattesBulbIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 	REAL power = fractal->transformCommon.scale3;
 
 	// direction as a complex number w = re + i * im
-	REAL re = 0.0f;
-	REAL im = 0.0f;
-	REAL side = 1.0f; // -1.0f in the lower half
-	if (r > 1.0e-15f)
+	REAL re = REALC(0.0);
+	REAL im = REALC(0.0);
+	REAL side = REALC(1.0); // -1.0f in the lower half
+	if (r > REALC(1.0e-15))
 	{
 		REAL x = z.x / r;
 		REAL y = z.y / r;
 		REAL h = z.z / r;
 		// The function has the symmetry R(1 / w) = -R(w). It turns the lower half to the upper
 		// half, so there is no pole and |w| is never larger than one.
-		if (h < 0.0f) side = -1.0f;
-		REAL k = 1.0f / (1.0f + fabs(h));
+		if (h < REALC(0.0)) side = -REALC(1.0);
+		REAL k = REALC(1.0) / (REALC(1.0) + fabs(h));
 		re = x * k;
 		im = side * y * k;
 	}
 
 	// numerator and denominator of the function
 	REAL w2Re = re * re - im * im;
-	REAL w2Im = 2.0f * re * im;
-	REAL pRe = w2Re + 1.0f;
+	REAL w2Im = REALC(2.0) * re * im;
+	REAL pRe = w2Re + REALC(1.0);
 	REAL nRe = pRe * pRe - w2Im * w2Im;
-	REAL nIm = 2.0f * pRe * w2Im;
-	REAL dRe = 4.0f * (re * (w2Re - 1.0f) - im * w2Im);
-	REAL dIm = 4.0f * (re * w2Im + im * (w2Re - 1.0f));
+	REAL nIm = REALC(2.0) * pRe * w2Im;
+	REAL dRe = REALC(4.0) * (re * (w2Re - REALC(1.0)) - im * w2Im);
+	REAL dIm = REALC(4.0) * (re * w2Im + im * (w2Re - REALC(1.0)));
 	// J = N' * D - N * D' = 4 * (w^2 + 1) * (w^4 - 6 * w^2 + 1)
-	REAL qRe = w2Re * w2Re - w2Im * w2Im - 6.0f * w2Re + 1.0f;
-	REAL qIm = 2.0f * w2Re * w2Im - 6.0f * w2Im;
-	REAL jRe = 4.0f * (pRe * qRe - w2Im * qIm);
-	REAL jIm = 4.0f * (pRe * qIm + w2Im * qRe);
+	REAL qRe = w2Re * w2Re - w2Im * w2Im - REALC(6.0) * w2Re + REALC(1.0);
+	REAL qIm = REALC(2.0) * w2Re * w2Im - REALC(6.0) * w2Im;
+	REAL jRe = REALC(4.0) * (pRe * qRe - w2Im * qIm);
+	REAL jIm = REALC(4.0) * (pRe * qIm + w2Im * qRe);
 
 	// back to a direction on the sphere
 	REAL nn = nRe * nRe + nIm * nIm;
 	REAL dd = dRe * dRe + dIm * dIm;
 	REAL sum = nn + dd;
-	REAL inv = (sum > 1.0e-30f) ? 1.0f / sum : 0.0f; // 0.0f where both are 0
-	REAL newX = 2.0f * (nRe * dRe + nIm * dIm) * inv;
-	REAL newY = 2.0f * (nIm * dRe - nRe * dIm) * inv;
+	REAL inv = (sum > REALC(1.0e-30)) ? REALC(1.0) / sum : REALC(0.0); // 0.0f where both are 0
+	REAL newX = REALC(2.0) * (nRe * dRe + nIm * dIm) * inv;
+	REAL newY = REALC(2.0) * (nIm * dRe - nRe * dIm) * inv;
 	REAL newZ = (nn - dd) * inv;
 	newX *= side;
 	newY *= side;
 
 	// rotation about an axis
-	if (fractal->transformCommon.angleDegA != 0.0f)
+	if (fractal->transformCommon.angleDegA != REALC(0.0))
 	{
 		REAL axisX = fractal->transformCommon.vec111.x;
 		REAL axisY = fractal->transformCommon.vec111.y;
 		REAL axisZ = fractal->transformCommon.vec111.z;
 		REAL axisLength = native_sqrt(axisX * axisX + axisY * axisY + axisZ * axisZ);
-		if (axisLength > 0.0f)
+		if (axisLength > REALC(0.0))
 		{
 			axisX /= axisLength;
 			axisY /= axisLength;
 			axisZ /= axisLength;
 			REAL c = fractal->transformCommon.cosA;
 			REAL s = fractal->transformCommon.sinA;
-			REAL t = (axisX * newX + axisY * newY + axisZ * newZ) * (1.0f - c);
+			REAL t = (axisX * newX + axisY * newY + axisZ * newZ) * (REALC(1.0) - c);
 			REAL rotX = newX * c + (axisY * newZ - axisZ * newY) * s + axisX * t;
 			REAL rotY = newY * c + (axisZ * newX - axisX * newZ) * s + axisY * t;
 			REAL rotZ = newZ * c + (axisX * newY - axisY * newX) * s + axisZ * t;
@@ -106,13 +106,13 @@ REAL4 LattesBulbIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 	}
 
 	// The direction map is conformal and this is its stretch, never larger than 4.f
-	REAL stretch = native_sqrt(jRe * jRe + jIm * jIm) * (1.0f + re * re + im * im) * inv;
+	REAL stretch = native_sqrt(jRe * jRe + jIm * jIm) * (REALC(1.0) + re * re + im * im) * inv;
 
 	// Far away from the shape 0.5f * r * log(r) / DE is larger than the real distance. The first
 	// iteration makes DE larger there, like the limit for 2D Julia sets (Koebe 1/4 theorem).
-	if (aux->i == 0 && r > 1.5f) aux->DE *= max(1.0f, log(r) / (1.0f - 1.0f / (r * r)));
-	REAL rPower = (r > 1.0e-15f) ? pow(r, power - 1.0f) : 0.0f;
-	aux->DE = aux->DE * rPower * max(power, stretch) + 1.0f;
+	if (aux->i == 0 && r > REALC(1.5)) aux->DE *= max(REALC(1.0), log(r) / (REALC(1.0) - REALC(1.0) / (r * r)));
+	REAL rPower = (r > REALC(1.0e-15)) ? pow(r, power - REALC(1.0)) : REALC(0.0);
+	aux->DE = aux->DE * rPower * max(power, stretch) + REALC(1.0);
 	rPower *= r;
 	z.x = newX * rPower;
 	z.y = newY * rPower;

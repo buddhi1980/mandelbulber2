@@ -154,8 +154,12 @@ dIFS) instead of relying on the linear-DE assumption baked into `cFractalCustom`
   build is also required for the syntax check to do anything (`#ifdef USE_OPENCL`).
 * **Exact function name required** — `CustomIteration(` must appear; forgetting it yields the
   *missing function name* error and the slot is skipped from the formula list.
-* **Float by default** — `REAL4` is `float4` unless double precision is compiled in; overflow
-  and DE behaviour differ from the CPU double world.
+* **Float by default** — `REAL4` is `float4` unless `opencl_precision=double` is selected and
+  supported by the device; overflow and DE behaviour differ from the CPU double world in single
+  mode. Wrap geometry literals in `REALC(...)` (single unsuffixed literal only, e.g.
+  `REALC(1.0)`, not `REALC(1)` or expressions) and use `REAL_EPS*` for precision-sensitive low
+  limits; see `mandelbulber2/opencl/README.md` ("Precision boundaries"). Unwrapped unsuffixed
+  literals can force double arithmetic in single mode on strict compilers.
 * **DE is your responsibility** — the sequence expects an analytic linear DE
   (`DEFunctionType = linearDEFunction`); code that changes orbit scale must adjust `aux->DE`,
   otherwise surfaces vanish or the raymarcher overshoots. Forcing

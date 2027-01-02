@@ -41,29 +41,29 @@ REAL4 BlaschkeBulbIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 	REAL rr = z.x * z.x + z.y * z.y + z.z * z.z;
 	REAL r = native_sqrt(rr);
 	int n = min(max(fractal->transformCommon.int3, 1), 50);
-	REAL q = min(max(fractal->transformCommon.scale08, 0.0f), 0.99f);
+	REAL q = min(max(fractal->transformCommon.scale08, REALC(0.0)), REALC(0.99));
 	REAL power = fractal->transformCommon.pwr4;
 
 	// direction as a complex number w = re + i * im
-	REAL re = 0.0f;
-	REAL im = 0.0f;
-	REAL side = 1.0f; // -1.0f in the lower half
-	if (r > 1.0e-15f)
+	REAL re = REALC(0.0);
+	REAL im = REALC(0.0);
+	REAL side = REALC(1.0); // -1.0f in the lower half
+	if (r > REALC(1.0e-15))
 	{
 		REAL x = z.x / r;
 		REAL y = z.y / r;
 		REAL h = z.z / r;
 		// The function has the symmetry R(1 / w) = 1 / R(w). It turns the lower half to the upper
 		// half, so there is no pole and |w| is never larger than one.
-		if (h < 0.0f) side = -1.0f;
-		REAL k = 1.0f / (1.0f + fabs(h));
+		if (h < REALC(0.0)) side = -REALC(1.0);
+		REAL k = REALC(1.0) / (REALC(1.0) + fabs(h));
 		re = x * k;
 		im = side * y * k;
 	}
 
 	// w^(n - 1), w^n and q^n
-	REAL uRe = 1.0f;
-	REAL uIm = 0.0f;
+	REAL uRe = REALC(1.0);
+	REAL uIm = REALC(0.0);
 	REAL qn = q;
 	for (int j = 1; j < n; j++)
 	{
@@ -78,31 +78,31 @@ REAL4 BlaschkeBulbIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 	// numerator and denominator of the function
 	REAL nRe = wRe - qn;
 	REAL nIm = wIm;
-	REAL dRe = 1.0f - qn * wRe;
+	REAL dRe = REALC(1.0) - qn * wRe;
 	REAL dIm = -qn * wIm;
 	// |N' * D - N * D'| = n * |w|^(n - 1) * (1 - q^(2 * n))
-	REAL j = n * native_sqrt(uRe * uRe + uIm * uIm) * (1.0f - qn * qn);
+	REAL j = n * native_sqrt(uRe * uRe + uIm * uIm) * (REALC(1.0) - qn * qn);
 
 	// back to a direction on the sphere
 	REAL nn = nRe * nRe + nIm * nIm;
 	REAL dd = dRe * dRe + dIm * dIm;
 	REAL sum = nn + dd;
-	REAL inv = (sum > 1.0e-30f) ? 1.0f / sum : 0.0f; // 0.0f where both are 0
-	REAL newX = 2.0f * (nRe * dRe + nIm * dIm) * inv;
-	REAL newY = 2.0f * (nIm * dRe - nRe * dIm) * inv;
+	REAL inv = (sum > REALC(1.0e-30)) ? REALC(1.0) / sum : REALC(0.0); // 0.0f where both are 0
+	REAL newX = REALC(2.0) * (nRe * dRe + nIm * dIm) * inv;
+	REAL newY = REALC(2.0) * (nIm * dRe - nRe * dIm) * inv;
 	REAL newZ = (nn - dd) * inv;
 	newY *= side;
 	newZ *= side;
 
 	// The direction map is conformal and this is its stretch, not larger than
 	// n * (1 + q^n) / (1 - q^n).
-	REAL stretch = j * (1.0f + re * re + im * im) * inv;
+	REAL stretch = j * (REALC(1.0) + re * re + im * im) * inv;
 
 	// Far away from the shape 0.5f * r * log(r) / DE is larger than the real distance. The first
 	// iteration makes DE larger there, like the limit for 2D Julia sets (Koebe 1/4 theorem).
-	if (aux->i == 0 && r > 1.5f) aux->DE *= max(1.0f, log(r) / (1.0f - 1.0f / (r * r)));
-	REAL rPower = (r > 1.0e-15f) ? pow(r, power - 1.0f) : 0.0f;
-	aux->DE = aux->DE * rPower * max(power, stretch) + 1.0f;
+	if (aux->i == 0 && r > REALC(1.5)) aux->DE *= max(REALC(1.0), log(r) / (REALC(1.0) - REALC(1.0) / (r * r)));
+	REAL rPower = (r > REALC(1.0e-15)) ? pow(r, power - REALC(1.0)) : REALC(0.0);
+	aux->DE = aux->DE * rPower * max(power, stretch) + REALC(1.0);
 	rPower *= r;
 	z.x = newX * rPower;
 	z.y = newY * rPower;

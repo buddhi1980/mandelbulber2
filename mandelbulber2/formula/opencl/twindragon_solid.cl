@@ -29,8 +29,8 @@
 
 REAL4 TwindragonSolidIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
-	REAL a = min(max(fractal->transformCommon.scaleNeg1, -1.0f), 1.0f);
-	REAL b = min(max(fractal->transformCommon.scale1, -1.0f), 1.0f);
+	REAL a = min(max(fractal->transformCommon.scaleNeg1, -REALC(1.0)), REALC(1.0));
+	REAL b = min(max(fractal->transformCommon.scale1, -REALC(1.0)), REALC(1.0));
 	int depth = min(max(fractal->transformCommon.int8X, 3), 30);
 	int leaves = depth - 3; // the last three steps together always give one box
 
@@ -39,15 +39,15 @@ REAL4 TwindragonSolidIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 	REAL rowX[32]; // length of the rows of the powers of M
 	REAL rowY[32];
 	REAL rowZ[32];
-	REAL4 c0 = (REAL4){1.0f, 0.0f, 0.0f, 0.0f};
-	REAL4 c1 = (REAL4){0.0f, 1.0f, 0.0f, 0.0f};
-	REAL4 c2 = (REAL4){0.0f, 0.0f, 1.0f, 0.0f};
+	REAL4 c0 = (REAL4){REALC(1.0), REALC(0.0), REALC(0.0), REALC(0.0)};
+	REAL4 c1 = (REAL4){REALC(0.0), REALC(1.0), REALC(0.0), REALC(0.0)};
+	REAL4 c2 = (REAL4){REALC(0.0), REALC(0.0), REALC(1.0), REALC(0.0)};
 	for (int i = 0; i <= depth; i++)
 	{
 		rowX[i] = native_sqrt(c0.x * c0.x + c1.x * c1.x + c2.x * c2.x);
 		rowY[i] = native_sqrt(c0.y * c0.y + c1.y * c1.y + c2.y * c2.y);
 		rowZ[i] = native_sqrt(c0.z * c0.z + c1.z * c1.z + c2.z * c2.z);
-		REAL4 next = c2 * a + c1 * b + c0 * 2.0f;
+		REAL4 next = c2 * a + c1 * b + c0 * REALC(2.0);
 		c0 = c1;
 		c1 = c2;
 		c2 = next;
@@ -57,33 +57,33 @@ REAL4 TwindragonSolidIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 	REAL sizeX[32];
 	REAL sizeY[32];
 	REAL sizeZ[32];
-	c0 = (REAL4){1.0f, 0.0f, 0.0f, 0.0f};
-	c1 = (REAL4){0.0f, 1.0f, 0.0f, 0.0f};
-	c2 = (REAL4){0.0f, 0.0f, 1.0f, 0.0f};
-	REAL4 sum = (REAL4){0.0f, 0.0f, 0.0f, 0.0f};
+	c0 = (REAL4){REALC(1.0), REALC(0.0), REALC(0.0), REALC(0.0)};
+	c1 = (REAL4){REALC(0.0), REALC(1.0), REALC(0.0), REALC(0.0)};
+	c2 = (REAL4){REALC(0.0), REALC(0.0), REALC(1.0), REALC(0.0)};
+	REAL4 sum = (REAL4){REALC(0.0), REALC(0.0), REALC(0.0), REALC(0.0)};
 	for (int i = 0; i <= depth; i++)
 	{
-		sizeX[i] = sum.x + 0.5f * (fabs(c0.x) + fabs(c1.x) + fabs(c2.x));
-		sizeY[i] = sum.y + 0.5f * (fabs(c0.y) + fabs(c1.y) + fabs(c2.y));
-		sizeZ[i] = sum.z + 0.5f * (fabs(c0.z) + fabs(c1.z) + fabs(c2.z));
-		REAL4 next = (c2 - c1 * a - c0 * b) * 0.5f;
+		sizeX[i] = sum.x + REALC(0.5) * (fabs(c0.x) + fabs(c1.x) + fabs(c2.x));
+		sizeY[i] = sum.y + REALC(0.5) * (fabs(c0.y) + fabs(c1.y) + fabs(c2.y));
+		sizeZ[i] = sum.z + REALC(0.5) * (fabs(c0.z) + fabs(c1.z) + fabs(c2.z));
+		REAL4 next = (c2 - c1 * a - c0 * b) * REALC(0.5);
 		c2 = c1;
 		c1 = c0;
 		c0 = next;
-		sum.x += 0.5f * fabs(c0.x);
-		sum.y += 0.5f * fabs(c0.y);
-		sum.z += 0.5f * fabs(c0.z);
+		sum.x += REALC(0.5) * fabs(c0.x);
+		sum.y += REALC(0.5) * fabs(c0.y);
+		sum.z += REALC(0.5) * fabs(c0.z);
 	}
 
-	REAL best = 1e20f;
+	REAL best = REALC(1e20);
 
 	// outside: distance to the box around the solid
-	REAL dx = max(fabs(z.x) - sizeX[depth], 0.0f);
-	REAL dy = max(fabs(z.y) - sizeY[depth], 0.0f);
-	REAL dz = max(fabs(z.z) - sizeZ[depth], 0.0f);
+	REAL dx = max(fabs(z.x) - sizeX[depth], REALC(0.0));
+	REAL dy = max(fabs(z.y) - sizeY[depth], REALC(0.0));
+	REAL dz = max(fabs(z.z) - sizeZ[depth], REALC(0.0));
 	REAL outside = native_sqrt(dx * dx + dy * dy + dz * dz);
 
-	if (outside > 0.3f)
+	if (outside > REALC(0.3))
 	{
 		best = outside;
 	}
@@ -100,11 +100,11 @@ REAL4 TwindragonSolidIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 		listX[0] = z.x;
 		listY[0] = z.y;
 		listZ[0] = z.z;
-		listD[0] = -1e20f;
+		listD[0] = -REALC(1e20);
 		listLevel[0] = 0;
 		listColor[0] = 0;
 
-		while (count > 0 && best > 0.0f)
+		while (count > 0 && best > REALC(0.0))
 		{
 			count--;
 			if (listD[count] >= best) continue;
@@ -120,17 +120,17 @@ REAL4 TwindragonSolidIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 				for (int i = 0; i < 3; i++)
 				{
 					REAL temp = x;
-					x = 2.0f * w;
+					x = REALC(2.0) * w;
 					REAL tempY = y;
 					y = temp + b * w;
 					w = tempY + a * w;
 				}
-				REAL dist = max((fabs(x) - 1.0f) / rowX[depth], (fabs(y) - 1.0f) / rowY[depth]);
-				dist = max(dist, (fabs(w) - 1.0f) / rowZ[depth]);
+				REAL dist = max((fabs(x) - REALC(1.0)) / rowX[depth], (fabs(y) - REALC(1.0)) / rowY[depth]);
+				dist = max(dist, (fabs(w) - REALC(1.0)) / rowZ[depth]);
 				if (dist < best)
 				{
 					best = dist;
-					aux->color = 3.0f + 16.0f * (color & 1) + 2.0f * ((color >> 1) & 1) + ((color >> 2) & 1);
+					aux->color = REALC(3.0) + REALC(16.0) * (color & 1) + REALC(2.0) * ((color >> 1) & 1) + ((color >> 2) & 1);
 				}
 				continue;
 			}
@@ -140,14 +140,14 @@ REAL4 TwindragonSolidIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 			int left = depth - level;
 			REAL nextY = x + b * w;
 			REAL nextZ = y + a * w;
-			REAL nextX = 2.0f * w;
+			REAL nextX = REALC(2.0) * w;
 			REAL distYZ =
 				max((fabs(nextY) - sizeY[left]) / rowY[level], (fabs(nextZ) - sizeZ[left]) / rowZ[level]);
-			REAL distNear = max((fabs(fabs(nextX) - 0.5f) - sizeX[left]) / rowX[level], distYZ);
-			REAL distFar = max((fabs(nextX) + 0.5f - sizeX[left]) / rowX[level], distYZ);
-			int nearHalf = (nextX > 0.0f) ? 1 : 0;
-			REAL digit = (nextX > 0.0f) ? 0.5f : -0.5f;
-			REAL groupSize = 2.0f * sizeX[left] / rowX[level];
+			REAL distNear = max((fabs(fabs(nextX) - REALC(0.5)) - sizeX[left]) / rowX[level], distYZ);
+			REAL distFar = max((fabs(nextX) + REALC(0.5) - sizeX[left]) / rowX[level], distYZ);
+			int nearHalf = (nextX > REALC(0.0)) ? 1 : 0;
+			REAL digit = (nextX > REALC(0.0)) ? REALC(0.5) : -REALC(0.5);
+			REAL groupSize = REALC(2.0) * sizeX[left] / rowX[level];
 
 			for (int i = 0; i < 2; i++)
 			{
@@ -156,10 +156,10 @@ REAL4 TwindragonSolidIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 				int part = (i == 0) ? 1 - nearHalf : nearHalf;
 				if (dist >= best) continue;
 				int newColor = (level <= 3) ? color + (part << (level - 1)) : color;
-				if (dist > 0.25f * groupSize)
+				if (dist > REALC(0.25) * groupSize)
 				{
 					best = dist;
-					aux->color = 3.0f + 16.0f * (newColor & 1);
+					aux->color = REALC(3.0) + REALC(16.0) * (newColor & 1);
 					continue;
 				}
 				listX[count] = (i == 0) ? nextX + digit : nextX - digit;
@@ -176,6 +176,6 @@ REAL4 TwindragonSolidIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 	aux->dist = best / aux->DE;
 
 	// a large z ends the iteration, so that the shape is calculated only once
-	z = (REAL4){1e10f, 0.0f, 0.0f, 0.0f};
+	z = (REAL4){REALC(1e10), REALC(0.0), REALC(0.0), REALC(0.0)};
 	return z;
 }

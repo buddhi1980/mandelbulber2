@@ -44,25 +44,25 @@ REAL4 WedgeCrystalIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 	REAL gaps[8];
 	REAL sizes[8];
 	gaps[0] = gap;
-	sizes[0] = 1.0f;
+	sizes[0] = REALC(1.0);
 	int l;
 	for (l = 1; l < 8; l++)
 	{
 		gaps[l] = gaps[l - 1] * gapScale;
-		sizes[l] = sizes[l - 1] * 0.5f;
+		sizes[l] = sizes[l - 1] * REALC(0.5);
 		bestWay[l] = 0;
 	}
 
 	// the centre of the prism is at the origin
-	sx[0] = z.x + 0.35f;
-	sy[0] = z.y + 0.6f;
-	sz[0] = z.z + 0.5f;
+	sx[0] = z.x + REALC(0.35);
+	sy[0] = z.y + REALC(0.6);
+	sz[0] = z.z + REALC(0.5);
 	REAL start = max(-sx[0], -sy[0]);
-	start = max(start, fabs(sz[0] - 0.5f) - 0.5f);
-	start = max(start, 0.8660254038f * (sx[0] - 1.0f) + 0.5f * sy[0]) + gap;
+	start = max(start, fabs(sz[0] - REALC(0.5)) - REALC(0.5));
+	start = max(start, REALC(0.8660254038) * (sx[0] - REALC(1.0)) + REALC(0.5) * sy[0]) + gap;
 
-	REAL best = 1.0e20f;
-	if (depth == 0 || start > 0.2f)
+	REAL best = REALC(1.0e20);
+	if (depth == 0 || start > REALC(0.2))
 	{
 		best = start;
 	}
@@ -82,48 +82,48 @@ REAL4 WedgeCrystalIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 					REAL cz;
 					if (n < 2)
 					{
-						REAL u = sx[l] - 0.75f;
-						REAL v = sy[l] - 0.4330127019f;
-						ax = 0.5f * u - 0.8660254038f * v;
-						by = -0.8660254038f * u - 0.5f * v;
+						REAL u = sx[l] - REALC(0.75);
+						REAL v = sy[l] - REALC(0.4330127019);
+						ax = REALC(0.5) * u - REALC(0.8660254038) * v;
+						by = -REALC(0.8660254038) * u - REALC(0.5) * v;
 						cz = sz[l];
 						if (n == 1) ax = -ax;
 					}
 					else if (n < 4)
 					{
 						ax = sx[l];
-						by = sy[l] - 0.8660254038f;
+						by = sy[l] - REALC(0.8660254038);
 						cz = sz[l];
 						if (n == 3) by = -by;
 					}
 					else if (n == 4)
 					{
-						ax = sx[l] - 0.5f;
+						ax = sx[l] - REALC(0.5);
 						by = sy[l];
-						cz = sz[l] - 0.5f;
+						cz = sz[l] - REALC(0.5);
 					}
 					else if (n == 5)
 					{
 						ax = sx[l];
-						by = sy[l] - 0.8660254038f;
-						cz = sz[l] - 0.5f;
+						by = sy[l] - REALC(0.8660254038);
+						cz = sz[l] - REALC(0.5);
 					}
 					else if (n == 6)
 					{
-						ax = sz[l] - 0.5f;
+						ax = sz[l] - REALC(0.5);
 						by = sy[l];
 						cz = sx[l];
 					}
 					else
 					{
-						ax = 1.0f - sz[l];
-						by = 0.8660254038f - sy[l];
+						ax = REALC(1.0) - sz[l];
+						by = REALC(0.8660254038) - sy[l];
 						cz = sx[l];
 					}
 					// planes of the part, its short edges are 0.5f
 					REAL d = max(-ax, -by);
-					d = max(d, fabs(cz - 0.25f) - 0.25f);
-					d = max(d, 0.8660254038f * (ax - 0.5f) + 0.5f * by);
+					d = max(d, fabs(cz - REALC(0.25)) - REALC(0.25));
+					d = max(d, REALC(0.8660254038) * (ax - REALC(0.5)) + REALC(0.5) * by);
 					d = max(d * sizes[l] + gaps[l + 1], hull);
 					if (l + 1 == depth)
 					{
@@ -134,7 +134,7 @@ REAL4 WedgeCrystalIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 							for (int k = 0; k <= l; k++)
 								bestWay[k] = way[k];
 						}
-						d = 1.0e20f;
+						d = REALC(1.0e20);
 					}
 					bound[8 * l + n] = d;
 				}
@@ -161,7 +161,7 @@ REAL4 WedgeCrystalIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 				continue;
 			}
 
-			bound[8 * l + next] = 1.0e20f;
+			bound[8 * l + next] = REALC(1.0e20);
 			way[l] = next;
 			hull = nearest;
 			REAL x = sx[l];
@@ -172,58 +172,58 @@ REAL4 WedgeCrystalIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 			REAL nz;
 			if (next < 2)
 			{
-				REAL u = x - 0.75f;
-				REAL v = y - 0.4330127019f;
-				nx = 0.5f * u - 0.8660254038f * v;
-				ny = -0.8660254038f * u - 0.5f * v;
+				REAL u = x - REALC(0.75);
+				REAL v = y - REALC(0.4330127019);
+				nx = REALC(0.5) * u - REALC(0.8660254038) * v;
+				ny = -REALC(0.8660254038) * u - REALC(0.5) * v;
 				nz = zz;
 				if (next == 1) nx = -nx;
 			}
 			else if (next < 4)
 			{
 				nx = x;
-				ny = y - 0.8660254038f;
+				ny = y - REALC(0.8660254038);
 				nz = zz;
 				if (next == 3) ny = -ny;
 			}
 			else if (next == 4)
 			{
-				nx = x - 0.5f;
+				nx = x - REALC(0.5);
 				ny = y;
-				nz = zz - 0.5f;
+				nz = zz - REALC(0.5);
 			}
 			else if (next == 5)
 			{
 				nx = x;
-				ny = y - 0.8660254038f;
-				nz = zz - 0.5f;
+				ny = y - REALC(0.8660254038);
+				nz = zz - REALC(0.5);
 			}
 			else if (next == 6)
 			{
-				nx = zz - 0.5f;
+				nx = zz - REALC(0.5);
 				ny = y;
 				nz = x;
 			}
 			else
 			{
-				nx = 1.0f - zz;
-				ny = 0.8660254038f - y;
+				nx = REALC(1.0) - zz;
+				ny = REALC(0.8660254038) - y;
 				nz = x;
 			}
 			l++;
-			sx[l] = 2.0f * nx;
-			sy[l] = 2.0f * ny;
-			sz[l] = 2.0f * nz;
+			sx[l] = REALC(2.0) * nx;
+			sy[l] = REALC(2.0) * ny;
+			sz[l] = REALC(2.0) * nz;
 			open = true;
 		}
 	}
 
 	// color: direction of the axis of the nearest piece
-	if (depth > 0 && start <= 0.2f)
+	if (depth > 0 && start <= REALC(0.2))
 	{
-		REAL ax = 0.0f;
-		REAL ay = 0.0f;
-		REAL az = 1.0f;
+		REAL ax = REALC(0.0);
+		REAL ay = REALC(0.0);
+		REAL az = REALC(1.0);
 		for (l = depth - 1; l >= 0; l--)
 		{
 			int n = bestWay[l];
@@ -232,8 +232,8 @@ REAL4 WedgeCrystalIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 			if (n < 2)
 			{
 				if (n == 1) tx = -tx;
-				ax = 0.5f * tx - 0.8660254038f * ty;
-				ay = -0.8660254038f * tx - 0.5f * ty;
+				ax = REALC(0.5) * tx - REALC(0.8660254038) * ty;
+				ay = -REALC(0.8660254038) * tx - REALC(0.5) * ty;
 			}
 			else if (n == 3)
 			{
@@ -251,14 +251,14 @@ REAL4 WedgeCrystalIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 				az = -tx;
 			}
 		}
-		aux->color = 1.0f + 4.0f * fabs(ax) + 8.0f * fabs(ay);
+		aux->color = REALC(1.0) + REALC(4.0) * fabs(ax) + REALC(8.0) * fabs(ay);
 	}
 
 	aux->dist = min(aux->dist, best / aux->DE);
 
 	// one evaluation is enough: the point is moved behind the bailout radius
-	z.x = 1000.0f;
-	z.y = 0.0f;
-	z.z = 0.0f;
+	z.x = REALC(1000.0);
+	z.y = REALC(0.0);
+	z.z = REALC(0.0);
 	return z;
 }

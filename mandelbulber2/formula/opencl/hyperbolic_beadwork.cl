@@ -33,17 +33,17 @@ REAL4 HyperbolicBeadworkIteration(REAL4 z, __global sFractalCl *fractal, sExtend
 	REAL px = z.x;
 	REAL py = z.y;
 	REAL pz = z.z;
-	REAL col = 0.0f;
+	REAL col = REALC(0.0);
 
 	// hyperbolic lengths of the triangle with the angles pi / 5 (corner), pi / 4f, pi / 2
-	REAL halfEdge = 0.6268696629f; // acosh(native_cos(pi / 4) / native_sin(pi / 5))
-	REAL mirrorX = 1.7989074399f;	 // centre of the sphere that is the third mirror
-	REAL mirrorR2 = 2.2360679775f; // mirrorX * mirrorX - 1
+	REAL halfEdge = REALC(0.6268696629); // acosh(native_cos(pi / 4) / native_sin(pi / 5))
+	REAL mirrorX = REALC(1.7989074399);	 // centre of the sphere that is the third mirror
+	REAL mirrorR2 = REALC(2.2360679775); // mirrorX * mirrorX - 1
 
 	int beads = fractal->transformCommon.int6; // beads per edge
 	if (beads < 1) beads = 1;
-	REAL step = 2.0f * halfEdge / beads;
-	REAL size = 0.25f * step * fabs(fractal->transformCommon.scale1);
+	REAL step = REALC(2.0) * halfEdge / beads;
+	REAL size = REALC(0.25) * step * fabs(fractal->transformCommon.scale1);
 
 	// tanh of the half radius for the beads on edges, at corners and in the middle of squares
 	REAL tEdge = tanh(size);
@@ -51,37 +51,37 @@ REAL4 HyperbolicBeadworkIteration(REAL4 z, __global sFractalCl *fractal, sExtend
 	REAL tMiddle = tanh(size * fabs(fractal->transformCommon.scale2));
 
 	// all beads are between two spherical caps through the rim of the disk
-	REAL apex = max(max(tEdge, tCorner), max(tMiddle, 0.01f));
-	REAL capC = (1.0f - apex * apex) / (2.0f * apex);
-	REAL capR = (1.0f + apex * apex) / (2.0f * apex);
+	REAL apex = max(max(tEdge, tCorner), max(tMiddle, REALC(0.01)));
+	REAL capC = (REALC(1.0) - apex * apex) / (REALC(2.0) * apex);
+	REAL capR = (REALC(1.0) + apex * apex) / (REALC(2.0) * apex);
 	REAL rr = px * px + py * py + pz * pz;
-	REAL lens = (rr + 2.0f * capC * fabs(pz) - 1.0f)
+	REAL lens = (rr + REALC(2.0) * capC * fabs(pz) - REALC(1.0))
 							/ (native_sqrt(px * px + py * py + (fabs(pz) + capC) * (fabs(pz) + capC)) + capR);
 	REAL dist = lens;
 
-	if (lens < 0.1f && rr < 0.999999f)
+	if (lens < REALC(0.1) && rr < REALC(0.999999))
 	{
-		REAL inside = 1.0f - rr;
+		REAL inside = REALC(1.0) - rr;
 		REAL r = native_sqrt(rr);
 
 		// movement of the pattern in the hyperbolic plane
 		REAL bx = fractal->transformCommon.offset000.x;
 		REAL by = fractal->transformCommon.offset000.y;
 		REAL bb = bx * bx + by * by;
-		if (bb > 0.9025f)
+		if (bb > REALC(0.9025))
 		{
-			REAL shrink = 0.95f / native_sqrt(bb);
+			REAL shrink = REALC(0.95) / native_sqrt(bb);
 			bx *= shrink;
 			by *= shrink;
-			bb = 0.9025f;
+			bb = REALC(0.9025);
 		}
-		REAL bp = 2.0f * (bx * px + by * py);
-		REAL den = 1.0f / (1.0f + bp + bb * rr);
-		REAL fb = 1.0f + bp + rr;
-		px = (fb * bx + (1.0f - bb) * px) * den;
-		py = (fb * by + (1.0f - bb) * py) * den;
-		pz = (1.0f - bb) * pz * den;
-		REAL w = (1.0f - bb) * inside * den; // 1 - |p|^2, kept apart because of its precision
+		REAL bp = REALC(2.0) * (bx * px + by * py);
+		REAL den = REALC(1.0) / (REALC(1.0) + bp + bb * rr);
+		REAL fb = REALC(1.0) + bp + rr;
+		px = (fb * bx + (REALC(1.0) - bb) * px) * den;
+		py = (fb * by + (REALC(1.0) - bb) * py) * den;
+		pz = (REALC(1.0) - bb) * pz * den;
+		REAL w = (REALC(1.0) - bb) * inside * den; // 1 - |p|^2, kept apart because of its precision
 
 		// reflections into the triangle
 		int n;
@@ -91,11 +91,11 @@ REAL4 HyperbolicBeadworkIteration(REAL4 z, __global sFractalCl *fractal, sExtend
 			py = fabs(py);
 			for (int k = 0; k < 2; k++)
 			{
-				REAL side = 0.8090169944f * py - 0.5877852523f * px; // line at the angle pi / 5
-				if (side > 0.0f)
+				REAL side = REALC(0.8090169944) * py - REALC(0.5877852523) * px; // line at the angle pi / 5
+				if (side > REALC(0.0))
 				{
-					px += 1.1755705046f * side;
-					py = fabs(py - 1.6180339888f * side);
+					px += REALC(1.1755705046) * side;
+					py = fabs(py - REALC(1.6180339888) * side);
 				}
 			}
 			REAL mx = px - mirrorX;
@@ -112,67 +112,67 @@ REAL4 HyperbolicBeadworkIteration(REAL4 z, __global sFractalCl *fractal, sExtend
 			w *= scale;
 		}
 
-		REAL nearest = 0.0f; // tanh of the half hyperbolic distance
+		REAL nearest = REALC(0.0); // tanh of the half hyperbolic distance
 		if (ready)
 		{
 			// bead at the corner, u is tanh of the half distance to its centre
 			REAL d2 = px * px + py * py + pz * pz;
 			REAL u = native_sqrt(d2);
-			nearest = (u - tCorner) / (1.0f - u * tCorner);
-			col = 1.0f;
+			nearest = (u - tCorner) / (REALC(1.0) - u * tCorner);
+			col = REALC(1.0);
 
 			// nearest bead on the edge
-			REAL q = 2.0f * px / (1.0f + d2);
-			if (q > 0.999f) q = 0.999f;
-			int k = (int)(floor(0.5f * log((1.0f + q) / (1.0f - q)) / step + 0.5f));
+			REAL q = REALC(2.0) * px / (REALC(1.0) + d2);
+			if (q > REALC(0.999)) q = REALC(0.999);
+			int k = (int)(floor(REALC(0.5) * log((REALC(1.0) + q) / (REALC(1.0) - q)) / step + REALC(0.5)));
 			if (k > beads / 2) k = beads / 2;
 			if (k < 1) k = 1;
 			if (beads > 1)
 			{
-				REAL c = tanh(0.5f * step * k);
+				REAL c = tanh(REALC(0.5) * step * k);
 				d2 = (px - c) * (px - c) + py * py + pz * pz;
-				u = native_sqrt(d2 / (d2 + w * (1.0f - c * c)));
-				u = (u - tEdge) / (1.0f - u * tEdge);
+				u = native_sqrt(d2 / (d2 + w * (REALC(1.0) - c * c)));
+				u = (u - tEdge) / (REALC(1.0) - u * tEdge);
 				if (u < nearest)
 				{
 					nearest = u;
-					col = 3.0f + 4.0f * k / beads;
+					col = REALC(3.0) + REALC(4.0) * k / beads;
 				}
 			}
 
 			// bead in the middle of the square
-			if (tMiddle > 0.0f)
+			if (tMiddle > REALC(0.0))
 			{
-				REAL cx = px - 0.3219688836f;
-				REAL cy = py - 0.2339240866f;
+				REAL cx = px - REALC(0.3219688836);
+				REAL cy = py - REALC(0.2339240866);
 				d2 = cx * cx + cy * cy + pz * pz;
-				u = native_sqrt(d2 / (d2 + w * 0.8416155597f));
-				u = (u - tMiddle) / (1.0f - u * tMiddle);
+				u = native_sqrt(d2 / (d2 + w * REALC(0.8416155597)));
+				u = (u - tMiddle) / (REALC(1.0) - u * tMiddle);
 				if (u < nearest)
 				{
 					nearest = u;
-					col = 7.0f;
+					col = REALC(7.0);
 				}
 			}
 		}
-		REAL beadDist = inside * nearest / (1.0f + r * nearest);
+		REAL beadDist = inside * nearest / (REALC(1.0) + r * nearest);
 		if (beadDist > dist) dist = beadDist;
 	}
 
 	// round plate under the beads
 	if (fractal->transformCommon.functionEnabled)
 	{
-		REAL thickness = 0.5f * fractal->transformCommon.offsetp05;
-		REAL dr = native_sqrt(z.x * z.x + z.y * z.y) - 1.04f;
+		REAL thickness = REALC(0.5) * fractal->transformCommon.offsetp05;
+		REAL dr = native_sqrt(z.x * z.x + z.y * z.y) - REALC(1.04);
 		REAL dz = fabs(z.z + thickness) - thickness;
-		REAL plate = min(max(dr, dz), 0.0f);
-		dr = max(dr, 0.0f);
-		dz = max(dz, 0.0f);
+		REAL plate = min(max(dr, dz), REALC(0.0));
+		dr = max(dr, REALC(0.0));
+		dz = max(dz, REALC(0.0));
 		plate += native_sqrt(dr * dr + dz * dz);
 		if (plate < dist)
 		{
 			dist = plate;
-			col = 9.0f;
+			col = REALC(9.0);
 		}
 	}
 
@@ -180,8 +180,8 @@ REAL4 HyperbolicBeadworkIteration(REAL4 z, __global sFractalCl *fractal, sExtend
 	aux->color = col;
 
 	// one evaluation is enough: the point is moved behind the bailout radius
-	z.x = 1000.0f;
-	z.y = 0.0f;
-	z.z = 0.0f;
+	z.x = REALC(1000.0);
+	z.y = REALC(0.0);
+	z.z = REALC(0.0);
 	return z;
 }

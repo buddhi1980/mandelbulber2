@@ -150,7 +150,8 @@ Device selection for the renderer: enable switch (`opencl_enabled`), platform li
 (`listWidget_opencl_platform_list`, writes `opencl_platform`), multi-select device list
 (`listWidget_opencl_device_list`, joined hashes stored in `opencl_device_list`), device type filter
 (`opencl_device_type`: gpu/default/all/cpu/accelerator), precision (`opencl_precision`: single /
-double - **experimental, the double path is not usable yet**, issue #442; see
+double; the combo box is enabled only when OpenCL is enabled and every selected device
+supports FP64, otherwise it shows a warning and the renderer falls back to single; see
 [engines](../01-overview/03-cpu-and-opencl-engines.md)), memory limit (`opencl_memory_limit` MB with slider + suggested value), job size multiplier
 (`opencl_job_size_multiplier`), `checkBox_opencl_use_fast_relaxed_math`,
 `checkBox_opencl_disable_build_cache`, a *clang-format path* field

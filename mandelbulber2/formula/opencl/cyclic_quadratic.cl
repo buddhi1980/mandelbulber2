@@ -40,12 +40,12 @@ REAL4 CyclicQuadraticIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 	REAL r = native_sqrt(z.x * z.x + z.y * z.y + z.z * z.z);
 	// Far away from the shape 0.5f * r * log(r) / DE is larger than the real distance. The first
 	// iteration makes DE larger there, like the limit for 2D Julia sets (Koebe 1/4 theorem).
-	if (aux->i == 0 && r > 1.5f) aux->DE *= max(1.0f, log(r) / (1.0f - 1.0f / (r * r)));
-	aux->DE = aux->DE * 2.0f * native_sqrt(row * column) + 1.0f;
+	if (aux->i == 0 && r > REALC(1.5)) aux->DE *= max(REALC(1.0), log(r) / (REALC(1.0) - REALC(1.0) / (r * r)));
+	aux->DE = aux->DE * REALC(2.0) * native_sqrt(row * column) + REALC(1.0);
 
-	REAL newX = z.x * (z.x + 2.0f * z.z);
-	REAL newY = z.y * (z.y + 2.0f * z.x);
-	REAL newZ = z.z * (z.z + 2.0f * z.y);
+	REAL newX = z.x * (z.x + REALC(2.0) * z.z);
+	REAL newY = z.y * (z.y + REALC(2.0) * z.x);
+	REAL newZ = z.z * (z.z + REALC(2.0) * z.y);
 	z.x = newX;
 	z.y = newY;
 	z.z = newZ;

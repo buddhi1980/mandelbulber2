@@ -33,42 +33,42 @@
 REAL4 PorousReefIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
 	// random numbers of the first layer: directions x, y, z and phase
-	REAL ax[12] = {0.013006f, 0.222474f, -0.869864f, 0.012124f, -0.829100f, -0.610619f, 0.038852f,
-		-0.253034f, 0.866081f, -0.911043f, 0.188850f, -0.654291f};
-	REAL ay[12] = {-0.007069f, 0.879103f, -0.181362f, -0.939849f, -0.228779f, -0.700687f, 0.772754f,
-		-0.934186f, 0.304985f, 0.186307f, -0.500642f, -0.053792f};
-	REAL az[12] = {-0.999890f, -0.421525f, 0.458741f, -0.341375f, 0.510150f, 0.369029f, 0.633515f,
-		-0.251537f, 0.396091f, 0.367819f, 0.844804f, -0.754327f};
-	REAL ap[12] = {5.800437f, 4.325982f, 4.044827f, 3.628117f, 5.730237f, 5.707232f, 2.338889f,
-		2.107294f, 5.260100f, 2.087598f, 0.958646f, 1.870125f};
+	REAL ax[12] = {REALC(0.013006), REALC(0.222474), -REALC(0.869864), REALC(0.012124), -REALC(0.829100), -REALC(0.610619), REALC(0.038852),
+		-REALC(0.253034), REALC(0.866081), -REALC(0.911043), REALC(0.188850), -REALC(0.654291)};
+	REAL ay[12] = {-REALC(0.007069), REALC(0.879103), -REALC(0.181362), -REALC(0.939849), -REALC(0.228779), -REALC(0.700687), REALC(0.772754),
+		-REALC(0.934186), REALC(0.304985), REALC(0.186307), -REALC(0.500642), -REALC(0.053792)};
+	REAL az[12] = {-REALC(0.999890), -REALC(0.421525), REALC(0.458741), -REALC(0.341375), REALC(0.510150), REALC(0.369029), REALC(0.633515),
+		-REALC(0.251537), REALC(0.396091), REALC(0.367819), REALC(0.844804), -REALC(0.754327)};
+	REAL ap[12] = {REALC(5.800437), REALC(4.325982), REALC(4.044827), REALC(3.628117), REALC(5.730237), REALC(5.707232), REALC(2.338889),
+		REALC(2.107294), REALC(5.260100), REALC(2.087598), REALC(0.958646), REALC(1.870125)};
 	// second layer
-	REAL bx[12] = {-0.275365f, -0.453814f, 0.639545f, -0.069095f, -0.991103f, 0.346472f, 0.541440f,
-		-0.536953f, 0.839689f, 0.505838f, -0.205747f, -0.854742f};
-	REAL by[12] = {0.950635f, -0.171061f, -0.617025f, 0.464726f, -0.054863f, 0.924809f, 0.194469f,
-		0.799551f, -0.432186f, 0.862117f, 0.960229f, 0.442638f};
-	REAL bz[12] = {-0.143060f, 0.874523f, 0.458544f, -0.882754f, 0.121260f, -0.157114f, 0.817940f,
-		-0.269073f, 0.328842f, 0.029710f, -0.188757f, -0.271087f};
-	REAL bp[12] = {2.089609f, 3.340520f, 3.858151f, 1.465431f, 5.695675f, 2.876673f, 5.422461f,
-		3.990641f, 3.985737f, 3.243654f, 3.172692f, 4.329083f};
+	REAL bx[12] = {-REALC(0.275365), -REALC(0.453814), REALC(0.639545), -REALC(0.069095), -REALC(0.991103), REALC(0.346472), REALC(0.541440),
+		-REALC(0.536953), REALC(0.839689), REALC(0.505838), -REALC(0.205747), -REALC(0.854742)};
+	REAL by[12] = {REALC(0.950635), -REALC(0.171061), -REALC(0.617025), REALC(0.464726), -REALC(0.054863), REALC(0.924809), REALC(0.194469),
+		REALC(0.799551), -REALC(0.432186), REALC(0.862117), REALC(0.960229), REALC(0.442638)};
+	REAL bz[12] = {-REALC(0.143060), REALC(0.874523), REALC(0.458544), -REALC(0.882754), REALC(0.121260), -REALC(0.157114), REALC(0.817940),
+		-REALC(0.269073), REALC(0.328842), REALC(0.029710), -REALC(0.188757), -REALC(0.271087)};
+	REAL bp[12] = {REALC(2.089609), REALC(3.340520), REALC(3.858151), REALC(1.465431), REALC(5.695675), REALC(2.876673), REALC(5.422461),
+		REALC(3.990641), REALC(3.985737), REALC(3.243654), REALC(3.172692), REALC(4.329083)};
 
-	REAL frequency = max(fabs(fractal->transformCommon.scale6), 1e-6f);
+	REAL frequency = max(fabs(fractal->transformCommon.scale6), REALC(1e-6));
 	REAL wall = fractal->transformCommon.offsetp05;
-	REAL amplitude = 0.408248f; // square root of 2 / 12
+	REAL amplitude = REALC(0.408248); // square root of 2 / 12
 
 	REAL dist =
 		native_sqrt(z.x * z.x + z.y * z.y + z.z * z.z) - fractal->transformCommon.scale1p1; // ball
 
-	if (dist < 0.3f)
+	if (dist < REALC(0.3))
 	{
 		// large pores
-		REAL sum = 0.0f;
+		REAL sum = REALC(0.0);
 		for (int i = 0; i < 12; i++)
 		{
 			sum += native_cos(frequency * (ax[i] * z.x + ay[i] * z.y + az[i] * z.z) + ap[i]);
 		}
-		REAL large = (sum - fractal->transformCommon.offset0 / amplitude) / (frequency * 7.50615f);
+		REAL large = (sum - fractal->transformCommon.offset0 / amplitude) / (frequency * REALC(7.50615));
 		dist = max(dist, large);
-		aux->color = 2.0f;
+		aux->color = REALC(2.0);
 
 		// small pores: only below the solid band
 		if (large < -wall)
@@ -76,24 +76,24 @@ REAL4 PorousReefIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 			REAL4 p = z;
 			if (fractal->transformCommon.functionEnabledRFalse)
 				p = Matrix33MulFloat4(fractal->transformCommon.rotationMatrix, p);
-			REAL frequency2 = frequency * max(fabs(fractal->transformCommon.scale4), 1e-6f);
+			REAL frequency2 = frequency * max(fabs(fractal->transformCommon.scale4), REALC(1e-6));
 			REAL stretch = fabs(fractal->transformCommon.scale05);
 			p.x *= stretch;
-			sum = 0.0f;
+			sum = REALC(0.0);
 			for (int i = 0; i < 12; i++)
 			{
 				sum += native_cos(frequency2 * (bx[i] * p.x + by[i] * p.y + bz[i] * p.z) + bp[i]);
 			}
 			REAL fine = (sum - fractal->transformCommon.offsetA0 / amplitude)
-									/ (frequency2 * max(stretch, 1.0f) * 8.48160f);
+									/ (frequency2 * max(stretch, REALC(1.0)) * REALC(8.48160));
 			dist = max(dist, min(-large - wall, fine));
-			aux->color = 14.0f - 60.0f * large;
+			aux->color = REALC(14.0) - REALC(60.0) * large;
 		}
 	}
 
 	aux->dist = dist / aux->DE;
 
 	// a large z ends the iteration, so that the shape is calculated only once
-	z = (REAL4){1e10f, 0.0f, 0.0f, 0.0f};
+	z = (REAL4){REALC(1e10), REALC(0.0), REALC(0.0), REALC(0.0)};
 	return z;
 }

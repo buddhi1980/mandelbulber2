@@ -25,11 +25,11 @@
 
 REAL4 AboxMod1V2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
-	REAL addCol = 0.0f;
+	REAL addCol = REALC(0.0);
 	// Step 1: Mandelbox scale variation
 	// Scale = Scale + Scale_vary*(abs(Scale)-1)
 	REAL actualScale =
-		fractal->mandelbox.scale + fractal->mandelboxVary4D.scaleVary * (fabs(aux->actualScale) - 1.0f);
+		fractal->mandelbox.scale + fractal->mandelboxVary4D.scaleVary * (fabs(aux->actualScale) - REALC(1.0));
 	aux->actualScale = actualScale;
 
 	// Step 2: Box fold with FoldX/Y/ZMod (additionConstant000)
@@ -84,7 +84,7 @@ REAL4 AboxMod1V2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 
 		// Step 4: Scale by actualScale
 	z *= actualScale;
-	aux->DE = aux->DE * fabs(actualScale) + 1.0f;
+	aux->DE = aux->DE * fabs(actualScale) + REALC(1.0);
 
 	// rotation
 	if (aux->i >= fractal->transformCommon.startIterationsR
@@ -102,7 +102,7 @@ REAL4 AboxMod1V2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 	{
 		REAL4 addCpx = aux->const_c;
 		if (fractal->transformCommon.addCpixelEnabledFalse)
-			addCpx = (REAL4){addCpx.y, addCpx.x, addCpx.z, 0.0f};
+			addCpx = (REAL4){addCpx.y, addCpx.x, addCpx.z, REALC(0.0)};
 		z.x += addCpx.y * fractal->transformCommon.offsetA000.x; // c.x c.y swap
 		z.y += addCpx.x * fractal->transformCommon.offsetA000.y;
 		z.z += addCpx.z * fractal->transformCommon.offsetA000.z;
@@ -124,11 +124,11 @@ REAL4 AboxMod1V2Iteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 				- fabs(z - fractal->transformCommon.offsetF000) - z;
 
 		// color mode 2
-		REAL4 invLimit = 1.0 / fractal->transformCommon.offsetF000;
+		REAL4 invLimit = REALC(1.0) / fractal->transformCommon.offsetF000;
 		REAL4 factor = fractal->transformCommon.additionConstantP000;
-		addCol += factor.x * min(fabs(z.x) * invLimit.x, 1.0f);
-		addCol += factor.y * min(fabs(z.y) * invLimit.y, 1.0f);
-		addCol += factor.z * min(fabs(z.z) * invLimit.z, 1.0f);
+		addCol += factor.x * min(fabs(z.x) * invLimit.x, REALC(1.0));
+		addCol += factor.y * min(fabs(z.y) * invLimit.y, REALC(1.0));
+		addCol += factor.z * min(fabs(z.z) * invLimit.z, REALC(1.0));
 	}
 
 	// Rotation

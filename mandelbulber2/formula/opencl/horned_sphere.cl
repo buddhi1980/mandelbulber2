@@ -31,38 +31,38 @@
 REAL4 HornedSphereIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
 	int depth = min(fractal->transformCommon.int6, 12);
-	REAL thickness = max(fractal->transformCommon.scale1, 0.001f);
-	REAL opening = min(max(fractal->transformCommon.offset05, 0.05f), 1.5f); // half angle
+	REAL thickness = max(fractal->transformCommon.scale1, REALC(0.001));
+	REAL opening = min(max(fractal->transformCommon.offset05, REALC(0.05)), REALC(1.5)); // half angle
 
 	// the thick ring with the radius 1f, open at the top
-	REAL firstSize = 0.62f; // half of the first opening
+	REAL firstSize = REALC(0.62); // half of the first opening
 	REAL arc = M_PI_F - asin(firstSize);
-	REAL start = 0.34f * thickness;
-	REAL end = 0.13f * thickness;
+	REAL start = REALC(0.34) * thickness;
+	REAL end = REALC(0.13) * thickness;
 	REAL rho = native_sqrt(z.x * z.x + z.z * z.z);
-	REAL angle = 0.0f;
-	if (rho > 0.0f) angle = atan2(fabs(z.x), -z.z);
-	REAL over = max(angle - arc, 0.0f); // angle behind the end of the arc
-	REAL chord = native_sin(0.5f * over);
-	REAL axis = native_sqrt((rho - 1.0f) * (rho - 1.0f) + 4.0f * rho * chord * chord + z.y * z.y);
-	REAL slope = 2.0f * (start - end) / arc; // largest change of the radius per length
-	REAL loss = 1.0f;
-	if (rho > 0.0f) loss = min(2.4674011f * slope * slope / rho, 1.0f);
-	REAL part = min(angle / arc, 1.0f);
-	REAL dist = axis * native_sqrt(1.0f - loss) - start + (start - end) * part * part;
-	dist = max(dist, axis - start - 0.1f); // better in the middle of the ring
-	REAL color = 1.0f;
+	REAL angle = REALC(0.0);
+	if (rho > REALC(0.0)) angle = atan2(fabs(z.x), -z.z);
+	REAL over = max(angle - arc, REALC(0.0)); // angle behind the end of the arc
+	REAL chord = native_sin(REALC(0.5) * over);
+	REAL axis = native_sqrt((rho - REALC(1.0)) * (rho - REALC(1.0)) + REALC(4.0) * rho * chord * chord + z.y * z.y);
+	REAL slope = REALC(2.0) * (start - end) / arc; // largest change of the radius per length
+	REAL loss = REALC(1.0);
+	if (rho > REALC(0.0)) loss = min(REALC(2.4674011) * slope * slope / rho, REALC(1.0));
+	REAL part = min(angle / arc, REALC(1.0));
+	REAL dist = axis * native_sqrt(REALC(1.0) - loss) - start + (start - end) * part * part;
+	dist = max(dist, axis - start - REALC(0.1)); // better in the middle of the ring
+	REAL color = REALC(1.0);
 
 	// Inside of a copy its half opening is 1: the rings have the radius 2/3 and their centers are at
 	// x = -1/3 and x = 1/3
-	REAL ring = 2.0f / 3.0f;
+	REAL ring = REALC(2.0) / REALC(3.0);
 	REAL scale = ring * native_sin(opening); // size of the next copy
-	REAL shift = ring * native_cos(opening) - 0.5f * ring;
+	REAL shift = ring * native_cos(opening) - REALC(0.5) * ring;
 	arc = M_PI_F - opening;
-	start = 0.17f * thickness;
-	end = min(0.2f * scale * thickness, start);
-	slope = 2.0f * (start - end) / (arc * ring);
-	REAL bound = 1.0f + start; // sphere around a copy
+	start = REALC(0.17) * thickness;
+	end = min(REALC(0.2) * scale * thickness, start);
+	slope = REALC(2.0) * (start - end) / (arc * ring);
+	REAL bound = REALC(1.0) + start; // sphere around a copy
 
 	// copies which still have to be searched
 	REAL px[14];
@@ -75,10 +75,10 @@ REAL4 HornedSphereIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 	if (depth > 0)
 	{
 		px[0] = z.x / firstSize;
-		py[0] = (z.z - native_sqrt(1.0f - firstSize * firstSize)) / firstSize;
+		py[0] = (z.z - native_sqrt(REALC(1.0) - firstSize * firstSize)) / firstSize;
 		pz[0] = z.y / firstSize;
 		size[0] = firstSize;
-		gap[0] = -1.0e10f;
+		gap[0] = -REALC(1.0e10);
 		level[0] = 1;
 		waiting = 1;
 	}
@@ -96,30 +96,30 @@ REAL4 HornedSphereIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 		// the nearer copy has to be the last one in the list
 		REAL side =
 			(y * y + (x - shift) * (x - shift) + h * h < y * y + (x + shift) * (x + shift) + h * h)
-				? 1.0f
-				: -1.0f;
+				? REALC(1.0)
+				: -REALC(1.0);
 		for (int n = 0; n < 2; n++)
 		{
 			// one open ring: rx points to its beginning, the plane contains rx and ry
-			REAL rx = side * x - 0.5f * ring;
-			REAL ry = (side < 0.0f) ? y : h;
-			REAL rh = (side < 0.0f) ? h : y;
+			REAL rx = side * x - REALC(0.5) * ring;
+			REAL ry = (side < REALC(0.0)) ? y : h;
+			REAL rh = (side < REALC(0.0)) ? h : y;
 			rho = native_sqrt(rx * rx + ry * ry);
-			angle = 0.0f;
-			if (rho > 0.0f) angle = atan2(fabs(ry), rx);
-			over = max(angle - arc, 0.0f);
-			chord = native_sin(0.5f * over);
-			axis = native_sqrt((rho - ring) * (rho - ring) + 4.0f * rho * ring * chord * chord + rh * rh);
-			loss = 1.0f;
-			if (rho > 0.0f) loss = min(2.4674011f * slope * slope * ring / rho, 1.0f);
-			part = min(angle / arc, 1.0f);
-			REAL horn = axis * native_sqrt(1.0f - loss) - start + (start - end) * part * part;
-			horn = max(horn, axis - start - 0.1f * ring);
+			angle = REALC(0.0);
+			if (rho > REALC(0.0)) angle = atan2(fabs(ry), rx);
+			over = max(angle - arc, REALC(0.0));
+			chord = native_sin(REALC(0.5) * over);
+			axis = native_sqrt((rho - ring) * (rho - ring) + REALC(4.0) * rho * ring * chord * chord + rh * rh);
+			loss = REALC(1.0);
+			if (rho > REALC(0.0)) loss = min(REALC(2.4674011) * slope * slope * ring / rho, REALC(1.0));
+			part = min(angle / arc, REALC(1.0));
+			REAL horn = axis * native_sqrt(REALC(1.0) - loss) - start + (start - end) * part * part;
+			horn = max(horn, axis - start - REALC(0.1) * ring);
 			horn *= copySize;
 			if (horn < dist)
 			{
 				dist = horn;
-				color = 1.0f + 2.0f * copyLevel;
+				color = REALC(1.0) + REALC(2.0) * copyLevel;
 			}
 
 			// the smaller copy in its opening
@@ -147,6 +147,6 @@ REAL4 HornedSphereIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 
 	aux->dist = dist / aux->DE;
 	aux->color = color;
-	z.x = 1000.0f; // the shape is complete after one iteration
+	z.x = REALC(1000.0); // the shape is complete after one iteration
 	return z;
 }

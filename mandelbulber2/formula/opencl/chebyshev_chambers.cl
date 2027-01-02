@@ -34,60 +34,60 @@
 
 REAL4 ChebyshevChambersIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
-	REAL degree = max(fractal->transformCommon.scale8, 2.0f);
+	REAL degree = max(fractal->transformCommon.scale8, REALC(2.0));
 	REAL degree2 = degree * degree;
 
 	// Box around the solid. T is at most 1 + aperture in the solid. The box is a bit larger, so that
 	// its sides don't show on the surface.
-	REAL top = 2.0f + max(fractal->transformCommon.offsetp05, 0.0f);
+	REAL top = REALC(2.0) + max(fractal->transformCommon.offsetp05, REALC(0.0));
 	REAL sideAngle = acosh(top) / degree;
 	REAL side = cosh(sideAngle);
 
 	// Distance to the box. The nearest point of the box is also nearer to all points of the solid,
 	// and both distances are the sides of a triangle with at least a right angle.
 	REAL4 p = fabs(z);
-	REAL ox = max(p.x - side, 0.0f);
-	REAL oy = max(p.y - side, 0.0f);
-	REAL oz = max(p.z - side, 0.0f);
+	REAL ox = max(p.x - side, REALC(0.0));
+	REAL oy = max(p.y - side, REALC(0.0));
+	REAL oz = max(p.z - side, REALC(0.0));
 	REAL outside = ox * ox + oy * oy + oz * oz;
 	REAL dist = native_sqrt(outside);
-	REAL color = 8.0f * length(z);
+	REAL color = REALC(8.0) * length(z);
 
-	if (dist < 0.3f)
+	if (dist < REALC(0.3))
 	{
 		REAL pos[3];
 		pos[0] = min(p.x, side);
 		pos[1] = min(p.y, side);
 		pos[2] = min(p.z, side);
-		REAL sum = 1.0f - fractal->transformCommon.offsetp05;
-		REAL gradient2 = 0.0f;
+		REAL sum = REALC(1.0) - fractal->transformCommon.offsetp05;
+		REAL gradient2 = REALC(0.0);
 		for (int n = 0; n < 3; n++)
 		{
-			REAL root = native_sqrt(fabs((1.0f - pos[n]) * (1.0f + pos[n])));
+			REAL root = native_sqrt(fabs((REALC(1.0) - pos[n]) * (REALC(1.0) + pos[n])));
 			REAL slope = degree2;
-			if (pos[n] < 1.0f)
+			if (pos[n] < REALC(1.0))
 			{
 				REAL angle = degree * acos(pos[n]);
 				sum += native_cos(angle);
-				if (root * degree > 0.001f) slope = degree * native_sin(angle) / root;
+				if (root * degree > REALC(0.001)) slope = degree * native_sin(angle) / root;
 			}
 			else
 			{
 				REAL angle = degree * acosh(pos[n]);
 				sum += cosh(angle);
-				if (root * degree > 0.001f) slope = degree * sinh(angle) / root;
+				if (root * degree > REALC(0.001)) slope = degree * sinh(angle) / root;
 			}
 			gradient2 += slope * slope;
 		}
 
-		REAL inside = 0.0f;
-		if (sum > 0.0f)
+		REAL inside = REALC(0.0);
+		if (sum > REALC(0.0))
 		{
 			REAL sideRoot = sinh(sideAngle);
-			REAL maxSlope = degree * native_sqrt(top * top - 1.0f) / sideRoot;
+			REAL maxSlope = degree * native_sqrt(top * top - REALC(1.0)) / sideRoot;
 			REAL second = (degree2 * top - side * maxSlope) / (sideRoot * sideRoot);
-			inside = 2.0f * sum / (native_sqrt(gradient2) + native_sqrt(gradient2 + 2.0f * second * sum));
-			inside = max(inside, sum / (1.7320508075688772f * maxSlope));
+			inside = REALC(2.0) * sum / (native_sqrt(gradient2) + native_sqrt(gradient2 + REALC(2.0) * second * sum));
+			inside = max(inside, sum / (REALC(1.7320508075688772) * maxSlope));
 		}
 		dist = native_sqrt(outside + inside * inside);
 	}
@@ -101,6 +101,6 @@ REAL4 ChebyshevChambersIteration(REAL4 z, __global sFractalCl *fractal, sExtende
 	}
 
 	// The shape is complete after one iteration, so leave the loop.
-	z.x = 1e16f;
+	z.x = REALC(1e16);
 	return z;
 }

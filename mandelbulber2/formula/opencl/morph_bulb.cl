@@ -43,22 +43,22 @@ REAL4 MorphBulbIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *
 	REAL power = fractal->transformCommon.scale5;
 
 	// direction as a complex number w = re + i * im
-	REAL re = 0.0f;
-	REAL im = 0.0f;
-	REAL side = 1.0f; // -1.0f in the lower half
-	if (r > 1.0e-15f)
+	REAL re = REALC(0.0);
+	REAL im = REALC(0.0);
+	REAL side = REALC(1.0); // -1.0f in the lower half
+	if (r > REALC(1.0e-15))
 	{
 		REAL x = z.x / r;
 		REAL y = z.y / r;
 		REAL h = z.z / r;
 		// The function has the symmetry R(i / w) = i / R(w). It turns the lower half to the upper
 		// half, so there is no pole and |w| is never larger than one.
-		REAL k = 1.0f / (1.0f + fabs(h));
+		REAL k = REALC(1.0) / (REALC(1.0) + fabs(h));
 		re = x * k;
 		im = y * k;
-		if (h < 0.0f)
+		if (h < REALC(0.0))
 		{
-			side = -1.0f;
+			side = -REALC(1.0);
 			re = y * k;
 			im = x * k;
 		}
@@ -66,20 +66,20 @@ REAL4 MorphBulbIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *
 
 	// numerator N = w * p and denominator D of the function
 	REAL w2Re = re * re - im * im;
-	REAL w2Im = 2.0f * re * im;
+	REAL w2Im = REALC(2.0) * re * im;
 	REAL w4Re = w2Re * w2Re - w2Im * w2Im;
-	REAL w4Im = 2.0f * w2Re * w2Im;
+	REAL w4Im = REALC(2.0) * w2Re * w2Im;
 	REAL pRe = w4Re + b * w2Re + a;
 	REAL pIm = w4Im + b * w2Im;
 	REAL nRe = re * pRe - im * pIm;
 	REAL nIm = re * pIm + im * pRe;
-	REAL dRe = a * w4Re - b * w2Re + 1.0f;
+	REAL dRe = a * w4Re - b * w2Re + REALC(1.0);
 	REAL dIm = a * w4Im - b * w2Im;
 	// J = N' * D - N * D'
-	REAL fRe = 5.0f * w4Re + 3.0f * b * w2Re + a;
-	REAL fIm = 5.0f * w4Im + 3.0f * b * w2Im;
-	REAL gRe = 4.0f * a * w4Re - 2.0f * b * w2Re;
-	REAL gIm = 4.0f * a * w4Im - 2.0f * b * w2Im;
+	REAL fRe = REALC(5.0) * w4Re + REALC(3.0) * b * w2Re + a;
+	REAL fIm = REALC(5.0) * w4Im + REALC(3.0) * b * w2Im;
+	REAL gRe = REALC(4.0) * a * w4Re - REALC(2.0) * b * w2Re;
+	REAL gIm = REALC(4.0) * a * w4Im - REALC(2.0) * b * w2Im;
 	REAL jRe = fRe * dRe - fIm * dIm - pRe * gRe + pIm * gIm;
 	REAL jIm = fRe * dIm + fIm * dRe - pRe * gIm - pIm * gRe;
 
@@ -87,11 +87,11 @@ REAL4 MorphBulbIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *
 	REAL nn = nRe * nRe + nIm * nIm;
 	REAL dd = dRe * dRe + dIm * dIm;
 	REAL sum = nn + dd;
-	REAL inv = (sum > 1.0e-30f) ? 1.0f / sum : 0.0f; // 0.0f where both are 0
-	REAL newX = 2.0f * (nRe * dRe + nIm * dIm) * inv;
-	REAL newY = 2.0f * (nIm * dRe - nRe * dIm) * inv;
+	REAL inv = (sum > REALC(1.0e-30)) ? REALC(1.0) / sum : REALC(0.0); // 0.0f where both are 0
+	REAL newX = REALC(2.0) * (nRe * dRe + nIm * dIm) * inv;
+	REAL newY = REALC(2.0) * (nIm * dRe - nRe * dIm) * inv;
 	REAL newZ = (nn - dd) * inv;
-	if (side < 0.0f)
+	if (side < REALC(0.0))
 	{
 		REAL temp = newX;
 		newX = newY;
@@ -100,13 +100,13 @@ REAL4 MorphBulbIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *
 	}
 
 	// The direction map is conformal and this is its stretch.
-	REAL stretch = native_sqrt(jRe * jRe + jIm * jIm) * (1.0f + re * re + im * im) * inv;
+	REAL stretch = native_sqrt(jRe * jRe + jIm * jIm) * (REALC(1.0) + re * re + im * im) * inv;
 
 	// Far away from the shape 0.5f * r * log(r) / DE is larger than the real distance. The first
 	// iteration makes DE larger there, like the limit for 2D Julia sets (Koebe 1/4 theorem).
-	if (aux->i == 0 && r > 1.5f) aux->DE *= max(1.0f, log(r) / (1.0f - 1.0f / (r * r)));
-	REAL rPower = (r > 1.0e-15f) ? pow(r, power - 1.0f) : 0.0f;
-	aux->DE = aux->DE * rPower * max(power, stretch) + 1.0f;
+	if (aux->i == 0 && r > REALC(1.5)) aux->DE *= max(REALC(1.0), log(r) / (REALC(1.0) - REALC(1.0) / (r * r)));
+	REAL rPower = (r > REALC(1.0e-15)) ? pow(r, power - REALC(1.0)) : REALC(0.0);
+	aux->DE = aux->DE * rPower * max(power, stretch) + REALC(1.0);
 	rPower *= r;
 	z.x = newX * rPower;
 	z.y = newY * rPower;

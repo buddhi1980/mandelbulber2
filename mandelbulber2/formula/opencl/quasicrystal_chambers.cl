@@ -32,27 +32,27 @@
 
 REAL4 QuasicrystalChambersIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
-	REAL phi = 1.618033988749895f;
-	REAL c1 = 0.5257311121191336f; // components of the unit vectors (0f, 1f, phi)
-	REAL c2 = 0.8506508083520399f;
+	REAL phi = REALC(1.618033988749895);
+	REAL c1 = REALC(0.5257311121191336); // components of the unit vectors (0f, 1f, phi)
+	REAL c2 = REALC(0.8506508083520399);
 	REAL phase = fractal->transformCommon.offset0;
 	REAL radius = fractal->transformCommon.scale015;
 
 	REAL r = length(z);
 	REAL dist = r - radius;
-	REAL color = 10.0f * r / radius;
+	REAL color = REALC(10.0) * r / radius;
 
-	if (dist < 0.3f * radius) // farther away the distance to the sphere is enough
+	if (dist < REALC(0.3) * radius) // farther away the distance to the sphere is enough
 	{
 		REAL wave = fractal->transformCommon.scale5;
-		REAL weight = 1.0f;
-		REAL sumWeights = 0.0f;
-		REAL sum = 0.0f;
-		REAL gx = 0.0f;
-		REAL gy = 0.0f;
-		REAL gz = 0.0f;
-		REAL first = 0.0f; // bounds of the first and second derivative
-		REAL second = 0.0f;
+		REAL weight = REALC(1.0);
+		REAL sumWeights = REALC(0.0);
+		REAL sum = REALC(0.0);
+		REAL gx = REALC(0.0);
+		REAL gy = REALC(0.0);
+		REAL gz = REALC(0.0);
+		REAL first = REALC(0.0); // bounds of the first and second derivative
+		REAL second = REALC(0.0);
 
 		for (int n = 0; n < fractal->transformCommon.int2; n++)
 		{
@@ -96,18 +96,18 @@ REAL4 QuasicrystalChambersIteration(REAL4 z, __global sFractalCl *fractal, sExte
 			weight *= fractal->transformCommon.scale05;
 		}
 
-		if (sumWeights > 0.0f)
+		if (sumWeights > REALC(0.0))
 		{
-			REAL scale = 1.0f / (6.0f * sumWeights);
+			REAL scale = REALC(1.0) / (REALC(6.0) * sumWeights);
 			REAL missing = fractal->transformCommon.offsetp1 - sum * scale;
 			if (fractal->transformCommon.functionEnabledFalse) missing = -missing; // the other side
-			if (missing > 0.0f)
+			if (missing > REALC(0.0))
 			{
 				REAL gradient = scale * native_sqrt(gx * gx + gy * gy + gz * gz);
-				first *= 0.5773502691896258f / sumWeights;
-				second /= 3.0f * sumWeights;
+				first *= REALC(0.5773502691896258) / sumWeights;
+				second /= REALC(3.0) * sumWeights;
 				REAL d =
-					2.0f * missing / (gradient + native_sqrt(gradient * gradient + 2.0f * second * missing));
+					REALC(2.0) * missing / (gradient + native_sqrt(gradient * gradient + REALC(2.0) * second * missing));
 				d = max(d, missing / first);
 				dist = max(dist, d);
 			}
@@ -123,6 +123,6 @@ REAL4 QuasicrystalChambersIteration(REAL4 z, __global sFractalCl *fractal, sExte
 	}
 
 	// The shape is complete after one iteration, so leave the loop.
-	z.x = 1e16f;
+	z.x = REALC(1e16);
 	return z;
 }

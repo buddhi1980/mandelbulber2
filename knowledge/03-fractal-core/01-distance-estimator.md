@@ -171,8 +171,11 @@ is perturbed along X/Y/Z (`calcModeDeltaDE2`, same `forcedMaxiter`) and
 `deltaDE = max(|point| * 1e-14, (advanced_quality ? deltade_relative_delta : 1e-5) * detailSize)`.
 The same DE function list is then applied with `dr` in place of `DE` (linear: `0.5 * r / dr`
 etc.). The **GPU** path differs slightly: `opencl/engines/calculate_distance.cl` uses
-central differences with 6 samples (`min` of the two sides per axis) and a larger floor
-(`1e-6`, `0.1 * detailSize`). The method per sequence can be forced with the
+central differences with 6 samples (`min` of the two sides per axis), a
+precision-scaled perturbation floor `REAL_DELTA_DE_EPS` (`1e-6f` in single
+precision, `1e-14` in double precision, matching the CPU floor in double mode),
+and `0.1 * detailSize` instead of `1e-5 * detailSize` for the non-advanced
+secondary term. The method per sequence can be forced with the
 `delta_DE_method` parameter (`preferredDEMethod` / `forceDeltaDEMethod` /
 `forceAnalyticDE`, `enumDEMethod` in `src/fractal_enums.h`); hybrid sequences fall back to
 delta-DE if any component lacks an analytic DE.
@@ -188,7 +191,11 @@ scale, also the de-facto safety factor), `minN` (points escaping before it get t
 distance raised to `detailSize`), `iteration_threshold_mode` (5x iteration budget for
 normals), `interior_mode` (renders inside volumes by inverting near-surface distances), and
 `advanced_quality` (delta-DE step + threshold clamps). GPU precision: the
-`opencl_precision` parameter adds `#define DOUBLE_PRECISION` to the compiled kernel.
+`opencl_precision` parameter selects single or double geometry at runtime (double requires FP64
+support on all selected devices). The distance-threshold and `CalcDelta` floors use `REAL_EPS`
+(`1e-6f` in single precision, `1e-15` in double precision); this keeps deep-zoom hit points
+close to the CPU renderer. The delta-DE perturbation floor is described above and matches the
+CPU's `1e-14 * |point|` in double mode.
 
 ## Orbit traps tracked during iteration
 

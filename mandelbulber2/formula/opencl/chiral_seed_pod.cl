@@ -35,9 +35,9 @@
 
 REAL4 ChiralSeedPodIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
-	REAL t = 0.5436890126920764f; // solution of t^3 + t^2 + t = 1
+	REAL t = REALC(0.5436890126920764); // solution of t^3 + t^2 + t = 1
 	// size of a bud relative to its parent
-	REAL ratio = max(0.001f, min(fractal->transformCommon.offset02, 0.999f));
+	REAL ratio = max(REALC(0.001), min(fractal->transformCommon.offset02, REALC(0.999)));
 	int levels = min(max(fractal->transformCommon.int3, 1), 3); // generations of buds
 
 	// for each generation: position of a bud relative to its parent, its radius, and the radius of
@@ -47,14 +47,14 @@ REAL4 ChiralSeedPodIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAux
 	REAL p3[3];
 	REAL radius[3];
 	REAL around[3];
-	REAL size = 0.75f * fractal->transformCommon.scaleB1;
+	REAL size = REALC(0.75) * fractal->transformCommon.scaleB1;
 	REAL center = size;
-	REAL shift = 1.0f - ratio;
-	REAL hand = 0.7618575191f * t * t * fractal->transformCommon.scale1;
+	REAL shift = REALC(1.0) - ratio;
+	REAL hand = REALC(0.7618575191) * t * t * fractal->transformCommon.scale1;
 	for (int k = 0; k < levels; k++)
 	{
 		REAL third = max(-t, min(t, hand));
-		REAL len = native_sqrt(1.0f + t * t + third * third);
+		REAL len = native_sqrt(REALC(1.0) + t * t + third * third);
 		p1[k] = shift / len;
 		p2[k] = shift * t / len;
 		p3[k] = shift * third / len;
@@ -73,9 +73,9 @@ REAL4 ChiralSeedPodIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAux
 
 	REAL r = length(z);
 	REAL dist = r - max(center, bound);
-	REAL color = 0.0f;
+	REAL color = REALC(0.0);
 
-	if (dist < 0.3f) // farther away the distance to the bounding sphere is enough
+	if (dist < REALC(0.3)) // farther away the distance to the bounding sphere is enough
 	{
 		dist = r - center;
 
@@ -98,10 +98,10 @@ REAL4 ChiralSeedPodIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAux
 
 				// Distance to the nearest of the 24 buds: sort the absolute values, mirrored is true when
 				// this needs a reflection
-				bool mirrored = p3[level] < 0.0f;
-				if (x[level] < 0.0f) mirrored = !mirrored;
-				if (y[level] < 0.0f) mirrored = !mirrored;
-				if (w[level] < 0.0f) mirrored = !mirrored;
+				bool mirrored = p3[level] < REALC(0.0);
+				if (x[level] < REALC(0.0)) mirrored = !mirrored;
+				if (y[level] < REALC(0.0)) mirrored = !mirrored;
+				if (w[level] < REALC(0.0)) mirrored = !mirrored;
 				REAL w1 = fabs(x[level]);
 				REAL w2 = fabs(y[level]);
 				REAL w3 = fabs(w[level]);
@@ -139,13 +139,13 @@ REAL4 ChiralSeedPodIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAux
 				{
 					// the cheapest way to change the handedness: swap two values or change one sign
 					REAL change = min((w1 - w2) * (s1 - s2), (w2 - w3) * (s2 - s3));
-					dd += 2.0f * min(change, 2.0f * w3 * s3);
+					dd += REALC(2.0) * min(change, REALC(2.0) * w3 * s3);
 				}
 				REAL d = native_sqrt(dd) - radius[level];
 				if (d < dist)
 				{
 					dist = d;
-					color = 4.0f * (level + 1.0f);
+					color = REALC(4.0) * (level + REALC(1.0));
 				}
 
 				if (level == levels - 1) next[level] = 24;
@@ -185,7 +185,7 @@ REAL4 ChiralSeedPodIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAux
 				cy = y[level] - cy;
 				cz = w[level] - cz;
 				REAL limit = dist + around[level];
-				if (limit > 0.0f && cx * cx + cy * cy + cz * cz < limit * limit)
+				if (limit > REALC(0.0) && cx * cx + cy * cy + cz * cz < limit * limit)
 				{
 					level++;
 					x[level] = cx;
@@ -206,6 +206,6 @@ REAL4 ChiralSeedPodIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAux
 	}
 
 	// The shape is complete after one iteration, so leave the loop.
-	z.x = 1e16f;
+	z.x = REALC(1e16);
 	return z;
 }

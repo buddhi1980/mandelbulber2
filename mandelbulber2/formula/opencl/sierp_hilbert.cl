@@ -33,17 +33,17 @@ REAL t14 = max(t9, t10);
 REAL edge2 = fractal->transformCommon.offset1; // default 1.0
 REAL edge1 = fractal->transformCommon.offset2; // default 2.0
 
-REAL t8 = (edge2 <= 0.0f) ? -t7 : edge2 - fabs(edge2 + t7);
-REAL t13 = (edge1 <= 0.0f) ? -t12 : edge1 - fabs(edge1 + t12);
+REAL t8 = (edge2 <= REALC(0.0)) ? -t7 : edge2 - fabs(edge2 + t7);
+REAL t13 = (edge1 <= REALC(0.0)) ? -t12 : edge1 - fabs(edge1 + t12);
 
 // Reconstruct vector and apply Rotation2 (m1)
-REAL4 v = (REAL4){t8, t13, t14, 0.0f};
+REAL4 v = (REAL4){t8, t13, t14, REALC(0.0)};
 v = Matrix33MulFloat4(fractal->transformCommon.rotationMatrix2XYZ, v);
 
 // Scale and offset
 REAL scale = fractal->transformCommon.scale3; // default 3.0
 REAL4 cScale = fractal->transformCommon.constantMultiplier111; // default (1, 1, 1)
-z = v * scale - (scale - 1.0f) * cScale;
+z = v * scale - (scale - REALC(1.0)) * cScale;
 // z.w = 0.0f;
 
 // Analytic DE update (linear scale factor)

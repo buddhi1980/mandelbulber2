@@ -30,8 +30,8 @@ REAL4 AntoineNecklaceIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 {
 	int links = max(fractal->transformCommon.int16, 3);
 	int last = min(max(fractal->transformCommon.int3, 1), 6) - 1; // index of the last level
-	REAL stepAngle = 2.0f * M_PI_F / links;
-	REAL linkSize = native_sin(0.5f * stepAngle) * fractal->transformCommon.scale015;
+	REAL stepAngle = REALC(2.0) * M_PI_F / links;
+	REAL linkSize = native_sin(REALC(0.5) * stepAngle) * fractal->transformCommon.scale015;
 	int turn = (links + 1) / 2; // about 90 degrees from link to link, in units of pi / links
 
 	// radius of the tube around everything in a ring, for a ring with the radius 1
@@ -39,7 +39,7 @@ REAL4 AntoineNecklaceIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 	tube[last] = fractal->transformCommon.offset02;
 	for (int n = last; n > 0; n--)
 	{
-		tube[n - 1] = linkSize * (1.0f + tube[n]);
+		tube[n - 1] = linkSize * (REALC(1.0) + tube[n]);
 	}
 
 	// one entry for each level of the chain which is searched
@@ -55,16 +55,16 @@ REAL4 AntoineNecklaceIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 	px[0] = z.x;
 	py[0] = z.y;
 	pz[0] = z.z;
-	size[0] = 1.0f;
+	size[0] = REALC(1.0);
 	visit[0] = 0;
 
-	REAL rootDistance = native_sqrt(z.x * z.x + z.y * z.y) - 1.0f;
+	REAL rootDistance = native_sqrt(z.x * z.x + z.y * z.y) - REALC(1.0);
 	rootDistance = native_sqrt(rootDistance * rootDistance + z.z * z.z) - tube[0];
-	REAL dist = 1.0e10f;
-	REAL color = 1.0f;
+	REAL dist = REALC(1.0e10);
+	REAL color = REALC(1.0);
 	int topLink = 0; // link of the largest ring to which the searched rings belong
 	int level = 0;
-	if (last == 0 || rootDistance > 0.3f)
+	if (last == 0 || rootDistance > REALC(0.3))
 	{
 		dist = rootDistance;
 		level = -1;
@@ -75,27 +75,27 @@ REAL4 AntoineNecklaceIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 		if (visit[level] == 0)
 		{
 			rho[level] = native_sqrt(px[level] * px[level] + py[level] * py[level]);
-			REAL angle = 0.0f;
-			if (rho[level] > 0.0f) angle = atan2(py[level], px[level]);
-			REAL index = floor(angle / stepAngle + 0.5f);
+			REAL angle = REALC(0.0);
+			if (rho[level] > REALC(0.0)) angle = atan2(py[level], px[level]);
+			REAL index = floor(angle / stepAngle + REALC(0.5));
 			nearest[level] = (int)index;
 			delta[level] = angle - index * stepAngle;
 		}
 
 		// links in the order of the distance: the nearest one, then alternately on both sides
 		int side = (visit[level] + 1) / 2;
-		if ((visit[level] % 2 == 1) != (delta[level] >= 0.0f)) side = -side;
+		if ((visit[level] % 2 == 1) != (delta[level] >= REALC(0.0))) side = -side;
 		visit[level]++;
 
 		// position in relation to the center of the link
 		REAL angle = delta[level] - side * stepAngle;
-		REAL radial = rho[level] * native_cos(angle) - 1.0f;
+		REAL radial = rho[level] * native_cos(angle) - REALC(1.0);
 		REAL tangent = rho[level] * native_sin(angle);
 		REAL vertical = pz[level];
 		REAL linkDistance = native_sqrt(radial * radial + tangent * tangent + vertical * vertical);
 		int next = level + 1;
 		if (visit[level] > links
-				|| size[level] * (linkDistance - linkSize * (1.0f + tube[next])) >= dist)
+				|| size[level] * (linkDistance - linkSize * (REALC(1.0) + tube[next])) >= dist)
 		{
 			level--; // the other links are even farther away
 			continue;
@@ -103,23 +103,23 @@ REAL4 AntoineNecklaceIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 
 		// coordinates in the plane of the link
 		int link = (nearest[level] + side + 2 * links) % links;
-		REAL turnAngle = 0.5f * stepAngle * ((link * turn) % links);
-		if (links % 2 == 0) turnAngle += 0.25f * M_PI_F;
+		REAL turnAngle = REALC(0.5) * stepAngle * ((link * turn) % links);
+		if (links % 2 == 0) turnAngle += REALC(0.25) * M_PI_F;
 		REAL cosTurn = native_cos(turnAngle);
 		REAL sinTurn = native_sin(turnAngle);
 		REAL x = tangent / linkSize;
 		REAL y = (radial * cosTurn + vertical * sinTurn) / linkSize;
 		REAL h = (vertical * cosTurn - radial * sinTurn) / linkSize;
-		REAL ring = native_sqrt(x * x + y * y) - 1.0f;
+		REAL ring = native_sqrt(x * x + y * y) - REALC(1.0);
 		REAL newSize = size[level] * linkSize;
 		REAL ringDistance = (native_sqrt(ring * ring + h * h) - tube[next]) * newSize;
 		if (ringDistance >= dist) continue;
 		if (level == 0) topLink = link;
 
-		if (next == last || ringDistance > 0.3f * newSize)
+		if (next == last || ringDistance > REALC(0.3) * newSize)
 		{
 			dist = ringDistance;
-			color = 1.0f + 4.0f * (link % 2) + (topLink % 2);
+			color = REALC(1.0) + REALC(4.0) * (link % 2) + (topLink % 2);
 		}
 		else
 		{
@@ -134,6 +134,6 @@ REAL4 AntoineNecklaceIteration(REAL4 z, __global sFractalCl *fractal, sExtendedA
 
 	aux->dist = dist / aux->DE;
 	aux->color = color;
-	z.x = 1000.0f; // the shape is complete after one iteration
+	z.x = REALC(1000.0); // the shape is complete after one iteration
 	return z;
 }

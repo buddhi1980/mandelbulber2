@@ -30,7 +30,7 @@
 REAL4 LayeredCubeIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
 	// the depth is a real number: with a fraction the cubes of the last level shrink gradually
-	REAL depth = min(max(fractal->transformCommon.scale3, 0.0f), 7.0f);
+	REAL depth = min(max(fractal->transformCommon.scale3, REALC(0.0)), REALC(7.0));
 	int levels = (int)ceil(depth);
 	REAL grow = levels - depth; // 1: as large as the box of the level before, 0: final size
 
@@ -43,23 +43,23 @@ REAL4 LayeredCubeIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 	int count = 1;
 
 	REAL sizes[8]; // half of the edges
-	sizes[0] = 1.0f;
+	sizes[0] = REALC(1.0);
 	for (int i = 1; i < 8; i++)
 	{
-		sizes[i] = sizes[i - 1] / 3.0f;
+		sizes[i] = sizes[i - 1] / REALC(3.0);
 	}
 
-	listX[0] = 0.0f;
-	listY[0] = 0.0f;
-	listZ[0] = 0.0f;
+	listX[0] = REALC(0.0);
+	listY[0] = REALC(0.0);
+	listZ[0] = REALC(0.0);
 	listLevel[0] = 0;
-	REAL dx = max(fabs(z.x) - 1.0f, 0.0f);
-	REAL dy = max(fabs(z.y) - 1.0f, 0.0f);
-	REAL dz = max(fabs(z.z) - 1.0f, 0.0f);
+	REAL dx = max(fabs(z.x) - REALC(1.0), REALC(0.0));
+	REAL dy = max(fabs(z.y) - REALC(1.0), REALC(0.0));
+	REAL dz = max(fabs(z.z) - REALC(1.0), REALC(0.0));
 	listD[0] = dx * dx + dy * dy + dz * dz;
 
-	REAL best = 1e20f; // squared distance
-	REAL diagonal = 0.0f;
+	REAL best = REALC(1e20); // squared distance
+	REAL diagonal = REALC(0.0);
 
 	while (count > 0)
 	{
@@ -72,15 +72,15 @@ REAL4 LayeredCubeIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 		int level = listLevel[count];
 		REAL size = sizes[level];
 
-		if (level == levels || dist > 16.0f * size * size)
+		if (level == levels || dist > REALC(16.0) * size * size)
 		{
 			best = dist;
 			diagonal = cx + cy + cz;
 			continue;
 		}
 
-		REAL third = size / 3.0f;
-		REAL step = 2.0f * third;
+		REAL third = size / REALC(3.0);
+		REAL step = REALC(2.0) * third;
 		int rule = (level % 2 == 0) ? fractal->transformCommon.intA : fractal->transformCommon.intB;
 		rule = ((rule % 3) + 3) % 3;
 		level++;
@@ -89,7 +89,7 @@ REAL4 LayeredCubeIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 		REAL ax[3];
 		REAL ay[3];
 		REAL az[3];
-		REAL shift = 0.0f;
+		REAL shift = REALC(0.0);
 		REAL newSize = third;
 		if (level == levels)
 		{
@@ -99,11 +99,11 @@ REAL4 LayeredCubeIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 		}
 		for (int i = 0; i < 3; i++)
 		{
-			REAL side = i - 1.0f;
+			REAL side = i - REALC(1.0);
 			REAL middle = side * (step - shift);
-			dx = max(fabs(z.x - cx - middle) - newSize, 0.0f);
-			dy = max(fabs(z.y - cy - middle) - newSize, 0.0f);
-			dz = max(fabs(z.z - cz - middle) - newSize, 0.0f);
+			dx = max(fabs(z.x - cx - middle) - newSize, REALC(0.0));
+			dy = max(fabs(z.y - cy - middle) - newSize, REALC(0.0));
+			dz = max(fabs(z.z - cz - middle) - newSize, REALC(0.0));
 			ax[i] = dx * dx;
 			ay[i] = dy * dy;
 			az[i] = dz * dz;
@@ -143,9 +143,9 @@ REAL4 LayeredCubeIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl
 	aux->dist = native_sqrt(best) / aux->DE;
 
 	// color: position along the diagonal of the cube
-	aux->color = 12.8f + 4.2f * diagonal;
+	aux->color = REALC(12.8) + REALC(4.2) * diagonal;
 
 	// a large z ends the iteration, so that the shape is calculated only once
-	z = (REAL4){1e10f, 0.0f, 0.0f, 0.0f};
+	z = (REAL4){REALC(1e10), REALC(0.0), REALC(0.0), REALC(0.0)};
 	return z;
 }

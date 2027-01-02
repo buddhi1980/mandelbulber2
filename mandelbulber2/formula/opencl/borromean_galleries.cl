@@ -30,29 +30,29 @@ REAL4 BorromeanGalleriesIteration(REAL4 z, __global sFractalCl *fractal, sExtend
 	REAL lineLength = fractal->transformCommon.offset05; // half of the straight part
 	REAL radius = fractal->transformCommon.offset01;		 // radius of the tubes
 	REAL ratio = fabs(fractal->transformCommon.scale3);	 // size of a level, compared with the next
-	if (ratio < 1.0f) ratio = 1.0f;
+	if (ratio < REALC(1.0)) ratio = REALC(1.0);
 
 	// the number of levels is a real number: with a fraction the tubes of the last level are thin
-	REAL levels = min(max(fractal->transformCommon.scale4, 0.0f), 6.0f);
-	REAL size = 1.0f;
-	REAL best = 1e20f;
+	REAL levels = min(max(fractal->transformCommon.scale4, REALC(0.0)), REALC(6.0));
+	REAL size = REALC(1.0);
+	REAL best = REALC(1e20);
 
 	REAL4 p = z;
 	for (int i = 0; i < 6; i++)
 	{
 		if (levels <= i) break;
-		REAL tube = radius * min(levels - i, 1.0f);
+		REAL tube = radius * min(levels - i, REALC(1.0));
 		REAL level = i;
 
 		for (int j = 0; j < 3; j++)
 		{
-			REAL dx = max(fabs(p.x) - lineLength, 0.0f);
-			REAL ring = native_sqrt(dx * dx + p.y * p.y) - 1.0f;
+			REAL dx = max(fabs(p.x) - lineLength, REALC(0.0));
+			REAL ring = native_sqrt(dx * dx + p.y * p.y) - REALC(1.0);
 			REAL dist = (native_sqrt(ring * ring + p.z * p.z) - tube) * size;
 			if (dist < best)
 			{
 				best = dist;
-				aux->color = 1.5f + 8.0f * j + 2.0f * level;
+				aux->color = REALC(1.5) + REALC(8.0) * j + REALC(2.0) * level;
 			}
 			// the next ring: the axes change places
 			REAL temp = p.x;
@@ -71,6 +71,6 @@ REAL4 BorromeanGalleriesIteration(REAL4 z, __global sFractalCl *fractal, sExtend
 	aux->dist = best / aux->DE;
 
 	// a large z ends the iteration, so that the shape is calculated only once
-	z = (REAL4){1e10f, 0.0f, 0.0f, 0.0f};
+	z = (REAL4){REALC(1e10), REALC(0.0), REALC(0.0), REALC(0.0)};
 	return z;
 }

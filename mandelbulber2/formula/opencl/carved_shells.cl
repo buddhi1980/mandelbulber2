@@ -37,35 +37,35 @@ REAL4 CarvedShellsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 	if (shells < 1) shells = 1;
 	if (shells > 6) shells = 6;
 	REAL spacing = fractal->transformCommon.offset02;
-	REAL halfThickness = 0.5f * fabs(fractal->transformCommon.offsetp05);
+	REAL halfThickness = REALC(0.5) * fabs(fractal->transformCommon.offsetp05);
 
 	REAL r = native_sqrt(z.x * z.x + z.y * z.y + z.z * z.z);
-	REAL dist = r - 1.0f - halfThickness;
-	REAL col = 0.0f;
+	REAL dist = r - REALC(1.0) - halfThickness;
+	REAL col = REALC(0.0);
 
-	if (dist < 0.1f)
+	if (dist < REALC(0.1))
 	{
-		dist = 1.0e20f;
+		dist = REALC(1.0e20);
 		// lambda, its size is limited to the range of the tables
 		REAL lx = fractal->transformCommon.offset010.x;
 		REAL ly = fractal->transformCommon.offset010.y;
 		REAL ll = native_sqrt(lx * lx + ly * ly);
-		if (ll < 1.0e-10f)
+		if (ll < REALC(1.0e-10))
 		{
-			lx = 0.0625f;
-			ly = 0.0f;
-			ll = 0.0625f;
+			lx = REALC(0.0625);
+			ly = REALC(0.0);
+			ll = REALC(0.0625);
 		}
-		REAL limited = min(max(ll, 0.0625f), 4.0f);
+		REAL limited = min(max(ll, REALC(0.0625)), REALC(4.0));
 		lx *= limited / ll;
 		ly *= limited / ll;
 
 		// largest stretch and largest change of the stretch for |lambda| = 2 ^ (-4 + 0.5f * n)
 		REAL tableS[13] = {
-			5.73f, 5.25f, 4.87f, 4.57f, 4.37f, 4.33f, 4.53f, 5.21f, 6.18f, 7.37f, 8.81f, 10.56f, 12.7f};
+			REALC(5.73), REALC(5.25), REALC(4.87), REALC(4.57), REALC(4.37), REALC(4.33), REALC(4.53), REALC(5.21), REALC(6.18), REALC(7.37), REALC(8.81), REALC(10.56), REALC(12.7)};
 		REAL tableG[13] = {
-			17.5f, 14.4f, 11.9f, 10.0f, 9.2f, 9.4f, 10.7f, 12.9f, 16.4f, 21.4f, 28.7f, 39.4f, 55.2f};
-		REAL position = (log(limited) / 0.6931471806f + 4.0f) * 2.0f;
+			REALC(17.5), REALC(14.4), REALC(11.9), REALC(10.0), REALC(9.2), REALC(9.4), REALC(10.7), REALC(12.9), REALC(16.4), REALC(21.4), REALC(28.7), REALC(39.4), REALC(55.2)};
+		REAL position = (log(limited) / REALC(0.6931471806) + REALC(4.0)) * REALC(2.0);
 		int n = (int)(floor(position));
 		if (n < 0) n = 0;
 		if (n > 11) n = 11;
@@ -74,95 +74,95 @@ REAL4 CarvedShellsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 		REAL maxChange = tableG[n] + (tableG[n + 1] - tableG[n]) * part;
 
 		// w = u / v, the vector (u, v) has the length one, so there are no poles
-		REAL x = z.x / max(r, 1.0e-20f);
-		REAL y = z.y / max(r, 1.0e-20f);
-		REAL zn = z.z / max(r, 1.0e-20f);
-		if (r < 1.0e-20f) zn = 1.0f;
+		REAL x = z.x / max(r, REALC(1.0e-20));
+		REAL y = z.y / max(r, REALC(1.0e-20));
+		REAL zn = z.z / max(r, REALC(1.0e-20));
+		if (r < REALC(1.0e-20)) zn = REALC(1.0);
 		REAL ux;
 		REAL uy;
 		REAL vx;
 		REAL vy;
-		REAL s = native_sqrt(0.5f * (1.0f + fabs(zn)));
-		if (zn >= 0.0f)
+		REAL s = native_sqrt(REALC(0.5) * (REALC(1.0) + fabs(zn)));
+		if (zn >= REALC(0.0))
 		{
 			ux = s;
-			uy = 0.0f;
-			vx = 0.5f * x / s;
-			vy = -0.5f * y / s;
+			uy = REALC(0.0);
+			vx = REALC(0.5) * x / s;
+			vy = -REALC(0.5) * y / s;
 		}
 		else
 		{
 			vx = s;
-			vy = 0.0f;
-			ux = 0.5f * x / s;
-			uy = 0.5f * y / s;
+			vy = REALC(0.0);
+			ux = REALC(0.5) * x / s;
+			uy = REALC(0.5) * y / s;
 		}
-		REAL hole = 2.0f * atan2(1.0f, max(fractal->transformCommon.offset2, 1.0e-6f));
+		REAL hole = REALC(2.0) * atan2(REALC(1.0), max(fractal->transformCommon.offset2, REALC(1.0e-6)));
 
 		REAL stretch[8];
 		for (int i = 0; i < shells; i++)
 		{
 			// squares and cubes of u and v
 			REAL u2x = ux * ux - uy * uy;
-			REAL u2y = 2.0f * ux * uy;
+			REAL u2y = REALC(2.0) * ux * uy;
 			REAL v2x = vx * vx - vy * vy;
-			REAL v2y = 2.0f * vx * vy;
+			REAL v2y = REALC(2.0) * vx * vy;
 			REAL u3x = u2x * ux - u2y * uy;
 			REAL u3y = u2x * uy + u2y * ux;
 			REAL v3x = v2x * vx - v2y * vy;
 			REAL v3y = v2x * vy + v2y * vx;
 			REAL u6x = u3x * u3x - u3y * u3y;
-			REAL u6y = 2.0f * u3x * u3y;
+			REAL u6y = REALC(2.0) * u3x * u3y;
 			REAL v6x = v3x * v3x - v3y * v3y;
-			REAL v6y = 2.0f * v3x * v3y;
+			REAL v6y = REALC(2.0) * v3x * v3y;
 			REAL tx = lx * v6x - ly * v6y;
 			REAL ty = lx * v6y + ly * v6x;
 			REAL jx = u6x - tx;
 			REAL jy = u6y - ty;
 			REAL uv2 = (ux * ux + uy * uy) * (vx * vx + vy * vy);
 
-			ux = 0.5f * (u6x + tx);
-			uy = 0.5f * (u6y + ty);
+			ux = REALC(0.5) * (u6x + tx);
+			uy = REALC(0.5) * (u6y + ty);
 			vx = u3x * v3x - u3y * v3y;
 			vy = u3x * v3y + u3y * v3x;
 			REAL norm = ux * ux + uy * uy + vx * vx + vy * vy;
-			stretch[i] = min(1.5f * uv2 * native_sqrt(jx * jx + jy * jy) / norm, maxStretch);
-			norm = 1.0f / native_sqrt(norm);
+			stretch[i] = min(REALC(1.5) * uv2 * native_sqrt(jx * jx + jy * jy) / norm, maxStretch);
+			norm = REALC(1.0) / native_sqrt(norm);
 			ux *= norm;
 			uy *= norm;
 			vx *= norm;
 			vy *= norm;
 
 			// this iteration belongs to one shell
-			REAL radius = 1.0f - spacing * (shells - 1 - i);
-			REAL low = max(radius - halfThickness, 0.0f);
-			REAL high = max(radius + halfThickness, 0.0f);
+			REAL radius = REALC(1.0) - spacing * (shells - 1 - i);
+			REAL low = max(radius - halfThickness, REALC(0.0));
+			REAL high = max(radius + halfThickness, REALC(0.0));
 			if (max(r - high, low - r) < dist)
 			{
 				// angle to the edge of the hole, first in the last image, then backwards
 				REAL angle =
-					hole - 2.0f * atan2(native_sqrt(vx * vx + vy * vy), native_sqrt(ux * ux + uy * uy));
-				if (angle < 0.0f) angle = 0.0f;
+					hole - REALC(2.0) * atan2(native_sqrt(vx * vx + vy * vy), native_sqrt(ux * ux + uy * uy));
+				if (angle < REALC(0.0)) angle = REALC(0.0);
 				for (int k = i; k >= 0; k--)
 				{
-					REAL a = 2.0f * angle
-									 / (stretch[k] + native_sqrt(stretch[k] * stretch[k] + 2.0f * maxChange * angle)
-											+ 1.0e-20f);
+					REAL a = REALC(2.0) * angle
+									 / (stretch[k] + native_sqrt(stretch[k] * stretch[k] + REALC(2.0) * maxChange * angle)
+											+ REALC(1.0e-20));
 					angle = max(a, angle / maxStretch);
 				}
 				REAL foot = r;
-				if (angle > 0.0f) foot = r * native_cos(min(angle, 1.5f));
+				if (angle > REALC(0.0)) foot = r * native_cos(min(angle, REALC(1.5)));
 				foot = min(max(foot, low), high);
-				REAL sinus = native_sin(0.5f * min(angle, 1.5f));
+				REAL sinus = native_sin(REALC(0.5) * min(angle, REALC(1.5)));
 				REAL d;
-				if (angle > 0.0f)
-					d = native_sqrt((r - foot) * (r - foot) + 4.0f * r * foot * sinus * sinus);
+				if (angle > REALC(0.0))
+					d = native_sqrt((r - foot) * (r - foot) + REALC(4.0) * r * foot * sinus * sinus);
 				else
 					d = max(r - high, low - r);
 				if (d < dist)
 				{
 					dist = d;
-					col = 1.0f + 3.0f * (shells - 1 - i);
+					col = REALC(1.0) + REALC(3.0) * (shells - 1 - i);
 				}
 			}
 		}
@@ -172,8 +172,8 @@ REAL4 CarvedShellsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 	aux->color = col;
 
 	// one evaluation is enough: the point is moved behind the bailout radius
-	z.x = 1000.0f;
-	z.y = 0.0f;
-	z.z = 0.0f;
+	z.x = REALC(1000.0);
+	z.y = REALC(0.0);
+	z.z = REALC(0.0);
 	return z;
 }

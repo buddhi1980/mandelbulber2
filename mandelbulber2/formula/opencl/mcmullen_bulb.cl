@@ -44,24 +44,24 @@ REAL4 McmullenBulbIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 	REAL power = fractal->transformCommon.pwr4;
 
 	// direction as a complex number w = re + i * im
-	REAL re = 0.0f;
-	REAL im = 0.0f;
-	REAL side = 1.0f; // -1.0f in the lower half
-	if (r > 1.0e-15f)
+	REAL re = REALC(0.0);
+	REAL im = REALC(0.0);
+	REAL side = REALC(1.0); // -1.0f in the lower half
+	if (r > REALC(1.0e-15))
 	{
 		REAL x = z.x / r;
 		REAL y = z.y / r;
 		REAL h = z.z / r;
 		// The lower half uses 1 / w, so there is no pole and |w| is never larger than one.
-		if (h < 0.0f) side = -1.0f;
-		REAL k = 1.0f / (1.0f + fabs(h));
+		if (h < REALC(0.0)) side = -REALC(1.0);
+		REAL k = REALC(1.0) / (REALC(1.0) + fabs(h));
 		re = x * k;
 		im = side * y * k;
 	}
 
 	// w^(n - 1) and w^n
-	REAL uRe = 1.0f;
-	REAL uIm = 0.0f;
+	REAL uRe = REALC(1.0);
+	REAL uIm = REALC(0.0);
 	for (int j = 1; j < n; j++)
 	{
 		REAL temp = uRe * re - uIm * im;
@@ -71,35 +71,35 @@ REAL4 McmullenBulbIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 	REAL wRe = uRe * re - uIm * im;
 	REAL wIm = uRe * im + uIm * re;
 	REAL sRe = wRe * wRe - wIm * wIm;
-	REAL sIm = 2.0f * wRe * wIm;
+	REAL sIm = REALC(2.0) * wRe * wIm;
 
 	// numerator N, denominator D and q from N' * D - N * D' = n * w^(n - 1) * q
 	REAL nRe, nIm, qRe, qIm;
 	REAL dRe = wRe;
 	REAL dIm = wIm;
-	if (side > 0.0f)
+	if (side > REALC(0.0))
 	{
 		nRe = sRe + lambdaRe;
 		nIm = sIm + lambdaIm;
 		qRe = sRe - lambdaRe;
 		qIm = sIm - lambdaIm;
-		if (lambdaRe == 0.0f && lambdaIm == 0.0f)
+		if (lambdaRe == REALC(0.0) && lambdaIm == REALC(0.0))
 		{
 			// only w^n
 			nRe = wRe;
 			nIm = wIm;
-			dRe = 1.0f;
-			dIm = 0.0f;
-			qRe = 1.0f;
-			qIm = 0.0f;
+			dRe = REALC(1.0);
+			dIm = REALC(0.0);
+			qRe = REALC(1.0);
+			qIm = REALC(0.0);
 		}
 	}
 	else
 	{
 		// 1 / w instead of w
-		qRe = lambdaRe * sRe - lambdaIm * sIm - 1.0f;
+		qRe = lambdaRe * sRe - lambdaIm * sIm - REALC(1.0);
 		qIm = lambdaRe * sIm + lambdaIm * sRe;
-		nRe = qRe + 2.0f;
+		nRe = qRe + REALC(2.0);
 		nIm = qIm;
 	}
 	REAL jRe = n * (uRe * qRe - uIm * qIm);
@@ -109,19 +109,19 @@ REAL4 McmullenBulbIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxC
 	REAL nn = nRe * nRe + nIm * nIm;
 	REAL dd = dRe * dRe + dIm * dIm;
 	REAL sum = nn + dd;
-	REAL inv = (sum > 1.0e-30f) ? 1.0f / sum : 0.0f; // 0.0f where both are 0
-	REAL newX = 2.0f * (nRe * dRe + nIm * dIm) * inv;
-	REAL newY = 2.0f * (nIm * dRe - nRe * dIm) * inv;
+	REAL inv = (sum > REALC(1.0e-30)) ? REALC(1.0) / sum : REALC(0.0); // 0.0f where both are 0
+	REAL newX = REALC(2.0) * (nRe * dRe + nIm * dIm) * inv;
+	REAL newY = REALC(2.0) * (nIm * dRe - nRe * dIm) * inv;
 	REAL newZ = (nn - dd) * inv;
 
 	// The direction map is conformal and this is its stretch.
-	REAL stretch = native_sqrt(jRe * jRe + jIm * jIm) * (1.0f + re * re + im * im) * inv;
+	REAL stretch = native_sqrt(jRe * jRe + jIm * jIm) * (REALC(1.0) + re * re + im * im) * inv;
 
 	// Far away from the shape 0.5f * r * log(r) / DE is larger than the real distance. The first
 	// iteration makes DE larger there, like the limit for 2D Julia sets (Koebe 1/4 theorem).
-	if (aux->i == 0 && r > 1.5f) aux->DE *= max(1.0f, log(r) / (1.0f - 1.0f / (r * r)));
-	REAL rPower = (r > 1.0e-15f) ? pow(r, power - 1.0f) : 0.0f;
-	aux->DE = aux->DE * rPower * max(power, stretch) + 1.0f;
+	if (aux->i == 0 && r > REALC(1.5)) aux->DE *= max(REALC(1.0), log(r) / (REALC(1.0) - REALC(1.0) / (r * r)));
+	REAL rPower = (r > REALC(1.0e-15)) ? pow(r, power - REALC(1.0)) : REALC(0.0);
+	aux->DE = aux->DE * rPower * max(power, stretch) + REALC(1.0);
 	rPower *= r;
 	z.x = newX * rPower;
 	z.y = newY * rPower;

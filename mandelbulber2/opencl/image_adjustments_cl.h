@@ -57,7 +57,7 @@
 #include "src/image_adjustments.h"
 #endif /* OPENCL_KERNEL_CODE */
 
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
 
 	cl_float brightness;
@@ -68,6 +68,37 @@ typedef struct ALIGN16
 } sImageAdjustmentsCl;
 
 #ifndef OPENCL_KERNEL_CODE
+typedef struct ALIGN_DOUBLE
+{
+	cl_float brightness;
+	cl_float contrast;
+	cl_float imageGamma;
+	cl_float saturation;
+	cl_int hdrEnabled;
+} sImageAdjustmentsClD;
+
+inline sImageAdjustmentsClD clCopySImageAdjustmentsClD(const sImageAdjustments &source)
+{
+	sImageAdjustmentsClD target;
+	target.brightness = source.brightness;
+	target.contrast = source.contrast;
+	target.imageGamma = source.imageGamma;
+	target.saturation = source.saturation;
+	target.hdrEnabled = source.hdrEnabled;
+	return target;
+}
+
+inline sImageAdjustmentsClD clPromoteSImageAdjustmentsClD(const sImageAdjustmentsCl &source)
+{
+	sImageAdjustmentsClD target;
+	target.brightness = source.brightness;
+	target.contrast = source.contrast;
+	target.imageGamma = source.imageGamma;
+	target.saturation = source.saturation;
+	target.hdrEnabled = source.hdrEnabled;
+	return target;
+}
+
 inline sImageAdjustmentsCl clCopySImageAdjustmentsCl(const sImageAdjustments &source)
 {
 	sImageAdjustmentsCl target;

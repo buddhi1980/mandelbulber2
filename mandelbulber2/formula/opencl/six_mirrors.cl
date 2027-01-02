@@ -41,10 +41,10 @@ REAL4 SixMirrorsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 	REAL h2 = fractal->transformCommon.offsetp1;
 
 	// 1 / distance = invScale / (distance after all reflections) + invAdd
-	REAL invScale = 1.0f;
-	REAL invAdd = 0.0f;
-	REAL dist = 0.0f;
-	REAL col = 0.0f;
+	REAL invScale = REALC(1.0);
+	REAL invAdd = REALC(0.0);
+	REAL dist = REALC(0.0);
+	REAL col = REALC(0.0);
 
 	// planes: direction (mx, my), distance 1/3 from the axis. Balls: centre (mx, my, mz), radius mr
 	REAL mx[6];
@@ -53,45 +53,45 @@ REAL4 SixMirrorsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 	REAL mr[6];
 	// a radius of 0.5f or more would let a ball touch the plane on the other side
 	REAL largest = max(max(h1 * (h1 - h2), h2 * (h2 - h1)), h1 * h2);
-	if (largest > 0.32f)
+	if (largest > REALC(0.32))
 	{
-		REAL k = native_sqrt(0.32f / largest);
+		REAL k = native_sqrt(REALC(0.32) / largest);
 		h1 *= k;
 		h2 *= k;
 	}
-	mx[0] = 1.0f;
-	mx[1] = -0.5f;
-	mx[2] = -0.5f;
-	my[0] = 0.0f;
-	my[1] = 0.8660254038f;
-	my[2] = -0.8660254038f;
-	mz[3] = 0.0f;
+	mx[0] = REALC(1.0);
+	mx[1] = -REALC(0.5);
+	mx[2] = -REALC(0.5);
+	my[0] = REALC(0.0);
+	my[1] = REALC(0.8660254038);
+	my[2] = -REALC(0.8660254038);
+	mz[3] = REALC(0.0);
 	mz[4] = h1;
 	mz[5] = h2;
-	mr[3] = 0.3333333333f + 0.5f * h1 * h2;
-	mr[4] = 0.3333333333f + 0.5f * h1 * (h1 - h2);
-	mr[5] = 0.3333333333f + 0.5f * h2 * (h2 - h1);
+	mr[3] = REALC(0.3333333333) + REALC(0.5) * h1 * h2;
+	mr[4] = REALC(0.3333333333) + REALC(0.5) * h1 * (h1 - h2);
+	mr[5] = REALC(0.3333333333) + REALC(0.5) * h2 * (h2 - h1);
 	for (int i = 0; i < 3; i++)
 	{
-		mz[i] = 0.0f;
-		mr[i] = 0.0f;
-		mx[i + 3] = (0.6666666667f - mr[i + 3]) * mx[i];
-		my[i + 3] = (0.6666666667f - mr[i + 3]) * my[i];
+		mz[i] = REALC(0.0);
+		mr[i] = REALC(0.0);
+		mx[i + 3] = (REALC(0.6666666667) - mr[i + 3]) * mx[i];
+		my[i + 3] = (REALC(0.6666666667) - mr[i + 3]) * my[i];
 	}
 
 	// Inversion in the sphere with radius 2 around the north pole of the unit sphere. The plane
 	// through the balls with height 0 becomes the unit sphere.
 	bool finite = fractal->transformCommon.functionEnabled;
-	REAL rr = x * x + y * y + (h - 1.0f) * (h - 1.0f);
+	REAL rr = x * x + y * y + (h - REALC(1.0)) * (h - REALC(1.0));
 	if (finite)
 	{
-		rr = max(rr, 1.0e-20f);
-		REAL k = 4.0f / rr;
+		rr = max(rr, REALC(1.0e-20));
+		REAL k = REALC(4.0) / rr;
 		x *= k;
 		y *= k;
-		h = (h - 1.0f) * k + 2.0f + (h1 + h2) / 3.0f;
+		h = (h - REALC(1.0)) * k + REALC(2.0) + (h1 + h2) / REALC(3.0);
 		invScale = k;
-		invAdd = 1.0f / native_sqrt(rr);
+		invAdd = REALC(1.0) / native_sqrt(rr);
 	}
 
 	// reflections until the point is outside of all balls and between the planes
@@ -101,7 +101,7 @@ REAL4 SixMirrorsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 		// the planes repeat everything: whole periods first, then single reflections
 		for (int i = 0; i < 3; i++)
 		{
-			REAL t = 2.0f * floor(0.5f * (x * mx[i] + y * my[i]) + 0.5f);
+			REAL t = REALC(2.0) * floor(REALC(0.5) * (x * mx[i] + y * my[i]) + REALC(0.5));
 			x -= t * mx[i];
 			y -= t * my[i];
 		}
@@ -110,11 +110,11 @@ REAL4 SixMirrorsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 			bool moved = false;
 			for (int i = 0; i < 3; i++)
 			{
-				REAL t = x * mx[i] + y * my[i] + 0.3333333333f;
-				if (t < -1.0e-7f)
+				REAL t = x * mx[i] + y * my[i] + REALC(0.3333333333);
+				if (t < -REALC(1.0e-7))
 				{
-					x -= 2.0f * t * mx[i];
-					y -= 2.0f * t * my[i];
+					x -= REALC(2.0) * t * mx[i];
+					y -= REALC(2.0) * t * my[i];
 					moved = true;
 				}
 			}
@@ -128,22 +128,22 @@ REAL4 SixMirrorsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 			REAL vy = y - my[i];
 			REAL vz = h - mz[i];
 			REAL v2 = vx * vx + vy * vy + vz * vz;
-			if (v2 < mr[i] * mr[i] * 0.9999999f)
+			if (v2 < mr[i] * mr[i] * REALC(0.9999999))
 			{
-				REAL k = mr[i] * mr[i] / max(v2, 1.0e-20f);
+				REAL k = mr[i] * mr[i] / max(v2, REALC(1.0e-20));
 				x = mx[i] + vx * k;
 				y = my[i] + vy * k;
 				h = mz[i] + vz * k;
-				invAdd += invScale / native_sqrt(max(v2, 1.0e-20f));
+				invAdd += invScale / native_sqrt(max(v2, REALC(1.0e-20)));
 				invScale *= k;
 				ready = false;
 				// color: first ball and number of inversions
-				if (col == 0.0f) col = 3.0f * (i - 2);
-				col += 0.25f;
+				if (col == REALC(0.0)) col = REALC(3.0) * (i - 2);
+				col += REALC(0.25);
 				break;
 			}
 		}
-		if (ready || invScale > 1.0e12f) break;
+		if (ready || invScale > REALC(1.0e12)) break;
 	}
 
 	if (ready)
@@ -157,7 +157,7 @@ REAL4 SixMirrorsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 			REAL vy = y - my[i];
 			REAL vz = h - mz[i];
 			if (i < 3)
-				clear[i] = x * mx[i] + y * my[i] + 0.3333333333f;
+				clear[i] = x * mx[i] + y * my[i] + REALC(0.3333333333);
 			else
 				clear[i] = native_sqrt(vx * vx + vy * vy + vz * vz) - mr[i];
 			if (clear[i] < clear[first]) first = i;
@@ -175,14 +175,14 @@ REAL4 SixMirrorsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 		}
 
 		// largest value of 1 / distance for the six images of the point
-		REAL worst = 0.0f;
+		REAL worst = REALC(0.0);
 		for (int way = 0; way < 2; way++)
 		{
 			REAL ix = x;
 			REAL iy = y;
 			REAL iz = h;
-			REAL s = 1.0f;
-			REAL a = 0.0f;
+			REAL s = REALC(1.0);
+			REAL a = REALC(0.0);
 			for (int k = 0; k < 4 - way; k++)
 			{
 				if (k > 0)
@@ -190,7 +190,7 @@ REAL4 SixMirrorsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 					int m = ((k + way) % 2 == 1) ? first : second;
 					if (m < 3)
 					{
-						REAL t = 2.0f * (ix * mx[m] + iy * my[m] + 0.3333333333f);
+						REAL t = REALC(2.0) * (ix * mx[m] + iy * my[m] + REALC(0.3333333333));
 						ix -= t * mx[m];
 						iy -= t * my[m];
 					}
@@ -199,7 +199,7 @@ REAL4 SixMirrorsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 						REAL vx = ix - mx[m];
 						REAL vy = iy - my[m];
 						REAL vz = iz - mz[m];
-						REAL v2 = max(vx * vx + vy * vy + vz * vz, 1.0e-20f);
+						REAL v2 = max(vx * vx + vy * vy + vz * vz, REALC(1.0e-20));
 						REAL q = mr[m] * mr[m] / v2;
 						ix = mx[m] + vx * q;
 						iy = my[m] + vy * q;
@@ -215,7 +215,7 @@ REAL4 SixMirrorsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 						REAL d;
 						if (i < 3)
 						{
-							d = ix * mx[i] + iy * my[i] + 0.3333333333f;
+							d = ix * mx[i] + iy * my[i] + REALC(0.3333333333);
 						}
 						else
 						{
@@ -224,22 +224,22 @@ REAL4 SixMirrorsIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 							REAL vz = iz - mz[i];
 							d = native_sqrt(vx * vx + vy * vy + vz * vz) - mr[i];
 						}
-						worst = max(worst, s / max(d, 1.0e-20f) + a);
+						worst = max(worst, s / max(d, REALC(1.0e-20)) + a);
 					}
 				}
 			}
 		}
-		dist = 1.0f / (invScale * worst + invAdd);
+		dist = REALC(1.0) / (invScale * worst + invAdd);
 	}
 	// far away the whole shape is inside of a ball
-	if (finite) dist = max(dist, native_sqrt(z.x * z.x + z.y * z.y + z.z * z.z) - 3.0f);
+	if (finite) dist = max(dist, native_sqrt(z.x * z.x + z.y * z.y + z.z * z.z) - REALC(3.0));
 
 	aux->dist = min(aux->dist, dist / aux->DE);
-	aux->color = 1.0f + col;
+	aux->color = REALC(1.0) + col;
 
 	// one evaluation is enough: the point is moved behind the bailout radius
-	z.x = 1000.0f;
-	z.y = 0.0f;
-	z.z = 0.0f;
+	z.x = REALC(1000.0);
+	z.y = REALC(0.0);
+	z.z = REALC(0.0);
 	return z;
 }

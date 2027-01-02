@@ -54,21 +54,21 @@ typedef enum
 } enumNodeTypeCl;
 
 // Node data for rendering - corresponds to CPU cObjectsTree::sNodeDataForRendering
-typedef struct ALIGN16
+typedef struct ALIGN_REAL
 {
 	matrix33 rotationMatrix;
 	matrix44 worldToLocalMatrix;
 
-	cl_float3 repeat;
-	cl_float3 julia_c;
-	cl_float3 fractal_constant_factor;
+	REAL3 repeat;
+	REAL3 julia_c;
+	REAL3 fractal_constant_factor;
 
-	cl_float scale;
-	cl_float absScale;
-	cl_float detailLevelMultiplier;
-	cl_float initial_waxis;
-	cl_float smooth_de_combine_distance;
-	cl_float smooth_de_combine_weight;
+	REAL scale;
+	REAL absScale;
+	REAL detailLevelMultiplier;
+	REAL initial_waxis;
+	REAL smooth_de_combine_distance;
+	REAL smooth_de_combine_weight;
 
 	cl_int id;
 	cl_int parentId;
@@ -89,5 +89,69 @@ typedef struct ALIGN16
 
 	enumNodeTypeCl type;
 } sNodeDataForRenderingCl;
+
+#ifndef OPENCL_KERNEL_CODE
+// BEGIN OPENCL_D_STRUCTS
+typedef struct ALIGN_DOUBLE
+{
+	matrix33D rotationMatrix;
+	matrix44D worldToLocalMatrix;
+	cl_double3 repeat;
+	cl_double3 julia_c;
+	cl_double3 fractal_constant_factor;
+	cl_double scale;
+	cl_double absScale;
+	cl_double detailLevelMultiplier;
+	cl_double initial_waxis;
+	cl_double smooth_de_combine_distance;
+	cl_double smooth_de_combine_weight;
+	cl_int id;
+	cl_int parentId;
+	cl_int userObjectId;
+	cl_int internalObjectId;
+	cl_int primitiveIdx;
+	cl_int level;
+	cl_int hybridSequenceIndex;
+	cl_int material;
+	cl_int enabled;
+	cl_int julia_mode;
+	cl_int smooth_de_combine_enable;
+	cl_int smooth_de_combine_type;
+	cl_int formula_maxiter;
+	enumNodeTypeCl type;
+} sNodeDataForRenderingClD;
+
+inline sNodeDataForRenderingClD clPromoteSNodeDataForRenderingClD(const sNodeDataForRenderingCl &source)
+{
+	sNodeDataForRenderingClD target;
+	target.rotationMatrix = toClMatrix33D(source.rotationMatrix);
+	target.worldToLocalMatrix = toClMatrix44D(source.worldToLocalMatrix);
+	target.repeat = toClDouble3(source.repeat);
+	target.julia_c = toClDouble3(source.julia_c);
+	target.fractal_constant_factor = toClDouble3(source.fractal_constant_factor);
+	target.scale = source.scale;
+	target.absScale = source.absScale;
+	target.detailLevelMultiplier = source.detailLevelMultiplier;
+	target.initial_waxis = source.initial_waxis;
+	target.smooth_de_combine_distance = source.smooth_de_combine_distance;
+	target.smooth_de_combine_weight = source.smooth_de_combine_weight;
+	target.id = source.id;
+	target.parentId = source.parentId;
+	target.userObjectId = source.userObjectId;
+	target.internalObjectId = source.internalObjectId;
+	target.primitiveIdx = source.primitiveIdx;
+	target.level = source.level;
+	target.hybridSequenceIndex = source.hybridSequenceIndex;
+	target.material = source.material;
+	target.enabled = source.enabled;
+	target.julia_mode = source.julia_mode;
+	target.smooth_de_combine_enable = source.smooth_de_combine_enable;
+	target.smooth_de_combine_type = source.smooth_de_combine_type;
+	target.formula_maxiter = source.formula_maxiter;
+	target.type = static_cast<enumNodeTypeCl>(source.type);
+	return target;
+}
+// END OPENCL_D_STRUCTS
+#endif /* OPENCL_KERNEL_CODE */
 
 #endif /* MANDELBULBER2_OPENCL_NODE_DATA_CL_H_ */

@@ -32,35 +32,35 @@
 REAL4 RomanescoIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *aux)
 {
 	int depth = min(max(fractal->transformCommon.int3, 0), 6);
-	REAL budSize = min(max(fractal->transformCommon.scale1, 0.01f), 3.0f);
-	REAL buds = min(max(70.0f * fractal->transformCommon.scaleA1, 1.0f), 2000.0f);
+	REAL budSize = min(max(fractal->transformCommon.scale1, REALC(0.01)), REALC(3.0));
+	REAL buds = min(max(REALC(70.0) * fractal->transformCommon.scaleA1, REALC(1.0)), REALC(2000.0));
 	// golden angle in turns
-	REAL turn = 0.381966011250105f + fractal->transformCommon.angle0 / 360.0f;
-	REAL cosTurn = native_cos(2.0f * M_PI_F * (turn - floor(turn + 0.5f)));
-	REAL sinTurn = native_sin(2.0f * M_PI_F * (turn - floor(turn + 0.5f)));
+	REAL turn = REALC(0.381966011250105) + fractal->transformCommon.angle0 / REALC(360.0);
+	REAL cosTurn = native_cos(REALC(2.0) * M_PI_F * (turn - floor(turn + REALC(0.5))));
+	REAL sinTurn = native_sin(REALC(2.0) * M_PI_F * (turn - floor(turn + REALC(0.5))));
 
 	// t is 0 at the tip and 1 at the rim. Bud: radius rim * t, height tip * (1 - t), size size0 +
 	// size1 * t
-	REAL rim = 0.7544f;
-	REAL tip = 1.15f;
-	REAL size0 = 0.055f * budSize;
-	REAL size1 = 0.23f * budSize;
-	REAL cosTilt = 0.5570225467662173f; // the axis of a bud leans outward by 0.98f radians
-	REAL sinTilt = 0.8304973704919705f;
-	REAL crownSize = min(0.3f * budSize, 0.6f); // the bud on the tip
-	REAL crownHeight = tip * (1.0f - crownSize);
+	REAL rim = REALC(0.7544);
+	REAL tip = REALC(1.15);
+	REAL size0 = REALC(0.055) * budSize;
+	REAL size1 = REALC(0.23) * budSize;
+	REAL cosTilt = REALC(0.5570225467662173); // the axis of a bud leans outward by 0.98f radians
+	REAL sinTilt = REALC(0.8304973704919705);
+	REAL crownSize = min(REALC(0.3) * budSize, REALC(0.6)); // the bud on the tip
+	REAL crownHeight = tip * (REALC(1.0) - crownSize);
 
 	// bounding sphere with the center (0f, 0f, middle)
-	REAL middle = 0.144f;
-	REAL bound = 1.107f; // for the cone alone
+	REAL middle = REALC(0.144);
+	REAL bound = REALC(1.107); // for the cone alone
 	REAL a = tip - middle + size0 * middle * cosTilt;
 	REAL b = size0 * middle * sinTilt;
-	bound = max(bound, native_sqrt(a * a + b * b) / (1.0f - size0));
+	bound = max(bound, native_sqrt(a * a + b * b) / (REALC(1.0) - size0));
 	a = (size0 + size1) * middle * cosTilt - middle;
 	b = rim + (size0 + size1) * middle * sinTilt;
-	bound = max(bound, native_sqrt(a * a + b * b) / (1.0f - size0 - size1));
+	bound = max(bound, native_sqrt(a * a + b * b) / (REALC(1.0) - size0 - size1));
 
-	bound = max(bound, (crownHeight - middle + crownSize * middle) / (1.0f - crownSize));
+	bound = max(bound, (crownHeight - middle + crownSize * middle) / (REALC(1.0) - crownSize));
 
 	// line of the centers of the bounding spheres
 	REAL startR = size0 * middle * sinTilt;
@@ -69,22 +69,22 @@ REAL4 RomanescoIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *
 	REAL lineZ = size1 * middle * cosTilt - tip;
 	REAL lineLength2 = lineR * lineR + lineZ * lineZ;
 	REAL growth = size1 * bound; // change of the radius of the bounding sphere
-	REAL shift = 1.0e10f;
+	REAL shift = REALC(1.0e10);
 	if (lineLength2 > growth * growth)
 		shift = growth / native_sqrt(lineLength2 * (lineLength2 - growth * growth));
 
 	// Planes around everything: the side and the bottom of the cone, moved outward. The largest value
 	// is at the tip, at the rim or at the bud on the tip.
-	REAL slopePlane = (startR * 1.4f + (startZ - 1.15f) * 0.98f) / 1.708917786f + size0 * bound;
+	REAL slopePlane = (startR * REALC(1.4) + (startZ - REALC(1.15)) * REALC(0.98)) / REALC(1.708917786) + size0 * bound;
 	slopePlane =
-		max(slopePlane, ((startR + lineR) * 1.4f + (startZ + lineZ - 1.15f) * 0.98f) / 1.708917786f
+		max(slopePlane, ((startR + lineR) * REALC(1.4) + (startZ + lineZ - REALC(1.15)) * REALC(0.98)) / REALC(1.708917786)
 											+ (size0 + size1) * bound);
 	slopePlane = max(slopePlane,
-		(crownHeight + crownSize * middle - 1.15f) * 0.98f / 1.708917786f + crownSize * bound);
-	slopePlane = max(slopePlane, 0.1f);
-	REAL bottom = max((size0 + size1) * bound - startZ - lineZ - 0.05f, 0.1f);
-	bottom = max(bottom, crownSize * bound - crownHeight - crownSize * middle - 0.05f);
-	bottom = max(bottom, size0 * bound - startZ - 0.05f);
+		(crownHeight + crownSize * middle - REALC(1.15)) * REALC(0.98) / REALC(1.708917786) + crownSize * bound);
+	slopePlane = max(slopePlane, REALC(0.1));
+	REAL bottom = max((size0 + size1) * bound - startZ - lineZ - REALC(0.05), REALC(0.1));
+	bottom = max(bottom, crownSize * bound - crownHeight - crownSize * middle - REALC(0.05));
+	bottom = max(bottom, size0 * bound - startZ - REALC(0.05));
 
 	// one entry for each level
 	REAL px[7];
@@ -103,17 +103,17 @@ REAL4 RomanescoIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *
 
 	px[0] = z.x;
 	py[0] = z.y;
-	pz[0] = z.z + 0.45f;
-	size[0] = 1.0f;
+	pz[0] = z.z + REALC(0.45);
+	size[0] = REALC(1.0);
 	REAL h = pz[0] - middle;
 	REAL dist = native_sqrt(z.x * z.x + z.y * z.y + h * h) - bound;
-	REAL color = 1.0f;
+	REAL color = REALC(1.0);
 	int level = 0;
 	bool enter = true;
-	if (dist > 0.2f)
+	if (dist > REALC(0.2))
 		level = -1;
 	else
-		dist = 1.0e10f;
+		dist = REALC(1.0e10);
 
 	for (int count = 0; count < 20000 && level >= 0; count++)
 	{
@@ -128,13 +128,13 @@ REAL4 RomanescoIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *
 
 			// the cone itself, without buds it is a little larger
 			REAL cone = (level == depth)
-										? max((r * 1.25f + (h - 1.25f) * 0.98f) / 1.588363938f, -h - 0.12f)
-										: max((r * 1.4f + (h - 1.15f) * 0.98f) / 1.708917786f, -h - 0.05f);
+										? max((r * REALC(1.25) + (h - REALC(1.25)) * REALC(0.98)) / REALC(1.588363938), -h - REALC(0.12))
+										: max((r * REALC(1.4) + (h - REALC(1.15)) * REALC(0.98)) / REALC(1.708917786), -h - REALC(0.05));
 			cone *= size[level];
 			if (cone < dist)
 			{
 				dist = cone;
-				color = (level == depth) ? 2.0f + 4.0f * min(max(h, 0.0f), 1.25f) : 1.0f;
+				color = (level == depth) ? REALC(2.0) + REALC(4.0) * min(max(h, REALC(0.0)), REALC(1.25)) : REALC(1.0);
 			}
 			if (level == depth)
 			{
@@ -147,14 +147,14 @@ REAL4 RomanescoIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *
 			REAL dz = h - startZ;
 			REAL t = (dr * lineR + dz * lineZ) / lineLength2;
 			t += fabs(dr * lineZ - dz * lineR) * shift;
-			t = min(max(t, 0.0f), 1.0f);
+			t = min(max(t, REALC(0.0)), REALC(1.0));
 			int last = (int)ceil(buds) - 1;
 			int first = min((int)(t * t * buds), last);
 			up[level] = first + 1;
 			down[level] = first;
 			crown[level] = 0;
 			REAL angle = first * turn;
-			angle = 2.0f * M_PI_F * (angle - floor(angle));
+			angle = REALC(2.0) * M_PI_F * (angle - floor(angle));
 			REAL c = native_cos(angle);
 			REAL s = native_sin(angle);
 			side[level] = 1;
@@ -184,10 +184,10 @@ REAL4 RomanescoIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *
 			REAL r = rho[level];
 			h = pz[level];
 			int found = 0;
-			REAL t = 0.0f;
-			REAL x = 0.0f;
-			REAL y = 0.0f;
-			REAL grow = 1.0f;
+			REAL t = REALC(0.0);
+			REAL x = REALC(0.0);
+			REAL y = REALC(0.0);
+			REAL grow = REALC(1.0);
 			while (found == 0 && (up[level] < buds || down[level] > 0))
 			{
 				bool upward = (side[level] == 1 && up[level] < buds) || down[level] <= 0;
@@ -196,7 +196,7 @@ REAL4 RomanescoIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *
 				t = native_sqrt(bud / buds);
 				REAL centerR = startR + lineR * t;
 				REAL dz = h - startZ - lineZ * t;
-				REAL reach = max(limit + (size0 + size1 * t) * bound, 0.0f);
+				REAL reach = max(limit + (size0 + size1 * t) * bound, REALC(0.0));
 				REAL free2 = reach * reach - (r - centerR) * (r - centerR) - dz * dz;
 				if (upward)
 				{
@@ -204,7 +204,7 @@ REAL4 RomanescoIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *
 					y = upY[level];
 					upX[level] = x * cosTurn + y * sinTurn;
 					upY[level] = y * cosTurn - x * sinTurn;
-					up[level] = (free2 > 0.0f) ? bud + 1 : 100000;
+					up[level] = (free2 > REALC(0.0)) ? bud + 1 : 100000;
 				}
 				else
 				{
@@ -212,12 +212,12 @@ REAL4 RomanescoIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *
 					y = downY[level];
 					downX[level] = x * cosTurn - y * sinTurn;
 					downY[level] = y * cosTurn + x * sinTurn;
-					down[level] = (free2 > 0.0f) ? bud - 1 : 0;
+					down[level] = (free2 > REALC(0.0)) ? bud - 1 : 0;
 				}
-				if (free2 > 0.0f && 2.0f * centerR * (r - x) < free2)
+				if (free2 > REALC(0.0) && REALC(2.0) * centerR * (r - x) < free2)
 				{
 					found = 1;
-					grow = min(buds - bud, 1.0f); // the last bud grows with the number of buds
+					grow = min(buds - bud, REALC(1.0)); // the last bud grows with the number of buds
 				}
 			}
 			if (found == 0)
@@ -229,7 +229,7 @@ REAL4 RomanescoIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *
 			// coordinates of the bud
 			scale = (size0 + size1 * t) * grow;
 			x -= rim * t;
-			h = pz[level] - tip * (1.0f - t);
+			h = pz[level] - tip * (REALC(1.0) - t);
 			bx = -y / scale;
 			by = (x * cosTilt - h * sinTilt) / scale;
 			bz = (x * sinTilt + h * cosTilt) / scale;
@@ -237,11 +237,11 @@ REAL4 RomanescoIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *
 		scale *= size[level];
 		REAL br = bx * bx + by * by;
 		REAL gap = native_sqrt(br + (bz - middle) * (bz - middle)) - bound;
-		gap = max(gap, -bz - 0.05f - bottom);
+		gap = max(gap, -bz - REALC(0.05) - bottom);
 		if (gap * scale >= dist) continue;
-		gap = max(gap, (native_sqrt(br) * 1.4f + (bz - 1.15f) * 0.98f) / 1.708917786f - slopePlane);
+		gap = max(gap, (native_sqrt(br) * REALC(1.4) + (bz - REALC(1.15)) * REALC(0.98)) / REALC(1.708917786) - slopePlane);
 		if (gap * scale >= dist) continue;
-		if (gap > 0.5f)
+		if (gap > REALC(0.5))
 		{
 			dist = gap * scale; // far away, the bounding sphere is enough
 			continue;
@@ -256,6 +256,6 @@ REAL4 RomanescoIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl *
 
 	aux->dist = dist / aux->DE;
 	aux->color = color;
-	z.x = 1000.0f; // the shape is complete after one iteration
+	z.x = REALC(1000.0); // the shape is complete after one iteration
 	return z;
 }
