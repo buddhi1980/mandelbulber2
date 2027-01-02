@@ -65,6 +65,11 @@ private:
 	/* difficulty for the benchmark: 1 -> very easy, > 20 -> very hard, 10 -> default */
 	int difficulty;
 
+private slots:
+	void settingsTextValues() const;
+	void settingsAnimatedText() const;
+
+private:
 	QString exampleOutputPath;
 
 	void renderExamples() const;
