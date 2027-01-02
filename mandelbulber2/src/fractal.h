@@ -98,6 +98,7 @@ struct sExtendedAux
 	double colorHybrid;
 
 	double temp1000;
+	double leftOutDist;
 
 	// Int (last, as in OpenCL)
 	int i;

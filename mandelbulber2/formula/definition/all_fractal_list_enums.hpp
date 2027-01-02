@@ -335,6 +335,7 @@ enum enumFractalFormula
 
 	// 2.36
 	sierpHilbert = 290,
+	minkowskiCube = 292, // 290 and 291 are taken
 
 
 

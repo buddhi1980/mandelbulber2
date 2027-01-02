@@ -168,11 +168,13 @@ void Compute(const cHybridFractalSequences::sSequence *seq, const sFractalIn &in
 	// aux.color: accumulated color value from formulas
 	// aux.colorHybrid: hybrid blending color accumulator
 	// aux.temp1000: temporary value (initial 1000) used in hybrid color2
+	// aux.leftOutDist: distance to the parts which Minkowski cube left out, negative before its start
 	aux.actualScale = defaultFractal->mandelbox.scale; // used for vary scale
 	aux.actualScaleA = 0.0;														 // used for vary scale
 	aux.color = 1.0;			 // used to calculate color from most of formulas
 	aux.colorHybrid = 0.0; // used for hybrid color
 	aux.temp1000 = 1000.0; // used for hybrid color 2 (initial value 1000)
+	aux.leftOutDist = -1.0; // used by Minkowski cube
 
 	// main iteration loop
 	int i;

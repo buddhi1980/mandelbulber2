@@ -646,6 +646,7 @@ void DefineFractalList(QList<cAbstractFractal *> *fractals)
 	fractals->append(new cFractalPseudoKleinianTrigV3());
 
 	fractals->append(new cFractalTinkerTowers());
+	fractals->append(new cFractalMinkowskiCube());
 
 	fractals->append(new cFractalTransfSupershape());
 	fractals->append(new cFractalScatorPower2StdR());

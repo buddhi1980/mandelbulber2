@@ -75,6 +75,7 @@
 #include "system_directories.hpp"
 #include "texture.hpp"
 #include "write_log.hpp"
+#include "formula/definition/all_fractal_definitions.h"
 
 QString Test::testFolder()
 {
@@ -978,6 +979,59 @@ void Test::renderSimpleWrapper() const
 	else
 	{
 		renderSimple();
+	}
+}
+
+void Test::minkowskiCubeFormula() const
+{
+	// the first steps of the structure from issue #785
+	std::shared_ptr<cParameterContainer> par(new cParameterContainer());
+	par->SetContainerName("fractal0");
+	InitFractalParams(par);
+	const sFractal fractal(par);
+	cFractalMinkowskiCube formula;
+
+	auto distance = [&](CVector3 point, int iterations)
+	{
+		CVector4 z(point, 0.0);
+		sExtendedAux aux = {};
+		aux.DE = 1.0;
+		aux.leftOutDist = -1.0;
+		for (aux.i = 0; aux.i < iterations; aux.i++)
+			formula.FormulaCode(z, &fractal, aux);
+		return aux.dist;
+	};
+
+	// after one step there is a notch with size 1/3 in every face of a cube with size 1
+	const double bottom = 0.5 - 1.0 / 3.0;
+	QVERIFY(fabs(distance(CVector3(0.0, 0.0, bottom + 0.05), 1) - 0.05) < 1e-9);
+	QVERIFY(fabs(distance(CVector3(0.0, -bottom - 0.05, 0.0), 1) - 0.05) < 1e-9);
+	QVERIFY(fabs(distance(CVector3(0.3, 0.3, 0.7), 1) - 0.2) < 1e-9);
+	QVERIFY(fabs(distance(CVector3(0.1, 0.0, 0.4), 1) - (1.0 / 6.0 - 0.1)) < 1e-9);
+
+	// every next step is 3 times smaller
+	QVERIFY(distance(CVector3(0.0, 0.0, bottom), 1) < 1e-9);
+	QVERIFY(fabs(distance(CVector3(0.0, 0.0, bottom), 2) - 1.0 / 18.0) < 1e-9);
+	QVERIFY(distance(CVector3(0.0, 0.0, bottom - 1.0 / 9.0), 2) < 1e-9);
+
+	// The surface nearest to these points doesn't belong to the nearest square of the first step.
+	QVERIFY(distance(CVector3(7.0 / 18.0, 0.3, 0.3), 2) < 1e-9);
+	QVERIFY(fabs(distance(CVector3(0.3, 0.3, 0.3), 2) - 4.0 / 45.0) < 1e-9);
+	QVERIFY(fabs(distance(CVector3(0.380759805, 0.251953125, 0.25), 2) - 0.0387891689) < 1e-8);
+
+	// a hybrid can start the formula later, and a transform before it can give a zero derivative
+	for (double derivative : {1.0, 0.0})
+	{
+		CVector4 z(0.3, 0.3, 0.7, 0.0);
+		sExtendedAux aux = {};
+		aux.DE = derivative;
+		aux.leftOutDist = -1.0;
+		aux.temp1000 = 0.01; // a value of another formula, which must not be used or changed
+		aux.i = 5;
+		formula.FormulaCode(z, &fractal, aux);
+		QCOMPARE(aux.temp1000, 0.01);
+		QVERIFY(std::isfinite(aux.dist));
+		if (derivative > 0.0) QVERIFY(fabs(aux.dist - 0.2) < 1e-9);
 	}
 }
 

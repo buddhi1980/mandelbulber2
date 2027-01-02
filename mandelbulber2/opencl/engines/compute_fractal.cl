@@ -151,6 +151,7 @@ formulaOut Fractal(__constant sClInConstants *consts, float3 point, sClCalcParam
 	aux.color = 1.0f;
 	aux.colorHybrid = 0.0f;
 	aux.temp1000 = 1000.0f;
+	aux.leftOutDist = -1.0f;
 
 	int sequence = 0;
 	int globalSequence = 0;

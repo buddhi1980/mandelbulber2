@@ -96,6 +96,7 @@ private slots:
 	void newFormulas() const;
 	void renderSceneWithoutObjects() const;
 	void randomLightsDistributionShape() const;
+	void minkowskiCubeFormula() const;
 	void testImageSaveWrapper() const;
 	void audioBufferToMono() const;
 	void beatDetection() const;
