@@ -52,6 +52,7 @@
 #include "material_item_model.h"
 #include "old_settings.hpp"
 #include "render_window.hpp"
+#include "replace_file.hpp"
 #include "settings.hpp"
 #include "system.hpp"
 #include "system_data.hpp"
@@ -417,14 +418,12 @@ void RenderWindow::SaveSettingsToRecent(QString fileName)
 	}
 	recentFiles.prepend(fileName);
 	if (recentFiles.size() > 15) recentFiles.removeLast();
-	if (!recentFilesFile.open(QFile::WriteOnly | QFile::Text))
+	QByteArray data;
 	{
-		qCritical() << "Cannot open file to save as recent!";
-		return;
+		QTextStream out(&data, QIODevice::WriteOnly);
+		out << recentFiles.join("\n");
 	}
-	QTextStream out(&recentFilesFile);
-	out << recentFiles.join("\n");
-	recentFilesFile.close();
+	if (!ReplaceFileContent(recentFilesFile.fileName(), data, QIODevice::Text)) return;
 	slotPopulateRecentSettings();
 }
 

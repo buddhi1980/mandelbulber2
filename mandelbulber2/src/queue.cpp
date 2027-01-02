@@ -51,6 +51,7 @@
 #include "render_queue.hpp"
 #include "render_window.hpp"
 #include "rendered_image_widget.hpp"
+#include "replace_file.hpp"
 #include "settings.hpp"
 #include "system.hpp"
 #include "system_data.hpp"
@@ -409,17 +410,16 @@ void cQueue::RemoveFromList(const structQueueItem &queueItem)
 void cQueue::StoreList()
 {
 	mutex.lock();
-	QFile file(queueListFileName);
-	if (file.open(QIODevice::ReadWrite | QIODevice::Text | QIODevice::Truncate))
+	QByteArray data;
 	{
-		QTextStream stream(&file);
+		QTextStream stream(&data, QIODevice::WriteOnly);
 		stream << "#\n# Mandelbulber queue file\n#\n";
 		for (const auto &i : queueListFromFile)
 		{
 			stream << i.filename << " " << GetTypeText(i.renderType) << "\n";
 		}
 	}
-	file.close();
+	ReplaceFileContent(queueListFileName, data, QIODevice::Text);
 	mutex.unlock();
 }
 
@@ -483,6 +483,9 @@ void cQueue::queueFileChanged(const QString &path)
 {
 	if (path == queueListFileName)
 	{
+		// the watcher forgets a file which was replaced by a new one
+		if (!queueFileWatcher->files().contains(path) && QFile::exists(path))
+			queueFileWatcher->addPath(path);
 		UpdateListFromQueueFile();
 	}
 }
