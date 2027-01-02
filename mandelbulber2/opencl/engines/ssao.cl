@@ -99,7 +99,8 @@ kernel void SSAO(
 
 				wasRay = true;
 
-				float z2 = zBuffer[(int)v.x + (int)v.y * p.width];
+				// 1e15 is the longest view distance. The square of the background depth (1e20) overflows
+				float z2 = min(zBuffer[(int)v.x + (int)v.y * p.width], 1.0e15f);
 				float2 v2;
 				v2.x = (v.x / p.width - 0.5f) * aspectRatio;
 				v2.y = (v.y / p.height - 0.5f);
