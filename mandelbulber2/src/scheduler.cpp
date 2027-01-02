@@ -235,6 +235,8 @@ void cScheduler::InitFirstLine(int threadId, int firstLine)
 
 QList<int> cScheduler::GetLastRenderedLines()
 {
+	// neighbouring marks share memory, so also clearing a mark can undo what a thread has just set
+	QMutexLocker lock(&mutex);
 	QList<int> list;
 	for (int i = startLine; i < endLine; i++)
 	{
@@ -293,6 +295,7 @@ bool cScheduler::ProgressiveNextStep()
 
 void cScheduler::MarkReceivedLines(const QList<int> &lineNumbers)
 {
+	QMutexLocker lock(&mutex);
 	for (int line : lineNumbers)
 	{
 		if (!IsLineInRange(line)) continue;
