@@ -42,6 +42,7 @@
 #include <vector>
 
 #include <QList>
+#include <QLocale>
 #include <QObject>
 #include <QString>
 

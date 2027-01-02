@@ -1830,6 +1830,11 @@ void Test::ensureFileExtension() const
 	QCOMPARE(EnsureFileExtension("mesh.ply", "ply"), QString("mesh.ply"));
 	QCOMPARE(EnsureFileExtension("mesh.PLY", "ply"), QString("mesh.PLY"));
 	QCOMPARE(EnsureFileExtension("mesh.", "ply"), QString("mesh.ply"));
+
+	// positions in ASCII PLY files, see test_ply_digits.cpp
+	void TestPlyDigits();
+	TestPlyDigits();
+
 	QCOMPARE(EnsureFileExtension("mesh.v2", "ply"), QString("mesh.v2.ply"));
 	QCOMPARE(EnsureFileExtension("my.ply.d/mesh", "ply"), QString("my.ply.d/mesh.ply"));
 	QCOMPARE(EnsureFileExtension("mesh_ply", "ply"), QString("mesh_ply.ply"));
