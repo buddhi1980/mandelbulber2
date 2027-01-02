@@ -258,7 +258,7 @@ sViewVelocity CameraSpeed(const sViewVelocity &speed, const sRotation &rotation,
 {
 	const CVector3 fromCamera = Rotate(rotation, forward) * speed.zoom
 															+ Rotate(rotation, rotationSpeed.Cross(forward));
-	return {speed.shift - fromCamera * (targetScale * viewPoint), speed.zoom};
+	return {speed.shift - fromCamera * (targetScale * int(viewPoint)), speed.zoom};
 }
 
 // Control point of the curve next to the key. "duration" is negative for the point before the key.
