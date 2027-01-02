@@ -807,6 +807,7 @@ bool cFlightAnimation::InitFrameRanges(sFrameRanges *frameRanges)
 
 void cFlightAnimation::InitFrameMarkers(const sFrameRanges &frameRanges)
 {
+	renderedFramesSaved = true;
 	alreadyRenderedFrames.resize(frameRanges.totalFrames);
 	alreadyRenderedFrames.fill(false);
 	reservedFrames.clear();
@@ -1145,6 +1146,7 @@ bool cFlightAnimation::RenderFlight(bool *stopRequest)
 
 			renderedFramesCount++;
 			alreadyRenderedFrames[index] = true;
+			if (!AreFilesSaved(listOfSavedFiles)) renderedFramesSaved = false;
 
 			// qDebug() << "Finished rendering frame" << index;
 
@@ -1612,6 +1614,13 @@ QString cFlightAnimation::GetFlightFilename(int index, bool netRenderCache) cons
 							+ ImageFileSave::ImageFileExtension(
 								ImageFileSave::enumImageFileType(params->Get<int>("flight_animation_image_type")));
 	return filename;
+}
+
+bool cFlightAnimation::AreAllFramesSaved() const
+{
+	// frames from an earlier render and from NetRender clients are marked as rendered as well
+	return renderedFramesSaved && !alreadyRenderedFrames.isEmpty()
+				 && !alreadyRenderedFrames.contains(false);
 }
 
 void cFlightAnimation::slotExportFlightToKeyframes() const

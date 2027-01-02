@@ -493,7 +493,7 @@ void cCommandLineInterface::ReadCLI()
 	}
 }
 
-void cCommandLineInterface::ProcessCLI() const
+void cCommandLineInterface::ProcessCLI()
 {
 	switch (cliOperationalMode)
 	{
@@ -508,18 +508,21 @@ void cCommandLineInterface::ProcessCLI() const
 		{
 			gMainInterface->headless = new cHeadless(gMainInterface);
 			gMainInterface->headless->RenderFlightAnimation();
+			if (!gMainInterface->headless->IsCompleted()) exitCode = cliErrorFlightNotCompleted;
 			break;
 		}
 		case modeKeyframe:
 		{
 			gMainInterface->headless = new cHeadless(gMainInterface);
 			gMainInterface->headless->RenderKeyframeAnimation();
+			if (!gMainInterface->headless->IsCompleted()) exitCode = cliErrorKeyframeNotCompleted;
 			break;
 		}
 		case modeStill:
 		{
 			gMainInterface->headless = new cHeadless(gMainInterface);
 			gMainInterface->headless->RenderStillImage(cliData.outputText, cliData.imageFileFormat);
+			if (!gMainInterface->headless->IsCompleted()) exitCode = cliErrorImageNotCompleted;
 			break;
 		}
 		case modeQueue:

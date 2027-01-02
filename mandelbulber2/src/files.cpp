@@ -253,6 +253,14 @@ void BufferNormalize16(sRGB16 *buffer, unsigned int size)
 	}
 }
 
+// result of the last call of SaveImage() in each thread
+static thread_local QStringList lastSavedFiles;
+
+QStringList LastSavedFiles()
+{
+	return lastSavedFiles;
+}
+
 QStringList SaveImage(QString filename, ImageFileSave::enumImageFileType fileType,
 	std::shared_ptr<cImage> image, QObject *updateReceiver)
 {
@@ -327,7 +335,17 @@ QStringList SaveImage(QString filename, ImageFileSave::enumImageFileType fileTyp
 		listOfSavedFiles.append(list);
 	}
 
+	lastSavedFiles = listOfSavedFiles;
 	return listOfSavedFiles;
+}
+
+bool AreFilesSaved(const QStringList &files)
+{
+	for (const QString &file : files)
+	{
+		if (QFileInfo(file).size() <= 0) return false;
+	}
+	return true;
 }
 
 std::vector<sRGBA16> LoadPNG(QString filename, int &outWidth, int &outHeight)

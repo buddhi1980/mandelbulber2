@@ -100,6 +100,8 @@ public:
 	void UpdateThumbnailFromImage(int index) const;
 	void InterpolateForward(int row, int column);
 	QString GetFlightFilename(int index, bool netRenderCache) const;
+	// true when there is an image for each frame which has to be rendered
+	bool AreAllFramesSaved() const;
 	void UpdateLimitsForFrameRange() const;
 	void SetNetRenderStartingFrames(const QVector<int> &startingFrames);
 
@@ -173,6 +175,7 @@ private:
 	int renderedFramesCount = 0; // used for countig frames rendered with NetRender
 	const int maxFramesForNetRender = 10;
 	const int minFramesForNetRender = 2;
+	bool renderedFramesSaved = true; // false when a file of a rendered frame is missing or empty
 	bool animationStopRequest = false;
 	bool animationIsRendered = false;
 

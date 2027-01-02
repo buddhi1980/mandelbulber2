@@ -115,6 +115,8 @@ public:
 	void UpdateActualCameraPosition(const CVector3 &cameraPosition);
 	void SetNetRenderStartingFrames(const QVector<int> &startingFrames);
 	void InsertKeyframeInBetween(int index);
+	// true when there is an image for each frame which has to be rendered
+	bool AreAllFramesSaved() const;
 	// deletes rendered frame files belonging to all given keyframes (indexes in the
 	// keyframe list); contiguous keyframes are merged into single frame ranges
 	void DeleteRenderedFramesForKeyframes(const QList<int> &keyframeIndexes);
@@ -212,6 +214,7 @@ private:
 	int renderedFramesCount = 0; // used for countig frames rendered with NetRender
 	const int maxFramesForNetRender = 20;
 	const int minFramesForNetRender = 10;
+	bool renderedFramesSaved = true; // false when a file of a rendered frame is missing or empty
 	bool animationStopRequest = false;
 	bool animationIsRendered = false;
 

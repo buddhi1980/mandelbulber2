@@ -765,6 +765,10 @@ void Test::testKeyframe() const
 		testKeyframeAnimation->slotRenderKeyframes();
 	else
 		QVERIFY2(testKeyframeAnimation->slotRenderKeyframes(), "keyframe render failed.");
+
+	// results of renders without GUI, see test_headless_result.cpp
+	void TestHeadlessResult(const QString &testFolder);
+	if (!IsBenchmarking()) TestHeadlessResult(testFolder());
 }
 
 void Test::settingsAuthorText() const
