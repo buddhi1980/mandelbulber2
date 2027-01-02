@@ -1178,6 +1178,71 @@ void Test::testImageSaveWrapper() const
 	}
 }
 
+void Test::regressionNewScenes() const
+{
+	// a scene which the older build doesn't have can't be compared, but it has to render
+	const QList<sRegressionScene> scenes = cRegressionTest::Scenes();
+	QVERIFY(scenes.size() >= 2);
+	const QString known = scenes.at(0).name;
+	const QString added = scenes.at(1).name;
+
+	const QTemporaryDir folder;
+	QVERIFY(folder.isValid());
+	const QDir dir(folder.path());
+	QVERIFY(dir.mkpath("before") && dir.mkpath("after"));
+
+	QImage image(64, 48, QImage::Format_RGBA8888);
+	for (int y = 0; y < image.height(); y++)
+	{
+		for (int x = 0; x < image.width(); x++)
+			image.setPixelColor(x, y, QColor(x * 4, y * 5, (x * y) % 256, (x / 8 + y / 8) % 2 * 255));
+	}
+	QVERIFY(image.save(dir.filePath("before/" + known + ".png")));
+	QVERIFY(image.save(dir.filePath("before/" + known + ".repeat.png")));
+	QVERIFY(image.save(dir.filePath("after/" + known + ".png")));
+	QFile info(dir.filePath("before/render-info.txt"));
+	QVERIFY(info.open(QIODevice::WriteOnly | QIODevice::Text));
+	info.write(QString("scene: %1 64x48 1 ms\n").arg(known).toUtf8());
+	info.close();
+
+	QString report;
+	const auto compare = [&]()
+	{
+		cRegressionTest::SetSceneNames({known, added});
+		const int result =
+			cRegressionTest::Compare(dir.filePath("before"), dir.filePath("after"), dir.filePath("out"));
+		cRegressionTest::SetSceneNames(QStringList());
+		QFile file(dir.filePath("out/report.txt"));
+		report = file.open(QIODevice::ReadOnly) ? QString::fromUtf8(file.readAll()) : QString();
+		return result;
+	};
+
+	// the build under test stopped before it rendered the new scene
+	QCOMPARE(compare(), 1);
+	QVERIFY2(report.contains("[FAIL] " + added), qPrintable(report));
+
+	// it rendered the new scene
+	const QString addedPng = dir.filePath("after/" + added + ".png");
+	QVERIFY(image.save(addedPng));
+	QCOMPARE(compare(), 0);
+	QVERIFY2(report.contains("[NEW ] " + added), qPrintable(report));
+	QVERIFY2(!report.contains("not a valid render"), qPrintable(report));
+
+	// some scenes are flat at the size of the test, so this is only noted
+	image.fill(Qt::black);
+	QVERIFY(image.save(addedPng));
+	QCOMPARE(compare(), 0);
+	QVERIFY2(report.contains("the new image is not valid"), qPrintable(report));
+
+	// it could not render the new scene
+	QFile failure(dir.filePath("after/" + added + ".failed.txt"));
+	QVERIFY(failure.open(QIODevice::WriteOnly | QIODevice::Text));
+	failure.write("cannot be loaded\n");
+	failure.close();
+	QCOMPARE(compare(), 1);
+	QVERIFY2(report.contains("cannot be loaded"), qPrintable(report));
+}
+
 void Test::renderImageSave() const
 {
 	// this renders an example file in an "usual" resolution of 100x100 px

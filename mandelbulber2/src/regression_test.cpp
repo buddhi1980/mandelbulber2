@@ -514,9 +514,24 @@ int cRegressionTest::Compare(
 	{
 		if (haveBeforeInfo && !beforeScenes.contains(scene.name))
 		{
+			// there is nothing to compare it with, but it still has to render
+			QImage newImage;
+			QString newError;
+			if (!LoadRender(afterFolder, scene.name, "after", false, &newImage, &newError))
+			{
+				failed++;
+				report += QString("\n[FAIL] %1\n").arg(scene.name);
+				report += "  note: not rendered by the before build\n";
+				report += "  failures: " + newError + "\n";
+				continue;
+			}
 			added++;
 			report += QString("\n[NEW ] %1\n").arg(scene.name);
 			report += "  not rendered by the before build, so there is nothing to compare it with\n";
+			// only a note: about a fifth of the scenes are flat or empty at this size in a good build
+			const sImageValidity validity = imageComparison::Validate(newImage, scene.fillsFrame);
+			if (!validity.valid)
+				report += "  note: the new image is not valid: " + validity.reason + "\n";
 			continue;
 		}
 

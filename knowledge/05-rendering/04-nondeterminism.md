@@ -140,7 +140,8 @@ double-render-baseline approach and are wired into the CLI:
   noise is taken from the other build's double render.
 - `--regression-compare <before> <after> [--output FOLDER]` (the after folder is a positional
   argument) writes `*-before.png`, `*-after.png`, `*-diff.png` and `report.txt` to the output
-  folder; exit code 1 when any scene fails.
+  folder; exit code 1 when any scene fails. A scene which the "before" build doesn't have is
+  reported as new, and fails only when the "after" build didn't render it.
 - `--regression-shard K/N` and `--regression-scenes FILE` split the work across machines.
 - Controlled conditions: renders are forced to CPU (`opencl_mode` 0), refresh and progressive
   rendering are disabled (`config.DisableRefresh()`, `DisableProgressiveRender()`), long side

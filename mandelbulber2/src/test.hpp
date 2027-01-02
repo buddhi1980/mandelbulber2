@@ -72,6 +72,11 @@ private:
 	void testKeyframe() const;
 	void renderSimple() const;
 	void renderImageSave() const;
+
+private slots:
+	void regressionNewScenes() const;
+
+private:
 	void regressionScenes() const;
 
 private slots:
