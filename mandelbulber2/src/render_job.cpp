@@ -209,6 +209,8 @@ bool cRenderJob::Init(enumMode _mode, const cRenderingConfiguration &config)
 
 	if (config.UseNetRender() && canUseNetRender)
 	{
+		if (gNetRender->IsClient()) netRenderJobId = gNetRender->GetClientJobId();
+
 		// connect signals
 		if (gNetRender->IsServer() && !gNetRender->IsAnimation())
 		{
@@ -1186,7 +1188,14 @@ void cRenderJob::ConnectNetRenderSignalsSlots(const cRenderer *renderer)
 {
 	if (gNetRender->IsClient() && !gNetRender->IsAnimation())
 	{
-		connect(renderer, &cRenderer::sendRenderedLines, gNetRender, &cNetRender::SendRenderedLines);
+		// The server can start the next job before this render has ended. The lines would be sent with
+		// the number of that job and get into the wrong image.
+		connect(renderer, &cRenderer::sendRenderedLines, gNetRender,
+			[jobId = netRenderJobId](const QList<int> &lineNumbers, const QList<QByteArray> &lines)
+			{
+				if (jobId == gNetRender->GetClientJobId())
+					gNetRender->SendRenderedLines(lineNumbers, lines);
+			});
 		connect(gNetRender, &cNetRender::ToDoListArrived, renderer, &cRenderer::ToDoListArrived);
 		connect(renderer, &cRenderer::NotifyClientStatus, gNetRender, &cNetRender::NotifyStatus);
 		connect(gNetRender, &cNetRender::AckReceived, renderer, &cRenderer::AckReceived);
