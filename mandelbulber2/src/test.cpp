@@ -2028,6 +2028,9 @@ void Test::schedulerLineNumberBounds() const
 
 void Test::colorGradientFromString() const
 {
+	void TestMeshObjectColor(); // colors of an exported mesh, in test_mesh_object_color.cpp
+	TestMeshObjectColor();
+
 	// Interpolate() and GetColorByIndex() address the gradient as a pair of neighboring colors,
 	// so a gradient string which does not yield two of them has to fall back to the default
 	// instead of leaving a list those functions read outside of

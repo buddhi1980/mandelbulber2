@@ -166,11 +166,21 @@ kernel void fractal3D(__global float *outDistances, __global float *outColor,
 	float distance = outF.distance;
 
 #ifdef MESH_EXPORT_COLOR
-	int formulaIndex = -1;
-
-	outF = Fractal(consts, point, &calcParam, calcModeColouring, material, formulaIndex, &renderData,
-		0, point, false);
-	float color = outF.colorIndex;
+	float color = 0.0f;
+	if (outF.sequenceIndex >= 0) // only fractals have a color index
+	{
+		// formula, material and coordinates of the closest object, the same as on the CPU
+		int materialId = objectsData[outF.objectId].materialId;
+		if (materialId >= 0 && materialId < numberOfMaterials)
+		{
+			int materialOffset = GetInteger(materialsMainOffset + (materialId + 1) * sizeof(int), inBuff);
+			material = (__global sMaterialCl *)&inBuff[GetInteger(materialOffset, inBuff)];
+		}
+		float3 pointForColor = outF.hasTransformedPoint ? outF.transformedPoint : point;
+		formulaOut outColoring = Fractal(consts, pointForColor, &calcParam, calcModeColouring, material,
+			-1, &renderData, outF.sequenceIndex, pointForColor, outF.hasTransformedPoint);
+		color = outColoring.colorIndex;
+	}
 #else
 	float color = 0.0f;
 #endif
