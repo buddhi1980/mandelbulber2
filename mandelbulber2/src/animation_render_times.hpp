@@ -27,7 +27,7 @@
  *
  * ###########################################################################
  *
- * Authors: Krzysztof Marczak (buddhi1980@gmail.com)
+ * Authors: Robert Pancoast (rpancoast77@gmail.com)
  *
  * cAnimationRenderTimes - measures the render time of every frame of an
  * animation, saves them to a CSV file in the animation folder and writes a
