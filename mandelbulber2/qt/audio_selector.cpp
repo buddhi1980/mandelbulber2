@@ -86,7 +86,7 @@ void cAudioSelector::slotLoadAudioFile()
 	QFileDialog dialog(this);
 	dialog.setOption(QFileDialog::DontUseNativeDialog);
 	dialog.setFileMode(QFileDialog::ExistingFile);
-	dialog.setNameFilter(tr("Audio files (*.wav *.mp3 *.flac *.ogg)"));
+	dialog.setNameFilter(tr("Audio files (*.wav *.mp3 *.flac *.ogg *.mid *.midi)"));
 	dialog.setAcceptMode(QFileDialog::AcceptOpen);
 	dialog.setWindowTitle(tr("Select audio file..."));
 	if (dialog.exec())
@@ -108,6 +108,11 @@ void cAudioSelector::slotLoadAudioFile()
 
 		connect(audio.get(), SIGNAL(loadingFinished()), this, SLOT(slotAudioLoaded()));
 		audio->LoadAudio(filename);
+		if (!audio->getMidiProblem().isEmpty())
+		{
+			cErrorMessage::showMessage(
+				filename + "\n" + audio->getMidiProblem(), cErrorMessage::warningMessage, this);
+		}
 	}
 }
 
@@ -211,6 +216,10 @@ void cAudioSelector::ConnectSignals() const
 		SLOT(slotFreqChanged()));
 	connect(ui->spinbox_animsound_binarylength, SIGNAL(valueChanged(double)), this,
 		SLOT(slotFreqChanged()));
+	connect(ui->comboBox_animsound_midimode, SIGNAL(currentIndexChanged(int)), this,
+		SLOT(slotFreqChanged()));
+	connect(
+		ui->spinboxInt_animsound_midichannel, SIGNAL(valueChanged(int)), this, SLOT(slotFreqChanged()));
 	connect(
 		this, SIGNAL(frequencyChanged(double, double)), ui->fft, SLOT(slotFreqChanged(double, double)));
 	connect(ui->pushButton_playback_start, SIGNAL(clicked()), this, SLOT(slotPlaybackStart()));
@@ -237,6 +246,8 @@ void cAudioSelector::slotFreqChanged()
 	if (audio)
 	{
 		SynchronizeInterfaceWindow(this, gPar, qInterface::read);
+		audio->setMidiMode(cAudioTrack::enumMidiMode(gPar->Get<int>(FullParameterName("midimode"))),
+			gPar->Get<int>(FullParameterName("midichannel")));
 		const double midFreq = gPar->Get<double>(FullParameterName("midfreq"));
 		const double bandwidth = gPar->Get<double>(FullParameterName("bandwidth"));
 		const bool pitchMode = gPar->Get<bool>(FullParameterName("pitchmode"));

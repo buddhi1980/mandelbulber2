@@ -139,6 +139,10 @@ void cAudioTrackCollection::AddParameters(
 		params->addParam(FullParameterName("negative", parameterName), false, morphNone, paramStandard);
 		params->addParam(
 			FullParameterName("pitchmode", parameterName), false, morphNone, paramStandard);
+		params->addParam(FullParameterName("midimode", parameterName), int(cAudioTrack::midiNoteLinear),
+			morphNone, paramStandard);
+		params->addParam(
+			FullParameterName("midichannel", parameterName), 0, 0, 16, morphNone, paramStandard);
 		params->addParam(
 			FullParameterName("decayfilter", parameterName), false, morphNone, paramStandard);
 		params->addParam(
@@ -199,6 +203,8 @@ void cAudioTrackCollection::RemoveParameters(
 		params->DeleteParameter(FullParameterName("soundfile", parameterName));
 		params->DeleteParameter(FullParameterName("negative", parameterName));
 		params->DeleteParameter(FullParameterName("pitchmode", parameterName));
+		params->DeleteParameter(FullParameterName("midimode", parameterName));
+		params->DeleteParameter(FullParameterName("midichannel", parameterName));
 		params->DeleteParameter(FullParameterName("decayfilter", parameterName));
 		params->DeleteParameter(FullParameterName("smoothfilter", parameterName));
 		params->DeleteParameter(FullParameterName("decaystrength", parameterName));
@@ -235,6 +241,7 @@ void cAudioTrackCollection::LoadAllAudioFiles(
 	QStringList listOfAllParameters = audioTracks.keys();
 	QStringList notLoadedFiles;
 	QStringList filesWithoutBeats;
+	QStringList damagedFiles;
 
 	for (int i = 0; i < listOfAllParameters.length(); i++)
 	{
@@ -261,10 +268,16 @@ void cAudioTrackCollection::LoadAllAudioFiles(
 					params->Get<QString>(FullParameterName("soundfile", listOfAllParameters.at(i)));
 				const sAudioSyncSettings sync = ReadSyncSettings(params,
 					[&](const QString &name) { return FullParameterName(name, listOfAllParameters.at(i)); });
+				const QString midiProblem = audioTracks[listOfAllParameters[i]]->getMidiProblem();
 
 				if (!audioTracks[listOfAllParameters[i]]->isLoaded())
 				{
 					notLoadedFiles.append(soundFile);
+					if (!midiProblem.isEmpty()) notLoadedFiles.last().append("\n" + midiProblem);
+				}
+				else if (!midiProblem.isEmpty())
+				{
+					damagedFiles.append(filename + "\n" + midiProblem);
 				}
 				else if (sync.useBeats && sync.beatSource == sAudioSyncSettings::beatsOfMusic
 								 && audioTracks[listOfAllParameters[i]]->getBeats().times.empty())
@@ -282,6 +295,11 @@ void cAudioTrackCollection::LoadAllAudioFiles(
 		cErrorMessage::showMessage(
 			QObject::tr("Can't load audio file for animation by sound!\n") + notLoadedFiles.join("\n"),
 			cErrorMessage::errorMessage);
+	}
+	if (reportMissingFiles && !damagedFiles.isEmpty() && !gNetRender->IsClient())
+	{
+		damagedFiles.removeDuplicates();
+		cErrorMessage::showMessage(damagedFiles.join("\n"), cErrorMessage::warningMessage);
 	}
 	if (reportMissingFiles && !filesWithoutBeats.isEmpty() && !gNetRender->IsClient())
 	{
@@ -327,6 +345,9 @@ void cAudioTrackCollection::RefreshAllAudioTracks(std::shared_ptr<cParameterCont
 				params->Get<double>("keyframe_frames_per_second"));
 			audioTracks[parameterName]->setSoundDelay(
 				params->Get<int>(FullParameterName("sounddelay", parameterName)));
+			audioTracks[parameterName]->setMidiMode(
+				cAudioTrack::enumMidiMode(params->Get<int>(FullParameterName("midimode", parameterName))),
+				params->Get<int>(FullParameterName("midichannel", parameterName)));
 
 			audioTracks[parameterName]->calculateFFT();
 

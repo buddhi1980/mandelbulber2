@@ -21,7 +21,7 @@
        <item>
         <widget class="QPushButton" name="pushButton_loadAudioFile">
          <property name="toolTip">
-          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Load audio from file.&lt;/p&gt;&lt;p&gt;Parameter values can be animated in response to the input from audio files.&lt;/p&gt;&lt;p&gt;The following formats are supported:&lt;/p&gt;&lt;p&gt;- *.wav (wave form audio format)&lt;/p&gt;&lt;p&gt;- *.ogg (Ogg Vorbis)&lt;/p&gt;&lt;p&gt;- *.flac (Free Lossless Audio Format)&lt;/p&gt;&lt;p&gt;- *.mp3 (MPEG II Audio Layer 3) - supported only under Linux&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Load audio from file.&lt;/p&gt;&lt;p&gt;Parameter values can be animated in response to the input from audio files.&lt;/p&gt;&lt;p&gt;The following formats are supported:&lt;/p&gt;&lt;p&gt;- *.wav (wave form audio format)&lt;/p&gt;&lt;p&gt;- *.ogg (Ogg Vorbis)&lt;/p&gt;&lt;p&gt;- *.flac (Free Lossless Audio Format)&lt;/p&gt;&lt;p&gt;- *.mp3 (MPEG II Audio Layer 3) - supported only under Linux&lt;/p&gt;&lt;p&gt;- *.mid (MIDI notes)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
          </property>
          <property name="text">
           <string>Select audio file</string>
@@ -144,6 +144,52 @@
               </property>
               <property name="text">
                <string>Sound pitch mode</string>
+              </property>
+             </widget>
+            </item>
+            <item row="7" column="0">
+             <widget class="QLabel" name="label_midi_mode">
+              <property name="text">
+               <string>MIDI file:</string>
+              </property>
+             </widget>
+            </item>
+            <item row="7" column="1">
+             <widget class="MyComboBox" name="comboBox_animsound_midimode">
+              <property name="toolTip">
+               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Defines how the sound value is calculated from a MIDI file. It has no effect for other audio files.&lt;/p&gt;&lt;p&gt;Synthesized sound - the notes are played by a simple synthesizer and the sound is used like any other audio file.&lt;/p&gt;&lt;p&gt;Note, linear - number of the played note divided by 127. Every semitone changes the value by the same amount.&lt;/p&gt;&lt;p&gt;Note, exponential - frequency of the played note, 1 is the highest MIDI note. Every octave doubles the value.&lt;/p&gt;&lt;p&gt;When several notes are played at the same time, the highest one is used. The value is 0 when no note is played.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+              </property>
+              <item>
+               <property name="text">
+                <string>Synthesized sound</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>Note, linear</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>Note, exponential</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+            <item row="8" column="0">
+             <widget class="QLabel" name="label_midi_channel">
+              <property name="text">
+               <string>MIDI channel:</string>
+              </property>
+             </widget>
+            </item>
+            <item row="8" column="1">
+             <widget class="MySpinBox" name="spinboxInt_animsound_midichannel">
+              <property name="toolTip">
+               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;MIDI channel with the notes to use. With 0 all channels are used except the percussion (channel 10). It has no effect for the synthesized sound.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+              </property>
+              <property name="maximum">
+               <number>16</number>
               </property>
              </widget>
             </item>
@@ -1205,6 +1251,8 @@
   <tabstop>spinbox_animsound_bandwidth</tabstop>
   <tabstop>logedit_animsound_additionfactor</tabstop>
   <tabstop>logedit_animsound_multfactor</tabstop>
+  <tabstop>comboBox_animsound_midimode</tabstop>
+  <tabstop>spinboxInt_animsound_midichannel</tabstop>
   <tabstop>checkBox_animsound_negative</tabstop>
   <tabstop>checkBox_animsound_pitchmode</tabstop>
   <tabstop>groupCheck_animsound_beatmode</tabstop>

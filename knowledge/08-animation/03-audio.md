@@ -38,6 +38,25 @@ Multimedia — a `QAudioSink` (Qt 6) / `QAudioOutput` (Qt 5) fed from a `QBuffer
 float samples, guarded by `NO_AUDIO_OUTPUT`; playback position is tracked by a 200 ms `QTimer`
 (Qt 6) or the `notify()` signal (Qt 5).
 
+### MIDI files
+
+`LoadAudio()` first looks for the `MThd` signature. For a standard MIDI file, `ReadMidiNotes()`
+([`midi_file.cpp`](../../mandelbulber2/src/midi_file.cpp)) reads the notes of all tracks with their
+times (tempo changes and SMPTE time codes included), and `SynthesizeMidiNotes()` makes simple sound
+for playback, wave form and spectrum. `calculateAnimation()` then depends on `midimode`:
+
+- `0` synthesized sound: frequency band like for any other audio file
+- `1` linear (default): number of the highest playing note / 127
+- `2` exponential: frequency of the highest playing note relative to the highest MIDI note
+
+`midichannel` selects one channel; `0` means all except percussion (channel 10). The synthesized
+sound always contains all channels. The value is 0 when no note is played. Only the first 30 minutes
+are used.
+
+Notes and frames meet at exact boundaries (`MidiFramePosition()` removes rounding errors). A damaged
+file keeps the notes before the damage, files of format 2 are refused; `getMidiProblem()` gives the
+text for the user.
+
 ## FFT analysis and band extraction
 
 `cAudioFFTData` is a fixed `fftSize = 2048` array of magnitudes for one animation frame.
@@ -143,6 +162,7 @@ of dropped tracks are discarded with a log entry). Settings:
 | `midfreq` | double | 1000 | band centre (Hz) |
 | `bandwidth` | double | 200 | band width (Hz) |
 | `pitchmode` | bool | false | centroid vs. energy |
+| `midimode` / `midichannel` | int | 1/0 | how a MIDI file is used, see *MIDI files* |
 | `multfactor` | double | 1.0 | multiplicative gain |
 | `additionfactor` | double | 1.0 | additive gain |
 | `negative` | bool | false | invert the response |

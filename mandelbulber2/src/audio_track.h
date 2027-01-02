@@ -35,6 +35,8 @@
 #ifndef MANDELBULBER2_SRC_AUDIO_TRACK_H_
 #define MANDELBULBER2_SRC_AUDIO_TRACK_H_
 
+#include "midi_file.h"
+
 #include <memory>
 #include <vector>
 
@@ -70,6 +72,18 @@ public:
 	float getMaxVolume() const { return maxVolume; }
 	int getSoundDelay() const { return soundDelay; }
 	void setSoundDelay(int delay) { this->soundDelay = delay; }
+	// what calculateAnimation() uses when the loaded file is a MIDI file
+	enum enumMidiMode
+	{
+		midiSound = 0,					 // synthesized sound, like for all other audio files
+		midiNoteLinear = 1,			 // number of the played note
+		midiNoteExponential = 2, // frequency of the played note
+	};
+	// channel 0 - all channels except percussion
+	void setMidiMode(enumMidiMode mode, int channel);
+	// why a MIDI file was not or not completely read, empty when everything is fine
+	QString getMidiProblem() const { return midiProblem; }
+	bool isMidi() const { return !midiNotes.empty(); }
 	int freq2FftPos(double freq) const;
 	void calculateAnimation(double midFreq, double bandwidth, bool pitchMode);
 	float getAnimation(int frame) const;
@@ -95,9 +109,16 @@ private slots:
 	void slotError(QAudioDecoder::Error error);
 
 private:
+	bool LoadMidi(const QString &filename);
+	void calculateMidiAnimation();
+
 	std::unique_ptr<QAudioDecoder> decoder;
 	std::vector<float> rawAudio;
 	std::vector<cAudioFFTData> fftAudio;
+	std::vector<sMidiNote> midiNotes;
+	QString midiProblem;
+	enumMidiMode midiMode = midiNoteLinear;
+	int midiChannel = 0;
 	QVector<float> animation;
 	sBeats beats;
 	bool beatsDetected = false;

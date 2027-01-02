@@ -2026,6 +2026,150 @@ void Test::schedulerLineNumberBounds() const
 	QCOMPARE(scheduler.PercentDone(), 2.0 / 240.0);
 }
 
+void Test::midiNotes() const
+{
+	if (IsBenchmarking()) return;
+	// two tracks: tempo changes, and notes with running status (issue #662)
+	const QByteArray tempoTrack = QByteArray::fromHex(
+		"00ff5103"
+		"07a120" // 0.5 s per quarter
+		"8140ff5103"
+		"0f4240" // after two quarters 1 s per quarter
+		"00ff2f00");
+	const QByteArray noteTrack = QByteArray::fromHex(
+		"00c000"	 // program
+		"00904564" // A4 on
+		"604500"	 // after one quarter off (velocity 0, running status)
+		"00517f"	 // A5 on
+		"60804500" // note off of a note which is not played
+		"60"
+		"805100" // A5 off after three quarters
+		"00"
+		"992640" // percussion
+		"60"
+		"892600"
+		"00ff2f00");
+	auto chunk = [](const char *type, const QByteArray &content)
+	{
+		QByteArray data(type);
+		for (int shift = 24; shift >= 0; shift -= 8)
+			data.append(char(content.size() >> shift));
+		return data + content;
+	};
+	const QByteArray header = chunk("MThd", QByteArray::fromHex("000100020060"));
+	const QByteArray file = header + chunk("MTrk", tempoTrack) + chunk("MTrk", noteTrack);
+
+	std::vector<sMidiNote> notes;
+	QCOMPARE(ReadMidiNotes(file, notes), midiReadOk);
+	QCOMPARE(int(notes.size()), 3);
+	QCOMPARE(notes[0].note, 69);
+	QCOMPARE(notes[0].start, 0.0);
+	QCOMPARE(notes[0].end, 0.5);
+	QCOMPARE(notes[1].note, 81);
+	QCOMPARE(notes[1].start, 0.5);
+	QCOMPARE(notes[1].end, 2.0); // the tempo changes at 1.0 s
+	QCOMPARE(notes[2].channel, midiPercussionChannel);
+	QCOMPARE(notes[2].end, 3.0);
+
+	// damaged files must not be read past the end
+	QCOMPARE(ReadMidiNotes(QByteArray(), notes), midiReadNoNotes);
+	QCOMPARE(ReadMidiNotes("RIFF1234", notes), midiReadNoNotes);
+	for (int size = 0; size < file.size(); size++)
+	{
+		const enumMidiReadResult result = ReadMidiNotes(file.left(size), notes);
+		QCOMPARE(result, notes.empty() ? midiReadNoNotes : midiReadDamaged);
+		for (const sMidiNote &note : notes)
+			QVERIFY(note.end >= note.start);
+	}
+
+	QVERIFY(!notes.empty()); // the notes before the damage are kept
+
+	// single track with the given time division, format and events
+	auto read = [&](const char *formatAndDivision, const char *events)
+	{
+		return ReadMidiNotes(chunk("MThd", QByteArray::fromHex(formatAndDivision))
+													 + chunk("MTrk", QByteArray::fromHex(events)),
+			notes);
+	};
+	// independent patterns have no common time
+	QCOMPARE(read("000200010060", "0090456460450000ff2f00"), midiReadUnsupported);
+	// a pulse: on and off at the same tick, and another note later
+	QCOMPARE(read("000000010060", "0090456400450060516460510000ff2f00"), midiReadOk);
+	QCOMPARE(int(notes.size()), 2);
+	QCOMPARE(notes[0].end, notes[0].start);
+	// off and on at the same tick: the note is played again
+	QCOMPARE(read("000000010060", "0090456460450000456460450000ff2f00"), midiReadOk);
+	QCOMPARE(int(notes.size()), 2);
+	QCOMPARE(notes[0].end, 0.5);
+	QCOMPARE(notes[1].end, 1.0);
+	// drop frame time code with 30000 / 1001 frames per second, 80 ticks per frame
+	QCOMPARE(read("00000001e350", "82fe5f90456400450000ff2f00"), midiReadOk);
+	QVERIFY(qAbs(notes[0].start * 30.0 - 612.9998875) < 1e-6);
+
+	// the end of a note in one track does not end the same note started by another track
+	QCOMPARE(ReadMidiNotes(chunk("MThd", QByteArray::fromHex("000100020060"))
+													 + chunk("MTrk", QByteArray::fromHex("6090456460450000ff2f00"))
+													 + chunk("MTrk", QByteArray::fromHex("0090456460450000ff2f00")),
+						 notes),
+		midiReadOk);
+	QCOMPARE(int(notes.size()), 2);
+	QCOMPARE(notes[1].end, 1.0);
+
+	auto save = [](const QString &name, const QByteArray &data)
+	{
+		QFile out(name);
+		return out.open(QIODevice::WriteOnly) && out.write(data) == data.size();
+	};
+	// a note at ticks 992 - 4000, 480 per quarter, uses the frames 31 - 124 at 30 frames per second
+	const QString boundaryName = testFolder() + QDir::separator() + "boundary.mid";
+	QVERIFY(save(boundaryName,
+		chunk("MThd", QByteArray::fromHex("0000000101e0"))
+			+ chunk("MTrk", QByteArray::fromHex("8760904564974045008740516400510000ff2f00"))));
+	cAudioTrack boundaryTrack;
+	boundaryTrack.LoadAudio(boundaryName);
+	QVERIFY(boundaryTrack.isLoaded() && boundaryTrack.getMidiProblem().isEmpty());
+	boundaryTrack.setFramesPerSecond(30.0);
+	boundaryTrack.calculateFFT();
+	boundaryTrack.calculateAnimation(1000.0, 200.0, false);
+	QCOMPARE(boundaryTrack.getAnimation(30), 0.0f);
+	QCOMPARE(boundaryTrack.getAnimation(31), 69.0f / 127.0f);
+	QCOMPARE(boundaryTrack.getAnimation(124), 69.0f / 127.0f);
+	QCOMPARE(boundaryTrack.getAnimation(125), 0.0f);
+	// a damaged file is used, but there is a text for the user
+	QVERIFY(save(boundaryName, file.left(file.size() - 6)));
+	boundaryTrack.LoadAudio(boundaryName);
+	QVERIFY(boundaryTrack.isLoaded() && !boundaryTrack.getMidiProblem().isEmpty());
+
+	// the whole way through the audio track, at 10 frames per second
+	const QString fileName = testFolder() + QDir::separator() + "notes.mid";
+	QFile midiFile(fileName);
+	QVERIFY(midiFile.open(QIODevice::WriteOnly));
+	midiFile.write(file);
+	midiFile.close();
+	cAudioTrack track;
+	track.LoadAudio(fileName);
+	QVERIFY(track.isLoaded() && track.isMidi());
+	track.setFramesPerSecond(10.0);
+	QCOMPARE(track.getNumberOfFrames(), 40); // one second is added at the end
+	track.calculateFFT();
+	track.calculateAnimation(1000.0, 200.0, false);
+	QCOMPARE(track.getAnimation(4), 69.0f / 127.0f);
+	QCOMPARE(track.getAnimation(5), 81.0f / 127.0f);
+	QCOMPARE(track.getAnimation(19), 81.0f / 127.0f);
+	QCOMPARE(track.getAnimation(20), 0.0f); // percussion is not used
+	track.setMidiMode(cAudioTrack::midiNoteExponential, 0);
+	track.calculateAnimation(1000.0, 200.0, false);
+	QVERIFY(qAbs(track.getAnimation(5) / track.getAnimation(4) - 2.0f) < 1e-4f); // one octave
+	track.setMidiMode(cAudioTrack::midiNoteLinear, midiPercussionChannel);
+	track.calculateAnimation(1000.0, 200.0, false);
+	QCOMPARE(track.getAnimation(5), 0.0f);
+	QCOMPARE(track.getAnimation(20), 38.0f / 127.0f);
+	// synthesized sound: the band around 440 Hz follows the first note
+	track.setMidiMode(cAudioTrack::midiSound, 0);
+	track.calculateAnimation(440.0, 40.0, false);
+	QVERIFY(track.getAnimation(2) > 0.3f && track.getAnimation(12) < 0.1f);
+}
+
 void Test::colorGradientFromString() const
 {
 	// Interpolate() and GetColorByIndex() address the gradient as a pair of neighboring colors,
