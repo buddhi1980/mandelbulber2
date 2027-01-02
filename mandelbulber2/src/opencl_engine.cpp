@@ -109,11 +109,16 @@ bool cOpenClEngine::Build(const QByteArray &programString, QString *errorText, b
 		// calculating hash code of build parameters
 		QCryptographicHash hashCryptBuildParams(QCryptographicHash::Md4);
 		hashCryptBuildParams.addData(definesCollector.toLocal8Bit());
+		// the option for the math functions makes another program, so it belongs to both hash codes
+		const QByteArray mathOption =
+			useFastRelaxedMath ? "fast-relaxed-math=1" : "fast-relaxed-math=0";
+		hashCryptBuildParams.addData(mathOption);
 		QByteArray hashBuildParams = hashCryptBuildParams.result();
 
 		definesCollector += " -DCODEHASH=" + QString(hashProgram.toHex());
 
 		hashCryptProgram.addData(definesCollector.toLocal8Bit());
+		hashCryptProgram.addData(mathOption);
 		QByteArray hashBuildCache = hashCryptProgram.result();
 		QString programBuildCacheHashString = hashBuildCache.toHex();
 
