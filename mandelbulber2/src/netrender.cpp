@@ -38,6 +38,8 @@
 #include <QApplication>
 #include <QElapsedTimer>
 #include <QHostInfo>
+#include <QMessageBox>
+#include <QStatusBar>
 #include <QMutex>
 
 #include "error_message.hpp"
@@ -46,6 +48,8 @@
 #include "headless.h"
 #include "initparameters.hpp"
 #include "interface.hpp"
+#include "opencl_engine_render_fractal.h"
+#include "opencl_global.h"
 #include "render_window.hpp"
 #include "settings.hpp"
 #include "system.hpp"
@@ -82,6 +86,8 @@ cNetRender::cNetRender(QObject *parent) : QObject(parent)
 	connect(netRenderClient, &CNetRenderClient::animationStopRequest, this,
 		&cNetRender::animationStopRequest);
 	connect(this, &cNetRender::AddFileToSender, netRenderClient, &CNetRenderClient::AddFileToSender);
+	connect(
+		netRenderClient, &CNetRenderClient::StillImageArrived, this, &cNetRender::ReportStillImage);
 
 	// server signals
 	netRenderServer = new cNetRenderServer(this);
@@ -328,6 +334,7 @@ QString cNetRender::GetStatusText(netRenderStatus displayStatus)
 		case netRenderSts_NEW: return tr("NEW");
 		case netRenderSts_CONNECTING: return tr("(RE-)CONNECTING");
 		case netRenderSts_ERROR: return tr("ERROR");
+		case netRenderSts_OPENCL: return tr("NOT USED (OpenCL)");
 	}
 	return tr("UNKNOWN");
 }
@@ -342,6 +349,7 @@ QString cNetRender::GetStatusColor(netRenderStatus displayStatus)
 		case netRenderSts_NEW: return "darkpurple";
 		case netRenderSts_CONNECTING: return "darkorange";
 		case netRenderSts_ERROR: return "darkred";
+		case netRenderSts_OPENCL: return "darkorange";
 	}
 	return "red";
 }
@@ -371,11 +379,87 @@ bool cNetRender::Block()
 	}
 }
 
+bool cNetRender::IsOpenClUsed(const std::shared_ptr<const cParameterContainer> &params)
+{
+	return gOpenCl && params->Get<bool>("opencl_enabled")
+				 && cOpenClEngineRenderFractal::enumClRenderEngineMode(params->Get<int>("opencl_mode"))
+							!= cOpenClEngineRenderFractal::clRenderEngineTypeNone;
+}
+
+void cNetRender::ReportStillImage(bool openClUsed)
+{
+	// jobs of the queue are started in another thread, and only the main thread can show a message
+	QMetaObject::invokeMethod(this,
+		[this, openClUsed]()
+		{
+			if (openClUsed)
+				ShowOpenClMessage();
+			else
+				openClMessageShown = false;
+		});
+}
+
+void cNetRender::ShowOpenClMessage()
+{
+	QString text = tr("NetRender doesn't work with OpenCL for still images.") + "\n\n";
+	if (IsClient())
+	{
+		text += tr(
+			"OpenCL is enabled on this computer, so it doesn't take part in rendering the image "
+			"of the server.\n\n"
+			"To take part with the CPU, disable OpenCL in the program preferences of this "
+			"computer. To render your own images with OpenCL, disconnect from the server.");
+	}
+	else
+	{
+		text += tr(
+			"OpenCL is enabled on this computer, so it renders the image alone and the connected "
+			"clients don't take part.\n\n"
+			"To render with the clients, disable OpenCL in the program preferences of this "
+			"computer. To render without NetRender, stop the server.");
+	}
+	text += "\n\n" + tr("Animations can be rendered with NetRender and OpenCL.");
+
+	WriteLog(QString(text).replace("\n\n", " "), 1);
+
+	const bool hasWindow = !systemData.noGui && gMainInterface && gMainInterface->mainWindow;
+	if (hasWindow && IsClient())
+	{
+		gMainInterface->mainWindow->statusBar()->showMessage(
+			tr("NetRender: this computer doesn't take part in the still image, because OpenCL is "
+				 "enabled"));
+	}
+
+	if (openClMessageShown) return;
+	openClMessageShown = true;
+
+	if (!hasWindow)
+	{
+		QTextStream outErr(stderr);
+		outErr << tr("Warning") << ": " << text << "\n";
+		return;
+	}
+
+	// The message must not stop a computer which works unattended, so nothing waits for an answer.
+	// A message which is still open is replaced.
+	const QString boxName("netRenderOpenClMessage");
+	QWidget *mainWindow = gMainInterface->mainWindow;
+	if (QMessageBox *oldBox = mainWindow->findChild<QMessageBox *>(boxName)) oldBox->close();
+	QMessageBox *messageBox = new QMessageBox(
+		QMessageBox::Warning, tr("Mandelbulber warning"), text, QMessageBox::Ok, mainWindow);
+	messageBox->setObjectName(boxName);
+	messageBox->setAttribute(Qt::WA_DeleteOnClose);
+	messageBox->setAttribute(Qt::WA_ShowWithoutActivating);
+	messageBox->setModal(false);
+	messageBox->show();
+}
+
 void cNetRender::clientStatusChanged(netRenderStatus _status)
 {
 	if (IsClient())
 	{
 		status = _status;
+		if (status == netRenderSts_CONNECTING) openClMessageShown = false;
 		emit NotifyStatus();
 	}
 }
@@ -391,6 +475,7 @@ void cNetRender::serverStatusChanged(netRenderStatus _status)
 
 void cNetRender::ClientsHaveChanged()
 {
+	openClMessageShown = false;
 	emit ClientsChanged();
 }
 

@@ -97,6 +97,8 @@ signals:
 	void changeClientStatus(netRenderStatus status);
 	// notify about the current status
 	void NotifyStatus();
+	// a job with a still image has arrived; it can't be rendered here if OpenCL is used
+	void StillImageArrived(bool openClUsed);
 	// signal to update list of frames to render
 	void UpdateFramesToDo(QList<int> listOfFrames);
 	// add file to file sender queue
@@ -138,6 +140,8 @@ private:
 	bool fileReceived = false;
 	QString requestedFileName;
 	int frameIndexForRequestedFile = -1;
+	// the current still image is rendered without this client, because it uses OpenCL
+	bool notUsedForStillImage = false;
 };
 
 #endif /* MANDELBULBER2_SRC_NETRENDER_CLIENT_HPP_ */

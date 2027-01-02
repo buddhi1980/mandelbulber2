@@ -90,7 +90,8 @@ enum netRenderStatus
 	netRenderSts_WORKING = 2,		 /* during rendering */
 	netRenderSts_NEW = 3,				 /* just connected */
 	netRenderSts_CONNECTING = 4, /* connecting in progress */
-	netRenderSts_ERROR = 5			 /* error occurred */
+	netRenderSts_ERROR = 5,			 /* error occurred */
+	netRenderSts_OPENCL = 6			 /* client takes no part in the still image because of OpenCL */
 };
 
 struct sMessage

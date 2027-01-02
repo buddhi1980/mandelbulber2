@@ -119,6 +119,12 @@ public:
 	bool IsReceivingFiles() const;
 	void SetAnimation(bool isAnim) { isAnimation = isAnim; }
 	bool IsAnimation() { return isAnimation; }
+	// true if an image with these parameters is rendered with OpenCL. Still images are shared line by
+	// line, which only the CPU renderer supports, so they can't be rendered with NetRender then
+	static bool IsOpenClUsed(const std::shared_ptr<const cParameterContainer> &params);
+	// Has to be called for each still image which should be rendered with NetRender. Tells the user
+	// when it is not possible because of OpenCL. Can be called from any thread
+	void ReportStillImage(bool openClUsed);
 
 	//++++++++++++++++++ Client related  +++++++++++++++++
 	// get name of the connected server
@@ -142,6 +148,9 @@ public:
 private:
 	CNetRenderClient *netRenderClient;
 	cNetRenderServer *netRenderServer;
+	// the message is not repeated for every image, only after a new connection or a changed setting
+	bool openClMessageShown = false;
+	void ShowOpenClMessage();
 	netRenderStatus status;
 	typeOfDevice deviceType;
 	bool isUsed;

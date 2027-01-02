@@ -416,6 +416,9 @@ void Test::netrender()
 void Test::netRenderFileDestination() const
 {
 	if (IsBenchmarking()) return;
+	void TestNetRenderStillImageWithOpenCl(); // in test_netrender_opencl_still.cpp
+	TestNetRenderStillImageWithOpenCl();
+
 	// the frames which NetRender clients send to the server are saved in the output folder of the
 	// animation being rendered, also for a flight animation (issue #755)
 	const QString keyframeDir =

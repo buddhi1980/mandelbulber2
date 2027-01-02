@@ -335,10 +335,9 @@ but no code path currently acts on it.
 - **OpenCL is optional**: without `USE_OPENCL` (or with `opencl_enabled=false` / `opencl_mode=0`)
   the whole GPU branch compiles away or is skipped at runtime, the GPU preferences tab is removed,
   the navigation combo is disabled; thumbnails (`thumbnails_with_opencl`), quick previews
-  (`cInterface::SetQuickRenderParameters` forces `opencl_mode=0`) and NetRender clients stay CPU
-  only *by default* - acting as a client does not clear `opencl_enabled`; the server transfers
-  `opencl_mode` but not `opencl_enabled`, so an OpenCL-enabled client silently takes the GPU
-  branch and stops sharing scanlines (issue #531), see
+  (`cInterface::SetQuickRenderParameters` forces `opencl_mode=0`) stay CPU only *by default*.
+  NetRender shares still images only between CPU renderers: a computer with OpenCL enabled shows a
+  message instead of switching the engine (issue #531), see
   [netrender](../05-rendering/03-netrender.md).
 - **Engine selection parameters** (all `paramApp`, defined in `src/initparameters.cpp` ~L648):
   `opencl_enabled`, `opencl_platform`, `opencl_device_type` (gpu/default/all/cpu/accelerator),

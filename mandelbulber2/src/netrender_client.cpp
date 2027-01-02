@@ -46,6 +46,7 @@
 #include "headless.h"
 #include "initparameters.hpp"
 #include "interface.hpp"
+#include "netrender.hpp"
 #include "netrender_file_sender.hpp"
 #include "render_window.hpp"
 #include "settings.hpp"
@@ -292,6 +293,8 @@ void CNetRenderClient::ProcessRequestStop(sMessage *inMsg)
 	gMainInterface->stopRequest = true;
 	// NotifyStatus();
 	emit animationStopRequest();
+	if (notUsedForStillImage) emit changeClientStatus(netRenderSts_READY);
+	notUsedForStillImage = false;
 
 	WriteLog("NetRender - ProcessData(), command STOP", 2);
 }
@@ -320,6 +323,30 @@ void CNetRenderClient::ProcessRequestJob(sMessage *inMsg)
 		QString settingsText = QString::fromUtf8(buffer.data(), buffer.size());
 		WriteLog(QString("NetRender - ProcessData(), command JOB, settings size: %1").arg(size), 2);
 		WriteLog(QString("NetRender - ProcessData(), command JOB, settings: %1").arg(settingsText), 2);
+
+		// Only the CPU renderer can share the lines of a still image. With OpenCL the client would
+		// render the whole image for itself and never send a line (issue #531). The server can render
+		// all lines without this client. The settings are decoded into copies, because the OpenCL mode
+		// comes from the server and the scene of the client should stay when it doesn't take part.
+		bool openClUsed = false;
+		if (gPar->Get<bool>("opencl_enabled"))
+		{
+			std::shared_ptr<cParameterContainer> jobPar(new cParameterContainer(*gPar));
+			std::shared_ptr<cFractalContainer> jobParFractal(new cFractalContainer(*gParFractal));
+			cSettings jobSettings(cSettings::formatCondensedText);
+			jobSettings.BeQuiet(true);
+			jobSettings.LoadFromString(settingsText);
+			jobSettings.Decode(jobPar, jobParFractal);
+			openClUsed = cNetRender::IsOpenClUsed(jobPar);
+		}
+		emit StillImageArrived(openClUsed);
+		notUsedForStillImage = openClUsed;
+		if (openClUsed)
+		{
+			// the server shows this status until it stops the clients at the end of the image
+			emit changeClientStatus(netRenderSts_OPENCL);
+			return;
+		}
 
 		// getting textures from server
 		textures.clear();
@@ -540,6 +567,7 @@ void CNetRenderClient::ProcessRequestRenderAnimation(sMessage *inMsg)
 			QDataStream stream(&inMsg->payload, QIODevice::ReadOnly);
 			QByteArray buffer;
 			qint32 size;
+			notUsedForStillImage = false;
 			emit changeClientStatus(netRenderSts_WORKING);
 
 			// read settings

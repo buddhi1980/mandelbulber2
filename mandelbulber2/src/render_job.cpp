@@ -134,7 +134,19 @@ bool cRenderJob::Init(enumMode _mode, const cRenderingConfiguration &config)
 
 	mode = _mode;
 
-	if (config.UseNetRender()) canUseNetRender = gNetRender->Block();
+	if (config.UseNetRender())
+	{
+		canUseNetRender = gNetRender->Block();
+
+		// a client renders many jobs, so the state of the previous one has to be replaced
+		const bool isAnimation = mode == keyframeAnim || mode == flightAnim;
+		if (canUseNetRender) gNetRender->SetAnimation(isAnimation);
+
+		// a server with OpenCL renders the whole still image itself, so its clients get no job
+		if (canUseNetRender && !isAnimation && gNetRender->IsServer()
+				&& gNetRender->GetClientCount() > 0)
+			gNetRender->ReportStillImage(cNetRender::IsOpenClUsed(paramsContainer));
+	}
 
 	cStereo stereo;
 	stereo.SetMode(cStereo::enumStereoMode(paramsContainer->Get<int>("stereo_mode")));
