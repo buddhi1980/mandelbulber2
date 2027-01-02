@@ -1793,6 +1793,10 @@ void RenderedImage::DisplayAllPrimitives()
 		// Its affine inverse gives the local -> world transform needed for drawing.
 		const CMatrix44 localToWorld = node.worldToLocalMatrix.InverseAffine();
 
+		// Light nodes are skipped: DisplayAllLights() already draws their dedicated markers
+		// (wireframe shape and cross), the generic gizmo here would be a duplicate.
+		if (node.type == enumNodeType::light) continue;
+
 		// Non-primitive nodes (fractal / hybrid / boolean group) get a 3D origin cross gizmo
 		if (node.type != enumNodeType::primitive)
 		{

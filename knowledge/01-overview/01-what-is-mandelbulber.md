@@ -168,6 +168,8 @@ Real options of `mandelbulber2 --help` (from `src/command_line_interface.cpp`):
 | `-S, --server` / `-H, --host ADDR` / `-p, --port N` | netrender server / client (default port 5555) |
 | `-g, --gpu` / `-G, --gpuall` | select first / all OpenCL GPU devices |
 | `-V, --voxel slice\|ply` | voxel export instead of image |
+| `-D, --distance-points F` | compute estimated surface distances for CSV points (input `x;y;z;[frame]`, CSV out; `-K`/`-F` select animation mode) |
+| `--export-camera-path F` | export the interpolated keyframe camera of every animation frame to `.chan`/`.csv` (columns `frame x y z yaw pitch roll vfov`; headless equivalent of the dock's "Export camera path..." button; range via `-s`/`-e`) |
 | `-T, --touch` | re-save (upgrade) a settings file |
 | `-L, --list` | print all parameter keys with defaults |
 | `-X, --never-delete`, `-C, --no-cli-color`, `--stats`, `--logfilepath F` | headless behavior helpers |

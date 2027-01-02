@@ -39,7 +39,7 @@ Flight parameters (from [`initparameters.cpp`](../../mandelbulber2/src/initparam
 | `flight_movement_speed_vector` | (0,0,0) | camera velocity, persisted for continue-recording |
 | `flight_rotation_speed_vector` | (0,0,0) | angular velocity, persisted |
 | `flight_sec_per_frame` | 1.0 | max render time per recorded preview frame |
-| `flight_first_to_render` / `flight_last_to_render` | 0 / 9999999 | render range |
+| `flight_first_to_render` / `flight_last_to_render` | 0 / 0 | render range, the same rules as for keyframes: end 0 = all frames |
 | `flight_animation_image_type` | 0 | frame image format |
 | `anim_flight_dir` | animation folder | output folder |
 

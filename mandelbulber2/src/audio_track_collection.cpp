@@ -153,6 +153,29 @@ void cAudioTrackCollection::AddParameters(
 			FullParameterName("binarythresh", parameterName), 0.5, 0.0, 1.0, morphNone, paramStandard);
 		params->addParam(
 			FullParameterName("binarylength", parameterName), 1, 1, 1000, morphNone, paramStandard);
+		params->addParam(FullParameterName("beatmode", parameterName), false, morphNone, paramStandard);
+		params->addParam(FullParameterName("beatsource", parameterName),
+			int(sAudioSyncSettings::beatsOfMusic), morphNone, paramStandard);
+		params->addParam(FullParameterName("beatlevel", parameterName),
+			int(sAudioSyncSettings::detectedTempo), morphNone, paramStandard);
+		params->addParam(FullParameterName("beatbars", parameterName), false, morphNone, paramStandard);
+		params->addParam(
+			FullParameterName("beatdivider", parameterName), 1, 1, 1000, morphNone, paramStandard);
+		params->addParam(FullParameterName("beatshape", parameterName),
+			int(sAudioSyncSettings::beatImpulses), morphNone, paramStandard);
+		params->addParam(
+			FullParameterName("beatbpm", parameterName), 120.0, 1.0, 1000.0, morphNone, paramStandard);
+		params->addParam(FullParameterName("beatoffset", parameterName), 0.0, -1000.0, 1000.0,
+			morphNone, paramStandard);
+		params->addParam(FullParameterName("motion", parameterName), false, morphNone, paramStandard);
+		params->addParam(
+			FullParameterName("motionrelative", parameterName), true, morphNone, paramStandard);
+		params->addParam(
+			FullParameterName("motionattack", parameterName), 0.04, 0.0, 100.0, morphNone, paramStandard);
+		params->addParam(FullParameterName("motionrelease", parameterName), 0.25, 0.0, 100.0, morphNone,
+			paramStandard);
+		params->addParam(
+			FullParameterName("motionaccumulate", parameterName), false, morphNone, paramStandard);
 
 		params->addParam(FullParameterName("sounddelay", parameterName), 0, -1000000, 1000000,
 			morphNone, paramStandard);
@@ -183,6 +206,19 @@ void cAudioTrackCollection::RemoveParameters(
 		params->DeleteParameter(FullParameterName("binaryfilter", parameterName));
 		params->DeleteParameter(FullParameterName("binarythresh", parameterName));
 		params->DeleteParameter(FullParameterName("binarylength", parameterName));
+		params->DeleteParameter(FullParameterName("beatmode", parameterName));
+		params->DeleteParameter(FullParameterName("beatsource", parameterName));
+		params->DeleteParameter(FullParameterName("beatlevel", parameterName));
+		params->DeleteParameter(FullParameterName("beatbars", parameterName));
+		params->DeleteParameter(FullParameterName("beatdivider", parameterName));
+		params->DeleteParameter(FullParameterName("beatshape", parameterName));
+		params->DeleteParameter(FullParameterName("beatbpm", parameterName));
+		params->DeleteParameter(FullParameterName("beatoffset", parameterName));
+		params->DeleteParameter(FullParameterName("motion", parameterName));
+		params->DeleteParameter(FullParameterName("motionrelative", parameterName));
+		params->DeleteParameter(FullParameterName("motionattack", parameterName));
+		params->DeleteParameter(FullParameterName("motionrelease", parameterName));
+		params->DeleteParameter(FullParameterName("motionaccumulate", parameterName));
 		params->DeleteParameter(FullParameterName("sounddelay", parameterName));
 	}
 }
@@ -198,6 +234,7 @@ void cAudioTrackCollection::LoadAllAudioFiles(
 {
 	QStringList listOfAllParameters = audioTracks.keys();
 	QStringList notLoadedFiles;
+	QStringList filesWithoutBeats;
 
 	for (int i = 0; i < listOfAllParameters.length(); i++)
 	{
@@ -215,12 +252,25 @@ void cAudioTrackCollection::LoadAllAudioFiles(
 				params->Get<double>("keyframe_frames_per_second"));
 			audioTracks[listOfAllParameters[i]]->calculateFFT();
 
-			// an enabled sound animation without its audio file would render without any effect
-			if (!audioTracks[listOfAllParameters[i]]->isLoaded()
+			// an enabled sound animation without its audio file or without beats would render without any
+			// effect
+			if (reportMissingFiles
 					&& params->Get<bool>(FullParameterName("enable", listOfAllParameters.at(i))))
 			{
-				notLoadedFiles.append(
-					params->Get<QString>(FullParameterName("soundfile", listOfAllParameters.at(i))));
+				const QString soundFile =
+					params->Get<QString>(FullParameterName("soundfile", listOfAllParameters.at(i)));
+				const sAudioSyncSettings sync = ReadSyncSettings(params,
+					[&](const QString &name) { return FullParameterName(name, listOfAllParameters.at(i)); });
+
+				if (!audioTracks[listOfAllParameters[i]]->isLoaded())
+				{
+					notLoadedFiles.append(soundFile);
+				}
+				else if (sync.useBeats && sync.beatSource == sAudioSyncSettings::beatsOfMusic
+								 && audioTracks[listOfAllParameters[i]]->getBeats().times.empty())
+				{
+					filesWithoutBeats.append(soundFile);
+				}
 			}
 		}
 	}
@@ -233,6 +283,35 @@ void cAudioTrackCollection::LoadAllAudioFiles(
 			QObject::tr("Can't load audio file for animation by sound!\n") + notLoadedFiles.join("\n"),
 			cErrorMessage::errorMessage);
 	}
+	if (reportMissingFiles && !filesWithoutBeats.isEmpty() && !gNetRender->IsClient())
+	{
+		filesWithoutBeats.removeDuplicates();
+		cErrorMessage::showMessage(
+			QObject::tr("No regular beat was found in the audio file for animation by sound!\n")
+				+ filesWithoutBeats.join("\n"),
+			cErrorMessage::warningMessage);
+	}
+}
+
+sAudioSyncSettings cAudioTrackCollection::ReadSyncSettings(
+	std::shared_ptr<cParameterContainer> params,
+	const std::function<QString(const QString &)> &fullName)
+{
+	sAudioSyncSettings sync;
+	sync.useBeats = params->Get<bool>(fullName("beatmode"));
+	sync.beatSource = sAudioSyncSettings::enumBeatSource(params->Get<int>(fullName("beatsource")));
+	sync.beatLevel = sAudioSyncSettings::enumBeatLevel(params->Get<int>(fullName("beatlevel")));
+	sync.firstBeatsOfBars = params->Get<bool>(fullName("beatbars"));
+	sync.everyNthBeat = params->Get<int>(fullName("beatdivider"));
+	sync.beatShape = sAudioSyncSettings::enumBeatShape(params->Get<int>(fullName("beatshape")));
+	sync.bpm = params->Get<double>(fullName("beatbpm"));
+	sync.firstBeat = params->Get<double>(fullName("beatoffset"));
+	sync.useMotion = params->Get<bool>(fullName("motion"));
+	sync.relativeLevel = params->Get<bool>(fullName("motionrelative"));
+	sync.attack = params->Get<double>(fullName("motionattack"));
+	sync.release = params->Get<double>(fullName("motionrelease"));
+	sync.accumulate = params->Get<bool>(fullName("motionaccumulate"));
+	return sync;
 }
 
 void cAudioTrackCollection::RefreshAllAudioTracks(std::shared_ptr<cParameterContainer> params)
@@ -255,6 +334,9 @@ void cAudioTrackCollection::RefreshAllAudioTracks(std::shared_ptr<cParameterCont
 			const double bandwidth = params->Get<double>(FullParameterName("bandwidth", parameterName));
 			const bool pitchmode = params->Get<bool>(FullParameterName("pitchmode", parameterName));
 			audioTracks[parameterName]->calculateAnimation(midFreq, bandwidth, pitchmode);
+			const sAudioSyncSettings sync = ReadSyncSettings(
+				params, [&](const QString &name) { return FullParameterName(name, parameterName); });
+			audioTracks[parameterName]->applySyncSource(sync);
 
 			if (params->Get<bool>(FullParameterName("binaryfilter", parameterName)))
 			{
@@ -272,6 +354,7 @@ void cAudioTrackCollection::RefreshAllAudioTracks(std::shared_ptr<cParameterCont
 				audioTracks[parameterName]->smoothFilter(
 					params->Get<double>(FullParameterName("smoothstrength", parameterName)));
 			}
+			audioTracks[parameterName]->applySyncMotion(sync);
 		}
 	}
 }

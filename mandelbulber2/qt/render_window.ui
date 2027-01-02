@@ -538,6 +538,7 @@
     <addaction name="separator"/>
     <addaction name="actionRandomizeAll"/>
     <addaction name="actionCleanSettings"/>
+    <addaction name="actionChangedParameters"/>
    </widget>
    <widget class="QMenu" name="menuHelp">
     <property name="title">
@@ -1680,6 +1681,14 @@
    </property>
    <property name="text">
     <string>Randomize all...</string>
+   </property>
+  </action>
+  <action name="actionChangedParameters">
+   <property name="text">
+    <string>Changed parameters...</string>
+   </property>
+   <property name="toolTip">
+    <string>Shows all parameters which are different from their default values</string>
    </property>
   </action>
   <action name="actionCleanSettings">

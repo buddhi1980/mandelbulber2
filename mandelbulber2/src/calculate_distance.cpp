@@ -189,10 +189,78 @@ static void mergeChildIntoParent(const ObjectTreeStackFrame &child, ObjectTreeSt
 			// If smooth_de_combine_enable is set, blend the two distances using
 			// opSmoothUnion (based on iquilezles' smooth minimum/union functions)
 			// with smooth_de_combine_distance controlling the blend radius.
+			// smooth_de_combine_type selects the blending kernel:
+			// 0 = polynomial smin (default), 1 = weight morph - the power-3 smooth
+			// min used by the morphs custom formula, with per-object weights
+			// (smooth_de_combine_weight) driving the blend reach asymmetrically:
+			// a low-weight object fades out of the union (slider-end semantics).
 			const bool smoothEnabled = child.smoothCombineEnable;
 			const double smoothDistance = child.smoothCombineDistance;
+			const double childWeight = child.smoothCombineWeight;
 
-			if (smoothEnabled && parent->cumulativeDistance < 1e19)
+			if (smoothEnabled && child.smoothCombineType == 1)
+			{
+				// weight morph union
+				if (childWeight <= 0.0 || childDistance >= 1e19)
+				{
+					// zero-weight (or empty) objects take no part in the union at all
+					break;
+				}
+				const double parentDistanceBefore = parent->cumulativeDistance;
+				const double parentWeight = parent->cumulativeWeight;
+				if (parentDistanceBefore < 1e19 && parentWeight > 0.0 && smoothDistance > 0.0)
+				{
+					// normalized morph weight of the incoming child: w = kc/(kc+kP);
+					// denominators of the two terms follow morphs.txt reachA/reachB:
+					//   term(parent) / reachB = dP * kc / (C * kP)
+					//   term(child)  / reachA = dC * kP / (C * kc)
+					const double denomP = smoothDistance * childWeight / parentWeight;
+					const double denomC = smoothDistance * parentWeight / childWeight;
+					const double dp = max(parentDistanceBefore, 0.0);
+					const double dc = max(childDistance, 0.0);
+					double dist;
+					if (cbrt(dp / denomP) + cbrt(dc / denomC) <= 1.0)
+					{
+						// inside the fused body
+						dist = 0.0;
+					}
+					else
+					{
+						// bisection for the largest s keeping the degree-3 smin condition
+						// (same iteration count as the original custom formula)
+						double low = 0.0;
+						double high = max(dp, dc);
+						for (int n = 0; n < 24 && high > 0.0; n++)
+						{
+							const double mid = 0.5 * (low + high);
+							if (cbrt(max(dp - mid, 0.0) / denomP) + cbrt(max(dc - mid, 0.0) / denomC) > 1.0)
+								low = mid;
+							else
+								high = mid;
+						}
+						dist = low;
+					}
+					parent->cumulativeDistance = dist;
+				}
+				else if (childDistance < parent->cumulativeDistance)
+				{
+					// first real child (or no blend radius): plain min
+					parent->cumulativeDistance = childDistance;
+				}
+				// shading identity: nearest object in the weight-normalized metric,
+				// i.e. dc/kc < dP/kP  <=>  dP*kc < dc*kP
+				const double cmpParent = parentDistanceBefore * childWeight;
+				const double cmpChild = childDistance * max(parent->cumulativeWeight, 0.0);
+				if (childDistance < 1e19 && cmpChild < cmpParent)
+				{
+					parent->closestObjectId = child.closestObjectId;
+					parent->closestObjectSequence = child.closestObjectSequence;
+					parent->transformedPoint = child.transformedPoint;
+					parent->hasTransformedPoint = child.hasTransformedPoint;
+				}
+				parent->cumulativeWeight += childWeight;
+			}
+			else if (smoothEnabled && parent->cumulativeDistance < 1e19)
 			{
 				const double parentDistanceBefore = parent->cumulativeDistance;
 				parent->cumulativeDistance =
@@ -204,6 +272,7 @@ static void mergeChildIntoParent(const ObjectTreeStackFrame &child, ObjectTreeSt
 					parent->transformedPoint = child.transformedPoint;
 					parent->hasTransformedPoint = child.hasTransformedPoint;
 				}
+				parent->cumulativeWeight += childWeight;
 			}
 			else if (childDistance < parent->cumulativeDistance)
 			{
@@ -213,6 +282,12 @@ static void mergeChildIntoParent(const ObjectTreeStackFrame &child, ObjectTreeSt
 				parent->closestObjectSequence = child.closestObjectSequence;
 				parent->transformedPoint = child.transformedPoint;
 				parent->hasTransformedPoint = child.hasTransformedPoint;
+				parent->cumulativeWeight += childWeight;
+			}
+			else
+			{
+				// non-winning child: still counts as merged mass for the morph weights
+				parent->cumulativeWeight += childWeight;
 			}
 			break;
 		}
@@ -286,6 +361,9 @@ double CalculateDistanceFromObjectsTree(const sParamRender &params,
 		stack[0].hasTransformedPoint = false;
 		stack[0].smoothCombineEnable = false;
 		stack[0].smoothCombineDistance = 0.0;
+		stack[0].smoothCombineType = 0;
+		stack[0].smoothCombineWeight = 1.0;
+		stack[0].cumulativeWeight = 0.0;
 
 		// Early-out: if the point is outside the user-defined limit box
 		// by more than detailSize, return the box distance directly.
@@ -512,6 +590,9 @@ double CalculateDistanceFromObjectsTree(const sParamRender &params,
 					stack[stackLevel].hasTransformedPoint = false;
 					stack[stackLevel].smoothCombineEnable = node.smoothDECombineEnable;
 					stack[stackLevel].smoothCombineDistance = node.smoothDECombineDistance;
+					stack[stackLevel].smoothCombineType = node.smoothDECombineType;
+					stack[stackLevel].smoothCombineWeight = node.smoothDECombineWeight;
+					stack[stackLevel].cumulativeWeight = 0.0;
 					continue;
 				}
 
@@ -529,6 +610,9 @@ double CalculateDistanceFromObjectsTree(const sParamRender &params,
 			leaf.hasTransformedPoint = (objectId >= 0);
 			leaf.smoothCombineEnable = node.smoothDECombineEnable;
 			leaf.smoothCombineDistance = node.smoothDECombineDistance;
+			leaf.smoothCombineType = node.smoothDECombineType;
+			leaf.smoothCombineWeight = node.smoothDECombineWeight;
+			leaf.cumulativeWeight = 0.0;
 			mergeChildIntoParent(
 				leaf, &stack[stackLevel], data, stack[stackLevel].detailSize, in.normalCalculationMode);
 			totalIters += leafIters;

@@ -37,6 +37,8 @@
 
 #include "objects_tree_migrator.hpp"
 
+#include <algorithm>
+
 #include <QRegularExpression>
 #include <QSet>
 #include <QString>
@@ -116,6 +118,34 @@ void cObjectsTreeMigrator::addNoTargetMove(const QString &oldContainer, const QS
 	move.oldContainerName = oldContainer;
 	move.oldParameterName = oldName;
 	paramMoves.append(move);
+}
+
+/**
+ * Journal helper: drops the destinations of an old parameter, so its animation is not migrated.
+ */
+void cObjectsTreeMigrator::removeMove(const QString &oldContainer, const QString &oldName)
+{
+	for (sParamMove &move : paramMoves)
+	{
+		if (move.oldContainerName == oldContainer && move.oldParameterName == oldName)
+			move.targets.clear();
+	}
+}
+
+/**
+ * Journal helper: drops only the destinations in the given container.
+ */
+void cObjectsTreeMigrator::removeMoveToContainer(
+	const QString &oldContainer, const QString &oldName, const QString &targetContainer)
+{
+	for (sParamMove &move : paramMoves)
+	{
+		if (move.oldContainerName != oldContainer || move.oldParameterName != oldName) continue;
+		for (int i = move.targets.size() - 1; i >= 0; i--)
+		{
+			if (move.targets.at(i).containerName == targetContainer) move.targets.removeAt(i);
+		}
+	}
 }
 
 /**
@@ -337,6 +367,12 @@ void cObjectsTreeMigrator::InjectTemporaryLegacyPrimitiveNodeParams(
 	// Inject smooth_de_combine_distance param with default 0.1
 	name = primitiveFullName + "_smooth_de_combine_distance";
 	if (!par->IfExists(name)) par->addParam(name, 0.1, morphAkima, paramStandard);
+	// Inject smooth_de_combine_type param with default 0 (polynomial)
+	name = primitiveFullName + "_smooth_de_combine_type";
+	if (!par->IfExists(name)) par->addParam(name, 0, morphNone, paramStandard);
+	// Inject smooth_de_combine_weight param with default 1.0
+	name = primitiveFullName + "_smooth_de_combine_weight";
+	if (!par->IfExists(name)) par->addParam(name, 1.0, morphAkima, paramStandard);
 }
 
 // Base names of the parameters which were stored in the main container as "<baseName>_<N>"
@@ -1228,8 +1264,33 @@ void cObjectsTreeMigrator::MigrateToObjectsTree(std::shared_ptr<cParameterContai
 		}
 	}
 
+	// Without hybrid and boolean mode only the first slot was rendered, with the global transform.
+	// Transforms stored in the other slots must not be replaced by the global ones.
+	struct sSlotParameter
+	{
+		int slot;
+		QString name;
+		cOneParameter parameter;
+	};
+	QList<sSlotParameter> unusedTransforms;
+	if (!hybridMode && !booleanMode)
+	{
+		for (int i = 1; i < fract->size(); i++)
+		{
+			for (const char *name :
+				{"formula_position", "formula_rotation", "formula_repeat", "formula_material_id"})
+			{
+				if (fract->at(i)->IfExists(name) && !fract->at(i)->isDefaultValue(name))
+					unusedTransforms.append({i, name, fract->at(i)->GetAsOneParameter(name)});
+			}
+		}
+	}
+
 	// Migrate legacy flat fractal params to the new fractal-based structure
 	MigrateLegacyParamsToFractal(par, fract);
+
+	for (const sSlotParameter &transform : unusedTransforms)
+		fract->at(transform.slot)->SetFromOneParameter(transform.name, transform.parameter);
 
 	// The old engine used repeat_from only in hybrid mode, so convert it only when a hybrid
 	// sequence will actually be built (boolean mode combined with hybrid shares the same path)
@@ -1726,6 +1787,44 @@ void cObjectsTreeMigrator::MigrateToObjectsTree(std::shared_ptr<cParameterContai
 		rootNodeId = boolNodeId;
 	}
 
+	// Without hybrid and boolean mode only the first formula slot was rendered. The formulas in the
+	// other slots are kept as disabled nodes next to it, so their settings are not lost.
+	// It's done after attaching of primitives, which look for the root node.
+	QStringList unusedNodePrefixes;
+	if (!hybridMode && !booleanMode)
+	{
+		// the single formula used N, the iteration limit of its slot was ignored
+		removeMove("main", "formula_maxiter_1");
+		removeMove("fractal0", "formula_maxiter");
+
+		for (int objectId = 2; objectId <= fract->size(); objectId++)
+		{
+			if (!fract->at(objectId - 1)->IfExists("formula")
+					|| fract->at(objectId - 1)->Get<int>("formula") == int(fractal::none))
+				continue;
+
+			const int nodeId = ++maxNodeId;
+			InitNodeParams(nodeId, par);
+			par->Set(NodeDefinitionParam(nodeId),
+				MakeNodeDefinition(GetFormulaName(fract->at(objectId - 1)->Get<int>("formula")), nodeId,
+					enumNodeType::fractal, 0, objectId));
+			CopyFormulaTransform(par, NodePrefix(nodeId), fract->at(objectId - 1), objectId, nodeId);
+			CopyOneFractalParams(par, NodePrefix(nodeId), objectId, nodeId);
+			if (fileVersion < 2.29 && par->IfExists("N"))
+				par->Set(NodePrefix(nodeId) + "formula_maxiter", par->Get<int>("N"));
+			par->Set(NodePrefix(nodeId) + "enabled", false);
+
+			// the enable flag of these slots was ignored, so its animation must not enable the node
+			removeMove("main", QString("fractal_enable_%1").arg(objectId));
+			removeMove(QString("fractal%1").arg(objectId - 1), "fractal_enable");
+			// neither the animation of the global transform
+			for (const char *name :
+				{"fractal_position", "fractal_rotation", "repeat", "formula_material_id"})
+				removeMoveToContainer("main", name, QString("fractal%1").arg(objectId - 1));
+			unusedNodePrefixes.append(NodePrefix(nodeId));
+		}
+	}
+
 	// Journal: main_N (the legacy global iteration count) mirrors the old engine exactly -
 	// the 2.34 cNineFractals used N for every slot only in NON-boolean mode; in boolean
 	// mode N was never read by the renderer, so its animation track has no successor.
@@ -1736,6 +1835,10 @@ void cObjectsTreeMigrator::MigrateToObjectsTree(std::shared_ptr<cParameterContai
 		{
 			for (const sAnimTarget &t : m.targets)
 			{
+				// the animation of N must not change limits stored in slots which were not used
+				if (std::any_of(unusedNodePrefixes.begin(), unusedNodePrefixes.end(),
+							[&t](const QString &prefix) { return t.parameterName.startsWith(prefix); }))
+					continue;
 				if (t.containerName == QString("main") && t.parameterName.startsWith("node_")
 						&& t.parameterName.endsWith("_formula_maxiter"))
 				{
