@@ -98,6 +98,12 @@ void cMaterialManagerView::slotAddMaterial() const
 
 void cMaterialManagerView::slotDeleteMaterial()
 {
+	if (!itemView->currentIndex().isValid())
+	{
+		cErrorMessage::showMessage(QObject::tr("No material selected"), cErrorMessage::errorMessage);
+		return;
+	}
+
 	if (model->rowCount() > 1)
 	{
 		QMessageBox::StandardButton reply;
@@ -152,6 +158,12 @@ void cMaterialManagerView::slotLoadMaterial()
 
 void cMaterialManagerView::slotSaveMaterial()
 {
+	if (!itemView->currentIndex().isValid())
+	{
+		cErrorMessage::showMessage(QObject::tr("No material selected"), cErrorMessage::errorMessage);
+		return;
+	}
+
 	// take settings from model
 	QModelIndex index = itemView->currentIndex();
 	QString settingsFromModel = model->data(index).toString();
@@ -209,6 +221,12 @@ void cMaterialManagerView::SetSelection(QModelIndex index) const
 
 void cMaterialManagerView::slotEditMaterial()
 {
+	if (!itemView->currentIndex().isValid())
+	{
+		cErrorMessage::showMessage(QObject::tr("No material selected"), cErrorMessage::errorMessage);
+		return;
+	}
+
 	QDialog *dialog = new QDialog(this);
 	QVBoxLayout *layout = new QVBoxLayout(dialog);
 	dialog->setLayout(layout);
