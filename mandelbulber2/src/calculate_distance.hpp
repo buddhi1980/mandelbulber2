@@ -71,6 +71,11 @@ struct ObjectTreeStackFrame
 	bool hasTransformedPoint;
 	bool smoothCombineEnable = false;
 	double smoothCombineDistance = 0.0;
+	// union blend mode (0 polynomial, 1 weight morph) and the object's morph weight;
+	// cumulativeWeight sums the weights merged into this frame so far (mode 1 only)
+	int smoothCombineType = 0;
+	double smoothCombineWeight = 1.0;
+	double cumulativeWeight = 0.0;
 };
 
 struct sDistanceIn

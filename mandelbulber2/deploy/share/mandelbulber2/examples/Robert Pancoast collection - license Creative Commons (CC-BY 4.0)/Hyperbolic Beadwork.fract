@@ -1,0 +1,44 @@
+# Mandelbulber settings file
+# version 2.35
+# only modified parameters
+[main_parameters]
+ambient_occlusion 0,9;
+ambient_occlusion_enabled true;
+ambient_occlusion_mode 1;
+background_3_colors_enable false;
+background_color_1 2a00 3500 4300;
+background_color_2 0b00 0f00 1500;
+camera 0,989465985714612 -2,54434110612329 3,10975024081735;
+camera_distance_to_target 4,13802623982237;
+camera_rotation 21,2505055071332 -48,7209737694441 0;
+camera_top -0,272380425494434 0,700406808414259 0,659726614996259;
+flight_last_to_render 0;
+fov 30;
+glow_enabled false;
+hdr true;
+image_height 800;
+image_width 800;
+keyframe_last_to_render 0;
+light1_intensity 1,9;
+light1_is_defined true;
+light1_rotation -40 40 0;
+light2_cast_shadows false;
+light2_color 9f00 c400 ff00;
+light2_enabled true;
+light2_intensity 0,5;
+light2_is_defined true;
+light2_relative_position true;
+light2_rotation 115 15 0;
+light2_type directional;
+mat1_coloring_speed 2;
+mat1_is_defined true;
+mat1_metallic false;
+mat1_specular 0,6;
+mat1_specular_width 0,25;
+mat1_surface_color_gradient 0 7a3310 1800 c8742c 3600 e6b260 5000 f4ead2 6800 5fa3ad 8400 1f5870 9600 7a3310;
+node_0001_definition hyperbolic_beadwork 1,1,1,0,1;
+target 0 0 0;
+[fractal_1]
+formula 321;
+transf_offset_000 0,3 -0,15 0;
+transf_scaleA_1 1,8;

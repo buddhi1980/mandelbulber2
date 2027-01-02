@@ -163,7 +163,12 @@ paths, `is_defined`, ...) switch hard.
 - `cMaterialWidget` (`qt/material_widget.*`): thumbnail that periodically re-renders a small
   preview of the material applied on a **"default" mandelbulb fractal** (a
   `cThumbnailWidget` subclass; accepts either a container+index or a raw settings string) — used in
-  the manager grid and in the objects-tree Material column.
+  the manager grid and in the objects-tree Material column. The preview builds its own parameter
+  container; its light comes from `InitDefaultSceneLight()`, so the scene has both `light1_*`
+  parameters and a `light` tree node (2.36+ requirement — without the node the preview object
+  renders black). Rendered previews are cached as PNGs under the user `thumbnails/` folder, keyed
+  by a hash of the settings text — an outdated cache can mask preview regressions on a developer
+  machine; a fresh (isolated) HOME always shows them.
 - `cMaterialSelector` (`qt/material_selector.*`): composite widget (thumbnail + label) acting as a
   normal "parameter widget": its value is a material id, synchronized by
   `cSynchronizeInterface` (`src/synchronize_interface.cpp` ~L588); clicking it opens the material

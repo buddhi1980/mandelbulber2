@@ -1,0 +1,45 @@
+# Mandelbulber settings file
+# version 2.35
+# only modified parameters
+[main_parameters]
+ambient_occlusion 0,9;
+ambient_occlusion_enabled true;
+ambient_occlusion_mode 1;
+antialiasing_enabled true;
+background_3_colors_enable false;
+background_color_1 3a00 4400 5200;
+background_color_2 1200 1600 1d00;
+camera 2,01168250246 -4,02336500493 2,19456272996;
+camera_distance_to_target 5,0050412615;
+camera_rotation 26,5650511771 -26,0063309471 0;
+camera_top -0,19608994966 0,392179899321 0,89874560261;
+detail_level 2;
+flight_last_to_render 0;
+fov 30;
+glow_enabled false;
+hdr true;
+image_height 800;
+image_width 800;
+keyframe_last_to_render 0;
+light1_intensity 1,9;
+light1_is_defined true;
+light1_rotation -40 40 0;
+light2_cast_shadows false;
+light2_color 9f00 c400 ff00;
+light2_enabled true;
+light2_intensity 0,5;
+light2_is_defined true;
+light2_relative_position true;
+light2_rotation 115 15 0;
+light2_type directional;
+mat1_coloring_speed 1;
+mat1_is_defined true;
+mat1_metallic false;
+mat1_specular 0,6;
+mat1_specular_width 0,25;
+mat1_surface_color_gradient 0 f2a65a 500 e8b878 1000 f3e3c3 1700 5a9fb4 2300 2f6d86 3000 1f4f66 9000 f2a65a;
+node_0001_definition antoine_necklace 1,1,1,0,1;
+target 0 0 0;
+[fractal_1]
+formula 311;
+transf_int_16 20;

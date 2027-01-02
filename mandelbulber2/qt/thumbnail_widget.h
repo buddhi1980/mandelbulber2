@@ -65,10 +65,14 @@ public:
 	// true, the global "thumbnails_with_opencl" preference decides whether OpenCL may be
 	// used (custom formulas always require it and override this). Callers that offer their
 	// own engine selection (e.g. cSettingsBrowser) should pass false.
-	void AssignParameters(std::shared_ptr<const cParameterContainer> _params,
+	// Returns false when the parameters are the same as before, so nothing will be rendered and
+	// signalFinished() will not be emitted.
+	bool AssignParameters(std::shared_ptr<const cParameterContainer> _params,
 		std::shared_ptr<const cFractalContainer> _fractal, bool respectThumbnailsPreference = true);
 	void UseOneCPUCore(bool onlyOne) { useOneCPUCore = onlyOne; }
 	void UseForandomizer(bool _useForrandomizer) { useForrandomizer = _useForrandomizer; }
+	// a version rejected by signalZeroDistance() doesn't replace the picture of the previous one
+	void KeepImageOnZeroDistance() { keepImageOnZeroDistance = true; }
 	void DisableTimer() { disableTimer = true; }
 	void DisableRenderOnPaint() { disableRenderOnPaint = true; }
 	void DisableThumbnailCache() { disableThumbnailCache = true; }
@@ -77,12 +81,19 @@ public:
 	std::shared_ptr<cImage> GetImage() { return image; };
 	QString GetThumbnailFileName() const;
 	void StopRequest() { stopRequest = true; }
+	// Stops the rendering. A rendering which didn't start yet is canceled, so it won't start later.
+	// Returns true if assigned parameters were canceled (the widget still shows the previous image).
+	bool CancelRender();
+	bool IsRenderPending() const { return isRenderPending; }
+	// true until the thread of the last render job is finished
+	bool IsRenderJobRunning() const { return finishedJobId != lastJobId; }
 
 	static int instanceCount;
 	int instanceIndex;
 
 private:
 	void paintEvent(QPaintEvent *event) override;
+	void StopRenderJob(int jobId);
 
 private slots:
 	void slotFullyRendered();
@@ -104,6 +115,7 @@ private:
 	QProgressBar *progressBar;
 	bool stopRequest;
 	bool isRendered;
+	bool isRenderPending; // assigned parameters are waiting for start of rendering
 	bool isFullyRendered;
 	bool hasParameters;
 	bool useOneCPUCore;
@@ -111,6 +123,9 @@ private:
 	bool disableRenderOnPaint = false;
 	bool disableThumbnailCache;
 	bool useForrandomizer;
+	bool keepImageOnZeroDistance = false;
+	int lastJobId = 0; // number of the last started render job
+	int finishedJobId = 0;
 	QString settingsFile;
 	// timer for random trigger for rendering (renders thumbnail even when is not visible)
 	QTimer *timer;

@@ -232,10 +232,13 @@ bool cOpenClEngineRenderNebula::LoadSourcesAndCompile(
 		QStringList clHeaderFiles;
 		CreateListOfHeaderFiles(clHeaderFiles);
 
-		// Generate formula switch code from allFormulasPreDedup
+		// Generate formula switch code from allFormulasPreDedup. The nebula kernels always
+		// run several sequences (objects tree mode is forced on), so with more than one
+		// formula slot the iteration must be dispatched by globalSequence, not collapsed
+		// to the first formula.
 		QByteArray formulaSwitchCode;
-		GenerateFormulaSwitchCode(
-			allFormulasPreDedup, allFormulasPreDedup.size(), isHybrid, formulaSwitchCode);
+		GenerateFormulaSwitchCode(allFormulasPreDedup, allFormulasPreDedup.size(),
+			isHybrid || allFormulasPreDedup.size() > 1, formulaSwitchCode);
 
 		// pass through define constants
 		programEngine.append("#define USE_OPENCL 1\n");

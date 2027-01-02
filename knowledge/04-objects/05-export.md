@@ -4,7 +4,8 @@ Beyond images, Mandelbulber can export the scene's implicit surface in two repre
 **triangle meshes** (PLY, via marching cubes) and **voxel layers** (PNG image sequences). Both
 re-sample the same distance function used for rendering — the full objects tree
 ([object tree](01-object-tree.md)) — and both can run on CPU (OpenMP) or on the GPU through a
-dedicated OpenCL engine mode.
+dedicated OpenCL engine mode. A third, CLI-only exporter evaluates that distance function at
+arbitrary points given in a CSV file (`-D`/`--distance-points`, see below).
 
 | Area | Files |
 | --- | --- |
@@ -14,6 +15,7 @@ dedicated OpenCL engine mode.
 | Mesh dialog | `qt/mesh_export_dialog.*` (Menu: export) |
 | Voxel export | `src/voxel_export.hpp/.cpp` (`cVoxelExport`) |
 | Voxel dialog | `qt/voxel_export_dialog.*` |
+| Distance points CSV export | `src/distance_points_export.hpp/.cpp` (`cDistancePointsExport`), CLI `-D`/`--distance-points` |
 | GPU support | `opencl/engines/slicer_engine.cl`, `opencl/mesh_export_data_cl.h`, `src/opencl_engine_render_fractal.cpp` (`SetMeshExportParameters`) |
 
 ## Mesh export: algorithm
@@ -133,6 +135,49 @@ parameters as the mesh dialog (`qt/voxel_export_dialog.*`); the dialog has Rende
 buttons, a **Show Layers** button that opens the built-in `PlayerWidget` image-sequence player
 (`gMainInterface->imageSequencePlayer`), and an info panel describing the intended workflow
 (Mandelbulber layers -> FIJI -> Meshlab -> 3D print).
+
+## Distance points CSV export (CLI `-D`)
+
+The third surface exporter works on arbitrary points instead of a regular grid:
+`mandelbulber2 -n -D points.csv [-K | -F] [-o results.csv] scene.fract` evaluates the scene
+distance estimator for every listed 3D point and writes the estimates back as CSV. It is a
+headless-only feature (`cCommandLineInterface::modeDistance` ->
+`cHeadless::ProcessDistancePoints()` -> `cDistancePointsExport::Process()`), with no dialog.
+
+- **File format**: fields separated by `;` (so the locale decimal separator cannot collide),
+  numbers parsed and written with `QLocale::system()` — the CSV is therefore locale-dependent,
+  like the `.fract` files themselves. Columns: `x;y;z` plus an optional 4th `frame` column.
+  `#` lines are comments; a non-numeric first line is treated as a header. Output echoes the
+  input columns and appends `distance;iters;object_id;inside`. Malformed rows are echoed with
+  empty result columns (row-for-row correspondence is preserved).
+- **Algorithm**: per point it calls the same `CalculateDistance()` (`src/calculate_distance.cpp`)
+  that `cRenderWorker` uses for ray marching. The `inside` flag is an ABSOLUTE test
+  `distance <= DE_thresh` (scene parameter, default 0.01; override with `-O "DE_thresh=..."`);
+  it deliberately does NOT mirror `CalcDistThresh()` (which depends on image resolution and
+  camera distance), so one points file certifies a path independently of output settings.
+  The three heavy phases (CSV parse, DE queries, result formatting) run on a private
+  QtConcurrent pool with work-stealing chunks (`runChunks`), not OpenMP - chosen because the
+  OpenMP runtime is weak on Windows and because `QLocale::toDouble()` serializes across
+  threads (Qt 6.11 holds an internal lock there: parsing 2M rows took 2 s single-threaded but
+  3.8 s wall / 90 s CPU on 24 threads). The numeric fast path uses C-locale `strtod_l`
+  (`_strtod_l` on MSVC) against the locale-normalized buffer; non-conforming strings fall
+  back to `QLocale`. CPU only - no OpenCL path (unlike mesh/voxel export). Measured (release,
+  24 threads): 4M points end-to-end ~1.1 s (~3.7 Mpts/s) versus ~9.4 s with the first
+  OpenMP-based version.
+- **Animation modes**: `still` (default; a frame column is warned about and ignored),
+  `keyframe` (`-K`, frames interpolated via `cKeyframes::GetInterpolatedFrameAndConsolidate()`
+  plus `cScripts::EvaluateAll()`, same steps as `cKeyframeAnimation::RenderKeyframes()`; the
+  audio curves are prepared with `cAnimationFrames::RefreshAllAudioTracks()` before the frame
+  loop, so **AnimBySound modulation is applied** inside `InterpolateSingleParameter` just like
+  during animation rendering) and `flight` (`-F`,
+  `cAnimationFrames::GetFrameAndConsolidate()`, same as `cFlightAnimation::RenderFrame()`;
+  flight frames carry their values baked in, there is no live sound step in that path). The
+  frame column selects the animation frame; rows are grouped by frame, and the objects tree /
+  fractal sequences / `sParamRender` are rebuilt once per distinct frame (animated transforms
+  are respected). Out-of-range frames abort the run.
+- The run works on private copies of `gPar`/`gParFractal`, so the loaded scene state is not
+  modified (same approach as `CalculateCameraPath()`, see
+  [keyframes](../08-animation/01-keyframes.md)).
 
 ## Mesh sequence of an animation
 

@@ -144,12 +144,16 @@ Coloring follows `random_lights_coloring_type` (`cLights::enumRandomLightsColori
   legacy `lightN_position`, other `lightN_*` values preserved) - see
   [Object tree / migration](../04-objects/01-object-tree.md).
 - The **default scene** keeps the historical single directional light: `InitDefaultSceneLight()`
-  (`src/initparameters.cpp`, called from `main()` after `InitNodeParams(1)`) registers `light1_*`
+  (`src/initparameters.cpp`, called from `main()` after `InitNodeParams(1)` and, since the #1424 fix,
+  also from `RenderWindow::slotResetToDefault()` when no `default.fract` exists) registers `light1_*`
   (`is_defined=true`; defaults: directional, enabled, camera-relative) plus its `light` tree node
   (first free id >= 2 - id 1 stays the default fractal node - at the origin, no material). It is
   a no-op when any `lightN_is_defined` is already true, so loaded scenes are never polluted. The
   startup application-settings `.ini` no longer wipes it: `cSettings::Decode()` skips its whole
-  scene-reset branch for `formatAppSettings`.
+  scene-reset branch for `formatAppSettings`. Any code that builds a synthetic scene with lights
+  must use the same helper: e.g. the material-preview container in `cMaterialWidget::InitializeData()`
+  (`qt/material_widget.cpp`) calls it, because a bare `light1_is_defined` without a tree node left
+  the preview object unlit (black) after the 2.36 change.
 
 ## Lighting UI
 
