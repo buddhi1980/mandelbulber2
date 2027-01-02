@@ -431,6 +431,9 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff,
 					distThresh *= renderData.objectsData[outF.objectId].detailLevelMultiplier;
 				}
 
+				distance = SkipCameraPoint(distance, point, distThresh, consts);
+				const bool leavesCamera = distance != outF.distance;
+
 				if (distance < distThresh)
 				{
 					found = true;
@@ -448,7 +451,8 @@ kernel void fractal3D(__global sClPixel *out, __global char *inBuff,
 #ifdef ADVANCED_QUALITY
 				step = clamp(step, consts->params.absMinMarchingStep, consts->params.absMaxMarchingStep);
 
-				if (distThresh > consts->params.absMinMarchingStep)
+				// at the camera this limit can be so short that the ray would never leave it
+				if (distThresh > consts->params.absMinMarchingStep && !leavesCamera)
 					step = clamp(step, consts->params.relMinMarchingStep * distThresh,
 						consts->params.relMaxMarchingStep * distThresh);
 #endif
