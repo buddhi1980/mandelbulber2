@@ -34,61 +34,65 @@ LICENCE:         GNU GPL v3.0
 3. REQUIREMENTS
 ---------------
 
-- unknown MacOS version
-- very fast CPU (recommended 2GHz, 4 cores)
+- macOS 11 or later
+- Mac with Apple Silicon (arm64) or an Intel processor (x86_64)
 - 2GB RAM
 
 4. COMPILING
 ------------
 
-/Download and install the latest version of Xcode (and Developer Tools) from the Apple developer website or get it using the Mac App Store.
-//Download and install the latest version of Qt from https://www.qt.io/download-open-source
-//download source from https://sourceforge.net/projects/libpng/files/libpng16/
-//Build the PNG library
-cd libpng-1.6.x
-./configure --prefix=/usr/local/
-make
-make test
-//Install the PNG library under /usr/local
-sudo make install
-//download source from ftp://ftp.gnu.org/gnu/gsl/
-//Build GNU scientific library
-cd gsl-latest
-./configure --prefix=/usr/local/
-make
-//Install the GSL library under /usr/local
-sudo make install
-//Build TIFF library
-curl --remote-name https://download.osgeo.org/libtiff/tiff-4.0.6.tar.gz
-tar -xzvf tiff-4.0.6.tar.gz
-cd tiff-4.0.6
-./configure --prefix=/usr/local/libtiff-4.0.6
-make
-//Install the TIFF library under /usr/local
-make install
-ln -s libtiff-4.0.6 /usr/local/libtiff
-//download source from https://github.com/buddhi1980/mandelbulber2
-//Build mandelbulber
-cd qmake
-qmake -spec macx-g++
-//xcode can also be used
-//qmake -spec macx-xcode mandelbulber.pro
-qmake -project
-qmake -o makefile mandelbulber.pro
-make
-//copy mandelbulber's settings files
-//download the share folder from https://github.com/buddhi1980/mandelbulber2/tree/master/mandelbulber2/deploy
-//copy the contents of the folder inside "/usr/share/mandelbulber2"
+The scripts in mandelbulber2/mac build the program and all the libraries it
+needs. Homebrew is not used.
+
+Needed first: Apple's compiler, from Xcode or from the Command Line Tools:
+
+xcode-select --install
+
+Get the source:
+
+git clone https://github.com/buddhi1980/mandelbulber2.git
+cd mandelbulber2/mandelbulber2/mac
+
+WARNING: the scripts delete everything in the folders given to them. Use two
+different folders, which are used for nothing else.
+
+Build the libraries and download Qt. This is needed only once. The next time a
+finished folder is left alone, but it is deleted and made again when it was not
+finished, or was made for another processor or macOS version, or with other
+versions of the libraries:
+
+./build_deps.sh ~/mandelbulber-deps
+
+Build and pack the program:
+
+./build_package.sh ~/mandelbulber-deps ~/mandelbulber-build
+
+If build_package.sh finds no Qt, delete the folder of the libraries and run
+build_deps.sh again.
+
+The results:
+
+~/mandelbulber-build/mandelbulber2.app
+~/mandelbulber-build/artifacts/mandelbulber2-macOS-<arch>.dmg
+~/mandelbulber-build/artifacts/mandelbulber2-macOS-<arch>.zip
+
+Both scripts build for the processor of the machine. The environment variables
+ARCH and MACOSX_DEPLOYMENT_TARGET change the processor and the oldest supported
+macOS version; they are described at the beginning of each script. Give both
+scripts the same values.
+
+The libraries for EXR and JPEG XL images are not included, so a program built
+this way can't save these two formats.
 
 5. INSTALLATION
 ---------------
 
-see 4.
+Open the .dmg file and copy mandelbulber2.app to the Applications folder.
 
 6. TESTED ON:
 ------------
 
-- unknown
+- macOS 27.2.1, Apple M5 Max
 
 7. USAGE
 --------
