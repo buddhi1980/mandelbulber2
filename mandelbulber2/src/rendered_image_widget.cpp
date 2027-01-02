@@ -1213,10 +1213,10 @@ void RenderedImage::DrawAnimationPath()
 	int width = image->GetPreviewWidth();
 	int height = image->GetPreviewHeight();
 
-	CRotationMatrix mRotInv;
-	mRotInv.RotateY(-rotation.z / 180.0 * M_PI);
-	mRotInv.RotateX(-rotation.y / 180.0 * M_PI);
-	mRotInv.RotateZ(-rotation.x / 180.0 * M_PI);
+	const CRotationMatrix mRotInv = CalcInvViewMatrix(rotation / 180.0 * M_PI,
+		params->Get<double>("sweet_spot_horizontal_angle") / 180.0 * M_PI,
+		params->Get<double>("sweet_spot_vertical_angle") / 180.0 * M_PI,
+		params->Get<bool>("legacy_coordinate_system"));
 
 	int frameIndex = 0;
 	for (int key = 0; key < numberOfKeyframes; key++)
@@ -1517,7 +1517,6 @@ void RenderedImage::PaintLastRenderedTilesInfo()
 void RenderedImage::DisplayAllLights()
 {
 	CVector3 camera = params->Get<CVector3>("camera");
-	CVector3 target = params->Get<CVector3>("target");
 	CVector3 rotation = params->Get<CVector3>("camera_rotation");
 	params::enumPerspectiveType perspectiveType =
 		static_cast<params::enumPerspectiveType>(params->Get<int>("perspective_type"));
@@ -1525,10 +1524,10 @@ void RenderedImage::DisplayAllLights()
 	int width = image->GetPreviewWidth();
 	int height = image->GetPreviewHeight();
 
-	CRotationMatrix mRotInv;
-	mRotInv.RotateY(-rotation.z / 180.0 * M_PI);
-	mRotInv.RotateX(-rotation.y / 180.0 * M_PI);
-	mRotInv.RotateZ(-rotation.x / 180.0 * M_PI);
+	const CRotationMatrix mRotInv = CalcInvViewMatrix(rotation / 180.0 * M_PI,
+		params->Get<double>("sweet_spot_horizontal_angle") / 180.0 * M_PI,
+		params->Get<double>("sweet_spot_vertical_angle") / 180.0 * M_PI,
+		params->Get<bool>("legacy_coordinate_system"));
 
 	// Light placement lives in the objects tree (same rule as the renderer in
 	// cLights::Set): a light without an enabled light node is not drawn; the node's
@@ -1593,19 +1592,16 @@ void RenderedImage::DisplayAllLights()
 							double sizeFactor = sqrt(light.intensity) * light.size * 20.0;
 
 							line3D(light.position - CVector3(sizeFactor, 0.0, 0.0),
-								light.position + CVector3(sizeFactor, 0.0, 0.0), camera, target, mRotInv,
-								perspectiveType, fov, width, height, color, thickness, sRGBFloat(0.7f, 0.7f, 0.7f),
-								20, 1);
+								light.position + CVector3(sizeFactor, 0.0, 0.0), camera, mRotInv, perspectiveType,
+								fov, width, height, color, thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 20, 1);
 
 							line3D(light.position - CVector3(0.0, sizeFactor, 0.0),
-								light.position + CVector3(0.0, sizeFactor, 0.0), camera, target, mRotInv,
-								perspectiveType, fov, width, height, color, thickness, sRGBFloat(0.7f, 0.7f, 0.7f),
-								20, 1);
+								light.position + CVector3(0.0, sizeFactor, 0.0), camera, mRotInv, perspectiveType,
+								fov, width, height, color, thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 20, 1);
 
 							line3D(light.position - CVector3(0.0, 0.0, sizeFactor),
-								light.position + CVector3(0.0, 0.0, sizeFactor), camera, target, mRotInv,
-								perspectiveType, fov, width, height, color, thickness, sRGBFloat(0.7f, 0.7f, 0.7f),
-								20, 1);
+								light.position + CVector3(0.0, 0.0, sizeFactor), camera, mRotInv, perspectiveType,
+								fov, width, height, color, thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 20, 1);
 						}
 
 						if (light.type == cLight::lightConical)
@@ -1647,15 +1643,15 @@ void RenderedImage::DisplayAllLights()
 
 											CVector3 point2 = light.position + dx2 + dy2 + dz2;
 
-											line3D(point1, point2, camera, target, mRotInv, perspectiveType, fov, width,
-												height, color, thickness, opacity, 10, 1);
+											line3D(point1, point2, camera, mRotInv, perspectiveType, fov, width, height,
+												color, thickness, opacity, 10, 1);
 										}
 
 										// draw circles
 										if (j > 0)
 										{
-											line3D(point1, previousPoint, camera, target, mRotInv, perspectiveType, fov,
-												width, height, color, thickness, opacity, 10, 1);
+											line3D(point1, previousPoint, camera, mRotInv, perspectiveType, fov, width,
+												height, color, thickness, opacity, 10, 1);
 										}
 
 										previousPoint = point1;
@@ -1682,25 +1678,25 @@ void RenderedImage::DisplayAllLights()
 								CVector3 point3 = light.position - dx - dy + dz;
 								CVector3 point4 = light.position + dx - dy + dz;
 
-								line3D(point1, point2, camera, target, mRotInv, perspectiveType, fov, width, height,
-									color, thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 10, 1);
-								line3D(point2, point3, camera, target, mRotInv, perspectiveType, fov, width, height,
-									color, thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 10, 1);
-								line3D(point3, point4, camera, target, mRotInv, perspectiveType, fov, width, height,
-									color, thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 10, 1);
-								line3D(point4, point1, camera, target, mRotInv, perspectiveType, fov, width, height,
-									color, thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 10, 1);
+								line3D(point1, point2, camera, mRotInv, perspectiveType, fov, width, height, color,
+									thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 10, 1);
+								line3D(point2, point3, camera, mRotInv, perspectiveType, fov, width, height, color,
+									thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 10, 1);
+								line3D(point3, point4, camera, mRotInv, perspectiveType, fov, width, height, color,
+									thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 10, 1);
+								line3D(point4, point1, camera, mRotInv, perspectiveType, fov, width, height, color,
+									thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 10, 1);
 
 								if (i == 8)
 								{
-									line3D(point1, light.position, camera, target, mRotInv, perspectiveType, fov,
-										width, height, color, thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 100, 1);
-									line3D(point2, light.position, camera, target, mRotInv, perspectiveType, fov,
-										width, height, color, thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 100, 1);
-									line3D(point3, light.position, camera, target, mRotInv, perspectiveType, fov,
-										width, height, color, thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 100, 1);
-									line3D(point4, light.position, camera, target, mRotInv, perspectiveType, fov,
-										width, height, color, thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 100, 1);
+									line3D(point1, light.position, camera, mRotInv, perspectiveType, fov, width,
+										height, color, thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 100, 1);
+									line3D(point2, light.position, camera, mRotInv, perspectiveType, fov, width,
+										height, color, thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 100, 1);
+									line3D(point3, light.position, camera, mRotInv, perspectiveType, fov, width,
+										height, color, thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 100, 1);
+									line3D(point4, light.position, camera, mRotInv, perspectiveType, fov, width,
+										height, color, thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 100, 1);
 								}
 
 							} // for i
@@ -1717,9 +1713,9 @@ void RenderedImage::DisplayAllLights()
 // inherited from the objects tree). The torus radius / tubeRadius are already expressed in the
 // primitive's own local space, so no extra size scaling is applied here.
 void RenderedImage::DrawWireframeTorus(const std::shared_ptr<sPrimitiveTorus> &torus,
-	const CMatrix44 &localToWorld, const CVector3 &camera, const CVector3 &target,
-	const CRotationMatrix &mRotInv, params::enumPerspectiveType perspectiveType, double fov,
-	int width, int height, sRGB8 color, double thickness)
+	const CMatrix44 &localToWorld, const CVector3 &camera, const CRotationMatrix &mRotInv,
+	params::enumPerspectiveType perspectiveType, double fov, int width, int height, sRGB8 color,
+	double thickness)
 {
 	double angleStep = 2.0 * M_PI / sPrimitiveBasic::wireframeSegments;
 	for (double alpha = 0; alpha < 2.0 * M_PI; alpha += angleStep * 2.0)
@@ -1741,7 +1737,7 @@ void RenderedImage::DrawWireframeTorus(const std::shared_ptr<sPrimitiveTorus> &t
 				CVector3 p2(x2, y2, tz1);
 				CVector3 point1 = localToWorld.TransformPoint(p1);
 				CVector3 point2 = localToWorld.TransformPoint(p2);
-				line3D(point1, point2, camera, target, mRotInv, perspectiveType, fov, width, height, color,
+				line3D(point1, point2, camera, mRotInv, perspectiveType, fov, width, height, color,
 					thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 10, 1);
 			}
 			{
@@ -1749,7 +1745,7 @@ void RenderedImage::DrawWireframeTorus(const std::shared_ptr<sPrimitiveTorus> &t
 				CVector3 p2(x3, y3, tz2);
 				CVector3 point1 = localToWorld.TransformPoint(p1);
 				CVector3 point2 = localToWorld.TransformPoint(p2);
-				line3D(point1, point2, camera, target, mRotInv, perspectiveType, fov, width, height, color,
+				line3D(point1, point2, camera, mRotInv, perspectiveType, fov, width, height, color,
 					thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 10, 1);
 			}
 		}
@@ -1772,7 +1768,6 @@ void RenderedImage::DisplayAllPrimitives()
 	QStringList listOfNames = primitives.GetListOfPrimitiveNames();
 
 	CVector3 camera = params->Get<CVector3>("camera");
-	CVector3 target = params->Get<CVector3>("target");
 	CVector3 rotation = params->Get<CVector3>("camera_rotation");
 	params::enumPerspectiveType perspectiveType =
 		static_cast<params::enumPerspectiveType>(params->Get<int>("perspective_type"));
@@ -1780,10 +1775,10 @@ void RenderedImage::DisplayAllPrimitives()
 	int width = image->GetPreviewWidth();
 	int height = image->GetPreviewHeight();
 
-	CRotationMatrix mRotInv;
-	mRotInv.RotateY(-rotation.z / 180.0 * M_PI);
-	mRotInv.RotateX(-rotation.y / 180.0 * M_PI);
-	mRotInv.RotateZ(-rotation.x / 180.0 * M_PI);
+	const CRotationMatrix mRotInv = CalcInvViewMatrix(rotation / 180.0 * M_PI,
+		params->Get<double>("sweet_spot_horizontal_angle") / 180.0 * M_PI,
+		params->Get<double>("sweet_spot_vertical_angle") / 180.0 * M_PI,
+		params->Get<bool>("legacy_coordinate_system"));
 
 	// Iterate over the tree nodes (not the primitive list) so that the same primitive referenced
 	// by multiple nodes is drawn once per node, each with its own inherited world transform.
@@ -1800,7 +1795,7 @@ void RenderedImage::DisplayAllPrimitives()
 		// Non-primitive nodes (fractal / hybrid / boolean group) get a 3D origin cross gizmo
 		if (node.type != enumNodeType::primitive)
 		{
-			DrawObjectOriginCross(node, localToWorld, node.id == currentNodeId, camera, target, mRotInv,
+			DrawObjectOriginCross(node, localToWorld, node.id == currentNodeId, camera, mRotInv,
 				perspectiveType, fov, width, height);
 			continue;
 		}
@@ -1822,8 +1817,8 @@ void RenderedImage::DisplayAllPrimitives()
 		// primitive torus is drawn as a proper tube mesh instead of its cross wireframe
 		if (auto torus = std::dynamic_pointer_cast<sPrimitiveTorus>(primitive))
 		{
-			DrawWireframeTorus(torus, localToWorld, camera, target, mRotInv, perspectiveType, fov, width,
-				height, color, thickness);
+			DrawWireframeTorus(torus, localToWorld, camera, mRotInv, perspectiveType, fov, width, height,
+				color, thickness);
 		}
 
 		for (const sPrimitiveBasic::sPrimitiveWireLine &line : primitiveShape)
@@ -1833,8 +1828,8 @@ void RenderedImage::DisplayAllPrimitives()
 			CVector3 point1 = localToWorld.TransformPoint(line.p1 * primitive->size);
 			CVector3 point2 = localToWorld.TransformPoint(line.p2 * primitive->size);
 
-			line3D(point1, point2, camera, target, mRotInv, perspectiveType, fov, width, height, color,
-				thickness, sRGBFloat(0.7f, 0.7f, 0.7f), 10, 1);
+			line3D(point1, point2, camera, mRotInv, perspectiveType, fov, width, height, color, thickness,
+				sRGBFloat(0.7f, 0.7f, 0.7f), 10, 1);
 		}
 	}
 }
@@ -1846,7 +1841,7 @@ void RenderedImage::DisplayAllPrimitives()
 // the local-space rotation. Color encodes the node type; the selected node is drawn thicker
 // and brighter.
 void RenderedImage::DrawObjectOriginCross(const cObjectsTree::sNodeDataForRendering &node,
-	const CMatrix44 &localToWorld, bool selected, const CVector3 &camera, const CVector3 &target,
+	const CMatrix44 &localToWorld, bool selected, const CVector3 &camera,
 	const CRotationMatrix &mRotInv, params::enumPerspectiveType perspectiveType, double fov,
 	int width, int height)
 {
@@ -1894,8 +1889,8 @@ void RenderedImage::DrawObjectOriginCross(const cObjectsTree::sNodeDataForRender
 		{
 			CVector3 p1 = localToWorld.TransformPoint(corners[edges[e][0]]);
 			CVector3 p2 = localToWorld.TransformPoint(corners[edges[e][1]]);
-			line3D(p1, p2, camera, target, mRotInv, perspectiveType, fov, width, height, boxColor,
-				boxThickness, sRGBFloat(0.9f, 0.9f, 0.9f), 10, 1);
+			line3D(p1, p2, camera, mRotInv, perspectiveType, fov, width, height, boxColor, boxThickness,
+				sRGBFloat(0.9f, 0.9f, 0.9f), 10, 1);
 		}
 	}
 
@@ -1914,24 +1909,21 @@ void RenderedImage::DrawObjectOriginCross(const cObjectsTree::sNodeDataForRender
 		CVector3 p1 = localToWorld.TransformPoint(axisDir[a] * (-1.0));
 		CVector3 p2 = localToWorld.TransformPoint(axisDir[a]);
 
-		line3D(p1, p2, camera, target, mRotInv, perspectiveType, fov, width, height, color, thickness,
+		line3D(p1, p2, camera, mRotInv, perspectiveType, fov, width, height, color, thickness,
 			sRGBFloat(0.9f, 0.9f, 0.9f), 10, 1);
 	}
 }
 
 void RenderedImage::line3D(const CVector3 &p1, const CVector3 &p2, const CVector3 &camera,
-	const CVector3 &target, const CRotationMatrix &mRotInv,
-	params::enumPerspectiveType perspectiveType, double fov, double imgWidth, double imgHeight,
-	sRGB8 color, double thickness, sRGBFloat opacity, int numberOfSegments, int layer)
+	const CRotationMatrix &mRotInv, params::enumPerspectiveType perspectiveType, double fov,
+	double imgWidth, double imgHeight, sRGB8 color, double thickness, sRGBFloat opacity,
+	int numberOfSegments, int layer)
 {
-	CVector3 cameraVector = target - camera;
-	cameraVector.Normalize();
-
 	// ref:
 	// calculation of clipping plane:
 	// https://gabrielgambetta.com/computer-graphics-from-scratch/11-clipping.html
 
-	double clip = 1e-6;
+	const double clip = 1e-6;
 
 	for (int i = 0; i < numberOfSegments; i++)
 	{
@@ -1944,31 +1936,33 @@ void RenderedImage::line3D(const CVector3 &p1, const CVector3 &p2, const CVector
 		CVector3 point1 = p1 * kn1 + p2 * k1;
 		CVector3 point2 = p1 * kn2 + p2 * k2;
 
-		double distFromClipPlane1 = (point1 - camera).Dot(cameraVector);
-		double distFromClipPlane2 = (point2 - camera).Dot(cameraVector);
-
-		if (distFromClipPlane1 >= clip || distFromClipPlane2 >= clip)
+		// only the three-point perspective needs a clipping plane, the others show more than 180
+		// degrees
+		if (perspectiveType == params::perspThreePoint)
 		{
-			if (distFromClipPlane1 < clip)
-			{
-				double t = (clip - cameraVector.Dot(point1 - camera)) / (cameraVector.Dot(point2 - point1));
-				point1 = point1 + t * (point2 - point1);
-			}
+			const double depth1 = mRotInv.RotateVector(point1 - camera).y;
+			const double depth2 = mRotInv.RotateVector(point2 - camera).y;
+			if (depth1 < clip && depth2 < clip) continue;
 
-			if (distFromClipPlane2 < clip)
-			{
-				double t = (clip - cameraVector.Dot(point2 - camera)) / (cameraVector.Dot(point1 - point2));
-				point2 = point2 + t * (point1 - point2);
-			}
-
-			CVector3 p1Projected =
-				InvProjection3D(point1, camera, mRotInv, perspectiveType, fov, imgWidth, imgHeight);
-
-			CVector3 p2Projected =
-				InvProjection3D(point2, camera, mRotInv, perspectiveType, fov, imgWidth, imgHeight);
-
-			image->AntiAliasedLine(p1Projected.x, p1Projected.y, p2Projected.x, p2Projected.y,
-				p1Projected.z, p2Projected.z, color, opacity, thickness, layer);
+			const CVector3 cut = point1 + (point2 - point1) * ((clip - depth1) / (depth2 - depth1));
+			if (depth1 < clip) point1 = cut;
+			if (depth2 < clip) point2 = cut;
 		}
+
+		CVector3 p1Projected =
+			InvProjection3D(point1, camera, mRotInv, perspectiveType, fov, imgWidth, imgHeight);
+
+		CVector3 p2Projected =
+			InvProjection3D(point2, camera, mRotInv, perspectiveType, fov, imgWidth, imgHeight);
+
+		if (p1Projected.z < 0.0 || p2Projected.z < 0.0) continue;
+
+		// a line behind the camera leaves the panorama at one edge and comes back at the other one
+		if (perspectiveType != params::perspThreePoint
+				&& fabs(p1Projected.x - p2Projected.x) > 0.5 * imgWidth)
+			continue;
+
+		image->AntiAliasedLine(p1Projected.x, p1Projected.y, p2Projected.x, p2Projected.y,
+			p1Projected.z, p2Projected.z, color, opacity, thickness, layer);
 	}
 }

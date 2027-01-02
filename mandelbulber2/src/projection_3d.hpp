@@ -52,6 +52,10 @@ enum enumPerspectiveType
 
 double CalcFOV(double fovDeegres, params::enumPerspectiveType perspType);
 
+// Rotation from the scene to the image for InvProjection3D(), angles in radians. It has to match the
+// matrix which the renderer uses for the view vector.
+CRotationMatrix CalcInvViewMatrix(const CVector3 &rotation, double sweetSpotHAngle,
+	double sweetSpotVAngle, bool legacyCoordinateSystem);
 CVector3 InvProjection3D(const CVector3 &point, const CVector3 &camera,
 	const CRotationMatrix &mRotInv, params::enumPerspectiveType perspectiveType, double fov,
 	double imgWidth, double imgHeight);
