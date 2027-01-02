@@ -57,6 +57,11 @@ public:
 
 private:
 	static QString testFolder();
+
+private slots:
+	void netRenderCacheWriteError();
+
+private:
 	enumTestMode testMode;
 private slots:
 	void settingsIterationLimit() const;
