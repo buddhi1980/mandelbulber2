@@ -555,6 +555,8 @@ bool cDistancePointsExport::computeFrame(const std::vector<size_t> &rowIndexes,
 	std::shared_ptr<sParamRender> params(
 		new sParamRender(par, &renderData->objectData, &renderData->nodesDataForRendering, fractalPar));
 
+	params->viewDistanceMin = 0.0; // exported distances don't depend on the camera
+
 	renderData->hybridFractalSequences = *fractals;
 	renderData->ValidateObjects();
 

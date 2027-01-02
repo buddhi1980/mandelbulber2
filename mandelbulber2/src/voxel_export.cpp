@@ -108,6 +108,7 @@ void cVoxelExport::ProcessVolume()
 	renderData->ValidateObjects();
 
 	params->N = maxIter;
+	params->viewDistanceMin = 0.0; // exported objects don't depend on the camera
 
 	const double stepX = (limitMax.x - limitMin.x) * (1.0 / w);
 	const double stepY = (limitMax.y - limitMin.y) * (1.0 / h);

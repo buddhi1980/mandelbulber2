@@ -105,6 +105,7 @@ void cMeshExport::ProcessVolume()
 	renderData->ValidateObjects();
 
 	params->N = maxIter;
+	params->viewDistanceMin = 0.0; // exported objects don't depend on the camera
 
 	// calculate uniform mesh step
 	double sizeX = (limitMax.x - limitMin.x);

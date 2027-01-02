@@ -657,6 +657,19 @@ double CalculateDistanceFromObjectsTree(const sParamRender &params,
 		{
 			out->detailLevelMultiplier = data->objectData[stack[0].closestObjectId].detailLevelMultiplier;
 		}
+
+		// nothing is visible closer to the camera than the minimum view distance (the same in OpenCL)
+		const double distanceLimitMin = params.viewDistanceMin - (in.point - params.camera).Length();
+		if (distanceLimitMin > 0.0)
+		{
+			out->distance = max(out->distance, distanceLimitMin);
+			if (distanceLimitMin > in.detailSize)
+			{
+				out->maxiter = false;
+				out->iters = 0;
+			}
+		}
+
 		return out->distance;
 	}
 	return 0;

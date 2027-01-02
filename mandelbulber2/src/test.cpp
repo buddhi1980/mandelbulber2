@@ -2001,6 +2001,9 @@ void Test::textureBlend() const
 
 void Test::schedulerLineNumberBounds() const
 {
+	void TestViewDistanceMin(); // minimum view distance on the CPU, in test_view_distance_min.cpp
+	TestViewDistanceMin();
+
 	// netrender peers exchange raw line numbers (RENDER, DATA and SETUP messages) which end up
 	// as indexes of the line arrays of the local scheduler
 	cScheduler scheduler(cRegion<int>(0, 0, 320, 240), 1);
