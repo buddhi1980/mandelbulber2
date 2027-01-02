@@ -439,6 +439,24 @@ QList<cCustomFormulaEditor::sParameterDesctiption> cCustomFormulaEditor::Convert
 	return list;
 }
 
+QMap<QString, QString> cCustomFormulaEditor::CreateListOfLabels()
+{
+	// names given in the code: //@name fractal->transformCommon.scale1 = My scale
+	QMap<QString, QString> labels;
+	const QRegularExpression regex(
+		"^[ \\t]*//[ \\t]*@name[ \\t]+fractal->([a-zA-Z0-9_.]+)[ \\t]*=[ \\t]*(.+?)[ \\t]*$",
+		QRegularExpression::MultilineOption);
+	QRegularExpressionMatchIterator iterator =
+		regex.globalMatch(ui->textEdit_formula_code->toPlainText());
+	while (iterator.hasNext())
+	{
+		const QRegularExpressionMatch match = iterator.next();
+		const QString parameterName = conversionTable.value(match.captured(1));
+		if (!parameterName.isEmpty()) labels.insert(parameterName, match.captured(2));
+	}
+	return labels;
+}
+
 void cCustomFormulaEditor::BuildUI(const QList<sParameterDesctiption> &listOfParameters)
 {
 	// delete all existing widgets
@@ -453,8 +471,12 @@ void cCustomFormulaEditor::BuildUI(const QList<sParameterDesctiption> &listOfPar
 		}
 	}
 
+	const QMap<QString, QString> labels = CreateListOfLabels();
+
 	for (int i = 0; i < listOfParameters.size(); i++)
 	{
+		const QString label =
+			labels.value(listOfParameters[i].parameterName, listOfParameters[i].parameterName);
 		cOneParameter parameter = listOfParameters[i].parameter;
 		enumVarType varType = parameter.GetValueType();
 		enumMorphType morphType = parameter.GetMorphType();
@@ -485,8 +507,7 @@ void cCustomFormulaEditor::BuildUI(const QList<sParameterDesctiption> &listOfPar
 						newWidget->setMaximum(18000.0);
 						newWidget->setDecimals(6);
 						newWidget->setSingleStep(0.1);
-						ui->formLayoutParameters->addRow(
-							listOfParameters[i].parameterName + " " + sAxis, newWidget);
+						ui->formLayoutParameters->addRow(label + " " + sAxis, newWidget);
 						break;
 					}
 					default:
@@ -494,8 +515,7 @@ void cCustomFormulaEditor::BuildUI(const QList<sParameterDesctiption> &listOfPar
 						auto *newWidget = new MyLineEdit(this);
 						newWidget->setObjectName(
 							QString("vect3_%1_%2").arg(listOfParameters[i].parameterName).arg(sAxis));
-						ui->formLayoutParameters->addRow(
-							listOfParameters[i].parameterName + " " + sAxis, newWidget);
+						ui->formLayoutParameters->addRow(label + " " + sAxis, newWidget);
 						break;
 					}
 				}
@@ -517,8 +537,7 @@ void cCustomFormulaEditor::BuildUI(const QList<sParameterDesctiption> &listOfPar
 				}
 				newWidget->setObjectName(
 					QString("vect4_%1_%2").arg(listOfParameters[i].parameterName).arg(sAxis));
-				ui->formLayoutParameters->addRow(
-					listOfParameters[i].parameterName + " " + sAxis, newWidget);
+				ui->formLayoutParameters->addRow(label + " " + sAxis, newWidget);
 			}
 		}
 		else if (varType == typeInt)
@@ -529,25 +548,26 @@ void cCustomFormulaEditor::BuildUI(const QList<sParameterDesctiption> &listOfPar
 			int max = parameter.Get<int>(parameterContainer::valueMax);
 			if (min == max)
 			{
-				min = 0;
+				// no range is defined for this parameter
+				min = -1000;
 				max = 1000;
 			}
 			newWidget->setMinimum(min);
 			newWidget->setMaximum(max);
-			ui->formLayoutParameters->addRow(listOfParameters[i].parameterName, newWidget);
+			ui->formLayoutParameters->addRow(label, newWidget);
 		}
 		else if (varType == typeBool)
 		{
 			MyCheckBox *newWidget = new MyCheckBox(this);
 			newWidget->setObjectName(QString("checkBox_%1").arg(listOfParameters[i].parameterName));
-			newWidget->setText(listOfParameters[i].parameterName);
+			newWidget->setText(label);
 			ui->formLayoutParameters->addRow(newWidget);
 		}
 		else
 		{
 			QWidget *newWidget = new MyLineEdit(this);
 			newWidget->setObjectName(QString("edit_%1").arg(listOfParameters[i].parameterName));
-			ui->formLayoutParameters->addRow(listOfParameters[i].parameterName, newWidget);
+			ui->formLayoutParameters->addRow(label, newWidget);
 		}
 		QFrame *line = new QFrame();
 		line->setFrameShape(QFrame::HLine);
@@ -569,7 +589,12 @@ void cCustomFormulaEditor::slotInsertParameter()
 		listOfParameters[i] = parameterWithType;
 	}
 	listOfParameters.sort(Qt::CaseInsensitive);
-	dialog->setComboBoxItems(listOfParameters);
+	// fields of sExtendedAuxCl
+	const QStringList listOfAuxFields = {"REAL4 aux->c", "REAL4 aux->const_c", "REAL4 aux->old_z",
+		"REAL aux->pos_neg", "REAL aux->r", "REAL aux->DE", "REAL aux->DE0", "REAL aux->dist",
+		"REAL aux->pseudoKleinianDE", "REAL aux->actualScale", "REAL aux->actualScaleA",
+		"REAL aux->color", "REAL aux->colorHybrid", "REAL aux->temp1000", "int aux->i"};
+	dialog->setComboBoxItems(listOfParameters + listOfAuxFields);
 
 	QComboBox *comboBox = dialog->findChild<QComboBox *>();
 	if (comboBox)
@@ -603,7 +628,11 @@ void cCustomFormulaEditor::slotInsertParameter()
 		QString selected = dialog->textValue();
 		QStringList split = selected.split(' ');
 
-		if (split.size() == 2)
+		if (split.size() == 2 && split[1].startsWith("aux->"))
+		{
+			ui->textEdit_formula_code->textCursor().insertText(split[1]);
+		}
+		else if (split.size() == 2)
 		{
 			QStringList sourceParameterNames = conversionTable.keys(split[1]);
 
@@ -678,11 +707,13 @@ void cCustomFormulaEditor::slotRebuildUI()
 	// create list of parameters used in the code
 	QStringList parametersInCode = CreateListOfParametersInCode();
 	QList<sParameterDesctiption> list = ConvertListOfParameters(parametersInCode);
-	if (parametersInCode != lastListOfParametersInTheCode)
+	const QMap<QString, QString> labels = CreateListOfLabels();
+	if (parametersInCode != lastListOfParametersInTheCode || labels != lastLabels)
 	{
 		BuildUI(list);
 	}
 	lastListOfParametersInTheCode = parametersInCode;
+	lastLabels = labels;
 }
 
 void cCustomFormulaEditor::slotCursorMoved()

@@ -142,6 +142,19 @@ private:
 
 	std::vector<sSequence> sequences;
 	QMap<int, sFractal> fractalsMap; //<objectId, fractal>
+
+	// distance estimation of the formula of an object
+	struct sFormulaDE
+	{
+		fractal::enumDEType type = fractal::analyticDEType;
+		fractal::enumDEFunctionType functionType = fractal::linearDEFunction;
+		fractal::enumDEAnalyticFunction analyticFunction = fractal::analyticFunctionLinear;
+	};
+	static sFormulaDE GetFormulaDE(
+		fractal::enumFractalFormula formula, std::shared_ptr<const cParameterContainer> fractalParams);
+	static fractal::enumDEAnalyticFunction GetAnalyticFunction(
+		fractal::enumDEFunctionType functionType);
+	QMap<int, sFormulaDE> formulaDEMap; //<objectId, distance estimation>
 };
 
 #endif /* MANDELBULBER2_SRC_HYBRID_FRACTAL_SEQUENCES_H_ */

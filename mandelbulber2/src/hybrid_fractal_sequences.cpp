@@ -206,6 +206,7 @@ void cHybridFractalSequences::PrepareData(std::shared_ptr<const cParameterContai
 
 		sFractal fractal(fractPar->at(objectId - 1));
 		fractalsMap.insert(objectId, fractal);
+		formulaDEMap.insert(objectId, GetFormulaDE(fractal.formula, fractPar->at(objectId - 1)));
 		// formula is now read from the per-fractal container in sFractal constructor
 	}
 }
@@ -276,11 +277,11 @@ void cHybridFractalSequences::CollectSequenceData(
 			seq.formulaMaxiter = node.formulaMaxiter;
 		}
 
-		fractal::enumDEFunctionType deFunctionType = fractalObject->getDeFunctionType();
+		fractal::enumDEFunctionType deFunctionType = formulaDEMap[objectId].functionType;
 		if (formula == fractal::custom && numberOfRealFormulas == 1)
 		{
-			// the DE function of a custom formula is only known when it is selected in the settings
-			// (issue #1193), with more formulas the selection doesn't tell which one it belongs to
+			// the function selected in the settings of the rendering engine has priority (issue #1193),
+			// with more formulas it doesn't tell which one it belongs to
 			const auto selectedDEFunction =
 				fractal::enumDEFunctionType(generalPar->Get<int>("delta_DE_function"));
 			if (selectedDEFunction != fractal::preferredDEFunction) deFunctionType = selectedDEFunction;
@@ -484,6 +485,22 @@ cHybridFractalSequences::sSequence cHybridFractalSequences::CreateSequence(sSequ
 	{
 		seq.DEType = fractal::analyticDEType;
 
+		// A formula which gets no turn has no influence on the distance estimation. The rest of the
+		// table is needed for the distance only in the iteration threshold mode.
+		const int usedLength = generalPar->Get<bool>("iteration_threshold_mode")
+														 ? seq.tableLength
+														 : qBound(1, seq.formulaMaxiter, seq.tableLength);
+		std::vector<bool> isUsed(numberOfFormulas, false);
+		bool anyUsed = false;
+		for (int i = 0; i < usedLength; i++)
+		{
+			const int f = seq.seqence[i];
+			if (f < 0 || fractalsMap[formulaIndices[f]].formula == fractal::none) continue;
+			isUsed[f] = true;
+			anyUsed = true;
+		}
+		if (!anyUsed) isUsed.assign(numberOfFormulas, true);
+
 		if (fractal::enumDEFunctionType(generalPar->Get<int>("delta_DE_function"))
 				== fractal::preferredDEFunction)
 		{
@@ -496,13 +513,15 @@ cHybridFractalSequences::sSequence cHybridFractalSequences::CreateSequence(sSequ
 
 			for (int f = 0; f < numberOfFormulas; f++)
 			{
+				if (!isUsed[f]) continue;
+
 				fractal::enumFractalFormula formula = fractalsMap[formulaIndices[f]].formula;
 				int index = GetIndexOnFractalList(formula);
 
 				// looking for the best DE function for DeltaDE mode
 
 				// count usage of DE functions
-				fractal::enumDEFunctionType DEFunction = newFractalList[index]->getDeFunctionType();
+				fractal::enumDEFunctionType DEFunction = formulaDEMap[formulaIndices[f]].functionType;
 				if (DEFunction != fractal::withoutDEFunction)
 				{
 					DEFunctionCount[DEFunction] += seq.fractData[f].formulaIterations;
@@ -516,7 +535,7 @@ cHybridFractalSequences::sSequence cHybridFractalSequences::CreateSequence(sSequ
 						optimizedDEType = DEFunction;
 					}
 
-					if (!forceAnalyticDE && newFractalList[index]->getDeType() == fractal::deltaDEType)
+					if (!forceAnalyticDE && formulaDEMap[formulaIndices[f]].type == fractal::deltaDEType)
 					{
 						seq.DEType = fractal::deltaDEType;
 						forceDeltaDE = true;
@@ -549,9 +568,9 @@ cHybridFractalSequences::sSequence cHybridFractalSequences::CreateSequence(sSequ
 			// if any fractal is delta DE type, then whole sequence is delta DE
 			for (int f = 0; f < numberOfFormulas; f++)
 			{
-				fractal::enumFractalFormula formula = fractalsMap[formulaIndices[f]].formula;
-				int index = GetIndexOnFractalList(formula);
-				if (newFractalList[index]->getDeType() == fractal::deltaDEType)
+				if (!isUsed[f]) continue;
+
+				if (formulaDEMap[formulaIndices[f]].type == fractal::deltaDEType)
 				{
 					seq.DEType = fractal::deltaDEType;
 					break;
@@ -564,11 +583,9 @@ cHybridFractalSequences::sSequence cHybridFractalSequences::CreateSequence(sSequ
 	}
 	else // not hybrid
 	{
-		fractal::enumFractalFormula formula = fractalsMap[formulaIndices[0]].formula;
-		int index = GetIndexOnFractalList(formula);
-		seq.DEType = newFractalList[index]->getDeType();
-		seq.DEFunctionType = newFractalList[index]->getDeFunctionType();
-		seq.DEAnalyticFunction = newFractalList[index]->getDeAnalyticFunction();
+		seq.DEType = formulaDEMap[formulaIndices[0]].type;
+		seq.DEFunctionType = formulaDEMap[formulaIndices[0]].functionType;
+		seq.DEAnalyticFunction = formulaDEMap[formulaIndices[0]].analyticFunction;
 
 		if (forceDeltaDE) seq.DEType = fractal::deltaDEType;
 		if (forceAnalyticDE) seq.DEType = fractal::analyticDEType;
@@ -578,28 +595,7 @@ cHybridFractalSequences::sSequence cHybridFractalSequences::CreateSequence(sSequ
 		{
 			seq.DEFunctionType = fractal::enumDEFunctionType(generalPar->Get<int>("delta_DE_function"));
 
-			switch (seq.DEFunctionType)
-			{
-				case fractal::logarithmicDEFunction:
-					seq.DEAnalyticFunction = fractal::analyticFunctionLogarithmic;
-					break;
-				case fractal::linearDEFunction:
-					seq.DEAnalyticFunction = fractal::analyticFunctionLinear;
-					break;
-				case fractal::pseudoKleinianDEFunction:
-					seq.DEAnalyticFunction = fractal::analyticFunctionPseudoKleinian;
-					break;
-				case fractal::josKleinianDEFunction:
-					seq.DEAnalyticFunction = fractal::analyticFunctionJosKleinian;
-					break;
-				case fractal::customDEFunction:
-					seq.DEAnalyticFunction = fractal::analyticFunctionCustomDE;
-					break;
-				case fractal::maxAxisDEFunction:
-					seq.DEAnalyticFunction = fractal::analyticFunctionMaxAxis;
-					break;
-				default: seq.DEAnalyticFunction = fractal::analyticFunctionLinear; break;
-			}
+			seq.DEAnalyticFunction = GetAnalyticFunction(seq.DEFunctionType);
 		}
 	}
 	//	for (int i = 0; i < std::min(50, seq.tableLength); i++)
@@ -607,6 +603,46 @@ cHybridFractalSequences::sSequence cHybridFractalSequences::CreateSequence(sSequ
 	//		qDebug() << "Sequence " << i << seq.seqence[i];
 	//	}
 	return seq;
+}
+
+fractal::enumDEAnalyticFunction cHybridFractalSequences::GetAnalyticFunction(
+	fractal::enumDEFunctionType functionType)
+{
+	switch (functionType)
+	{
+		case fractal::logarithmicDEFunction: return fractal::analyticFunctionLogarithmic;
+		case fractal::linearDEFunction: return fractal::analyticFunctionLinear;
+		case fractal::pseudoKleinianDEFunction: return fractal::analyticFunctionPseudoKleinian;
+		case fractal::josKleinianDEFunction: return fractal::analyticFunctionJosKleinian;
+		case fractal::customDEFunction: return fractal::analyticFunctionCustomDE;
+		case fractal::maxAxisDEFunction: return fractal::analyticFunctionMaxAxis;
+		default: return fractal::analyticFunctionLinear;
+	}
+}
+
+cHybridFractalSequences::sFormulaDE cHybridFractalSequences::GetFormulaDE(
+	fractal::enumFractalFormula formula, std::shared_ptr<const cParameterContainer> fractalParams)
+{
+	const cAbstractFractal *fractalObject = newFractalList[GetIndexOnFractalListStatic(formula)];
+	sFormulaDE formulaDE;
+	formulaDE.type = fractalObject->getDeType();
+	formulaDE.functionType = fractalObject->getDeFunctionType();
+	formulaDE.analyticFunction = fractalObject->getDeAnalyticFunction();
+
+	// the program can't know which distance estimation fits a custom formula, so it is chosen in
+	// the editor of the formula, separately for every object
+	if (formula == fractal::custom)
+	{
+		formulaDE.type = fractal::enumDEType(fractalParams->Get<int>("custom_formula_DE_type"));
+		const fractal::enumDEFunctionType functionType =
+			fractal::enumDEFunctionType(fractalParams->Get<int>("custom_formula_DE_function"));
+		if (functionType != fractal::preferredDEFunction)
+		{
+			formulaDE.functionType = functionType;
+			formulaDE.analyticFunction = GetAnalyticFunction(functionType);
+		}
+	}
+	return formulaDE;
 }
 
 int cHybridFractalSequences::GetIndexOnFractalList(fractal::enumFractalFormula formula)

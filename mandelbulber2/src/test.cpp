@@ -507,6 +507,78 @@ void Test::netRenderFileNameTraversal() const
 	QVERIFY(!receiver.IsReceiving());
 }
 
+void Test::customFormulaDistanceEstimation() const
+{
+	// hybrid with a formula which is never used, see test_unused_formula.cpp
+	void TestUnusedFormula();
+	TestUnusedFormula();
+	if (QTest::currentTestFailed()) return;
+
+#ifndef USE_OPENCL
+	QSKIP("Custom formulas need OpenCL.");
+#endif
+	// every custom formula has its own distance estimation (issue #794)
+	std::shared_ptr<cParameterContainer> par(new cParameterContainer());
+	par->SetContainerName("main");
+	InitParams(par);
+	std::shared_ptr<cFractalContainer> parFractal(new cFractalContainer());
+	const int numberOfObjects = 3;
+	parFractal->ensureCapacity(numberOfObjects);
+	for (int i = 0; i < numberOfObjects; i++)
+	{
+		parFractal->at(i)->SetContainerName(QString("fractal") + QString::number(i));
+		InitFractalParams(parFractal->at(i));
+		parFractal->at(i)->Set("formula", int(i == 2 ? fractal::mandelbulb : fractal::custom));
+		InitNodeParams(i + 1, par);
+		par->Set(QString("node_%1_definition").arg(i + 1, 4, 10, QChar('0')),
+			QString("fractal %1,%1,%2,0,%1,%1").arg(i + 1).arg(int(enumNodeType::fractal)));
+	}
+	parFractal->at(1)->Set("custom_formula_DE_type", int(fractal::deltaDEType));
+	parFractal->at(1)->Set("custom_formula_DE_function", int(fractal::logarithmicDEFunction));
+	// not a custom formula, so it is ignored
+	parFractal->at(2)->Set("custom_formula_DE_type", int(fractal::deltaDEType));
+	parFractal->at(2)->Set("custom_formula_DE_function", int(fractal::maxAxisDEFunction));
+
+	auto createSequences = [&](cHybridFractalSequences *sequences)
+	{
+		cObjectsTree tree;
+		tree.CreateNodeDataFromParameters(par);
+		std::vector<cObjectsTree::sNodeDataForRendering> nodes = tree.GetNodeDataListForRendering();
+		sequences->CreateSequences(par, parFractal, nodes);
+	};
+
+	cHybridFractalSequences sequences;
+	createSequences(&sequences);
+	QCOMPARE(sequences.GetNumberOfSequences(), numberOfObjects);
+	QCOMPARE(int(sequences.GetSequence(0)->DEType), int(fractal::analyticDEType));
+	QCOMPARE(int(sequences.GetSequence(0)->DEFunctionType), int(fractal::linearDEFunction));
+	QCOMPARE(int(sequences.GetSequence(1)->DEType), int(fractal::deltaDEType));
+	QCOMPARE(int(sequences.GetSequence(1)->DEFunctionType), int(fractal::logarithmicDEFunction));
+	QCOMPARE(
+		int(sequences.GetSequence(1)->DEAnalyticFunction), int(fractal::analyticFunctionLogarithmic));
+	QCOMPARE(int(sequences.GetSequence(2)->DEType), int(fractal::analyticDEType));
+	QCOMPARE(int(sequences.GetSequence(2)->DEFunctionType), int(fractal::logarithmicDEFunction));
+
+	// the common settings of the rendering engine still have priority
+	par->Set("delta_DE_method", int(fractal::forceAnalyticDE));
+	par->Set("delta_DE_function", int(fractal::linearDEFunction));
+	cHybridFractalSequences commonSequences;
+	createSequences(&commonSequences);
+	QCOMPARE(int(commonSequences.GetSequence(1)->DEType), int(fractal::analyticDEType));
+	QCOMPARE(int(commonSequences.GetSequence(1)->DEFunctionType), int(fractal::linearDEFunction));
+
+	// numbers from a damaged settings file stay in the range of the known values
+	for (int wrong : {-1, 99})
+	{
+		parFractal->at(1)->Set("custom_formula_DE_type", wrong);
+		parFractal->at(1)->Set("custom_formula_DE_function", wrong);
+		const int type = parFractal->at(1)->Get<int>("custom_formula_DE_type");
+		const int function = parFractal->at(1)->Get<int>("custom_formula_DE_function");
+		QVERIFY(type == fractal::analyticDEType || type == fractal::deltaDEType);
+		QVERIFY(function >= fractal::preferredDEFunction && function <= fractal::numberOfDEFunctions);
+	}
+}
+
 void Test::testFlightWrapper() const
 {
 	if (IsBenchmarking())

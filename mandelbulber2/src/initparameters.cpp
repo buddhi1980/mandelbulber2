@@ -1345,6 +1345,10 @@ void InitFractalParams(std::shared_ptr<cParameterContainer> par)
 		"\treturn z;\n"
 		"}\n";
 	par->addParam("formula_code", emptyCode, morphNone, paramStandard);
+	par->addParam("custom_formula_DE_type", int(fractal::analyticDEType),
+		int(fractal::analyticDEType), int(fractal::deltaDEType), morphNone, paramStandard);
+	par->addParam("custom_formula_DE_function", int(fractal::preferredDEFunction), 0,
+		int(fractal::numberOfDEFunctions), morphNone, paramStandard);
 
 	WriteLog("Fractal parameters initialization finished", 3);
 }

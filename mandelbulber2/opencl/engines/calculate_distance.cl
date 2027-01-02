@@ -121,7 +121,8 @@ formulaOut CalculateDistanceSimple(__constant sClInConstants *consts, float3 poi
 	__global sHybridSequenceCl *seq = &renderData->hybridSequences[seqIdx];
 
 #ifdef ANALYTIC_DE
-#ifdef BOOLEAN_OPERATORS
+#ifdef DELTA_DE
+	// the objects of the scene use both methods
 	if (seq->DEType == analyticDEType)
 #endif
 	{
@@ -175,10 +176,8 @@ formulaOut CalculateDistanceSimple(__constant sClInConstants *consts, float3 poi
 #endif // ANALYTIC_DE
 
 #ifdef DELTA_DE
-#if defined(BOOLEAN_OPERATORS) && defined(ANALYTIC_DE)
-	else if (seq->DEType == deltaDEType)
-#elif defined(BOOLEAN_OPERATORS)
-	if (seq->DEType == deltaDEType)
+#ifdef ANALYTIC_DE
+	else
 #endif
 	{
 
@@ -237,24 +236,60 @@ formulaOut CalculateDistanceSimple(__constant sClInConstants *consts, float3 poi
 		}
 		else
 		{
+			// every object can use another function, only the used ones are compiled
+			switch (seq->DEFunctionType)
+			{
 #ifdef DELTA_LINEAR_DE
-			out.distance = 0.5f * r / d;
-#elif DELTA_LOG_DE
-			out.distance = 0.5f * r * native_log(r) / d;
-#elif DELTA_PSEUDO_KLEINIAN_DE
-			float rxy = native_sqrt(out.z.x * out.z.x + out.z.y * out.z.y);
-			out.distance = max(rxy - 0.92784f, fabs(rxy * out.z.z) / r) / d;
-#elif DELTA_JOS_KLEINIAN_DE
-			float4 z = out.z;
-			float rxy = native_sqrt(z.x * z.x + z.z * z.z);
-			out.distance = (fabs(rxy * z.y) / r) / d;
-			out.maxiter = false;
-#elif DELTA_MAXAXIS_DE
-			float4 absZ = fabs(zFromIters);
-			float maxZ = max(max(absZ.x, absZ.y), absZ.z);
-			float maxDr = max(max(fabs(dr.x), fabs(dr.y)), fabs(dr.z));
-			out.distance = 0.5f * maxZ / maxDr;
+				case linearDEFunction:
+				{
+					out.distance = 0.5f * r / d;
+					break;
+				}
 #endif
+#ifdef DELTA_LOG_DE
+				case logarithmicDEFunction:
+				{
+					out.distance = 0.5f * r * native_log(r) / d;
+					break;
+				}
+#endif
+#ifdef DELTA_PSEUDO_KLEINIAN_DE
+				case pseudoKleinianDEFunction:
+				{
+					float rxy = native_sqrt(out.z.x * out.z.x + out.z.y * out.z.y);
+					out.distance = max(rxy - 0.92784f, fabs(rxy * out.z.z) / r) / d;
+					break;
+				}
+#endif
+#ifdef DELTA_JOS_KLEINIAN_DE
+				case josKleinianDEFunction:
+				{
+					float4 z = out.z;
+					float rxy = native_sqrt(z.x * z.x + z.z * z.z);
+					out.distance = (fabs(rxy * z.y) / r) / d;
+					out.maxiter = false;
+					break;
+				}
+#endif
+#ifdef DELTA_DIFS_DE
+				case customDEFunction:
+				{
+					out.distance = r; // the same as on the CPU
+					break;
+				}
+#endif
+#ifdef DELTA_MAXAXIS_DE
+				case maxAxisDEFunction:
+				{
+					float4 absZ = fabs(zFromIters);
+					float maxZ = max(max(absZ.x, absZ.y), absZ.z);
+					float maxDr = max(max(fabs(dr.x), fabs(dr.y)), fabs(dr.z));
+					out.distance = 0.5f * maxZ / maxDr;
+					break;
+				}
+#endif
+				default: break;
+			}
 		}
 
 		// don't use maxiter when limits are disabled and iterThresh mode is not used
