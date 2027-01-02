@@ -51,10 +51,12 @@
 #include "cimage.hpp"
 #include "common_math.h"
 #include "files.h"
+#include "flight_keyframe_values.hpp"
 #include "global_data.hpp"
 #include "headless.h"
 #include "initparameters.hpp"
 #include "interface.hpp"
+#include "keyframes.hpp"
 #include "netrender.hpp"
 #include "opencl_engine_render_fractal.h"
 #include "opencl_global.h"
@@ -255,10 +257,20 @@ bool cFlightAnimation::slotRenderFlight()
 
 void cFlightAnimation::RecordFlight(bool continueRecording)
 {
-	mainInterface->DisablePeriodicRefresh();
-
 	// get latest values of all parameters
 	mainInterface->SynchronizeInterface(params, fractalParams, qInterface::read);
+
+	const bool followKeyframes = params->Get<bool>("flight_follow_keyframes");
+	const cFlightKeyframeValues keyframeValues(gKeyframes, frames);
+	if (followKeyframes && !keyframeValues.IsAnimationAvailable())
+	{
+		cErrorMessage::showMessage(
+			QObject::tr("At least two keyframes are needed to follow the keyframe animation."),
+			cErrorMessage::errorMessage, mainInterface->mainWindow->GetCentralWidget());
+		return;
+	}
+
+	mainInterface->DisablePeriodicRefresh();
 	gUndo->Store(params, fractalParams, frames, nullptr);
 
 	if (!continueRecording)
@@ -336,6 +348,8 @@ void cFlightAnimation::RecordFlight(bool continueRecording)
 			}
 		}
 
+		if (followKeyframes) keyframeValues.AddParametersToFlight(params, fractalParams);
+
 		PrepareTable();
 	}
 
@@ -404,6 +418,8 @@ void cFlightAnimation::RecordFlight(bool continueRecording)
 
 	mainInterface->progressBarAnimation->show();
 
+	if (followKeyframes) keyframeValues.Prepare(params);
+
 	while (!mainInterface->stopRequest)
 	{
 		emit updateProgressAndStatus(QObject::tr("Recording flight animation"),
@@ -435,6 +451,10 @@ void cFlightAnimation::RecordFlight(bool continueRecording)
 
 			if (mainInterface->stopRequest) break;
 		}
+
+		// the fractal changes before the camera moves, because the speed depends on the distance
+		if (followKeyframes)
+			keyframeValues.SetValuesForFrame(frames->GetNumberOfFrames(), params, fractalParams);
 
 		const double distanceToSurface =
 			gMainInterface->GetDistanceForPoint(cameraPosition, params, fractalParams);
@@ -507,6 +527,7 @@ void cFlightAnimation::RecordFlight(bool continueRecording)
 
 		SynchronizeInterfaceWindow(
 			mainInterface->mainWindow->GetWidgetDockNavigation(), params, qInterface::write);
+		if (followKeyframes) renderJob->UpdateParameters(params, fractalParams);
 		renderJob->ChangeCameraTargetPosition(cameraTarget);
 
 		// add new frame to container
@@ -561,6 +582,10 @@ void cFlightAnimation::RecordFlight(bool continueRecording)
 			->itemData(mainInterface->mainWindow->GetComboBoxMouseClickFunction()->currentIndex())
 			.toList();
 	gMainInterface->renderedImage->setClickMode(item);
+
+	// the edit fields show the values of the last recorded frame
+	if (followKeyframes)
+		mainInterface->SynchronizeInterface(params, fractalParams, qInterface::write);
 
 	image->SetFastPreview(false);
 

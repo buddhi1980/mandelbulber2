@@ -36,6 +36,7 @@ Flight parameters (from [`initparameters.cpp`](../../mandelbulber2/src/initparam
 | `flight_roll_speed` | 10.0 | roll rate (÷100 in code) |
 | `flight_add_speeds` | true | also record the velocity vectors as animated params |
 | `flight_start_paused` | false | **paramApp**: start `RecordFlight` already paused at frame 0 (space bar starts it) |
+| `flight_follow_keyframes` | false | **paramApp**: play the keyframe animation while recording (see below) |
 | `flight_movement_speed_vector` | (0,0,0) | camera velocity, persisted for continue-recording |
 | `flight_rotation_speed_vector` | (0,0,0) | angular velocity, persisted |
 | `flight_sec_per_frame` | 1.0 | max render time per recorded preview frame |
@@ -87,6 +88,17 @@ frames->AddFrame(params, fractalParams, 0);   // 0 subframes: flights are flat f
 and renders a fast-preview frame (`config.SetMaxRenderTime(flight_sec_per_frame)`,
 `renderJob->Init(cRenderJob::flightAnimRecord, ...)`) that is saved with
 `GetFlightFilename(index)` and, optionally, captured as a table thumbnail.
+
+### Recording through a changing fractal
+
+With `flight_follow_keyframes` on, `cFlightKeyframeValues`
+([`flight_keyframe_values.cpp`](../../mandelbulber2/src/flight_keyframe_values.cpp)) adds the tracks
+of the keyframe animation to the flight, except the camera, which is steered by hand. Before each
+step of the camera it sets their interpolated values (including the animation by sound of the
+keyframes) for the number of the frame which is recorded next. After the last frame of the keyframe
+animation the values stay, and a looped animation starts again. The values are stored in the flight
+frames, so rendering the flight doesn't need the keyframes. Continued recordings change only tracks
+which are already in the flight.
 
 ## Rendering a flight
 

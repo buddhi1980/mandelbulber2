@@ -494,6 +494,22 @@
                      </property>
                     </widget>
                    </item>
+                   <item row="13" column="0" colspan="3">
+                    <widget class="MyCheckBox" name="checkBox_flight_follow_keyframes">
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
+                       <horstretch>0</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
+                     </property>
+                     <property name="toolTip">
+                      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The keyframe animation runs while the flight is recorded, one frame of it for each recorded frame, so you can fly through a changing fractal. The camera of the keyframes is ignored. The animated parameters are added to the flight animation.&lt;/p&gt;&lt;p&gt;When a recording is continued, only parameters which are already in the flight animation change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                     </property>
+                     <property name="text">
+                      <string>Animate parameters from keyframes while recording</string>
+                     </property>
+                    </widget>
+                   </item>
                    <item row="7" column="1" colspan="2">
                     <widget class="MyComboBox" name="comboBox_flight_animation_image_type">
                      <property name="sizePolicy">
@@ -1866,6 +1882,7 @@
   <tabstop>checkBox_flight_show_thumbnails</tabstop>
   <tabstop>checkBox_flight_add_speeds</tabstop>
   <tabstop>checkBox_flight_start_paused</tabstop>
+  <tabstop>checkBox_flight_follow_keyframes</tabstop>
   <tabstop>pushButton_render_keyframe_animation</tabstop>
   <tabstop>pushButton_check_for_collisions</tabstop>
   <tabstop>pushButton_refresh_keyframe_table</tabstop>
