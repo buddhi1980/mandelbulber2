@@ -34,6 +34,8 @@
 
 #include "opencl_engine_render_dof.h"
 
+#include <vector>
+
 #include "cimage.hpp"
 #include "common_math.h"
 #include "dof.hpp"
@@ -82,6 +84,21 @@ bool cOpenClEngineRenderDOF::RenderDOF(const sParamRender *paramRender,
 {
 	int numberOfPasses = paramRender->DOFNumberOfPasses;
 
+	// copy of the image, needed to start again on the CPU when one of the phases fails
+	const quint64 numberOfPixels = quint64(screenRegion.height) * quint64(screenRegion.width);
+	std::vector<sRGBFloat> originalImage;
+	std::vector<unsigned short> originalAlpha;
+	originalImage.reserve(numberOfPixels);
+	originalAlpha.reserve(numberOfPixels);
+	for (int y = screenRegion.y1; y < screenRegion.y2; y++)
+	{
+		for (int x = screenRegion.x1; x < screenRegion.x2; x++)
+		{
+			originalImage.push_back(image->GetPixelPostImage(x, y));
+			originalAlpha.push_back(image->GetPixelAlpha(x, y));
+		}
+	}
+
 	emit updateProgressAndStatus(QObject::tr("OpenCL DOF"), QObject::tr("Initializing Phase 1"), 0.0);
 
 	cProgressText progressText;
@@ -90,16 +107,15 @@ bool cOpenClEngineRenderDOF::RenderDOF(const sParamRender *paramRender,
 	dofEnginePhase1->Lock();
 	dofEnginePhase1->SetParameters(paramRender, screenRegion);
 	bool result = false;
-	if (dofEnginePhase1->LoadSourcesAndCompile(params))
+	if (dofEnginePhase1->LoadSourcesAndCompile(params)
+			&& dofEnginePhase1->CreateKernel4Program(params))
 	{
-		dofEnginePhase1->CreateKernel4Program(params);
 		quint64 neededMem = dofEnginePhase1->CalcNeededMemory();
 		WriteLogDouble("OpenCl render DOF Phase 1 - needed mem:", neededMem / 1048576.0, 2);
 		if (neededMem / 1048576 < size_t(params->Get<int>("opencl_memory_limit")))
 		{
-			dofEnginePhase1->PreAllocateBuffers(params);
-			dofEnginePhase1->CreateCommandQueue();
-			result = dofEnginePhase1->Render(image, stopRequest);
+			result = dofEnginePhase1->PreAllocateBuffers(params) && dofEnginePhase1->CreateCommandQueue()
+							 && dofEnginePhase1->Render(image, stopRequest);
 		}
 		else
 		{
@@ -110,8 +126,19 @@ bool cOpenClEngineRenderDOF::RenderDOF(const sParamRender *paramRender,
 	dofEnginePhase1->ReleaseMemory();
 	dofEnginePhase1->Unlock();
 
-	if (!result)
+	const auto renderWithoutOpenCl = [&]()
 	{
+		quint64 index = 0;
+		for (int y = screenRegion.y1; y < screenRegion.y2; y++)
+		{
+			for (int x = screenRegion.x1; x < screenRegion.x2; x++)
+			{
+				image->PutPixelPostImage(x, y, originalImage[index]);
+				image->PutPixelAlpha(x, y, originalAlpha[index]);
+				index++;
+			}
+		}
+
 		cPostRenderingDOF dof(image);
 		connect(&dof, SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)), this,
 			SIGNAL(updateProgressAndStatus(const QString &, const QString &, double)));
@@ -135,13 +162,16 @@ bool cOpenClEngineRenderDOF::RenderDOF(const sParamRender *paramRender,
 			WriteLog("image->GetImageWidget()->update()", 2);
 			emit updateImage();
 		}
-		result = true;
-		return result;
+	};
+
+	if (!result)
+	{
+		renderWithoutOpenCl();
+		return true;
 	}
 
 	emit updateProgressAndStatus(QObject::tr("OpenCL DOF"), QObject::tr("Sorting Z-Buffer"), 0.0);
 
-	quint64 numberOfPixels = quint64(screenRegion.height) * quint64(screenRegion.width);
 	std::vector<cPostRenderingDOF::sSortZ<float>> tempSort(numberOfPixels);
 
 	{
@@ -239,16 +269,17 @@ bool cOpenClEngineRenderDOF::RenderDOF(const sParamRender *paramRender,
 			connect(dofEnginePhase2.get(), SIGNAL(updateImage()), this, SIGNAL(updateImage()));
 			dofEnginePhase2->Lock();
 			dofEnginePhase2->SetParameters(paramRender, screenRegion);
-			if (dofEnginePhase2->LoadSourcesAndCompile(params))
+			result = false;
+			if (dofEnginePhase2->LoadSourcesAndCompile(params)
+					&& dofEnginePhase2->CreateKernel4Program(params))
 			{
-				dofEnginePhase2->CreateKernel4Program(params);
 				qint64 neededMem = dofEnginePhase2->CalcNeededMemory();
 				WriteLogDouble("OpenCl render DOF Phase 2 - needed mem:", neededMem / 1048576.0, 2);
 				if (neededMem / 1048576 < params->Get<int>("opencl_memory_limit"))
 				{
-					dofEnginePhase2->PreAllocateBuffers(params);
-					dofEnginePhase2->CreateCommandQueue();
-					result = dofEnginePhase2->Render(image, tempSort.data(), stopRequest);
+					result = dofEnginePhase2->PreAllocateBuffers(params)
+									 && dofEnginePhase2->CreateCommandQueue()
+									 && dofEnginePhase2->Render(image, tempSort.data(), stopRequest);
 				}
 				else
 				{
@@ -257,6 +288,12 @@ bool cOpenClEngineRenderDOF::RenderDOF(const sParamRender *paramRender,
 			}
 			dofEnginePhase2->ReleaseMemory();
 			dofEnginePhase2->Unlock();
+
+			if (!result && !*stopRequest)
+			{
+				renderWithoutOpenCl();
+				return true;
+			}
 		}
 	} // next pass
 
