@@ -2329,8 +2329,10 @@ bool cOpenClEngineRenderFractal::RenderMulti(
 			pixelMask.clear();
 		}
 
+		// only the full engine renders a selected sequence of pixels
 		bool pixelLevelOptimization =
-			constantInBuffer->params.monteCarloPixelLevelOptimization || useAntiAliasing;
+			renderEngineMode == clRenderEngineTypeFull
+			&& (constantInBuffer->params.monteCarloPixelLevelOptimization || useAntiAliasing);
 
 		// chebykoh 1m:31s
 		// josles 47s
