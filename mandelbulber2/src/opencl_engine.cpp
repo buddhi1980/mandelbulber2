@@ -106,6 +106,12 @@ bool cOpenClEngine::Build(const QByteArray &programString, QString *errorText, b
 		}
 		QByteArray hashProgram = hashCryptProgram.result();
 
+#ifdef __APPLE__
+		// the native functions of Apple GPUs do not return usable results for large angles, and the
+		// precise ones are not slower
+		definesCollector += " -Dnative_sin=sin -Dnative_cos=cos";
+#endif
+
 		// calculating hash code of build parameters
 		QCryptographicHash hashCryptBuildParams(QCryptographicHash::Md4);
 		hashCryptBuildParams.addData(definesCollector.toLocal8Bit());

@@ -89,7 +89,8 @@ REAL4 MandelbulbIteration(REAL4 z, __global sFractalCl *fractal, sExtendedAuxCl 
 
 Naming rule: `<CamelCase internalName>Iteration`. `REAL4/REAL` become `float4/float` or
 `double`/`double4` depending on the `opencl_precision` setting; `native_log`/`native_cos`
-are the fast transcendentals. The host (`src/opencl_engine_render_fractal.cpp`) merges the
+are the fast transcendentals. On macOS `cOpenClEngine::Build()` maps `native_sin`/`native_cos`
+to `sin`/`cos`, because the native ones of Apple GPUs fail for large angles. The host (`src/opencl_engine_render_fractal.cpp`) merges the
 `.cl` of every *used* formula and generates a `switch (globalSequence)` at the
 `// PLACEHOLDER_FOR_FORMULA_ITER` marker of `opencl/engines/compute_fractal.cl`. Because
 `compute_fractal.cl` hard-codes some formula numbers (e.g. `64 = aboxMod1`, `73 =
