@@ -56,6 +56,10 @@ public:
 	bool IsBenchmarking() const { return testMode == enumTestMode::benchmarkTestMode; }
 
 private:
+private slots:
+	void audioSpectrumMaximum() const;
+
+private:
 	static QString testFolder();
 	enumTestMode testMode;
 private slots:
