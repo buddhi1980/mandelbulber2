@@ -39,6 +39,9 @@
 
 #include <cstdio>
 #include <ctime>
+#include <string>
+
+#include <QString>
 
 #ifdef _MSC_VER
 #include <share.h>
@@ -53,6 +56,23 @@ inline FILE *OpenFile(const char *fileName, const char *mode)
 	return _fsopen(fileName, mode, _SH_DENYNO);
 #else
 	return fopen(fileName, mode);
+#endif
+}
+
+// opens a file with any Unicode name; on Windows the names given to fopen() are limited to the
+// characters of the local code page
+inline FILE *OpenFile(const QString &fileName, const char *mode)
+{
+#ifdef _WIN32
+	const std::wstring wideName = fileName.toStdWString();
+	const std::wstring wideMode = QString(mode).toStdWString();
+#ifdef _MSC_VER
+	return _wfsopen(wideName.c_str(), wideMode.c_str(), _SH_DENYNO);
+#else
+	return _wfopen(wideName.c_str(), wideMode.c_str());
+#endif
+#else
+	return OpenFile(fileName.toLocal8Bit().constData(), mode);
 #endif
 }
 

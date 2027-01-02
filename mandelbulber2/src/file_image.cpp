@@ -1509,7 +1509,7 @@ void ImageFileSavePNG::SavePNG(QString filenameInput, std::shared_ptr<cImage> so
 	uint64_t height = sourceImage->GetHeight();
 
 	/* create file */
-	FILE *fp = OpenFile(filenameInput.toLocal8Bit().constData(), "wb");
+	FILE *fp = OpenFile(filenameInput, "wb");
 	png_structp png_ptr = nullptr;
 	png_info *info_ptr = nullptr;
 
@@ -1849,7 +1849,7 @@ void ImageFileSavePNG::SavePNG(QString filenameInput, std::shared_ptr<cImage> so
 void ImageFileSavePNG::SavePNG16(QString filename, int width, int height, sRGB16 *image16)
 {
 	/* create file */
-	FILE *fp = OpenFile(filename.toLocal8Bit().constData(), "wb");
+	FILE *fp = OpenFile(filename, "wb");
 	png_structp png_ptr = nullptr;
 	png_info *info_ptr = nullptr;
 
@@ -2601,7 +2601,11 @@ bool ImageFileSaveTIFF::SaveTIFF(QString filenameInput, std::shared_ptr<cImage> 
 	uint64_t width = sourceImage->GetWidth();
 	uint64_t height = sourceImage->GetHeight();
 
+#ifdef _WIN32
+	TIFF *tiff = TIFFOpenW(filenameInput.toStdWString().c_str(), "w");
+#else
 	TIFF *tiff = TIFFOpen(filenameInput.toLocal8Bit().constData(), "w");
+#endif
 	if (!tiff)
 	{
 		qCritical() << "SaveTiff() cannot open file";

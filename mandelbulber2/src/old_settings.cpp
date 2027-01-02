@@ -132,7 +132,7 @@ bool cOldSettings::LoadSettings2(const QString &filename)
 	char str2[2000];
 
 	FILE *fileSettings;
-	fileSettings = OpenFile(filename.toLocal8Bit(), "r");
+	fileSettings = OpenFile(filename, "r");
 
 	// lineCounter tracks progress only; currently not read anywhere
 	[[maybe_unused]] int lineCounter = 0;

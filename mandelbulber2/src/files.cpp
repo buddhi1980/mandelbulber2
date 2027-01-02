@@ -151,7 +151,7 @@ int fcopy(const QString &source, const QString &dest)
 
 	std::vector<char> buffer;
 
-	FILE *pFile = OpenFile(source.toLocal8Bit().constData(), "rb");
+	FILE *pFile = OpenFile(source, "rb");
 	if (pFile == nullptr)
 	{
 		qCritical() << "Can't open source file for copying: " << source;
@@ -189,7 +189,7 @@ int fcopy(const QString &source, const QString &dest)
 
 	// ----- file writing
 
-	pFile = OpenFile(dest.toLocal8Bit().constData(), "wb");
+	pFile = OpenFile(dest, "wb");
 	if (pFile == nullptr)
 	{
 		qCritical() << "Can't open destination file for copying: " << dest;
@@ -336,7 +336,7 @@ std::vector<sRGBA16> LoadPNG(QString filename, int &outWidth, int &outHeight)
 	png_infop info_ptr;
 	unsigned int sig_read = 8;
 	int color_type, interlace_type;
-	FILE *fp = OpenFile(filename.toLocal8Bit().constData(), "rb");
+	FILE *fp = OpenFile(filename, "rb");
 	if (fp == nullptr) return std::vector<sRGBA16>();
 
 	png_ptr = png_create_read_struct(PNG_LIBPNG_VER_STRING, nullptr, nullptr, nullptr);
