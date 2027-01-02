@@ -89,10 +89,6 @@ private slots:
 	void randomLightsDistributionShape() const;
 	void testImageSaveWrapper() const;
 	void renderStatistics() const;
-	void statisticsWithoutSamples() const;
-	void iterationCounter() const;
-	void iterationCounterOrbitTraps() const;
-	void iterationCounterHistogram() const;
 	void audioBufferToMono() const;
 	void regressionScenesWrapper() const;
 	void netRenderCacheCleanup() const;

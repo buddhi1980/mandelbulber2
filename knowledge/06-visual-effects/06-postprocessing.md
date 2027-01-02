@@ -115,7 +115,10 @@ is used by the nebula auto-brightness buttons, not by the tonemap itself.
 `histogramStepCount` (DE steps per pixel); the OpenCL engine samples them per tile and
 merges with `AddWeighted` (histogram.hpp L60-75 comment). On the CPU every `cRenderWorker`
 counts into its own `workerStatistics` and adds them to `sRenderData::statistics` under a mutex
-after each line; read them with `GetStatisticsSnapshot()` while a render is running. `qt/my_histogram_label.*` is a
+after each line; read them with `GetStatisticsSnapshot()` while a render is running. The CPU
+counts like the OpenCL engine (`sRaymarchStatsCl` in `ray_recursion.cl`): the total number of
+iterations covers the steps of all ray-marchings, without normals, shadows, AO and volumetric
+effects. The histograms take one sample for each primary ray which hits a surface. `qt/my_histogram_label.*` is a
 promoted `QLabel` painting the bars (`SetBarColor`, max-value marker) in the Statistics
 dock (`qt/dock_statistics.cpp` L66-68, widgets `label_histogram_de`,
 `label_histogram_iter`). They are **diagnostics for render cost**, not image-luma levels

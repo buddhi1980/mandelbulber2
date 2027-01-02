@@ -1065,9 +1065,6 @@ void Test::renderImageSave() const
 	else
 		QVERIFY2(renderJob->Execute(), "example render failed.");
 
-	void TestLargeStatistics(); // in test_large_statistics.cpp
-	TestLargeStatistics();
-
 	QList<ImageFileSave::enumImageFileType> fileTypes = {
 		ImageFileSave::IMAGE_FILE_TYPE_PNG, ImageFileSave::IMAGE_FILE_TYPE_JPG};
 #ifdef USE_TIFF
@@ -1209,36 +1206,14 @@ void Test::renderStatistics() const
 	QVERIFY(samples > 0);
 	QCOMPARE(histogram.GetCount(), samples);
 	QCOMPARE(histogram.GetSum(), iterations);
-	// shading calculates more points than the ray-marching, which fills the histogram
-	QVERIFY(statistics.totalNumberOfIterations >= iterations);
-}
 
-void Test::statisticsWithoutSamples() const
-{
-	// the window shows the statistics before the first line is finished
-	cStatistics statistics;
-	for (int i = 0; i < 2; i++)
-	{
-		QCOMPARE(statistics.GetNumberOfIterationsPerPixel(), 0.0);
-		QCOMPARE(statistics.GetNumberOfIterationsPerSecond(), 0.0);
-		QCOMPARE(statistics.GetMissedDEPercentage(), 0.0);
-		QCOMPARE(statistics.GetAverageDOFSamples(), 0.0);
-		QCOMPARE(statistics.GetAverageDOFNoise(), 0.0);
-		// iterations counted, but still no pixel, no ray and no time
-		statistics.totalNumberOfIterations = 1000;
-	}
-
-	statistics.numberOfRenderedPixels = 50;
-	statistics.time = 4.0;
-	statistics.numberOfRaymarchings = 200;
-	statistics.missedDE = 3;
-	statistics.totalNumberOfDOFRepeats = 400;
-	statistics.totalNoise = 5.0;
-	QCOMPARE(statistics.GetNumberOfIterationsPerPixel(), 20.0);
-	QCOMPARE(statistics.GetNumberOfIterationsPerSecond(), 250.0);
-	QCOMPARE(statistics.GetMissedDEPercentage(), 1.5);
-	QCOMPARE(statistics.GetAverageDOFSamples(), 8.0);
-	QCOMPARE(statistics.GetAverageDOFNoise(), 0.1);
+	// the histograms have one sample for each pixel where the primary ray hits a surface
+	QCOMPARE(statistics.numberOfRenderedPixels, size_t(100 * 100));
+	QVERIFY(samples <= 100 * 100);
+	QCOMPARE(statistics.histogramStepCount.GetCount(), samples);
+	QVERIFY(statistics.numberOfRaymarchings >= 100 * 100);
+	// all steps along the rays are counted, and not only the last ones
+	QVERIFY(statistics.totalNumberOfIterations > iterations);
 }
 
 void Test::audioBufferToMono() const

@@ -661,7 +661,6 @@ sRGBAFloat cRenderWorker::VolumetricShader(
 					sFractalIn fractIn(point, params->minN, -1, 1, fakeLightLoop, &params->common, -1, false);
 					sFractalOut fractOut;
 					Compute<fractal::calcModeOrbitTrap>(seq, fractIn, &fractOut);
-					workerStatistics.totalNumberOfIterations += fractOut.calculatedIters;
 					float r = fractOut.orbitTrapR;
 					r = sqrtf(1.0f / (r + 1.0e-20f));
 					accumulatedFakeLight += 1.0f

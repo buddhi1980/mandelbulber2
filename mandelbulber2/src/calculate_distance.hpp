@@ -96,9 +96,6 @@ struct sDistanceOut
 	CVector3 transformedPoint;
 	bool hasTransformedPoint = false;
 	double detailLevelMultiplier = 1.0;
-	// really calculated iterations at this point, for the histogram: 'iters' is one more than the
-	// limit when the orbit didn't escape
-	int calculatedIters = 0;
 };
 
 // data: scene render data (object tree nodes); null disables the objects tree path.

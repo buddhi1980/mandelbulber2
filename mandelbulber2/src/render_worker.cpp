@@ -788,8 +788,6 @@ void cRenderWorker::RayMarching(
 	{
 		lastPoint = point;
 
-		counter++;
-
 		// Advance along the ray by the current scan distance.
 		point = in.start + in.direction * scan;
 
@@ -837,14 +835,14 @@ void cRenderWorker::RayMarching(
 		inOut->stepBuff[i].iters = distanceOut.iters;
 		inOut->stepBuff[i].distThresh = distThresh;
 
-		workerStatistics.histogramIterations.Add(distanceOut.calculatedIters);
-		workerStatistics.totalNumberOfIterations += distanceOut.totalIters;
+		workerStatistics.totalNumberOfIterations += distanceOut.iters;
 
 		// Surface hit: the SDF distance is less than the threshold.
 		if (dist < distThresh)
 		{
 			// Track how often the DE underestimates significantly (potential artifacts).
 			if (dist < 0.1 * distThresh) workerStatistics.missedDE++;
+			out->hitIters = distanceOut.iters;
 			found = true;
 			break;
 		}
@@ -886,6 +884,7 @@ void cRenderWorker::RayMarching(
 		(*inOut->buffCount) = i + 1;
 		// divided by length of view Vector to eliminate overstepping when fov is big
 		scan += step / in.direction.Length();
+		counter++;
 		if (scan > in.maxScan)
 		{
 			break;
@@ -951,8 +950,7 @@ void cRenderWorker::RayMarching(
 			// steps may sample points where no object was resolved.
 			UpdateHitObject(distanceOut, out);
 
-			workerStatistics.histogramIterations.Add(distanceOut.calculatedIters);
-			workerStatistics.totalNumberOfIterations += distanceOut.totalIters;
+			workerStatistics.totalNumberOfIterations += distanceOut.iters;
 
 			step *= 0.5;
 		}
@@ -986,8 +984,7 @@ void cRenderWorker::RayMarching(
 
 	//---------- 7.19605us for binary searching ---------------
 
-	workerStatistics.histogramStepCount.Add(counter);
-
+	out->steps = counter;
 	out->found = found;
 	out->lastDist = dist;
 	out->depth = scan;
@@ -1057,6 +1054,14 @@ cRenderWorker::sRayRecursionOut cRenderWorker::RayRecursion(
 			sRayMarchingOut rayMarchingOut;
 
 			RayMarching(rayStack[rayIndex].in.rayMarchingIn, &inOut.rayMarchingInOut, &rayMarchingOut);
+
+			// The histograms show only the points where the primary rays hit a surface, like with OpenCL
+			if (rayIndex == 0 && rayMarchingOut.hitIters >= 0)
+			{
+				workerStatistics.histogramIterations.Add(rayMarchingOut.hitIters);
+				workerStatistics.histogramStepCount.Add(rayMarchingOut.steps);
+			}
+
 			CVector3 point = rayMarchingOut.point;
 
 			// prepare data for texture shaders

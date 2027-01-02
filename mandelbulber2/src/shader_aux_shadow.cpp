@@ -116,7 +116,6 @@ sRGBAFloat cRenderWorker::AuxShadow(
 		sDistanceIn distanceIn(point2, detailSize, false);
 		double dist =
 			CalculateDistance(*params, *fractal, distanceIn, &distanceOut, data, &objectStack);
-		workerStatistics.totalNumberOfIterations += distanceOut.totalIters;
 
 		// Apply per-object detailLevelMultiplier to dist_thresh dynamically
 		if (distanceOut.detailLevelMultiplier > 0.0)

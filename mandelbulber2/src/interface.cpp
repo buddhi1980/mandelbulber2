@@ -1603,8 +1603,6 @@ void cInterface::OptimizeStepFactor(double qualityTarget)
 	SynchronizeInterface(gPar, gParFractal, qInterface::read);
 	gUndo->Store(gPar, gParFractal);
 
-	const double originalDEFactor = gPar->Get<double>("DE_factor");
-
 	auto tempParam = std::make_shared<cParameterContainer>();
 	*tempParam = *gPar;
 	auto tempFractal = std::make_shared<cFractalContainer>();
@@ -1656,28 +1654,7 @@ void cInterface::OptimizeStepFactor(double qualityTarget)
 
 		renderJob->UpdateParameters(tempParam, tempFractal);
 		renderJob->Execute();
-		const cStatistics statistics = renderJob->GetStatistics();
-
-		// without any finished ray there is no percentage which could be compared
-		if (statistics.numberOfRaymarchings == 0)
-		{
-			if (stopRequest || systemData.globalStopRequest) continue; // leaves at the start of the loop
-			if (i == 0)
-			{
-				scanCount = 0;
-				continue; // the first try gets a second chance
-			}
-
-			gPar->Set("DE_factor", originalDEFactor);
-			SynchronizeInterface(gPar, gParFractal, qInterface::write);
-			ReEnablePeriodicRefresh();
-			cErrorMessage::showMessage(
-				QObject::tr("The distance estimation could not be measured, because no ray was finished in "
-										"time. The DE factor was not changed."),
-				cErrorMessage::errorMessage);
-			return;
-		}
-		missedDE = statistics.GetMissedDEPercentage();
+		missedDE = renderJob->GetStatistics().GetMissedDEPercentage();
 
 		if (missedDE < qualityTarget)
 		{

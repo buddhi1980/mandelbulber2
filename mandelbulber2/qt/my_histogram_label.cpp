@@ -50,8 +50,6 @@ namespace
 // compress the histogram (the real maximum is still shown as "max")
 const double LOW_PERCENTILE = 0.003;
 const double HIGH_PERCENTILE = 0.997;
-// the tail is not cut off below this range: with only a few different values nothing is squashed
-const int MIN_AXIS_RANGE = 10;
 } // namespace
 
 MyHistogramLabel::MyHistogramLabel(QWidget *parent) : QLabel(parent)
@@ -132,13 +130,13 @@ int MyHistogramLabel::GetAxisMaxIndex() const
 	{
 		return size;
 	}
-	return min(GetVisibleMaxIndex(), max(MIN_AXIS_RANGE, percentileIndex));
+	return max(1, percentileIndex);
 }
 
 void MyHistogramLabel::RedrawHistogram(QPainter &painter) const
 {
 	// get max Element
-	long long maxH = 1; // 1 to prevent division by zero
+	long maxH = 1; // 1 to prevent division by zero
 	int extremeIndex = 0;
 	int minIndex = 0;
 
@@ -197,7 +195,7 @@ void MyHistogramLabel::RedrawHistogram(QPainter &painter) const
 			int barSpan = max(1, drawWidth - barWidth);
 			for (int i = 0; i < size && i <= axisRange; i++)
 			{
-				int height = int(double(drawHeight) * max(0LL, histData.GetHist(i)) / maxH);
+				int height = int(double(drawHeight) * max(0L, histData.GetHist(i)) / maxH);
 				int x = legendWidthP1 + int(round(double(i) * barSpan / axisRange));
 
 				painter.drawRect(QRect(x, drawHeight - height, barWidth, height));

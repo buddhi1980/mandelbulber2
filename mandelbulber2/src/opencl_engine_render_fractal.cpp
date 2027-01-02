@@ -1864,8 +1864,8 @@ void cOpenClEngineRenderFractal::ConcurentProcessTile(sConcurentTileProcess &dat
 	{
 		data.inOut->mutex.lock();
 		data.renderData->statistics.totalNumberOfIterations += tileItersSum;
-		data.renderData->statistics.numberOfRaymarchings += tileRaymarchings;
-		data.renderData->statistics.missedDE += tileMissedDE;
+		data.renderData->statistics.numberOfRaymarchings += (int)tileRaymarchings;
+		data.renderData->statistics.missedDE += (int)tileMissedDE;
 		data.renderData->statistics.numberOfRenderedPixels += (size_t)tileRenderedPixels;
 		// merge histograms bin by bin (the last bin is the overflow slot)
 		for (int b = 0; b <= tileHistIter.GetSize(); b++)

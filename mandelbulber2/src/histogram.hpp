@@ -90,7 +90,7 @@ public:
 			AddWeighted(i, other.GetHist(i));
 	}
 
-	long long GetHist(int index) const;
+	long GetHist(int index) const;
 	long long GetCount() const { return count; }
 	long long GetSum() const { return sum; }
 	int GetSize() const { return histSize; }
@@ -98,7 +98,7 @@ public:
 private:
 	void Alloc(int size);
 
-	std::vector<long long> data; // long has only 32 bits on Windows
+	std::vector<long> data;
 	long long count;
 	long long sum;
 	int histSize;

@@ -134,7 +134,9 @@ private:
 		int seqIndex = -1;
 		bool hasTransformedPoint = false;
 		bool found = false;
-		;
+		// for the statistics, in the same way as in the OpenCL engine (sRaymarchStatsCl)
+		int steps = 0;		 // steps along the ray and of the binary search
+		int hitIters = -1; // iterations at the step where the surface was hit, -1 without a hit
 	};
 
 	enum enumRayBranch

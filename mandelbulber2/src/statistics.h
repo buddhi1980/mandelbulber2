@@ -47,8 +47,8 @@ public:
 	cHistogram histogramIterations;
 	cHistogram histogramStepCount;
 	long long totalNumberOfIterations;
-	long long missedDE;
-	long long numberOfRaymarchings;
+	int missedDE;
+	int numberOfRaymarchings;
 	size_t numberOfRenderedPixels;
 	double maskedPixels;
 	double tilesDone;
@@ -56,31 +56,24 @@ public:
 	double totalNoise;
 	double time;
 
-	// The values below are 0 as long as nothing is counted yet
 	double GetTotalNumberOfIterations() const { return totalNumberOfIterations; }
 	double GetNumberOfIterationsPerPixel() const
 	{
-		return Ratio(totalNumberOfIterations, numberOfRenderedPixels);
+		return double(totalNumberOfIterations) / numberOfRenderedPixels;
 	}
-	double GetNumberOfIterationsPerSecond() const { return Ratio(totalNumberOfIterations, time); }
-	double GetMissedDEPercentage() const { return Ratio(missedDE, numberOfRaymarchings) * 100.0; }
+	double GetNumberOfIterationsPerSecond() const { return double(totalNumberOfIterations) / time; }
+	double GetMissedDEPercentage() const { return double(missedDE) / numberOfRaymarchings * 100.0; }
 	double GetAverageDOFSamples() const
 	{
-		return Ratio(totalNumberOfDOFRepeats, numberOfRenderedPixels);
+		return double(totalNumberOfDOFRepeats) / numberOfRenderedPixels;
 	}
-	double GetAverageDOFNoise() const { return Ratio(totalNoise, numberOfRenderedPixels); }
+	double GetAverageDOFNoise() const { return totalNoise / numberOfRenderedPixels; }
 	void Reset();
 	// adds the counters collected by one render thread
 	void Merge(const cStatistics &other);
 
 	double getMaskedPixels() const { return maskedPixels; }
 	double getTilesDone() const { return tilesDone; }
-
-private:
-	static double Ratio(double value, double divisor)
-	{
-		return divisor > 0.0 ? value / divisor : 0.0;
-	}
 };
 
 #endif /* MANDELBULBER2_SRC_STATISTICS_H_ */
