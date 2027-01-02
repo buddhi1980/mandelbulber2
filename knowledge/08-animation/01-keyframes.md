@@ -122,6 +122,11 @@ segment after a short one doesn't swing back or beyond the keyframes. Between ke
 camera is exactly at the target, the normal interpolation is used.
 Looped animations and different numbers of frames per keyframe are supported.
 
+When the camera flies forward and the next target is much further away (a keyframe made by a click on
+the view from close to the surface), the shortest path of the target goes back first. The reference
+Python of the paper does the same. `ChooseViewPoint()` therefore compares the path of the target with
+the path of the point as far behind the camera, and takes the clearly shorter one for this segment.
+
 ## Per-parameter enable, empty cells, and value ranges
 
 `cOneParameter` ([`one_parameter.hpp`](../../mandelbulber2/src/one_parameter.hpp)) does **not**

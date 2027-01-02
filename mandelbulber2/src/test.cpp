@@ -557,6 +557,40 @@ void Test::opticalFlowCameraPath() const
 			qPrintable(QString("frame %1: distance %2").arg(i).arg(distance)));
 	}
 
+	// Out of a small detail, and the next targets are much further away (keyframes made by clicks on
+	// the view): the camera doesn't fly back first and the speed doesn't jump
+	const std::vector<sKey> flyOutKeys = {
+		{CVector3(0.69253424453788, -0.720432105534126, 0.414813798702822),
+			CVector3(0.691942498965783, -0.721284187369524, 0.414401423225679),
+			CVector3(-0.821928006460255, 0.355378710896217, 0.445129558710735), 100},
+		{CVector3(0.692143843703988, -0.720845202047788, 0.41451667819911),
+			CVector3(0.691753442870097, -0.72125829856145, 0.414219557695399),
+			CVector3(-0.783906558164876, 0.398223031359211, 0.476349583143702), 100},
+		{CVector3(0.680994907117896, -0.723357374787181, 0.405453856118946),
+			CVector3(0.669845970531803, -0.725869547526574, 0.396391034038782),
+			CVector3(-0.621923761163927, 0.451230439773271, 0.640001504312088), 100},
+		{CVector3(0.647723637821351, -0.73661412089576, 0.381842969643727),
+			CVector3(0.614452368524806, -0.749870867004338, 0.358232083168508),
+			CVector3(-0.629195216827276, 0.448363661521565, 0.634888498989116), 100}};
+	const std::shared_ptr<cKeyframes> flyOut = createKeyframes(flyOutKeys, false);
+	for (int i = 0; i < 300; i++)
+	{
+		const CVector3 start = flyOutKeys[i / 100].camera;
+		const CVector3 way = flyOutKeys[i / 100 + 1].camera - start;
+		const auto progress = [&](int frame)
+		{ return (cameraAt(flyOut, frame).GetCamera() - start).Dot(way) / way.Dot(way); };
+		QVERIFY2(progress(i + 1) > progress(i) - 1e-6,
+			qPrintable(QString("frame %1: progress %2, then %3").arg(i).arg(progress(i)).arg(progress(i + 1))));
+	}
+	for (const int frame : {100, 200})
+	{
+		const CVector3 current = cameraAt(flyOut, frame).GetCamera();
+		const double before = (current - cameraAt(flyOut, frame - 1).GetCamera()).Length();
+		const double after = (cameraAt(flyOut, frame + 1).GetCamera() - current).Length();
+		QVERIFY2(after > 0.0 && qAbs(after / before - 1.0) < 0.2,
+			qPrintable(QString("frame %1: speed %2, then %3").arg(frame).arg(before).arg(after)));
+	}
+
 	// a neighbour at the same time (a keyframe without frames)
 	const auto cameraKey = [&](double time, double distance)
 	{ return sCameraKey{time, detail + direction * distance, detail, up}; };

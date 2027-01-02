@@ -35,6 +35,10 @@
  * Camera Paths in Scenes with Extreme Scale Variations" (https://livelyliz.github.io/OptFlowCam/,
  * issue #961). The target and the distance to it are a point in the hyperbolic half-space, where
  * the shortest paths are known (van Wijk and Nuij, "Smooth and efficient zooming and panning").
+ *
+ * With the target alone the camera flies back first when it goes forward and the next target is much
+ * further away, also in the program of the authors. Such a flight is a zoom seen in the opposite
+ * direction, so the point behind the camera is used for it instead of the target.
  */
 
 #include "camera_path_interpolation.hpp"
@@ -52,9 +56,19 @@ namespace
 // ratio (rho = sqrt(2) in the papers) makes the space hyperbolic with a curvature of -1.
 const double targetScale = 2.0;
 
+// The camera looks along the y axis when it isn't rotated
+const CVector3 forward(0.0, 1.0, 0.0);
+
+// point which describes the position of the view, as distances in front of the camera
+enum enumViewPoint
+{
+	viewPointTarget = 1,
+	viewPointBehind = -1, // as far behind the camera as the target is in front of it
+};
+
 struct sView
 {
-	CVector3 position; // target * targetScale
+	CVector3 position; // target (or the point behind the camera) * targetScale
 	double size;			 // distance from the camera to the target
 };
 
@@ -191,9 +205,25 @@ T BezierCurve(const T &p0, const T &p1, const T &p2, const T &p3, double factor)
 	return Interpolate(Interpolate(a, b, factor), Interpolate(b, c, factor), factor);
 }
 
-sView ViewFromKey(const sCameraKey &key)
+sView ViewFromKey(const sCameraKey &key, enumViewPoint viewPoint)
 {
-	return {key.target * targetScale, (key.target - key.camera).Length()};
+	const CVector3 position =
+		viewPoint == viewPointTarget ? key.target : key.camera * 2.0 - key.target;
+	return {position * targetScale, (key.target - key.camera).Length()};
+}
+
+// The point with the shorter path between the two keys. It is the target, unless the other one is
+// clearly better.
+enumViewPoint ChooseViewPoint(const sCameraKey &key1, const sCameraKey &key2)
+{
+	double length[2];
+	for (const enumViewPoint viewPoint : {viewPointTarget, viewPointBehind})
+	{
+		const sViewVelocity difference =
+			ViewDifference(ViewFromKey(key1, viewPoint), ViewFromKey(key2, viewPoint));
+		length[viewPoint == viewPointTarget ? 0 : 1] = sqrt(Dot(difference, difference));
+	}
+	return length[1] < 0.9 * length[0] ? viewPointBehind : viewPointTarget;
 }
 
 // Speed at a key: the average of the speeds on both sides of it, where the shorter side counts
@@ -222,27 +252,41 @@ sViewVelocity SpeedAtKey(const sViewVelocity &speedBefore, double timeBefore,
 	return length > limit ? Combine(speed, limit / length, {}, 0.0) : speed;
 }
 
+// The same movement, but the shift of the camera instead of the shift of the point of the view
+sViewVelocity CameraSpeed(const sViewVelocity &speed, const sRotation &rotation,
+	const CVector3 &rotationSpeed, enumViewPoint viewPoint)
+{
+	const CVector3 fromCamera = Rotate(rotation, forward) * speed.zoom
+															+ Rotate(rotation, rotationSpeed.Cross(forward));
+	return {speed.shift - fromCamera * (targetScale * viewPoint), speed.zoom};
+}
+
 // Control point of the curve next to the key. "duration" is negative for the point before the key.
 void ControlPoint(const sCameraKey *previous, const sCameraKey &key, const sCameraKey *next,
 	double duration, sView *view, sRotation *rotation)
 {
-	*view = ViewFromKey(key);
 	*rotation = RotationFromCamera(key);
 
 	const double timeBefore = previous ? key.time - previous->time : 0.0;
 	const double timeAfter = next ? next->time - key.time : 0.0;
+	const enumViewPoint pointBefore = previous ? ChooseViewPoint(*previous, key) : viewPointTarget;
+	const enumViewPoint pointAfter = next ? ChooseViewPoint(key, *next) : viewPointTarget;
+	const enumViewPoint viewPoint = duration < 0.0 ? pointBefore : pointAfter;
 
 	sViewVelocity viewBefore, viewAfter, rotationBefore, rotationAfter;
 	if (previous)
 	{
 		// speed = difference / time, but the difference is calculated in the opposite direction
-		viewBefore = Combine(ViewDifference(*view, ViewFromKey(*previous)), -1.0 / timeBefore, {}, 0.0);
+		viewBefore =
+			Combine(ViewDifference(ViewFromKey(key, pointBefore), ViewFromKey(*previous, pointBefore)),
+				-1.0 / timeBefore, {}, 0.0);
 		rotationBefore.shift =
 			RotationDifference(*rotation, RotationFromCamera(*previous)) * (-1.0 / timeBefore);
 	}
 	if (next)
 	{
-		viewAfter = Combine(ViewDifference(*view, ViewFromKey(*next)), 1.0 / timeAfter, {}, 0.0);
+		viewAfter = Combine(ViewDifference(ViewFromKey(key, pointAfter), ViewFromKey(*next, pointAfter)),
+			1.0 / timeAfter, {}, 0.0);
 		rotationAfter.shift =
 			RotationDifference(*rotation, RotationFromCamera(*next)) * (1.0 / timeAfter);
 	}
@@ -251,11 +295,31 @@ void ControlPoint(const sCameraKey *previous, const sCameraKey &key, const sCame
 	sViewVelocity rotationSpeed = previous ? rotationBefore : rotationAfter;
 	if (previous && next)
 	{
-		viewSpeed = SpeedAtKey(viewBefore, timeBefore, viewAfter, timeAfter);
 		rotationSpeed = SpeedAtKey(rotationBefore, timeBefore, rotationAfter, timeAfter);
+		if (pointBefore == pointAfter)
+		{
+			viewSpeed = SpeedAtKey(viewBefore, timeBefore, viewAfter, timeAfter);
+		}
+		else
+		{
+			// Only the camera moves steadily from one kind of path to the other. It doesn't have to stop
+			// where the zoom changes its direction, so both are limited separately.
+			const sViewVelocity before =
+				CameraSpeed(viewBefore, *rotation, rotationBefore.shift, pointBefore);
+			const sViewVelocity after =
+				CameraSpeed(viewAfter, *rotation, rotationAfter.shift, pointAfter);
+			viewSpeed.shift =
+				SpeedAtKey({before.shift, 0.0}, timeBefore, {after.shift, 0.0}, timeAfter).shift;
+			viewSpeed.zoom =
+				SpeedAtKey({CVector3(), before.zoom}, timeBefore, {CVector3(), after.zoom}, timeAfter).zoom;
+			// back from the camera to the point of this path
+			viewSpeed = CameraSpeed(
+				viewSpeed, *rotation, rotationSpeed.shift, viewPoint == viewPointTarget ? viewPointBehind
+																																								: viewPointTarget);
+		}
 	}
 
-	*view = MoveView(*view, Combine(viewSpeed, duration / 3.0, {}, 0.0));
+	*view = MoveView(ViewFromKey(key, viewPoint), Combine(viewSpeed, duration / 3.0, {}, 0.0));
 	*rotation = Turn(*rotation, rotationSpeed.shift * (duration / 3.0));
 }
 
@@ -263,7 +327,7 @@ void ControlPoint(const sCameraKey *previous, const sCameraKey &key, const sCame
 
 bool HasOpticalFlowView(const sCameraKey &key)
 {
-	return ViewFromKey(key).size > 0.0;
+	return ViewFromKey(key, viewPointTarget).size > 0.0;
 }
 
 sCameraKey InterpolateCameraOpticalFlow(const sCameraKey *before, const sCameraKey &k1,
@@ -285,14 +349,18 @@ sCameraKey InterpolateCameraOpticalFlow(const sCameraKey *before, const sCameraK
 	ControlPoint(before, k1, &k2, duration, &view1, &rotation1);
 	ControlPoint(&k1, k2, after, -duration, &view2, &rotation2);
 
-	const sView view = BezierCurve(ViewFromKey(k1), view1, view2, ViewFromKey(k2), factor);
+	const enumViewPoint viewPoint = ChooseViewPoint(k1, k2);
+	const sView view = BezierCurve(
+		ViewFromKey(k1, viewPoint), view1, view2, ViewFromKey(k2, viewPoint), factor);
 	const sRotation rotation =
 		BezierCurve(RotationFromCamera(k1), rotation1, rotation2, RotationFromCamera(k2), factor);
 
 	sCameraKey result;
 	result.time = time;
-	result.target = view.position * (1.0 / targetScale);
-	result.camera = result.target - Rotate(rotation, CVector3(0.0, 1.0, 0.0)) * view.size;
+	const CVector3 position = view.position * (1.0 / targetScale);
+	const CVector3 toTarget = Rotate(rotation, forward) * view.size;
+	result.camera = position - toTarget * viewPoint;
+	result.target = viewPoint == viewPointTarget ? position : result.camera + toTarget;
 	result.top = Rotate(rotation, CVector3(0.0, 0.0, 1.0));
 	return result;
 }
