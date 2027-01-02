@@ -213,9 +213,11 @@ void cRenderWorker::doWork()
 				if (antiAliasing)
 				{
 					// Anti-aliasing: offset the sample position within the pixel grid.
-					// The 'repeat' index is decoded into a sub-pixel grid position.
-					int xStep = repeat / antiAliasingSize;
-					int yStep = repeat % antiAliasingSize;
+					// The 'repeat' index is decoded into a sub-pixel grid position. In red-cyan stereo both
+					// eyes use the same position, and Monte Carlo uses all positions several times.
+					const int sample = repeat / data->stereo.GetNumberOfRepeats();
+					int xStep = (sample / antiAliasingSize) % antiAliasingSize;
+					int yStep = sample % antiAliasingSize;
 					double xOffset = double(xStep) / antiAliasingSize / image->GetWidth() * aspectRatio;
 					double yOffset = double(yStep) / antiAliasingSize / image->GetHeight();
 					imagePoint.x = originalImagePoint.x + xOffset;
