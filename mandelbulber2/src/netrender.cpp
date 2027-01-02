@@ -405,6 +405,8 @@ QString cNetRender::GetFileFromNetRender(QString requiredFileName, int frameInde
 	// this method need to be thread safe!
 
 	QCryptographicHash hashCrypt(QCryptographicHash::Md4);
+	// also names which are the same after the conversion to the local code page get different files
+	hashCrypt.addData(requiredFileName.toUtf8());
 	hashCrypt.addData(requiredFileName.toLocal8Bit());
 	if (requiredFileName.contains('%'))
 	{
